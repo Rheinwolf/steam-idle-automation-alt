@@ -407,6 +407,7 @@ steam-idle serve playtime
 | 2.2.7 | Wspólne miejsca: wstrzymywana jest gra najdalej od celu, prawie ukończona nie czeka już po ponownym uruchomieniu | ✅ |
 | 2.2.8 | Jedno okno programu na PC, to z Qt; klasyczne okno i program Flutter na PC dostają pożegnalne wydanie | ✅ |
 | 2.3.2 | Jeden program na PC: program Flutter nie jest już dołączony, aplikacje na telefon zostają | ✅ |
+| 2.3.3 | Historia pingów: każdy pomiar jest zapisywany na komputerze, w obu kierunkach, i pokazywany w aplikacji na telefonie | ✅ |
 
 ## Społeczność
 
