@@ -403,6 +403,7 @@ steam-idle serve playtime
 | 2.2.2 | Handy-Fernbedienung: Die Adressliste sagt, was mit Cloudflare ist und ob es eingerichtet ist | ✅ |
 | 2.2.3 | Handy-Fernbedienung: eine Karte für zu Hause und unterwegs, feste Adresse und Anzeige des aktuellen Wegs | ✅ |
 | 2.2.4 | Handy-App: startet direkt beim Haupt-PC, die Übersicht ist abschaltbar, der Verbindungsweg wird angezeigt | ✅ |
+| 2.2.6 | Handy-App: Ping-Knopf mit den Millisekunden zum PC und zurück, Änderungsliste per Tipp auf die App-Version | ✅ |
 
 ## Community
 
