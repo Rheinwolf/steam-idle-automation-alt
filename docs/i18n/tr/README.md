@@ -408,6 +408,7 @@ steam-idle serve playtime
 | 2.2.8 | PC programı için tek pencere, Qt penceresi; klasik pencere ve PC için Flutter programı birer veda sürümü alıyor | ✅ |
 | 2.3.2 | PC için tek program: Flutter programı artık dahil değil, telefon uygulamaları kalıyor | ✅ |
 | 2.3.3 | Ping geçmişi: her ölçüm iki yönde de PC'de saklanır ve telefon uygulamasında gösterilir | ✅ |
+| 2.3.5 | Güncellemeler göz önünde: başlık çubuğunda düğmeler, geri sayımlı Windows bildirimi ve pencere yokken bir kart | ✅ |
 
 ## Topluluk
 

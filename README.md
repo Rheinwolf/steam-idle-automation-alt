@@ -418,6 +418,7 @@ steam-idle serve playtime
 | 2.2.8 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
 | 2.3.2 | One program for the PC: the Flutter program is no longer included, the phone apps stay | ✅ |
 | 2.3.3 | Ping history: every measurement is kept on the PC, in both directions, and shown in the phone app | ✅ |
+| 2.3.5 | Updates in plain sight: buttons in the title bar, a Windows notification with a countdown, and a card while the window is away | ✅ |
 
 ## For developers
 

@@ -408,6 +408,7 @@ steam-idle serve playtime
 | 2.2.8 | Uma só janela para o programa de PC, a de Qt; a janela clássica e o programa Flutter para PC ganham uma versão de despedida | ✅ |
 | 2.3.2 | Um só programa para o PC: o programa Flutter não vem mais incluído, os apps de celular ficam | ✅ |
 | 2.3.3 | Histórico de pings: cada medição fica guardada no PC, nas duas direções, e aparece no app do celular | ✅ |
+| 2.3.5 | Atualizações bem visíveis: botões na barra de título, notificação do Windows com contagem regressiva e um cartão enquanto a janela some | ✅ |
 
 ## Comunidade
 

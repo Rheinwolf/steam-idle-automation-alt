@@ -408,6 +408,7 @@ steam-idle serve playtime
 | 2.2.8 | Una sola finestra per il programma PC, quella in Qt; la finestra classica e il programma Flutter per PC ricevono una versione d’addio | ✅ |
 | 2.3.2 | Un solo programma per il PC: il programma Flutter non è più incluso, le app per telefono restano | ✅ |
 | 2.3.3 | Cronologia dei ping: ogni misura è conservata sul PC, in entrambe le direzioni, e mostrata nell'app del telefono | ✅ |
+| 2.3.5 | Aggiornamenti ben visibili: pulsanti nella barra del titolo, notifica di Windows con conto alla rovescia e una scheda mentre la finestra è via | ✅ |
 
 ## Comunità
 
