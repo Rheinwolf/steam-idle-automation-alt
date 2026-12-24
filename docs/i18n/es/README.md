@@ -399,6 +399,7 @@ steam-idle serve playtime
 | 2.2.3 | Control desde el móvil: una tarjeta para casa y fuera, dirección fija y camino en uso | ✅ |
 | 2.2.4 | App del móvil: se abre directamente con el PC principal, lista de PC desactivable, camino de conexión visible | ✅ |
 | 2.2.6 | App del móvil: botón Ping con los milisegundos de ida y vuelta al PC, novedades al tocar la versión de la app | ✅ |
+| 2.2.7 | Plazas compartidas: se pausa el juego más alejado de su objetivo, uno casi terminado ya no espera tras un reinicio | ✅ |
 
 ## Comunidad
 
