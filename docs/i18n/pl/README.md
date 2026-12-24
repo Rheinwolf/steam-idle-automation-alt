@@ -400,6 +400,7 @@ steam-idle serve playtime
 | 2.2.4 | Aplikacja na telefon: otwiera się od razu na głównym komputerze, listę można wyłączyć, widać drogę połączenia | ✅ |
 | 2.2.6 | Aplikacja na telefon: przycisk Ping z milisekundami do komputera i z powrotem, lista zmian po dotknięciu wersji aplikacji | ✅ |
 | 2.2.7 | Wspólne miejsca: wstrzymywana jest gra najdalej od celu, prawie ukończona nie czeka już po ponownym uruchomieniu | ✅ |
+| 2.2.8 | Jedno okno programu na PC, to z Qt; klasyczne okno i program Flutter na PC dostają pożegnalne wydanie | ✅ |
 
 ## Społeczność
 

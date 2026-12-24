@@ -400,6 +400,7 @@ steam-idle serve playtime
 | 2.2.4 | App do celular: abre direto no PC principal, lista de PCs desativável, caminho da conexão visível | ✅ |
 | 2.2.6 | App do celular: botão Ping com os milissegundos de ida e volta ao PC, novidades ao tocar na versão do app | ✅ |
 | 2.2.7 | Vagas compartilhadas: o jogo mais distante da meta pausa, um quase pronto não espera mais depois de um reinício | ✅ |
+| 2.2.8 | Uma só janela para o programa de PC, a de Qt; a janela clássica e o programa Flutter para PC ganham uma versão de despedida | ✅ |
 
 ## Comunidade
 
