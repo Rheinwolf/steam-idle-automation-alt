@@ -413,6 +413,7 @@ steam-idle serve playtime
 | 2.3.2 | Ein Programm für den PC: Das Flutter-Programm ist nicht mehr dabei, die Handy-Apps bleiben | ✅ |
 | 2.3.3 | Ping-Verlauf: Jede Messung wird auf dem PC gespeichert, in beiden Richtungen, und in der Handy-App angezeigt | ✅ |
 | 2.3.5 | Updates gut sichtbar: Knöpfe in der Titelleiste, Windows-Benachrichtigung mit Countdown und eine Karte, solange das Fenster weg ist | ✅ |
+| 2.3.6 | Fehler aus dem Alltag: Dateien in Benutzung, von Steam abgelehnte Spiele und die Anmeldung am Markt | ✅ |
 
 ## Community
 
