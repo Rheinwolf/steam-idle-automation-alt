@@ -417,6 +417,7 @@ steam-idle serve playtime
 | 2.2.7 | Shared places: the game furthest from its target pauses, a nearly finished one no longer waits after a restart | ✅ |
 | 2.2.8 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
 | 2.3.2 | One program for the PC: the Flutter program is no longer included, the phone apps stay | ✅ |
+| 2.3.3 | Ping history: every measurement is kept on the PC, in both directions, and shown in the phone app | ✅ |
 
 ## For developers
 
