@@ -398,6 +398,7 @@ steam-idle serve playtime
 | 2.2.2 | Télécommande : la liste d'adresses indique le rôle de Cloudflare et s'il est configuré | ✅ |
 | 2.2.3 | Télécommande : une carte pour la maison et les déplacements, une adresse fixe et le chemin utilisé | ✅ |
 | 2.2.4 | Application mobile : s'ouvre directement sur le PC principal, liste des PC désactivable, chemin de connexion affiché | ✅ |
+| 2.2.6 | Application mobile : bouton Ping avec les millisecondes aller-retour vers le PC, nouveautés en touchant la version de l'application | ✅ |
 
 ## Communauté
 
