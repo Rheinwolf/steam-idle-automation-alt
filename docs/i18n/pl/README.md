@@ -398,6 +398,7 @@ steam-idle serve playtime
 | 2.2.2 | Zdalne sterowanie: lista adresów wyjaśnia Cloudflare i pokazuje, czy jest skonfigurowany | ✅ |
 | 2.2.3 | Zdalne sterowanie: jedna karta na dom i poza domem, stały adres i używana droga | ✅ |
 | 2.2.4 | Aplikacja na telefon: otwiera się od razu na głównym komputerze, listę można wyłączyć, widać drogę połączenia | ✅ |
+| 2.2.6 | Aplikacja na telefon: przycisk Ping z milisekundami do komputera i z powrotem, lista zmian po dotknięciu wersji aplikacji | ✅ |
 
 ## Społeczność
 
