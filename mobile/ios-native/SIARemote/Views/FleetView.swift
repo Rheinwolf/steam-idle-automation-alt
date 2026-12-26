@@ -56,7 +56,7 @@ struct FleetView: View {
             }
         }
         .presentationBackground(.ultraThinMaterial)
-        .onAppear { NSLog("SIATRY sheet appears") }.onDisappear { NSLog("SIATRY sheet disappears") }
+        .onAppear { trace("sheet appears") }.onDisappear { trace("sheet disappears") }
         .task { while !Task.isCancelled { await model.loadFleet(); try? await Task.sleep(for: .seconds(model.fleet?.invite?.waiting == true ? 3 : 10)) } }
         .onChange(of: model.conn) { _, now in if now == .out { dismiss() } }
     }
@@ -146,7 +146,7 @@ struct QRCodeView: View {
     let text: String
 
     static func picture(_ text: String) -> CGImage? {
-        let t0 = Date(); defer { NSLog("SIATRY qr %.2f s", Date().timeIntervalSince(t0)) }
+        let t0 = Date(); defer { trace("qr \(Date().timeIntervalSince(t0)) s") }
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(text.utf8)
         filter.correctionLevel = "M"

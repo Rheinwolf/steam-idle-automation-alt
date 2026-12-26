@@ -111,16 +111,20 @@ struct PCSettingsView: View {
             .sheet(isPresented: $appSettings) { AppSettingsView() }
             .sheet(isPresented: $pairing) { PairView() }
             .sheet(isPresented: $fleet) { FleetView() }
-            .onChange(of: fleet) { _, now in NSLog("SIATRY fleet %d", now ? 1 : 0) }
+            .onChange(of: fleet) { _, now in trace("fleet \(now)") }
             #if DEBUG
             .task { // for the pictures of the simulator
-                let tab = ProcessInfo.processInfo.environment["SIA_TAB"], later = ProcessInfo.processInfo.environment["SIA_TRY"] == "later"
-                NSLog("SIATRY task %@", tab ?? "-")
-                if tab == "invite", !later { await model.loadFleet(); await model.invite(role: "control", minutes: 10, count: 1); NSLog("SIATRY invited") }
-                try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
-                NSLog("SIATRY open, cancelled %d", Task.isCancelled ? 1 : 0)
-                if tab == "invite" || tab == "phones" { fleet = true }
-                if tab == "invite", later { try? await Task.sleep(for: .seconds(3)); await model.invite(role: "control", minutes: 10, count: 1); NSLog("SIATRY invited later") }
+                let tab = ProcessInfo.processInfo.environment["SIA_TAB"], what = ProcessInfo.processInfo.environment["SIA_TRY"] ?? ""
+                func wait(_ s: Double) async { try? await Task.sleep(for: .seconds(s)); trace("waited \(s), cancelled \(Task.isCancelled)") }
+                func ask() async { await model.invite(role: "control", minutes: 10, count: 1); trace("invited") }
+                trace("task \(tab ?? "-") \(what)")
+                switch what {
+                case "again": await wait(2); fleet = true; await wait(3); await ask(); await wait(3); fleet = false; await wait(3); fleet = true
+                case "slow": await model.loadFleet(); await ask(); await wait(10); fleet = true
+                case "slower": await wait(10); await model.loadFleet(); await ask(); await wait(2); fleet = true
+                case "quiet": await model.loadFleet(); await wait(2); fleet = true
+                default: if tab == "invite" { await model.loadFleet(); await ask(); await wait(2); fleet = true }
+                }
             }
             #endif
             .sheet(isPresented: $chat) {
@@ -397,3 +401,5 @@ private struct DesignPreview: View {
         .padding(.vertical, 8)
     }
 }
+
+func trace(_ s: String) { print(Date().formatted(.iso8601.time(includingFractionalSeconds: true)), s); fflush(stdout) }

@@ -23,7 +23,7 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in demo/invite demo/invite@later demo/invite@noqr demo/invite@noshare; do
+  for page in demo/invite demo/invite@again demo/invite@slow demo/invite@slower demo/invite@quiet; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -46,11 +46,10 @@ for lang in $langs; do
       # a slow Mac needs many seconds; stopped before it records, simctl never ends (v4.9.6)
       for _ in $(seq 60); do ! grep -q "Recording started" "$out/video.log" || break; sleep 1; done
     fi
-    xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
+    xcrun simctl launch --terminate-running-process --stdout="$out/$(echo "$page" | tr / -).txt" --stderr="$out/$(echo "$page" | tr / -).err" "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
     [ -z "$video" ] || { kill -INT "$video"; (sleep 60; kill -9 "$video" 2>/dev/null) & wait "$video" || true; }
-    sleep 8
-    xcrun simctl spawn "$udid" log show --last 40s --style compact --predicate 'process == "SIARemote" AND (eventMessage CONTAINS "SIATRY" OR eventMessage CONTAINS[c] "present" OR messageType >= 16)' > "$out/$(echo "$page" | tr / -).log" 2>&1 || true
+    sleep 14
     xcrun simctl io "$udid" screenshot "$out/$lang-$(echo "$page" | tr / - | sed "s/+$/-end/").png"
   done
   # another app in front: now the Live Activity sits in the Dynamic Island
