@@ -103,6 +103,13 @@ _ROWS: dict[str, tuple[str, ...]] = {
         "هذه القيمة لا تناسب «{name}».",
         "यह मान “{name}” के लिए सही नहीं है।",
     ),
+    "rs_only_admin": (
+        "Only admin phones may change this", "Nur Admin-Handys dürfen das ändern", "Réservé aux téléphones admin",
+        "Solo los móviles administradores pueden cambiarlo", "Solo i telefoni admin possono cambiarlo", "Só celulares admin podem mudar isto",
+        "Alleen beheerderstelefoons mogen dit wijzigen", "Tylko telefony administratora mogą to zmienić", "Только для телефонов администратора",
+        "Лише для телефонів адміністратора", "Bunu yalnızca yönetici telefonları değiştirebilir", "管理者のスマホのみ変更可能", "只有管理员手机可以更改",
+        "只有管理員手機可以更改", "관리자 휴대폰만 바꿀 수 있음", "لا يغيّره إلا هاتف مدير", "इसे केवल एडमिन फ़ोन बदल सकते हैं",
+    ),
     "rs_road_ask": (
         "Without this, phones on the road can no longer turn it back on. That then only works on the PC or in the home network. Turn it off?",
         "Ohne das können Handys es unterwegs nicht mehr einschalten. Das geht dann nur noch am PC oder im Heimnetz. Ausschalten?",

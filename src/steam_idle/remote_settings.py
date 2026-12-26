@@ -149,7 +149,7 @@ class Desk:
         if found is None:
             raise Refused(404, "unknown", "unknown page")
         if not self._seen(found, who):
-            raise Refused(403, "only_admin", self.t("ph_only_admin"))
+            raise Refused(403, "only_admin", self.t("rs_only_admin"))
         return found
 
     def page(self, key: str, who: Asker) -> dict[str, Any]:
@@ -240,7 +240,7 @@ class Desk:
         self._group(group.key, who)
         lock = self._lock(group.key, f, who)
         if lock == "admin":
-            raise Refused(403, "only_admin", t("ph_only_admin"))
+            raise Refused(403, "only_admin", t("rs_only_admin"))
         if lock == "look":
             raise Refused(403, "no_settings", t("ph_no_settings"))
         if lock:
