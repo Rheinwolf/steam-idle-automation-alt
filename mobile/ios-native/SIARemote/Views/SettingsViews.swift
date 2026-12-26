@@ -115,6 +115,7 @@ struct PCSettingsView: View {
             .task { // for the pictures of the simulator
                 let tab = ProcessInfo.processInfo.environment["SIA_TAB"]
                 if tab == "invite" { await model.loadFleet(); await model.invite(role: "control", minutes: 10, count: 1) }
+                try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
                 if tab == "invite" || tab == "phones" { fleet = true }
             }
             #endif
@@ -206,6 +207,8 @@ struct AppSettingsView: View {
                 } header: { Text(t("start_title")) } footer: { Text(t("ov_hint")) }
                 .listRowBackground(RowBackground())
 
+                Section { SameLink() }.listRowBackground(RowBackground())
+
                 Section {
                     DesignPreview()
                         .listRowInsets(EdgeInsets())
@@ -275,7 +278,6 @@ struct AppSettingsView: View {
                     }
                 } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint") + "\n\n" + t(SharedBox.available ? "w_group_ok" : "w_no_group")) }
                 .listRowBackground(RowBackground())
-                .onChange(of: model.prefs.liveActivity) { LiveKeeper.reset() }
 
                 Section(t("ios_notify_kinds")) {
                     toggle(t("n_game_finished", "…"), \.notifyGameFinished)
