@@ -120,7 +120,7 @@ class SyncAsk(QWidget):
 
 
 class GroupDialog(MessageBoxBase):
-    def __init__(self, win, title: str, people: list[tuple[str, str]], name: str = "", inside=()) -> None:
+    def __init__(self, win, title: str, people: list[tuple[str, str]], name: str = "", inside=(), owner: str = "") -> None:
         super().__init__(win)
         self.viewLayout.addWidget(SubtitleLabel(title, self))
         self.box = LineEdit(self)
@@ -134,7 +134,8 @@ class GroupDialog(MessageBoxBase):
         self.ticks: dict[str, CheckBox] = {}
         for who, text in people:
             tick = self.ticks[who] = CheckBox(mnemonic_safe(text), self)
-            tick.setChecked(who in inside)
+            tick.setChecked(who in inside or who == owner)
+            tick.setEnabled(who != owner)               # without it there is no group
             tick.stateChanged.connect(lambda _v: self._check())
             self.viewLayout.addWidget(tick)
         self.yesButton.setText(win.t("save_button"))
@@ -599,17 +600,14 @@ class ChatPage(QWidget):
     def _edit_group(self) -> None:
         cid = self.chat
         with self.desk.lock:
-            name, inside = self.desk.client.title(cid), set(self.desk.client.others(cid))
-        dialog = GroupDialog(self.win, self.t("ch_group_edit"), self._friends(), name, inside)
+            c = self.desk.client
+            name, inside, owner = c.title(cid), set(c.others(cid)), c.chats[cid]["owner"]
+        dialog = GroupDialog(self.win, self.t("ch_group_edit"), self._friends(), name, inside, owner)
         if dialog.exec():
             name, who = dialog.box.text(), dialog.members()
             self.desk.do(lambda c: c.change_group(cid, name, who))
-            with self.desk.lock:
-                c = self.desk.client
-                owner = (c.chats.get(cid) or {}).get("owner", c.me)
-                there = c.people.get(owner, {}).get("name", "?") if owner != c.me else ""
-            if there:
-                tell(self.win, self.t("ch_sync_sent", name=there))
+            if owner != c.me:
+                tell(self.win, self.t("ch_sync_sent", name=c.title(owner)))
             self.refresh()
 
     # -- events ------------------------------------------------------------------------------------------

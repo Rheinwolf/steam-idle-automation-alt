@@ -290,7 +290,8 @@ class Client:
         chat = self.chats.get(cid)
         name = clean(name, MAX_NAME * 4)
         if name and self.can_change(cid) and chat["owner"] != self.me:
-            self._post([chat["owner"]], {"k": "gset", "c": cid, "name": name, "ids": list(dict.fromkeys(members))[:MAX_GROUP]}, True)
+            hidden = [m for m in chat["m"] if m != self.me and not self.can_write(m)]       # nobody could choose them here
+            self._post([chat["owner"]], {"k": "gset", "c": cid, "name": name, "ids": list(dict.fromkeys([*members, *hidden]))[:MAX_GROUP]}, True)
             return True
         if chat is None or chat["owner"] != self.me or chat["out"] or not name:
             return False

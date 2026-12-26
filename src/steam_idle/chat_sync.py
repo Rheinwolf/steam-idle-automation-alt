@@ -90,7 +90,7 @@ class Circle:
     def asking(self) -> list[str]:
         """Devices that want to have the same settings and wait for a yes or no here."""
         people = self._c.people
-        return [who for who, a in self.s["asks"].items() if who in people and not people[who]["gone"] and people[who]["card"]["s"] == a["s"]]
+        return sorted(who for who, a in self.s["asks"].items() if who in people and not people[who]["gone"] and people[who]["card"]["s"] == a["s"])
 
     def rows(self) -> list[tuple[str, str, int]]:
         """(id, name, WAITS | IN | LEFT) of everybody else, by name."""
@@ -203,7 +203,7 @@ class Circle:
         s, pal, moved = self.s, self.s["pals"][who], False
         pal.update({"in": IN, "g": c["g"], "due": not pal["told"]})
         if c["since"] < s["since"]:                 # an older circle: its values count
-            s.update(since=c["since"], v=c["v"], w=c["w"])
+            s.update(since=c["since"], v=dict(c["v"]), w=dict(c["w"]))
             self._stamp()
             moved = True
             pal["due"] = pal["due"] or len(s["v"]) > len(c["v"])

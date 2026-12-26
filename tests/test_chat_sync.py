@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT / "packaging")]
 HAVE = importlib.util.find_spec("cryptography.hazmat.primitives.hpke") is not None
 if HAVE:
     from steam_idle import chat_client as cc, chat_sync as cs
@@ -238,6 +238,10 @@ class CircleTest(unittest.TestCase):
         self.rounds()
         self.assertEqual(self.set["pc"]["note"], "name")
         self.assertIn("bert", self.t.c["pc"].circle.asking())
+
+    def test_the_play_for_the_phones_is_up_to_date(self) -> None:
+        import gen_chat_sync_play
+        self.assertEqual(gen_chat_sync_play.PATH.read_text(encoding="utf-8"), gen_chat_sync_play.text(), "run packaging/gen_chat_sync_play.py")
 
     def test_rubbish(self) -> None:
         self.all_in()
