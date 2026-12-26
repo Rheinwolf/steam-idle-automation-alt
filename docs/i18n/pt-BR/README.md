@@ -466,6 +466,7 @@ steam-idle serve playtime
 | 5.2.7 | Controle pelo celular: tudo em uma página clara, com um só QR code | ✅ |
 | 5.2.8 | App Android: demonstração sem PC, pronto para o Google Play | ✅ |
 | 5.2.9 | Assistente de configuração: as configurações mais importantes, passo a passo | ✅ |
+| 5.3.0 | Caçador de ranking: cada próxima posição, mesmo bem abaixo do top 100 | ✅ |
 
 ## Comunidade
 

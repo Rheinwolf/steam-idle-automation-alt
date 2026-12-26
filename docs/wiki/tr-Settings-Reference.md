@@ -287,6 +287,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_ladder_area` | `country` | Rakipleri göster: `country` = ülkemden / `world` = tüm dünyadan |
 | `rank_ladder_hours` | 24 | … saat sonra yeniden sor. 0 = yalnızca düğmeyle. Steam Ladder kendisi yaklaşık 8 saatte bir güncellenir. |
 | `rank_ladder_rows` | 5 | Kaç rakip gösterilsin |
+| `rank_ladder_refresh` | açık | Sormadan önce Steam Ladder profilimi yeniden okusun. Yoksa sıran eski saatlere dayanabilir. En fazla 4 saatte bir. (5.3.0) |
+| `rank_places` | açık | Sıradaki yerleri göster, ilk 100'ün çok altında olsa bile (5.3.0) |
+| `rank_place_rows` | 5 | Kaç sıradaki yer gösterilsin (5.3.0) |
+| `rank_place_step` | 0 | Yerler arasındaki adım. 1 = her bir sıra. 0 = otomatik: sırana uyan yuvarlak sayılar. (5.3.0) |
+| `rank_place_since` | `day` | Sıramı şununla karşılaştır: `day` = bir önceki gün, `week` = bir hafta önce, `month` = bir ay önce, `start` = ilk bakış (5.3.0) |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |

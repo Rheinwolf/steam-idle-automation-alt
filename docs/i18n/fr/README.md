@@ -466,6 +466,7 @@ steam-idle serve playtime
 | 5.2.7 | Télécommande mobile : tout sur une page claire, avec un seul QR code | ✅ |
 | 5.2.8 | App Android : démo sans PC, prête pour Google Play | ✅ |
 | 5.2.9 | Assistant de configuration : les réglages les plus importants, étape par étape | ✅ |
+| 5.3.0 | Chasseur de classement : chaque place suivante, même loin du top 100 | ✅ |
 
 ## Communauté
 

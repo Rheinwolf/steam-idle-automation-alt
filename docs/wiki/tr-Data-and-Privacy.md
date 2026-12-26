@@ -34,7 +34,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |
 | `own_times.json` (4.0.7) | kendi bitirme sürelerin |
-| `rank_hunter.json` (4.3.8) | ölçülen toplam oynama süresi ve Steam Ladder'ın son yanıtı |
+| `rank_hunter.json` (4.3.8) | ölçülen toplam oynama süresi ve Steam Ladder'ın son yanıtı; her bakıştaki sıran (5.3.0) |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
 | `release_calendar.json` (5.1.9) | çıkış takviminin tarihleri, daha önce bildirilenler, sessize alınan oyunlar |
 | `free_live.json` (4.2.7) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |

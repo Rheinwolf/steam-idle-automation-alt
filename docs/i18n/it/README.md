@@ -466,6 +466,7 @@ steam-idle serve playtime
 | 5.2.7 | Telecomando dal telefono: tutto in una pagina chiara, con un solo codice QR | ✅ |
 | 5.2.8 | App Android: demo senza PC, pronta per Google Play | ✅ |
 | 5.2.9 | Assistente di configurazione: le impostazioni più importanti, passo dopo passo | ✅ |
+| 5.3.0 | Cacciatore di classifiche: ogni prossimo posto, anche molto sotto la top 100 | ✅ |
 
 ## Comunità
 

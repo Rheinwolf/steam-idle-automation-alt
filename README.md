@@ -476,6 +476,7 @@ steam-idle serve playtime
 | 5.2.7 | Phone remote: everything on one clear page, with one QR code | ✅ |
 | 5.2.8 | Android app: demo without a PC, ready for Google Play | ✅ |
 | 5.2.9 | Setup assistant: step by step through the most important settings | ✅ |
+| 5.3.0 | Rank hunter: every next place, also far below the top 100 | ✅ |
 
 ## For developers
 
