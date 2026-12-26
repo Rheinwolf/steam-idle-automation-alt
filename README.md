@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.3.1 | Phone app: long values no longer squash the text | ✅ |
 | 5.3.2 | Phone list: how old is Android's security update? | ✅ |
 | 5.3.3 | Messenger: the same settings on all devices | ✅ |
+| 5.3.6 | The settings of the program on the phone | ✅ |
 
 ## For developers
 

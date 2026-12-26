@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.3.6] – 2026-12-27
+
+### Neu – Die Einstellungen des Programms auf dem Handy
+- **Fast jeder Schalter, jede Zahl und jede Auswahl des PC-Programms ist jetzt auf dem Handy:** unter *Einstellungen → Einstellungen des Programms*, mit denselben Seiten wie im Fenster. Was du änderst, gilt am PC sofort, zu Hause und unterwegs.
+- **Suchen statt scrollen:** Eine Suche geht durch alle Seiten. Jede Einstellung sagt, was sie tut und was empfohlen ist, und ein Tipp holt die Empfehlung zurück.
+- **Du bestimmst, wer darf:** Handys mit „Nur lesen“ schauen nur zu. *Handys mit „Steuern“ dürfen die Einstellungen des Programms ändern* lässt sich ausschalten. Seiten zu Zugriff, Anmeldungen und anderen Diensten brauchen immer ein Admin-Handy.
+- **Noch nur am PC:** Tabellen, Anmeldungen, Knöpfe, das Design und ein paar Dinge, mit denen du dich aussperren könntest. Passwörter und Schlüssel reisen nie mit, das Handy sieht nur, ob einer hinterlegt ist. Der Rest folgt nach und nach.
+
 ## [5.3.3] – 2026-12-26
 
 ### Neu – Messenger: gleiche Einstellungen auf allen Geräten

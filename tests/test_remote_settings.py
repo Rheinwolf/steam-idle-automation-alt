@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import json
+import queue
 import sys
+import threading
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "src"), str(HERE.parent / "packaging")]
@@ -164,6 +167,37 @@ class DeskTest(unittest.TestCase):
             self.assertEqual([x for x in there if x.startswith("pcset_")], pcset_l10n.lines(lang), "run packaging/pcset_l10n.py")
             for key in ("rs_only_pc", "rs_invalid", "rs_log"):
                 self.assertIn("{name}", TEXTS[lang][key])
+
+
+class ServerModeTest(unittest.TestCase):
+    """The program without a window saves a change in its own thread, and the phone waits for that."""
+    def setUp(self) -> None:
+        from steam_idle import headless
+        self.engine = e = headless.Engine.__new__(headless.Engine)
+        e.settings, e.runners, e.events, e.boom, e.log = Settings(), {}, queue.Queue(), None, lambda *_a: None
+        e.t, e.options = mock.Mock(language="en"), mock.Mock(overrides={"max_parallel": 3})
+        self.disk = Settings()
+        for name, answer in (("load_settings", lambda: self.disk), ("save_settings", lambda s: setattr(self, "disk", s))):
+            patcher = mock.patch.object(headless.cfg, name, answer)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        patcher = mock.patch.object(e, "reload_settings")
+        self.again = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_the_change_counts_when_the_phone_gets_its_answer(self) -> None:
+        worker = threading.Thread(target=lambda: self.engine.events.get(timeout=5)())
+        worker.start()
+        page = self.engine.remote_settings("en").change({"key": "max_parallel", "value": 7}, ADMIN)
+        worker.join()
+        self.assertTrue(page["ok"], page)
+        self.assertEqual((self.disk.max_parallel, self.engine.settings.max_parallel), (7, 7))
+        self.assertEqual(self.engine.options.overrides, {})     # beats what this run was started with
+        self.again.assert_called_once()
+
+    def test_a_busy_program_says_so(self) -> None:
+        with self.assertRaises(TimeoutError):
+            self.engine.remote_set("max_parallel", 7, patience=0.05)
 
 
 class LineTest(unittest.TestCase):
