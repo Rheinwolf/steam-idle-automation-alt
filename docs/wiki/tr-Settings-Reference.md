@@ -613,9 +613,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `chat_keep_days` | 0 | Bu cihazdaki mesajları silme süresi (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Teslim edilmeyen mesajlar bekler (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Yeni mektup anahtarı (`1`, `7`, `30`) |
-| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | Tüm cihazlarda aynı ayarlar: Bu cihazın diğerleriyle paylaştıkları (`note` = Yeni mesaj bildirimi, `receipts` = Okuduklarımı diğerlerine göster, `secret` = Yeni mesajları ört (çok gizli), `burn` = Yeni mesajlar okunduktan sonra kendini imha eder, `keep` = Bu cihazdaki mesajları silme süresi, `keys` = Yeni mektup anahtarı, `groups` = Grupları her cihazdan değiştir) |
+| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | Tüm cihazlarda aynı ayarlar: Mesajlaşmadan paylaşılanlar (`note` = Yeni mesaj bildirimi, `receipts` = Okuduklarımı diğerlerine göster, `secret` = Yeni mesajları ört (çok gizli), `burn` = Yeni mesajlar okunduktan sonra kendini imha eder, `keep` = Bu cihazdaki mesajları silme süresi, `keys` = Yeni mektup anahtarı, `groups` = Grupları her cihazdan değiştir) |
+| `chat_sync_more` (5.3.5) | `news_others, news_tests, net_ask, update_told, update_back` | Tüm cihazlarda aynı ayarlar: Diğer ayarlardan paylaşılanlar (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
 | `ping_keep` (4.7.2) | on | Ping geçmişini sakla |
 | `ping_keep_days` | 365 | Ping'leri sakla (gün). 0 = süresiz. En fazla en yeni 4.000 ölçüm saklanır. |
+| `nb_way` (5.3.4) | `calm` | İleti ne zaman gelsin? `calm` = Birleşik, yeni bir şey gelmeyince (önerilir), `every` = Birleşik, sabit aralıklarla, `daily` = Birleşik, günde bir kez, `each` = Hemen, her biri ayrı (çok sayıda ileti) |
+| `nb_kinds` | `free, game` | Neler birleştirilir: `free` = Yeni ücretsiz paketler eklendi, `game` = Bir oyun hedefine ulaştı, `other` = Diğer her şey (Steam etkinlikleri, fiyatlar, internet kesintisi…) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Yeni bir şey gelmeyen süre (dakika) / Ama en fazla bekle (dakika) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Aralık (dakika) / Saat kaçta (0–23) |
+| `nb_names` | 5 | Adı yazılacak paket veya oyun sayısı (0 = yalnızca sayı) |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
 | `push_topic` | – | Özel kanal (parola gibi gizli tutun) |

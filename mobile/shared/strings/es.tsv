@@ -99,6 +99,29 @@ n_stopped	%1$s detenido con trabajo pendiente
 n_standby	%1$s espera juegos nuevos
 n_game_finished	%1$s alcanzó su objetivo
 n_free_claimed	%1$d paquetes gratis nuevos añadidos
+n_free_many	%1$d paquetes gratuitos nuevos 💸
+n_games_many	%1$d juegos han alcanzado su meta 🎮
+nt_direct	Directo de tu PC a esta app, no necesitas otra.
+nt_what	¿De qué quieres enterarte?
+nt_free	Nuevos paquetes gratis
+nt_game	Un juego ha alcanzado su objetivo
+nt_done	Todo terminado, no queda nada por hacer
+nt_stopped	Detenido aunque aún queda algo
+nt_standby	Esperando juegos nuevos
+nt_started	Se ha iniciado algo
+nt_news	Otras novedades del PC: eventos de Steam, precios, cortes de Internet…
+nt_when_hint	Para nuevos paquetes gratis y juegos terminados. Agrupado significa un solo mensaje, por ejemplo «29 nuevos paquetes gratis 💸». Vale para todos los móviles de este PC; lo demás llega al momento.
+nt_other_android	En Android no lo necesitas: esta app avisa de todo por sí misma. ntfy es solo para quien quiera los mensajes sin esta app.
+nt_other_ios	En el iPhone solo hace falta si los mensajes deben llegar al momento: iOS deja que esta app mire solo de vez en cuando.
+nt_when	¿Cuándo debe llegar el mensaje?
+nt_way_calm	Agrupado, en cuanto no llegue nada nuevo (recomendado)
+nt_way_every	Agrupado, a intervalos fijos
+nt_way_daily	Agrupado, una vez al día
+nt_way_each	Al momento, cada uno por separado (muchos mensajes)
+nt_quiet	Sin novedades durante (minutos)
+nt_max	Pero esperar como máximo (minutos)
+nt_every	Intervalo (minutos)
+nt_hour	A qué hora (0–23)
 err_cert	El certificado del PC no coincide con el código QR. Vuelve a escanear el código QR actual del PC.
 conn_cert	El PC muestra un certificado nuevo que este teléfono no puede verificar. Vuelve a vincular el PC (Añadir PC).
 fp_title	Comparar la huella
@@ -178,7 +201,6 @@ ios_log_lines	Líneas del registro
 ios_log_size	Tamaño del texto del registro
 ios_confirm_stop	Preguntar antes de detener
 ios_reset_design	Restablecer el diseño recomendado
-ios_notify_kinds	De qué avisar
 ios_preview	Vista previa
 ios_done	Listo
 ios_app_name	SIA: Remote Control
@@ -792,15 +814,19 @@ chat_burn	Los mensajes nuevos se autodestruyen al leerlos
 chat_key_days	Nueva clave de cartas tras
 chat_keep_days	Eliminar mensajes de este dispositivo tras
 ch_sync	Mismos ajustes en todos los dispositivos
-ch_sync_hint	Si cambias aquí un ajuste de la mensajería, también cambia en los demás. Cada dispositivo te pregunta una vez si puede participar. Al principio valen los ajustes del dispositivo donde lo activas. Requiere la versión 5.3.3 en todos.
-ch_sync_ask	«%1$s» quiere que la mensajería tenga los mismos ajustes en todos los dispositivos. ¿Participar con este dispositivo? Los ajustes de aquí pueden cambiar.
+ch_sync_hint	Si cambias aquí un ajuste, también cambia en los demás: en la mensajería y en todo lo que elijas abajo. El diseño, los colores, los inicios de sesión y las carpetas siempre se quedan en cada dispositivo. Cada dispositivo te pregunta una vez si puede participar. Al principio valen los ajustes del dispositivo donde lo activas. Requiere la versión 5.3.5 en todos.
+ch_sync_ask	«%1$s» quiere los mismos ajustes en todos los dispositivos. ¿Participar con este dispositivo? Los ajustes de aquí pueden cambiar, el diseño no.
 ch_sync_yes	Participar
 ch_sync_no	No, gracias
 ch_sync_in	Participa
 ch_sync_wait	Espera tu confirmación en ese dispositivo
 ch_sync_out	No participa
 ch_sync_invite	Preguntar
-chat_sync_what	Lo que este dispositivo comparte con los demás
+chat_sync_what	Compartido de la mensajería
+chat_sync_more	Compartido de los demás ajustes
+ch_sync_more	Además de la mensajería, ahora los demás ajustes también pueden ser iguales en todas partes, por ejemplo los del registro de cambios y las actualizaciones. Si otro dispositivo ya los comparte, aquí valen los suyos.
+ch_sync_more_yes	Incluir los demás ajustes
+ch_sync_need	Esto funciona a través de la mensajería. Abre un PC que tenga la mensajería activada.
 ch_sync_groups	Cambiar los grupos desde cualquier dispositivo
 ch_sync_sent	El cambio va a «%1$s», donde se creó el grupo, y se aplica en cuanto ese dispositivo lo recibe.
 ch_safe_6	Con los mismos ajustes en todos, los dispositivos que participan se comunican sus ajustes, sellados como cualquier mensaje. Ninguno participa sin un sí en el propio dispositivo. Quien participa también puede cambiar ajustes de los demás, por ejemplo cuándo se borran los mensajes antiguos.

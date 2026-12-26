@@ -37,10 +37,10 @@ data class Letter(val chat: String, val title: String, val text: String) {
     }
 }
 
-/** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? */
+/** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? [changed]: another device has set something here. */
 class News(
     private val store: Store, private val connected: (Pc) -> Boolean = { true }, private val ring: (pc: Pc, letter: Letter) -> Unit = { _, _ -> },
-    private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit,
+    private val changed: () -> Unit = {}, private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit,
 ) {
 
     fun api(pc: Pc) = Api(pc) { work -> store.update(pc.id, work) }
@@ -58,7 +58,7 @@ class News(
         try {
             val page = api.events(seen.lastSeq, wait)
             // First contact, or the PC program was restarted (lower number): remember, don't report old news.
-            if (seen.lastSeq >= 0 && page.seq >= seen.lastSeq) for (e in page.events) if (e.seq > seen.lastSeq) wording(e, prefs)?.let { show(pc, e.seq, it, false) }
+            if (seen.lastSeq >= 0 && page.seq >= seen.lastSeq) for (e in page.events.filter { it.seq > seen.lastSeq }.let { if (page.single) it else together(it) }) wording(e, prefs)?.let { show(pc, e.seq, it, false) }
             if (seen.lastSeq < 0 || page.seq < seen.lastSeq || page.events.any { it.kind == "chat" && it.seq > seen.lastSeq }) unread += pc.id
             mind(pc, seen.copy(lastSeq = page.seq), true)
             if (pc.own) letters(pc, prefs, api)
@@ -83,9 +83,11 @@ class News(
                 val asked = chat.now.asking
                 val news = chat.sync(api.post)
                 unread -= pc.id
-                val note = (withContext(Dispatchers.IO) { store.follow(pc.id) } ?: prefs).chatNote // another device may have changed it just now
+                val new = withContext(Dispatchers.IO) { store.follow(pc.id) }
+                val note = (new ?: prefs).chatNote // another device may have changed it just now
                 Letter.of(chat.now, news.filter { looking != "${pc.id}|${it.chat}" }, note).forEach { ring(pc, it) }
                 if (note != "off") (chat.now.asking - asked.toSet()).firstOrNull()?.let { ring(pc, Letter("", t("ch_title"), if (note == "some") t("ch_note_one") else t("ch_sync_ask", chat.now.title(it)))) }
+                if (new != null) { if (new.road != prefs.road) Api.forgetWays(); changed() } // last, for it may end this very line
             }
         } catch (_: Refused) {
             unread -= pc.id // an older PC program, or the messenger is switched off there
@@ -135,14 +137,27 @@ class News(
             return if (minutes < pc.offlineMinutes) seen to null else seen.copy(alerted = true) to t("n_offline", minutes)
         }
 
+        /** What was fetched at once is told at once: one event for all free packages and one for all finished games, in the place of the last. */
+        fun together(all: List<RemoteEvent>): List<RemoteEvent> = all.mapNotNull { e ->
+            val same = if (e.kind in setOf("free_claimed", "game_finished")) all.filter { it.kind == e.kind } else listOf(e)
+            when {
+                same.size == 1 -> e
+                e !== same.last() -> null
+                else -> e.copy(count = same.sumOf { it.count.coerceAtLeast(1) }, names = same.flatMap { it.names.ifEmpty { listOf(it.name).filter(String::isNotEmpty) } }.distinct().take(NAMES))
+            }
+        }
+        private const val NAMES = 10
+
+        private fun named(text: String, e: RemoteEvent) = if (e.names.isEmpty()) text else "$text\n${e.names.joinToString(", ")}${if (e.count > e.names.size) " …" else ""}"
+
         /** The text for one event, or null when the user does not want to hear of it. */
         fun wording(e: RemoteEvent, p: Prefs = Prefs()): String? {
             val k = e.kind
             val module = when (k.substringBefore('_')) { "achievements" -> t("sec_achievements"); "free" -> t("sec_free"); else -> t("sec_playtime") }
             return when {
-                k == "notice" -> e.text.ifEmpty { null } // worded by the PC program
-                k == "game_finished" -> if (p.notifyGameFinished) t("n_game_finished", e.name.ifEmpty { "${e.appid}" }) else null
-                k == "free_claimed" -> if (p.notifyFreeClaimed) t("n_free_claimed", e.count) else null
+                k == "notice" -> if (p.notifyNews || e.test) e.text.ifEmpty { null } else null // worded by the PC program
+                k == "game_finished" -> if (!p.notifyGameFinished) null else if (e.count > 1) named(t("n_games_many", e.count), e) else t("n_game_finished", e.name.ifEmpty { "${e.appid}" })
+                k == "free_claimed" -> if (p.notifyFreeClaimed) named(t(if (e.count > 1) "n_free_many" else "n_free_claimed", e.count), e) else null
                 k.endsWith("_finished") -> if (p.notifyModuleFinished) t("n_finished", module) else null
                 k.endsWith("_stopped") -> if (p.notifyStopped) t("n_stopped", module) else null
                 k.endsWith("_standby") -> if (p.notifyStandby) t("n_standby", module) else null

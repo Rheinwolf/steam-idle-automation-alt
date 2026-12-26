@@ -16,6 +16,21 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Você decide quem pode:** celulares somente leitura apenas olham. *Celulares com “Controlar” podem mudar as configurações do programa* pode ser desligado. As páginas de acesso, logins e outros serviços sempre precisam de um celular admin.
 - **Ainda só no PC:** tabelas, logins, botões, o visual e algumas coisas que poderiam trancar você do lado de fora. Senhas e chaves nunca viajam, o celular só vê se há uma guardada. O resto vem aos poucos.
 
+## [5.3.5] – 2026-12-27
+
+### Novo – As mesmas configurações em todos os aparelhos, não só no mensageiro
+- **Uma mudança, e vale em todo lugar:** “Mesmas configurações em todos os aparelhos” agora tem página própria nas configurações do PC e dos celulares. Além do mensageiro, inclui sobre o que você é notificado, o registro, o ping, o histórico de mudanças, as atualizações, o caminho até o PC e mais. O PC participa com as configurações que tem em comum com os celulares.
+- **O que fica em cada aparelho:** aparência, cores, tamanho do texto, logins, chaves e pastas nunca são compartilhados. Em “Compartilhado das outras configurações” cada aparelho também pode deixar assuntos inteiros de fora.
+- **Já estava ativado?** Então cada aparelho pergunta mais uma vez se as outras configurações também podem participar. Até o seu sim, só o mensageiro é compartilhado. Todos os aparelhos precisam desta versão.
+
+## [5.3.4] – 2026-12-27
+
+### Novo – Notificações: uma mensagem em vez de 29 e configurações mais arrumadas
+- **Uma mensagem em vez de 29:** novos pacotes grátis e jogos concluídos são reunidos e chegam juntos, por exemplo “29 novos pacotes grátis 💸”, com os primeiros nomes embaixo. Os pacotes que o programa adiciona sozinho assim que aparecem agora também são contados.
+- **Primeiro o quê, depois quando:** a página de notificações do app do celular agora pergunta nesta ordem sobre o que você quer ser avisado e quando: assim que tudo estiver calmo, em intervalos fixos, uma vez por dia ou na hora. O “quando” vale para todos os celulares deste PC e pode ser mudado no celular e no PC.
+- **Para amigos do spam:** uma mensagem por pacote continua existindo, como “Na hora, um por um (muitas mensagens)”. Só não é mais o padrão.
+- **O ntfy foi para o fundo:** o app extra está recolhido e mais bem explicado. No Android ninguém precisa dele, o app do celular avisa sozinho. Ele só ajuda no iPhone, se as mensagens tiverem de chegar na hora.
+
 ## [5.3.3] – 2026-12-26
 
 ### Novo – Mensageiro: as mesmas configurações em todos os aparelhos

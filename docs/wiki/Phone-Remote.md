@@ -212,6 +212,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Groups too:** you can rename a group and change who is in it from every device that takes part, not only from the one that made it.
 - **You decide what is shared:** under “What this device shares with the others” every device can keep single settings to itself, or leave again at any time. The settings travel sealed like every message. All devices need this version.
 
+**The same settings on all devices, not only in the messenger (5.3.5)**
+
+- **One change, and it applies everywhere:** “Same settings on all devices” now has its own page in the settings of the PC and the phones. Besides the messenger it covers what you are notified about, the log, the ping, the change log, updates, the way to the PC and more. The PC joins in with the settings that it has in common with the phones.
+- **What stays with each device:** design, colours, text sizes, sign-ins, keys and folders are never shared. Under “Shared from the other settings” every device can also leave out whole topics.
+- **Already switched on?** Then every device asks once more whether the other settings may join in. Until you say yes, only the messenger is shared. All devices need this version.
+
 ## iPhone app with Liquid Glass (3.8.5)
 
 - Since 3.8.5 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.
@@ -237,6 +243,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **iPhone: prepared, not finished:** Real push needs a paid Apple developer account and a key in your own Cloudflare mailbox. Until then iOS decides when the app may look, so a message can be late.
 - **Test button:** On the PC and in the phone app. The app ntfy stays as another way, but is no longer needed.
 - **If you use the mailbox:** Set it up once more on the PC, then messages arrive at once on the road too. The phones stay paired.
+
+**Notifications: one message instead of 29, and tidier settings (5.3.4)**
+
+- **One message instead of 29:** new free packages and finished games are collected and arrive together, such as “29 new free packages are here 💸”, with the first names below. Packages that the program adds by itself as soon as they appear are now counted too.
+- **First what, then when:** the notification page of the phone app now asks in this order what you want to hear about and when: as soon as things are quiet, at a fixed interval, once a day or at once. The “when” counts for all phones of this PC and can be changed on the phone and on the PC.
+- **For friends of spam:** every package as a message of its own is still there, as “At once, every single one (many messages)”. It is just no longer the default.
+- **ntfy moved to the back:** the extra app is folded away and explained better. On Android nobody needs it, the phone app reports by itself. It only helps on the iPhone if messages have to arrive at once.
 
 ## Push to the phone (4.3.1)
 

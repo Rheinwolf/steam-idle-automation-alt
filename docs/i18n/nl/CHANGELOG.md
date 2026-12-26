@@ -16,6 +16,21 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Jij bepaalt wie mag:** telefoons die alleen mogen lezen, kijken alleen mee. *Telefoons met "Bedienen" mogen de instellingen van het programma wijzigen* kan uit. Pagina’s over toegang, aanmeldingen en andere diensten vereisen altijd een beheerderstelefoon.
 - **Nog alleen op de pc:** tabellen, aanmeldingen, knoppen, het uiterlijk en een paar dingen waarmee je jezelf zou kunnen buitensluiten. Wachtwoorden en sleutels reizen nooit mee, de telefoon ziet alleen of er een is opgeslagen. De rest volgt stap voor stap.
 
+## [5.3.5] – 2026-12-27
+
+### Nieuw – Dezelfde instellingen op alle apparaten, niet alleen in de messenger
+- **Eén wijziging, en die geldt overal:** “Dezelfde instellingen op alle apparaten” heeft nu een eigen pagina in de instellingen van de pc en de telefoons. Naast de messenger horen daarbij waarover je meldingen krijgt, het logboek, de ping, de wijzigingen per versie, updates, de weg naar de pc en meer. De pc doet mee met de instellingen die hij met de telefoons gemeen heeft.
+- **Wat bij elk apparaat blijft:** uiterlijk, kleuren, tekstgrootte, aanmeldingen, sleutels en mappen worden nooit gedeeld. Onder “Gedeeld uit de overige instellingen” kan elk apparaat ook hele onderwerpen weglaten.
+- **Al ingeschakeld?** Dan vraagt elk apparaat nog één keer of ook de andere instellingen mogen meedoen. Tot jouw ja wordt alleen de messenger gedeeld. Alle apparaten hebben deze versie nodig.
+
+## [5.3.4] – 2026-12-27
+
+### Nieuw – Meldingen: één bericht in plaats van 29, en opgeruimde instellingen
+- **Eén bericht in plaats van 29:** nieuwe gratis pakketten en voltooide spellen worden verzameld en komen samen, bijvoorbeeld “29 nieuwe gratis pakketten 💸”, met daaronder de eerste namen. Pakketten die het programma vanzelf toevoegt zodra ze verschijnen, tellen nu ook mee.
+- **Eerst wat, dan wanneer:** de meldingenpagina van de telefoonapp vraagt nu in deze volgorde waarover je iets wilt horen en wanneer: zodra het rustig is, met een vaste tussentijd, één keer per dag of meteen. Het “wanneer” geldt voor alle telefoons van deze pc en is op de telefoon en op de pc te wijzigen.
+- **Voor vrienden van spam:** elk pakket als eigen bericht bestaat nog steeds, als “Meteen, elk apart (veel meldingen)”. Het is alleen niet meer de standaard.
+- **ntfy staat nu achteraan:** de extra app is ingeklapt en beter uitgelegd. Op Android heeft niemand hem nodig, de telefoonapp meldt zich zelf. Hij helpt alleen op de iPhone, als berichten meteen moeten komen.
+
 ## [5.3.3] – 2026-12-26
 
 ### Nieuw – Messenger: dezelfde instellingen op alle apparaten

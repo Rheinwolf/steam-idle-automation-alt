@@ -613,9 +613,15 @@
 | `chat_keep_days` | 0 | この端末のメッセージを削除するまでの期間 (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | 未配達メッセージの保管期間 (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | 手紙の鍵を取り替える間隔 (`1`, `7`, `30`) |
-| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | すべての端末で同じ設定にする: この端末がほかの端末と共有するもの (`note` = 新着メッセージの通知, `receipts` = 既読を相手に知らせる, `secret` = 新しいメッセージを隠す（極秘）, `burn` = 新しいメッセージは読んだ後に消滅, `keep` = この端末のメッセージを削除するまでの期間, `keys` = 手紙の鍵を取り替える間隔, `groups` = どの端末からでもグループを変更する) |
+| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | すべての端末で同じ設定にする: メッセンジャーから共有する設定 (`note` = 新着メッセージの通知, `receipts` = 既読を相手に知らせる, `secret` = 新しいメッセージを隠す（極秘）, `burn` = 新しいメッセージは読んだ後に消滅, `keep` = この端末のメッセージを削除するまでの期間, `keys` = 手紙の鍵を取り替える間隔, `groups` = どの端末からでもグループを変更する) |
+| `chat_sync_more` (5.3.5) | `news_others, news_tests, net_ask, update_told, update_back` | すべての端末で同じ設定にする: その他の設定から共有するもの (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
 | `ping_keep` (4.7.2) | on | Ping の履歴を保存する |
 | `ping_keep_days` | 365 | Ping の保存期間（日）. 0 = 無期限。保存されるのは最新の 4,000 件までです。 |
+| `nb_way` (5.3.4) | `calm` | 通知はいつ届ける？ `calm` = まとめて、新しいものが来なくなったら（推奨）, `every` = まとめて、一定の間隔で, `daily` = まとめて、1 日 1 回, `each` = すぐに、1件ずつ（通知が多くなります） |
+| `nb_kinds` | `free, game` | まとめる内容: `free` = 新しい無料パッケージを追加, `game` = ゲームが目標に到達, `other` = その他すべて（Steam イベント、価格、ネット障害など） |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | 新着なしの時間（分） / ただし最長の待ち時間（分） |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | 間隔（分） / 時刻（0～23 時） |
+| `nb_names` | 5 | 名前を挙げるパッケージやゲームの数（0＝件数だけ） |
 | `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `notice` = Steam イベント（セール、ステッカー、日程）, `offline` = 警報：PC に到達できない, `started` = 何かが開始された |
 | `push_topic` | – | 専用チャンネル（パスワードと同じく秘密に） |

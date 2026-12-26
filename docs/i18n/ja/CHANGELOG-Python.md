@@ -10,6 +10,18 @@
 
 - **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
 
+## [5.3.5] – 2026-12-27
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +4 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`)
+
+## [5.3.4] – 2026-12-27
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +14 (`tests/test_note_bundle.py`)
+
 ## [5.3.3] – 2026-12-26
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

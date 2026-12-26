@@ -10,6 +10,18 @@
 
 - **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
 
+## [5.3.5] – 2026-12-27
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +4 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`)
+
+## [5.3.4] – 2026-12-27
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +14 (`tests/test_note_bundle.py`)
+
 ## [5.3.3] – 2026-12-26
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

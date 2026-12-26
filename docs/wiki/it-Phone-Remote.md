@@ -212,6 +212,12 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Anche i gruppi:** puoi rinominare un gruppo e cambiare chi ne fa parte da ogni dispositivo che partecipa, non solo da quello che l'ha creato.
 - **Decidi tu cosa condividere:** in «Cosa condivide questo dispositivo con gli altri» ogni dispositivo può tenere per sé singole impostazioni o uscire in qualsiasi momento. Le impostazioni viaggiano sigillate come ogni messaggio. Tutti i dispositivi hanno bisogno di questa versione.
 
+**Le stesse impostazioni su tutti i dispositivi, non solo nel messenger (5.3.5)**
+
+- **Una modifica, e vale ovunque:** «Stesse impostazioni su tutti i dispositivi» ha ora una pagina propria nelle impostazioni del PC e dei telefoni. Oltre al messenger comprende gli argomenti delle notifiche, il registro, il ping, le novità delle versioni, gli aggiornamenti, la strada verso il PC e altro. Il PC partecipa con le impostazioni che ha in comune con i telefoni.
+- **Cosa resta a ogni dispositivo:** aspetto, colori, dimensione del testo, accessi, chiavi e cartelle non vengono mai condivisi. In «Condiviso dalle altre impostazioni» ogni dispositivo può anche escludere interi argomenti.
+- **Era già attivo?** Allora ogni dispositivo chiede ancora una volta se possono partecipare anche le altre impostazioni. Fino al tuo sì viene condiviso solo il messenger. Tutti i dispositivi hanno bisogno di questa versione.
+
 ## App iPhone con Liquid Glass (3.8.5)
 
 - Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.
@@ -237,6 +243,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **iPhone: preparato, non ancora finito:** Il vero push richiede un account sviluppatore Apple a pagamento e una chiave nella tua casella Cloudflare. Fino ad allora è iOS a decidere quando l'app può controllare, quindi un messaggio può arrivare tardi.
 - **Pulsante di prova:** Sul PC e nell'app del telefono. L'app ntfy resta un'altra via, ma non serve più.
 - **Se usi la casella:** Configurala ancora una volta sul PC, poi i messaggi arrivano subito anche fuori casa. I telefoni restano associati.
+
+**Notifiche: un messaggio invece di 29 e impostazioni più ordinate (5.3.4)**
+
+- **Un messaggio invece di 29:** i nuovi pacchetti gratis e i giochi finiti vengono raccolti e arrivano insieme, per esempio «29 nuovi pacchetti gratis 💸», con i primi nomi sotto. Ora vengono contati anche i pacchetti che il programma aggiunge da solo appena compaiono.
+- **Prima che cosa, poi quando:** la pagina delle notifiche dell'app del telefono ora chiede in quest'ordine di che cosa vuoi essere avvisato e quando: appena c'è calma, a intervalli fissi, una volta al giorno o subito. Il «quando» vale per tutti i telefoni di questo PC e si cambia sul telefono e sul PC.
+- **Per gli amici dello spam:** un messaggio per ogni pacchetto esiste ancora, come «Subito, uno per uno (molti messaggi)». Solo che non è più il valore predefinito.
+- **ntfy passa in secondo piano:** l'app aggiuntiva è ripiegata e spiegata meglio. Su Android non serve a nessuno, l'app del telefono avvisa da sola. Aiuta solo su iPhone, se i messaggi devono arrivare subito.
 
 ## Push sul telefono (4.3.1)
 

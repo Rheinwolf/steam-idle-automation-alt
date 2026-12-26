@@ -613,9 +613,15 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `chat_keep_days` | 0 | Supprimer les messages de cet appareil après (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Les messages non distribués attendent (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Nouvelle clé de lettre après (`1`, `7`, `30`) |
-| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | Mêmes réglages sur tous les appareils: Ce que cet appareil partage avec les autres (`note` = Notification des nouveaux messages, `receipts` = Montrer aux autres ce que j'ai lu, `secret` = Masquer les nouveaux messages (top secret), `burn` = Les nouveaux messages s'autodétruisent après lecture, `keep` = Supprimer les messages de cet appareil après, `keys` = Nouvelle clé de lettre après, `groups` = Modifier les groupes depuis chaque appareil) |
+| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | Mêmes réglages sur tous les appareils: Partagé depuis la messagerie (`note` = Notification des nouveaux messages, `receipts` = Montrer aux autres ce que j'ai lu, `secret` = Masquer les nouveaux messages (top secret), `burn` = Les nouveaux messages s'autodétruisent après lecture, `keep` = Supprimer les messages de cet appareil après, `keys` = Nouvelle clé de lettre après, `groups` = Modifier les groupes depuis chaque appareil) |
+| `chat_sync_more` (5.3.5) | `news_others, news_tests, net_ask, update_told, update_back` | Mêmes réglages sur tous les appareils: Partagé depuis les autres réglages (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
 | `ping_keep` (4.7.2) | on | Garder un historique des pings |
 | `ping_keep_days` | 365 | Garder les pings (jours). 0 = pour toujours. Au plus, les 4 000 mesures les plus récentes sont gardées. |
+| `nb_way` (5.3.4) | `calm` | Quand le message doit-il arriver ? `calm` = Groupé, dès que plus rien n'arrive (recommandé), `every` = Groupé, à intervalle fixe, `daily` = Groupé, une fois par jour, `each` = Tout de suite, chacun séparément (beaucoup de messages) |
+| `nb_kinds` | `free, game` | Ce qui est regroupé: `free` = Nouveaux paquets gratuits ajoutés, `game` = Un jeu a atteint son objectif, `other` = Tout le reste (événements Steam, prix, panne d'Internet…) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Rien de nouveau depuis (minutes) / Mais attendre au plus (minutes) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervalle (minutes) / À quelle heure (0–23) |
+| `nb_names` | 5 | Nombre de paquets ou de jeux à nommer (0 = seulement le nombre) |
 | `push_enabled` (4.3.1) | désactivé | Envoyer des messages au téléphone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `notice` = Événements Steam (soldes, autocollants, dates), `offline` = Alarme : le PC n'est plus joignable, `started` = Quelque chose a démarré |
 | `push_topic` | – | Canal privé (à garder secret comme un mot de passe) |

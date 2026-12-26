@@ -212,6 +212,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **También los grupos:** puedes cambiar el nombre de un grupo y quién está en él desde cada dispositivo que participe, no solo desde el que lo creó.
 - **Tú decides qué se comparte:** en «Lo que este dispositivo comparte con los demás» cada dispositivo puede reservarse ajustes sueltos o dejar de participar cuando quieras. Los ajustes viajan sellados como cada mensaje. Todos los dispositivos necesitan esta versión.
 
+**Los mismos ajustes en todos los dispositivos, no solo en la mensajería (5.3.5)**
+
+- **Un cambio y vale en todas partes:** «Mismos ajustes en todos los dispositivos» tiene ahora su propia página en los ajustes del PC y de los móviles. Además de la mensajería incluye de qué recibes notificaciones, el registro, el ping, el historial de cambios, las actualizaciones, el camino al PC y más. El PC participa con los ajustes que tiene en común con los móviles.
+- **Lo que se queda en cada dispositivo:** el diseño, los colores, el tamaño del texto, los inicios de sesión, las claves y las carpetas nunca se comparten. En «Compartido de los demás ajustes» cada dispositivo también puede dejar fuera temas enteros.
+- **¿Ya estaba activado?** Entonces cada dispositivo pregunta una vez más si también pueden participar los demás ajustes. Hasta tu sí solo se comparte la mensajería. Todos los dispositivos necesitan esta versión.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.
@@ -237,6 +243,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **iPhone: preparado, aún no terminado:** El push de verdad necesita una cuenta de desarrollador de Apple de pago y una clave en tu propio buzón de Cloudflare. Hasta entonces iOS decide cuándo puede mirar la app, así que un aviso puede llegar tarde.
 - **Botón de prueba:** En el PC y en la app del móvil. La app ntfy queda como otra vía, pero ya no hace falta.
 - **Si usas el buzón:** Configúralo una vez más en el PC y los avisos llegarán al momento también fuera de casa. Los móviles siguen vinculados.
+
+**Notificaciones: un mensaje en lugar de 29 y ajustes más ordenados (5.3.4)**
+
+- **Un mensaje en lugar de 29:** los nuevos paquetes gratis y los juegos terminados se reúnen y llegan juntos, por ejemplo «29 nuevos paquetes gratis 💸», con los primeros nombres debajo. Los paquetes que el programa añade solo en cuanto aparecen ahora también se cuentan.
+- **Primero qué, luego cuándo:** la página de notificaciones de la app del móvil pregunta ahora en este orden de qué quieres enterarte y cuándo: en cuanto haya calma, a intervalos fijos, una vez al día o al momento. El «cuándo» vale para todos los móviles de este PC y se cambia en el móvil y en el PC.
+- **Para amigos del spam:** un mensaje por cada paquete sigue existiendo, como «Al momento, cada uno por separado (muchos mensajes)». Solo que ya no es lo predeterminado.
+- **ntfy pasa a segundo plano:** la app adicional está plegada y mejor explicada. En Android nadie la necesita, la app del móvil avisa por sí misma. Solo ayuda en el iPhone si los mensajes deben llegar al momento.
 
 ## Push al móvil (4.3.1)
 

@@ -613,9 +613,15 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `chat_keep_days` | 0 | Nachrichten auf diesem Gerät löschen nach (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Nicht abgeholte Nachrichten warten (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Neuer Briefschlüssel nach (`1`, `7`, `30`) |
-| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | Gleiche Einstellungen auf allen Geräten: Was dieses Gerät mit den anderen teilt (`note` = Meldung bei neuen Nachrichten, `receipts` = Den anderen zeigen, was ich gelesen habe, `secret` = Neue Nachrichten verdecken (streng geheim), `burn` = Neue Nachrichten zerstören sich nach dem Lesen, `keep` = Nachrichten auf diesem Gerät löschen nach, `keys` = Neuer Briefschlüssel nach, `groups` = Gruppen von jedem Gerät aus ändern) |
+| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | Gleiche Einstellungen auf allen Geräten: Aus dem Messenger geteilt (`note` = Meldung bei neuen Nachrichten, `receipts` = Den anderen zeigen, was ich gelesen habe, `secret` = Neue Nachrichten verdecken (streng geheim), `burn` = Neue Nachrichten zerstören sich nach dem Lesen, `keep` = Nachrichten auf diesem Gerät löschen nach, `keys` = Neuer Briefschlüssel nach, `groups` = Gruppen von jedem Gerät aus ändern) |
+| `chat_sync_more` (5.3.5) | `news_others, news_tests, net_ask, update_told, update_back` | Gleiche Einstellungen auf allen Geräten: Aus den übrigen Einstellungen geteilt (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
 | `ping_keep` (4.7.2) | on | Ping-Verlauf speichern |
 | `ping_keep_days` | 365 | Pings aufheben (Tage). 0 = für immer. Aufgehoben werden höchstens die neuesten 4.000 Messungen. |
+| `nb_way` (5.3.4) | `calm` | Wann soll die Meldung kommen? `calm` = Gebündelt, sobald nichts Neues mehr dazukommt (empfohlen), `every` = Gebündelt, in festem Abstand, `daily` = Gebündelt, einmal am Tag, `each` = Sofort, jedes einzeln (viele Meldungen) |
+| `nb_kinds` | `free, game` | Was gebündelt wird: `free` = Neue Gratis-Pakete hinzugefügt, `game` = Ein Spiel hat sein Ziel erreicht, `other` = Alles andere (Steam-Events, Preise, Internet-Ausfall …) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nichts Neues seit (Minuten) / Aber höchstens warten (Minuten) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Abstand (Minuten) / Um wie viel Uhr (0–23) |
+| `nb_names` | 5 | So viele Pakete oder Spiele beim Namen nennen (0 = nur die Anzahl) |
 | `push_enabled` (4.3.1) | aus | Meldungen aufs Handy schicken |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `notice` = Steam-Events (Sales, Sticker, Termine), `offline` = Alarm: Der PC ist nicht mehr erreichbar, `started` = Etwas wurde gestartet |
 | `push_topic` | – | Privater Kanal (geheim halten wie ein Passwort) |

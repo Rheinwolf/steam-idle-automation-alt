@@ -16,6 +16,21 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Kimin yapabileceğine siz karar verirsiniz:** salt okunur telefonlar yalnızca bakar. *“Kumanda” hakkı olan telefonlar programın ayarlarını değiştirebilir* kapatılabilir. Erişim, oturum açma ve diğer hizmetlerle ilgili sayfalar her zaman yönetici telefonu ister.
 - **Şimdilik yalnızca PC’de:** tablolar, oturum açma, düğmeler, görünüm ve sizi dışarıda bırakabilecek birkaç şey. Parolalar ve anahtarlar asla taşınmaz, telefon yalnızca birinin kayıtlı olup olmadığını görür. Kalanı adım adım gelecek.
 
+## [5.3.5] – 2026-12-27
+
+### Yeni – Yalnızca mesajlaşmada değil, tüm cihazlarda aynı ayarlar
+- **Bir kez değiştir, her yerde geçerli olsun:** “Tüm cihazlarda aynı ayarlar” artık bilgisayarın ve telefonların ayarlarında kendi sayfasına sahip. Mesajlaşmanın yanında hangi konularda bildirim alacağın, günlük, ping, değişiklik geçmişi, güncellemeler, bilgisayara giden yol ve daha fazlası da dahil. Bilgisayar, telefonlarla ortak olan ayarlarıyla katılır.
+- **Her cihazda kalanlar:** görünüm, renkler, yazı boyutu, oturumlar, anahtarlar ve klasörler hiçbir zaman paylaşılmaz. “Diğer ayarlardan paylaşılanlar” altında her cihaz bütün konuları da dışarıda bırakabilir.
+- **Zaten açık mıydı?** O zaman her cihaz diğer ayarların da katılıp katılamayacağını bir kez daha sorar. Sen evet diyene kadar yalnızca mesajlaşma paylaşılır. Bütün cihazlarda bu sürüm gerekir.
+
+## [5.3.4] – 2026-12-27
+
+### Yeni – Bildirimler: 29 yerine tek ileti ve daha derli toplu ayarlar
+- **29 yerine tek ileti:** yeni ücretsiz paketler ve biten oyunlar toplanır ve birlikte gelir; örneğin “29 yeni ücretsiz paket 💸”, altında da ilk adlar. Programın ortaya çıkar çıkmaz kendiliğinden eklediği paketler artık sayılıyor.
+- **Önce ne, sonra ne zaman:** telefon uygulamasının bildirim sayfası artık sırayla neyi duymak istediğini ve ne zaman istediğini sorar: ortalık sakinleşince, sabit aralıklarla, günde bir kez ya da hemen. “Ne zaman” bu PC’nin bütün telefonları için geçerlidir ve hem telefonda hem PC’de değiştirilebilir.
+- **Spam sevenler için:** her paket için ayrı ileti hâlâ var: “Hemen, her biri ayrı (çok sayıda ileti)”. Yalnızca artık varsayılan değil.
+- **ntfy arka plana geçti:** ek uygulama katlandı ve daha iyi açıklandı. Android’de kimsenin ona ihtiyacı yok, telefon uygulaması kendisi bildirir. Yalnızca iPhone’da, iletilerin hemen gelmesi gerekiyorsa işe yarar.
+
 ## [5.3.3] – 2026-12-26
 
 ### Yeni – Mesajlaşma: tüm cihazlarda aynı ayarlar

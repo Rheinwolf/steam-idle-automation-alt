@@ -839,6 +839,8 @@ class Settings:
     chat_key_days: int = 7                # a new letter key every 1, 7 or 30 days
     # v5.3.3 what this PC has in common with the other devices, once the user has switched that on (see chat_sync.py)
     chat_sync_what: list[str] = field(default_factory=lambda: ["note", "receipts", "secret", "burn", "keep", "keys", "groups"])
+    # v5.3.5 … and beyond the messenger: change log, public address, updates
+    chat_sync_more: list[str] = field(default_factory=lambda: ["news_others", "news_tests", "net_ask", "update_told", "update_back"])
     ai_enabled: bool = False              # AI assistants (MCP) may read status/lists on http://127.0.0.1:ai_port/mcp
     ai_control: bool = False              # … and may start/stop modes (off = read-only)
     ai_port: int = 8766
@@ -1182,6 +1184,14 @@ class Settings:
     cal_week: str = "auto"                 # auto | monday | sunday
     cal_desktop: bool = True               # message on the PC
     cal_phone: bool = True                 # message on the phone
+    # v5.3.4 one message in the phone app instead of many (see note_bundle.py)
+    nb_kinds: list[str] = field(default_factory=lambda: ["free", "game"])      # + other (events, prices, internet …)
+    nb_way: str = "calm"                   # calm = once nothing new comes | every = every … minutes | daily = once a day | each = every single one at once
+    nb_quiet_minutes: int = 5              # calm: nothing new for so long, 1-120
+    nb_max_minutes: int = 60               # calm: never wait longer than this, 1-1440
+    nb_every_minutes: int = 60             # every: 5-1440
+    nb_hour: int = 18                      # daily: at this hour, 0-23
+    nb_names: int = 5                      # name so many packages or games, 0-30
     # v4.3.1 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
     push_enabled: bool = False             # off: nothing goes to the ntfy server
     push_server: str = "https://ntfy.sh"   # or an ntfy server of your own

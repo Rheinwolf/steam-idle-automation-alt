@@ -212,6 +212,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Ook groepen:** je kunt een groep hernoemen en veranderen wie erin zit vanaf elk apparaat dat meedoet, niet alleen vanaf het apparaat dat de groep heeft gemaakt.
 - **Jij bepaalt wat wordt gedeeld:** onder “Wat dit apparaat met de andere deelt” kan elk apparaat losse instellingen voor zichzelf houden of op elk moment weer stoppen. De instellingen reizen verzegeld zoals elk bericht. Alle apparaten hebben deze versie nodig.
 
+**Dezelfde instellingen op alle apparaten, niet alleen in de messenger (5.3.5)**
+
+- **Eén wijziging, en die geldt overal:** “Dezelfde instellingen op alle apparaten” heeft nu een eigen pagina in de instellingen van de pc en de telefoons. Naast de messenger horen daarbij waarover je meldingen krijgt, het logboek, de ping, de wijzigingen per versie, updates, de weg naar de pc en meer. De pc doet mee met de instellingen die hij met de telefoons gemeen heeft.
+- **Wat bij elk apparaat blijft:** uiterlijk, kleuren, tekstgrootte, aanmeldingen, sleutels en mappen worden nooit gedeeld. Onder “Gedeeld uit de overige instellingen” kan elk apparaat ook hele onderwerpen weglaten.
+- **Al ingeschakeld?** Dan vraagt elk apparaat nog één keer of ook de andere instellingen mogen meedoen. Tot jouw ja wordt alleen de messenger gedeeld. Alle apparaten hebben deze versie nodig.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.
@@ -237,6 +243,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **iPhone: voorbereid, nog niet klaar:** Echte push vraagt een betaald Apple-ontwikkelaarsaccount en een sleutel in je eigen Cloudflare-postbus. Tot die tijd bepaalt iOS wanneer de app mag kijken, dus een melding kan later komen.
 - **Testknop:** Op de pc en in de telefoonapp. De app ntfy blijft als andere weg, maar is niet meer nodig.
 - **Als je de postbus gebruikt:** Stel hem op de pc nog één keer in, dan komen meldingen ook onderweg meteen aan. De telefoons blijven gekoppeld.
+
+**Meldingen: één bericht in plaats van 29, en opgeruimde instellingen (5.3.4)**
+
+- **Eén bericht in plaats van 29:** nieuwe gratis pakketten en voltooide spellen worden verzameld en komen samen, bijvoorbeeld “29 nieuwe gratis pakketten 💸”, met daaronder de eerste namen. Pakketten die het programma vanzelf toevoegt zodra ze verschijnen, tellen nu ook mee.
+- **Eerst wat, dan wanneer:** de meldingenpagina van de telefoonapp vraagt nu in deze volgorde waarover je iets wilt horen en wanneer: zodra het rustig is, met een vaste tussentijd, één keer per dag of meteen. Het “wanneer” geldt voor alle telefoons van deze pc en is op de telefoon en op de pc te wijzigen.
+- **Voor vrienden van spam:** elk pakket als eigen bericht bestaat nog steeds, als “Meteen, elk apart (veel meldingen)”. Het is alleen niet meer de standaard.
+- **ntfy staat nu achteraan:** de extra app is ingeklapt en beter uitgelegd. Op Android heeft niemand hem nodig, de telefoonapp meldt zich zelf. Hij helpt alleen op de iPhone, als berichten meteen moeten komen.
 
 ## Push naar de telefoon (4.3.1)
 

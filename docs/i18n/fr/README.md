@@ -470,6 +470,8 @@ steam-idle serve playtime
 | 5.3.1 | App mobile : les valeurs longues n'écrasent plus le texte | ✅ |
 | 5.3.2 | Liste des téléphones : de quand date la mise à jour de sécurité Android ? | ✅ |
 | 5.3.3 | Messagerie : les mêmes réglages sur tous les appareils | ✅ |
+| 5.3.4 | Notifications : un message au lieu de 29, et des réglages mieux rangés | ✅ |
+| 5.3.5 | Les mêmes réglages sur tous les appareils, pas seulement dans la messagerie | ✅ |
 | 5.3.6 | Les réglages du programme sur le téléphone | ✅ |
 
 ## Communauté

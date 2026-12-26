@@ -316,11 +316,13 @@ The PC compares its status every 5 seconds and records what changed (ring buffer
 | `playtime_finished` / `achievements_finished` / `free_finished` | – (nothing left to do) |
 | `playtime_stopped` / `achievements_stopped` / `free_stopped` | – (stopped with work left) |
 | `playtime_standby` / `achievements_standby` | – (waiting for new games) |
-| `game_finished` | `appid`, `name`, `mode` |
-| `free_claimed` | `count` (new), `total` (this run) |
-| `notice` (4.0.5) | `title`, `text`: a ready-made message in the language of the PC program (Steam events) |
+| `game_finished` | `appid`, `name`, `mode`; several in one (5.3.4): also `count` and `names`, `name` is then "A, B …" |
+| `free_claimed` | `count` (new), `total` (this run), `names` (5.3.4, the first ones) |
+| `notice` (4.0.5) | `title`, `text`: a ready-made message in the language of the PC program (Steam events); `test` (5.3.4) = asked for by the user, show it whatever is switched off |
 
 This feed is what a native app turns into notifications.
+
+**One by one or combined (5.3.4, capability `action:notify_when`):** the PC holds free packages and finished games back and hands them over as one event. `GET push` answers `"when": {"way", "kinds", "quiet_minutes", "max_minutes", "every_minutes", "hour", "names"}`, the action `notify_when` takes any of these fields. `way` is `calm` (nothing new for `quiet_minutes`, at the latest after `max_minutes`), `every`, `daily` or `each`. It counts for all phones. With `each` the answer of `events` holds `"single": true`: then the phone shows every event on its own; otherwise it may combine what it fetches at once.
 
 **`wait` (4.7.5, capability `events_wait`):** with `wait=S` (at most 300 seconds) the PC answers as soon as its `seq` differs from `N`, or after `S` seconds with an empty list. The answer then also holds `"wait"`: the seconds that counted, or `0` if the PC did not wait, because 16 requests are waiting already. After a `0` pause as with an older PC; otherwise ask again at once. Use it only on the direct way. The mailbox gives up on an answer after some seconds; on the road listen on `GET /phone` instead.
 
@@ -529,9 +531,9 @@ letter can be waiting for them. Exact bytes: `src/steam_idle/chat_letters.py` an
 `read` and `del` with `ids`; `group` with `name`, members `m` and number `rev` (only from the founder); `leave`; `sync` and `gset` see below. `c` names the chat: empty for
 two, `g:` and 16 hex digits for a group. A group letter is sealed once for every member.
 
-### The same settings everywhere (5.3.3)
+### The same settings everywhere (5.3.3, beyond the messenger 5.3.5)
 
-Devices that agree to it form a circle and keep the settings of their messengers in step. The PC is one of them, not the master; every
+Devices that agree to it form a circle and keep their settings in step. The PC is one of them, not the master; every
 letter is sealed like a message. Two more kinds of content, both with the time `t`:
 
 | `k` | Fields | Meaning |
@@ -541,8 +543,19 @@ letter is sealed like a message. Two more kinds of content, both with the time `
 | `gset` | `c`, `name`, `ids` | asks the founder of the group `c` to change it |
 
 - `v` holds the values as texts, `w` for each of them the Unix time of the last change. Names: `note`, `receipts`, `secret`, `burn`, `keep`,
-  `keys` everywhere, `shots` only on Android and `shade` only on the iPhone. A name is `[a-z]{1,16}`, a value `[a-z0-9_-]{0,16}`, and there are at
-  most 24. What a client does not know it keeps and passes on; what is malformed it leaves out.
+  `keys` everywhere, `shots` only on Android and `shade` only on the iPhone. A name is `[a-z]{1,16}(_[a-z]{1,16})?`, a value `[a-z0-9_-]{0,16}`, and there are at
+  most 72 (before 5.3.5: no underscore, 24). What a client does not know it keeps and passes on; what is malformed it leaves out.
+- **Names with an underscore** (5.3.5) are the settings beyond the messenger: a topic the user can leave out, and the setting. All devices:
+  `news_others`, `news_tests`, `net_ask`. PC and Android: `update_told`, `update_back`. Phones: `note_game`, `note_done`, `note_stop`,
+  `note_standby`, `note_free`, `note_start`, `note_news`, `road_way`, `log_lines`, `log_source`, `log_every`, `log_replay`, `log_speed`,
+  `ping_count`, `ping_jokes`, `ping_both`, `ping_dir`, `ping_period`, `net_share`, `app_maker`. Android: `line_*`, the other `update_*`.
+  iPhone: `island_*`, `app_refresh`, `app_confirm`, `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
+  one PC, folders, and anything secret.
+- **Asked once more** (5.3.5): a device that agreed when there was only the messenger treats names with an underscore like settings it keeps
+  to itself (it still stores them and passes them on) until the user says yes to them too. It asks as soon as the circle has such a value.
+  Starting or joining a circle with 5.3.5 is a yes to everything.
+- A device that lacks something or has an older value gets the full state, but only once per state: 5.3.3 drops names with an underscore and would
+  otherwise be told for ever. What counts is the newest `w` here at the time it was last told.
 - **The later change wins** by (`w`, `v`), so all of them arrive at the same result in any order. An own change gets the time
   `max(now, old + 1)`.
 - `since` is when the circle began. Where two circles meet, the values of the older one apply; whoever is new adds only values the circle does not have yet.

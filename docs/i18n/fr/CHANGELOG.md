@@ -16,6 +16,21 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Vous décidez qui a le droit :** les téléphones en lecture seule ne font que regarder. *Les téléphones avec « Commande » peuvent modifier les réglages du programme* peut être désactivé. Les pages sur l'accès, les connexions et les autres services exigent toujours un téléphone admin.
 - **Encore réservé au PC :** les tableaux, les connexions, les boutons, l'apparence et quelques points qui pourraient vous bloquer l'accès. Les mots de passe et les clés ne voyagent jamais, le téléphone voit seulement s'il y en a un. La suite viendra peu à peu.
 
+## [5.3.5] – 2026-12-27
+
+### Nouveau – Les mêmes réglages sur tous les appareils, pas seulement dans la messagerie
+- **Un changement, et il vaut partout :** « Mêmes réglages sur tous les appareils » a maintenant sa propre page dans les réglages du PC et des téléphones. En plus de la messagerie, cela comprend le choix des notifications, le journal, le ping, l'historique des versions, les mises à jour, le chemin vers le PC et d'autres choses. Le PC participe avec les réglages qu'il a en commun avec les téléphones.
+- **Ce qui reste propre à chaque appareil :** l'apparence, les couleurs, la taille du texte, les connexions, les clés et les dossiers ne sont jamais partagés. Sous « Partagé depuis les autres réglages », chaque appareil peut aussi laisser de côté des thèmes entiers.
+- **Déjà activé ?** Alors chaque appareil demande encore une fois si les autres réglages peuvent participer. Jusqu'à votre oui, seule la messagerie est partagée. Tous les appareils ont besoin de cette version.
+
+## [5.3.4] – 2026-12-27
+
+### Nouveau – Notifications : un message au lieu de 29, et des réglages mieux rangés
+- **Un message au lieu de 29 :** les nouveaux packs gratuits et les jeux terminés sont regroupés et arrivent ensemble, par exemple « 29 nouveaux packs gratuits 💸 », avec les premiers noms en dessous. Les packs que le programme ajoute tout seul dès leur apparition sont désormais comptés aussi.
+- **D'abord quoi, puis quand :** la page des notifications de l'application demande maintenant dans cet ordre de quoi vous voulez être informé et quand : dès que tout est calme, à intervalle fixe, une fois par jour ou tout de suite. Le « quand » vaut pour tous les téléphones de ce PC et se change sur le téléphone comme sur le PC.
+- **Pour les amateurs de spam :** un message pour chaque pack existe toujours, sous « Tout de suite, chacun séparément (beaucoup de messages) ». Ce n'est simplement plus le réglage par défaut.
+- **ntfy passe à l'arrière-plan :** l'application supplémentaire est repliée et mieux expliquée. Sur Android, personne n'en a besoin, l'application du téléphone prévient elle-même. Elle n'aide que sur l'iPhone, si les messages doivent arriver tout de suite.
+
 ## [5.3.3] – 2026-12-26
 
 ### Nouveau – Messagerie : les mêmes réglages sur tous les appareils

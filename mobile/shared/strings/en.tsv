@@ -99,6 +99,29 @@ n_stopped	%1$s stopped with work left
 n_standby	%1$s is waiting for new games
 n_game_finished	%1$s reached its goal
 n_free_claimed	%1$d new free packages added
+n_free_many	%1$d new free packages are here 💸
+n_games_many	%1$d games reached their goal 🎮
+nt_direct	Straight from your PC into this app, you need no other app.
+nt_what	What should I be told about?
+nt_free	New free packages
+nt_game	A game has reached its goal
+nt_done	Everything finished, nothing left to do
+nt_stopped	Stopped although something is left
+nt_standby	Waiting for new games
+nt_started	Something was started
+nt_news	Other news from the PC: Steam events, prices, internet outages …
+nt_when_hint	For new free packages and finished games. Combined means one message, such as “29 new free packages are here 💸”. Counts for all phones of this PC; all other news comes at once.
+nt_other_android	You do not need this on Android: this app tells you everything itself. ntfy is only for those who want the messages without this app.
+nt_other_ios	Only needed on the iPhone if messages have to arrive at once: iOS lets this app look just now and then.
+nt_when	When should the message come?
+nt_way_calm	Combined, as soon as nothing new comes in (recommended)
+nt_way_every	Combined, at a fixed interval
+nt_way_daily	Combined, once a day
+nt_way_each	At once, every single one (many messages)
+nt_quiet	Nothing new for (minutes)
+nt_max	But wait no longer than (minutes)
+nt_every	Interval (minutes)
+nt_hour	At this hour (0–23)
 err_cert	The PC's certificate does not match the QR code. Scan the current QR code on the PC again.
 conn_cert	The PC shows a new certificate this phone cannot verify. Pair the PC again (Add PC).
 fp_title	Compare the fingerprint
@@ -178,7 +201,6 @@ ios_log_lines	Log lines
 ios_log_size	Log text size
 ios_confirm_stop	Ask before stopping
 ios_reset_design	Reset design to recommended
-ios_notify_kinds	What to notify about
 ios_preview	Preview
 ios_done	Done
 d_store	Store page
@@ -792,15 +814,19 @@ chat_burn	New messages destroy themselves after reading
 chat_key_days	New letter key after
 chat_keep_days	Delete messages on this device after
 ch_sync	Same settings on all devices
-ch_sync_hint	Change a messenger setting here and it changes on the others too. Every device asks you once whether it may take part. To begin with, the settings of the device where you switch this on apply. Needs version 5.3.3 everywhere.
-ch_sync_ask	“%1$s” wants the messenger to have the same settings on all devices. Join in with this device? The settings here may change.
+ch_sync_hint	Change a setting here and it changes on the others too, in the messenger and in everything you pick below. Design, colours, sign-ins and folders always stay with each device. Every device asks you once whether it may take part. To begin with, the settings of the device where you switch this on apply. Needs version 5.3.5 everywhere.
+ch_sync_ask	“%1$s” wants the same settings on all devices. Join in with this device? The settings here may change, but not the design.
 ch_sync_yes	Join in
 ch_sync_no	No, thanks
 ch_sync_in	Takes part
 ch_sync_wait	Waits for your yes on that device
 ch_sync_out	Does not take part
 ch_sync_invite	Ask
-chat_sync_what	What this device shares with the others
+chat_sync_what	Shared from the messenger
+chat_sync_more	Shared from the other settings
+ch_sync_more	Besides the messenger, the other settings can now be the same everywhere too, for example those for the change log and the updates. If another device already shares them, its settings apply here.
+ch_sync_more_yes	Include the other settings
+ch_sync_need	This runs through the messenger. Open a PC whose messenger is switched on.
 ch_sync_groups	Change groups from every device
 ch_sync_sent	The change goes to “%1$s”, where the group was made, and applies as soon as that device has it.
 ch_safe_6	With the same settings on all devices, those that take part tell each other their settings, sealed like every message. Nobody takes part without a yes on the device itself. Whoever takes part can also change settings for the others, for example when old messages are deleted.

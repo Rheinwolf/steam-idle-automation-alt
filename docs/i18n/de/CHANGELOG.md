@@ -16,6 +16,21 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Du bestimmst, wer darf:** Handys mit „Nur lesen“ schauen nur zu. *Handys mit „Steuern“ dürfen die Einstellungen des Programms ändern* lässt sich ausschalten. Seiten zu Zugriff, Anmeldungen und anderen Diensten brauchen immer ein Admin-Handy.
 - **Noch nur am PC:** Tabellen, Anmeldungen, Knöpfe, das Design und ein paar Dinge, mit denen du dich aussperren könntest. Passwörter und Schlüssel reisen nie mit, das Handy sieht nur, ob einer hinterlegt ist. Der Rest folgt nach und nach.
 
+## [5.3.5] – 2026-12-27
+
+### Neu – Gleiche Einstellungen auf allen Geräten, nicht nur im Messenger
+- **Einmal ändern, überall gilt es:** „Gleiche Einstellungen auf allen Geräten“ hat jetzt eine eigene Seite in den Einstellungen am PC und auf den Handys. Neben dem Messenger gehören dazu, worüber du benachrichtigt wirst, das Protokoll, der Ping, der Änderungsverlauf, Updates, der Weg zum PC und mehr. Der PC macht bei den Einstellungen mit, die er mit den Handys gemeinsam hat.
+- **Was bei jedem Gerät bleibt:** Design, Farben, Schriftgrößen, Anmeldungen, Schlüssel und Ordner werden nie geteilt. Unter „Aus den übrigen Einstellungen geteilt“ kann jedes Gerät außerdem ganze Themen auslassen.
+- **Schon eingeschaltet?** Dann fragt jedes Gerät noch einmal, ob auch die übrigen Einstellungen mitmachen dürfen. Bis zu deinem Ja wird nur der Messenger geteilt. Alle Geräte brauchen diese Version.
+
+## [5.3.4] – 2026-12-27
+
+### Neu – Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen
+- **Eine Meldung statt 29:** Neue Gratis-Pakete und fertige Spiele werden gesammelt und kommen zusammen, zum Beispiel „29 neue Gratis-Pakete sind da 💸“, darunter die ersten Namen. Pakete, die das Programm von selbst holt, sobald sie auftauchen, werden jetzt auch mitgezählt.
+- **Erst was, dann wann:** Die Benachrichtigungs-Seite der Handy-App fragt jetzt der Reihe nach, worüber du etwas hören willst und wann: sobald Ruhe ist, in festem Abstand, einmal am Tag oder sofort. Das „Wann“ gilt für alle Handys an diesem PC und lässt sich am Handy und am PC ändern.
+- **Für Freunde von Spam:** Jedes Paket als eigene Meldung gibt es weiterhin, als „Sofort, jedes einzeln (viele Meldungen)“. Es ist nur nicht mehr der Standard.
+- **ntfy ist nach hinten gerückt:** Die Zusatz-App ist eingeklappt und besser erklärt. Auf Android braucht sie niemand, die Handy-App meldet sich selbst. Sie hilft nur auf dem iPhone, wenn Meldungen sofort kommen müssen.
+
 ## [5.3.3] – 2026-12-26
 
 ### Neu – Messenger: gleiche Einstellungen auf allen Geräten

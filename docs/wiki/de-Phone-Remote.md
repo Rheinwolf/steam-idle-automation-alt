@@ -212,6 +212,12 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Auch Gruppen:** Du kannst eine Gruppe von jedem beteiligten Gerät aus umbenennen und ändern, wer darin ist, nicht nur von dem, das sie angelegt hat.
 - **Du entscheidest, was geteilt wird:** Unter „Was dieses Gerät mit den anderen teilt“ kann jedes Gerät einzelne Einstellungen für sich behalten oder jederzeit wieder aussteigen. Die Einstellungen reisen versiegelt wie jede Nachricht. Alle Geräte brauchen diese Version.
 
+**Gleiche Einstellungen auf allen Geräten, nicht nur im Messenger (5.3.5)**
+
+- **Einmal ändern, überall gilt es:** „Gleiche Einstellungen auf allen Geräten“ hat jetzt eine eigene Seite in den Einstellungen am PC und auf den Handys. Neben dem Messenger gehören dazu, worüber du benachrichtigt wirst, das Protokoll, der Ping, der Änderungsverlauf, Updates, der Weg zum PC und mehr. Der PC macht bei den Einstellungen mit, die er mit den Handys gemeinsam hat.
+- **Was bei jedem Gerät bleibt:** Design, Farben, Schriftgrößen, Anmeldungen, Schlüssel und Ordner werden nie geteilt. Unter „Aus den übrigen Einstellungen geteilt“ kann jedes Gerät außerdem ganze Themen auslassen.
+- **Schon eingeschaltet?** Dann fragt jedes Gerät noch einmal, ob auch die übrigen Einstellungen mitmachen dürfen. Bis zu deinem Ja wird nur der Messenger geteilt. Alle Geräte brauchen diese Version.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.
@@ -237,6 +243,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **iPhone: vorbereitet, noch nicht fertig:** Echter Push braucht ein bezahltes Apple-Entwicklerkonto und einen Schlüssel in deinem eigenen Cloudflare-Postfach. Bis dahin entscheidet iOS, wann die App nachsehen darf, eine Meldung kann also später kommen.
 - **Testknopf:** Am PC und in der Handy-App. Die App ntfy bleibt als anderer Weg, wird aber nicht mehr gebraucht.
 - **Wenn du das Postfach benutzt:** Richte es am PC einmal neu ein, dann kommen Meldungen auch unterwegs sofort. Die Handys bleiben gekoppelt.
+
+**Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen (5.3.4)**
+
+- **Eine Meldung statt 29:** Neue Gratis-Pakete und fertige Spiele werden gesammelt und kommen zusammen, zum Beispiel „29 neue Gratis-Pakete sind da 💸“, darunter die ersten Namen. Pakete, die das Programm von selbst holt, sobald sie auftauchen, werden jetzt auch mitgezählt.
+- **Erst was, dann wann:** Die Benachrichtigungs-Seite der Handy-App fragt jetzt der Reihe nach, worüber du etwas hören willst und wann: sobald Ruhe ist, in festem Abstand, einmal am Tag oder sofort. Das „Wann“ gilt für alle Handys an diesem PC und lässt sich am Handy und am PC ändern.
+- **Für Freunde von Spam:** Jedes Paket als eigene Meldung gibt es weiterhin, als „Sofort, jedes einzeln (viele Meldungen)“. Es ist nur nicht mehr der Standard.
+- **ntfy ist nach hinten gerückt:** Die Zusatz-App ist eingeklappt und besser erklärt. Auf Android braucht sie niemand, die Handy-App meldet sich selbst. Sie hilft nur auf dem iPhone, wenn Meldungen sofort kommen müssen.
 
 ## Push aufs Handy (4.3.1)
 

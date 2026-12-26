@@ -16,6 +16,21 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **You decide who may:** phones with “Read only” just look. *Phones with “Control” may change the program's settings* can be switched off. Pages about access, sign-ins and other services always need an admin phone.
 - **Still only on the PC:** tables, sign-ins, buttons, the design and a few things that could lock you out. Passwords and keys never travel, the phone only sees whether one is stored. More will follow step by step.
 
+## [5.3.5] – 2026-12-27
+
+### Added – The same settings on all devices, not only in the messenger
+- **One change, and it applies everywhere:** “Same settings on all devices” now has its own page in the settings of the PC and the phones. Besides the messenger it covers what you are notified about, the log, the ping, the change log, updates, the way to the PC and more. The PC joins in with the settings that it has in common with the phones.
+- **What stays with each device:** design, colours, text sizes, sign-ins, keys and folders are never shared. Under “Shared from the other settings” every device can also leave out whole topics.
+- **Already switched on?** Then every device asks once more whether the other settings may join in. Until you say yes, only the messenger is shared. All devices need this version.
+
+## [5.3.4] – 2026-12-27
+
+### Added – Notifications: one message instead of 29, and tidier settings
+- **One message instead of 29:** new free packages and finished games are collected and arrive together, such as “29 new free packages are here 💸”, with the first names below. Packages that the program adds by itself as soon as they appear are now counted too.
+- **First what, then when:** the notification page of the phone app now asks in this order what you want to hear about and when: as soon as things are quiet, at a fixed interval, once a day or at once. The “when” counts for all phones of this PC and can be changed on the phone and on the PC.
+- **For friends of spam:** every package as a message of its own is still there, as “At once, every single one (many messages)”. It is just no longer the default.
+- **ntfy moved to the back:** the extra app is folded away and explained better. On Android nobody needs it, the phone app reports by itself. It only helps on the iPhone if messages have to arrive at once.
+
 ## [5.3.3] – 2026-12-26
 
 ### Added – Messenger: the same settings on all devices

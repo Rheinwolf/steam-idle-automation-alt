@@ -16,6 +16,21 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Decidi tu chi può:** i telefoni in sola lettura guardano soltanto. *I telefoni con «Controllo» possono cambiare le impostazioni del programma* si può disattivare. Le pagine su accesso, login e altri servizi richiedono sempre un telefono admin.
 - **Ancora solo sul PC:** tabelle, login, pulsanti, l'aspetto e alcune cose che potrebbero chiuderti fuori. Password e chiavi non viaggiano mai, il telefono vede solo se ce n'è una salvata. Il resto arriverà poco a poco.
 
+## [5.3.5] – 2026-12-27
+
+### Novità – Le stesse impostazioni su tutti i dispositivi, non solo nel messenger
+- **Una modifica, e vale ovunque:** «Stesse impostazioni su tutti i dispositivi» ha ora una pagina propria nelle impostazioni del PC e dei telefoni. Oltre al messenger comprende gli argomenti delle notifiche, il registro, il ping, le novità delle versioni, gli aggiornamenti, la strada verso il PC e altro. Il PC partecipa con le impostazioni che ha in comune con i telefoni.
+- **Cosa resta a ogni dispositivo:** aspetto, colori, dimensione del testo, accessi, chiavi e cartelle non vengono mai condivisi. In «Condiviso dalle altre impostazioni» ogni dispositivo può anche escludere interi argomenti.
+- **Era già attivo?** Allora ogni dispositivo chiede ancora una volta se possono partecipare anche le altre impostazioni. Fino al tuo sì viene condiviso solo il messenger. Tutti i dispositivi hanno bisogno di questa versione.
+
+## [5.3.4] – 2026-12-27
+
+### Novità – Notifiche: un messaggio invece di 29 e impostazioni più ordinate
+- **Un messaggio invece di 29:** i nuovi pacchetti gratis e i giochi finiti vengono raccolti e arrivano insieme, per esempio «29 nuovi pacchetti gratis 💸», con i primi nomi sotto. Ora vengono contati anche i pacchetti che il programma aggiunge da solo appena compaiono.
+- **Prima che cosa, poi quando:** la pagina delle notifiche dell'app del telefono ora chiede in quest'ordine di che cosa vuoi essere avvisato e quando: appena c'è calma, a intervalli fissi, una volta al giorno o subito. Il «quando» vale per tutti i telefoni di questo PC e si cambia sul telefono e sul PC.
+- **Per gli amici dello spam:** un messaggio per ogni pacchetto esiste ancora, come «Subito, uno per uno (molti messaggi)». Solo che non è più il valore predefinito.
+- **ntfy passa in secondo piano:** l'app aggiuntiva è ripiegata e spiegata meglio. Su Android non serve a nessuno, l'app del telefono avvisa da sola. Aiuta solo su iPhone, se i messaggi devono arrivare subito.
+
 ## [5.3.3] – 2026-12-26
 
 ### Novità – Messenger: le stesse impostazioni su tutti i dispositivi

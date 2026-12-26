@@ -99,6 +99,29 @@ n_stopped	%1$s 已停止,仍有任务未完成
 n_standby	%1$s 正在等待新游戏
 n_game_finished	%1$s 已达到目标
 n_free_claimed	新增 %1$d 个免费游戏包
+n_free_many	%1$d 个新的免费包到了 💸
+n_games_many	%1$d 个游戏达到了目标 🎮
+nt_direct	直接从电脑发到此应用，无需其他应用。
+nt_what	想收到哪些通知？
+nt_free	新的免费包
+nt_game	某个游戏达到目标
+nt_done	全部完成，没有剩余
+nt_stopped	仍有剩余却已停止
+nt_standby	正在等待新游戏
+nt_started	有任务启动
+nt_news	电脑的其他消息：Steam 活动、价格、断网等
+nt_when_hint	适用于新的免费包和已完成的游戏。合并即只发一条消息，例如“29 个新的免费包 💸”。对这台电脑的所有手机生效；其他消息立即送达。
+nt_other_android	在 Android 上不需要它：此应用会自行通知一切。ntfy 只适合不想通过此应用接收消息的人。
+nt_other_ios	在 iPhone 上仅当消息必须立即到达时才需要：iOS 只允许此应用偶尔检查。
+nt_when	消息何时到达？
+nt_way_calm	合并，不再有新内容时（推荐）
+nt_way_every	合并，按固定间隔
+nt_way_daily	合并，每天一次
+nt_way_each	立即，逐条发送（消息很多）
+nt_quiet	无新内容持续（分钟）
+nt_max	但最多等待（分钟）
+nt_every	间隔（分钟）
+nt_hour	几点（0–23）
 err_cert	电脑的证书与二维码不符。请重新扫描电脑上当前的二维码。
 conn_cert	电脑显示了一个本手机无法验证的新证书。请重新配对电脑（添加电脑）。
 fp_title	比对指纹
@@ -178,7 +201,6 @@ ios_log_lines	日志行数
 ios_log_size	日志字号
 ios_confirm_stop	停止前询问
 ios_reset_design	将外观重置为推荐值
-ios_notify_kinds	通知内容
 ios_preview	预览
 ios_done	完成
 ios_app_name	SIA: Remote Control
@@ -792,15 +814,19 @@ chat_burn	新消息阅后即焚
 chat_key_days	信件密钥更换间隔
 chat_keep_days	此设备上的消息保留
 ch_sync	所有设备使用相同设置
-ch_sync_hint	在这里更改消息设置，其他设备也会随之更改。每台设备会询问你一次是否加入。开始时以你开启此功能的设备的设置为准。所有设备都需要 5.3.3 版本。
-ch_sync_ask	“%1$s”希望所有设备的消息设置保持一致。要让此设备加入吗？这里的设置可能会改变。
+ch_sync_hint	在这里更改设置，其他设备也会随之更改：包括消息功能以及你在下面选择的所有内容。外观、颜色、登录信息和文件夹始终由每台设备自己保留。每台设备会询问你一次是否加入。开始时以你开启此功能的设备的设置为准。所有设备都需要 5.3.5 版本。
+ch_sync_ask	“%1$s”希望所有设备使用相同设置。要让此设备加入吗？这里的设置可能会改变，但外观不会。
 ch_sync_yes	加入
 ch_sync_no	不用了
 ch_sync_in	已加入
 ch_sync_wait	等待你在该设备上确认
 ch_sync_out	未加入
 ch_sync_invite	询问
-chat_sync_what	此设备与其他设备共享的内容
+chat_sync_what	共享的消息设置
+chat_sync_more	共享的其他设置
+ch_sync_more	除消息功能外，其他设置现在也可以在所有设备上保持一致，例如更新日志和更新的设置。如果其他设备已在共享，这里将采用它的设置。
+ch_sync_more_yes	包含其他设置
+ch_sync_need	此功能通过消息功能运行。请打开一台已启用消息功能的电脑。
 ch_sync_groups	可从任意设备更改群组
 ch_sync_sent	更改会发送到创建该群组的“%1$s”，送达后即生效。
 ch_safe_6	使用相同设置时，已加入的设备会互相告知设置，并像每条消息一样加密封存。未在设备本身上同意，任何设备都不会加入。但已加入的设备也能更改其他设备的设置，例如何时删除旧消息。

@@ -212,6 +212,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Gruplar da:** bir grubun adını ve üyelerini yalnızca onu kuran cihazdan değil, katılan her cihazdan değiştirebilirsin.
 - **Neyin paylaşılacağına sen karar verirsin:** “Bu cihazın diğerleriyle paylaştıkları” altında her cihaz bazı ayarları kendine saklayabilir ya da istediği an ayrılabilir. Ayarlar her mesaj gibi mühürlü yolculuk eder. Bütün cihazlarda bu sürüm gerekir.
 
+**Yalnızca mesajlaşmada değil, tüm cihazlarda aynı ayarlar (5.3.5)**
+
+- **Bir kez değiştir, her yerde geçerli olsun:** “Tüm cihazlarda aynı ayarlar” artık bilgisayarın ve telefonların ayarlarında kendi sayfasına sahip. Mesajlaşmanın yanında hangi konularda bildirim alacağın, günlük, ping, değişiklik geçmişi, güncellemeler, bilgisayara giden yol ve daha fazlası da dahil. Bilgisayar, telefonlarla ortak olan ayarlarıyla katılır.
+- **Her cihazda kalanlar:** görünüm, renkler, yazı boyutu, oturumlar, anahtarlar ve klasörler hiçbir zaman paylaşılmaz. “Diğer ayarlardan paylaşılanlar” altında her cihaz bütün konuları da dışarıda bırakabilir.
+- **Zaten açık mıydı?** O zaman her cihaz diğer ayarların da katılıp katılamayacağını bir kez daha sorar. Sen evet diyene kadar yalnızca mesajlaşma paylaşılır. Bütün cihazlarda bu sürüm gerekir.
+
 ## Liquid Glass'lı iPhone uygulaması (3.8.5)
 
 - 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.
@@ -237,6 +243,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **iPhone: hazırlandı, henüz bitmedi:** Gerçek anlık bildirim için ücretli bir Apple geliştirici hesabı ve kendi Cloudflare posta kutunuzda bir anahtar gerekir. O zamana kadar uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden bir bildirim geç gelebilir.
 - **Test düğmesi:** PC'de ve telefon uygulamasında. ntfy uygulaması başka bir yol olarak kalır, ama artık gerekli değildir.
 - **Posta kutusunu kullanıyorsanız:** PC'de bir kez daha kurun; bildirimler dışarıda da anında gelir. Telefonlar eşleşmiş kalır.
+
+**Bildirimler: 29 yerine tek ileti ve daha derli toplu ayarlar (5.3.4)**
+
+- **29 yerine tek ileti:** yeni ücretsiz paketler ve biten oyunlar toplanır ve birlikte gelir; örneğin “29 yeni ücretsiz paket 💸”, altında da ilk adlar. Programın ortaya çıkar çıkmaz kendiliğinden eklediği paketler artık sayılıyor.
+- **Önce ne, sonra ne zaman:** telefon uygulamasının bildirim sayfası artık sırayla neyi duymak istediğini ve ne zaman istediğini sorar: ortalık sakinleşince, sabit aralıklarla, günde bir kez ya da hemen. “Ne zaman” bu PC’nin bütün telefonları için geçerlidir ve hem telefonda hem PC’de değiştirilebilir.
+- **Spam sevenler için:** her paket için ayrı ileti hâlâ var: “Hemen, her biri ayrı (çok sayıda ileti)”. Yalnızca artık varsayılan değil.
+- **ntfy arka plana geçti:** ek uygulama katlandı ve daha iyi açıklandı. Android’de kimsenin ona ihtiyacı yok, telefon uygulaması kendisi bildirir. Yalnızca iPhone’da, iletilerin hemen gelmesi gerekiyorsa işe yarar.
 
 ## Telefona anlık bildirim (4.3.1)
 

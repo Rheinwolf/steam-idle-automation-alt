@@ -212,6 +212,12 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Grupy też:** nazwę grupy i jej członków można zmienić z każdego urządzenia, które bierze udział, nie tylko z tego, które ją utworzyło.
 - **Ty decydujesz, co jest wspólne:** w „Co to urządzenie dzieli z pozostałymi” każde urządzenie może zachować pojedyncze ustawienia dla siebie albo w każdej chwili zrezygnować. Ustawienia podróżują zapieczętowane jak każda wiadomość. Wszystkie urządzenia potrzebują tej wersji.
 
+**Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze (5.3.5)**
+
+- **Jedna zmiana i obowiązuje wszędzie:** „Te same ustawienia na wszystkich urządzeniach” ma teraz własną stronę w ustawieniach komputera i telefonów. Oprócz komunikatora obejmuje to, o czym dostajesz powiadomienia, dziennik, ping, historię zmian, aktualizacje, drogę do komputera i inne. Komputer bierze udział z ustawieniami, które ma wspólne z telefonami.
+- **Co zostaje na każdym urządzeniu:** wygląd, kolory, rozmiar tekstu, logowania, klucze i foldery nigdy nie są udostępniane. W „Wspólne z pozostałych ustawień” każde urządzenie może też pominąć całe tematy.
+- **Już włączone?** Wtedy każde urządzenie pyta jeszcze raz, czy pozostałe ustawienia też mogą brać udział. Dopóki nie powiesz „tak”, wspólny jest tylko komunikator. Wszystkie urządzenia potrzebują tej wersji.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.
@@ -237,6 +243,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **iPhone: przygotowany, jeszcze nie gotowy:** Prawdziwy push wymaga płatnego konta deweloperskiego Apple i klucza we własnej skrzynce Cloudflare. Do tego czasu to iOS decyduje, kiedy aplikacja może sprawdzić, więc wiadomość może się spóźnić.
 - **Przycisk testu:** Na komputerze i w aplikacji w telefonie. Aplikacja ntfy zostaje jako inny sposób, ale nie jest już potrzebna.
 - **Jeśli używasz skrzynki:** Skonfiguruj ją jeszcze raz na komputerze, a wiadomości będą docierać od razu także poza domem. Telefony pozostają sparowane.
+
+**Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia (5.3.4)**
+
+- **Jedna wiadomość zamiast 29:** nowe darmowe pakiety i ukończone gry są zbierane i przychodzą razem, na przykład „29 nowych darmowych pakietów 💸”, a pod spodem pierwsze nazwy. Pakiety, które program sam dodaje zaraz po pojawieniu się, są teraz też liczone.
+- **Najpierw co, potem kiedy:** strona powiadomień w aplikacji na telefonie pyta teraz po kolei, o czym chcesz wiedzieć i kiedy: gdy zrobi się spokojnie, w stałych odstępach, raz dziennie albo od razu. „Kiedy” dotyczy wszystkich telefonów tego komputera i można to zmienić na telefonie i na komputerze.
+- **Dla miłośników spamu:** osobna wiadomość o każdym pakiecie nadal istnieje, jako „Od razu, każde osobno (dużo powiadomień)”. Po prostu nie jest już domyślna.
+- **ntfy na dalszym planie:** dodatkowa aplikacja jest zwinięta i lepiej opisana. Na Androidzie nikt jej nie potrzebuje, aplikacja na telefonie powiadamia sama. Pomaga tylko na iPhonie, gdy wiadomości mają przychodzić od razu.
 
 ## Push na telefon (4.3.1)
 

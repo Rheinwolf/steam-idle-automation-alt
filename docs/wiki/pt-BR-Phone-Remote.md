@@ -212,6 +212,12 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Grupos também:** você pode renomear um grupo e mudar quem está nele a partir de cada aparelho que participa, não só daquele que o criou.
 - **Você decide o que é compartilhado:** em “O que este aparelho compartilha com os outros” cada aparelho pode guardar certas configurações só para si ou sair a qualquer momento. As configurações viajam lacradas como cada mensagem. Todos os aparelhos precisam desta versão.
 
+**As mesmas configurações em todos os aparelhos, não só no mensageiro (5.3.5)**
+
+- **Uma mudança, e vale em todo lugar:** “Mesmas configurações em todos os aparelhos” agora tem página própria nas configurações do PC e dos celulares. Além do mensageiro, inclui sobre o que você é notificado, o registro, o ping, o histórico de mudanças, as atualizações, o caminho até o PC e mais. O PC participa com as configurações que tem em comum com os celulares.
+- **O que fica em cada aparelho:** aparência, cores, tamanho do texto, logins, chaves e pastas nunca são compartilhados. Em “Compartilhado das outras configurações” cada aparelho também pode deixar assuntos inteiros de fora.
+- **Já estava ativado?** Então cada aparelho pergunta mais uma vez se as outras configurações também podem participar. Até o seu sim, só o mensageiro é compartilhado. Todos os aparelhos precisam desta versão.
+
 ## App de iPhone com Liquid Glass (3.8.5)
 
 - Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.
@@ -237,6 +243,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **iPhone: preparado, ainda não pronto:** O push de verdade precisa de uma conta paga de desenvolvedor da Apple e de uma chave na sua própria caixa postal do Cloudflare. Até lá, o iOS decide quando o app pode verificar, então um aviso pode atrasar.
 - **Botão de teste:** No PC e no app do celular. O app ntfy continua como outro caminho, mas não é mais necessário.
 - **Se você usa a caixa postal:** Configure-a mais uma vez no PC, e os avisos chegam na hora também na rua. Os celulares continuam pareados.
+
+**Notificações: uma mensagem em vez de 29 e configurações mais arrumadas (5.3.4)**
+
+- **Uma mensagem em vez de 29:** novos pacotes grátis e jogos concluídos são reunidos e chegam juntos, por exemplo “29 novos pacotes grátis 💸”, com os primeiros nomes embaixo. Os pacotes que o programa adiciona sozinho assim que aparecem agora também são contados.
+- **Primeiro o quê, depois quando:** a página de notificações do app do celular agora pergunta nesta ordem sobre o que você quer ser avisado e quando: assim que tudo estiver calmo, em intervalos fixos, uma vez por dia ou na hora. O “quando” vale para todos os celulares deste PC e pode ser mudado no celular e no PC.
+- **Para amigos do spam:** uma mensagem por pacote continua existindo, como “Na hora, um por um (muitas mensagens)”. Só não é mais o padrão.
+- **O ntfy foi para o fundo:** o app extra está recolhido e mais bem explicado. No Android ninguém precisa dele, o app do celular avisa sozinho. Ele só ajuda no iPhone, se as mensagens tiverem de chegar na hora.
 
 ## Push no celular (4.3.1)
 
