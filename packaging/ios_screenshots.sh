@@ -23,7 +23,7 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in demo/invite; do
+  for page in demo/invite demo/invite@later demo/invite@noqr demo/invite@noshare; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -36,6 +36,7 @@ for lang in $langs; do
       main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v4.6.7: no arrow to the overview
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
       demo/phones|demo/invite) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_TAB="${page#demo/}" ;; # v5.2.6
+      demo/invite@*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_TAB=invite SIMCTL_CHILD_SIA_TRY="${page#*@}" ;;
       demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;
       *) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://${page%+}" ;;
     esac
@@ -48,11 +49,8 @@ for lang in $langs; do
     xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
     [ -z "$video" ] || { kill -INT "$video"; (sleep 60; kill -9 "$video" 2>/dev/null) & wait "$video" || true; }
-    if [ "$page" = demo/invite ]; then
-      for n in 1 2 3 4; do xcrun simctl io "$udid" screenshot "$out/$lang-invite-$n.png"; sleep 8; done
-      xcrun simctl spawn "$udid" log show --last 1m --style compact --predicate 'process == "SIARemote"' > "$out/invite.log" 2>&1 || true
-      ls -t ~/Library/Logs/DiagnosticReports | grep -i sia | head -3 > "$out/crashes.txt" || true
-    fi
+    sleep 8
+    xcrun simctl spawn "$udid" log show --last 40s --style compact --predicate 'process == "SIARemote" AND (eventMessage CONTAINS "SIATRY" OR eventMessage CONTAINS[c] "present" OR messageType >= 16)' > "$out/$(echo "$page" | tr / -).log" 2>&1 || true
     xcrun simctl io "$udid" screenshot "$out/$lang-$(echo "$page" | tr / - | sed "s/+$/-end/").png"
   done
   # another app in front: now the Live Activity sits in the Dynamic Island
@@ -65,6 +63,7 @@ for lang in $langs; do
 done
 xcrun simctl shutdown "$udid" || true
 
+ls -l "$out"; exit 0
 # v4.4.9: the demo on the 13-inch iPad, a size Apple asks for because the app also runs there
 if pad="$(python3 "$root/packaging/ios_simulator.py" ipad)"; then
   # before the start: what is set while a simulator boots beats what a later launch sets

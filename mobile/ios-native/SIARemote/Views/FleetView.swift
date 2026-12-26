@@ -56,6 +56,7 @@ struct FleetView: View {
             }
         }
         .presentationBackground(.ultraThinMaterial)
+        .onAppear { NSLog("SIATRY sheet appears") }.onDisappear { NSLog("SIATRY sheet disappears") }
         .task { while !Task.isCancelled { await model.loadFleet(); try? await Task.sleep(for: .seconds(model.fleet?.invite?.waiting == true ? 3 : 10)) } }
         .onChange(of: model.conn) { _, now in if now == .out { dismiss() } }
     }
@@ -101,11 +102,11 @@ private struct InviteSection: View {
     var body: some View {
         Section(t("fleet_add")) {
             if invite.waiting {
-                QRCodeView(text: invite.link).frame(maxWidth: 300).frame(maxWidth: .infinity)
+                if ProcessInfo.processInfo.environment["SIA_TRY"] != "noqr" { QRCodeView(text: invite.link).frame(maxWidth: 300).frame(maxWidth: .infinity) }
                 Text(t("fleet_add_left", Date(timeIntervalSince1970: TimeInterval(invite.until)).formatted(date: .omitted, time: .shortened), "\(invite.left)"))
                 Text(t("fleet_add_scan")).font(.footnote).foregroundStyle(.secondary)
                 LabeledContent(t("fleet_add_role"), value: t("fleet_role_\(invite.role)"))
-                ShareLink(item: invite.link) { Label(t("fleet_add_send"), systemImage: "square.and.arrow.up") }
+                if ProcessInfo.processInfo.environment["SIA_TRY"] != "noshare" { ShareLink(item: invite.link) { Label(t("fleet_add_send"), systemImage: "square.and.arrow.up") } }
                 Button(t("fleet_add_end"), role: .destructive) { run { await model.endInvite() } }.disabled(busy)
             } else {
                 Text(t(invite.link.isEmpty ? "fleet_add_hint" : "fleet_add_used")).font(.footnote).foregroundStyle(.secondary)
@@ -145,6 +146,7 @@ struct QRCodeView: View {
     let text: String
 
     static func picture(_ text: String) -> CGImage? {
+        let t0 = Date(); defer { NSLog("SIATRY qr %.2f s", Date().timeIntervalSince(t0)) }
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(text.utf8)
         filter.correctionLevel = "M"
