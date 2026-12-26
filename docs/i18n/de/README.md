@@ -474,6 +474,7 @@ steam-idle serve playtime
 | 5.3.1 | Handy-App: Lange Werte zerquetschen den Text nicht mehr | ✅ |
 | 5.3.2 | Handy-Liste: Wie alt ist das Android-Sicherheitsupdate? | ✅ |
 | 5.3.3 | Messenger: gleiche Einstellungen auf allen Geräten | ✅ |
+| 5.3.4 | Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen | ✅ |
 
 ## Community
 
