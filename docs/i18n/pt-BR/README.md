@@ -470,6 +470,7 @@ steam-idle serve playtime
 | 5.3.1 | App de celular: valores longos não espremem mais o texto | ✅ |
 | 5.3.2 | Lista de celulares: de quando é a atualização de segurança do Android? | ✅ |
 | 5.3.3 | Mensageiro: as mesmas configurações em todos os aparelhos | ✅ |
+| 5.3.4 | Notificações: uma mensagem em vez de 29 e configurações mais arrumadas | ✅ |
 
 ## Comunidade
 
