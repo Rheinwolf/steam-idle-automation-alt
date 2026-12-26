@@ -8,6 +8,18 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.3.2] – 2026-12-26
+
+### Nuevo – Lista de móviles: ¿de cuándo es la actualización de seguridad de Android?
+- **La edad real de un móvil Android:** un Pixel siempre dice solo «Android 17», incluso tras grandes actualizaciones. La lista de móviles vinculados en el PC muestra ahora también la fecha de la actualización de seguridad. La app del móvil la envía solo a tu PC, y de nuevo tras cada actualización.
+- **Los rezagados saltan a la vista:** si la actualización tiene más de 90 días, aparece un ⚠. Puedes cambiar el número de días («Marcar actualizaciones de seguridad con más de estos días») u ocultar la fecha («Mostrar la fecha de la actualización de seguridad en móviles Android»), en la parte avanzada de los ajustes del control por móvil. La app del móvil también necesita esta versión.
+
+## [5.3.1] – 2026-12-26
+
+### Corregido – App del móvil: los valores largos ya no aplastan el texto
+- **Los ajustes de Android vuelven a leerse:** junto a un valor largo, el texto anterior aparecía con una letra por línea. Ahora ese valor pasa debajo; los cortos siguen a la derecha. Comprobado con cada opción de los ajustes de la app y del mensajero en los 17 idiomas, en una pantalla estrecha con letra grande.
+- **iPhone: el interruptor del fabricante, a la vista:** «Mostrar el fabricante antes del modelo» está ahora directamente en *Ajustes de la app*, no solo detrás de «Nombre de este dispositivo». Si tu teléfono usa un nombre propio, el interruptor avisa de que ahora mismo no cambia nada. Android también lo indica.
+
 ## [5.3.0] – 2026-12-26
 
 ### Nuevo – Cazador de rangos: cada puesto siguiente, también muy por debajo del top 100

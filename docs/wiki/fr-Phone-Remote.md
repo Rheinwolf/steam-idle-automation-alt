@@ -180,6 +180,7 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **À vous de choisir :** *Réglages de l'app → Nom de cet appareil* propose le modèle (recommandé), le nom des paramètres d'Android ou un nom à vous. Un nom donné sur le PC est prioritaire.
 - **Avec le fabricant, si vous voulez :** un nouvel interrupteur transforme « Pixel 8 » en « Google Pixel 8 » et « iPhone 17 Pro » en « Apple iPhone 17 Pro ». Il existe sur Android et sur l'iPhone, et il est désactivé au départ.
 - **Pas de nouvel appairage :** les téléphones déjà appairés le signalent la prochaine fois qu'ils joignent le PC. Désormais, ils signalent aussi un nouveau nom ou une nouvelle version d'Android.
+- **iPhone : l'option du fabricant bien visible :** « Afficher le fabricant avant le modèle » se trouve maintenant directement dans *Réglages de l'app*, et plus seulement derrière « Nom de cet appareil ». Si votre téléphone porte son propre nom, l'option indique qu'elle ne change rien pour le moment. Android l'indique aussi. (5.3.1)
 
 ## Messagerie entre le PC et les téléphones, chiffrée de bout en bout (4.9.6)
 
@@ -300,6 +301,11 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 - **Personne n'a besoin d'être au PC :** un téléphone administrateur affiche un QR code sous *Gérer les téléphones → Associer un autre téléphone*. L'autre téléphone le scanne, ou vous l'envoyez sous forme de lien. Cela marche de partout, par votre propre boîte Cloudflare.
 - **Vous décidez de ce que le nouveau peut faire :** seulement regarder ou piloter, la durée de validité du QR code et le nombre de téléphones qu'il laisse entrer. Il ne crée jamais d'administrateur ; cela se fait ensuite dans la liste. Si le téléphone qui invite perd ses droits d'administrateur, son QR code n'est plus valable aussitôt.
 - **Ce qu'il faut :** cette version sur le PC et sur le téléphone administrateur, ainsi que la boîte. Le nouveau téléphone a besoin de la version 5.1.0 ou plus récente.
+
+### Liste des téléphones : de quand date la mise à jour de sécurité Android ? (5.3.2)
+
+- **L'âge réel d'un téléphone Android :** un Pixel affiche toujours « Android 17 », même après de grandes mises à jour. La liste des téléphones associés sur le PC montre maintenant aussi la date de la mise à jour de sécurité. L'app mobile ne l'envoie qu'à votre PC, et de nouveau après chaque mise à jour.
+- **Les retardataires se remarquent :** si la mise à jour a plus de 90 jours, un ⚠ apparaît. Vous pouvez régler le nombre de jours (« Signaler les mises à jour de sécurité plus anciennes que ce nombre de jours ») ou masquer la date (« Afficher la date de la mise à jour de sécurité des téléphones Android »), dans la partie avancée des réglages de la télécommande. L'app du téléphone doit aussi avoir cette version.
 
 ### L'autre chemin : Tailscale (VPN)
 

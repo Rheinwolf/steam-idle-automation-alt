@@ -180,6 +180,7 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **You decide:** *App settings → Name of this device* offers the model (recommended), the name from the Android settings or one of your own. A name given on the PC comes first.
 - **Maker in front, if you like:** a new switch turns “Pixel 8” into “Google Pixel 8” and “iPhone 17 Pro” into “Apple iPhone 17 Pro”. It is there on Android and on the iPhone, and off at first.
 - **No pairing again:** phones that are already paired report it the next time they reach the PC. From now on they also report a new name or a new Android version.
+- **iPhone: maker switch in plain sight:** “Show the maker before the model” is now right in *App settings*, not only behind “Name of this device”. When your phone goes by its own name, the switch says that it changes nothing at the moment. Android says so too. (5.3.1)
 
 ## Messenger between PC and phones, end-to-end encrypted (4.9.6)
 
@@ -300,6 +301,11 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 - **Nobody has to be at the PC:** a phone that is an admin shows a QR code under *Manage phones → Pair another phone*. The other phone scans it, or you send it as a link. It works from anywhere, through your own Cloudflare mailbox.
 - **You decide what the new one may do:** look only or control, how long the QR code is valid and how many phones it lets in. It never makes an admin; you do that afterwards in the list. If the inviting phone loses its admin rights, its QR code is void at once.
 - **What it needs:** this version on the PC and on the admin phone, and the mailbox. The new phone needs version 5.1.0 or later.
+
+### Phone list: how old is Android's security update? (5.3.2)
+
+- **The real age of an Android phone:** Pixels only ever say “Android 17”, even after big updates. The list of paired phones on the PC now also shows the date of the security update. The phone app sends it to your PC only, and again after every update.
+- **Late phones stand out:** if the update is more than 90 days old, a ⚠ appears next to it. You can set the number of days (“Mark security updates older than this many days”) or switch the date off (“Show the date of the security update for Android phones”), both under *Phone remote → Advanced*. The app on the phone needs this version too.
 
 ### The other way: Tailscale (VPN)
 

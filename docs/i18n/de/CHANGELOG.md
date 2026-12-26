@@ -8,6 +8,18 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.3.2] – 2026-12-26
+
+### Neu – Handy-Liste: Wie alt ist das Android-Sicherheitsupdate?
+- **Das wahre Alter eines Android-Handys:** Ein Pixel sagt immer nur „Android 17“, auch nach großen Updates. Die Liste der gekoppelten Handys am PC zeigt jetzt auch das Datum des Sicherheitsupdates. Die Handy-App schickt es nur an deinen PC, und nach jedem Update neu.
+- **Update-Schlafmützen fallen auf:** Ist das Update älter als 90 Tage, steht ein ⚠ davor. Die Zahl der Tage kannst du einstellen („Sicherheitsupdates markieren, die älter als so viele Tage sind“) oder das Datum ganz ausschalten („Bei Android-Handys das Datum des Sicherheitsupdates anzeigen“), beides unter *Handy-Fernbedienung → Erweitert*. Auch die App auf dem Handy braucht diese Version.
+
+## [5.3.1] – 2026-12-26
+
+### Behoben – Handy-App: Lange Werte zerquetschen den Text nicht mehr
+- **Android-Einstellungen wieder lesbar:** Neben einem langen Wert wie „Aus, aber über neue Versionen Bescheid sagen“ stand der Text davor Buchstabe für Buchstabe untereinander. So ein Wert rutscht jetzt darunter, kurze bleiben rechts. Geprüft für jede Auswahl in den App- und Messenger-Einstellungen in allen 17 Sprachen, auf schmalem Bildschirm mit großer Schrift.
+- **iPhone: Hersteller-Schalter ohne Versteckspiel:** „Hersteller vor dem Modell anzeigen“ steht jetzt direkt in den *App-Einstellungen*, nicht nur hinter „Name dieses Geräts“. Hat dein Handy einen eigenen Namen, sagt der Schalter dazu, dass er gerade nichts ändert. Android sagt das jetzt auch.
+
 ## [5.3.0] – 2026-12-26
 
 ### Neu – Ranglisten-Jäger: jeder nächste Platz, auch weit unter den Top 100

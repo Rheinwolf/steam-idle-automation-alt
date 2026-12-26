@@ -8,6 +8,18 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.3.2] – 2026-12-26
+
+### Nouveau – Liste des téléphones : de quand date la mise à jour de sécurité Android ?
+- **L'âge réel d'un téléphone Android :** un Pixel affiche toujours « Android 17 », même après de grandes mises à jour. La liste des téléphones associés sur le PC montre maintenant aussi la date de la mise à jour de sécurité. L'app mobile ne l'envoie qu'à votre PC, et de nouveau après chaque mise à jour.
+- **Les retardataires se remarquent :** si la mise à jour a plus de 90 jours, un ⚠ apparaît. Vous pouvez régler le nombre de jours (« Signaler les mises à jour de sécurité plus anciennes que ce nombre de jours ») ou masquer la date (« Afficher la date de la mise à jour de sécurité des téléphones Android »), dans la partie avancée des réglages de la télécommande. L'app du téléphone doit aussi avoir cette version.
+
+## [5.3.1] – 2026-12-26
+
+### Corrigé – App mobile : les valeurs longues n'écrasent plus le texte
+- **Réglages Android de nouveau lisibles :** à côté d'une valeur longue, le texte qui la précède s'affichait une lettre par ligne. Une telle valeur passe maintenant en dessous ; les courtes restent à droite. Vérifié pour chaque choix des réglages de l'app et de la messagerie dans les 17 langues, sur un écran étroit avec une grande police.
+- **iPhone : l'option du fabricant bien visible :** « Afficher le fabricant avant le modèle » se trouve maintenant directement dans *Réglages de l'app*, et plus seulement derrière « Nom de cet appareil ». Si votre téléphone porte son propre nom, l'option indique qu'elle ne change rien pour le moment. Android l'indique aussi.
+
 ## [5.3.0] – 2026-12-26
 
 ### Nouveau – Chasseur de classement : chaque place suivante, même loin du top 100

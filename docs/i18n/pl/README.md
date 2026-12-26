@@ -467,6 +467,8 @@ steam-idle serve playtime
 | 5.2.8 | Aplikacja na Androida: demo bez komputera, gotowa na Google Play | ✅ |
 | 5.2.9 | Asystent konfiguracji: krok po kroku przez najważniejsze ustawienia | ✅ |
 | 5.3.0 | Łowca rankingów: każde następne miejsce, także daleko poza pierwszą setką | ✅ |
+| 5.3.1 | Aplikacja na telefon: długie wartości nie zgniatają już tekstu | ✅ |
+| 5.3.2 | Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida? | ✅ |
 
 ## Społeczność
 

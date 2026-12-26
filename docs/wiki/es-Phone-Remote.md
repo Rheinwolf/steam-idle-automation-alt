@@ -180,6 +180,7 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Tú decides:** *Ajustes de la app → Nombre de este dispositivo* ofrece el modelo (recomendado), el nombre de los ajustes de Android o uno propio. Un nombre puesto en el PC tiene prioridad.
 - **Con el fabricante, si quieres:** un nuevo interruptor convierte «Pixel 8» en «Google Pixel 8» e «iPhone 17 Pro» en «Apple iPhone 17 Pro». Está en Android y en el iPhone, y al principio está desactivado.
 - **Sin volver a vincular:** los teléfonos ya vinculados lo comunican la próxima vez que lleguen al PC. A partir de ahora también comunican un nombre nuevo o una versión nueva de Android.
+- **iPhone: el interruptor del fabricante, a la vista:** «Mostrar el fabricante antes del modelo» está ahora directamente en *Ajustes de la app*, no solo detrás de «Nombre de este dispositivo». Si tu teléfono usa un nombre propio, el interruptor avisa de que ahora mismo no cambia nada. Android también lo indica. (5.3.1)
 
 ## Mensajería entre el PC y los móviles, cifrada de extremo a extremo (4.9.6)
 
@@ -300,6 +301,11 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 - **Nadie tiene que estar en el PC:** un móvil administrador muestra un código QR en *Gestionar móviles → Vincular otro móvil*. El otro móvil lo escanea, o se lo envías como enlace. Funciona desde cualquier lugar, por tu propio buzón de Cloudflare.
 - **Tú decides qué puede hacer el nuevo:** solo mirar o controlar, cuánto vale el código QR y a cuántos móviles deja entrar. Nunca convierte a nadie en administrador; eso se hace después en la lista. Si el móvil que invita pierde sus derechos de administrador, su código QR deja de valer al instante.
 - **Qué hace falta:** esta versión en el PC y en el móvil administrador, además del buzón. El móvil nuevo necesita la versión 5.1.0 o posterior.
+
+### Lista de móviles: ¿de cuándo es la actualización de seguridad de Android? (5.3.2)
+
+- **La edad real de un móvil Android:** un Pixel siempre dice solo «Android 17», incluso tras grandes actualizaciones. La lista de móviles vinculados en el PC muestra ahora también la fecha de la actualización de seguridad. La app del móvil la envía solo a tu PC, y de nuevo tras cada actualización.
+- **Los rezagados saltan a la vista:** si la actualización tiene más de 90 días, aparece un ⚠. Puedes cambiar el número de días («Marcar actualizaciones de seguridad con más de estos días») u ocultar la fecha («Mostrar la fecha de la actualización de seguridad en móviles Android»), en la parte avanzada de los ajustes del control por móvil. La app del móvil también necesita esta versión.
 
 ### El otro camino: Tailscale (VPN)
 

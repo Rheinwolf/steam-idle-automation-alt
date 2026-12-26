@@ -180,6 +180,7 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Decidi tu:** *Impostazioni dell'app → Nome di questo dispositivo* offre il modello (consigliato), il nome dalle impostazioni di Android o uno tuo. Un nome dato sul PC ha la precedenza.
 - **Con il produttore, se vuoi:** un nuovo interruttore trasforma «Pixel 8» in «Google Pixel 8» e «iPhone 17 Pro» in «Apple iPhone 17 Pro». C'è su Android e su iPhone, all'inizio è disattivato.
 - **Nessun nuovo abbinamento:** i telefoni già abbinati lo comunicano la prossima volta che raggiungono il PC. D'ora in poi comunicano anche un nuovo nome o una nuova versione di Android.
+- **iPhone: l'interruttore del produttore in bella vista:** «Mostra il produttore prima del modello» ora si trova direttamente in *Impostazioni dell'app*, non solo dietro «Nome di questo dispositivo». Se il telefono usa un nome proprio, l'interruttore dice che al momento non cambia nulla. Lo dice anche Android. (5.3.1)
 
 ## Messenger tra PC e telefoni, cifrato end-to-end (4.9.6)
 
@@ -300,6 +301,11 @@ Raggiungi questo PC da ovunque. Telefono e PC si incontrano in una cassetta post
 - **Nessuno deve essere al PC:** un telefono amministratore mostra un codice QR in *Gestisci telefoni → Associa un altro telefono*. L'altro telefono lo scansiona, oppure glielo mandi come link. Funziona da ovunque, tramite la tua casella Cloudflare.
 - **Decidi tu cosa può fare quello nuovo:** solo guardare o controllare, per quanto vale il codice QR e quanti telefoni fa entrare. Non crea mai un amministratore; lo fai dopo nell'elenco. Se il telefono che invita perde i diritti di amministratore, il suo codice QR non vale più da subito.
 - **Cosa serve:** questa versione sul PC e sul telefono amministratore, più la casella. Il nuovo telefono richiede la versione 5.1.0 o successiva.
+
+### Elenco dei telefoni: a quando risale l'aggiornamento di sicurezza Android? (5.3.2)
+
+- **La vera età di un telefono Android:** un Pixel dice sempre solo “Android 17”, anche dopo grandi aggiornamenti. L'elenco dei telefoni associati sul PC ora mostra anche la data dell'aggiornamento di sicurezza. L'app per telefono la invia solo al tuo PC, e di nuovo dopo ogni aggiornamento.
+- **I ritardatari si notano:** se l'aggiornamento ha più di 90 giorni, compare un ⚠. Puoi impostare il numero di giorni (“Segnala gli aggiornamenti di sicurezza più vecchi di questi giorni”) o nascondere la data (“Mostrare la data dell'aggiornamento di sicurezza dei telefoni Android”), nella parte avanzata delle impostazioni del telecomando. Anche l'app sul telefono deve avere questa versione.
 
 ### L'altra strada: Tailscale (VPN)
 

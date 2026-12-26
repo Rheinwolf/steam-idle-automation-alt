@@ -8,6 +8,18 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.3.2] – 2026-12-26
+
+### Added – Phone list: how old is Android's security update?
+- **The real age of an Android phone:** Pixels only ever say “Android 17”, even after big updates. The list of paired phones on the PC now also shows the date of the security update. The phone app sends it to your PC only, and again after every update.
+- **Late phones stand out:** if the update is more than 90 days old, a ⚠ appears next to it. You can set the number of days (“Mark security updates older than this many days”) or switch the date off (“Show the date of the security update for Android phones”), both under *Phone remote → Advanced*. The app on the phone needs this version too.
+
+## [5.3.1] – 2026-12-26
+
+### Fixed – Phone app: long values no longer squash the text
+- **Android settings readable again:** next to a long value such as “Off, but still tell me about new versions”, the words before it stood one letter per line. Such a value now goes below them; short ones stay on the right. Checked for every choice in the app and messenger settings in all 17 languages, on a narrow screen with large text.
+- **iPhone: maker switch in plain sight:** “Show the maker before the model” is now right in *App settings*, not only behind “Name of this device”. When your phone goes by its own name, the switch says that it changes nothing at the moment. Android says so too.
+
 ## [5.3.0] – 2026-12-26
 
 ### Added – Rank hunter: every next place, also far below the top 100

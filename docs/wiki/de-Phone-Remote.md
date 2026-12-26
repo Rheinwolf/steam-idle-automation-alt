@@ -180,6 +180,7 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Du entscheidest:** *App-Einstellungen → Name dieses Geräts* bietet das Modell (empfohlen), den Namen aus den Android-Einstellungen oder einen eigenen. Ein Name, der am PC vergeben wurde, geht vor.
 - **Auf Wunsch mit Hersteller:** Ein neuer Schalter macht aus „Pixel 8“ ein „Google Pixel 8“ und aus „iPhone 17 Pro“ ein „Apple iPhone 17 Pro“. Es gibt ihn auf Android und auf dem iPhone, anfangs ist er aus.
 - **Kein neues Koppeln:** Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen. Ab jetzt melden sie auch einen neuen Namen oder eine neue Android-Version.
+- **iPhone: Hersteller-Schalter ohne Versteckspiel:** „Hersteller vor dem Modell anzeigen“ steht jetzt direkt in den *App-Einstellungen*, nicht nur hinter „Name dieses Geräts“. Hat dein Handy einen eigenen Namen, sagt der Schalter dazu, dass er gerade nichts ändert. Android sagt das jetzt auch. (5.3.1)
 
 ## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (4.9.6)
 
@@ -300,6 +301,11 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 - **Am PC muss niemand sitzen:** Ein Handy mit Admin-Rechten zeigt unter *Handys verwalten → Weiteres Handy koppeln* einen QR-Code. Das andere Handy scannt ihn, oder du schickst ihn als Link. Das geht von überall, über dein eigenes Cloudflare-Postfach.
 - **Du bestimmst, was das neue darf:** nur lesen oder steuern, wie lange der QR-Code gilt und wie viele Handys er hereinlässt. Zum Admin macht er nie jemanden; das geht danach in der Liste. Verliert das einladende Handy seine Admin-Rechte, ist sein QR-Code sofort ungültig.
 - **Was es braucht:** diese Version auf dem PC und auf dem Admin-Handy, dazu das Postfach. Das neue Handy braucht Version 5.1.0 oder neuer.
+
+### Handy-Liste: Wie alt ist das Android-Sicherheitsupdate? (5.3.2)
+
+- **Das wahre Alter eines Android-Handys:** Ein Pixel sagt immer nur „Android 17“, auch nach großen Updates. Die Liste der gekoppelten Handys am PC zeigt jetzt auch das Datum des Sicherheitsupdates. Die Handy-App schickt es nur an deinen PC, und nach jedem Update neu.
+- **Update-Schlafmützen fallen auf:** Ist das Update älter als 90 Tage, steht ein ⚠ davor. Die Zahl der Tage kannst du einstellen („Sicherheitsupdates markieren, die älter als so viele Tage sind“) oder das Datum ganz ausschalten („Bei Android-Handys das Datum des Sicherheitsupdates anzeigen“), beides unter *Handy-Fernbedienung → Erweitert*. Auch die App auf dem Handy braucht diese Version.
 
 ### Der andere Weg: Tailscale (VPN)
 

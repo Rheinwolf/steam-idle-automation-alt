@@ -180,6 +180,7 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Jij beslist:** *App-instellingen → Naam van dit apparaat* biedt het model (aanbevolen), de naam uit de Android-instellingen of een eigen naam. Een naam die op de pc is gegeven, gaat voor.
 - **Met fabrikant, als je wilt:** een nieuwe schakelaar maakt van “Pixel 8” een “Google Pixel 8” en van “iPhone 17 Pro” een “Apple iPhone 17 Pro”. Hij is er op Android en op de iPhone en staat eerst uit.
 - **Niet opnieuw koppelen:** al gekoppelde telefoons melden het zodra ze de pc weer bereiken. Vanaf nu melden ze ook een nieuwe naam of een nieuwe Android-versie.
+- **iPhone: schakelaar voor de fabrikant in het zicht:** ‘Fabrikant vóór het model tonen’ staat nu direct in *App-instellingen*, niet alleen achter ‘Naam van dit apparaat’. Heeft je telefoon een eigen naam, dan zegt de schakelaar dat hij nu niets verandert. Android zegt dat ook. (5.3.1)
 
 ## Messenger tussen pc en telefoons, end-to-end versleuteld (4.9.6)
 
@@ -300,6 +301,11 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 - **Niemand hoeft bij de pc te zitten:** een telefoon met beheerdersrechten toont een QR-code onder *Telefoons beheren → Nog een telefoon koppelen*. De andere telefoon scant hem, of je stuurt hem als link. Dat werkt overal vandaan, via je eigen Cloudflare-postbus.
 - **Jij bepaalt wat de nieuwe mag:** alleen kijken of bedienen, hoelang de QR-code geldt en hoeveel telefoons hij binnenlaat. Hij maakt nooit iemand beheerder; dat doe je daarna in de lijst. Verliest de uitnodigende telefoon haar beheerdersrechten, dan is haar QR-code meteen ongeldig.
 - **Wat je nodig hebt:** deze versie op de pc en op de beheerderstelefoon, plus de postbus. De nieuwe telefoon heeft versie 5.1.0 of nieuwer nodig.
+
+### Telefoonlijst: hoe oud is de beveiligingsupdate van Android? (5.3.2)
+
+- **De echte leeftijd van een Android-telefoon:** een Pixel zegt altijd alleen ‘Android 17’, ook na grote updates. De lijst met gekoppelde telefoons op de pc toont nu ook de datum van de beveiligingsupdate. De telefoon-app stuurt die alleen naar je eigen pc, en na elke update opnieuw.
+- **Achterblijvers vallen op:** is de update ouder dan 90 dagen, dan verschijnt er een ⚠. Je kunt het aantal dagen instellen (‘Beveiligingsupdates markeren die ouder zijn dan zoveel dagen’) of de datum uitzetten (‘Bij Android-telefoons de datum van de beveiligingsupdate tonen’), in het geavanceerde deel van de instellingen van de afstandsbediening. De app op de telefoon heeft deze versie ook nodig.
 
 ### De andere weg: Tailscale (VPN)
 

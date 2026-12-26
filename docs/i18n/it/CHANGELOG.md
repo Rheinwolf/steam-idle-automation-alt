@@ -8,6 +8,18 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.3.2] – 2026-12-26
+
+### Novità – Elenco dei telefoni: a quando risale l'aggiornamento di sicurezza Android?
+- **La vera età di un telefono Android:** un Pixel dice sempre solo “Android 17”, anche dopo grandi aggiornamenti. L'elenco dei telefoni associati sul PC ora mostra anche la data dell'aggiornamento di sicurezza. L'app per telefono la invia solo al tuo PC, e di nuovo dopo ogni aggiornamento.
+- **I ritardatari si notano:** se l'aggiornamento ha più di 90 giorni, compare un ⚠. Puoi impostare il numero di giorni (“Segnala gli aggiornamenti di sicurezza più vecchi di questi giorni”) o nascondere la data (“Mostrare la data dell'aggiornamento di sicurezza dei telefoni Android”), nella parte avanzata delle impostazioni del telecomando. Anche l'app sul telefono deve avere questa versione.
+
+## [5.3.1] – 2026-12-26
+
+### Corretto – App per telefono: i valori lunghi non schiacciano più il testo
+- **Impostazioni Android di nuovo leggibili:** accanto a un valore lungo, il testo che lo precede appariva con una lettera per riga. Ora un valore così va sotto; quelli brevi restano a destra. Verificato per ogni scelta nelle impostazioni dell'app e della messaggistica in tutte le 17 lingue, su uno schermo stretto con caratteri grandi.
+- **iPhone: l'interruttore del produttore in bella vista:** «Mostra il produttore prima del modello» ora si trova direttamente in *Impostazioni dell'app*, non solo dietro «Nome di questo dispositivo». Se il telefono usa un nome proprio, l'interruttore dice che al momento non cambia nulla. Lo dice anche Android.
+
 ## [5.3.0] – 2026-12-26
 
 ### Novità – Cacciatore di classifiche: ogni prossimo posto, anche molto sotto la top 100

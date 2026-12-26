@@ -180,6 +180,7 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Ty decydujesz:** *Ustawienia aplikacji → Nazwa tego urządzenia* oferują model (zalecane), nazwę z ustawień Androida albo własną. Nazwa nadana na komputerze ma pierwszeństwo.
 - **Z producentem, jeśli chcesz:** nowy przełącznik zmienia „Pixel 8” w „Google Pixel 8”, a „iPhone 17 Pro” w „Apple iPhone 17 Pro”. Jest na Androidzie i na iPhonie, na początku wyłączony.
 - **Bez ponownego parowania:** sparowane już telefony zgłoszą to, gdy następnym razem połączą się z komputerem. Od teraz zgłaszają też nową nazwę lub nową wersję Androida.
+- **iPhone: przełącznik producenta na widoku:** „Pokazuj producenta przed modelem” jest teraz bezpośrednio w sekcji *Ustawienia aplikacji*, a nie tylko za „Nazwa tego urządzenia”. Jeśli telefon ma własną nazwę, przełącznik informuje, że teraz niczego nie zmienia. Android też to pokazuje. (5.3.1)
 
 ## Komunikator między komputerem a telefonami, szyfrowany end-to-end (4.9.6)
 
@@ -300,6 +301,11 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 - **Nikt nie musi siedzieć przy PC:** telefon z prawami administratora pokazuje kod QR w *Zarządzaj telefonami → Sparuj kolejny telefon*. Drugi telefon go skanuje albo wysyłasz go jako link. Działa to z każdego miejsca, przez twoją własną skrzynkę Cloudflare.
 - **Ty decydujesz, co wolno nowemu:** tylko podgląd czy sterowanie, jak długo kod QR jest ważny i ile telefonów wpuszcza. Nigdy nie robi z nikogo administratora; to zmienisz potem na liście. Gdy zapraszający telefon straci prawa administratora, jego kod QR od razu traci ważność.
 - **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 5.1.0 lub nowszej.
+
+### Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida? (5.3.2)
+
+- **Prawdziwy wiek telefonu z Androidem:** Pixel zawsze podaje tylko „Android 17”, nawet po dużych aktualizacjach. Lista sparowanych telefonów na komputerze pokazuje teraz także datę aktualizacji zabezpieczeń. Aplikacja na telefon wysyła ją tylko do Twojego komputera, i ponownie po każdej aktualizacji.
+- **Spóźnialskich widać od razu:** jeśli aktualizacja ma ponad 90 dni, pojawia się ⚠. Liczbę dni można ustawić („Oznaczaj aktualizacje zabezpieczeń starsze niż tyle dni”), a datę wyłączyć („Pokazuj datę aktualizacji zabezpieczeń telefonów z Androidem”), w zaawansowanej części ustawień pilota. Aplikacja na telefonie też musi mieć tę wersję.
 
 ### Druga droga: Tailscale (VPN)
 

@@ -180,6 +180,7 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Você decide:** *Configurações do app → Nome deste aparelho* oferece o modelo (recomendado), o nome das configurações do Android ou um nome seu. Um nome dado no PC tem prioridade.
 - **Com o fabricante, se quiser:** uma nova chave transforma “Pixel 8” em “Google Pixel 8” e “iPhone 17 Pro” em “Apple iPhone 17 Pro”. Ela existe no Android e no iPhone e começa desativada.
 - **Sem parear de novo:** celulares já pareados informam isso na próxima vez que alcançarem o PC. A partir de agora também informam um novo nome ou uma nova versão do Android.
+- **iPhone: a opção do fabricante à vista:** “Mostrar o fabricante antes do modelo” agora fica direto em *Configurações do app*, e não só atrás de “Nome deste aparelho”. Se o seu celular usa um nome próprio, a opção avisa que no momento não muda nada. O Android também avisa. (5.3.1)
 
 ## Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta (4.9.6)
 
@@ -300,6 +301,11 @@ Acesse este PC de qualquer lugar. O celular e o PC se encontram em uma caixa pos
 - **Ninguém precisa estar no PC:** um celular administrador mostra um código QR em *Gerenciar celulares → Parear outro celular*. O outro celular o escaneia, ou você o envia como link. Funciona de qualquer lugar, pela sua própria caixa postal da Cloudflare.
 - **Você decide o que o novo pode fazer:** só olhar ou controlar, por quanto tempo o código QR vale e quantos celulares ele deixa entrar. Ele nunca cria um administrador; isso se faz depois na lista. Se o celular que convida perder os direitos de administrador, o código QR dele deixa de valer na hora.
 - **O que é preciso:** esta versão no PC e no celular administrador, além da caixa postal. O celular novo precisa da versão 5.1.0 ou mais recente.
+
+### Lista de celulares: de quando é a atualização de segurança do Android? (5.3.2)
+
+- **A idade real de um celular Android:** um Pixel sempre diz só “Android 17”, mesmo depois de grandes atualizações. A lista de celulares pareados no PC agora mostra também a data da atualização de segurança. O app de celular a envia só para o seu PC, e de novo depois de cada atualização.
+- **Os atrasados chamam atenção:** se a atualização tem mais de 90 dias, aparece um ⚠. Você pode mudar o número de dias (“Marcar atualizações de segurança com mais de tantos dias”) ou ocultar a data (“Mostrar a data da atualização de segurança em celulares Android”), na parte avançada das configurações do controle por celular. O app no celular também precisa desta versão.
 
 ### O outro caminho: Tailscale (VPN)
 
