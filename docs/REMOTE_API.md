@@ -519,7 +519,7 @@ letter is sealed like a message. Two more kinds of content, both with the time `
   most 24. What a client does not know it keeps and passes on; what is malformed it leaves out.
 - **The later change wins** by (`w`, `v`), so all of them arrive at the same result in any order. An own change gets the time
   `max(now, old + 1)`.
-- `since` is when the circle began. Where two circles meet, the values of the older one apply; whoever is new brings no values along.
+- `since` is when the circle began. Where two circles meet, the values of the older one apply; whoever is new adds only values the circle does not have yet.
 - `m` lists the members with their signing keys. One yes on a device is a yes to the whole circle: later offers from members with the same key are
   accepted without asking. `to` names everybody who gets this letter, so that nobody passes it on to them again.
 - An offer from outside the circle waits for the user. Nothing changes on that device before the yes. An offer whose `t` is not later than the
