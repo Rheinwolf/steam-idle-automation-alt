@@ -594,6 +594,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
 | `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |
+| `remote_patch_show` (5.3.2) | an | Bei Android-Handys das Datum des Sicherheitsupdates anzeigen |
+| `remote_patch_days` | 90 | Sicherheitsupdates markieren, die älter als so viele Tage sind (0 = nie) |
 | `remote_relay_pair` (5.1.0) | an | Neue Handys über das Postfach koppeln |
 | `remote_invite_minutes` | 10 | Koppeln von überall: Minuten, bis der QR-Code abläuft |
 | `remote_invite_phones` | 1 | Koppeln von überall: Handys, die ein QR-Code hereinlässt |

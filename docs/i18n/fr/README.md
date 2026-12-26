@@ -468,6 +468,7 @@ steam-idle serve playtime
 | 5.2.9 | Assistant de configuration : les réglages les plus importants, étape par étape | ✅ |
 | 5.3.0 | Chasseur de classement : chaque place suivante, même loin du top 100 | ✅ |
 | 5.3.1 | App mobile : les valeurs longues n'écrasent plus le texte | ✅ |
+| 5.3.2 | Liste des téléphones : de quand date la mise à jour de sécurité Android ? | ✅ |
 
 ## Communauté
 
