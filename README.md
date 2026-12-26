@@ -479,6 +479,7 @@ steam-idle serve playtime
 | 5.3.0 | Rank hunter: every next place, also far below the top 100 | ✅ |
 | 5.3.1 | Phone app: long values no longer squash the text | ✅ |
 | 5.3.2 | Phone list: how old is Android's security update? | ✅ |
+| 5.3.3 | Messenger: the same settings on all devices | ✅ |
 
 ## For developers
 

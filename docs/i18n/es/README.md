@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 5.3.0 | Cazador de rangos: cada puesto siguiente, también muy por debajo del top 100 | ✅ |
 | 5.3.1 | App del móvil: los valores largos ya no aplastan el texto | ✅ |
 | 5.3.2 | Lista de móviles: ¿de cuándo es la actualización de seguridad de Android? | ✅ |
+| 5.3.3 | Mensajería: los mismos ajustes en todos los dispositivos | ✅ |
 
 ## Comunidad
 

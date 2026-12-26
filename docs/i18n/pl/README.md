@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 5.3.0 | Łowca rankingów: każde następne miejsce, także daleko poza pierwszą setką | ✅ |
 | 5.3.1 | Aplikacja na telefon: długie wartości nie zgniatają już tekstu | ✅ |
 | 5.3.2 | Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida? | ✅ |
+| 5.3.3 | Komunikator: te same ustawienia na wszystkich urządzeniach | ✅ |
 
 ## Społeczność
 

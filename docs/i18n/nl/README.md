@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 5.3.0 | Ranglijstjager: elke volgende plaats, ook ver onder de top 100 | ✅ |
 | 5.3.1 | Telefoon-app: lange waarden drukken de tekst niet meer plat | ✅ |
 | 5.3.2 | Telefoonlijst: hoe oud is de beveiligingsupdate van Android? | ✅ |
+| 5.3.3 | Messenger: dezelfde instellingen op alle apparaten | ✅ |
 
 ## Community
 
