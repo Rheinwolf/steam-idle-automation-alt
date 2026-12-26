@@ -470,6 +470,7 @@ steam-idle serve playtime
 | 5.3.1 | Telefon uygulaması: uzun değerler artık metni ezmiyor | ✅ |
 | 5.3.2 | Telefon listesi: Android güvenlik güncellemesi ne kadar eski? | ✅ |
 | 5.3.3 | Mesajlaşma: tüm cihazlarda aynı ayarlar | ✅ |
+| 5.3.4 | Bildirimler: 29 yerine tek ileti ve daha derli toplu ayarlar | ✅ |
 
 ## Topluluk
 
