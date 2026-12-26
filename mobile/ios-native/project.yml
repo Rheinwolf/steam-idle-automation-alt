@@ -90,6 +90,8 @@ targets:
         buildPhase: resources
       - path: ../../tests/fixtures/shared/chat_vectors.json
         buildPhase: resources
+      - path: ../../tests/fixtures/shared/chat_sync_play.json
+        buildPhase: resources
     dependencies:
       - target: SIARemote
     settings:
