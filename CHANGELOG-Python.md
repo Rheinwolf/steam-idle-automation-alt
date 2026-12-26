@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.3.0] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_rank_places.py`), +1 (`tests/test_qt_rank.py`)
+
 ## [5.2.9] – 2026-12-26
 
 ### Added – Setup assistant: step by step through the most important settings
