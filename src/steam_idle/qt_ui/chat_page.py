@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+from typing import Any, Callable
 
 from PySide6.QtCore import QEvent, QSize, Qt, QTimer
 from PySide6.QtGui import QAction, QFont, QFontMetrics
@@ -19,7 +20,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from ..chat_client import BURN, GROUP, MAX_NAME, MAX_TEXT
 from .chat_bubbles import Bubble, View
-from .common import ask, guard_wheel, list_text_percent, mnemonic_safe, plain
+from .common import ask, guard_wheel, list_text_percent, mnemonic_safe, plain, tell
 
 STEP = 100          # so many messages are on the page at first, and so many more with every press
 WHERE = {"off": ("ch_off_pc", "chat"), "library": ("ch_need_library", ""), "key": ("ch_need_key", ""), "busy": ("ch_need_key", "")}
@@ -32,7 +33,7 @@ def pure(label):
 
 
 def safe_text(t) -> str:
-    return "\n\n".join(t(f"ch_safe_{i}") for i in range(1, 6))
+    return "\n\n".join(t(f"ch_safe_{i}") for i in (1, 2, 3, 4, 6, 5))      # 5 has the last word
 
 
 class SafeDialog(MessageBoxBase):
@@ -82,6 +83,40 @@ class NumberDialog(MessageBoxBase):
     def _accept(self) -> None:
         self.choice = "accept"
         self.accept()
+
+
+class SyncAsk(QWidget):
+    """Another device wants to have the same settings everywhere: yes or no (:mod:`steam_idle.chat_sync`)."""
+
+    def __init__(self, win, desk: Callable[[], Any], parent=None) -> None:
+        super().__init__(parent)
+        self.win, self.desk, self.who = win, desk, ""
+        row = QHBoxLayout(self)
+        row.setContentsMargins(0, 0, 0, 0)
+        self.text = pure(BodyLabel("", self))
+        self.text.setWordWrap(True)
+        row.addWidget(self.text, 1)
+        self.yes = PrimaryPushButton(FIF.SYNC, mnemonic_safe(win.t("ch_sync_yes")), self)
+        self.yes.clicked.connect(lambda: self._say(True))
+        self.no = PushButton(mnemonic_safe(win.t("ch_sync_no")), self)
+        self.no.clicked.connect(lambda: self._say(False))
+        row.addWidget(self.yes)
+        row.addWidget(self.no)
+        self.show_()
+
+    def show_(self) -> None:
+        desk, name = self.desk(), ""
+        if desk.client is not None and not desk.problem():
+            with desk.lock:
+                self.who = next(iter(desk.client.circle.asking()), "")
+                name = desk.client.people[self.who]["name"] if self.who else ""
+        self.text.setText(self.win.t("ch_sync_ask", name=name) if name else "")
+        self.setVisible(bool(name))
+
+    def _say(self, yes: bool) -> None:
+        who = self.who
+        self.desk().do(lambda c: c.circle.join(who) if yes else c.circle.refuse(who))
+        self.show_()
 
 
 class GroupDialog(MessageBoxBase):
@@ -166,6 +201,8 @@ class ChatPage(QWidget):
         for b in (self.group_new, safe, gear):
             top.addWidget(b)
         root.addLayout(top)
+        self.ask = SyncAsk(self.win, lambda: self.desk, self)
+        root.addWidget(self.ask)
 
         self.pages = QStackedWidget(self)
         root.addWidget(self.pages, 1)
@@ -305,6 +342,7 @@ class ChatPage(QWidget):
 
     # -- showing -------------------------------------------------------------------------------------
     def refresh(self) -> None:
+        self.ask.show_()
         problem = self.desk.problem()
         if not problem and not self.s.remote_enabled and not self.desk.client.chats:
             text, self._where = "ch_need_remote", "remote"
@@ -407,7 +445,7 @@ class ChatPage(QWidget):
             self._suspect = next((w for w in inside if (c.people.get(w) or {}).get("new")), "")
             suspect = c.people[self._suspect]["name"] if self._suspect else ""
             names = ", ".join(c.people[w]["name"] for w in reach) if group else ""
-            owner = bool(group and chat.get("owner") == c.me and not chat.get("out"))
+            owner = group and c.can_change(cid)
         self.name.setText(title)
         self.under.setText(names if group else t("ch_checked" if person.get("checked") else "ch_unchecked"))
         self.number.setVisible(not group and bool(person) and not suspect)
@@ -564,7 +602,14 @@ class ChatPage(QWidget):
             name, inside = self.desk.client.title(cid), set(self.desk.client.others(cid))
         dialog = GroupDialog(self.win, self.t("ch_group_edit"), self._friends(), name, inside)
         if dialog.exec():
-            self.desk.do(lambda c: c.change_group(cid, dialog.box.text(), dialog.members()))
+            name, who = dialog.box.text(), dialog.members()
+            self.desk.do(lambda c: c.change_group(cid, name, who))
+            with self.desk.lock:
+                c = self.desk.client
+                owner = (c.chats.get(cid) or {}).get("owner", c.me)
+                there = c.people.get(owner, {}).get("name", "?") if owner != c.me else ""
+            if there:
+                tell(self.win, self.t("ch_sync_sent", name=there))
             self.refresh()
 
     # -- events ------------------------------------------------------------------------------------------
