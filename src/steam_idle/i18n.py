@@ -3594,6 +3594,12 @@ from .i18n_phones import TEXTS as _PHONES_TEXTS  # noqa: E402
 for _lang, _texts in _PHONES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v5.3.6: the settings of the program on the phone, also in its own file (all 17 languages)
+from .i18n_remote_settings import TEXTS as _REMOTE_SETTINGS_TEXTS  # noqa: E402
+
+for _lang, _texts in _REMOTE_SETTINGS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.9.6: the messenger between PC and phones, also in its own file (all 17 languages)
 from .i18n_chat import TEXTS as _CHAT_TEXTS  # noqa: E402
 
