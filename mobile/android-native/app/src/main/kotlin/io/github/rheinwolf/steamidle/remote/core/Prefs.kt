@@ -132,6 +132,7 @@ data class Prefs(
                 flag("note_standby", { it.notifyStandby }) { copy(notifyStandby = it) },
                 flag("note_free", { it.notifyFreeClaimed }) { copy(notifyFreeClaimed = it) },
                 flag("note_start", { it.notifyStarted }) { copy(notifyStarted = it) },
+                flag("note_news", { it.notifyNews }) { copy(notifyNews = it) },
                 flag("line_live", { it.live }) { copy(live = it) },
                 flag("line_road", { it.liveRoad }) { copy(liveRoad = it) },
                 pick("line_minutes", roadChoices, { it.roadMinutes }) { copy(roadMinutes = it) },

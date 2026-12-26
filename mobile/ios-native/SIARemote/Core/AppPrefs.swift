@@ -221,7 +221,7 @@ struct AppPrefs: Codable, Equatable {
         var all: [Common] = [.pick("note", \.chatNote, chatNotes), .flag("receipts", \.chatReceipts), .flag("secret", \.chatSecret), .flag("shade", \.chatShade)]
         all += [.pick("burn", \.chatBurn, ChatClient.burns), .pick("keep", \.chatKeepDays, chatKeeps), .pick("keys", \.chatKeyDays, ChatClient.keyChoices)]
         all += [.flag("note_game", \.notifyGameFinished), .flag("note_done", \.notifyModuleFinished), .flag("note_stop", \.notifyStopped)]
-        all += [.flag("note_standby", \.notifyStandby), .flag("note_free", \.notifyFreeClaimed), .flag("note_start", \.notifyStarted)]
+        all += [.flag("note_standby", \.notifyStandby), .flag("note_free", \.notifyFreeClaimed), .flag("note_start", \.notifyStarted), .flag("note_news", \.notifyNews)]
         all += [.flag("island_on", \.liveActivity), .flag("island_play", \.livePlaytime), .flag("island_ach", \.liveAchievements)]
         all += [.flag("island_free", \.liveFree), .flag("island_stop", \.liveButton), .flag("island_clock", \.liveClock)]
         all += [.pick("road_way", \.road, ["auto", "home", "only"])]

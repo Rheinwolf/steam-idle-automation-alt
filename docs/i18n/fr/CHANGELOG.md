@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.3.5] – 2026-12-27
+
+### Nouveau – Les mêmes réglages sur tous les appareils, pas seulement dans la messagerie
+- **Un changement, et il vaut partout :** « Mêmes réglages sur tous les appareils » a maintenant sa propre page dans les réglages du PC et des téléphones. En plus de la messagerie, cela comprend le choix des notifications, le journal, le ping, l'historique des versions, les mises à jour, le chemin vers le PC et d'autres choses. Le PC participe avec les réglages qu'il a en commun avec les téléphones.
+- **Ce qui reste propre à chaque appareil :** l'apparence, les couleurs, la taille du texte, les connexions, les clés et les dossiers ne sont jamais partagés. Sous « Partagé depuis les autres réglages », chaque appareil peut aussi laisser de côté des thèmes entiers.
+- **Déjà activé ?** Alors chaque appareil demande encore une fois si les autres réglages peuvent participer. Jusqu'à votre oui, seule la messagerie est partagée. Tous les appareils ont besoin de cette version.
+
 ## [5.3.4] – 2026-12-27
 
 ### Nouveau – Notifications : un message au lieu de 29, et des réglages mieux rangés

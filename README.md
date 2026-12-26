@@ -481,6 +481,7 @@ steam-idle serve playtime
 | 5.3.2 | Phone list: how old is Android's security update? | ✅ |
 | 5.3.3 | Messenger: the same settings on all devices | ✅ |
 | 5.3.4 | Notifications: one message instead of 29, and tidier settings | ✅ |
+| 5.3.5 | The same settings on all devices, not only in the messenger | ✅ |
 
 ## For developers
 
