@@ -479,6 +479,7 @@ steam-idle serve playtime
 | 5.3.6 | Die Einstellungen des Programms auf dem Handy | ✅ |
 | 5.3.7 | Handy-App: Die Demo mischt sich nicht mehr mit deinem echten PC | ✅ |
 | 5.3.8 | Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC | ✅ |
+| 5.3.9 | Ranglisten-Jäger: Plätze und Stunden in einer Liste, Zahlenkarten ganz oben | ✅ |
 
 ## Community
 
