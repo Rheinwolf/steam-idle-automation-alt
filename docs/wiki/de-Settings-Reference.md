@@ -211,9 +211,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `slot_share_total` | 32 | Plätze für beide Modi zusammen (1–32) |
 | `slot_share_pick` | `most_left` | Welches Spiel Platz macht: `most_left` = Am weitesten vom Ziel entfernt / `least_left` = Am nächsten am Ziel / `newest` = Zuletzt gestartet / `longest_run` = Läuft am längsten |
 | `slot_share_same_game` | an | Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz |
-| `playlist_active` | `""` | Was läuft (4.5.1): `""` = Ganze Bibliothek / `@paid` = Nur bezahlte Spiele / `id` = Playlists |
+| `playlist_active` | `""` | Was läuft (4.5.1): `""` = Ganze Bibliothek / `@paid` = Nur bezahlte Spiele / `@free` = Nur kostenlose Spiele / `@free_first` = Erst kostenlose, dann bezahlte Spiele / `@paid_first` = Erst bezahlte, dann kostenlose Spiele / `@touch` = Jedes Spiel kurz anspielen (5.4.1) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (bis du stoppst) / `total` (bis jedes Spiel X h hat) / `each` (X h je Spiel, dann Schluss) / `app` (Ziel aus den Einstellungen), `hours`, `parallel` (Spiele gleichzeitig (0 = automatisch)), `order` = `list` (wie in dieser Liste) / `app` (wie über der Bibliothek gewählt), `excluded` (Auch Spiele von der Ausschlussliste laufen lassen) |
 | `playlist_paid` | `goal: app` | Nur bezahlte Spiele: `goal`, `hours`, `parallel`, `unsold` (Auch Spiele, die Steam nicht mehr verkauft (Preis unbekannt)) |
+| `playlist_split` | `goal: app` | Erst kostenlose, dann bezahlte Spiele / Erst bezahlte, dann kostenlose Spiele / Nur kostenlose Spiele: `goal`, `hours`, `parallel`, `fill` (Die untere Tabelle darf Plätze nutzen, die die obere frei lässt), `unknown` (Spiele ohne Preis), `family` (Aus der Familie geliehene Spiele) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Jedes Spiel kurz anspielen: Minuten je Spiel, 1–600 (5.4.1) |
+| `touch_games` | `all` | Welche Spiele: `all` = Alle Spiele gemischt / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Minuten extra, 0–30. Steam zählt in ganzen Minuten und etwas verspätet. Mit etwas Reserve ist das Ziel sicher erreicht. (5.4.1) |
+| `touch_parallel` | `0` | Jedes Spiel kurz anspielen: Spiele gleichzeitig (0 = automatisch), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | Welche Liste zuerst: `all` = Alle / `open` = Offen / `done` = Fertig / `skipped` = Übersprungen (5.4.1) |
+| `list_start_when` | `switch` | Wann sie ausgewählt wird: `switch` = Bei jedem Wechsel in eine Ansicht / `start` = Nur beim Programmstart, danach merkt sich jede Ansicht ihre Liste (5.4.1) |
+| `list_start_playtime` | `""` | Welche Liste zuerst – Spielzeit: `""` = Wie für alle Ansichten (5.4.1) |
+| `list_start_achievements` | `""` | Welche Liste zuerst – Achievements: `""` = Wie für alle Ansichten / `checked` = Geprüft (5.4.1) |
+| `list_start_free` | `""` | Welche Liste zuerst – Free Packages: `""` = Wie für alle Ansichten (5.4.1) |
 | `slot_share_resume` | `first` | Pausierte Spiele laufen weiter: `first` = als Erstes, vor allen anderen / `queue` = in der normalen Reihenfolge |
 | `slot_share_batch` | 1 | Platz machen, sobald so viele Spiele warten |
 | `slot_share_wait_minutes` | 60 | … oder nach so vielen Minuten Wartezeit (0 = nie) |
@@ -386,6 +396,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | Sammelkarten |
 | `cards_order` | fewest_drops | Reihenfolge: `fewest_drops` wenigste Drops zuerst, `most_drops` meiste Drops zuerst, `least_played` am wenigsten gespielt zuerst, `most_played` am meisten gespielt zuerst, `name` nach Name, `appid` nach AppID, `random` zufällig (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Aufwärmen: Spiele unter so vielen Stunden zuerst gemeinsam laufen lassen (0 = aus) / Spiele gleichzeitig beim Aufwärmen (4.0.4) |
+| `cards_mode` | `sweep` | Sammelkarten – Wie: `sweep` = In einem Rutsch (empfohlen) / `all` = Alle gleichzeitig / `own` = Eigene Zahlen (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Sammelkarten – Stunden, die ein Spiel vorher braucht (5.4.2) |
+| `cards_quick_minutes` | 5 | Sammelkarten – Nach neuen Karten sehen alle (Minuten) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Sammelkarten – Stunden ohne Karte, bis andere vorgehen (5.4.2) |
+| `cards_hold_others` | an | Sammelkarten – Spielzeit und Achievements so lange pausieren (5.4.2) |
+| `cards_tell` | `card` | Sammelkarten – Meldung ans Handy: `card` = bei jeder Karte / `game` = bei jedem fertigen Spiel / `end` = nur wenn alles fertig ist / `off` = nie (5.4.2) |
 | `market_sell_enabled` | off | Verkaufen erlauben (immer mit Vorschau und Rückfrage) (4.0.4) |
 | `market_strategy` | lowest | Preisregel: `lowest` wie das günstigste Angebot, `undercut` knapp unter dem günstigsten Angebot, `median` Median der letzten Verkäufe, `higher` der höhere Wert aus Angebot und Median (4.0.4) |
 | `market_undercut` | 1 | Unterbieten um (Cent) (4.0.4) |
@@ -541,6 +557,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `swap_people` | [] | Karten tauschen – Person hinzufügen (5.0.3) |
 | `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (5.0.3) |
 | `boom_timer_seconds` | 120 | Selbstzerstörungsmodus – Sicherheits-Timer (Sekunden, mindestens 120) (5.0.4) |
+| `boom_what` | `idle` | Selbstzerstörungsmodus – Art der Selbstzerstörung. „In echt“ heißt: Steam startet das Spiel, als hättest du auf Spielen geklickt. Programme, Werkzeuge und Spiele, die noch ein Update brauchen, bleiben draußen, ebenso alles, was die Schutzregeln aussperren. Spiele, die über einen anderen Launcher laufen, musst du eventuell selbst schließen. `idle` = Die ganze Bibliothek im Idle / `real` = Alle installierten Spiele in echt / `both` = Beides: Installierte in echt, der Rest im Idle (5.4.0) |
+| `boom_phone` | off | Selbstzerstörungsmodus – Handys dürfen diesen Modus starten. Aus (empfohlen): Kein Handy kann ihn starten, auch kein Admin-Handy. Stoppen geht immer. Diesen Schalter kann man nur hier am PC ändern. (5.4.0) |
+| `boom_real_pause` | 5.0 | Selbstzerstörungsmodus – Echte Spiele: Pause zwischen zwei (Sekunden) (5.4.0) |
+| `boom_real_max` | 0 | Selbstzerstörungsmodus – Echte Spiele: höchstens (0 = alle) (5.4.0) |
+| `boom_real_grace` | 10 | Selbstzerstörungsmodus – Echte Spiele: Zeit zum freiwilligen Schließen (Sekunden) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Selbstzerstörungsmodus – Was startet (5.0.4) |
 | `boom_excluded` | off | Selbstzerstörungsmodus – Auch ausgeschlossene Spiele starten (5.0.4) |
 | `boom_wave` | 10 | Selbstzerstörungsmodus – Spiele je Welle (5.0.4) |

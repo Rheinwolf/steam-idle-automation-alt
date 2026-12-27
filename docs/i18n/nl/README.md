@@ -476,6 +476,9 @@ steam-idle serve playtime
 | 5.3.7 | Telefoon-app: de demo loopt niet meer door je echte pc heen | ✅ |
 | 5.3.8 | Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc | ✅ |
 | 5.3.9 | Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan | ✅ |
+| 5.4.0 | Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten | ✅ |
+| 5.4.1 | Gratis en betaalde games na elkaar, en jij kiest de eerste lijst | ✅ |
+| 5.4.2 | Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is | ✅ |
 | 5.4.7 | Android: een widget voor het startscherm | ✅ |
 | 5.4.8 | Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app | ✅ |
 | 5.5.0 | iPhone: de widget haalt Android in | ✅ |

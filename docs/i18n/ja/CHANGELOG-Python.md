@@ -10,6 +10,24 @@
 
 - **Tests:** +21 (`tests`)
 
+## [5.4.2] – 2026-12-27
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
+## [5.4.1] – 2026-12-27
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +35 (`tests`)
+
+## [5.4.0] – 2026-12-27
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### 変更 – ランキングハンター: 順位と時間を 1 つの一覧に、数字のカードを一番上に

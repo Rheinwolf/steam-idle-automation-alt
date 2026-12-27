@@ -34,6 +34,20 @@
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`)
 
+## [5.4.2] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+## [5.4.1] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.4.0] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
 ## [5.3.9] – 2026-12-27
 
 沒有單獨的變更。此版本只變更桌面應用程式。
