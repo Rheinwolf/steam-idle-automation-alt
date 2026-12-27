@@ -231,6 +231,8 @@ login_done	Pronto, “%1$s” está conectado à Steam de novo.
 login_offline	O PC não consegue acessar a Steam agora e continua tentando.
 login_noapp	O app da Steam não abriu. Instale-o, entre nele e toque de novo.
 d_store	Página da loja
+d_share	Compartilhar o link da loja
+notify_blocked_ios	O iOS bloqueia as notificações deste app. Permita-as nos Ajustes.
 d_old_pc	Seu PC ainda usa a versão %1$s. Atualize para ver todos os detalhes aqui.
 d_done_of	%1$d de %2$d concluídos
 d_of_n	de %1$s
@@ -329,7 +331,7 @@ w_text	Como está seu PC e quais jogos estão rodando.
 w_choice	O que mostrar
 w_covers	Mostrar capas
 w_open_once	Abra o app uma vez para preencher o widget.
-w_no_group	Os widgets da tela de início ficam vazios neste iPhone: esta cópia do app foi assinada sem pasta compartilhada. A Atividade ao Vivo, a Siri e a Central de Controle funcionam mesmo assim.
+w_no_group	Esta cópia do app foi assinada sem um espaço comum para o app e seus widgets, então um widget provavelmente ficará vazio. Isso é normal com o Sideloadly e um Apple ID gratuito. Instalada com AltStore ou SideStore, ela deve ter esse espaço; pelo TestFlight, sempre tem. Atividade ao vivo, Siri e Central de Controle funcionam mesmo assim.
 w_group_ok	Os widgets estão prontos: segure um espaço livre da tela de início e procure este app.
 in_part	Área
 in_on	Ligado
@@ -668,7 +670,55 @@ tw_fixed_wait	aguardando a Steam
 tw_unknown	Não dá para verificar, a Steam não informa números: %s
 tw_wait_hint	A Steam atualiza com atraso e aos saltos. Por isso o alarme só vem após %s sem um novo minuto.
 tw_check	Verificar agora
-pcset_title	Configurações do programa
+vo_title	Comando de voz
+vo_say	Diga o que o PC deve fazer
+vo_examples	Por exemplo
+vo_ex_start	Inicie %1$s
+vo_ex_stop	Pare %1$s
+vo_ex_all	Pare tudo
+vo_ex_part	Inicie o tempo de jogo
+vo_ex_slots	12 jogos ao mesmo tempo
+vo_ex_open	Mostre %1$s
+vo_ex_status	Quanto falta?
+vo_speak	Falar
+vo_again	Falar de novo
+vo_type	Ou digite
+vo_heard	Ouvi
+vo_listening	Estou ouvindo …
+vo_slots	Jogos ao mesmo tempo: %1$s
+vo_open	Mostrar %1$s
+vo_unknown	Não entendi.
+vo_else	Ou você quis dizer
+vo_running	Já está rodando.
+vo_idle	Não está rodando agora.
+vo_excluded	Este jogo está excluído. Ele só inicia quando você permitir de novo no PC.
+vo_go	Executar
+vo_in	Executa em %1$s s
+vo_none	Este celular não tem reconhecimento de voz. Você pode digitar o comando.
+vo_nothing	Não ouvi nada. Tente de novo.
+vo_denied	O app não pode usar o microfone ou o reconhecimento de voz. Você pode permitir os dois nos ajustes do iPhone ou digitar o comando.
+vo_button	Botão de microfone na visão geral
+vo_ask	Antes de executar um comando
+vo_ask_always	Sempre perguntar
+vo_ask_soon	Esperar 3 segundos e executar
+vo_ask_unsure	Perguntar só em caso de dúvida
+vo_ask_hint	Ao desbloquear conquistas, sempre pergunta, porque não dá para desfazer.
+vo_auto	Ouvir assim que abrir
+vo_lang	Idioma que você fala
+vo_lang_app	Como o app
+vo_local	Reconhecer no celular se possível
+vo_local_hint	Assim sua voz fica no celular. Ele pode entender um pouco menos, e o idioma precisa estar baixado nele.
+vo_privacy	Quem ouve é o reconhecimento de voz do seu celular. Este app não tem acesso ao microfone: recebe só o texto e o envia ao seu PC.
+vo_privacy_ios	O reconhecimento de voz da Apple transforma sua voz em texto, no iPhone ou na Apple. Este app não guarda gravação e envia só o texto ao seu PC.
+vo_mic	O app ouve enquanto você diz um comando para o seu PC. Ele não guarda gravação.
+vo_speech	Seu comando falado vira texto para que o seu PC o entenda.
+in_voice	Comando de voz
+in_voice_text	Diga ou digite o que o PC deve fazer, por exemplo “Inicie Portal 2”. Ele pergunta antes de executar.
+in_voice_say	Comando
+in_voice_ask	O que o PC deve fazer?
+in_voice_no	Não entendi “%1$s”.
+say_voice	Comando para %1$s
+pcset_title	Todas as configurações do PC
 pcset_sub	Mude daqui as configurações do programa no PC
 pcset_search	Buscar configurações
 pcset_none	Nenhuma configuração encontrada.
@@ -720,6 +770,154 @@ fleet_add_minutes	Validade (minutos)
 fleet_add_count	Celulares que deixa entrar
 fleet_add_go	Criar QR code
 fleet_add_send	Enviar link
+d_places	Próximas posições
+d_place_up	▲ %1$s desde %2$s
+d_place_down	▼ %1$s desde %2$s
+d_place_same	sem mudança desde %1$s
+d_place_estimated	Estimado a partir da sua posição, das suas horas e dos jogadores no topo. Assim que você tiver subido por um dia, vale a sua subida real.
+d_place_measured	Calculado a partir da sua subida real desde %1$s.
+d_area_country	País
+d_area_region	Região
+d_area_world	Mundo
+d_rank_ladder	Steam Ladder em %1$s: conhece %2$s suas.
+d_ladder_ask	Perguntar de novo ao Steam Ladder
+d_ladder_fresh	O Steam Ladder lê suas horas de novo a partir de %1$s.
+d_ladder_wait	Você pode perguntar de novo a partir de %1$s.
+d_ladder_asking	Perguntando ao Steam Ladder …
+d_ladder_limit	Limite: %1$s de %2$s consultas na última hora.
+d_ladder_key	O Steam Ladder não aceita a chave.
+d_ladder_unknown	O Steam Ladder não conhece este perfil. Abra-o uma vez em steamladder.com.
+d_ladder_throttled	O Steam Ladder pede uma pausa. O aplicativo tentará mais tarde.
+d_ladder_network	O Steam Ladder está inacessível no momento.
+boom_name	Modo autodestruição
+boom_warning	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps)
+boom_warning_real	ATENÇÃO! Este modo inicia DE VERDADE TODOS OS JOGOS INSTALADOS, TODOS AO MESMO TEMPO!! (No seu caso: %1$s jogos)
+boom_warning_both	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps, %2$s deles DE VERDADE)
+boom_real_note	Os jogos reais abrem com janelas, gráficos e som. Ao parar, são fechados, à força se preciso: o progresso não salvo se perde.
+boom_safe_title	Ufa, que sorte!
+boom_safe_text	Você não pode iniciar este modo à distância. Seu PC continua vivo.
+boom_safe_how	Quem quiser mesmo precisa permitir no PC: Configurações → Tempo de jogo → Modo autodestruição.
+boom_safe_ok	Deixar viver
+boom_text	Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar.
+boom_unproven	Sabe-se que a Steam conta 32 jogos ao mesmo tempo. Não há prova de que conte mais. Jogos excluídos, emprestados ou ainda reembolsáveis ficam de fora.
+boom_ram	Memória necessária: cerca de %1$s GB. Livre agora: %2$s de %3$s GB.
+boom_wait	“Iniciar” será liberado em %1$s. Aproveite para salvar tudo.
+boom_open	“Iniciar” está liberado. Tudo salvo?
+boom_go	Iniciar tudo
+boom_stop	Encerrar autodestruição
+boom_live	%1$s de %2$s rodando, %3$s com falha, %4$s GB de memória livre
+boom_clearing	Preparando: os jogos em execução encerram e as configurações são copiadas …
+boom_stopping	A autodestruição está encerrando. Todos os jogos estão fechando …
+boom_crash_pc	Da última vez o PC não sobreviveu.
+boom_crash_app	Da última vez o programa não sobreviveu.
+boom_crash_facts	Início %1$s, durou %2$s, até %3$s de %4$s jogos, memória livre no fim: %5$s, último jogo iniciado: %6$s.
+boom_seen	Entendi
+cards_open	Cartas colecionáveis
+cards_start	Iniciar farm
+cards_stop	Parar farm
+cards_title	Coletar todas as cartas pendentes
+cards_loading	Lendo sua página de insígnias …
+cards_stopping	O farm de cartas está parando …
+cards_hint	Percorre todos os jogos que ainda têm cartas pendentes, fecha cada um com a última carta e inicia o próximo. O Steam quase não dá cartas com vários jogos abertos, por isso eles vão um após o outro.
+cards_hold_note	Tempo de jogo e Conquistas ficam em pausa enquanto as cartas são coletadas e depois continuam sozinhos.
+cards_state_warm	aquecendo, faltam %1$s
+cards_state_next	próxima carta em cerca de %1$s
+cards_state_soon	próxima carta a qualquer momento
+cards_state_wait	aguardando
+cards_sum	Jogos: %1$s · cartas pendentes: %2$s
+cards_sum_time	tudo pronto em cerca de %1$s
+cards_sum_now	recebidas nesta rodada: %1$s
+cards_sum_paused	em pausa
+cards_came	Cartas recebidas
+cards_came_none	Nenhuma carta recebida ainda.
+cards_none	Nenhuma carta pendente.
+cards_paused	Em pausa enquanto as cartas são coletadas
+cards_login	O PC ainda não entrou no Steam pela web. Faça isso em Pacotes grátis.
+cards_col_drops	Cartas restantes
+pty_title	%1$s alcançadas!
+pty_joke_0	O PC fez o trabalho. A glória é sua.
+pty_joke_1	Ninguém perguntou à conta de luz o que ela acha disso.
+pty_joke_2	Em algum lugar, uma placa de vídeo está pedindo folga.
+pty_line	%1$s alcançadas em %2$s
+pty_line_old	%1$s alcançadas
+pty_show	Mostrar imagem
+pty_window	Metas alcançadas
+pty_hint	Cada meta é comemorada uma única vez. A imagem fica neste dispositivo até você salvar ou compartilhar.
+pty_share	Compartilhar imagem
+pty_none	Nenhuma meta alcançada ainda. A primeira festa ainda está por vir.
+pty_pic_total	Tempo de jogo total na Steam
+pty_pic_days	%1$s sem parar
+pty_pic_games	%1$s jogos jogados
+pty_form_wide	largo
+pty_form_square	quadrado
+pty_form_story	vertical
+pty_day	1 dia
+pty_days	%1$s dias
+d_chase	Calculadora de ultrapassagem
+d_chase_pace	Minhas horas por dia
+d_chase_still	Se ele parar
+d_chase_same	Se continuar assim
+d_chase_nonstop	Se jogar 24 h por dia
+d_chase_passed	já ultrapassado
+d_chase_keeps	nunca, diferença igual
+d_chase_grows	nunca, a diferença cresce
+d_chase_unknown	ritmo desconhecido
+d_cost	Custo da eletricidade
+d_cost_today	Hoje
+d_cost_week	Últimos 7 dias
+d_cost_month	Este mês
+d_cost_year	Este ano
+d_cost_all	Tudo o que foi registrado
+d_cost_estimate	Estimado com %1$s W e %2$s por kWh.
+d_cost_typical	São valores típicos, não os seus. Informe os seus nas configurações.
+d_cost_since	Registrado desde %1$s.
+d_cost_none	Nenhum tempo registrado ainda.
+d_cost_around	Dia e noite, seriam cerca de %1$s em 30 dias.
+d_cost_thousand	1.000 horas de jogo custam cerca de %1$s.
+d_cost_extra	Enquanto o PC estaria ligado de qualquer jeito, só contam %1$s W.
+wg_title	Widget da tela inicial
+wg_hint	Mostra na tela inicial o que o seu PC está fazendo, sem abrir o app. Você também pode manter pressionado um espaço livre, tocar em Widgets e procurar SIA Remote.
+wg_add	Adicionar um widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Tudo de relance
+wg_main	PC principal
+wg_button	Botão para iniciar e parar
+wg_button_ach	O widget só pode parar as conquistas. Elas são iniciadas no app, porque lá ele pergunta antes.
+wg_clear	Transparência
+wg_size	Tamanho do texto
+wg_games	Número máximo de jogos
+wg_order	Ordem dos jogos
+wg_order_soon	Quase concluídos primeiro
+wg_order_far	Menos avançados primeiro
+wg_order_pc	Como no PC
+wg_value	Número ao lado de cada jogo
+wg_value_share	Porcentagem
+wg_value_hours	Horas e meta
+wg_value_left	Horas restantes
+wg_fill	As capas se enchem com o progresso
+wg_name	Nome do PC
+wg_time	Hora dos números
+wg_refresh	Botão para atualizar
+wg_now	Atualizar agora
+wg_tap	Um toque abre
+wg_tap_page	A página correspondente
+wg_tap_home	A página inicial
+wg_every	Buscar números novos
+wg_every_hint	Às vezes o Android adia isso um pouco para poupar bateria. Com os avisos imediatos ligados, eles também mantêm o widget atualizado.
+wg_never	Só ao tocar
+wg_spare	Pausar com bateria fraca
+wg_off	PC inacessível
+wg_as_of	Dados de: %1$s
+wg_loading	Carregando …
+wi_closed	Sem acesso aos dados do app. Toque para ver o motivo.
+wi_like_app	Como o app
+wi_spare	Pausar no Modo Pouca Energia
+wi_how	Segure um ponto livre da tela de início, toque em Editar e depois em Adicionar Widget, e procure SIA Remote. Depois, segure o widget e escolha “Editar Widget”: cada um tem seus próprios ajustes.
+wi_buttons	Os botões funcionam sem abrir o app. O widget só pode parar as conquistas; elas são iniciadas no app, porque lá há uma confirmação antes.
+wi_every_hint	O widget consulta seu PC sozinho, a cada 30 minutos ou como você escolher. O momento exato é decidido pelo iOS. Com o app aberto, ele repassa os números.
+wi_ready	Pronto
+wi_unsure	Pode ficar vazio
 ch_title	Mensageiro
 ch_hint	Escrever do PC para os celulares e de volta, a dois ou em grupo. Ninguém precisa. Está aqui mesmo assim.
 ch_empty	Ninguém por aqui ainda. Pareie um celular e abra o mensageiro nele uma vez.
@@ -788,8 +986,13 @@ chat_burn	Novas mensagens se autodestroem após a leitura
 chat_key_days	Nova chave de cartas após
 chat_keep_days	Apagar mensagens deste aparelho após
 ch_sync	Mesmas configurações em todos os aparelhos
-ch_sync_hint	Mude aqui uma configuração e ela muda também nos outros: no mensageiro e em tudo o que você escolher abaixo. Design, cores, logins e pastas ficam sempre em cada aparelho. Cada aparelho pergunta uma vez se pode participar. No início valem as configurações do aparelho em que você ativa isto. Requer a versão 5.3.5 em todos.
+ch_sync_hint	Mude aqui uma configuração e ela muda também nos outros: no mensageiro e em tudo o que você escolher abaixo. Design, cores, logins e pastas ficam sempre em cada aparelho. Entre o seu PC e os celulares dele isto já vem ativado (recomendado); qualquer outro aparelho pergunta uma vez. No início valem as configurações do aparelho em que você ativa isto. Requer a versão 5.3.5 em todos.
 ch_sync_ask	“%1$s” quer as mesmas configurações em todos os aparelhos. Participar com este aparelho? As configurações daqui podem mudar, o design não.
+ch_sync_new	Este celular agora tem as mesmas configurações do seu PC. O design e as cores continuam como estão aqui.
+ch_sync_ok	Tudo bem, manter
+ch_sync_undo	Desfazer e sair
+chat_sync_pick	Escolher o que é compartilhado
+chat_sync_pick_sub	E ver quais aparelhos participam
 ch_sync_yes	Participar
 ch_sync_no	Não, obrigado
 ch_sync_in	Participa
@@ -863,70 +1066,6 @@ net_ip_copied	Endereço copiado
 net_ip_ask	Descobrir o endereço na internet (pergunta à Cloudflare)
 net_ip_share	Mostrar os endereços deste celular no PC
 net_old_pc	Para isso, o programa do PC precisa da v5.2.3 ou mais nova.
-d_places	Próximas posições
-d_place_up	▲ %1$s desde %2$s
-d_place_down	▼ %1$s desde %2$s
-d_place_same	sem mudança desde %1$s
-d_place_estimated	Estimado a partir da sua posição, das suas horas e dos jogadores no topo. Assim que você tiver subido por um dia, vale a sua subida real.
-d_place_measured	Calculado a partir da sua subida real desde %1$s.
-d_area_country	País
-d_area_region	Região
-d_area_world	Mundo
-d_rank_ladder	Steam Ladder em %1$s: conhece %2$s suas.
-d_ladder_ask	Perguntar de novo ao Steam Ladder
-d_ladder_fresh	O Steam Ladder lê suas horas de novo a partir de %1$s.
-d_ladder_wait	Você pode perguntar de novo a partir de %1$s.
-d_ladder_asking	Perguntando ao Steam Ladder …
-d_ladder_limit	Limite: %1$s de %2$s consultas na última hora.
-d_ladder_key	O Steam Ladder não aceita a chave.
-d_ladder_unknown	O Steam Ladder não conhece este perfil. Abra-o uma vez em steamladder.com.
-d_ladder_throttled	O Steam Ladder pede uma pausa. O aplicativo tentará mais tarde.
-d_ladder_network	O Steam Ladder está inacessível no momento.
-boom_name	Modo autodestruição
-boom_warning	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps)
-boom_warning_real	ATENÇÃO! Este modo inicia DE VERDADE TODOS OS JOGOS INSTALADOS, TODOS AO MESMO TEMPO!! (No seu caso: %1$s jogos)
-boom_warning_both	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps, %2$s deles DE VERDADE)
-boom_real_note	Os jogos reais abrem com janelas, gráficos e som. Ao parar, são fechados, à força se preciso: o progresso não salvo se perde.
-boom_safe_title	Ufa, que sorte!
-boom_safe_text	Você não pode iniciar este modo à distância. Seu PC continua vivo.
-boom_safe_how	Quem quiser mesmo precisa permitir no PC: Configurações → Tempo de jogo → Modo autodestruição.
-boom_safe_ok	Deixar viver
-boom_text	Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar.
-boom_unproven	Sabe-se que a Steam conta 32 jogos ao mesmo tempo. Não há prova de que conte mais. Jogos excluídos, emprestados ou ainda reembolsáveis ficam de fora.
-boom_ram	Memória necessária: cerca de %1$s GB. Livre agora: %2$s de %3$s GB.
-boom_wait	“Iniciar” será liberado em %1$s. Aproveite para salvar tudo.
-boom_open	“Iniciar” está liberado. Tudo salvo?
-boom_go	Iniciar tudo
-boom_stop	Encerrar autodestruição
-boom_live	%1$s de %2$s rodando, %3$s com falha, %4$s GB de memória livre
-boom_clearing	Preparando: os jogos em execução encerram e as configurações são copiadas …
-boom_stopping	A autodestruição está encerrando. Todos os jogos estão fechando …
-boom_crash_pc	Da última vez o PC não sobreviveu.
-boom_crash_app	Da última vez o programa não sobreviveu.
-boom_crash_facts	Início %1$s, durou %2$s, até %3$s de %4$s jogos, memória livre no fim: %5$s, último jogo iniciado: %6$s.
-boom_seen	Entendi
-cards_open	Cartas colecionáveis
-cards_start	Iniciar farm
-cards_stop	Parar farm
-cards_title	Coletar todas as cartas pendentes
-cards_loading	Lendo sua página de insígnias …
-cards_stopping	O farm de cartas está parando …
-cards_hint	Percorre todos os jogos que ainda têm cartas pendentes, fecha cada um com a última carta e inicia o próximo. O Steam quase não dá cartas com vários jogos abertos, por isso eles vão um após o outro.
-cards_hold_note	Tempo de jogo e Conquistas ficam em pausa enquanto as cartas são coletadas e depois continuam sozinhos.
-cards_state_warm	aquecendo, faltam %1$s
-cards_state_next	próxima carta em cerca de %1$s
-cards_state_soon	próxima carta a qualquer momento
-cards_state_wait	aguardando
-cards_sum	Jogos: %1$s · cartas pendentes: %2$s
-cards_sum_time	tudo pronto em cerca de %1$s
-cards_sum_now	recebidas nesta rodada: %1$s
-cards_sum_paused	em pausa
-cards_came	Cartas recebidas
-cards_came_none	Nenhuma carta recebida ainda.
-cards_none	Nenhuma carta pendente.
-cards_paused	Em pausa enquanto as cartas são coletadas
-cards_login	O PC ainda não entrou no Steam pela web. Faça isso em Pacotes grátis.
-cards_col_drops	Cartas restantes
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

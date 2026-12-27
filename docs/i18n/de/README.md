@@ -484,6 +484,15 @@ steam-idle serve playtime
 | 5.4.1 | Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste | ✅ |
 | 5.4.2 | Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist | ✅ |
 | 5.4.3 | Listen in jedem Modus gleich groß, und nur noch ganze Zeilen | ✅ |
+| 5.4.4 | Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy | ✅ |
+| 5.4.5 | Aufholrechner für die Spielzeit-Rangliste eines Spiels | ✅ |
+| 5.4.6 | Was das Idlen an Strom kostet | ✅ |
+| 5.4.7 | Android: Widget für den Startbildschirm | ✅ |
+| 5.4.8 | Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App | ✅ |
+| 5.4.9 | Deine Spielzeit mit der deiner Steam-Freunde vergleichen | ✅ |
+| 5.5.0 | iPhone: Das Widget zieht mit Android gleich | ✅ |
+| 5.5.1 | Android- und iPhone-App auf demselben Stand | ✅ |
+| 5.5.2 | Handy-Einstellungen neu geordnet, ab Werk überall gleich | ✅ |
 
 ## Community
 

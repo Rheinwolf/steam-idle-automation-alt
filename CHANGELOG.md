@@ -8,6 +8,77 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.5.2] – 2026-12-27
+
+### Added – Phone settings in a new order, the same everywhere from the start
+- **All PC settings in one place:** at the very bottom of the PC's page in the phone app is now an entry “All PC settings”. It also holds the design page of the PC, and many buttons work from there too, for example a new check or a test message. What only works on the PC, such as entering keys, signing in and deleting, is listed there by name instead of simply missing.
+- **The same settings everywhere, on from the start:** right above it you choose whether and what is shared. Your PC and its phones now agree by themselves. The phone says so once, and one tap undoes it and brings its own settings back. Whoever said no before is left alone.
+- **New switch on the PC:** “Include phones in the sync” in the settings of the phone remote, on from the start. Phones that may not change settings are left out.
+- **Still never shared:** design, colours and everything secret. What a phone could lock itself out with is still changed on the PC only.
+
+## [5.5.1] – 2026-12-27
+
+### Added – Android and iPhone apps on the same footing
+- **Android, without opening the app:** the live progress can be limited to playtime, achievements or free packages, stops everything with one button and shows a countdown to the next game that finishes. Holding the app icon offers status, playtime, free packages and stop.
+- **Android, in the app:** start and stop a game right from the list, share its store page, filter its achievements and see when you unlocked them. New settings: how often the numbers refresh, a question before stopping, vibration, and a hidden preview in the app switcher (Android 13 and later).
+- **iPhone:** lists load on by themselves when you reach the end. If iOS blocks the camera or the notifications, the app now says so and leads to the right setting instead of showing a black picture or nothing.
+- **In step:** these settings now travel between Android and iPhone, including which hours the ranking counts. Colours and design stay separate on every device. What only one system allows stays there, for example updating itself on Android.
+
+## [5.5.0] – 2026-12-27
+
+### Added – iPhone: the widget catches up with Android
+- **Large version, remaining time and buttons:** the widget now also comes in large, and extra large on the iPad, with a list of the running games whose covers fill with colour. It shows the remaining time. One button asks again, another starts or stops, both without opening the app. Achievements can only be stopped there, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** hold it and choose “Edit Widget”. Which PC, which area or everything at a glance, light or dark, colour, text size, number and order of the games, how often it asks and much more.
+- **It asks the PC by itself:** every 30 minutes unless you choose otherwise, also through your Cloudflare mailbox. In Low Power Mode it pauses. If the PC cannot be reached, the last numbers stay with their time.
+- **An empty widget says why:** a tap leads to a new page in the app with the reason, instructions and a preview. The iPhone file now names the drawer that app and widgets share, so that AltStore and SideStore can set it up. With Sideloadly and a free Apple ID the widget will probably still stay empty.
+
+## [5.4.9] – 2026-12-27
+
+### Added – Compare your playtime with your Steam friends
+- Your playtime next to that of your Steam friends: all hours, the last two weeks and every game you have in common. The app only sees what Steam shows to everybody; closed profiles are listed as private. What it reads stays on this PC.
+- **Three views:** “Friends” lists everybody by hours, with your place and who is right ahead of and behind you. “One friend” puts you next to one person, game by game. “Game by game” shows your place among all friends who own the same game.
+- **The same rule for everybody:** your own hours are asked the same way as those of your friends, so nobody gets a head start. While games run, your hours keep growing in the list.
+- **Where to find it:** the button “Compare with friends” on the page *Statistics*. The app asks for one friend after the other, once a day at most unless you want it sooner. Single people can be left out, single games as well.
+
+## [5.4.8] – 2026-12-27
+
+### Added – Tell your PC what to do: voice commands in the phone app
+- **Say it or type it:** a microphone button on the overview opens the page. “Start Portal 2”, “Stop everything” and “12 games at once” work, and the PC finds the game even if the name was only half understood.
+- **First shown, then run:** you see what was heard and what the PC would do, and only your tap runs it. If you like, it runs after 3 seconds or only asks when unsure. Unlocking achievements always needs its own tap.
+- **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 17 languages. The Android app gets no access to the microphone; the iPhone asks once.
+- **iPhone: also with Siri and Shortcuts:** “Command for GAMING-PC” asks for the sentence, repeats what it understood and then does it.
+
+## [5.4.7] – 2026-12-27
+
+### Added – Android: a widget for the home screen
+- **Your PC on the home screen:** the widget shows progress, remaining time and the running games with their covers, which fill with colour as they get closer to the goal. It adapts to its size, from a narrow strip to a whole list. A tap opens the matching page or the game, one button asks again, another starts or stops. The widget can only stop achievements, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** which PC, playtime, achievements, Free Packages or everything at a glance, light or dark, transparency, text size, number and order of the games and much more. Add it in the app settings or by holding a free spot on the home screen; from Android 12 on, hold the widget to change it.
+- **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
+- **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
+
+## [5.4.6] – 2026-12-27
+
+### Added – What idling costs in electricity
+- **A plain amount instead of a feeling:** the statistics page on the PC and the *Playtime* page on the phone show what idling costs today, in 7 days, this month, this year and in total. Hours that are already recorded count as well. Many games at once are still one PC, so its power is only counted once.
+- **An estimate, and marked as one:** the program cannot measure the power draw. It starts with typical values (60 W, 0.373 € per kWh) and says so until you enter your own. If you change a value, the past is recalculated.
+- **If the PC is on anyway:** then only the few extra watts of idling count, always or at the hours and days you choose. A second price for the night rate is possible, and 30 currencies.
+
+## [5.4.5] – 2026-12-27
+
+### Added – Catch-up calculator for the playtime ranking of a game
+- **When do you pass whom:** type in the hours of other players, several at once if you like. The app shows how long it takes and on which day you are in front: if they stop, if they go on as before, and if they run it 24/7. Your own hours are already there.
+- **A link instead of typing:** paste the link to a public Steam profile, then the PC gets the hours and the pace of the last two weeks from Steam itself. For typed hours the app works out the pace as soon as you type them in again a day later.
+- **It also says “never”:** a game counts at most 24 hours a day, so nobody who runs it around the clock can be caught. The app also warns you when your target playtime would stop the game before that.
+- **Where to find it:** right-click a game in the playtime list → “Catch up in the ranking …”, or the button “Catch-up calculator” on the statistics page. The phone shows the result on the page of the game. The app does not read the rankings of single games on steamladder.com; a link opens them.
+
+## [5.4.4] – 2026-12-27
+
+### Added – A small party when your total playtime reaches a goal, on the PC and on the phone
+- **20,000 hours happen only once:** when your total playtime reaches a goal, the PC and the phone app say so. Every goal is celebrated exactly once, also after a restart. If you passed it up to 7 days before this update, the party is made up for.
+- **It does not get in the way:** a small note with the button “Show picture”, nothing more. It waits while you are playing yourself, and at night until the morning.
+- **A picture to share:** your hours, the days without a break, the date and the number of games, wide, square or upright. On the PC you save or copy it, on the phone you share it. It stays on your device until you do. All reached goals are kept under *Reached goals*.
+- **Your goals:** 20,000 hours is only the start. Under *Settings → Rank hunter → Party at a goal* you enter as many as you like, also with names, or celebrate the goals of the countdown. Confetti, quiet hours, colours and what is on the picture can be set, too.
+
 ## [5.4.2] – 2026-12-27
 
 ### Added – Every open trading card in one sweep, with a message when a card has arrived

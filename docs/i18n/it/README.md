@@ -480,6 +480,15 @@ steam-idle serve playtime
 | 5.4.1 | Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco | ✅ |
 | 5.4.2 | Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una | ✅ |
 | 5.4.3 | Elenchi della stessa dimensione in ogni modalità, e solo righe intere | ✅ |
+| 5.4.4 | Una piccola festa quando il tuo tempo di gioco totale raggiunge un traguardo, sul PC e sul telefono | ✅ |
+| 5.4.5 | Calcolatore di rimonta per la classifica del tempo di gioco di un gioco | ✅ |
+| 5.4.6 | Quanto costa l'idle in elettricità | ✅ |
+| 5.4.7 | Android: un widget per la schermata iniziale | ✅ |
+| 5.4.8 | Di' al tuo PC cosa fare: comandi vocali nell'app del telefono | ✅ |
+| 5.4.9 | Confronta il tuo tempo di gioco con quello dei tuoi amici di Steam | ✅ |
+| 5.5.0 | iPhone: il widget raggiunge Android | ✅ |
+| 5.5.1 | Le app per Android e iPhone allo stesso livello | ✅ |
+| 5.5.2 | Impostazioni del telefono riordinate, uguali ovunque fin dall'inizio | ✅ |
 
 ## Comunità
 

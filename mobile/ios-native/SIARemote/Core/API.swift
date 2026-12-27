@@ -26,6 +26,21 @@ enum ApiError: Error, Equatable {
         default: false
         }
     }
+
+    /// The same in the user's words.
+    var reason: String {
+        switch self {
+        case .server(_, let text): return text // e.g. switched off on the road
+        case .signedOut: return t("fleet_out_title")
+        case .auth: return t("err_auth")
+        case .locked: return t("err_locked")
+        case .tooNew: return t("err_api")
+        case .cert: return t("conn_cert")
+        case .road("offline"), .road("silent"): return t("road_offline")
+        case .road(let code) where ["key", "limit", "gone"].contains(code): return t("road_\(code)")
+        default: return t("offline_banner")
+        }
+    }
 }
 
 /// Remembers per PC address how far the PC's clock is ahead and which PCs take no one-time codes.
@@ -239,18 +254,29 @@ final class API: @unchecked Sendable {
         _ = try await call("POST", "phones", body: more.merging(["do": what, "id": id]) { $1 })
     }
 
+    /// What the PC makes of a spoken sentence (v5.4.8). It only answers, nothing happens yet.
+    func voice(_ text: String, _ lang: String) async throws -> Heard {
+        Heard(try await call("GET", "voice?q=\(text.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")&lang=\(lang)"))
+    }
+    /// Names of games, so that the speech recognition expects them.
+    func voiceHints() async throws -> [String] { try await call("GET", "voice")["hints"] as? [String] ?? [] }
+
     // MARK: - the settings of the program (v5.3.6), in the language of this phone
 
     private func options(_ name: String = "", _ value: String = "") async throws -> JSON {
         let more = name.isEmpty ? "" : "&\(name)=\(value.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")"
-        return try await call("GET", "settings?lang=\(L10n.language)\(more)")
+        return try await call("GET", "settings?lang=\(L10n.language)&parts=1\(more)") // this app knows buttons and what is only on the PC (v5.5.2)
     }
     func optionMenu() async throws -> OptionMenu { OptionMenu(try await options()) }
     func optionPage(_ key: String) async throws -> OptionPage { OptionPage(try await options("group", key)) }
     func findOptions(_ words: String) async throws -> OptionHits { OptionHits(try await options("q", words)) }
     /// The page as it is after the change, or the question that the PC wants answered first (`ask`).
     func setOption(_ key: String, _ value: OptionValue, sure: Bool) async throws -> JSON {
-        try await call("POST", "settings", body: ["key": key, "value": value.json, "lang": L10n.language, "sure": sure])
+        try await call("POST", "settings", body: ["key": key, "value": value.json, "lang": L10n.language, "sure": sure, "parts": true])
+    }
+    /// Presses a button of the settings on the PC (v5.5.2).
+    func pressOption(_ key: String) async throws -> JSON {
+        try await call("POST", "settings", body: ["action": key, "lang": L10n.language, "parts": true])
     }
 
     /// The post office of the messenger (v4.9.6); what goes through is sealed already.

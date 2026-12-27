@@ -55,6 +55,13 @@ final class AppModel {
         var p = prefs; p.netSeen[id] = r.id; setPrefs(p)
     }
 
+    /// A goal of the last two weeks whose picture was not looked at yet (v5.4.4).
+    var freshGoal: Reached? { details?.party?.fresh(seen: openId.flatMap { prefs.partySeen[$0] } ?? 0) }
+    func sawParty() {
+        guard let id = openId, let goal = details?.party?.newest, goal.at > (prefs.partySeen[id] ?? 0) else { return }
+        var p = prefs; p.partySeen[id] = goal.at; setPrefs(p)
+    }
+
     // lists
     var list: GameList = .playtime
     var filter = "all"
@@ -62,6 +69,8 @@ final class AppModel {
     var items: [Game] = []
     var total = 0
     var listLoading = false
+    /// The last page did not come, or nothing was on it: the list does not ask again by itself.
+    var listFailed = false
     private var listToken = 0
     private var queryTask: Task<Void, Never>?
     private var placed = false // the first list of this PC got its filter
@@ -177,12 +186,20 @@ final class AppModel {
 
     /// A link from a widget, the Live Activity or a Shortcut: `steamidle://playtime`, `steamidle://game/440`.
     func follow(_ url: URL) {
-        guard let route = Route(url: url) else { return }
+        guard let route = Route(url: url) else { return start(url) }
         // a notification of the messenger says which PC it came from
         let from = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "pc" }?.value
         if let from, from != openId, pcs.contains(where: { $0.id == from }) { wanted = route; Task { await open(from) }; return }
         wanted = route
         if openId == nil, let id = pcs.first(where: { $0.id == prefs.lastOpen })?.id ?? pcs.first?.id { Task { await open(id) } }
+    }
+
+    /// `steamidle://home?pc=…`: a widget only wants its PC in front.
+    private func start(_ url: URL) {
+        guard url.scheme == "steamidle", url.host() == "home",
+              let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "pc" })?.value,
+              id != openId, pcs.contains(where: { $0.id == id }) else { return }
+        Task { await open(id) }
     }
 
     private func loadPing() async {
@@ -275,6 +292,23 @@ final class AppModel {
         let id = openId, words = words.trimmingCharacters(in: .whitespacesAndNewlines)
         if words.isEmpty { optionHits = nil; optionError = ""; return }
         await options { let got = try await $0.findOptions(words); if openId == id && !Task.isCancelled { optionHits = got } }
+    }
+
+    /// Presses a button of the PC's settings page (v5.5.2). What comes back is something for the person.
+    func pressOption(_ key: String) async -> String {
+        guard let pc = current else { return "" }
+        do {
+            let j = try await api(pc).pressOption(key)
+            guard openId == pc.id else { return "" }
+            if j["sections"] != nil { let page = OptionPage(j); optionPages[page.key] = page }
+            Haptics.success(prefs)
+            return J.s(j["message"])
+        } catch {
+            guard openId == pc.id else { return "" }
+            Haptics.error(prefs)
+            if case ApiError.signedOut = error { out() }
+            return Self.reason(error)
+        }
     }
 
     /// Changes one setting on the PC. `ask` is a question that the PC wants answered first, `say` something for the person.
@@ -473,6 +507,20 @@ final class AppModel {
         Task { await syncChat() }
     }
 
+    /// This phone took part by itself, and nobody has read that yet.
+    var syncNews: Bool { chatOn && chat?.state.circle.was != nil }
+
+    /// This phone goes its own way again, with what was set here before it took part by itself.
+    func undoSync() {
+        guard let chat else { return }
+        let was = chat.state.circle.was ?? [:]
+        chat.stopSync()
+        var p = prefs
+        for (name, text) in was { _ = p.take(name, text) }
+        setPrefs(p)
+        Task { await syncChat() }
+    }
+
     func syncChat() async {
         guard let pc = current else { return }
         if chat == nil { chat = try? ChatVault.shared.chat(pc.id) } // the phone was still locked
@@ -590,11 +638,11 @@ final class AppModel {
     /// The PC offers it and this phone may do it. The PC checks that once more itself.
     func can(_ action: String) -> Bool { status?.me?.may(action) != false && ping?.can(action) ?? true }
 
-    func action(_ name: String, _ extra: JSON = [:]) async {
+    func action(_ name: String, _ extra: JSON = [:], title: String = "") async {
         guard let pc = current else { return }
         do {
             let msg = try await api(pc).action(name, extra)
-            show(msg.isEmpty ? t("sent") : msg)
+            show([title, msg.isEmpty ? t("sent") : msg].filter { !$0.isEmpty }.joined(separator: ": "))
             if name.hasSuffix("_start") { Haptics.started(prefs) } else if name.hasSuffix("_stop") { Haptics.stopped(prefs) } else { Haptics.success(prefs) }
         } catch let e as ApiError {
             sorry(e)
@@ -613,6 +661,28 @@ final class AppModel {
         case .cert: conn = .cert
         default: show(t("err_offline")); Haptics.error(prefs)
         }
+    }
+
+    // MARK: - voice commands (v5.4.8)
+
+    /// The PC understands sentences, and this phone may do more than look.
+    var voiceOn: Bool { ping?.canVoice == true && can("game_toggle") }
+    var voiceHints: [String] { hints.pc == openId ? hints.names : [] }
+    private var hints: (pc: String?, names: [String]) = (nil, [])
+
+    func loadVoiceHints() async {
+        guard let pc = current, voiceHints.isEmpty, let names = try? await api(pc).voiceHints() else { return }
+        hints = (pc.id, names)
+    }
+
+    /// Asks the PC what the text means. Nothing happens there.
+    func understand(_ text: String) async -> Heard? {
+        guard let pc = current else { return nil }
+        do {
+            let got = try await api(pc).voice(String(text.prefix(200)), Voice.language(prefs))
+            return openId == pc.id ? got : nil
+        } catch let e as ApiError { if !Task.isCancelled { sorry(e) } } catch {}
+        return nil
     }
 
     // MARK: - self-destruct mode (v5.0.4)
@@ -710,13 +780,14 @@ final class AppModel {
         listToken += 1
         let token = listToken
         let (l, f, q) = (list, filter, query)
-        listLoading = true
+        listLoading = true; listFailed = false
         do {
             let page = try await api(pc).games(l, filter: f, query: q.trimmingCharacters(in: .whitespaces), offset: offset)
             guard token == listToken else { return }
             items = offset == 0 ? page.items : items + page.items
             total = page.total
-        } catch {}
+            listFailed = page.items.isEmpty
+        } catch { if token == listToken { listFailed = true } }
         if token == listToken { listLoading = false }
     }
 
@@ -778,19 +849,7 @@ final class AppModel {
         return facts
     }
 
-    private static func reason(_ error: Error) -> String {
-        switch error as? ApiError {
-        case .server(_, let text): return text // e.g. switched off on the road
-        case .signedOut: return t("fleet_out_title")
-        case .auth: return t("err_auth")
-        case .locked: return t("err_locked")
-        case .tooNew: return t("err_api")
-        case .cert: return t("conn_cert")
-        case .road("offline"), .road("silent"): return t("road_offline")
-        case .road(let code) where ["key", "limit", "gone"].contains(code): return t("road_\(code)")
-        default: return t("offline_banner")
-        }
-    }
+    private static func reason(_ error: Error) -> String { (error as? ApiError)?.reason ?? t("offline_banner") }
 
     // MARK: - pairing and PC management
 
@@ -930,7 +989,7 @@ final class AppModel {
         var p = prefs
         p.hidden.removeAll { $0 == id }
         if p.start == id { p.start = "auto" }
-        p.netSeen[id] = nil; p.netRead[id] = nil
+        p.netSeen[id] = nil; p.netRead[id] = nil; p.partySeen[id] = nil
         setPrefs(p)
         openId = nil
         if !p.overview { openStart() }

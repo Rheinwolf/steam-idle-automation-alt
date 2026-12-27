@@ -13,6 +13,7 @@ struct HomeView: View {
             VStack(spacing: d.spacing) {
                 ConnBanner(conn: model.conn, road: model.roadError)
                 if let st = model.status {
+                    if model.syncNews { SyncNews().padding(16).siaCard(d, tint: d.accent, radius: max(12, d.radius - 4)) }
                     if let net = st.net, let text = net.card(read: net.report.map { model.isRead($0) } ?? false) { NetCard(net: net, text: text) }
                     if let b = st.boom { BoomNews(boom: b) }
                     Hero(status: st)
@@ -31,6 +32,13 @@ struct HomeView: View {
         .siaRehearsalScroll()
         .refreshable { await model.refresh(); await model.loadDetails() }
         .task(id: model.openId) { await model.followDetails() }
+        .toolbar {
+            if model.voiceOn && model.prefs.voiceButton && model.conn != .out {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink(value: Route.voice) { Image(systemName: "mic.fill") }.accessibilityLabel(t("vo_title"))
+                }
+            }
+        }
         .alert(t("ach_confirm_title"), isPresented: $askAchievements) {
             Button(t("ach_confirm_ok"), role: .destructive) { Task { await model.action("achievements_start", ["confirm": true]) } }
             Button(t("cancel"), role: .cancel) {}
@@ -91,6 +99,9 @@ struct HomeView: View {
                     }
                 }
             }
+            if let goal = model.freshGoal { // until the person has seen the picture on this phone
+                Strip(route: .party, icon: "flag.checkered", color: d.accent, title: t("pty_title", goal.title), text: t("pty_show"))
+            }
             if let year = model.details?.review, year > 0, model.ping?.canReview == true { // only around New Year
                 Strip(route: .review(.cover), icon: "folder.fill", color: d.accent, title: t("rv_title", String(year)), text: t("rv_button"))
             }
@@ -112,16 +123,6 @@ struct HomeView: View {
             PingCard()
             if let b = st.boom { BoomDoor(boom: b) }
         }
-    }
-}
-
-func waitText(_ reason: String) -> String? {
-    switch reason {
-    case "": return nil
-    case "own_play": return t("d_wait_own"); case "other_device": return t("d_wait_device")
-    case "schedule": return t("d_wait_schedule"); case "steam": return t("d_wait_steam")
-    case "cards": return t("cards_paused")
-    default: return t("state_standby")
     }
 }
 
