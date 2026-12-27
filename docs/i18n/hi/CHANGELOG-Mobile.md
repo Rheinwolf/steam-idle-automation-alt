@@ -10,6 +10,12 @@
 
 - **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
 
+## [5.4.4] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.4.3] – 2026-12-27
 
 कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।

@@ -16,6 +16,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **También dice «nunca»:** un juego cuenta como máximo 24 horas al día, así que no se puede alcanzar a quien lo tiene en marcha sin parar. La aplicación avisa además si tu tiempo de juego objetivo detendría el juego antes.
 - **Dónde está:** clic derecho en un juego de la lista de tiempo de juego → «Alcanzar en la clasificación …», o el botón «Calculadora de alcance» en la página de estadísticas. El móvil muestra el resultado en la página del juego. La aplicación no lee las clasificaciones de cada juego en steamladder.com; un enlace las abre.
 
+## [5.4.4] – 2026-12-27
+
+### Nuevo – Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil
+- **20.000 horas solo se cumplen una vez:** cuando tu tiempo total de juego llega a una meta, el PC y la aplicación móvil te avisan. Cada meta se celebra exactamente una vez, también tras un reinicio. Si la superaste hasta 7 días antes de esta actualización, la fiesta se recupera.
+- **No molesta:** un pequeño aviso con el botón «Ver imagen», nada más. Espera mientras juegas tú mismo, y por la noche hasta la mañana.
+- **Una imagen para compartir:** tus horas, los días seguidos, la fecha y el número de juegos, en formato ancho, cuadrado o vertical. En el PC la guardas o la copias, en el móvil la compartes. Hasta entonces se queda en tu dispositivo. Todas las metas alcanzadas están en *Metas alcanzadas*.
+- **Tus metas:** 20.000 horas son solo el principio. En *Ajustes → Cazador de puestos → Fiesta al llegar a una meta* escribes todas las que quieras, también con nombre, o celebras las etapas de la cuenta atrás. El confeti, las horas de silencio, los colores y el contenido de la imagen también se pueden ajustar.
+
 ## [5.4.2] – 2026-12-27
 
 ### Nuevo – Todos los cromos pendientes de una tirada, con un aviso cuando llega uno

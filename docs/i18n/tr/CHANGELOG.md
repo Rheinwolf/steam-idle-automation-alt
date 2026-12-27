@@ -16,6 +16,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **“Asla” da der:** bir oyun günde en fazla 24 saat sayar, bu yüzden durmadan çalıştırana yetişilemez. Hedef oynama süren oyunu daha önce durduracaksa uygulama seni uyarır.
 - **Nerede:** oynama süresi listesinde bir oyuna sağ tıkla → “Sıralamada yakala …” ya da istatistik sayfasındaki “Yakalama hesaplayıcısı” düğmesi. Telefon sonucu oyunun sayfasında gösterir. Uygulama steamladder.com'daki tek tek oyun sıralamalarını okumaz; bir bağlantı onları açar.
 
+## [5.4.4] – 2026-12-27
+
+### Yeni – Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda
+- **20.000 saat yalnızca bir kez olur:** toplam oyun süren bir hedefe ulaşınca PC ve telefon uygulaması haber verir. Her hedef, yeniden başlatmadan sonra bile tam bir kez kutlanır. Hedefi bu güncellemeden en fazla 7 gün önce geçtiysen kutlama sonradan yapılır.
+- **Rahatsız etmez:** “Resmi göster” düğmesi olan küçük bir bildirim, o kadar. Sen oynarken bekler, geceleri de sabaha kadar bekler.
+- **Paylaşılacak bir resim:** saatlerin, aralıksız gün sayısı, tarih ve oyun sayısı; geniş, kare veya dikey. PC'de kaydeder ya da kopyalarsın, telefonda paylaşırsın. O zamana kadar cihazında kalır. Ulaşılan tüm hedefler *Ulaşılan hedefler* altında durur.
+- **Kendi hedeflerin:** 20.000 saat yalnızca başlangıç. *Ayarlar → Sıralama avcısı → Hedef kutlaması* altında istediğin kadar hedef girebilir, onlara ad verebilir ya da geri sayımın etaplarını kutlayabilirsin. Konfeti, sessiz saatler, renkler ve resmin içeriği de ayarlanabilir.
+
 ## [5.4.2] – 2026-12-27
 
 ### Yeni – Kalan tüm kartlar tek seferde, kart gelince de bildirim

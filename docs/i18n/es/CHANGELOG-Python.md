@@ -10,6 +10,12 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +31 (`tests`)
 
+## [5.4.4] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +45 (`tests`)
+
 ## [5.4.3] – 2026-12-27
 
 ### Nuevo – Listas del mismo tamaño en todos los modos, y solo filas completas

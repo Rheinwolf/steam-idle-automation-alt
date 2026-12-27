@@ -10,6 +10,12 @@
 
 - **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
 
+## [5.4.4] – 2026-12-27
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.4.3] – 2026-12-27
 
 Собственных изменений нет. Эта версия меняет только приложение для ПК.

@@ -16,6 +16,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **It also says “never”:** a game counts at most 24 hours a day, so nobody who runs it around the clock can be caught. The app also warns you when your target playtime would stop the game before that.
 - **Where to find it:** right-click a game in the playtime list → “Catch up in the ranking …”, or the button “Catch-up calculator” on the statistics page. The phone shows the result on the page of the game. The app does not read the rankings of single games on steamladder.com; a link opens them.
 
+## [5.4.4] – 2026-12-27
+
+### Added – A small party when your total playtime reaches a goal, on the PC and on the phone
+- **20,000 hours happen only once:** when your total playtime reaches a goal, the PC and the phone app say so. Every goal is celebrated exactly once, also after a restart. If you passed it up to 7 days before this update, the party is made up for.
+- **It does not get in the way:** a small note with the button “Show picture”, nothing more. It waits while you are playing yourself, and at night until the morning.
+- **A picture to share:** your hours, the days without a break, the date and the number of games, wide, square or upright. On the PC you save or copy it, on the phone you share it. It stays on your device until you do. All reached goals are kept under *Reached goals*.
+- **Your goals:** 20,000 hours is only the start. Under *Settings → Rank hunter → Party at a goal* you enter as many as you like, also with names, or celebrate the goals of the countdown. Confetti, quiet hours, colours and what is on the picture can be set, too.
+
 ## [5.4.2] – 2026-12-27
 
 ### Added – Every open trading card in one sweep, with a message when a card has arrived
