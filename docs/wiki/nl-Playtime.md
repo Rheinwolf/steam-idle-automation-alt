@@ -64,6 +64,14 @@ In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien 
   - doel uit de instellingen
 - **Ook games van de uitsluitingslijst draaien:** Let op: op die lijst staan onlinegames met anti-cheat, zoals Counter-Strike 2. Ze blijven weg tenzij je het anders wilt.
 
+## Gratis en betaalde games na elkaar, en jij kiest de eerste lijst (5.4.1)
+
+- **Twee tabellen boven elkaar:** onder “Wat draait” staan nu “Eerst gratis games, daarna betaalde” en “Eerst betaalde games, daarna gratis”. Elke soort heeft een eigen tabel, ze worden nooit gemengd. De onderste begint pas als de bovenste klaar is. De gekozen volgorde, bijvoorbeeld het dichtst bij het doel eerst, geldt binnen elke tabel.
+- **Maar één soort:** “Alleen gratis games” is nieuw, naast “Alleen betaalde games”.
+- **Elke game kort spelen:** geen game blijft “nooit gespeeld”. Elke game draait tot ze 5 minuten heeft, dan is de volgende aan de beurt. De minuten stel je zelf in (1 tot 600) onder Instellingen → Speeltijd, en het kan ook alleen voor gratis of betaalde games of de ene soort na de andere.
+- **Meteen de juiste lijst:** Instellingen → Algemeen → “Eerste lijst van een weergave” bepaalt welk tabblad geselecteerd is als je naar speeltijd, prestaties of gratis pakketten gaat. Standaard is dat “Alle”, met “Open” hoef je nooit meer te wisselen. Elke weergave mag afwijken en de telefoonapp doet mee.
+- **Je eigen regels:** kies waar games zonder prijs en uit de familie geleende games horen, en of de onderste tabel plekken mag gebruiken die de bovenste vrijlaat. De lijn tussen de tabellen kun je verslepen.
+
 ## Wat speel ik vandaag? (5.1.8)
 
 De dobbelsteen kiest iets uit je eigen bibliotheek, zodat je ook eens speelt in plaats van alleen te idlen. Jij bepaalt wat er mag vallen.
@@ -79,6 +87,13 @@ De dobbelsteen kiest iets uit je eigen bibliotheek, zodat je ook eens speelt in 
 - **Een logboek dat de crash overleeft:** elke regel gaat meteen naar de schijf: elke gestarte game, en elke seconde geheugen, processor en handles. Na een crash toont de app hoelang je pc het volhield, hoeveel games er liepen en welke de laatste was.
 - **Het vangnet:** vóór de start kopieert de app instellingen, lijsten en databases. “Alles stoppen” werkt altijd, ook vanaf de telefoon. De modus start nooit vanzelf en gaat nooit vanzelf verder na een crash, herstart of update, en ontgrendelt geen achievements.
 - Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start. Bekend is dat Steam 32 games tegelijk telt. Of het er meer telt, is niet bewezen. Uitgesloten, geleende en nog terug te betalen games doen niet mee.
+
+### Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten (5.4.0)
+
+- **Nu ook echt:** bij “Soort zelfvernietiging” kies je wat er start: “De hele bibliotheek in idle” (zoals voorheen), “Alle geïnstalleerde games, echt” of “Allebei: geïnstalleerde echt, de rest in idle”. Echte games openen met vensters, beeld en geluid. Bij het stoppen worden ze gesloten, zo nodig met geweld: niet-opgeslagen voortgang is weg.
+- **Geen telefoon mag hem starten, ook geen beheerderstelefoon:** zo staat het standaard. In plaats van de rode waarschuwing toont de telefoon een groene pagina: “Oef, geluk gehad! Je kunt deze modus niet op afstand starten. Je pc leeft verder.” Alleen de pc kan het toestaan, met “Telefoons mogen deze modus starten”. Stoppen werkt altijd.
+- **Sta je het toe, dan waarschuwen beide:** de rode waarschuwing op de telefoon blijft zoals hij was. Ook de pc toont hem, met de naam van de telefoon, de timer en een knop “Onschadelijk maken”.
+- "Echt" betekent: Steam start de game alsof je op Spelen klikte. Programma's, tools, games die nog een update nodig hebben en alles wat de beveiligingen weren, doen niet mee. Games via een andere launcher moet je misschien zelf sluiten.
 
 ## Je start zelf een 33e spel (4.4.2)
 
@@ -165,6 +180,7 @@ De pc valt niet vanzelf in slaap zolang er iets draait. Is alles klaar, dan gaat
 - **Je plaats op Steam Ladder (4.5.5):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo. De sleutel komt uit je account op steamladder.com, wordt versleuteld opgeslagen en gaat nergens anders heen. Uit zichzelf vraagt het programma elke 10 minuten (instelbaar, 5.3.8), vaker alleen met de knop, en naast de cijfers staat een link naar steamladder.com.
 - **Ranglijstjager: elke volgende plaats, ook ver onder de top 100 (5.3.0):** Elke dag vooruitgang: de app onthoudt bij elke blik je plaats op Steam Ladder. Naast land, regio en wereld zie je hoeveel plaatsen je hebt gewonnen sinds de vorige dag (of een week, een maand, de allereerste blik). De volgende plaatsen: een tabel toont de plaatsen direct boven je, hoeveel uren ze kosten en wanneer je er ongeveer bent. Stappen, aantal rijen en vergelijking zijn instelbaar, tot elke afzonderlijke plaats. Nummers in plaats van namen: Steam Ladder geeft de app alleen de namen van de beste 100. De uren voor de plaatsen daaronder zijn eerst geschat en volgen na ongeveer een dag je echte klim. Zodat je plaats echt beweegt, vraagt de app Steam Ladder vóór een blik je profiel opnieuw te lezen, hooguit elke 4 uur; dat kun je uitzetten.
 - **Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc (5.3.8):** Een knop direct bij de cijfers: “Steam Ladder opnieuw vragen” staat op de telefoon onder Totale uren en in het pc-venster onder je plaatsen. De telefoon geeft de opdracht door aan de pc, de sleutel blijft daar. Land, regio en wereld tegelijk: elke 10 minuten laadt de pc alle drie. Bij de volgende plaatsen wissel je ertussen, zonder nieuw verzoek. Nieuwe uren op vaste tijden: om 0, 4, 8, 12, 16 en 20 uur vraagt de app Steam Ladder je profiel opnieuw te lezen. Weigert het, dan probeert de app het elke minuut opnieuw. De eerste keer wacht op de volgende van deze tijden. Beide intervallen zijn instelbaar. De limiet in beeld: onderaan zie je hoeveel van de 1.000 verzoeken per uur deze app heeft gebruikt en vanaf wanneer Steam Ladder nieuwe uren kan lezen. De app telt haar eigen verzoeken, omdat Steam Ladder het niet meldt. Na “te veel verzoeken” pauzeert ze een uur.
+- **Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan (5.3.9):** Eén lijst in plaats van twee: de volgende plaatsen en de doelen in uren staan in één lijst, gesorteerd op uren. Elke rij toont plaats en uren naast elkaar. Bij een doel als 20.000 h zie je ook naar welke plaats het leidt (≈ = geschat). Makkelijker tot rechts te lezen: om de andere rij is gekleurd en de rij onder de muis valt op. Instellingen → Ranglijstjager → Lijst met plaatsen en doelen afwisselend kleuren biedt rijen, kolommen, beide of niets. Eerst het overzicht: de kaarten met titels, totale speeltijd, accountwaarde en achievements staan nu boven de ranglijstjager. Dat kan uit (Cijferkaarten boven de ranglijstjager tonen). Betere schatting: een snelle of trage klim vertekent de plaatsen vlak onder de top 100 niet meer, en elke rij gebruikt het tempo dat boven de lijst staat.
 
 ### Alleen betaalde games vergelijken, uren live op de iPhone (4.8.7)
 

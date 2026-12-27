@@ -15,14 +15,14 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PrimaryPushButton, ProgressBar, PushButton, RoundMenu, SegmentedWidget, TitleLabel,
                                 ToggleButton)
 
-from .. import claim_reason, dlc_sets
+from .. import claim_reason, dlc_sets, list_start
 from ..free_engine import WAITING, Entry, FreeStatus, FreeView
 from ..freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
                             CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, RETRY_ALL_CATEGORIES, SKIP_CAT_BASE_GAME,
                             SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB, STATUS_TABS, VIEW_SORTS, FreeItem,
                             normalize_view_sort, status_tab_of)
 from ..store_userdata import base_appid_from_reason
-from . import giveaways_dialog, market_dialog, releases_dialog, tool_dialogs as tools
+from . import cards_dialog, giveaways_dialog, market_dialog, releases_dialog, tool_dialogs as tools
 from .common import add_tabs, flow_row, ask, guard_wheel, mnemonic_safe, plain, tell
 from .free_filters import FilterPanel
 from .side_panel import RoomForList, name_of
@@ -71,7 +71,7 @@ class FreePage(QWidget):
         self.free = win.live.engine.free
         self.view: FreeView = self.free.view
         self.status: FreeStatus = self.free.status
-        self.tab = TAB_ALL
+        self.tab = list_start.tab(win.settings, "free")
         self._drawn: Optional[FreeView] = None      # what the list shows; other pages do not pay for it
         t = self.t
         self.sources = {"import": "SteamDB", "live": t("fl_source")}
@@ -194,7 +194,7 @@ class FreePage(QWidget):
         self.apply_look()
         self.sync()
         self.on_status(self.status)
-        self._numbers()
+        self.set_tab(self.tab)
 
     # -- building blocks -----------------------------------------------------------------------------
     def _button(self, icon, key: str, fn: Callable[[], Any]) -> PushButton:
@@ -211,7 +211,7 @@ class FreePage(QWidget):
         t, win, menu = self.t, self.win, RoundMenu(parent=self)
         for icon, key, fn in ((FIF.VPN, "keys_open", tools.open_keys), (FIF.BROOM, "lic_open", tools.open_licenses),
                               (FIF.HEART, "wish_open", tools.open_wishlist),
-                              (FIF.CALENDAR, "cal_btn", releases_dialog.open_releases), (FIF.GAME, "cards_open", tools.open_cards),
+                              (FIF.CALENDAR, "cal_btn", releases_dialog.open_releases), (FIF.GAME, "cards_open", cards_dialog.open_cards),
                               (FIF.SHOPPING_CART, "mk_open", market_dialog.open_market)):
             self._action(menu, icon, t(key), lambda f=fn: f(win))
         menu.addSeparator()
@@ -314,6 +314,12 @@ class FreePage(QWidget):
         self.retry_btn.setVisible(self.tab == TAB_SKIPPED or st.skipped > 0)
 
     # -- list ----------------------------------------------------------------------------------------------
+    def start_tab(self) -> None:
+        """The page is about to be opened: with the list the settings name (v5.4.1)."""
+        tab = list_start.tab(self.win.settings, "free")
+        if list_start.every_time(self.win.settings) and tab != self.tab:
+            self.set_tab(tab)
+
     def set_tab(self, tab: str) -> None:
         self.tab = tab
         self.tabs.setCurrentItem(tab)

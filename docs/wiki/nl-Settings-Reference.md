@@ -211,9 +211,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `slot_share_total` | 32 | Plekken voor beide modi samen (1–32) |
 | `slot_share_pick` | `most_left` | Welk spel plaatsmaakt: `most_left` = Het verst van zijn doel / `least_left` = Het dichtst bij zijn doel / `newest` = Laatst gestart / `longest_run` = Draait het langst |
 | `slot_share_same_game` | aan | Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek |
-| `playlist_active` | `""` | Wat draait (4.5.1): `""` = Hele bibliotheek / `@paid` = Alleen betaalde games / `id` = Playlists |
+| `playlist_active` | `""` | Wat draait (4.5.1): `""` = Hele bibliotheek / `@paid` = Alleen betaalde games / `@free` = Alleen gratis games / `@free_first` = Eerst gratis games, daarna betaalde / `@paid_first` = Eerst betaalde games, daarna gratis / `@touch` = Elke game kort spelen (5.4.1) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (tot je stopt) / `total` (tot elke game X u heeft) / `each` (X u per game, dan stoppen) / `app` (doel uit de instellingen), `hours`, `parallel` (Games tegelijk (0 = automatisch)), `order` = `list` (zoals in deze lijst) / `app` (zoals boven de bibliotheek gekozen), `excluded` (Ook games van de uitsluitingslijst draaien) |
 | `playlist_paid` | `goal: app` | Alleen betaalde games: `goal`, `hours`, `parallel`, `unsold` (Ook games die Steam niet meer verkoopt (prijs onbekend)) |
+| `playlist_split` | `goal: app` | Eerst gratis games, daarna betaalde / Eerst betaalde games, daarna gratis / Alleen gratis games: `goal`, `hours`, `parallel`, `fill` (De onderste tabel mag plekken gebruiken die de bovenste vrijlaat), `unknown` (Games zonder prijs), `family` (Games geleend van de familie) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Elke game kort spelen: Minuten per game, 1–600 (5.4.1) |
+| `touch_games` | `all` | Welke games: `all` = Alle games door elkaar / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Extra minuten, 0–30. Steam telt hele minuten en iets vertraagd. Met een kleine reserve wordt het doel zeker gehaald. (5.4.1) |
+| `touch_parallel` | `0` | Elke game kort spelen: Games tegelijk (0 = automatisch), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | Eerste lijst van een weergave: `all` = Alle / `open` = Open / `done` = Klaar / `skipped` = Overgeslagen (5.4.1) |
+| `list_start_when` | `switch` | Wanneer selecteren: `switch` = Elke keer dat je van weergave wisselt / `start` = Alleen bij het starten, daarna onthoudt elke weergave haar lijst (5.4.1) |
+| `list_start_playtime` | `""` | Eerste lijst van een weergave – Speeltijd: `""` = Zoals voor alle weergaven (5.4.1) |
+| `list_start_achievements` | `""` | Eerste lijst van een weergave – Achievements: `""` = Zoals voor alle weergaven / `checked` = Gecontroleerd (5.4.1) |
+| `list_start_free` | `""` | Eerste lijst van een weergave – Gratis pakketten: `""` = Zoals voor alle weergaven (5.4.1) |
 | `slot_share_resume` | `first` | Gepauzeerde spellen gaan verder: `first` = als eerste, vóór alle andere / `queue` = in de normale volgorde |
 | `slot_share_batch` | 1 | Plaatsmaken zodra zoveel spellen wachten |
 | `slot_share_wait_minutes` | 60 | … of na zoveel minuten wachten (0 = nooit) |
@@ -261,6 +271,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconden tussen twee controles / Minuten wachten nadat de game stopt / Doorgaan na zoveel minuten zonder antwoord (0 = blijven wachten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | aan / aan / uit / leeg | Mijn aangemelde Steam-apparaten raadplegen (Steam-login) / Steam-profiel raadplegen (Web API-sleutel) / Ook niet-Steam-games meetellen (alleen apparatenlijst) / Apparaten die niet meetellen |
 | `rank_card` | aan | De ranglijstjager op de statistiekpagina tonen (4.3.8) |
+| `rank_cards_first` | aan | Cijferkaarten boven de ranglijstjager tonen (5.3.9) |
 | `rank_view` | `all` | Aftellen en doelen voor: `all` = Alles / `paid` = Alleen betaalde games / `known` = Telt voor Steam (4.8.7) |
 | `rank_table` | aan | Tabel “alles / alleen betaalde games” tonen (4.8.7) |
 | `rank_goal_mode` | `list` | Doelen: `list` = uit een lijst / `step` = om de zoveel uur |
@@ -268,6 +279,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_step_hours` | 2000 | Een doel om de … uur |
 | `rank_step_rows` | 5 | Hoeveel ervan tonen |
 | `rank_far_goal` | 100000 | Tweede doel ernaast, in uren (0–100000000). Een ver doel met een eigen aftelling, naast die van de volgende etappe. 0 zet het uit; is het bereikt, dan verdwijnt het. |
+| `rank_stripes` | `rows` | Lijst met plaatsen en doelen afwisselend kleuren: `rows` = om de andere rij / `columns` = om de andere kolom / `both` = rijen en kolommen / `off` = helemaal niet (5.3.9) |
 | `rank_clock` | `seconds` | Aftellen: `seconds` = op de seconde / `minutes` = op de minuut / `days` = in dagen |
 | `rank_titles` | aan | Mijn rangtitel tonen |
 | `rank_decimals` | 3 | Decimalen van de totale speeltijd (0–20). Voor het grote getal op de statistiekenpagina en in de telefoon-app; kleine kaarten blijven kort. Steam telt zelf alleen minuten, alles wat fijner is telt het programma live door. De klok daarvan eindigt bij nanoseconden: ps, fs en as zijn pure show. |
@@ -384,6 +396,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | ruilkaarten |
 | `cards_order` | fewest_drops | Volgorde: `fewest_drops` minste drops eerst, `most_drops` meeste drops eerst, `least_played` minst gespeeld eerst, `most_played` meest gespeeld eerst, `name` op naam, `appid` op AppID, `random` willekeurig (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Opwarmen: spellen onder zoveel uur eerst samen laten draaien (0 = uit) / Spellen tegelijk tijdens het opwarmen (4.0.4) |
+| `cards_mode` | `sweep` | Ruilkaarten – Hoe: `sweep` = In één keer (aanbevolen) / `all` = Allemaal tegelijk / `own` = Eigen waarden (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Ruilkaarten – Uren die een game eerst nodig heeft (5.4.2) |
+| `cards_quick_minutes` | 5 | Ruilkaarten – Kijk naar nieuwe kaarten elke (minuten) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Ruilkaarten – Uren zonder kaart tot andere voorgaan (5.4.2) |
+| `cards_hold_others` | aan | Ruilkaarten – Speeltijd en Prestaties zolang pauzeren (5.4.2) |
+| `cards_tell` | `card` | Ruilkaarten – Melding op de telefoon: `card` = bij elke kaart / `game` = bij elke voltooide game / `end` = alleen als alles klaar is / `off` = nooit (5.4.2) |
 | `market_sell_enabled` | off | Verkopen toestaan (altijd met voorbeeld en vraag) (4.0.4) |
 | `market_strategy` | lowest | Prijsregel: `lowest` gelijk aan het goedkoopste aanbod, `undercut` net onder het goedkoopste aanbod, `median` mediaan van de laatste verkopen, `higher` de hoogste van aanbod en mediaan (4.0.4) |
 | `market_undercut` | 1 | Onderbieden met (cent) (4.0.4) |
@@ -551,6 +569,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `fc_hours` | 24 | Vergelijken met vrienden – Uren van vrienden gelden zoveel uur als actueel [1–720] (5.4.9) |
 | `fc_hidden` | [] | Vergelijken met vrienden – Deze persoon nooit vragen (5.4.9) |
 | `boom_timer_seconds` | 120 | Zelfvernietigingsmodus – Veiligheidstimer (seconden, minstens 120) (5.0.4) |
+| `boom_what` | `idle` | Zelfvernietigingsmodus – Soort zelfvernietiging. "Echt" betekent: Steam start de game alsof je op Spelen klikte. Programma's, tools, games die nog een update nodig hebben en alles wat de beveiligingen weren, doen niet mee. Games via een andere launcher moet je misschien zelf sluiten. `idle` = De hele bibliotheek in idle / `real` = Alle geïnstalleerde games, echt / `both` = Allebei: geïnstalleerde echt, de rest in idle (5.4.0) |
+| `boom_phone` | off | Zelfvernietigingsmodus – Telefoons mogen deze modus starten. Uit (aanbevolen): geen enkele telefoon kan hem starten, ook geen beheerderstelefoon. Stoppen werkt altijd. Alleen hier op de pc te wijzigen. (5.4.0) |
+| `boom_real_pause` | 5.0 | Zelfvernietigingsmodus – Echte games: pauze ertussen (seconden) (5.4.0) |
+| `boom_real_max` | 0 | Zelfvernietigingsmodus – Echte games: hoogstens (0 = alle) (5.4.0) |
+| `boom_real_grace` | 10 | Zelfvernietigingsmodus – Echte games: tijd om zelf te sluiten (seconden) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Zelfvernietigingsmodus – Wat start (5.0.4) |
 | `boom_excluded` | off | Zelfvernietigingsmodus – Ook uitgesloten games starten (5.0.4) |
 | `boom_wave` | 10 | Zelfvernietigingsmodus – Games per golf (5.0.4) |

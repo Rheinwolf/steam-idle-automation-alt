@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 両モード合計の枠数（1〜32） |
 | `slot_share_pick` | `most_left` | 枠を譲るゲーム：`most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
 | `slot_share_same_game` | オン | 待っているゲーム自体が動作中なら、自分の枠を使う |
-| `playlist_active` | `""` | 実行する対象 (4.5.1): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `id` = プレイリスト |
+| `playlist_active` | `""` | 実行する対象 (4.5.1): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `@free` = 無料ゲームのみ / `@free_first` = 無料ゲームが先、次に有料ゲーム / `@paid_first` = 有料ゲームが先、次に無料ゲーム / `@touch` = すべてのゲームを数分ずつ (5.4.1) / `id` = プレイリスト |
 | `playlists` | `[]` | プレイリスト: `name`, `games` (≤ 32), `goal` = `endless` (停止するまで) / `total` (各ゲームがX時間になるまで) / `each` (1本につきX時間で終了) / `app` (設定の目標に従う), `hours`, `parallel` (同時に動かす数（0 = 自動）), `order` = `list` (このリストの順) / `app` (ライブラリ上部で選んだ順), `excluded` (除外リストのゲームも動かす) |
 | `playlist_paid` | `goal: app` | 有料ゲームのみ: `goal`, `hours`, `parallel`, `unsold` (Steamで販売終了したゲームも含める（価格不明）) |
+| `playlist_split` | `goal: app` | 無料ゲームが先、次に有料ゲーム / 有料ゲームが先、次に無料ゲーム / 無料ゲームのみ: `goal`, `hours`, `parallel`, `fill` (上の表で空いた枠を下の表が使ってもよい), `unknown` (価格のないゲーム), `family` (ファミリーから借りたゲーム) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | すべてのゲームを数分ずつ: 1 本あたりの分数, 1–600 (5.4.1) |
+| `touch_games` | `all` | 対象のゲーム: `all` = すべてのゲームをまとめて / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | 追加の分数, 0–30. Steam は 1 分単位で少し遅れて数えます。少し余裕を持たせると確実に目標に届きます。 (5.4.1) |
+| `touch_parallel` | `0` | すべてのゲームを数分ずつ: 同時に動かす数（0 = 自動）, 0–32 (5.4.1) |
+| `list_start_tab` | `all` | 最初に表示するリスト: `all` = すべて / `open` = 未完了 / `done` = 完了 / `skipped` = スキップ (5.4.1) |
+| `list_start_when` | `switch` | 選択するタイミング: `switch` = 表示を切り替えるたび / `start` = 起動時のみ、その後は表示ごとに記憶 (5.4.1) |
+| `list_start_playtime` | `""` | 最初に表示するリスト – プレイ時間: `""` = すべての表示と同じ (5.4.1) |
+| `list_start_achievements` | `""` | 最初に表示するリスト – 実績: `""` = すべての表示と同じ / `checked` = 確認済み (5.4.1) |
+| `list_start_free` | `""` | 最初に表示するリスト – 無料パッケージ: `""` = すべての表示と同じ (5.4.1) |
 | `slot_share_resume` | `first` | 一時停止したゲームの再開：`first` = 最初に（ほかのゲームより先） / `queue` = 通常の順番で |
 | `slot_share_batch` | 1 | この数のゲームが待ったら枠を空ける |
 | `slot_share_wait_minutes` | 60 | …またはこの分数だけ待った後（0＝なし） |
@@ -261,6 +271,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
 | `rank_card` | オン | 統計ページにランキングハンターを表示 (4.3.8) |
+| `rank_cards_first` | オン | 数字のカードをランキングハンターの上に表示 (5.3.9) |
 | `rank_view` | `all` | カウントダウンと目標の対象: `all` = すべて / `paid` = 有料ゲームのみ / `known` = Steam が数える分 (4.8.7) |
 | `rank_table` | オン | 「すべて / 有料ゲームのみ」の表を表示 (4.8.7) |
 | `rank_goal_mode` | `list` | 目標: `list` = リストから / `step` = 一定時間ごと |
@@ -268,6 +279,7 @@
 | `rank_step_hours` | 2000 | … 時間ごとに目標を置く |
 | `rank_step_rows` | 5 | 表示する数 |
 | `rank_far_goal` | 100000 | 横に表示する 2 つ目の目標（時間） (0–100000000). 次の目標のカウントダウンの横に、専用のカウントダウンつきで遠い目標を表示します。0 でオフ、達成すると消えます。 |
+| `rank_stripes` | `rows` | 順位と目標の一覧を交互に色分け: `rows` = 1 行おき / `columns` = 1 列おき / `both` = 行と列 / `off` = なし (5.3.9) |
 | `rank_clock` | `seconds` | カウントダウン: `seconds` = 秒まで / `minutes` = 分まで / `days` = 日数で |
 | `rank_titles` | オン | 自分の称号を表示 |
 | `rank_decimals` | 3 | 合計プレイ時間の小数点以下の桁数 (0–20). 統計ページとスマホアプリの大きな数字用です。小さなカードは短いままです。Steam 自体は分単位でしか数えず、それより細かい部分はプログラムがリアルタイムで数えます。時計の限界はナノ秒で、その下の ps、fs、as は完全に演出です。 |
@@ -384,6 +396,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | トレーディングカード |
 | `cards_order` | fewest_drops | 順番: `fewest_drops` 残りドロップが少ない順, `most_drops` 残りドロップが多い順, `least_played` プレイ時間が短い順, `most_played` プレイ時間が長い順, `name` 名前順, `appid` AppID順, `random` ランダム (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | ウォームアップ：この時間未満のゲームを先にまとめて起動（0 = オフ） / ウォームアップ中の同時起動数 (4.0.4) |
+| `cards_mode` | `sweep` | トレーディングカード – 進め方: `sweep` = 一気に片付ける（おすすめ） / `all` = すべて同時に / `own` = 自分で設定 (5.4.2) |
+| `cards_sweep_hours` | 3.0 | トレーディングカード – カード前に必要な時間 (5.4.2) |
+| `cards_quick_minutes` | 5 | トレーディングカード – 新しいカードの確認間隔（分） (5.4.2) |
+| `cards_skip_hours` | 6.0 | トレーディングカード – カードなしで他を優先するまでの時間 (5.4.2) |
+| `cards_hold_others` | オン | トレーディングカード – その間プレイ時間と実績を一時停止 (5.4.2) |
+| `cards_tell` | `card` | トレーディングカード – スマホへの通知: `card` = カードごと / `game` = ゲームが終わるごと / `end` = すべて終わったときだけ / `off` = しない (5.4.2) |
 | `market_sell_enabled` | off | 販売を許可（必ずプレビューと確認あり） (4.0.4) |
 | `market_strategy` | lowest | 価格のルール: `lowest` 最安の出品と同じ, `undercut` 最安の出品の少し下, `median` 最近の販売の中央値, `higher` 出品と中央値の高い方 (4.0.4) |
 | `market_undercut` | 1 | 値下げ幅（1/100単位） (4.0.4) |
@@ -551,6 +569,11 @@
 | `fc_hours` | 24 | フレンドと比較 – フレンドの時間を最新とみなす時間数 [1–720] (5.4.9) |
 | `fc_hidden` | [] | フレンドと比較 – この人には問い合わせない (5.4.9) |
 | `boom_timer_seconds` | 120 | 自爆モード – 安全タイマー（秒、120以上） (5.0.4) |
+| `boom_what` | `idle` | 自爆モード – 自爆の種類. 「本当に」とは、「プレイ」を押したときと同じようにSteamがゲームを起動することです。ソフトウェア、ツール、更新待ちのゲーム、保護機能が除外するものは対象外です。別のランチャーで動くゲームは自分で閉じる必要があるかもしれません。 `idle` = ライブラリ全体を放置稼働 / `real` = インストール済みの全ゲームを本当に起動 / `both` = 両方：インストール済みは本当に、残りは放置 (5.4.0) |
+| `boom_phone` | off | 自爆モード – スマホからこのモードを開始できる. オフ（推奨）：管理者のスマホを含め、どのスマホからも開始できません。停止はいつでも可能です。この設定はPCでのみ変更できます。 (5.4.0) |
+| `boom_real_pause` | 5.0 | 自爆モード – 本物のゲーム：次の起動までの間隔（秒） (5.4.0) |
+| `boom_real_max` | 0 | 自爆モード – 本物のゲーム：最大本数（0 = すべて） (5.4.0) |
+| `boom_real_grace` | 10 | 自爆モード – 本物のゲーム：自分で閉じるまでの猶予（秒） (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | 自爆モード – 開始する対象 (5.0.4) |
 | `boom_excluded` | off | 自爆モード – 除外したゲームも開始する (5.0.4) |
 | `boom_wave` | 10 | 自爆モード – 1回にまとめて開始する本数 (5.0.4) |

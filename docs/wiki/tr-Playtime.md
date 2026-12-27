@@ -64,6 +64,14 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
   - ayarlardaki hedef
 - **Hariç tutulan oyunları da çalıştır:** Dikkat: O listede Counter-Strike 2 gibi hile korumalı çevrimiçi oyunlar var. Siz istemedikçe dışarıda kalırlar.
 
+## Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin (5.4.1)
+
+- **Üst üste iki tablo:** “Ne çalışsın” altında artık “Önce ücretsiz, sonra ücretli oyunlar” ve “Önce ücretli, sonra ücretsiz oyunlar” var. Her türün kendi tablosu vardır, asla karışmazlar. Alttaki ancak üstteki bitince başlar. Seçtiğin sıra, örneğin hedefe en yakın olan önce, her tablonun içinde geçerlidir.
+- **Yalnızca tek tür:** “Yalnızca ücretsiz oyunlar” yeni, “Yalnızca ücretli oyunlar” seçeneğinin yanında.
+- **Her oyunu birkaç dakika oyna:** hiçbir oyun “hiç oynanmadı” olarak kalmaz. Her oyun 5 dakikaya ulaşana kadar çalışır, sonra sıradaki başlar. Dakikaları Ayarlar → Oynama süresi altında kendin belirlersin (1-600); yalnızca ücretsiz ya da ücretli oyunlar için veya türler art arda da çalışır.
+- **Hemen doğru liste:** Ayarlar → Genel → “Bir görünümün ilk listesi”, oynama süresine, başarımlara veya ücretsiz paketlere geçince hangi sekmenin seçili olduğunu belirler. Başlangıçta “Tümü”; “Açık” seçersen bir daha değiştirmen gerekmez. Her görünüm farklı olabilir, telefon uygulaması da uyar.
+- **Kendi kuralların:** fiyatı olmayan ve aileden ödünç alınan oyunların nereye ait olduğunu ve alttaki tablonun üsttekinin boş bıraktığı yerleri kullanıp kullanamayacağını seç. Tablolar arasındaki çizgi sürüklenebilir.
+
 ## Bugün ne oynasam? (5.1.8)
 
 Zar kendi kütüphanenizden bir oyun seçer; böylece yalnızca saat biriktirmek yerine bir kez de oynarsınız. Neyin çıkabileceğine siz karar verirsiniz.
@@ -79,6 +87,13 @@ Zar kendi kütüphanenizden bir oyun seçer; böylece yalnızca saat biriktirmek
 - **Çökmeden sağ çıkan günlük:** her satır hemen diske yazılır: başlayan her oyun ve her saniye bellek, işlemci ve tanıtıcılar. Bir çökmeden sonra uygulama bilgisayarın ne kadar dayandığını, kaç oyunun çalıştığını ve sonuncusunun hangisi olduğunu gösterir.
 - **Güvenlik ağı:** başlamadan önce uygulama ayarları, listeleri ve veritabanlarını kopyalar. “Her şeyi durdur” telefondan da her zaman çalışır. Mod bir çökme, yeniden başlatma veya güncellemeden sonra asla kendiliğinden başlamaz ya da devam etmez ve başarım açmaz.
 - Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın. Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
+
+### Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz (5.4.0)
+
+- **Artık gerçekten de:** “İmha türü” altında neyin başlayacağını seçersin: “Tüm kütüphane boşta çalışır” (eskisi gibi), “Yüklü tüm oyunlar, gerçekten” veya “İkisi de: yüklüler gerçekten, kalanı boşta”. Gerçek oyunlar pencere, grafik ve sesle açılır. Durdurunca kapatılırlar, gerekirse zorla: kaydedilmemiş ilerleme kaybolur.
+- **Hiçbir telefon başlatamaz, yönetici telefonu bile:** varsayılan böyledir. Telefon kırmızı uyarı yerine yeşil bir sayfa gösterir: “Oh be, şanslısın! Bu modu uzaktan başlatamazsınız. Bilgisayarınız yaşamaya devam ediyor.” Yalnızca PC izin verebilir, “Telefonlar bu modu başlatabilir” ile. Durdurmak her zaman çalışır.
+- **İzin verirsen ikisi de uyarır:** telefondaki kırmızı uyarı olduğu gibi kalır. PC de onu telefonun adı, sayaç ve “Etkisizleştir” düğmesiyle gösterir.
+- "Gerçekten" şu demek: Steam oyunu, Oyna'ya tıklamışsınız gibi başlatır. Programlar, araçlar, güncelleme bekleyen oyunlar ve korumaların dışladığı her şey dışarıda kalır. Başka bir başlatıcıyla çalışan oyunları kendiniz kapatmanız gerekebilir.
 
 ## 33. oyunu kendin başlatıyorsun (4.4.2)
 
@@ -165,6 +180,7 @@ Bir şey çalıştığı sürece bilgisayar kendiliğinden uyumaz. Her şey biti
 - **Steam Ladder'daki yerin (4.5.5):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden her 10 dakikada bir sorar (ayarlanabilir, 5.3.8), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
 - **Sıralama avcısı: ilk 100’ün çok altında bile bir sonraki her sıra (5.3.0):** Her gün ilerleme: uygulama her bakışta Steam Ladder’daki sıranı aklında tutar. Ülke, bölge ve dünyanın yanında bir önceki günden (ya da bir haftadan, bir aydan, ilk bakıştan) beri kaç sıra kazandığını görürsün. Sonraki sıralar: bir tablo hemen üstündeki sıraları, kaç saat gerektirdiklerini ve oraya yaklaşık ne zaman varacağını gösterir. Adımlar, satır sayısı ve karşılaştırma ayarlanabilir, tek tek her sıraya kadar. İsim yerine numara: Steam Ladder uygulamaya yalnızca en iyi 100 kişinin adını verir. Alttaki sıraların saatleri önce tahmindir, yaklaşık bir gün sonra gerçek yükselişine göre hesaplanır. Sıranın gerçekten değişmesi için uygulama bakmadan önce Steam Ladder’dan profilini yeniden okumasını ister, en fazla 4 saatte bir; bu kapatılabilir.
 - **Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de (5.3.8):** Sayıların hemen yanında bir düğme: “Steam Ladder'a yeniden sor” telefonda toplam saatler sayfasında, PC penceresinde ise sıralarının altında. Telefon isteği PC'ye iletir, anahtar orada kalır. Ülke, bölge ve dünya bir arada: PC her 10 dakikada bir üçünü de yükler. Sonraki sıralarda yeni bir istek olmadan aralarında geçiş yaparsın. Sabit saatlerde yeni saatler: saat 0, 4, 8, 12, 16 ve 20'de uygulama Steam Ladder'dan profilini yeniden okumasını ister. Reddedilirse her dakika yeniden dener. İlk sefer bu saatlerin bir sonrakini bekler. İki aralık da ayarlanabilir. Sınır göz önünde: altta, saatlik 1.000 istekten kaçını bu uygulamanın kullandığını ve Steam Ladder'ın yeni saatleri ne zamandan itibaren okuyabileceğini görürsün. Steam Ladder bunu söylemediği için uygulama kendi isteklerini sayar. “Çok fazla istek” yanıtından sonra bir saat ara verir.
+- **Sıralama avcısı: sıralar ve saatler tek listede, sayı kartları en üstte (5.3.9):** İki yerine tek liste: sonraki sıralar ve saat hedefleri, saate göre dizilmiş tek bir listede. Her satır sırayı ve saati yan yana gösterir. 20.000 h gibi bir hedefte seni hangi sıraya götürdüğünü de görürsün (≈ = tahmini). Sağa kadar okumak daha kolay: iki satırda bir renklidir ve farenin altındaki satır öne çıkar. Ayarlar → Sıralama avcısı → Sıra ve hedef listesini dönüşümlü renklendir satır, sütun, ikisi veya hiçbiri seçeneklerini sunar. Önce genel bakış: oyun sayısı, toplam süre, hesap değeri ve başarım kartları artık sıralama avcısının üstünde. Bu kapatılabilir (Sayı kartlarını sıralama avcısının üstünde göster). Daha iyi tahmin: hızlı veya yavaş bir yükseliş artık ilk 100'e yakın sıraları bozmaz ve her satır listenin üstünde yazan hızla hesaplar.
 
 ### Yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler (4.8.7)
 

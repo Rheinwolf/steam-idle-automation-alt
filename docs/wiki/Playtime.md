@@ -64,6 +64,14 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
   - target from the settings
 - **Also run games from the exclusion list:** Careful: that list holds online games with cheat protection, such as Counter-Strike 2. They stay out unless you want it otherwise.
 
+## Free and paid games idle one after the other, and you choose the first list (5.4.1)
+
+- **Two tables, one above the other:** under “What runs” there is now “Free games first, then paid games” and “Paid games first, then free games”. Each kind has a table of its own, they are never mixed. The lower one starts only when the upper one is through. The order you chose, for example closest to the target first, counts inside each table.
+- **Only one kind:** “Free games only” is new, next to “Paid games only”.
+- **Play every game for a few minutes:** no game stays “never played”. Each one runs until it has 5 minutes, then the next one starts. You set the minutes yourself (1 to 600) under Settings → Playtime, and it works for free or paid games alone or one kind after the other.
+- **The list you want right away:** Settings → General → “First list of a view” decides which tab is selected when you switch to Playtime, Achievements or Free Packages. It starts with “All”, pick “Open” and you never click over again. Each view can differ, and the phone app follows.
+- **Your own rules:** choose where games without a price and games borrowed from the family belong, and whether the lower table may use places the upper one leaves empty. The line between the tables can be dragged.
+
 ## What do I play today? (5.1.8)
 
 The die picks something from your own library, so that you can play for once instead of only idling. You decide what may come up.
@@ -79,6 +87,13 @@ The die picks something from your own library, so that you can play for once ins
 - **A log that outlives the crash:** Every line goes straight to the disk: each game that starts, plus memory, processor and handles every second. After a crash the app shows how long your PC survived, how many games were running and which one was the last.
 - **The safety net:** Before the start the app copies settings, lists and databases. “Stop everything” always works, also from the phone. The mode never starts or carries on by itself after a crash, a restart or an update, and it unlocks no achievements.
 - This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start. Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
+
+### Self-destruct mode: installed games for real, and no phone may start it (5.4.0)
+
+- **Now also for real:** under “Kind of self-destruct” you choose what starts: “The whole library idles” (as before), “All installed games for real” or “Both: installed ones for real, the rest idles”. Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
+- **No phone may start it, not even an admin phone:** that is how it comes. Instead of the red warning the phone shows a green page: “Phew, lucky you! You cannot start this mode from afar. Your PC lives on.” Only the PC can allow it, with “Phones may start this mode”. Stopping always works.
+- **If you allow it, both warn:** the red warning on the phone stays as it was. The PC shows it too, with the name of the phone, the timer and a “Defuse” button.
+- "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself.
 
 ## You start a 33rd game yourself (4.4.2)
 
@@ -165,6 +180,7 @@ The PC does not fall asleep by itself while something runs. When everything is f
 - **Your place on Steam Ladder (4.5.5):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks every 10 minutes (adjustable, 5.3.8), more often only with the button, and links to steamladder.com next to the numbers.
 - **Rank hunter: every next place, also far below the top 100 (5.3.0):** Progress every day: the app remembers your place on Steam Ladder at every look. Next to country, region and world you see how many places you have gained since the day before (or a week, a month, the very first look). The next places: a table shows the places right above yours, how many hours they take and about when you get there. Steps, number of rows and comparison can be set, down to every single place. Numbers instead of names: Steam Ladder tells the app only the names of the best 100. The hours for the places below are estimated at first and follow your real climb after about a day. So that your place really moves, the app asks Steam Ladder to read your profile again before a look, at most every 4 hours; this can be switched off.
 - **Ask Steam Ladder again with one tap, on the phone and on the PC (5.3.8):** A button right at the numbers: “Ask Steam Ladder again” is on the phone under Total hours and in the PC window below your places. The phone hands it to the PC, the key stays there. Country, region and world at once: every 10 minutes the PC loads all three. You switch between them at the next places, without a new question. New hours at fixed times: at 0, 4, 8, 12, 16 and 20 o'clock the app asks Steam Ladder to read your profile again. If it refuses, the app tries again every minute. The first time waits for the next of these times. Both intervals can be set. The limit in view: at the bottom you see how many of the 1,000 requests an hour this app has used, and from when Steam Ladder can read new hours. The app counts its own requests, because Steam Ladder does not tell. After “too many requests” it pauses for an hour.
+- **Rank hunter: places and hours in one list, and the number cards on top (5.3.9):** One list instead of two: the next places and the goals in hours stand in one list, sorted by hours. Every row shows the place and the hours next to each other. For a goal like 20,000 h you also see which place it leads to (≈ = estimated). Easier to read across: every other row is shaded, and the row under the mouse stands out. Settings → Rank hunter → Shade the list of places and goals offers rows, columns, both or none. Overview first: the cards with titles, total playtime, account value and achievements now stand above the rank hunter. This can be switched off (Show the number cards above the rank hunter). Better estimate: a fast or slow climb no longer distorts the places close to the top 100, and every row uses the pace shown above the list.
 
 ### Compare paid games only, live hours on the iPhone (4.8.7)
 

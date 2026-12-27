@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 兩種模式合計的位置數（1–32） |
 | `slot_share_pick` | `most_left` | 由哪個遊戲讓出位置：`most_left` = 離目標最遠的 / `least_left` = 離目標最近的 / `newest` = 最後啟動的 / `longest_run` = 執行時間最長的 |
 | `slot_share_same_game` | 開 | 如果等待的遊戲本身正在掛機，則使用它自己的位置 |
-| `playlist_active` | `""` | 執行內容 (4.5.1): `""` = 整個收藏庫 / `@paid` = 僅付費遊戲 / `id` = 播放清單 |
+| `playlist_active` | `""` | 執行內容 (4.5.1): `""` = 整個收藏庫 / `@paid` = 僅付費遊戲 / `@free` = 僅免費遊戲 / `@free_first` = 先免費遊戲，後付費遊戲 / `@paid_first` = 先付費遊戲，後免費遊戲 / `@touch` = 每款遊戲執行幾分鐘 (5.4.1) / `id` = 播放清單 |
 | `playlists` | `[]` | 播放清單: `name`, `games` (≤ 32), `goal` = `endless` (直到您停止) / `total` (直到每款遊戲達到 X 小時) / `each` (每款遊戲 X 小時後停止) / `app` (設定中的目標), `hours`, `parallel` (同時執行數（0 = 自動）), `order` = `list` (按此清單) / `app` (按收藏庫上方所選), `excluded` (也執行排除清單中的遊戲) |
 | `playlist_paid` | `goal: app` | 僅付費遊戲: `goal`, `hours`, `parallel`, `unsold` (也包括 Steam 已下架的遊戲（價格未知）) |
+| `playlist_split` | `goal: app` | 先免費遊戲，後付費遊戲 / 先付費遊戲，後免費遊戲 / 僅免費遊戲: `goal`, `hours`, `parallel`, `fill` (下方表格可使用上方表格空出的位置), `unknown` (沒有價格的遊戲), `family` (從家庭借來的遊戲) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | 每款遊戲執行幾分鐘: 每款遊戲的分鐘數, 1–600 (5.4.1) |
+| `touch_games` | `all` | 哪些遊戲: `all` = 所有遊戲一起 / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | 額外分鐘數, 0–30. Steam 按整分鐘計算且略有延遲。留一點餘量就能確保達到目標。 (5.4.1) |
+| `touch_parallel` | `0` | 每款遊戲執行幾分鐘: 同時執行數（0 = 自動）, 0–32 (5.4.1) |
+| `list_start_tab` | `all` | 檢視的第一個清單: `all` = 全部 / `open` = 未完成 / `done` = 已完成 / `skipped` = 已略過 (5.4.1) |
+| `list_start_when` | `switch` | 何時選取: `switch` = 每次切換檢視時 / `start` = 僅在程式啟動時，之後每個檢視記住自己的清單 (5.4.1) |
+| `list_start_playtime` | `""` | 檢視的第一個清單 – 遊戲時長: `""` = 與所有檢視相同 (5.4.1) |
+| `list_start_achievements` | `""` | 檢視的第一個清單 – 成就: `""` = 與所有檢視相同 / `checked` = 已檢查 (5.4.1) |
+| `list_start_free` | `""` | 檢視的第一個清單 – 免費包: `""` = 與所有檢視相同 (5.4.1) |
 | `slot_share_resume` | `first` | 暫停的遊戲如何繼續：`first` = 最先，優先於其他遊戲 / `queue` = 依正常順序 |
 | `slot_share_batch` | 1 | 等待的遊戲達到此數量時讓出位置 |
 | `slot_share_wait_minutes` | 60 | ……或等待這麼多分鐘後（0 = 從不） |
@@ -261,6 +271,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
 | `rank_card` | 開 | 在統計頁面顯示排名獵人 (4.3.8) |
+| `rank_cards_first` | 開 | 在排名獵人上方顯示數字卡片 (5.3.9) |
 | `rank_view` | `all` | 倒數與目標對象: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (4.8.7) |
 | `rank_table` | 開 | 顯示「全部 / 僅付費遊戲」表格 (4.8.7) |
 | `rank_goal_mode` | `list` | 目標: `list` = 來自清單 / `step` = 每隔若干小時 |
@@ -268,6 +279,7 @@
 | `rank_step_hours` | 2000 | 每 … 小時一個目標 |
 | `rank_step_rows` | 5 | 顯示幾個 |
 | `rank_far_goal` | 100000 | 旁邊的第二個目標（小時） (0–100000000). 一個較遠的目標，有自己的倒數，顯示在下一階段的倒數旁邊。0 為關閉；達到後自動消失。 |
+| `rank_stripes` | `rows` | 名次與目標清單交替著色: `rows` = 隔列 / `columns` = 隔欄 / `both` = 列和欄 / `off` = 不著色 (5.3.9) |
 | `rank_clock` | `seconds` | 倒數: `seconds` = 精確到秒 / `minutes` = 精確到分鐘 / `days` = 以天計 |
 | `rank_titles` | 開 | 顯示我的稱號 |
 | `rank_decimals` | 3 | 總遊戲時數的小數位數 (0–20). 用於統計頁面和手機 App 中的大數字；小卡片保持簡短。Steam 本身只按分鐘計算，更細的部分由程式即時累加。程式的時鐘只到奈秒：再往下的 ps、fs 和 as 純屬表演。 |
@@ -384,6 +396,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集換式卡牌 |
 | `cards_order` | fewest_drops | 順序: `fewest_drops` 剩餘掉落最少的優先, `most_drops` 剩餘掉落最多的優先, `least_played` 遊玩最少的優先, `most_played` 遊玩最多的優先, `name` 依名稱, `appid` 依 AppID, `random` 隨機 (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 預熱：先一起執行低於此小時數的遊戲（0 = 關閉） / 預熱時同時執行的遊戲數 (4.0.4) |
+| `cards_mode` | `sweep` | 集換式卡牌 – 方式: `sweep` = 一口氣完成（建議） / `all` = 全部同時 / `own` = 自訂數值 (5.4.2) |
+| `cards_sweep_hours` | 3.0 | 集換式卡牌 – 遊戲需先達到的小時數 (5.4.2) |
+| `cards_quick_minutes` | 5 | 集換式卡牌 – 每隔多久查看新卡片（分鐘） (5.4.2) |
+| `cards_skip_hours` | 6.0 | 集換式卡牌 – 多少小時沒有卡片就先換其他遊戲 (5.4.2) |
+| `cards_hold_others` | 開 | 集換式卡牌 – 期間暫停遊戲時數和成就 (5.4.2) |
+| `cards_tell` | `card` | 集換式卡牌 – 手機通知: `card` = 每張卡片 / `game` = 每個完成的遊戲 / `end` = 僅在全部完成時 / `off` = 從不 (5.4.2) |
 | `market_sell_enabled` | off | 允許出售（一律有預覽和確認） (4.0.4) |
 | `market_strategy` | lowest | 價格規則: `lowest` 與最低報價相同, `undercut` 略低於最低報價, `median` 近期成交的中位數, `higher` 報價與中位數中較高者 (4.0.4) |
 | `market_undercut` | 1 | 低於最低價（百分之一單位） (4.0.4) |
@@ -551,6 +569,11 @@
 | `fc_hours` | 24 | 與好友比較 – 好友時數在多少小時內視為最新： [1–720] (5.4.9) |
 | `fc_hidden` | [] | 與好友比較 – 永不詢問此人 (5.4.9) |
 | `boom_timer_seconds` | 120 | 自毀模式 – 安全倒數（秒，至少 120） (5.0.4) |
+| `boom_what` | `idle` | 自毀模式 – 自毀方式. 「真正啟動」是指 Steam 像您點擊「開始遊戲」那樣啟動遊戲。軟體、工具、需要更新的遊戲以及被保護規則排除的內容不會啟動。透過其他啟動器執行的遊戲可能需要您自行關閉。 `idle` = 整個收藏庫掛機 / `real` = 真正啟動所有已安裝的遊戲 / `both` = 兩者：已安裝的真正啟動，其餘掛機 (5.4.0) |
+| `boom_phone` | off | 自毀模式 – 允許手機啟動此模式. 關閉（建議）：任何手機都不能啟動，管理員手機也不行。停止始終可用。此開關只能在這台電腦上變更。 (5.4.0) |
+| `boom_real_pause` | 5.0 | 自毀模式 – 真正的遊戲：啟動間隔（秒） (5.4.0) |
+| `boom_real_max` | 0 | 自毀模式 – 真正的遊戲：最多（0 = 全部） (5.4.0) |
+| `boom_real_grace` | 10 | 自毀模式 – 真正的遊戲：自行關閉的時間（秒） (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | 自毀模式 – 啟動哪些 (5.0.4) |
 | `boom_excluded` | off | 自毀模式 – 也啟動已排除的遊戲 (5.0.4) |
 | `boom_wave` | 10 | 自毀模式 – 每波遊戲數 (5.0.4) |

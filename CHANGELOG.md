@@ -16,6 +16,30 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **The same rule for everybody:** your own hours are asked the same way as those of your friends, so nobody gets a head start. While games run, your hours keep growing in the list.
 - **Where to find it:** the button “Compare with friends” on the page *Statistics*. The app asks for one friend after the other, once a day at most unless you want it sooner. Single people can be left out, single games as well.
 
+## [5.4.2] – 2026-12-27
+
+### Added – Every open trading card in one sweep, with a message when a card has arrived
+- **One after the other:** the “Trading cards” button beside the playtime list works through all games that still have cards. Games under 3 hours warm up together first, then each runs alone until its last card, is closed, and the next one starts. With several games at once Steam hardly gives any cards.
+- **You see when a card is there:** every game shows how many cards are left and roughly when the next one comes. A list keeps what has arrived, with name and time, and your phone gets a message: for every card, for every finished game, only at the end, or never. The phone app has a page for it that also starts and stops the sweep.
+- **Playtime and achievements wait meanwhile** and then go on by themselves, so they collect no hours in that time. If you do not want that, switch off “Pause Playtime and Achievements meanwhile”; the cards then come more slowly.
+- **Your own numbers stay:** if you had changed the number of games or the warm-up before, “My own numbers” is selected. Everyone else gets “In one sweep (recommended)” instead of four games at once.
+
+## [5.4.1] – 2026-12-27
+
+### Added – Free and paid games idle one after the other, and you choose the first list
+- **Two tables, one above the other:** under “What runs” there is now “Free games first, then paid games” and “Paid games first, then free games”. Each kind has a table of its own, they are never mixed. The lower one starts only when the upper one is through. The order you chose, for example closest to the target first, counts inside each table.
+- **Only one kind:** “Free games only” is new, next to “Paid games only”.
+- **Play every game for a few minutes:** no game stays “never played”. Each one runs until it has 5 minutes, then the next one starts. You set the minutes yourself (1 to 600) under Settings → Playtime, and it works for free or paid games alone or one kind after the other.
+- **The list you want right away:** Settings → General → “First list of a view” decides which tab is selected when you switch to Playtime, Achievements or Free Packages. It starts with “All”, pick “Open” and you never click over again. Each view can differ, and the phone app follows.
+- **Your own rules:** choose where games without a price and games borrowed from the family belong, and whether the lower table may use places the upper one leaves empty. The line between the tables can be dragged.
+
+## [5.4.0] – 2026-12-27
+
+### Added – Self-destruct mode: installed games for real, and no phone may start it
+- **Now also for real:** under “Kind of self-destruct” you choose what starts: “The whole library idles” (as before), “All installed games for real” or “Both: installed ones for real, the rest idles”. Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
+- **No phone may start it, not even an admin phone:** that is how it comes. Instead of the red warning the phone shows a green page: “Phew, lucky you! You cannot start this mode from afar. Your PC lives on.” Only the PC can allow it, with “Phones may start this mode”. Stopping always works.
+- **If you allow it, both warn:** the red warning on the phone stays as it was. The PC shows it too, with the name of the phone, the timer and a “Defuse” button.
+
 ## [5.3.8] – 2026-12-27
 
 ### Added – Ask Steam Ladder again with one tap, on the phone and on the PC

@@ -16,6 +16,30 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Voor iedereen dezelfde regel:** je eigen uren worden op dezelfde manier opgevraagd als die van je vrienden, dus niemand krijgt een voorsprong. Zolang er spellen draaien, groeien je uren in de lijst mee.
 - **Waar je het vindt:** de knop “Vergelijken met vrienden” op de pagina *Statistieken*. De app vraagt de vrienden één voor één op, hooguit eens per dag, tenzij je het eerder wilt. Losse personen en losse spellen kun je weglaten.
 
+## [5.4.2] – 2026-12-27
+
+### Nieuw – Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is
+- **Een voor een:** de knop “Ruilkaarten” naast de speeltijdlijst werkt alle games af die nog kaarten hebben. Games onder 3 uur warmen eerst samen op, daarna draait elke game alleen tot de laatste kaart, wordt gesloten, en de volgende start. Met meerdere games tegelijk geeft Steam nauwelijks kaarten.
+- **Je ziet wanneer een kaart er is:** elke game toont hoeveel kaarten er nog ontbreken en wanneer ongeveer de volgende komt. Een lijst bewaart wat er is aangekomen, met naam en tijd, en je telefoon krijgt een melding: bij elke kaart, bij elke voltooide game, alleen aan het eind of nooit. De telefoon-app heeft er een pagina voor, die ook start en stopt.
+- **Speeltijd en achievements wachten zolang** en gaan daarna vanzelf verder; in die tijd verzamelen ze dus geen uren. Wil je dat niet, zet dan “Speeltijd en Prestaties zolang pauzeren” uit; de kaarten komen dan langzamer.
+- **Je eigen getallen blijven:** had je het aantal games of het opwarmen al veranderd, dan is “Eigen waarden” gekozen. Alle anderen krijgen “In één keer (aanbevolen)” in plaats van vier games tegelijk.
+
+## [5.4.1] – 2026-12-27
+
+### Nieuw – Gratis en betaalde games na elkaar, en jij kiest de eerste lijst
+- **Twee tabellen boven elkaar:** onder “Wat draait” staan nu “Eerst gratis games, daarna betaalde” en “Eerst betaalde games, daarna gratis”. Elke soort heeft een eigen tabel, ze worden nooit gemengd. De onderste begint pas als de bovenste klaar is. De gekozen volgorde, bijvoorbeeld het dichtst bij het doel eerst, geldt binnen elke tabel.
+- **Maar één soort:** “Alleen gratis games” is nieuw, naast “Alleen betaalde games”.
+- **Elke game kort spelen:** geen game blijft “nooit gespeeld”. Elke game draait tot ze 5 minuten heeft, dan is de volgende aan de beurt. De minuten stel je zelf in (1 tot 600) onder Instellingen → Speeltijd, en het kan ook alleen voor gratis of betaalde games of de ene soort na de andere.
+- **Meteen de juiste lijst:** Instellingen → Algemeen → “Eerste lijst van een weergave” bepaalt welk tabblad geselecteerd is als je naar speeltijd, prestaties of gratis pakketten gaat. Standaard is dat “Alle”, met “Open” hoef je nooit meer te wisselen. Elke weergave mag afwijken en de telefoonapp doet mee.
+- **Je eigen regels:** kies waar games zonder prijs en uit de familie geleende games horen, en of de onderste tabel plekken mag gebruiken die de bovenste vrijlaat. De lijn tussen de tabellen kun je verslepen.
+
+## [5.4.0] – 2026-12-27
+
+### Nieuw – Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten
+- **Nu ook echt:** bij “Soort zelfvernietiging” kies je wat er start: “De hele bibliotheek in idle” (zoals voorheen), “Alle geïnstalleerde games, echt” of “Allebei: geïnstalleerde echt, de rest in idle”. Echte games openen met vensters, beeld en geluid. Bij het stoppen worden ze gesloten, zo nodig met geweld: niet-opgeslagen voortgang is weg.
+- **Geen telefoon mag hem starten, ook geen beheerderstelefoon:** zo staat het standaard. In plaats van de rode waarschuwing toont de telefoon een groene pagina: “Oef, geluk gehad! Je kunt deze modus niet op afstand starten. Je pc leeft verder.” Alleen de pc kan het toestaan, met “Telefoons mogen deze modus starten”. Stoppen werkt altijd.
+- **Sta je het toe, dan waarschuwen beide:** de rode waarschuwing op de telefoon blijft zoals hij was. Ook de pc toont hem, met de naam van de telefoon, de timer en een knop “Onschadelijk maken”.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nieuw – Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc

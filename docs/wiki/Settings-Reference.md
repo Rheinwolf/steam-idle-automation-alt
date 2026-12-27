@@ -211,9 +211,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `slot_share_total` | 32 | Places for both modes together (1–32) |
 | `slot_share_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
 | `slot_share_same_game` | on | If the waiting game is idling itself, it uses its own place |
-| `playlist_active` | `""` | What runs (4.5.1): `""` = Whole library / `@paid` = Paid games only / `id` = Playlists |
+| `playlist_active` | `""` | What runs (4.5.1): `""` = Whole library / `@paid` = Paid games only / `@free` = Free games only / `@free_first` = Free games first, then paid games / `@paid_first` = Paid games first, then free games / `@touch` = Play every game for a few minutes (5.4.1) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (until you stop it) / `total` (until every game has X h) / `each` (X h per game, then stop) / `app` (target from the settings), `hours`, `parallel` (Games at the same time (0 = automatic)), `order` = `list` (as in this list) / `app` (as chosen above the library), `excluded` (Also run games from the exclusion list) |
 | `playlist_paid` | `goal: app` | Paid games only: `goal`, `hours`, `parallel`, `unsold` (Also games Steam no longer sells (price unknown)) |
+| `playlist_split` | `goal: app` | Free games first, then paid games / Paid games first, then free games / Free games only: `goal`, `hours`, `parallel`, `fill` (Let the lower table use places the upper one leaves empty), `unknown` (Games without a price), `family` (Games borrowed from the family) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Play every game for a few minutes: Minutes per game, 1–600 (5.4.1) |
+| `touch_games` | `all` | Which games: `all` = All games together / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Extra minutes, 0–30. Steam counts whole minutes and a little late. With a small reserve the goal is surely reached. (5.4.1) |
+| `touch_parallel` | `0` | Play every game for a few minutes: Games at the same time (0 = automatic), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | First list of a view: `all` = All / `open` = Open / `done` = Done / `skipped` = Skipped (5.4.1) |
+| `list_start_when` | `switch` | When to select it: `switch` = Every time you switch to a view / `start` = Only at program start, then each view remembers its list (5.4.1) |
+| `list_start_playtime` | `""` | First list of a view – Playtime: `""` = Same as for all views (5.4.1) |
+| `list_start_achievements` | `""` | First list of a view – Achievements: `""` = Same as for all views / `checked` = Checked (5.4.1) |
+| `list_start_free` | `""` | First list of a view – Free Packages: `""` = Same as for all views (5.4.1) |
 | `slot_share_resume` | `first` | Paused games continue: `first` = first, before all others / `queue` = in the normal order |
 | `slot_share_batch` | 1 | Make room once this many games wait |
 | `slot_share_wait_minutes` | 60 | … or after this many minutes of waiting (0 = never) |
@@ -261,6 +271,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
 | `rank_card` | on | Show the rank hunter on the statistics page (4.3.8) |
+| `rank_cards_first` | on | Show the number cards above the rank hunter (5.3.9) |
 | `rank_view` | `all` | Countdown and goals for: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (4.8.7) |
 | `rank_table` | on | Show the table "everything / paid games only" (4.8.7) |
 | `rank_goal_mode` | `list` | Goals: `list` = from a list / `step` = every so many hours |
@@ -268,6 +279,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_step_hours` | 2000 | A goal every … hours |
 | `rank_step_rows` | 5 | How many of them to show |
 | `rank_far_goal` | 100000 | Second goal beside it, in hours (0–100000000). A far goal with a countdown of its own, next to the one of the next step. 0 turns it off; once reached it disappears. |
+| `rank_stripes` | `rows` | Shade the list of places and goals: `rows` = every other row / `columns` = every other column / `both` = rows and columns / `off` = not at all (5.3.9) |
 | `rank_clock` | `seconds` | Countdown: `seconds` = to the second / `minutes` = to the minute / `days` = in days |
 | `rank_titles` | on | Show my rank title |
 | `rank_decimals` | 3 | Decimals of the total playtime (0–20). For the big number on the statistics page and in the phone app; small cards stay short. Steam itself only counts minutes, the program counts everything finer live. Its clock ends at nanoseconds: ps, fs and as below that are pure show. |
@@ -384,6 +396,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
 | `cards_order` | fewest_drops | Order: `fewest_drops` fewest drops first, `most_drops` most drops first, `least_played` least played first, `most_played` most played first, `name` by name, `appid` by AppID, `random` random (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Warm-up: first run games below this many hours together (0 = off) / Games at the same time during the warm-up (4.0.4) |
+| `cards_mode` | `sweep` | Trading cards – How: `sweep` = In one sweep (recommended) / `all` = All at the same time / `own` = My own numbers (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Trading cards – Hours a game needs first (5.4.2) |
+| `cards_quick_minutes` | 5 | Trading cards – Look for new cards every (minutes) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Trading cards – Hours without a card until the others go first (5.4.2) |
+| `cards_hold_others` | on | Trading cards – Pause Playtime and Achievements meanwhile (5.4.2) |
+| `cards_tell` | `card` | Trading cards – Message to the phone: `card` = for every card / `game` = for every finished game / `end` = only when everything is done / `off` = never (5.4.2) |
 | `market_sell_enabled` | off | Allow selling (always with a preview and a question) (4.0.4) |
 | `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (4.0.4) |
 | `market_undercut` | 1 | Undercut by (cents) (4.0.4) |
@@ -551,6 +569,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (5.4.9) |
 | `fc_hidden` | [] | Compare with friends – Never ask this person (5.4.9) |
 | `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (5.0.4) |
+| `boom_what` | `idle` | Self-destruct mode – Kind of self-destruct. "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself. `idle` = The whole library idles / `real` = All installed games for real / `both` = Both: installed ones for real, the rest idles (5.4.0) |
+| `boom_phone` | off | Self-destruct mode – Phones may start this mode. Off (recommended): no phone can start it, not even an admin phone. Stopping always works. This switch can only be changed here on the PC. (5.4.0) |
+| `boom_real_pause` | 5.0 | Self-destruct mode – Real games: pause between two (seconds) (5.4.0) |
+| `boom_real_max` | 0 | Self-destruct mode – Real games: at most (0 = all) (5.4.0) |
+| `boom_real_grace` | 10 | Self-destruct mode – Real games: time to close by themselves (seconds) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Self-destruct mode – What starts (5.0.4) |
 | `boom_excluded` | off | Self-destruct mode – Also start excluded games (5.0.4) |
 | `boom_wave` | 10 | Self-destruct mode – Games per wave (5.0.4) |
