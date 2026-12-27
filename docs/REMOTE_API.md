@@ -417,7 +417,7 @@ Starts the entire library at the same time. Offered when `capabilities` contains
 While it is on, `playtime_start`, `achievements_start` and `game_toggle` are refused.
 
 **May a phone start it? (5.4.0)** `boom.phone` in the status says so; when it is missing (an older PC), it may. It is `false` until somebody
-switches on `boom_phone` at the PC, and that goes for admin phones too: `/api/v1/settings` does not offer the switch. `boom_arm` and `boom_start` then
+switches on `boom_phone` at the PC, and that goes for admin phones too: `/api/v1/settings` shows the switch, but locked (`only_pc`). `boom_arm` and `boom_start` then
 answer `400` with `"denied": "boom_phone"` and a calming `error`. Do not even ask: show a green page (`boom_safe_title`, `boom_safe_text`) instead of the
 warning. Stopping always works. Once a phone has armed the mode, the window of the PC shows the warning too, with the name of the phone and a
 button that throws the key away.
