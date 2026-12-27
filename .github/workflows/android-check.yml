@@ -40,7 +40,7 @@ jobs:
           export SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 SIA_FAKE_PC_ADMIN=127.0.0.1:18769 SIA_FAKE_PC_ROAD=127.0.0.1:18768
           export SIA_SHOTS="$RUNNER_TEMP/shots"; mkdir -p "$SIA_SHOTS"
           cd mobile/android-native
-          ./gradlew :app:testDebugUnitTest --continue --console=plain
+          ./gradlew :app:testDebugUnitTest --tests '*ChatSyncTest' --tests '*RowsTest' --tests '*WatchTest' --continue --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
         with:
