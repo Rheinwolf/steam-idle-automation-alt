@@ -143,6 +143,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Was spiele ich heute? – „Nie richtig gespielt“ bis … Stunden [0–100] / „Vergessen“ nach … Tagen ohne Spielen [1–3650] / Die letzten … Vorschläge nicht wiederholen [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | an / an / an | Was spiele ich heute? – Nur echtes Spielen zählen: die Idle-Zeit dieser App abziehen / Auch kostenlose Spiele / Auch Spiele der Steam-Familie |
 | `dice_other` / `dice_unknown` / `dice_animate` | aus / aus / an | Was spiele ich heute? – Auch Demos, Werkzeuge und Soundtracks / Auch Spiele, zu denen Angaben fehlen / Würfel rollen lassen |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Aufholrechner – Meine Stunden am Tag (5.4.5): `nonstop` = rund um die Uhr, `weeks` = wie in den letzten zwei Wochen, `own` = eigene Zahl [1–24] |
+| `chase_lead` | 1 | Aufholrechner – So viele Stunden Vorsprung gelten als überholt |
+| `chase_still` / `chase_same` / `chase_nonstop` | an / an / an | Aufholrechner – Diese Fälle zeigen: Wenn er aufhört / Wenn er so weitermacht / Wenn er 24/7 läuft |
+| `chase_sort` | `hours` | Aufholrechner – Reihenfolge: `hours` = meiste Stunden zuerst, `soon` = am schnellsten überholt zuerst |
+| `chase_refresh_hours` | 12 | Aufholrechner – Öffentliche Profile neu lesen nach … Stunden (0 = nur mit dem Knopf) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Aufholrechner – Spiel suchen (AppID) / Spieler |
 | `dice_conds` / `dice_match` | `[]` / `all` | Was spiele ich heute? – Eigene Bedingungen / Ein Spiel passt, wenn es: `all` = alle Bedingungen erfüllt, `any` = mindestens eine Bedingung erfüllt |
 | `dice_never` / `dice_last` | `[]` / `[]` | Was spiele ich heute? – Nie vorschlagen (AppIDs) / Die letzten … Vorschläge nicht wiederholen (AppIDs) |
 | `awake_on` | an | PC-Schlaf – PC wach halten, solange etwas läuft (5.1.7) |
@@ -155,6 +161,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `after_schedule` / `after_respect` / `after_repeat` | aus / an / aus | PC-Schlaf – Das Ende der Zeitplan-Stunden zählt als fertig / Warten, solange ein anderes Programm den PC wach hält (Film, Download) / Jedes Mal (sonst nur einmal, danach bleibt er wieder an) |
 | `after_window` / `after_from` / `after_to` | aus / 22 / 7 | PC-Schlaf – Nur zu bestimmten Uhrzeiten / Von (Uhr) / Bis (Uhr) |
 | `after_desktop` / `after_phone` | an / an | PC-Schlaf – Meldung auf diesem PC / Meldung auf dem Handy |
+| `cost_on` | an | Stromkosten – Stromkosten anzeigen (5.4.6) |
+| `cost_watts` | 60 | Stromkosten – Verbrauch des PCs beim Idlen (Watt) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Stromkosten – Preis pro kWh [0–10000] / Währung (5.4.6) |
+| `cost_anyway` | `never` | Stromkosten – Wäre der PC sowieso an?: `never` = Nein, er läuft nur fürs Idlen, `hours` = Ja, zu bestimmten Uhrzeiten, `always` = Ja, immer (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Stromkosten – Sowieso an ab (Uhr) / Sowieso an bis (Uhr) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Stromkosten – An diesen Tagen: `0` = Mo, `1` = Di, `2` = Mi, `3` = Do, `4` = Fr, `5` = Sa, `6` = So (5.4.6) |
+| `cost_extra_watts` | 5 | Stromkosten – Mehrverbrauch durchs Idlen, wenn der PC sowieso an ist (Watt) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Stromkosten – Was mitzählt: `playtime` = Spielzeit, `achievements` = Achievements (5.4.6) |
+| `cost_main` | `month` | Stromkosten – Große Zahl: `today` = Heute, `week` = Letzte 7 Tage, `month` = Dieser Monat, `year` = Dieses Jahr, `all` = Alles Erfasste (5.4.6) |
+| `cost_night` | aus | Stromkosten – Zweiter Preis zu bestimmten Uhrzeiten (Nachtstrom) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Stromkosten – Zweiter Preis pro kWh [0–10000] / Zweiter Preis ab (Uhr) / Zweiter Preis bis (Uhr) (5.4.6) |
 | `net_watch` | an | Internet-Ausfall – Erkennen, wenn das Internet weg ist (empfohlen) (4.8.9) |
 | `net_check_minutes` | 1 | Internet-Ausfall – Alle … Minuten prüfen, ob das Internet da ist (1–60, empfohlen 1) (4.8.9) |
 | `net_compare` | an | Internet-Ausfall – Danach mit Steam vergleichen (empfohlen) (4.8.9) |
@@ -310,6 +327,25 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_place_rows` | 5 | So viele nächste Plätze zeigen (5.3.0) |
 | `rank_place_step` | 0 | Schritte zwischen den Plätzen. 1 = jeder einzelne Platz. 0 = automatisch: runde Zahlen, die zu deinem Platz passen. (5.3.0) |
 | `rank_place_since` | `day` | Meinen Platz vergleichen mit: `day` = dem Vortag, `week` = der Vorwoche, `month` = dem Vormonat, `start` = dem allerersten Blick (5.3.0) |
+| `party_on` | an | Feiern, wenn die Gesamtspielzeit ein Ziel erreicht (5.4.4) |
+| `party_goals` | `20000` | Ziele zum Feiern. Mit ; trennen, auf Wunsch mit Namen: 20k; Halbzeit = 50000 (5.4.4) |
+| `party_source` | `own` | Gefeiert werden: `own` = nur diese Ziele / `countdown` = die Etappen des Countdowns / `both` = beide (5.4.4) |
+| `party_view` | `all` | Diese Gesamtspielzeit zählt: `all` = Gesamt / `paid` = Nur bezahlte Spiele / `known` = Zählt für Steam (5.4.4) |
+| `party_late_days` | 7 | Eine Feier bis zu … Tage später nachholen. Für Ziele, die erreicht wurden, bevor die App sie feiern konnte. 0 = nie. (5.4.4) |
+| `party_show` | `note` | Am PC: `note` = ein kleiner Hinweis mit Knopf / `open` = gleich das Bild, wenn das Fenster vorne ist / `off` = nichts, nur eine Zeile in der Statistik (5.4.4) |
+| `party_animate` | an | Ein bisschen Konfetti fallen lassen (5.4.4) |
+| `party_wait_play` | an | Warten, solange ich selbst spiele (5.4.4) |
+| `party_quiet` | an | Während der Ruhezeit warten (5.4.4) |
+| `party_quiet_from` | 22 | Ruhe ab (Uhr) (5.4.4) |
+| `party_quiet_to` | 8 | Ruhe bis (Uhr) (5.4.4) |
+| `party_phone` | an | Auch der Handy-App Bescheid geben (5.4.4) |
+| `party_humor` | an | Ein trockener Satz unter der Zahl (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = breit (1920 × 1080) / `square` = quadratisch (1080 × 1080) / `story` = hochkant (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Farben: `auto` = wie das Fenster / `dark` = dunkel / `light` = hell (5.4.4) |
+| `party_pic_name` | – | Name auf dem Bild. Leer lassen für ein Bild ohne Namen. (5.4.4) |
+| `party_pic_date` | an | Datum auf dem Bild (5.4.4) |
+| `party_pic_days` | an | Tage am Stück auf dem Bild (5.4.4) |
+| `party_pic_games` | an | Anzahl der Spiele auf dem Bild (5.4.4) |
 
 ## Achievements
 | Schlüssel | Standard | Bedeutung |

@@ -108,6 +108,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Chega tudo mesmo:** com “Tudo”, o log podia parar depois de alguns milhares de linhas, porque uma única resposta perdida encerrava todo o carregamento. Com dados móveis, por uma VPN ou pela sua caixa de correio Cloudflare, isso acontece fácil. Agora o app pergunta de novo sozinho e continua exatamente na mesma linha, sem falhas nem repetições.
 - **Ele se adapta à conexão:** os pedaços crescem quando ela é rápida e encolhem quando é ruim. Se a conexão ficar fora por mais tempo, tudo o que já carregou permanece, e o log continua sozinho assim que ela volta, ou com “Continuar carregando”. Só o app de celular precisa ser novo.
 
+## Diga ao seu PC o que fazer: comandos de voz no app do celular (5.4.8)
+
+- **Falar ou digitar:** um botão de microfone na visão geral abre a página. “Inicie Portal 2”, “Pare tudo” e “12 jogos ao mesmo tempo” funcionam, e o PC encontra o jogo mesmo que o nome tenha sido entendido pela metade.
+- **Primeiro mostra, depois executa:** você vê o que foi ouvido e o que o PC faria, e só o seu toque executa. Se quiser, roda após 3 segundos ou só pergunta em caso de dúvida. Desbloquear conquistas sempre precisa de um toque próprio.
+- **Sem serviço novo, sem custos:** o reconhecimento de fala do celular escuta e o seu PC entende a frase, em 17 idiomas. O app Android não tem acesso ao microfone; o iPhone pergunta uma vez.
+- **iPhone: também com Siri e Atalhos:** “Comando para GAMING-PC” pede a frase, repete o que entendeu e então executa.
+
 ## App Android: refeito do zero com o visual do Pixel (4.8.8)
 
 - **As peças do próprio Google:** O app Android usa agora o design mais novo do Google, o Material 3 Expressive: as cores do seu papel de parede, números grandes, ondas de progresso em movimento e imagens reais dos jogos. Ele parece e se move como os apps de um Pixel.
@@ -153,6 +160,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Antes da v5.1.3:** o Android só permite depois de desinstalar, e isso apaga os PCs pareados, configurações e mensagens no celular. O app coloca o arquivo verificado em “Downloads” e mostra os três passos que faltam. No PC nada muda.
 - **Atualizações automáticas depois:** por padrão o app só avisa sobre novas versões e não sobe de novo sozinho. Você escolhe isso nas configurações avançadas de atualização do app.
 - **Novo nome:** o app de celular agora se chama *SIA: Remote Control* no Android e no iPhone, abreviado *SIA Remote* sob o ícone. SIA significa Steam Idle Automation. Seus PCs pareados ficam. No iPhone não há volta, porque a Apple não permite.
+
+## Android: um widget para a tela inicial (5.4.7)
+
+- **O seu PC na tela inicial:** o widget mostra o progresso, o tempo restante e os jogos em andamento com a capa, que se enche de cor conforme a meta se aproxima. Ele se adapta ao tamanho, de uma faixa estreita a uma lista inteira. Um toque abre a página certa ou o jogo, um botão pergunta de novo e outro inicia ou para. O widget só pode parar as conquistas, porque o app pergunta antes de desbloqueá-las.
+- **Cada widget com as próprias configurações:** qual PC, tempo de jogo, conquistas, pacotes grátis ou tudo de uma vez, claro ou escuro, transparência, tamanho do texto, número e ordem dos jogos e muito mais. Adicione-o nas configurações do app ou segurando um espaço livre da tela inicial; a partir do Android 12, segure o widget para alterá-lo.
+- **Poupa a bateria, também fora de casa:** ele pergunta a cada 30 minutos (ajustável, ou só ao tocar), faz uma pausa com a bateria fraca e funciona também pela sua caixa de correio do Cloudflare. Enquanto o app ou “Avisar na hora” estiver ativo, ele apenas escuta. Se o PC não responder, os últimos números ficam com o horário. Na demonstração ele mostra só o PC inventado.
+- **Android: “Mostrar capas dos jogos” pode ser desativado:** nesse caso nem o app nem o widget carregam imagens da Steam. A política de privacidade já prometia essa opção, mas até agora só o app do iPhone a tinha.
 
 ## App Android: experimente sem PC (5.2.8)
 
@@ -344,3 +358,9 @@ Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endere�
 **Proton VPN e afins não ajudam aqui:** levam o celular à internet, não aos seus próprios aparelhos, e o Android roda só uma VPN por vez. O Tailscale (grátis para uso pessoal) conecta seus aparelhos diretamente e com criptografia.
 
 Desenvolvedores: a API está descrita em [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular (5.4.4)
+
+- **20.000 horas só acontecem uma vez:** quando seu tempo total de jogo atinge uma meta, o PC e o app do celular avisam. Cada meta é comemorada exatamente uma vez, mesmo depois de reiniciar. Se você passou dela até 7 dias antes desta atualização, a festa acontece depois.
+- **Ela não atrapalha:** um pequeno aviso com o botão “Mostrar imagem”, nada mais. Ele espera enquanto você mesmo joga, e à noite até de manhã.
+- **Uma imagem para compartilhar:** suas horas, os dias seguidos, a data e o número de jogos, em formato largo, quadrado ou vertical. No PC você salva ou copia, no celular você compartilha. Até lá, ela fica no seu aparelho. Todas as metas alcançadas ficam em *Metas alcançadas*.

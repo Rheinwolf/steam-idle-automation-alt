@@ -29,12 +29,15 @@ import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.PingLog
 import io.github.rheinwolf.steamidle.remote.core.PingShot
+import io.github.rheinwolf.steamidle.remote.core.Party
+import io.github.rheinwolf.steamidle.remote.core.Reached
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.NextPlace
 import io.github.rheinwolf.steamidle.remote.core.OwnPlace
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.Places
+import io.github.rheinwolf.steamidle.remote.core.Cost
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.Reach
@@ -338,6 +341,33 @@ class CoreTest {
         assertEquals(listOf(2, 5, 0, 20), listOf("{}", """{"decimals":5}""", """{"decimals":0}""", """{"decimals":99}""").map { Rank(JSONObject(it)).decimals })
         assertEquals(listOf("all", "paid", "known", "all"), listOf("{}", """{"rankPaid":true}""", """{"rankView":"known","rankPaid":true}""", """{"rankView":"x"}""").map { Prefs.of(JSONObject(it)).rankView })
         assertEquals("1 h 30 min", io.github.rheinwolf.steamidle.remote.ui.span(0.0625))
+    }
+
+    /** v5.4.4: the party at a goal. */
+    @Test fun partyAtAGoal() {
+        val now = 1_798_000_000L
+        val p = Party(JSONObject("""{"reached":[{"hours":20000,"name":"","at":${now - 60},"total":20000.4,"games":902,"view":"all"},{"hours":15000,"at":${now - 86_400 * 20}},{"hours":25000,"name":"Bob","at":0}],"animate":false,"picture":{"form":"story","name":"Me","games":false}}"""))
+        assertEquals(20000.0, p.newest!!.hours, 0.0)
+        assertEquals(p.newest, p.fresh(0, now)); assertNull(p.fresh(now - 60, now)); assertNull(p.fresh(0, now + 15 * 86_400))
+        assertEquals(Party.Form.Story, p.form); assertFalse(p.animate); assertTrue(p.humor && p.date && p.days); assertFalse(p.games)
+        val words = io.github.rheinwolf.steamidle.remote.ui.PartyWords(p, p.newest!!)
+        assertEquals("20.000 h", words.number); assertEquals("833,3 Tage am Stück", words.days); assertEquals("Me", words.who); assertFalse("902" in words.facts)
+        assertEquals("Bob · 25.000 h erreicht", io.github.rheinwolf.steamidle.remote.ui.reachedLine(p.reached[2]))
+        assertEquals("1 Tag", io.github.rheinwolf.steamidle.remote.ui.daysText(Reached(24.0, "", 0, 24.0, 1, "all")))
+        for (form in Party.Form.entries) for (dark in listOf(true, false)) io.github.rheinwolf.steamidle.remote.ui.partyPicture(words, form, dark).let { assertEquals(form.wide to form.high, it.width to it.height) }
+        assertNull(Party(JSONObject("{}")).newest) // a PC that says nothing useful
+        assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(partySeen = mapOf("a" to 7L)).json()).partySeen)
+    }
+
+    @Test fun electricityCosts() { // v5.4.6
+        val c = Cost(JSONObject("""{"currency":"CHF","main":"month","typical":false,"since":5,"watts":80.5,"price":0.31,"extra_watts":null,"around":17.86,"per_thousand":null,
+            "periods":{"all":{"cost":9,"kwh":30},"month":{"cost":2.5,"kwh":8.1},"today":{"cost":0.1,"kwh":0.3}}}"""))
+        assertEquals(listOf("today", "month", "all"), c.periods.map { it.key })
+        assertEquals(2.5, c.first!!.cost, 1e-9)
+        assertEquals(listOf(null, null), listOf(c.extraWatts, c.perThousand))
+        assertEquals("today", c.copy(main = "week").first!!.key) // a period this app does not know, or the PC left out
+        assertNull(Cost(JSONObject()).first)
+        assertEquals(listOf("80,5", "0,31", "60"), listOf(io.github.rheinwolf.steamidle.remote.ui.upTo(c.watts, 1), io.github.rheinwolf.steamidle.remote.ui.upTo(c.price, 4), io.github.rheinwolf.steamidle.remote.ui.upTo(60.0, 1)))
     }
 
     @Test fun signInLinkOnlyFromSteam() {

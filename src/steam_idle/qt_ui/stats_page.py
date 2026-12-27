@@ -11,7 +11,7 @@ from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QHeaderView, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):
-    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, PushButton, ScrollArea, SegmentedWidget,
+    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, HyperlinkButton, PushButton, ScrollArea, SegmentedWidget,
                                 SimpleCardWidget, StrongBodyLabel, SubtitleLabel, TableView, TitleLabel, getFont,
                                 isDarkTheme, themeColor)
 
@@ -21,9 +21,11 @@ from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from .click_away import ClickAway
 from .common import apply_scrolling, flow_row, in_background, list_text_percent, mnemonic_safe, plain, size_rows
+from .cost_view import CostCard
 from .extras_view import UnlockHistory, open_quickest
 from .friends_dialog import open_friends
 from .rank_view import RankCard
+from .milestone_dialog import link_text, open_milestones
 from .review_dialog import open_review, reminder
 
 
@@ -177,6 +179,13 @@ class StatsPage(ScrollArea):
         self.numbers, self.root = numbers, root
         root.addWidget(numbers)
         root.addWidget(self.rank)
+        self.party_line = HyperlinkButton(body)         # the last goal that was reached, opens its picture
+        self.party_line.clicked.connect(lambda: open_milestones(self.win))
+        self.party_line.hide()
+        root.addWidget(self.party_line, 0, Qt.AlignmentFlag.AlignLeft)
+        win.live.milestones.connect(lambda _none: self._show_party())
+        self.cost = CostCard(win, body)
+        root.addWidget(self.cost)
         self.cards: dict[str, NumberCard] = {}
         for r, keys in enumerate(stats_dashboard.CARD_ROWS):
             for c, key in enumerate(keys):
@@ -243,6 +252,7 @@ class StatsPage(ScrollArea):
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
         self.rank.setVisible(self.win.settings.rank_card)
+        self.cost.setVisible(self.win.settings.cost_on)
         first, second = (self.numbers, self.rank) if self.win.settings.rank_cards_first else (self.rank, self.numbers)
         if self.root.indexOf(first) > self.root.indexOf(second):
             at = self.root.indexOf(second)
@@ -251,7 +261,13 @@ class StatsPage(ScrollArea):
         line = reminder(self.win.t, self.win.settings)
         self.review_line.setText(line)
         self.review_line.setVisible(bool(line))
+        self._show_party()
         self.render_soon()
+
+    def _show_party(self) -> None:
+        rows = self.win.live.engine.milestones.rows
+        self.party_line.setText(link_text(self.win.t, rows[0]) if rows else "")
+        self.party_line.setVisible(bool(rows) and self.win.settings.party_on)
 
     # -- numbers ----------------------------------------------------------------
     def _show_total(self, total: float) -> None:

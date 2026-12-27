@@ -108,6 +108,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Everything really arrives:** with “All” the log could stop after a few thousand lines, because one single lost answer ended the whole load. On mobile data, through a VPN or your Cloudflare mailbox that happens easily. Now the app asks again by itself and goes on at exactly the same line, with nothing missing and nothing twice.
 - **It adapts to the line:** the pieces grow on a quick connection and shrink on a bad one. If the connection stays away for longer, everything loaded so far stays, and the log goes on by itself as soon as it is back, or with “Go on loading”. Only the phone app has to be new for this.
 
+## Tell your PC what to do: voice commands in the phone app (5.4.8)
+
+- **Say it or type it:** a microphone button on the overview opens the page. “Start Portal 2”, “Stop everything” and “12 games at once” work, and the PC finds the game even if the name was only half understood.
+- **First shown, then run:** you see what was heard and what the PC would do, and only your tap runs it. If you like, it runs after 3 seconds or only asks when unsure. Unlocking achievements always needs its own tap.
+- **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 17 languages. The Android app gets no access to the microphone; the iPhone asks once.
+- **iPhone: also with Siri and Shortcuts:** “Command for GAMING-PC” asks for the sentence, repeats what it understood and then does it.
+
 ## Android app: rebuilt from the ground up in the Pixel look (4.8.8)
 
 - **Google's own building blocks:** The Android app now uses Google's newest design, Material 3 Expressive: the colours of your wallpaper, large numbers, moving progress waves and real game covers. It looks and moves like the apps of a Pixel phone.
@@ -153,6 +160,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Older than v5.1.3:** Android only allows this after uninstalling, and that deletes the paired PCs, settings and messages on the phone. The app puts the checked file into “Downloads” and shows the three remaining steps. Nothing changes on the PC.
 - **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
 - **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
+
+## Android: a widget for the home screen (5.4.7)
+
+- **Your PC on the home screen:** the widget shows progress, remaining time and the running games with their covers, which fill with colour as they get closer to the goal. It adapts to its size, from a narrow strip to a whole list. A tap opens the matching page or the game, one button asks again, another starts or stops. The widget can only stop achievements, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** which PC, playtime, achievements, Free Packages or everything at a glance, light or dark, transparency, text size, number and order of the games and much more. Add it in the app settings or by holding a free spot on the home screen; from Android 12 on, hold the widget to change it.
+- **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
+- **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
 
 ## Android app: try it without a PC (5.2.8)
 
@@ -344,3 +358,9 @@ Install [Tailscale](https://tailscale.com/) on PC and phone and use the address 
 **Proton VPN & co. don't help here:** they lead your phone to the internet, not to your own devices, and Android runs only one VPN at a time. Tailscale (free for private use) connects your own devices directly and encrypted.
 
 Developers: the API is described in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## A small party when your total playtime reaches a goal, on the PC and on the phone (5.4.4)
+
+- **20,000 hours happen only once:** when your total playtime reaches a goal, the PC and the phone app say so. Every goal is celebrated exactly once, also after a restart. If you passed it up to 7 days before this update, the party is made up for.
+- **It does not get in the way:** a small note with the button “Show picture”, nothing more. It waits while you are playing yourself, and at night until the morning.
+- **A picture to share:** your hours, the days without a break, the date and the number of games, wide, square or upright. On the PC you save or copy it, on the phone you share it. It stays on your device until you do. All reached goals are kept under *Reached goals*.
