@@ -496,6 +496,7 @@ steam-idle serve playtime
 | 3.0.5 | Des listes de même taille dans chaque mode, et seulement des lignes entières | ✅ |
 | 3.0.6 | Un numéro pour chaque changement et une page d'aide et de contact | ✅ |
 | 3.0.7 | Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone | ✅ |
+| 3.0.8 | Calculateur de rattrapage pour le classement du temps de jeu d'un jeu | ✅ |
 
 ## Communauté
 

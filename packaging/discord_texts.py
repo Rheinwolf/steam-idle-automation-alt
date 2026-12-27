@@ -8,6 +8,12 @@ from __future__ import annotations
 
 from typing import NamedTuple
 
+# the versions that are worth an announcement, in every language; a new one only needs a line here
+BIG = {
+    "0.5.7": "📱", "0.6.5": "📲", "0.7.1": "🃏", "0.7.8": "💾", "1.1.0": "🤖", "1.4.0": "🌍", "1.4.2": "🍏",
+    "1.5.8": "🪟", "1.7.7": "🔄", "1.9.2": "🎮", "1.9.5": "🏆", "2.1.6": "🛰️", "2.3.2": "🧩", "2.5.0": "🤳", "2.5.8": "💬",
+    "2.6.0": "📣", "2.7.8": "🧭", "2.9.0": "🧪", "3.0.6": "🔢",
+}
 MAIN = "📌 Start"
 
 
