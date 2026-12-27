@@ -244,7 +244,30 @@ struct LadderAsk: Equatable {
     func free(since read: Date, now: Date = .now) -> Bool { now.timeIntervalSince(read) >= Double(wait) }
 }
 
+/// What idling costs in electricity (PC v5.4.6+). The PC estimates it, the phone only shows it.
+struct PowerCost: Equatable {
+    struct Period: Identifiable, Equatable { var id = "", cost = 0.0, kwh = 0.0 }
+    static let keys = ["today", "week", "month", "year", "all"]
+    /// `main`: the period its owner wants to see first. `around`: 30 days day and night.
+    var currency = "EUR", main = "", typical = false, since = 0, watts = 0.0, price = 0.0, around = 0.0
+    /// What counts while the PC would be on anyway; nil = never the case.
+    var extraWatts: Double?
+    /// 1,000 game hours.
+    var perThousand: Double?
+    var periods: [Period] = []
+    init(_ j: JSON) {
+        currency = J.s(j["currency"], "EUR"); main = J.s(j["main"]); typical = J.b(j["typical"]); since = J.i(j["since"])
+        watts = J.d(j["watts"]); price = J.d(j["price"]); around = J.d(j["around"]); extraWatts = J.dn(j["extra_watts"]); perThousand = J.dn(j["per_thousand"])
+        let all = J.m(j["periods"])
+        periods = Self.keys.compactMap { key in (all[key] as? JSON).map { Period(id: key, cost: J.d($0["cost"]), kwh: J.d($0["kwh"])) } }
+    }
+    /// The amount for the headline.
+    var first: Period? { periods.first { $0.id == main } ?? periods.first }
+}
+
 struct Details: Equatable {
+    /// What idling costs in electricity; nil = switched off on the PC, or a PC older than v5.4.6.
+    var cost: PowerCost?
     var stats: LibraryStats?
     var rank: RankInfo?
     /// The same for the games that cost money; nil = the PC has no prices or is older than v4.8.7.
@@ -266,6 +289,8 @@ struct Details: Equatable {
     var cards: TradingCards?
     /// The year the PC looks back on, only around New Year (v5.1.5); else 0.
     var review = 0
+    /// The goals that are behind (PC v5.4.4+), nil = none yet.
+    var party: Party?
     init() {}
     init(_ j: JSON) {
         stats = (j["stats"] as? JSON).map(LibraryStats.init)
@@ -278,7 +303,9 @@ struct Details: Equatable {
         ladderAsk = (J.m(j["rank"])["ladder_ask"] as? JSON).map(LadderAsk.init)
         places = LadderPlaces(J.m(J.m(j["rank"])["ladder"]))
         schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
+        party = (j["party"] as? JSON).map { Party($0) }.flatMap { $0.reached.isEmpty ? nil : $0 }
         cards = (j["cards"] as? JSON).map(TradingCards.init)
+        cost = (j["cost"] as? JSON).map(PowerCost.init)
     }
 }
 
@@ -291,6 +318,11 @@ struct GameDetails: Equatable {
         var regular: Double?, current: Double?, lowest: Double?, own: Double?, chosen: Double?, perHour: Double?, targetHours: Double?
     }
     struct Beat: Equatable { var main: Double?, extra: Double?, full: Double?, own: Double? }
+    /// One player of the catch-up calculator (v5.4.5), and when they are passed in each case the PC sends.
+    struct Rival: Equatable {
+        struct Case: Equatable { var id = "", kind = "", days: Double? }
+        var name = "", hours = 0.0, cases: [Case] = []
+    }
 
     var appid = 0, name = "", kind = ""
     var hours = 0.0, recentHours = 0.0
@@ -299,6 +331,7 @@ struct GameDetails: Equatable {
     var playRun: Run?, achRun: Run?
     var price: Price?, beat: Beat?
     var proton = "", protonReports = 0
+    var pace: Double?, rivals: [Rival] = []
 
     init() {}
     init(_ j: JSON) {
@@ -315,6 +348,13 @@ struct GameDetails: Equatable {
         }
         if let b = j["beat"] as? JSON { beat = Beat(main: J.dn(b["main"]), extra: J.dn(b["extra"]), full: J.dn(b["full"]), own: J.dn(b["own"])) }
         let pr = J.m(j["proton"]); proton = J.s(pr["tier"]); protonReports = J.i(pr["reports"])
+        let race = J.m(j["chase"]); pace = J.dn(race["pace"])
+        rivals = (race["players"] as? [JSON] ?? []).map { p in
+            let cases = (p["cases"] as? [JSON] ?? []).map { Rival.Case(id: J.s($0["case"]), kind: J.s($0["kind"]), days: J.dn($0["days"])) }
+            return Rival(name: J.s(p["name"]), hours: J.d(p["hours"]), cases: cases.filter {     // the rest comes from a newer PC
+                ["still", "same", "nonstop"].contains($0.id) && ($0.days != nil || ["passed", "keeps", "grows", "unknown"].contains($0.kind))
+            })
+        }
     }
 }
 
@@ -345,7 +385,7 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 
 /// Every card and every row leads to one of these.
 enum Route: Hashable {
-    case playtime, achievements, free, library, rank, tripwire, events, cards, ping, internet, changelog, voice
+    case playtime, achievements, free, library, rank, party, tripwire, events, cards, ping, internet, changelog, voice
     case game(appid: Int, name: String)
     /// The messenger (v4.9.6): all chats, and one of them.
     case chats, talk(id: String)
@@ -363,6 +403,7 @@ enum Route: Hashable {
         case "free": self = .free
         case "library": self = .library
         case "rank": self = .rank
+        case "party": self = .party
         case "tripwire": self = .tripwire
         case "events": self = .events
         case "cards": self = .cards

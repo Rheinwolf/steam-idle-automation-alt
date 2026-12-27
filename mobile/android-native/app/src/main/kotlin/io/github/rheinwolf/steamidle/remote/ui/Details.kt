@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Cost
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.Places
@@ -101,6 +102,7 @@ fun PlaytimePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         item { Schedule(m, "playtime") }
+        m.details?.optJSONObject("cost")?.let { c -> item { Electricity(Cost(c)) } }
         item { Active(m.status?.active.orEmpty().filter { it.mode != "achievements" }, open) }
         item { OldPc(m) }
     }
@@ -115,6 +117,16 @@ private fun Active(games: List<Game>, open: (Page) -> Unit) {
     }
 }
 
+/** What idling costs in electricity, always as an estimate. */
+@Composable
+private fun Electricity(c: Cost) = Block(t("d_cost"), side, c.first?.let { "≈ ${money(it.cost, c.currency)}" }.orEmpty()) {
+    c.periods.forEach { Fact(t("d_cost_${it.key}"), "≈ ${money(it.cost, c.currency)} · ${upTo(it.kwh, 2)} kWh") }
+    Note(t("d_cost_estimate", upTo(c.watts, 1), "${upTo(c.price, 4)} ${if (c.currency == "EUR") "€" else c.currency}") + if (c.typical) " " + t("d_cost_typical") else "")
+    c.extraWatts?.let { Note(t("d_cost_extra", upTo(it, 1))) }
+    Note(listOfNotNull(t("d_cost_around", money(c.around, c.currency)), c.perThousand?.let { t("d_cost_thousand", money(it, c.currency)) }).joinToString(" "))
+    Note(if (c.since > 0) t("d_cost_since", day(c.since)) else t("d_cost_none"))
+}
+
 /** When the PC's timetable switches this part on or off next. */
 @Composable
 private fun Schedule(m: AppModel, mode: String) {
@@ -125,7 +137,7 @@ private fun Schedule(m: AppModel, mode: String) {
 
 /** An old PC program does not send the details. */
 @Composable
-private fun OldPc(m: AppModel) { if (m.ping != null && !m.has("details")) Note(t("d_old_pc", m.status?.version.orEmpty()), modifier = side) }
+fun OldPc(m: AppModel) { if (m.ping != null && !m.has("details")) Note(t("d_old_pc", m.status?.version.orEmpty()), modifier = side) }
 
 @Composable
 fun AchievementsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
@@ -179,7 +191,7 @@ private fun clock(rank: Rank, read: Long, beat: Long = rank.beat): Long {
 }
 
 @Composable
-fun RankPage(m: AppModel, padding: PaddingValues) {
+fun RankPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val all = m.rank; val c = MaterialTheme.colorScheme; val context = LocalContext.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { OldPc(m) }
@@ -216,6 +228,11 @@ fun RankPage(m: AppModel, padding: PaddingValues) {
                 r.steps.forEach { x -> Fact(listOf(x.name, "${number(x.hours.toLong())} h").filter { it.isNotEmpty() }.joinToString(" · "), x.days?.let(::span) ?: "–", if (x.beyond) c.error else Color.Unspecified) }
             }
         }
+        m.party?.newest?.let { goal -> item {
+            Column(side.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                TextButton({ open(Page.Party) }, shapes = ButtonDefaults.shapes()) { Text(reachedLine(goal), textAlign = TextAlign.Center) }
+            }
+        } }
         val places = m.details?.obj("rank")?.optJSONObject("ladder")?.let(::Places)
         if (places != null && places.own.isNotEmpty()) item {
             Block("", side) {

@@ -479,8 +479,13 @@ steam-idle serve playtime
 | 5.4.0 | Modo autodestruição: os jogos instalados de verdade, e nenhum celular pode iniciá-lo | ✅ |
 | 5.4.1 | Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista | ✅ |
 | 5.4.2 | Todas as cartas restantes de uma vez, com uma mensagem quando uma chega | ✅ |
+| 5.4.3 | Listas do mesmo tamanho em todos os modos, e só linhas inteiras | ✅ |
+| 5.4.4 | Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular | ✅ |
+| 5.4.5 | Calculadora para alcançar outros no ranking de tempo de um jogo | ✅ |
+| 5.4.6 | Quanto o idle custa em eletricidade | ✅ |
 | 5.4.7 | Android: um widget para a tela inicial | ✅ |
 | 5.4.8 | Diga ao seu PC o que fazer: comandos de voz no app do celular | ✅ |
+| 5.4.9 | Compare seu tempo de jogo com o dos seus amigos do Steam | ✅ |
 | 5.5.0 | iPhone: o widget alcança o Android | ✅ |
 | 5.5.1 | Apps de Android e iPhone no mesmo nível | ✅ |
 

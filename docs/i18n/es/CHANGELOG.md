@@ -24,6 +24,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Pregunta al PC por sí mismo:** cada 30 minutos o como elijas, también a través de tu buzón de Cloudflare. En modo de bajo consumo hace una pausa. Si no se llega al PC, quedan los últimos números con su hora.
 - **Un widget vacío dice por qué:** al tocarlo se abre una página nueva de la app con el motivo, instrucciones y una vista previa. El archivo para iPhone ahora indica el espacio común de la app y los widgets, para que AltStore y SideStore puedan crearlo. Con Sideloadly y un Apple ID gratuito el widget probablemente seguirá vacío.
 
+## [5.4.9] – 2026-12-27
+
+### Nuevo – Compara tu tiempo de juego con el de tus amigos de Steam
+- Tu tiempo de juego junto al de tus amigos de Steam: todas las horas, las dos últimas semanas y cada juego en común. La aplicación solo ve lo que Steam muestra a todos; los perfiles cerrados aparecen como privados. Lo que lee se queda en este PC.
+- **Tres vistas:** «Amigos» ordena a todos por horas, con tu puesto y quién va justo delante y detrás de ti. «Un amigo» te pone junto a una persona, juego por juego. «Juego por juego» muestra tu puesto entre todos los amigos que tienen el mismo juego.
+- **La misma regla para todos:** tus propias horas se consultan igual que las de tus amigos, así nadie parte con ventaja. Mientras hay juegos en marcha, tus horas siguen creciendo en la lista.
+- **Dónde está:** el botón «Comparar con amigos» de la página *Estadísticas*. La aplicación consulta a un amigo tras otro, como mucho una vez al día salvo que lo quieras antes. Se pueden excluir personas y juegos concretos.
+
 ## [5.4.8] – 2026-12-27
 
 ### Nuevo – Dile a tu PC qué hacer: comandos de voz en la app del móvil
@@ -39,6 +47,29 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Cada widget con sus propios ajustes:** qué PC, tiempo de juego, logros, paquetes gratis o todo de un vistazo, claro u oscuro, transparencia, tamaño del texto, número y orden de los juegos y mucho más. Añádelo en los ajustes de la app o manteniendo pulsado un hueco libre de la pantalla de inicio; desde Android 12, mantén pulsado el widget para cambiarlo.
 - **Cuida la batería, también fuera de casa:** pregunta cada 30 minutos (ajustable, o solo al tocar), hace una pausa con poca batería y funciona también a través de tu buzón de Cloudflare. Mientras la app o «Avisar al instante» esté activa, simplemente escucha. Si no se llega al PC, se quedan los últimos números con su hora. En la demo solo muestra el PC inventado.
 - **Android: «Mostrar portadas de juegos» se puede desactivar:** entonces ni la app ni el widget cargan imágenes de Steam. La política de privacidad ya prometía este interruptor, pero hasta ahora solo lo tenía la app del iPhone.
+
+## [5.4.6] – 2026-12-27
+
+### Nuevo – Lo que cuesta el idle en electricidad
+- **Una cantidad sencilla en vez de una sensación:** la página de estadísticas en el PC y la de tiempo de juego en el móvil muestran lo que cuesta el idle hoy, en 7 días, este mes, este año y en total. Las horas ya registradas también cuentan. Muchos juegos a la vez siguen siendo un solo PC, así que su electricidad se cuenta una sola vez.
+- **Una estimación, y así se indica:** el programa no puede medir el consumo. Empieza con valores típicos (60 W, 0,373 € por kWh) y lo dice hasta que pongas los tuyos. Si cambias un valor, se recalcula el pasado.
+- **Si el PC está encendido de todos modos:** entonces solo cuentan los pocos vatios de más del idle, siempre o a las horas y días que elijas. También puedes poner un segundo precio para la tarifa nocturna, y hay 30 monedas.
+
+## [5.4.5] – 2026-12-27
+
+### Nuevo – Calculadora para alcanzar a otros en la clasificación de horas de un juego
+- **Cuándo adelantas a quién:** escribe las horas de otros jugadores, varias a la vez si quieres. La aplicación muestra cuánto tardas y qué día te pones delante: si el otro se detiene, si sigue igual y si juega las 24 horas. Tus propias horas ya están puestas.
+- **Un enlace en vez de escribir:** pega el enlace a un perfil público de Steam y el PC obtiene las horas y el ritmo de las últimas dos semanas directamente de Steam. Con horas escritas a mano, la aplicación calcula el ritmo en cuanto las escribas otra vez un día después.
+- **También dice «nunca»:** un juego cuenta como máximo 24 horas al día, así que no se puede alcanzar a quien lo tiene en marcha sin parar. La aplicación avisa además si tu tiempo de juego objetivo detendría el juego antes.
+- **Dónde está:** clic derecho en un juego de la lista de tiempo de juego → «Alcanzar en la clasificación …», o el botón «Calculadora de alcance» en la página de estadísticas. El móvil muestra el resultado en la página del juego. La aplicación no lee las clasificaciones de cada juego en steamladder.com; un enlace las abre.
+
+## [5.4.4] – 2026-12-27
+
+### Nuevo – Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil
+- **20.000 horas solo se cumplen una vez:** cuando tu tiempo total de juego llega a una meta, el PC y la aplicación móvil te avisan. Cada meta se celebra exactamente una vez, también tras un reinicio. Si la superaste hasta 7 días antes de esta actualización, la fiesta se recupera.
+- **No molesta:** un pequeño aviso con el botón «Ver imagen», nada más. Espera mientras juegas tú mismo, y por la noche hasta la mañana.
+- **Una imagen para compartir:** tus horas, los días seguidos, la fecha y el número de juegos, en formato ancho, cuadrado o vertical. En el PC la guardas o la copias, en el móvil la compartes. Hasta entonces se queda en tu dispositivo. Todas las metas alcanzadas están en *Metas alcanzadas*.
+- **Tus metas:** 20.000 horas son solo el principio. En *Ajustes → Cazador de puestos → Fiesta al llegar a una meta* escribes todas las que quieras, también con nombre, o celebras las etapas de la cuenta atrás. El confeti, las horas de silencio, los colores y el contenido de la imagen también se pueden ajustar.
 
 ## [5.4.2] – 2026-12-27
 
@@ -278,6 +309,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 ### Corregido – Mensajería en la demo de la app para iPhone
 - **La demo vuelve a chatear:** la demo integrada de la app para iPhone mostraba una mensajería vacía cuando la app no podía guardar su clave en el llavero. Las personas inventadas no necesitan clave, así que la demo ya funciona sin ella.
 - **Dice qué pasa:** si el llavero no entrega la clave de tus propios chats, la mensajería lo dice. Hasta ahora afirmaba que no había nadie. Tus chats no se tocan.
+
 
 ## [4.9.8] – 2026-12-25
 

@@ -16,6 +16,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
 
+## [5.4.9] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [5.4.8] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
@@ -27,6 +31,28 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`)
+
+## [5.4.6] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +1 (`CoreTest.kt`)
+
+## [5.4.5] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
+
+## [5.4.4] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.4.3] – 2026-12-27
+
+Aucun changement propre. Cette version ne modifie que l'application de bureau.
 
 ## [5.4.2] – 2026-12-27
 

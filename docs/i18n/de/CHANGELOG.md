@@ -24,6 +24,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Es fragt den PC selbst:** alle 30 Minuten oder wie du es einstellst, auch über dein Cloudflare-Postfach. Im Stromsparmodus macht es Pause. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen.
 - **Ein leeres Widget sagt, warum:** Antippen führt zu einer neuen Seite in der App mit dem Grund, einer Anleitung und einer Vorschau. Die iPhone-Datei nennt jetzt das gemeinsame Fach von App und Widgets, damit AltStore und SideStore es einrichten können. Mit Sideloadly und kostenloser Apple-ID bleibt das Widget wahrscheinlich weiter leer.
 
+## [5.4.9] – 2026-12-27
+
+### Neu – Deine Spielzeit mit der deiner Steam-Freunde vergleichen
+- Deine Spielzeit neben der deiner Steam-Freunde: alle Stunden, die letzten zwei Wochen und jedes gemeinsame Spiel. Die App sieht nur, was Steam allen zeigt; geschlossene Profile stehen als privat in der Liste. Was sie liest, bleibt auf diesem PC.
+- **Drei Ansichten:** „Freunde“ sortiert alle nach Stunden, mit deinem Platz und den Leuten direkt vor und hinter dir. „Ein Freund“ stellt dich Spiel für Spiel neben eine Person. „Spiel für Spiel“ zeigt deinen Platz unter allen Freunden, die dasselbe Spiel besitzen.
+- **Gleiches Maß für alle:** Deine eigenen Stunden werden genauso abgefragt wie die deiner Freunde, niemand bekommt einen Vorsprung geschenkt. Solange Spiele laufen, wachsen deine Stunden in der Liste mit.
+- **Wo du es findest:** Knopf „Mit Freunden vergleichen“ auf der Seite *Statistik*. Die App fragt einen Freund nach dem anderen ab, höchstens einmal am Tag, außer du willst es früher. Einzelne Leute und einzelne Spiele lassen sich ausnehmen.
+
 ## [5.4.8] – 2026-12-27
 
 ### Neu – Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App
@@ -39,6 +47,29 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Jedes Widget mit eigenen Einstellungen:** welcher PC, Spielzeit, Erfolge, Gratis-Pakete oder alles auf einen Blick, hell oder dunkel, Durchsichtigkeit, Schriftgröße, Anzahl und Reihenfolge der Spiele und vieles mehr. Hinzufügen kannst du es in den App-Einstellungen oder indem du eine freie Stelle auf dem Startbildschirm gedrückt hältst; ab Android 12 änderst du es, indem du das Widget gedrückt hältst.
 - **Schont den Akku, auch unterwegs:** Es fragt alle 30 Minuten (einstellbar, oder nur beim Antippen), pausiert bei schwachem Akku und geht auch über dein Cloudflare-Postfach. Solange die App oder „Sofort melden“ an ist, hört es einfach mit. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen. In der Demo zeigt es nur den erfundenen PC.
 - **Android: „Spielbilder zeigen“ lässt sich abschalten:** Dann laden weder App noch Widget Bilder von Steam. Die Datenschutzerklärung versprach diesen Schalter schon, bisher hatte ihn aber nur die iPhone-App.
+
+## [5.4.6] – 2026-12-27
+
+### Neu – Was das Idlen an Strom kostet
+- **Ein schlichter Betrag statt Bauchgefühl:** Die Statistik-Seite am PC und die Seite *Spielzeit* am Handy zeigen, was das Idlen heute, in 7 Tagen, diesen Monat, dieses Jahr und insgesamt kostet. Schon erfasste Stunden zählen mit. Viele Spiele gleichzeitig sind trotzdem nur ein PC, sein Strom wird also nur einmal gezählt.
+- **Eine Schätzung, und so steht es auch da:** Das Programm kann den Verbrauch nicht messen. Es beginnt mit typischen Werten (60 W, 0,373 € pro kWh) und sagt das dazu, bis du deine eigenen einträgst. Änderst du einen Wert, wird die Vergangenheit neu gerechnet.
+- **Wenn der PC sowieso an ist:** Dann zählen nur die paar Watt, die das Idlen zusätzlich braucht, immer oder zu den Uhrzeiten und Tagen, die du auswählst. Ein zweiter Preis für Nachtstrom geht auch, dazu 30 Währungen.
+
+## [5.4.5] – 2026-12-27
+
+### Neu – Aufholrechner für die Spielzeit-Rangliste eines Spiels
+- **Wann überholst du wen:** Trag die Stunden anderer Spieler ein, gern mehrere auf einmal. Die App zeigt, wie lange es dauert und an welchem Tag du vorn liegst: wenn der andere aufhört, wenn er so weitermacht und wenn er 24/7 läuft. Deine eigenen Stunden stehen schon da.
+- **Link statt Tippen:** Füg den Link zu einem öffentlichen Steam-Profil ein, dann holt der PC die Stunden und das Tempo der letzten zwei Wochen direkt von Steam. Bei eingetippten Stunden rechnet die App das Tempo aus, sobald du sie einen Tag später noch einmal einträgst.
+- **Sie sagt auch „nie“:** Ein Spiel zählt höchstens 24 Stunden am Tag, wer rund um die Uhr läuft, ist also nicht einzuholen. Die App warnt auch, wenn deine Ziel-Spielzeit das Spiel vorher stoppen würde.
+- **Wo du ihn findest:** Rechtsklick auf ein Spiel in der Spielzeit-Liste → „In der Rangliste aufholen …“, oder der Knopf „Aufholrechner“ auf der Statistikseite. Das Handy zeigt das Ergebnis auf der Seite des Spiels. Die Ranglisten einzelner Spiele auf steamladder.com liest die App nicht aus, ein Link öffnet sie.
+
+## [5.4.4] – 2026-12-27
+
+### Neu – Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy
+- **20.000 Stunden gibt es nur einmal:** Erreicht deine Gesamtspielzeit ein Ziel, sagen PC und Handy-App Bescheid. Jedes Ziel wird genau einmal gefeiert, auch nach einem Neustart. Lag es bis zu 7 Tage vor diesem Update, wird die Feier nachgeholt.
+- **Sie stört nicht:** ein kleiner Hinweis mit dem Knopf „Bild zeigen“, mehr nicht. Er wartet, solange du selbst spielst, und nachts bis zum Morgen.
+- **Ein Bild zum Teilen:** deine Stunden, die Tage am Stück, das Datum und die Zahl der Spiele, breit, quadratisch oder hochkant. Am PC speicherst oder kopierst du es, am Handy teilst du es. Bis dahin bleibt es auf deinem Gerät. Alle geschafften Ziele stehen unter *Erreichte Ziele*.
+- **Deine Ziele:** 20.000 Stunden sind nur der Anfang. Unter *Einstellungen → Ranglisten-Jäger → Feier bei einem Ziel* trägst du beliebig viele ein, auch mit Namen, oder feierst die Etappen des Countdowns. Konfetti, Ruhezeit, Farben und der Inhalt des Bildes sind ebenfalls einstellbar.
 
 ## [5.4.2] – 2026-12-27
 
@@ -278,6 +309,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 ### Behoben – Messenger in der Demo der iPhone-App
 - **Die Demo chattet wieder:** Die eingebaute Demo der iPhone-App zeigte einen leeren Messenger, wenn die App ihren Schlüssel nicht im Schlüsselbund ablegen konnte. Die erfundenen Leute brauchen keinen Schlüssel, deshalb geht die Demo jetzt ohne.
 - **Sagt, was los ist:** Gibt der Schlüsselbund den Schlüssel für deine eigenen Chats nicht heraus, sagt der Messenger das. Bisher behauptete er, es sei niemand da. Deine Chats bleiben dabei unangetastet.
+
 
 ## [4.9.8] – 2026-12-25
 

@@ -1,5 +1,6 @@
 import CoreImage
 import CryptoKit
+import UIKit
 import XCTest
 @testable import SIARemote
 
@@ -387,14 +388,28 @@ final class CoreTests: XCTestCase {
         let details = try await api.details()
         XCTAssertEqual(details.stats?.buckets.reduce(0) { $0 + $1.count }, details.stats?.games)
         XCTAssertEqual(details.rank?.steps.count, 3)
+        let cost = try XCTUnwrap(details.cost)          // v5.4.6
+        XCTAssertEqual(cost.periods.map(\.id), PowerCost.keys); XCTAssertEqual(cost.first?.id, "month"); XCTAssertNil(cost.extraWatts); XCTAssertTrue(cost.typical)
+        XCTAssertNil(Details(["cost": NSNull()]).cost); XCTAssertNil(Details([:]).cost)
+        XCTAssertEqual(PowerCost(["main": "week", "periods": ["all": ["cost": 2.5] as JSON] as JSON]).first?.cost, 2.5)
         let first = try XCTUnwrap(status.active.first)
         let game = try await api.game(first.appid)
-        XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price)
+        XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price); XCTAssertEqual(game.rivals.map(\.cases.count), [3, 3])
         let ach = try await api.achievements(first.appid)
         XCTAssertEqual(ach.items.filter { $0.unlocked == true }.count, first.achUnlocked)
         let events = try await api.events(since: 0)
         XCTAssertTrue(events.events.isEmpty)
         _ = try await api.logPage()
+    }
+
+    func testPlayersToCatchUpWith() {
+        let cases: [JSON] = [["case": "still", "kind": "reached", "days": 669.5], ["case": "nonstop", "kind": "keeps", "days": NSNull()],
+                             ["case": "backwards", "kind": "passed"], ["case": "same", "kind": "someday"]]      // the last two: a newer PC
+        let g = GameDetails(["chase": ["pace": 24.0, "players": [["name": "Place 1", "hours": 17268.0, "cases": cases] as JSON]] as JSON])
+        XCTAssertEqual(g.pace, 24)
+        XCTAssertEqual(g.rivals, [.init(name: "Place 1", hours: 17268, cases: [.init(id: "still", kind: "reached", days: 669.5), .init(id: "nonstop", kind: "keeps")])])
+        XCTAssertTrue(GameDetails(["chase": NSNull()]).rivals.isEmpty)
+        XCTAssertTrue(GameDetails([:]).rivals.isEmpty)       // an older PC
     }
 
     /// v5.4.2: every open trading card in one sweep.
@@ -1185,6 +1200,37 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Details(["review": 2026]).review, 2026); XCTAssertEqual(Details(["review": NSNull()]).review, 0)
         let demo = try await API(pc: Demo.pc()).review(0)
         XCTAssertFalse(demo.days.isEmpty); XCTAssertEqual(demo.top.count, 10); XCTAssertEqual(demo.replay?.state, "ready")
+    }
+
+    // v5.4.4: the party at a goal
+    @MainActor func testPartyAtAGoal() async throws {
+        XCTAssertNil(Details([:]).party); XCTAssertNil(Details(["party": NSNull()]).party); XCTAssertNil(Details(["party": ["reached": [JSON]()] as JSON]).party)
+        let now = Int(Date().timeIntervalSince1970)
+        let rows: [JSON] = [["hours": 20000, "name": "", "at": now - 60, "games": 902, "view": "all"], ["hours": 15000, "at": now - 86_400 * 20], ["hours": 25000, "name": "Bob", "at": 0]]
+        let j: JSON = ["party": ["reached": rows, "animate": false, "picture": ["form": "story", "name": "Me", "games": false] as JSON] as JSON]
+        let details = Details(j), p = try XCTUnwrap(details.party), last = try XCTUnwrap(p.newest)
+        XCTAssertEqual(last.hours, 20000); XCTAssertEqual(p.form, .story); XCTAssertFalse(p.animate); XCTAssertTrue(p.humor && p.date && p.days); XCTAssertFalse(p.games)
+        XCTAssertEqual(last.days, t("pty_days", 833.3.formatted(.number.precision(.fractionLength(1)))))
+        XCTAssertEqual(Reached(["hours": 24]).days, t("pty_day"))
+        let words = p.words(last)
+        XCTAssertEqual(words.who, "Me"); XCTAssertFalse(words.facts.contains("902")); XCTAssertTrue(words.spoken.contains(last.number))
+        XCTAssertEqual(p.reached[2].line, t("pty_line_old", p.reached[2].title))
+        XCTAssertNil(p.fresh(seen: 0, now: Date().addingTimeInterval(15 * 86_400)))
+        // on the first page until the picture was looked at
+        let model = AppModel()
+        model.openId = "a"; model.details = details
+        XCTAssertEqual(model.freshGoal, last)
+        model.sawParty()
+        XCTAssertNil(model.freshGoal)
+        let kept = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(model.prefs))
+        XCTAssertEqual(kept.partySeen, ["a": now - 60])
+        for form in Party.Form.allCases {
+            let image = try XCTUnwrap(UIImage(data: PartyFile(words: words, size: form.size, dark: true, name: "x").png()))
+            XCTAssertEqual(image.size, form.size)
+        }
+        XCTAssertEqual(Route(url: Route.party.url), .party)
+        let demo = try await API(pc: Demo.pc()).details()
+        XCTAssertNotNil(demo.party)
     }
 
     // v4.8.9: the report about an outage lies over the app exactly once
