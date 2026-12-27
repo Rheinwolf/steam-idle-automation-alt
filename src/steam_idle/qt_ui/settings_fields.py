@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -105,6 +105,9 @@ def number(key: str, low: float, high: float, step: float = 1, label: str = "", 
 
 def choice(key: str, choices: tuple, label: str = "", hint: str = "", **kw) -> Field:
     return Field(key, CHOICE, label, hint, choices=choices, **kw)
+
+
+_TOUCH_GAMES = tuple((word, "pl_" + ident[1:] if ident else "touch_all") for word, ident in playlists.TOUCH_GAMES.items())
 
 
 # -- explaining lines --------------------------------------------------------------------
@@ -349,6 +352,10 @@ def _limit(key: str, label: str, step: float = 1) -> Field:
 
 def _boom(key: str, step: float = 1, **kw) -> Field:
     return number(key, *self_destruct.LIMITS[key], step, **kw)
+
+
+def _boom_real(s: Settings) -> bool:
+    return s.boom_what != "idle"
 
 
 def _rank(key: str, step: float = 1, **kw) -> Field:
@@ -652,6 +659,14 @@ GROUPS: tuple[Group, ...] = (
             choice("slot_share_pick", _pairs("share_pick_", slot_share.PICKS), "share_pick", needs=on("slot_share")),
             Note(share_note, share_warn),
         ), "share_on_hint"),
+        Section("pl_touch", (
+            number("touch_minutes", *playlists.TOUCH_LIMITS["touch_minutes"]),
+            choice("touch_games", _TOUCH_GAMES),
+        ), "pl_touch_where"),
+        Section(items=(
+            number("touch_extra_minutes", *playlists.TOUCH_LIMITS["touch_extra_minutes"], hint="touch_extra_hint"),
+            number("touch_parallel", *playlists.TOUCH_LIMITS["touch_parallel"], label="pl_parallel"),
+        ), title="pl_touch", advanced=True),
         Section("group_price", (
             choice("target_mode", _pairs("target_mode_", price_target.TARGET_MODES), hint="hint_target_mode"),
             choice("price_source", _pairs("price_source_", price_target.SOURCES), hint="hint_price_source",
@@ -703,6 +718,8 @@ GROUPS: tuple[Group, ...] = (
             switch("limit_watch_phone", "lw_phone", needs=on("limit_watch")),
         ), title="lw_title", advanced=True),
         Section("boom_name", (
+            choice("boom_what", _pairs("boom_what_", self_destruct.WHATS), hint="boom_what_hint"),
+            switch("boom_phone", hint="boom_phone_hint"),
             _boom("boom_timer_seconds", 30),
             Field("boom_kinds", MULTI, choices=_pairs("boom_kind_", self_destruct.KINDS)),
             switch("boom_excluded", hint="boom_excluded_hint"),
@@ -710,6 +727,9 @@ GROUPS: tuple[Group, ...] = (
             _boom("boom_min_free_mb", 256),
             _boom("boom_wave"),
             _boom("boom_wave_pause", 0.5, digits=1),
+            _boom("boom_real_pause", 0.5, digits=1, needs=_boom_real),
+            _boom("boom_real_max", needs=_boom_real),
+            _boom("boom_real_grace", 5, needs=_boom_real),
             switch("boom_low_priority"),
             switch("boom_resume"),
             switch("boom_backup"),
@@ -932,6 +952,14 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
+        Section("ls_title", (
+            choice("list_start_tab", _pairs("ls_tab_", list_start.TABS), hint="ls_hint"),
+        )),
+        Section("ls_title", (
+            choice("list_start_when", _pairs("ls_when_", list_start.WHENS)),
+            *(choice(f"list_start_{view}", tuple((tab, "ls_tab_" + tab if tab else "ls_like") for tab in tabs), "view_" + view)
+              for view, tabs in list_start.VIEW_TABS.items()),
+        ), advanced=True),
         Section("sto_title", (
             choice("start_order", _pairs("sto_", start_order.MODES), "sto_title", "sto_hint"),
             choice("start_pages", _pairs("stp_", start_order.PAGES), "stp_title", "stp_hint"),
@@ -1078,6 +1106,23 @@ GROUPS: tuple[Group, ...] = (
             number("other_device_error_minutes", 0, 1440, 1, "od_error_minutes"),
             Field("other_device_skip_devices", WORDS, "od_skip_devices", "od_skip_hint",
                   clean=lambda x: [w.strip() for w in x.split(",") if w.strip()]),
+        ), advanced=True),
+    )),
+    Group("cards", "cards_open", "TILES", (
+        Section(items=(
+            choice("cards_mode", _pairs("cards_mode_", card_farming.MODES)),
+            choice("cards_order", _pairs("cards_order_", card_farming.ORDERS)),
+            choice("cards_tell", _pairs("cards_tell_", card_farming.TELL)),
+            switch("cards_hold_others", hint="cards_hold_note"),
+        ), hint="cards_hint"),
+        Section(items=(
+            number("cards_sweep_hours", 0, card_farming.WARMUP_MAX_HOURS, 0.5, digits=1, needs=lambda s: s.cards_mode == card_farming.SWEEP),
+            number("cards_quick_minutes", 0, card_farming.QUICK_MAX),
+            number("cards_check_minutes", card_farming.MIN_CHECK_MINUTES, card_farming.MAX_CHECK_MINUTES, 5),
+            number("cards_skip_hours", 0, card_farming.SKIP_MAX_HOURS, 0.5, digits=1),
+            number("cards_parallel", 1, card_farming.MAX_GAMES, needs=lambda s: s.cards_mode == card_farming.OWN),
+            number("cards_warmup_hours", 0, card_farming.WARMUP_MAX_HOURS, 0.5, digits=1, needs=lambda s: s.cards_mode == card_farming.OWN),
+            number("cards_warmup_parallel", 1, card_farming.MAX_GAMES, needs=lambda s: s.cards_mode == card_farming.OWN),
         ), advanced=True),
     )),
     Group("free", "free_group_pipeline", "SHOPPING_CART", (
@@ -1537,7 +1582,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "morning")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

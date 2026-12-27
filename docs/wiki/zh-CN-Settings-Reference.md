@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 两种模式合计的位置数（1–32） |
 | `slot_share_pick` | `most_left` | 由哪个游戏让出位置：`most_left` = 离目标最远的 / `least_left` = 离目标最近的 / `newest` = 最后启动的 / `longest_run` = 运行时间最长的 |
 | `slot_share_same_game` | 开 | 如果等待的游戏本身正在挂机，则使用它自己的位置 |
-| `playlist_active` | `""` | 运行内容 (4.5.1): `""` = 整个库 / `@paid` = 仅付费游戏 / `id` = 播放列表 |
+| `playlist_active` | `""` | 运行内容 (4.5.1): `""` = 整个库 / `@paid` = 仅付费游戏 / `@free` = 仅免费游戏 / `@free_first` = 先免费游戏，后付费游戏 / `@paid_first` = 先付费游戏，后免费游戏 / `@touch` = 每款游戏运行几分钟 (5.4.1) / `id` = 播放列表 |
 | `playlists` | `[]` | 播放列表: `name`, `games` (≤ 32), `goal` = `endless` (直到您停止) / `total` (直到每款游戏达到 X 小时) / `each` (每款游戏 X 小时后停止) / `app` (设置中的目标), `hours`, `parallel` (同时运行数（0 = 自动）), `order` = `list` (按此列表) / `app` (按库上方所选), `excluded` (也运行排除列表中的游戏) |
 | `playlist_paid` | `goal: app` | 仅付费游戏: `goal`, `hours`, `parallel`, `unsold` (也包括 Steam 已下架的游戏（价格未知）) |
+| `playlist_split` | `goal: app` | 先免费游戏，后付费游戏 / 先付费游戏，后免费游戏 / 仅免费游戏: `goal`, `hours`, `parallel`, `fill` (下方表格可使用上方表格空出的位置), `unknown` (没有价格的游戏), `family` (从家庭借来的游戏) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | 每款游戏运行几分钟: 每款游戏的分钟数, 1–600 (5.4.1) |
+| `touch_games` | `all` | 哪些游戏: `all` = 所有游戏一起 / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | 额外分钟数, 0–30. Steam 按整分钟计算且略有延迟。留一点余量就能确保达到目标。 (5.4.1) |
+| `touch_parallel` | `0` | 每款游戏运行几分钟: 同时运行数（0 = 自动）, 0–32 (5.4.1) |
+| `list_start_tab` | `all` | 视图的首个列表: `all` = 全部 / `open` = 未完成 / `done` = 已完成 / `skipped` = 已跳过 (5.4.1) |
+| `list_start_when` | `switch` | 何时选中: `switch` = 每次切换视图时 / `start` = 仅在程序启动时，之后每个视图记住自己的列表 (5.4.1) |
+| `list_start_playtime` | `""` | 视图的首个列表 – 游戏时长: `""` = 与所有视图相同 (5.4.1) |
+| `list_start_achievements` | `""` | 视图的首个列表 – 成就: `""` = 与所有视图相同 / `checked` = 已检查 (5.4.1) |
+| `list_start_free` | `""` | 视图的首个列表 – 免费包: `""` = 与所有视图相同 (5.4.1) |
 | `slot_share_resume` | `first` | 暂停的游戏如何继续：`first` = 最先，优先于其他游戏 / `queue` = 按正常顺序 |
 | `slot_share_batch` | 1 | 等待的游戏达到此数量时让出位置 |
 | `slot_share_wait_minutes` | 60 | ……或等待这么多分钟后（0 = 从不） |
@@ -386,6 +396,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集换式卡牌 |
 | `cards_order` | fewest_drops | 顺序: `fewest_drops` 剩余掉落最少的优先, `most_drops` 剩余掉落最多的优先, `least_played` 游玩最少的优先, `most_played` 游玩最多的优先, `name` 按名称, `appid` 按 AppID, `random` 随机 (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 预热：先一起运行低于此小时数的游戏（0 = 关闭） / 预热时同时运行的游戏数 (4.0.4) |
+| `cards_mode` | `sweep` | 集换式卡牌 – 方式: `sweep` = 一口气完成（推荐） / `all` = 全部同时 / `own` = 自定义数值 (5.4.2) |
+| `cards_sweep_hours` | 3.0 | 集换式卡牌 – 游戏需先达到的小时数 (5.4.2) |
+| `cards_quick_minutes` | 5 | 集换式卡牌 – 每隔多久查看新卡牌（分钟） (5.4.2) |
+| `cards_skip_hours` | 6.0 | 集换式卡牌 – 多少小时没有卡牌就先换其他游戏 (5.4.2) |
+| `cards_hold_others` | 开 | 集换式卡牌 – 期间暂停游戏时长和成就 (5.4.2) |
+| `cards_tell` | `card` | 集换式卡牌 – 手机通知: `card` = 每张卡牌 / `game` = 每个完成的游戏 / `end` = 仅在全部完成时 / `off` = 从不 (5.4.2) |
 | `market_sell_enabled` | off | 允许出售（始终有预览和确认） (4.0.4) |
 | `market_strategy` | lowest | 价格规则: `lowest` 与最低报价相同, `undercut` 略低于最低报价, `median` 近期成交的中位数, `higher` 报价与中位数中较高者 (4.0.4) |
 | `market_undercut` | 1 | 低于最低价（百分之一单位） (4.0.4) |
@@ -541,6 +557,11 @@
 | `swap_people` | [] | 交换卡牌 – 添加用户 (5.0.3) |
 | `swap_hidden` | [] | 交换卡牌 – 永不询问此人 (5.0.3) |
 | `boom_timer_seconds` | 120 | 自毁模式 – 安全倒计时（秒，至少 120） (5.0.4) |
+| `boom_what` | `idle` | 自毁模式 – 自毁方式. “真正启动”是指 Steam 像您点击“开始游戏”那样启动游戏。软件、工具、需要更新的游戏以及被保护规则排除的内容不会启动。通过其他启动器运行的游戏可能需要您自行关闭。 `idle` = 整个库挂机 / `real` = 真正启动所有已安装的游戏 / `both` = 两者：已安装的真正启动，其余挂机 (5.4.0) |
+| `boom_phone` | off | 自毁模式 – 允许手机启动此模式. 关闭（推荐）：任何手机都不能启动，管理员手机也不行。停止始终可用。此开关只能在这台电脑上更改。 (5.4.0) |
+| `boom_real_pause` | 5.0 | 自毁模式 – 真正的游戏：启动间隔（秒） (5.4.0) |
+| `boom_real_max` | 0 | 自毁模式 – 真正的游戏：最多（0 = 全部） (5.4.0) |
+| `boom_real_grace` | 10 | 自毁模式 – 真正的游戏：自行关闭的时间（秒） (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | 自毁模式 – 启动哪些 (5.0.4) |
 | `boom_excluded` | off | 自毁模式 – 也启动已排除的游戏 (5.0.4) |
 | `boom_wave` | 10 | 自毁模式 – 每波游戏数 (5.0.4) |
