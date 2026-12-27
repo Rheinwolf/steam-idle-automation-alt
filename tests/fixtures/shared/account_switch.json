@@ -133,7 +133,8 @@
    "slot_share_slow_max",
    "playlists",
    "playlist_active",
-   "playlist_paid"
+   "playlist_paid",
+   "playlist_split"
   ],
   "library": [
    "excluded",

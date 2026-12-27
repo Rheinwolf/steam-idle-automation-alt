@@ -4,23 +4,36 @@ A run normally takes every game the library filters let through. Now something e
 
 * a **playlist**: up to 32 favourites (Steam runs no more at once) that start with one button and by
   default run without any target until somebody stops them,
-* **paid games only** (:data:`PAID`): the whole library, but only games that cost money.
+* **paid games only** (:data:`PAID`): the whole library, but only games that cost money,
+* **free games only** (:data:`FREE`), and both kinds one after the other (v5.4.1): free games first
+  (:data:`FREE_FIRST`) or paid games first (:data:`PAID_FIRST`). The two kinds are never mixed: each has its
+  own table, the second one begins when the first is through, and inside each the chosen order counts.
 
 It stays one and the same Playtime run, so stopping, pausing, schedules, the phone, the hand-over
 during an update and "Stop everything" need to know nothing about it. The run just reads its settings
 through :class:`RunView`, which answers with the values of the chosen list and passes everything else on.
 
 ``config.json``: ``playlists`` (list of dicts, see :data:`DEFAULTS`), ``playlist_active`` ("" = the
-whole library, :data:`PAID` or the id of a list) and ``playlist_paid``. The rules are checked against ``tests/fixtures/shared/playlists.json``.
+whole library, one of :data:`MODES` or the id of a list), ``playlist_paid`` (options of :data:`PAID`) and
+``playlist_split`` (options of the other three, see :data:`SPLIT_DEFAULTS`). The rules are checked against ``tests/fixtures/shared/playlists.json``.
 """
 from __future__ import annotations
 
-from typing import Any, Iterable, Mapping, Optional
+from typing import Any, Callable, Container, Iterable, Mapping, Optional
 
 MAX_GAMES = 32        # Steam counts no more games at the same time
 MAX_LISTS = 100
 MAX_NAME = 60
 PAID = "@paid"
+FREE = "@free"
+FREE_FIRST = "@free_first"
+PAID_FIRST = "@paid_first"
+MODES = (FREE_FIRST, PAID_FIRST, FREE, PAID)        # as the boxes show them
+WORDS = {FREE_FIRST: "free-first", PAID_FIRST: "paid-first", FREE: "free", PAID: "paid"}    # on the command line
+
+GROUP_FREE, GROUP_PAID, GROUP_SKIP = "free", "paid", "skip"
+GROUPS = (GROUP_FREE, GROUP_PAID, GROUP_SKIP)
+SPLITS = {FREE_FIRST: (GROUP_FREE, GROUP_PAID), PAID_FIRST: (GROUP_PAID, GROUP_FREE)}   # top table, bottom table
 
 GOAL_ENDLESS = "endless"   # until somebody stops it
 GOAL_TOTAL = "total"       # until every game has ``hours`` of playtime
@@ -34,7 +47,11 @@ ORDERS = (ORDER_LIST, ORDER_APP)
 # parallel 0: a playlist runs everything at once, the paid games as many as the settings say
 DEFAULTS: dict[str, Any] = {"goal": GOAL_ENDLESS, "hours": 100.0, "parallel": 0, "order": ORDER_LIST, "excluded": False}
 PAID_DEFAULTS: dict[str, Any] = {"goal": GOAL_APP, "hours": 100.0, "parallel": 0, "unsold": False}
-KEYS = ("playlists", "playlist_active", "playlist_paid")
+# fill: the second table may use places the first one leaves empty · unknown: games without any price (sold no
+# more, or Steam did not answer) · family: borrowed games. Both of them belong to one of GROUPS.
+SPLIT_DEFAULTS: dict[str, Any] = {"goal": GOAL_APP, "hours": 100.0, "parallel": 0, "fill": False,
+                                  "unknown": GROUP_PAID, "family": GROUP_FREE}
+KEYS = ("playlists", "playlist_active", "playlist_paid", "playlist_split")
 
 
 # -- cleaning up what config.json says -----------------------------------------------------------
@@ -54,6 +71,8 @@ def _options(raw: Mapping[str, Any], defaults: Mapping[str, Any]) -> dict[str, A
             out[key] = value if value in GOALS else default
         elif key == "order":
             out[key] = value if value in ORDERS else default
+        elif key in ("unknown", "family"):
+            out[key] = value if value in GROUPS else default
         elif key == "hours":
             out[key] = _number(value, default, 0.1, 100000.0)
         elif key == "parallel":
@@ -101,10 +120,14 @@ def normalize_paid(value: Any) -> dict[str, Any]:
     return _options(value if isinstance(value, dict) else {}, PAID_DEFAULTS)
 
 
+def normalize_split(value: Any) -> dict[str, Any]:
+    return _options(value if isinstance(value, dict) else {}, SPLIT_DEFAULTS)
+
+
 def normalize_active(value: Any, playlists: Iterable[Mapping[str, Any]]) -> str:
     """A list that no longer exists means the whole library again."""
     ident = value if isinstance(value, str) else ""
-    return ident if ident == PAID or any(p["id"] == ident for p in playlists) else ""
+    return ident if ident in MODES or any(p["id"] == ident for p in playlists) else ""
 
 
 def options_from(settings: Any) -> dict[str, Any]:
@@ -112,7 +135,8 @@ def options_from(settings: Any) -> dict[str, Any]:
     get = settings.get if isinstance(settings, Mapping) else lambda k, d=None: getattr(settings, k, d)
     lists = normalize_playlists(get("playlists", []))
     return {"playlists": lists, "playlist_active": normalize_active(get("playlist_active", ""), lists),
-            "playlist_paid": normalize_paid(get("playlist_paid", {}))}
+            "playlist_paid": normalize_paid(get("playlist_paid", {})),
+            "playlist_split": normalize_split(get("playlist_split", {}))}
 
 
 # -- changing the lists (every function returns new lists, the caller saves them) -----------------
@@ -182,13 +206,45 @@ def paid() -> Optional[frozenset[int]]:
     return _paid
 
 
+# -- free or paid: every game belongs to one side (v5.4.1) ------------------------------------------
+_groups: Optional[dict[int, str]] = None    # AppID -> one of GROUPS, None = the prices have not been looked at yet
+
+
+def group(appid: int, kind: str, store: Any, own: Mapping[int, float], options: Mapping[str, Any]) -> str:
+    """Which table a game belongs to; ``store`` as for :func:`is_paid`, ``options`` see :data:`SPLIT_DEFAULTS`."""
+    if own.get(appid, 0) > 0:
+        return GROUP_PAID
+    if kind == "family":
+        return options["family"]
+    if kind == "free" or (store is not None and store.free):
+        return GROUP_FREE
+    if store is not None and (store.regular or store.final or 0) > 0:
+        return GROUP_PAID
+    return options["unknown"]
+
+
+def group_all(games: Iterable[Any], store: Mapping[int, Any], own: Mapping[int, float],
+              options: Mapping[str, Any]) -> dict[int, str]:
+    return {g.appid: group(g.appid, g.kind, store.get(g.appid), own, options) for g in games}
+
+
+def set_groups(found: Optional[Mapping[int, str]]) -> None:
+    global _groups
+    _groups = None if found is None else dict(found)
+
+
+def groups() -> Optional[dict[int, str]]:
+    return _groups
+
+
 def needs_prices(settings: Any) -> bool:
-    return getattr(settings, "playlist_active", "") == PAID
+    return getattr(settings, "playlist_active", "") in MODES
 
 
 def waits_for_prices(settings: Any) -> bool:
     """Nobody knows yet which games cost money: nothing may be thrown out of a run now."""
-    return needs_prices(settings) and _paid is None
+    ident = getattr(settings, "playlist_active", "")
+    return ident in MODES and (_paid if ident == PAID else _groups) is None
 
 
 # -- the settings as a run sees them -----------------------------------------------------------------
@@ -199,6 +255,8 @@ def active(settings: Any) -> Optional[Mapping[str, Any]]:
         return None
     if ident == PAID:
         return {**PAID_DEFAULTS, **(getattr(settings, "playlist_paid", None) or {}), "id": PAID}
+    if ident in MODES:
+        return {**SPLIT_DEFAULTS, **(getattr(settings, "playlist_split", None) or {}), "id": ident}
     return find(getattr(settings, "playlists", ()) or (), ident)
 
 
@@ -232,7 +290,7 @@ class RunView:
         if name in ("max_parallel", "slot_share_total") and chosen["parallel"] > 0:
             own = getattr(base, name)
             return chosen["parallel"] if name == "max_parallel" else min(own, chosen["parallel"])
-        if chosen["id"] != PAID:
+        if chosen["id"] not in MODES:
             if name in self._ALL_KINDS:
                 return True
             if name == "name_filter":
@@ -248,12 +306,75 @@ def view(settings: Any) -> RunView:
     return RunView(settings)
 
 
-def pool(settings: Any) -> Optional[frozenset[int]]:
-    """The only games this run may take, None = every game. The plain settings know no such limit."""
-    chosen = active(settings._base) if isinstance(settings, RunView) else None
+class _AllBut:
+    """Every game except these. A game that is new to the library belongs to the run at once."""
+    __slots__ = ("out",)
+
+    def __init__(self, out: frozenset[int]) -> None:
+        self.out = out
+
+    def __contains__(self, appid: object) -> bool:
+        return appid not in self.out
+
+
+def _allowed(chosen: Optional[Mapping[str, Any]]) -> Optional[Container[int]]:
     if chosen is None:
         return None
-    return (_paid or frozenset()) if chosen["id"] == PAID else frozenset(chosen["games"])
+    ident = chosen["id"]
+    if ident == PAID:
+        return _paid or frozenset()
+    if ident == FREE:
+        return frozenset(a for a, g in (_groups or {}).items() if g == GROUP_FREE)
+    if ident in SPLITS:
+        out = frozenset(a for a, g in (_groups or {}).items() if g == GROUP_SKIP)
+        return _AllBut(out) if out else None
+    return frozenset(chosen["games"])
+
+
+def pool(settings: Any) -> Optional[Container[int]]:
+    """The only games this run may take, None = every game. The plain settings know no such limit."""
+    return _allowed(active(settings._base) if isinstance(settings, RunView) else None)
+
+
+def shown_pool(settings: Any) -> Optional[Container[int]]:
+    """The games the overview counts as part of the run (v5.4.1), None = every game.
+
+    Only for :data:`MODES`: with a playlist the table keeps the whole library, it is where games are picked."""
+    return _allowed(active(settings)) if needs_prices(settings) and not waits_for_prices(settings) else None
+
+
+# -- one table after the other (v5.4.1) ----------------------------------------------------------------
+def split(settings: Any) -> tuple[str, ...]:
+    """The groups in the order they run, () = one table. Takes the plain settings or a :class:`RunView`."""
+    if _groups is None:
+        return ()
+    return SPLITS.get(getattr(settings, "playlist_active", ""), ())
+
+
+def group_of(settings: Any, appid: int) -> str:
+    """The table of this game, "" when there is only one."""
+    order = split(settings)
+    if not order:
+        return ""
+    found = (_groups or {}).get(appid)
+    if found is None:       # came after the last look at the prices
+        found = normalize_split(getattr(settings, "playlist_split", None))["unknown"]
+    return found if found in order else order[-1]
+
+
+def phase(settings: Any) -> Optional[Callable[[int], int]]:
+    """AppID -> 0 (runs first) or 1 (runs afterwards), None = everything together."""
+    order = split(settings)
+    if not order:
+        return None
+    first, known = order[0], _groups or {}
+    unknown = normalize_split(getattr(settings, "playlist_split", None))["unknown"]
+    return lambda appid: 0 if known.get(appid, unknown) == first else 1
+
+
+def strict(settings: Any) -> bool:
+    """The second table waits until the first is through, even while places are empty."""
+    return bool(split(settings)) and not normalize_split(getattr(settings, "playlist_split", None))["fill"]
 
 
 def ignores_done(settings: Any) -> bool:
@@ -274,15 +395,16 @@ def ranks(settings: Any) -> Optional[dict[int, int]]:
 def label(t, settings: Any, ident: Optional[str] = None) -> str:
     """The name of what is chosen, as the boxes and the log show it."""
     ident = getattr(settings, "playlist_active", "") if ident is None else ident
-    if ident == PAID:
-        return t("pl_paid")
+    if ident in MODES:
+        return t("pl_" + ident[1:])
     chosen = find(getattr(settings, "playlists", ()) or (), ident) if ident else None
     return str(chosen["name"]) if chosen else t("pl_library")
 
 
 def choices(t, settings: Any) -> list[tuple[str, str]]:
     """(id, text) for the box beside the start button; two lists with one name stay apart."""
-    out, seen = [("", t("pl_library")), (PAID, t("pl_paid"))], {t("pl_library"), t("pl_paid")}
+    out = [("", t("pl_library")), *((ident, t("pl_" + ident[1:])) for ident in MODES)]
+    seen = {text for _ident, text in out}
     for p in getattr(settings, "playlists", ()) or ():
         text = f"{p['name']} ({len(p['games'])})"
         n = 2
