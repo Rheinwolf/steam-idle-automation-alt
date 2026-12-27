@@ -99,7 +99,7 @@ class RowsTest {
         Texts.load(rule.activity, Locale.forLanguageTag(System.getenv("SIA_LANG") ?: "de"))
         val m = AppModel(store(temp.root))
         rule.setContent { AppTheme(true) { SettingsPage(m, PaddingValues()) { } } }
-        rule.onNodeWithText(t("ios_advanced")).performClick()
+        for (n in 0..1) rule.onAllNodesWithText(t("ios_advanced"))[n].performClick()
         rule.waitForIdle()
         File(folder, "settings-long.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
