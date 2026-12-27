@@ -40,6 +40,30 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Cuida la batería, también fuera de casa:** pregunta cada 30 minutos (ajustable, o solo al tocar), hace una pausa con poca batería y funciona también a través de tu buzón de Cloudflare. Mientras la app o «Avisar al instante» esté activa, simplemente escucha. Si no se llega al PC, se quedan los últimos números con su hora. En la demo solo muestra el PC inventado.
 - **Android: «Mostrar portadas de juegos» se puede desactivar:** entonces ni la app ni el widget cargan imágenes de Steam. La política de privacidad ya prometía este interruptor, pero hasta ahora solo lo tenía la app del iPhone.
 
+## [5.4.2] – 2026-12-27
+
+### Nuevo – Todos los cromos pendientes de una tirada, con un aviso cuando llega uno
+- **Uno tras otro:** el botón «Cromos» junto a la lista de tiempo de juego recorre todos los juegos que aún tienen cromos. Los juegos con menos de 3 horas calientan primero juntos, luego cada uno corre solo hasta su último cromo, se cierra y empieza el siguiente. Con varios juegos a la vez Steam apenas da cromos.
+- **Ves cuándo llega un cromo:** cada juego muestra cuántos cromos faltan y cuándo llega más o menos el siguiente. Una lista guarda lo que ha llegado, con nombre y hora, y tu móvil recibe un aviso: con cada cromo, con cada juego terminado, solo al final o nunca. La app del móvil tiene una página para ello que también inicia y detiene.
+- **El tiempo de juego y los logros esperan mientras tanto** y luego siguen solos, así que en ese tiempo no suman horas. Si no lo quieres, desactiva «Pausar Tiempo de juego y Logros mientras tanto»; entonces los cromos llegan más despacio.
+- **Tus propios números se quedan:** si ya habías cambiado el número de juegos o el calentamiento, está elegido «Mis propios valores». Los demás reciben «De una pasada (recomendado)» en lugar de cuatro juegos a la vez.
+
+## [5.4.1] – 2026-12-27
+
+### Nuevo – Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista
+- **Dos tablas, una encima de otra:** en «Qué se ejecuta» ahora hay «Primero los gratuitos, luego los de pago» y «Primero los de pago, luego los gratuitos». Cada tipo tiene su propia tabla y nunca se mezclan. La de abajo empieza solo cuando la de arriba ha terminado. El orden elegido, por ejemplo primero lo más cercano al objetivo, vale dentro de cada tabla.
+- **Solo un tipo:** «Solo juegos gratuitos» es nuevo, junto a «Solo juegos de pago».
+- **Jugar unos minutos a cada juego:** ningún juego queda como «nunca jugado». Cada uno funciona hasta tener 5 minutos y luego sigue el siguiente. Tú ajustas los minutos (de 1 a 600) en Ajustes → Tiempo de juego, y también vale solo para gratuitos o de pago, o un tipo tras otro.
+- **La lista correcta desde el principio:** Ajustes → General → «Primera lista de una vista» decide qué pestaña está seleccionada al cambiar a tiempo de juego, logros o paquetes gratis. De fábrica es «Todos»; con «Pendientes» ya no tienes que cambiar. Cada vista puede ser distinta y la aplicación móvil lo sigue.
+- **Tus propias reglas:** decide a dónde van los juegos sin precio y los prestados por la familia, y si la tabla de abajo puede usar los puestos que deje libres la de arriba. La línea entre las tablas se puede arrastrar.
+
+## [5.4.0] – 2026-12-27
+
+### Nuevo – Modo autodestrucción: los juegos instalados de verdad, y ningún móvil puede iniciarlo
+- **Ahora también de verdad:** en «Tipo de autodestrucción» eliges qué se inicia: «Toda la biblioteca en idle» (como antes), «Todos los juegos instalados, de verdad» o «Ambos: los instalados de verdad, el resto en idle». Los juegos reales se abren con ventanas, gráficos y sonido. Al parar se cierran, a la fuerza si hace falta: el progreso no guardado se pierde.
+- **Ningún móvil puede iniciarlo, ni siquiera uno de administrador:** así viene de fábrica. En lugar del aviso rojo, el móvil muestra una página verde: «¡Uf, qué suerte! No puedes iniciar este modo a distancia. Tu PC sigue vivo.» Solo el PC puede permitirlo, con «Los móviles pueden iniciar este modo». Parar siempre funciona.
+- **Si lo permites, avisan los dos:** el aviso rojo del móvil sigue igual. El PC también lo muestra, con el nombre del móvil, el temporizador y un botón «Desactivar».
+
 ## [5.3.8] – 2026-12-27
 
 ### Nuevo – Volver a consultar Steam Ladder con un toque, en el móvil y en el PC

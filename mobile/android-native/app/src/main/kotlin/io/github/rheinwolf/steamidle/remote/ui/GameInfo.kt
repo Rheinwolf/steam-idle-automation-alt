@@ -112,7 +112,7 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                         }
                         LinearWavyProgressIndicator({ row.progress }, Modifier.fillMaxWidth(), color = c.primary, trackColor = c.onPrimaryContainer.copy(alpha = 0.16f))
                         row.targetHours?.let { goal ->
-                            Fact(t("d_goal"), "${hours(goal)} h")
+                            Fact(t("d_goal"), shortTime(goal))
                             val left = goal - (row.hours ?: 0.0)
                             if (left > 0) Fact(t("d_left"), lasted((left * 3600).toLong()))
                         }

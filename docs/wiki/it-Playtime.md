@@ -64,6 +64,14 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
   - obiettivo delle impostazioni
 - **Avvia anche i giochi della lista di esclusione:** Attenzione: quella lista contiene giochi online con anti-cheat, come Counter-Strike 2. Restano fuori se non decidi diversamente.
 
+## Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco (5.4.1)
+
+- **Due tabelle, una sopra l'altra:** in «Cosa gira» ora ci sono «Prima i gratuiti, poi quelli a pagamento» e «Prima quelli a pagamento, poi i gratuiti». Ogni tipo ha la propria tabella e non si mescolano mai. Quella in basso parte solo quando quella in alto ha finito. L'ordine scelto, per esempio prima il più vicino all'obiettivo, vale in ogni tabella.
+- **Un solo tipo:** «Solo giochi gratuiti» è nuovo, accanto a «Solo giochi a pagamento».
+- **Avviare ogni gioco per pochi minuti:** nessun gioco resta «mai giocato». Ognuno gira finché ha 5 minuti, poi tocca al successivo. I minuti li imposti tu (da 1 a 600) in Impostazioni → Tempo di gioco, e funziona anche solo per i gratuiti o quelli a pagamento, o un tipo dopo l'altro.
+- **Subito l'elenco giusto:** Impostazioni → Generale → «Primo elenco di una vista» decide quale scheda è selezionata quando passi a tempo di gioco, achievement o pacchetti gratuiti. All'inizio è «Tutti», con «Aperti» non devi più cambiare. Ogni vista può essere diversa e l'app del telefono la segue.
+- **Le tue regole:** scegli dove vanno i giochi senza prezzo e quelli presi in prestito dalla famiglia, e se la tabella in basso può usare i posti lasciati liberi da quella in alto. La linea tra le tabelle si può trascinare.
+
 ## A cosa gioco oggi? (5.1.8)
 
 Il dado sceglie qualcosa dalla tua libreria, così per una volta giochi invece di accumulare solo ore. Decidi tu cosa può uscire.
@@ -79,6 +87,13 @@ Il dado sceglie qualcosa dalla tua libreria, così per una volta giochi invece d
 - **Un registro che sopravvive al crash:** ogni riga finisce subito sul disco: ogni gioco avviato e, ogni secondo, memoria, processore e handle. Dopo un crash l’app mostra quanto ha resistito il PC, quanti giochi giravano e quale è stato l’ultimo.
 - **La rete di sicurezza:** prima dell’avvio l’app copia impostazioni, liste e database. «Ferma tutto» funziona sempre, anche dal telefono. La modalità non parte e non riprende mai da sola dopo un crash, un riavvio o un aggiornamento, e non sblocca obiettivi.
 - Questa non è una simulazione. Forse il tempo di gioco verrà salvato, ma il PC può bloccarsi o andare in schermata blu. Salva tutto e chiudi gli altri programmi PRIMA di avviare. È noto che Steam conta 32 giochi insieme. Che ne conti di più non è dimostrato. I giochi esclusi, in prestito o ancora rimborsabili restano fuori.
+
+### Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla (5.4.0)
+
+- **Ora anche davvero:** in «Tipo di autodistruzione» scegli cosa parte: «Tutta la libreria in idle» (come prima), «Tutti i giochi installati, davvero» o «Entrambi: installati davvero, il resto in idle». I giochi veri si aprono con finestre, grafica e audio. Fermando vengono chiusi, se serve con la forza: i progressi non salvati vanno persi.
+- **Nessun telefono può avviarla, nemmeno uno admin:** è così di fabbrica. Al posto dell'avviso rosso il telefono mostra una pagina verde: «Fiuu, che fortuna! Non puoi avviare questa modalità da lontano. Il tuo PC vive ancora.» Solo il PC può consentirlo, con «I telefoni possono avviare questa modalità». Fermare funziona sempre.
+- **Se lo consenti, avvisano entrambi:** l'avviso rosso sul telefono resta com'era. Anche il PC lo mostra, con il nome del telefono, il timer e un pulsante «Disinnesca».
+- "Davvero" significa: Steam avvia il gioco come se avessi cliccato Gioca. Restano fuori programmi, strumenti, giochi da aggiornare e tutto ciò che le protezioni escludono. I giochi che usano un altro launcher potresti doverli chiudere tu.
 
 ## Avvii tu un 33º gioco (4.4.2)
 

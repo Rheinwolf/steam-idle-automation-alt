@@ -476,6 +476,9 @@ steam-idle serve playtime
 | 5.3.7 | Telefon uygulaması: demo artık gerçek bilgisayarınla karışmıyor | ✅ |
 | 5.3.8 | Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de | ✅ |
 | 5.3.9 | Sıralama avcısı: sıralar ve saatler tek listede, sayı kartları en üstte | ✅ |
+| 5.4.0 | Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz | ✅ |
+| 5.4.1 | Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin | ✅ |
+| 5.4.2 | Kalan tüm kartlar tek seferde, kart gelince de bildirim | ✅ |
 | 5.4.7 | Android: ana ekran için widget | ✅ |
 | 5.4.8 | Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar | ✅ |
 | 5.5.0 | iPhone: widget Android'e yetişiyor | ✅ |

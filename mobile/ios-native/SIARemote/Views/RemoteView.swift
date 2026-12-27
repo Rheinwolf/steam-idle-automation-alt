@@ -26,6 +26,7 @@ struct RemoteView: View {
         .siaBottomAccessory(model.prefs.statusAccessory && model.status != nil) { StatusAccessory() }
         .sheet(item: Binding(get: { model.board }, set: { if $0 == nil { model.closeBoard() } })) { NetBoard(report: $0) }
         .fullScreenCover(item: Binding(get: { model.armed }, set: { if $0 == nil { model.disarm() } })) { BoomAlarm(armed: $0) }
+        .fullScreenCover(isPresented: Binding(get: { model.spared }, set: { model.spared = $0 })) { BoomSpared() }
         .task(id: model.openId) { await poll() }
         .task(id: model.openId) { await model.followChat() }
         .task(id: LogWatch(pc: model.openId, on: tab == 2 && phase == .active, every: model.prefs.logEvery)) {
@@ -45,7 +46,7 @@ struct RemoteView: View {
         }
         .onChange(of: tab) { _, newTab in
             Haptics.tap(model.prefs)
-            if newTab == 1 && model.items.isEmpty { model.reloadList() }
+            if newTab == 1 && model.items.isEmpty { model.openLists() }
             if newTab == 2 { Task { await model.openLog() } }
         }
     }
@@ -68,6 +69,7 @@ struct RemoteView: View {
         #if DEBUG
         switch ProcessInfo.processInfo.environment["SIA_TAB"] { // for the pictures of the simulator
         case "log": tab = 2
+        case "boom": model.spared = true // v5.4.0
         case "phones", "invite", "options", "options-run": tab = 3
         default: break
         }
@@ -214,6 +216,6 @@ struct ListsView: View {
         .siaSwipeContainer()
         .searchable(text: Binding(get: { model.query }, set: { model.setQuery($0) }), prompt: t("search_hint"))
         .refreshable { model.reloadList() }
-        .onAppear { if model.items.isEmpty { model.reloadList() } }
+        .onAppear { if model.items.isEmpty { model.openLists() } }
     }
 }
