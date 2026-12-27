@@ -16,6 +16,22 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **iPhone:** as listas continuam carregando sozinhas quando você chega ao fim. Se o iOS bloquear a câmera ou as notificações, o app agora avisa e leva ao ajuste certo em vez de mostrar uma imagem preta ou nada.
 - **No mesmo passo:** esses ajustes agora viajam entre Android e iPhone, inclusive quais horas contam para o ranking. Cores e design continuam próprios de cada aparelho. O que só um sistema permite fica nele, por exemplo a atualização automática no Android.
 
+## [5.5.0] – 2026-12-27
+
+### Novo – iPhone: o widget alcança o Android
+- **Versão grande, tempo restante e botões:** o widget agora também existe em tamanho grande, e extragrande no iPad, com a lista dos jogos em andamento cuja capa se enche de cor. Ele mostra o tempo restante. Um botão consulta de novo, outro inicia ou para, sem abrir o app. As conquistas só podem ser paradas ali, porque o app pergunta antes de desbloquear.
+- **Cada widget com seus próprios ajustes:** segure-o e escolha “Editar Widget”. Qual PC, qual área ou tudo de relance, claro ou escuro, cor, tamanho do texto, número e ordem dos jogos, com que frequência consulta e muito mais.
+- **Ele consulta o PC sozinho:** a cada 30 minutos ou como você escolher, também pela sua caixa de correio Cloudflare. No Modo Pouca Energia ele faz uma pausa. Se o PC não puder ser alcançado, os últimos números ficam com o horário.
+- **Um widget vazio diz por quê:** um toque leva a uma nova página do app com o motivo, instruções e uma prévia. O arquivo para iPhone agora indica o espaço comum do app e dos widgets, para que AltStore e SideStore possam criá-lo. Com Sideloadly e um Apple ID gratuito, o widget provavelmente continuará vazio.
+
+## [5.4.7] – 2026-12-27
+
+### Novo – Android: um widget para a tela inicial
+- **O seu PC na tela inicial:** o widget mostra o progresso, o tempo restante e os jogos em andamento com a capa, que se enche de cor conforme a meta se aproxima. Ele se adapta ao tamanho, de uma faixa estreita a uma lista inteira. Um toque abre a página certa ou o jogo, um botão pergunta de novo e outro inicia ou para. O widget só pode parar as conquistas, porque o app pergunta antes de desbloqueá-las.
+- **Cada widget com as próprias configurações:** qual PC, tempo de jogo, conquistas, pacotes grátis ou tudo de uma vez, claro ou escuro, transparência, tamanho do texto, número e ordem dos jogos e muito mais. Adicione-o nas configurações do app ou segurando um espaço livre da tela inicial; a partir do Android 12, segure o widget para alterá-lo.
+- **Poupa a bateria, também fora de casa:** ele pergunta a cada 30 minutos (ajustável, ou só ao tocar), faz uma pausa com a bateria fraca e funciona também pela sua caixa de correio do Cloudflare. Enquanto o app ou “Avisar na hora” estiver ativo, ele apenas escuta. Se o PC não responder, os últimos números ficam com o horário. Na demonstração ele mostra só o PC inventado.
+- **Android: “Mostrar capas dos jogos” pode ser desativado:** nesse caso nem o app nem o widget carregam imagens da Steam. A política de privacidade já prometia essa opção, mas até agora só o app do iPhone a tinha.
+
 ## [5.3.8] – 2026-12-27
 
 ### Novo – Consultar o Steam Ladder de novo com um toque, no celular e no PC

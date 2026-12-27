@@ -21,6 +21,7 @@ struct RoutePage: View {
         case .changelog: ChangeLogView()
         case .review(let sheet): ReviewView(sheet: sheet)
         case .chats: ChatsView()
+        case .widget: DetailScroll(title: t("wg_title"), small: true) { WidgetPage() }
         case .talk(let id): TalkView(id: id)
         }
     }

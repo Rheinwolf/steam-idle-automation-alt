@@ -154,6 +154,20 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Automatische updates daarna:** standaard meldt de app nieuwe versies alleen en klimt ze niet vanzelf weer omhoog. Je kiest dit bij de geavanceerde update-instellingen van de app.
 - **Nieuwe naam:** de telefoon-app heet nu *SIA: Remote Control* op Android en iPhone, kort *SIA Remote* onder het pictogram. SIA staat voor Steam Idle Automation. Je gekoppelde pc's blijven. Op de iPhone bestaat de weg terug niet, omdat Apple dat niet toestaat.
 
+## Android: een widget voor het startscherm (5.4.7)
+
+- **Je pc op het startscherm:** de widget toont voortgang, resterende tijd en de lopende spellen met hun cover, die zich met kleur vult naarmate het doel dichterbij komt. Hij past zich aan zijn grootte aan, van een smalle strook tot een hele lijst. Een tik opent de juiste pagina of het spel, één knop vraagt opnieuw, een andere start of stopt. Prestaties kan de widget alleen stoppen, omdat de app vóór het ontgrendelen om bevestiging vraagt.
+- **Elke widget met eigen instellingen:** welke pc, speeltijd, prestaties, gratis pakketten of alles in één oogopslag, licht of donker, doorzichtigheid, tekstgrootte, aantal en volgorde van de spellen en nog veel meer. Voeg hem toe in de app-instellingen of door een vrije plek op het startscherm ingedrukt te houden; vanaf Android 12 houd je de widget ingedrukt om hem te wijzigen.
+- **Spaart de batterij, ook onderweg:** hij vraagt elke 30 minuten (instelbaar, of alleen bij aantikken), pauzeert bij een bijna lege batterij en werkt ook via je Cloudflare-postvak. Zolang de app of ‘Meteen melden’ aan staat, luistert hij gewoon mee. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan. In de demo toont hij alleen de verzonnen pc.
+- **Android: ‘Spelafbeeldingen tonen’ kan uit:** dan laden app noch widget afbeeldingen van Steam. Het privacybeleid beloofde deze schakelaar al, maar tot nu toe had alleen de iPhone-app hem.
+
+## iPhone: de widget haalt Android in (5.5.0)
+
+- **Grote versie, resterende tijd en knoppen:** de widget is er nu ook in groot, en op de iPad extra groot, met een lijst van de lopende spellen waarvan de cover zich met kleur vult. Hij toont de resterende tijd. Eén knop vraagt opnieuw, een andere start of stopt, zonder de app te openen. Prestaties kun je daar alleen stoppen, omdat de app het vraagt voordat ze worden vrijgespeeld.
+- **Elke widget met eigen instellingen:** houd hem ingedrukt en kies ‘Wijzig widget’. Welke pc, welk onderdeel of alles in één oogopslag, licht of donker, kleur, tekstgrootte, aantal en volgorde van de spellen, hoe vaak hij vraagt en nog veel meer.
+- **Hij vraagt de pc zelf:** elke 30 minuten of zoals je kiest, ook via je Cloudflare-postvak. In de energiebesparingsmodus pauzeert hij. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan.
+- **Een lege widget zegt waarom:** een tik leidt naar een nieuwe pagina in de app met de reden, uitleg en een voorbeeld. Het iPhone-bestand noemt nu het gedeelde vak van app en widgets, zodat AltStore en SideStore het kunnen aanmaken. Met Sideloadly en een gratis Apple ID blijft de widget waarschijnlijk leeg.
+
 ## Android- en iPhone-app op gelijke hoogte (5.5.1)
 
 - **Android, zonder de app te openen:** de live voortgang is te beperken tot speeltijd, prestaties of gratis pakketten, stopt alles met één knop en toont een aftelling tot het volgende spel dat klaar is. Houd het app-pictogram ingedrukt voor status, speeltijd, gratis pakketten en stoppen.

@@ -40,6 +40,8 @@ data class Prefs(
     val refreshSeconds: Int = 3, val confirmStop: Boolean = false, val haptics: Boolean = true,
     /** `system`, `light` or `dark`; [wallpaper]: colours from the phone's wallpaper, else Google's blue */
     val scheme: String = "system", val wallpaper: Boolean = true,
+    /** pictures of the games from Steam (v5.4.7), in the app and in the widgets */
+    val covers: Boolean = true,
     /** The messenger. [chatNote]: `off`, `some`, `name` or `full`; [chatSecret] and [chatBurn] are what a new message starts with. */
     val chatNote: String = "name", val chatReceipts: Boolean = true, val chatSecret: Boolean = false, val chatBurn: Int = 0,
     val chatKeyDays: Int = 7, val chatKeepDays: Int = 0, val chatShots: Boolean = false,
@@ -76,7 +78,7 @@ data class Prefs(
         .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews)
         .put("liveUpdate", liveUpdate).put("livePlaytime", livePlaytime).put("liveAchievements", liveAchievements).put("liveFree", liveFree)
         .put("liveButton", liveButton).put("liveClock", liveClock).put("refreshSeconds", refreshSeconds).put("confirmStop", confirmStop).put("haptics", haptics)
-        .put("scheme", scheme).put("wallpaper", wallpaper)
+        .put("scheme", scheme).put("wallpaper", wallpaper).put("covers", covers)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
         .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatShade", chatShade)
         .put("chatSyncWhat", JSONArray(chatSyncWhat.sorted())).put("chatSyncMore", JSONArray(chatSyncMore.sorted())).put("chatSyncKnown", JSONArray(topics.sorted()))
@@ -234,7 +236,7 @@ data class Prefs(
                 liveUpdate = j.optBoolean("liveUpdate", true), livePlaytime = j.optBoolean("livePlaytime", true), liveAchievements = j.optBoolean("liveAchievements", true),
                 liveFree = j.optBoolean("liveFree"), liveButton = j.optBoolean("liveButton", true), liveClock = j.optBoolean("liveClock", true),
                 refreshSeconds = j.optInt("refreshSeconds", 3).coerceIn(1, 60), confirmStop = j.optBoolean("confirmStop"), haptics = j.optBoolean("haptics", true),
-                scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true),
+                scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true), covers = j.optBoolean("covers", true),
                 chatNote = one(j.text("chatNote"), chatNotes, "name"), chatReceipts = j.optBoolean("chatReceipts", true), chatSecret = j.optBoolean("chatSecret"),
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),
                 chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"), chatShade = j.optBoolean("chatShade", true),

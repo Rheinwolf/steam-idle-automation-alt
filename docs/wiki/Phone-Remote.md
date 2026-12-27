@@ -154,6 +154,20 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
 - **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
 
+## Android: a widget for the home screen (5.4.7)
+
+- **Your PC on the home screen:** the widget shows progress, remaining time and the running games with their covers, which fill with colour as they get closer to the goal. It adapts to its size, from a narrow strip to a whole list. A tap opens the matching page or the game, one button asks again, another starts or stops. The widget can only stop achievements, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** which PC, playtime, achievements, Free Packages or everything at a glance, light or dark, transparency, text size, number and order of the games and much more. Add it in the app settings or by holding a free spot on the home screen; from Android 12 on, hold the widget to change it.
+- **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
+- **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
+
+## iPhone: the widget catches up with Android (5.5.0)
+
+- **Large version, remaining time and buttons:** the widget now also comes in large, and extra large on the iPad, with a list of the running games whose covers fill with colour. It shows the remaining time. One button asks again, another starts or stops, both without opening the app. Achievements can only be stopped there, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** hold it and choose “Edit Widget”. Which PC, which area or everything at a glance, light or dark, colour, text size, number and order of the games, how often it asks and much more.
+- **It asks the PC by itself:** every 30 minutes unless you choose otherwise, also through your Cloudflare mailbox. In Low Power Mode it pauses. If the PC cannot be reached, the last numbers stay with their time.
+- **An empty widget says why:** a tap leads to a new page in the app with the reason, instructions and a preview. The iPhone file now names the drawer that app and widgets share, so that AltStore and SideStore can set it up. With Sideloadly and a free Apple ID the widget will probably still stay empty.
+
 ## Android and iPhone apps on the same footing (5.5.1)
 
 - **Android, without opening the app:** the live progress can be limited to playtime, achievements or free packages, stops everything with one button and shows a countdown to the next game that finishes. Holding the app icon offers status, playtime, free packages and stop.

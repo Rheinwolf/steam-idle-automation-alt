@@ -16,6 +16,22 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **iPhone:** Listen laden am Ende von selbst weiter. Sperrt iOS die Kamera oder die Mitteilungen, sagt die App das jetzt und führt zur richtigen Einstellung, statt ein schwarzes Bild oder gar nichts zu zeigen.
 - **Im Gleichschritt:** Diese Einstellungen wandern jetzt zwischen Android und iPhone, auch die Wahl, welche Stunden für die Rangliste zählen. Farben und Design bleiben auf jedem Gerät eigen. Was nur ein System erlaubt, bleibt dort, zum Beispiel das Selbst-Update auf Android.
 
+## [5.5.0] – 2026-12-27
+
+### Neu – iPhone: Das Widget zieht mit Android gleich
+- **Große Fassung, Restzeit und Knöpfe:** Das Widget gibt es jetzt auch in Groß, auf dem iPad sogar extragroß, mit einer Liste der laufenden Spiele, deren Cover sich mit Farbe füllen. Es zeigt die Restzeit. Ein Knopf fragt neu nach, ein anderer startet oder stoppt, beide ohne die App zu öffnen. Erfolge lassen sich dort nur stoppen, weil die App vor dem Freischalten nachfragt.
+- **Jedes Widget mit eigenen Einstellungen:** gedrückt halten und „Widget bearbeiten“ wählen. Welcher PC, welcher Bereich oder alles auf einen Blick, hell oder dunkel, Farbe, Schriftgröße, Zahl und Reihenfolge der Spiele, wie oft es nachfragt und vieles mehr.
+- **Es fragt den PC selbst:** alle 30 Minuten oder wie du es einstellst, auch über dein Cloudflare-Postfach. Im Stromsparmodus macht es Pause. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen.
+- **Ein leeres Widget sagt, warum:** Antippen führt zu einer neuen Seite in der App mit dem Grund, einer Anleitung und einer Vorschau. Die iPhone-Datei nennt jetzt das gemeinsame Fach von App und Widgets, damit AltStore und SideStore es einrichten können. Mit Sideloadly und kostenloser Apple-ID bleibt das Widget wahrscheinlich weiter leer.
+
+## [5.4.7] – 2026-12-27
+
+### Neu – Android: Widget für den Startbildschirm
+- **Dein PC auf dem Startbildschirm:** Das Widget zeigt Fortschritt, Restzeit und die laufenden Spiele mit Cover, das sich mit Farbe füllt, je näher das Ziel rückt. Es passt sich seiner Größe an, vom schmalen Streifen bis zur ganzen Liste. Antippen öffnet die passende Seite oder das Spiel, ein Knopf fragt neu nach, ein anderer startet oder stoppt. Erfolge kann das Widget nur stoppen, weil die App vor dem Freischalten nachfragt.
+- **Jedes Widget mit eigenen Einstellungen:** welcher PC, Spielzeit, Erfolge, Gratis-Pakete oder alles auf einen Blick, hell oder dunkel, Durchsichtigkeit, Schriftgröße, Anzahl und Reihenfolge der Spiele und vieles mehr. Hinzufügen kannst du es in den App-Einstellungen oder indem du eine freie Stelle auf dem Startbildschirm gedrückt hältst; ab Android 12 änderst du es, indem du das Widget gedrückt hältst.
+- **Schont den Akku, auch unterwegs:** Es fragt alle 30 Minuten (einstellbar, oder nur beim Antippen), pausiert bei schwachem Akku und geht auch über dein Cloudflare-Postfach. Solange die App oder „Sofort melden“ an ist, hört es einfach mit. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen. In der Demo zeigt es nur den erfundenen PC.
+- **Android: „Spielbilder zeigen“ lässt sich abschalten:** Dann laden weder App noch Widget Bilder von Steam. Die Datenschutzerklärung versprach diesen Schalter schon, bisher hatte ihn aber nur die iPhone-App.
+
 ## [5.3.8] – 2026-12-27
 
 ### Neu – Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC

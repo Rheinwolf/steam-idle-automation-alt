@@ -16,6 +16,22 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **iPhone:** listy same wczytują się dalej po dojściu do końca. Jeśli iOS blokuje aparat lub powiadomienia, aplikacja teraz o tym mówi i prowadzi do właściwego ustawienia zamiast pokazywać czarny obraz albo nic.
 - **Równym krokiem:** te ustawienia wędrują teraz między Androidem a iPhone'em, także to, które godziny liczą się w rankingu. Kolory i wygląd pozostają osobne na każdym urządzeniu. To, na co pozwala tylko jeden system, zostaje tam, na przykład samodzielna aktualizacja na Androidzie.
 
+## [5.5.0] – 2026-12-27
+
+### Nowość – iPhone: widżet dogania Androida
+- **Duża wersja, pozostały czas i przyciski:** widżet jest teraz także duży, a na iPadzie bardzo duży, z listą uruchomionych gier, których okładki wypełniają się kolorem. Pokazuje pozostały czas. Jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje, bez otwierania aplikacji. Osiągnięcia można tam tylko zatrzymać, bo aplikacja pyta, zanim je odblokuje.
+- **Każdy widżet ma własne ustawienia:** przytrzymaj go i wybierz „Edytuj widżet”. Który komputer, który obszar lub wszystko naraz, jasny lub ciemny, kolor, rozmiar tekstu, liczba i kolejność gier, jak często pyta i wiele więcej.
+- **Sam pyta komputer:** co 30 minut lub jak wybierzesz, także przez twoją skrzynkę Cloudflare. W trybie niskiego zużycia energii robi przerwę. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną.
+- **Pusty widżet mówi dlaczego:** dotknięcie prowadzi do nowej strony w aplikacji z powodem, instrukcją i podglądem. Plik dla iPhone'a podaje teraz schowek wspólny dla aplikacji i widżetów, aby AltStore i SideStore mogły go utworzyć. Z Sideloadly i darmowym Apple ID widżet prawdopodobnie nadal będzie pusty.
+
+## [5.4.7] – 2026-12-27
+
+### Nowość – Android: widżet na ekran główny
+- **Twój komputer na ekranie głównym:** widżet pokazuje postęp, pozostały czas i uruchomione gry z okładkami, które wypełniają się kolorem w miarę zbliżania się do celu. Dopasowuje się do rozmiaru, od wąskiego paska po całą listę. Dotknięcie otwiera właściwą stronę lub grę, jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje. Osiągnięcia widżet może tylko zatrzymać, bo aplikacja pyta przed ich odblokowaniem.
+- **Każdy widżet ma własne ustawienia:** który komputer, czas gry, osiągnięcia, darmowe pakiety lub wszystko naraz, jasny lub ciemny, przezroczystość, rozmiar tekstu, liczba i kolejność gier i wiele więcej. Dodasz go w ustawieniach aplikacji albo przytrzymując wolne miejsce na ekranie głównym; od Androida 12 zmienisz go, przytrzymując widżet.
+- **Oszczędza baterię, także poza domem:** pyta co 30 minut (można zmienić albo tylko po dotknięciu), robi przerwę przy słabej baterii i działa też przez twoją skrzynkę Cloudflare. Dopóki włączona jest aplikacja lub „Powiadamiaj od razu”, po prostu słucha. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną. W demo pokazuje tylko wymyślony komputer.
+- **Android: „Pokazuj okładki gier” można wyłączyć:** wtedy ani aplikacja, ani widżet nie pobierają obrazów ze Steam. Polityka prywatności już obiecywała ten przełącznik, ale dotąd miała go tylko aplikacja na iPhone'a.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nowość – Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC

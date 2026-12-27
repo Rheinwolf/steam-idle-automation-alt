@@ -10,6 +10,18 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`tests/test_phone_parity.py`)
 
+## [5.5.0] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
+
+## [5.4.7] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`)
+
 ## [5.3.9] – 2026-12-27
 
 Aucun changement propre. Cette version ne modifie que l'application de bureau.

@@ -154,6 +154,20 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Actualizaciones automáticas después:** de forma predeterminada la app solo avisa de versiones nuevas y no vuelve a subir sola. Se elige en los ajustes avanzados de actualizaciones de la app.
 - **Nombre nuevo:** la app del móvil se llama ahora *SIA: Remote Control* en Android y iPhone, abreviado *SIA Remote* bajo el icono. SIA significa Steam Idle Automation. Tus PC vinculados se conservan. En el iPhone no se puede volver atrás porque Apple no lo permite.
 
+## Android: un widget para la pantalla de inicio (5.4.7)
+
+- **Tu PC en la pantalla de inicio:** el widget muestra el progreso, el tiempo restante y los juegos en marcha con su carátula, que se llena de color a medida que se acerca la meta. Se adapta a su tamaño, desde una tira estrecha hasta una lista entera. Un toque abre la página correspondiente o el juego, un botón vuelve a preguntar y otro inicia o detiene. El widget solo puede detener los logros, porque la app pregunta antes de desbloquearlos.
+- **Cada widget con sus propios ajustes:** qué PC, tiempo de juego, logros, paquetes gratis o todo de un vistazo, claro u oscuro, transparencia, tamaño del texto, número y orden de los juegos y mucho más. Añádelo en los ajustes de la app o manteniendo pulsado un hueco libre de la pantalla de inicio; desde Android 12, mantén pulsado el widget para cambiarlo.
+- **Cuida la batería, también fuera de casa:** pregunta cada 30 minutos (ajustable, o solo al tocar), hace una pausa con poca batería y funciona también a través de tu buzón de Cloudflare. Mientras la app o «Avisar al instante» esté activa, simplemente escucha. Si no se llega al PC, se quedan los últimos números con su hora. En la demo solo muestra el PC inventado.
+- **Android: «Mostrar portadas de juegos» se puede desactivar:** entonces ni la app ni el widget cargan imágenes de Steam. La política de privacidad ya prometía este interruptor, pero hasta ahora solo lo tenía la app del iPhone.
+
+## iPhone: el widget alcanza a Android (5.5.0)
+
+- **Versión grande, tiempo restante y botones:** el widget ahora también existe en grande, y extragrande en el iPad, con una lista de los juegos en marcha cuya carátula se llena de color. Muestra el tiempo restante. Un botón vuelve a preguntar, otro inicia o detiene, sin abrir la app. Los logros solo se pueden detener allí, porque la app pregunta antes de desbloquear.
+- **Cada widget con sus propios ajustes:** mantenlo pulsado y elige «Editar widget». Qué PC, qué área o todo de un vistazo, claro u oscuro, color, tamaño del texto, número y orden de los juegos, cada cuánto pregunta y mucho más.
+- **Pregunta al PC por sí mismo:** cada 30 minutos o como elijas, también a través de tu buzón de Cloudflare. En modo de bajo consumo hace una pausa. Si no se llega al PC, quedan los últimos números con su hora.
+- **Un widget vacío dice por qué:** al tocarlo se abre una página nueva de la app con el motivo, instrucciones y una vista previa. El archivo para iPhone ahora indica el espacio común de la app y los widgets, para que AltStore y SideStore puedan crearlo. Con Sideloadly y un Apple ID gratuito el widget probablemente seguirá vacío.
+
 ## Las apps de Android y iPhone al mismo nivel (5.5.1)
 
 - **Android, sin abrir la app:** el progreso en directo se puede limitar al tiempo de juego, los logros o los paquetes gratuitos, detiene todo con un botón y muestra una cuenta atrás hasta el próximo juego terminado. Al mantener pulsado el icono aparecen estado, tiempo de juego, paquetes gratuitos y detener.

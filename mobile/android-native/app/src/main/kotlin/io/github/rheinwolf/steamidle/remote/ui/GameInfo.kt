@@ -176,7 +176,7 @@ private fun Achievement(a: JSONObject) {
     Surface({ if (covered) seen = true }, color = Color.Transparent) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             val icon = a.text(if (done) "icon" else "icon_locked").ifEmpty { a.text("icon") }
-            if (icon.startsWith("https://") && !covered) AsyncImage(icon, null, Modifier.size(44.dp).clip(MaterialTheme.shapes.medium).then(if (rare) Modifier.border(2.dp, c.tertiary, MaterialTheme.shapes.medium) else Modifier))
+            if (icon.startsWith("https://") && !covered && Pictures.on) AsyncImage(icon, null, Modifier.size(44.dp).clip(MaterialTheme.shapes.medium).then(if (rare) Modifier.border(2.dp, c.tertiary, MaterialTheme.shapes.medium) else Modifier))
             else if (done) Badge(R.drawable.ic_trophy, MaterialShapes.Cookie9Sided, c.tertiaryContainer, c.onTertiaryContainer)
             else Badge(R.drawable.ic_lock, MaterialShapes.Circle, c.surfaceContainerHighest, c.onSurfaceVariant)
             Column(Modifier.weight(1f)) {

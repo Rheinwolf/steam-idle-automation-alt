@@ -476,6 +476,8 @@ steam-idle serve playtime
 | 5.3.7 | App de celular: a demonstração não se mistura mais com o seu PC de verdade | ✅ |
 | 5.3.8 | Consultar o Steam Ladder de novo com um toque, no celular e no PC | ✅ |
 | 5.3.9 | Caçador de ranking: posições e horas em uma só lista, cartões de números no topo | ✅ |
+| 5.4.7 | Android: um widget para a tela inicial | ✅ |
+| 5.5.0 | iPhone: o widget alcança o Android | ✅ |
 | 5.5.1 | Apps de Android e iPhone no mesmo nível | ✅ |
 
 ## Comunidade

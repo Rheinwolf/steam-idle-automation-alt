@@ -49,7 +49,7 @@ class LineService : Service() {
         val store = Store.of(this)
         ServiceCompat.startForeground(this, NOTE, Notes.line(this, emptyList(), Prefs()), if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0)
         running = true
-        desk = Desk(store, news(this, store), scope) { lines ->
+        desk = Desk(store, news(this, store), scope, Widgets.glances(this)) { lines ->
             val note = Notes.line(this, lines, store.prefs())
             // never after the end: that would bring back a note nobody can get rid of
             synchronized(this) { if (alive) try { NotificationManagerCompat.from(this).notify(NOTE, note) } catch (_: SecurityException) { } }
@@ -111,6 +111,7 @@ object Watching {
             ContextCompat.startForegroundService(context, service)
         } catch (_: IllegalStateException) { // not allowed from the background right now: the check every 15 minutes goes on
         } else context.stopService(service)
+        Widgets.sync(context)
     }
 }
 
@@ -122,6 +123,7 @@ class Check(context: Context, params: WorkerParameters) : CoroutineWorker(contex
         if (!LineService.running) {
             news(applicationContext).checkAll()
             Watching.sync(applicationContext)
+            Widgets.look(applicationContext) // the phone is awake and online anyway
         }
         return Result.success()
     }

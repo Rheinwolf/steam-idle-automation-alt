@@ -10,6 +10,18 @@
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`tests/test_phone_parity.py`)
 
+## [5.5.0] – 2026-12-27
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
+
+## [5.4.7] – 2026-12-27
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`)
+
 ## [5.3.9] – 2026-12-27
 
 개별 변경 사항 없음. 이 버전에서는 데스크톱 앱만 바뀝니다.

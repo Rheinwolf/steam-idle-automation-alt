@@ -10,6 +10,18 @@
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`tests/test_phone_parity.py`)
 
+## [5.5.0] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
+
+## [5.4.7] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`)
+
 ## [5.3.9] – 2026-12-27
 
 कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।
