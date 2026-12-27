@@ -10,7 +10,7 @@ f='--format=%T|%an|%ae|%at|%ct|%B%x00'
 assert git('log','--reverse',f,'roh')==git('log','--reverse',f,'fertig'),'Inhalt, Autor, Zeit oder Text weicht ab'
 pub=open(key+'.pub').read().split()
 al=os.path.join(here,'allowed'); open(al,'w',newline='\n').write('358530610+Rheinwolf@users.noreply.github.com '+pub[0]+' '+pub[1]+'\n')
-sig=git('-c','gpg.format=ssh','-c','gpg.ssh.allowedSignersFile='+al,'log','--format=%G?','fertig').split()
+sig=git('-c','gpg.format=ssh','-c','gpg.ssh.program=ssh-keygen','-c','gpg.ssh.allowedSignersFile='+al,'log','--format=%G?','fertig').split()
 assert sig==['G']*306,{x:sig.count(x) for x in set(sig)}
 lines=''.join(f'create refs/tags/v{n//100}.{n//10%10}.{n%10} {c}\n' for n,c in enumerate(new[:305],1))
 git('update-ref','--stdin',i=lines.encode()); git('update-ref','refs/heads/main',new[304])
