@@ -30,7 +30,8 @@ ANDROID_TEXTS = {
     "nt_other_android": "nt_other_ios is the same line for iOS", "start_hint": "only a line below the choice", "vo_privacy": "vo_privacy_ios is the same line for iOS",
 }
 IPHONE_TEXTS = {
-    "ios_": "design of the iPhone app, Apple's rules and names", "lv_": "Live Activity", "in_": "Siri, Shortcuts and Control Center", "wd_": "widgets", "w_": "widgets",
+    "ios_": "design of the iPhone app, Apple's rules and names", "lv_": "Live Activity", "in_": "Siri, Shortcuts and Control Center", "wd_": "widgets", "w_": "widgets", "wi_": "the page about the widget; Android's is wg_",
+    "vo_denied": "Android's own speech window asks and listens", "vo_listening": "", "vo_privacy_ios": "vo_privacy is the same line for Android",
     "nt_other_ios": "nt_other_android is the same line for Android", "push_own_ios": "when iOS lets the app look", "ch_shut": "the Keychain is locked after a restart",
     "state_live": "Android's cards say it with their button", "state_idle": "", "progress_done": "example in the design settings",
     "notify_blocked_ios": "names iOS", "name_": "an iPhone needs a Shortcut for its name",
