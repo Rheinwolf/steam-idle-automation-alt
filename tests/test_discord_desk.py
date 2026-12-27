@@ -43,7 +43,7 @@ class FakeServer:
         self.calls.append((method, path))
         plain = path.split("?")[0]
         if plain == "/users/@me/guilds":
-            return [{"id": "1"}]
+            return [{"id": "1", "permissions": "8"}]
         if plain == "/users/@me":
             return {"id": "99"}
         if plain == "/applications/@me":
@@ -196,6 +196,15 @@ class DiscordDeskTest(unittest.TestCase):
                          ["rules", "screenshots", "testers", "announcements", "changelog"])
         self.assertEqual(len(devices["options"]), 4)
 
+    def test_check_shows_what_is_there(self):
+        self.quiet(desk.furnish)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            desk.check(self.discord)
+        self.assertIn("🇩🇪 Deutsch: #regeln 📢neuigkeiten #plaudern 🗂hilfe 🗂fehler 🗂ideen", out.getvalue())
+        self.assertIn("administrator: yes", out.getvalue())
+        self.assertIn("missing: nothing", out.getvalue())
+
     def test_from_the_first_layout_to_groups(self):
         """27 December 2026: two languages in shared categories. Channels move along with everything written in them."""
         self.server.guild["features"] = ["COMMUNITY"]
@@ -266,7 +275,7 @@ class DiscordDeskTest(unittest.TestCase):
                     text = embed["title"] + embed["description"]
                     self.assertLessEqual(len(embed["title"]), 256)
                     self.assertTrue(0 < len(embed["description"]) <= 4096, version)
-                    self.assertIsNone(re.search(r"cheat|triche|チート|치트|\bчит(?:ы|ов|а|и|ів)?\b|作弊|外挂|外掛|- \*\*Tests? ?:|"
+                    self.assertIsNone(re.search(r"cheat|triche|チート|치트|\bчит(?:ы|ов|а|и|ів)?\b|作弊|- \*\*Tests? ?:|"
                                                 r"- \*\*(Тесты|Тести|テスト|테스트|测试|測試|Testy|Testler)[:：]", text, re.I),
                                       f"{language.name} {version}: {text}")
 

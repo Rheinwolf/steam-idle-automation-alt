@@ -8,7 +8,7 @@ on:
       job:
         description: What to do
         type: choice
-        options: [changelog, setup, invite, changelog-redo]
+        options: [changelog, setup, check, invite, changelog-redo]
         default: changelog
 
 permissions:
@@ -39,5 +39,5 @@ jobs:
           case "$JOB" in
             changelog-redo) python3 packaging/discord_desk.py changelog --redo ;;
             changelog) python3 packaging/discord_desk.py changelog --last 10 ;;
-            setup|invite) python3 packaging/discord_desk.py "$JOB" ;;
+            setup|check|invite) python3 packaging/discord_desk.py "$JOB" ;;
           esac

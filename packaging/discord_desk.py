@@ -5,6 +5,7 @@ language and sees the shared area and that group.
 
     python3 packaging/discord_desk.py invite               links: bot as administrator for setup, then as a postman
     python3 packaging/discord_desk.py setup                channels, roles, rules, spam protection (repeatable)
+    python3 packaging/discord_desk.py check                shows what is there, changes nothing
     python3 packaging/discord_desk.py changelog [--last N] post finished versions that are not there yet
     python3 packaging/discord_desk.py changelog --redo     delete the bot's change logs and post all of them again
 
@@ -30,6 +31,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -317,6 +319,26 @@ def welcome(discord: Discord, gid: str, places: dict) -> None:
                     prompt(2, "What do you use?", 0, False, devices)]})
 
 
+def check(discord: Discord) -> None:
+    """Changes nothing: what the server really looks like, and whether the bot still has all rights."""
+    gid = discord.guild()["id"]
+    channels = sorted(discord("GET", f"/guilds/{gid}/channels"), key=lambda c: c.get("position", 0))
+    kinds = {TEXT: "#", NEWS: "📢", FORUM: "🗂", VOICE: "🔊"}
+    for category in [c for c in channels if c["type"] == CATEGORY]:
+        rooms = [kinds.get(c["type"], "?") + c["name"] for c in channels if c.get("parent_id") == category["id"]]
+        print(f"{category['name']}: {' '.join(rooms)}")
+    names = {c["id"]: c["name"] for c in channels}
+    there = {(names.get(c.get("parent_id")), same(c["name"])) for c in channels}
+    missing = [f"{category}/{room[0]}" for category, rooms in ROOMS for room in rooms if (category, same(room[0])) not in there]
+    print(f"missing: {', '.join(missing) or 'nothing'}; channels: {len(channels)}")
+    onboarding = discord("GET", f"/guilds/{gid}/onboarding")
+    print(f"questions on joining: {'on' if onboarding['enabled'] else 'off'}, "
+          + ", ".join(f"{p['title']} ({len(p['options'])})" for p in onboarding["prompts"])
+          + f"; for everybody: {' '.join(names.get(i, i) for i in onboarding['default_channel_ids'])}")
+    mine = int(discord("GET", "/users/@me/guilds")[0]["permissions"])
+    print(f"administrator: {'yes' if mine & ADMINISTRATOR else 'no'} ({mine})")
+
+
 def post_rules(discord: Discord, channel: str, me: str, language: Language, links: dict[str, str]) -> None:
     text = "\n".join(language.law).format(**links) + f"\nhttps://github.com/{discord.repo}/releases"
     title = f"📜 {language.rules.capitalize()}"
@@ -363,9 +385,13 @@ def finished_versions(repo: str, token: str = "", send=http) -> list[str]:
         page += 1
 
 
+@lru_cache(maxsize=None)
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
 def told(path: Path, version: str) -> list[str]:
-    return [line for line in section(path.read_text(encoding="utf-8"), version).splitlines()
-            if line.startswith(("### ", "- ", "  "))] if path.exists() else []
+    return [line for line in section(read(path), version).splitlines() if line.startswith(("### ", "- ", "  "))]
 
 
 def unwanted(line: str) -> bool:
@@ -457,7 +483,7 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
     else:
         missing = versions[-last:]
     # the log of a version that is not in this checkout yet waits for the next run
-    known = "".join((root / folder / name).read_text(encoding="utf-8") for name in ("CHANGELOG-Python.md", "CHANGELOG.md"))
+    known = "".join(read(root / folder / name) for name in ("CHANGELOG-Python.md", "CHANGELOG.md"))
     for version in sorted(missing, key=number):
         if f"## [{version}]" not in known:
             print(f"::notice::{language.name}: no change log for v{version}")
@@ -472,7 +498,7 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Looks after the project's Discord server.")
-    parser.add_argument("job", choices=("invite", "setup", "changelog"))
+    parser.add_argument("job", choices=("invite", "setup", "check", "changelog"))
     parser.add_argument("--last", type=int, default=0, help="only the newest N versions if the channel is empty")
     parser.add_argument("--wait", type=int, default=0, help="setup: minutes to wait until the bot is on the server")
     parser.add_argument("--redo", action="store_true", help="delete the bot's change logs and post them again")
@@ -485,6 +511,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.job == "invite":
         print(f"Bring the bot onto the server, for setup: {discord.invite()}")
         print(f"After setup, make it a postman: {discord.invite(POSTMAN)}")
+    elif args.job == "check":
+        check(discord)
     elif args.job == "setup":
         furnish(discord, max(0, args.wait))
     else:
