@@ -476,6 +476,10 @@ steam-idle serve playtime
 | 5.3.7 | Telefoon-app: de demo loopt niet meer door je echte pc heen | ✅ |
 | 5.3.8 | Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc | ✅ |
 | 5.3.9 | Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan | ✅ |
+| 5.4.7 | Android: een widget voor het startscherm | ✅ |
+| 5.4.8 | Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app | ✅ |
+| 5.5.0 | iPhone: de widget haalt Android in | ✅ |
+| 5.5.1 | Android- en iPhone-app op gelijke hoogte | ✅ |
 
 ## Community
 

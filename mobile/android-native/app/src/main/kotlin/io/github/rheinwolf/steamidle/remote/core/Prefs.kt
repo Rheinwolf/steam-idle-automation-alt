@@ -2,6 +2,7 @@ package io.github.rheinwolf.steamidle.remote.core
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 
 /** Settings of this app. A value nobody knows falls back to the recommended one. */
 data class Prefs(
@@ -33,11 +34,20 @@ data class Prefs(
     val notifyNews: Boolean = true, // ready-made messages of the PC: Steam events, prices, …
     /** how far the PC is, in the notification and as a chip in the status bar (Android 16+) */
     val liveUpdate: Boolean = true,
+    /** what it is about, and what else is on it (v5.5.1): the stop button and the running clock of the next game */
+    val livePlaytime: Boolean = true, val liveAchievements: Boolean = true, val liveFree: Boolean = false,
+    val liveButton: Boolean = true, val liveClock: Boolean = true,
+    /** new numbers every so many seconds while the app is open; ask before anything is stopped; feel a tap */
+    val refreshSeconds: Int = 3, val confirmStop: Boolean = false, val haptics: Boolean = true,
     /** `system`, `light` or `dark`; [wallpaper]: colours from the phone's wallpaper, else Google's blue */
     val scheme: String = "system", val wallpaper: Boolean = true,
+    /** pictures of the games from Steam (v5.4.7), in the app and in the widgets */
+    val covers: Boolean = true,
     /** The messenger. [chatNote]: `off`, `some`, `name` or `full`; [chatSecret] and [chatBurn] are what a new message starts with. */
     val chatNote: String = "name", val chatReceipts: Boolean = true, val chatSecret: Boolean = false, val chatBurn: Int = 0,
     val chatKeyDays: Int = 7, val chatKeepDays: Int = 0, val chatShots: Boolean = false,
+    /** nothing of the chats to see in the list of recent apps (Android 13+) */
+    val chatShade: Boolean = true,
     /** what this phone has in common with the devices that share their messenger settings (v5.3.3) */
     val chatSyncWhat: Set<String> = chatShared,
     /** and beyond the messenger, by topic (v5.3.5) */
@@ -58,6 +68,8 @@ data class Prefs(
     val updateBack: String = "stay",
     /** what the PC calls this phone (v5.2.5): the `model` ([nameMaker]: with its maker), the name of the `system` or an `own` one */
     val nameFrom: String = "model", val nameOwn: String = "", val nameMaker: Boolean = false,
+    /** voice commands (v5.4.8): see [Voice.asks]; [voiceLang] is `app` or one of [Voice.languages]; [voiceLocal] keeps the voice on the phone if it can */
+    val voiceButton: Boolean = true, val voiceAsk: String = "always", val voiceLang: String = "app", val voiceAuto: Boolean = true, val voiceLocal: Boolean = false,
 ) {
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
@@ -67,13 +79,17 @@ data class Prefs(
         .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
         .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews)
-        .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper)
+        .put("liveUpdate", liveUpdate).put("livePlaytime", livePlaytime).put("liveAchievements", liveAchievements).put("liveFree", liveFree)
+        .put("liveButton", liveButton).put("liveClock", liveClock).put("refreshSeconds", refreshSeconds).put("confirmStop", confirmStop).put("haptics", haptics)
+        .put("scheme", scheme).put("wallpaper", wallpaper).put("covers", covers)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
-        .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatSyncWhat", JSONArray(chatSyncWhat.sorted())).put("chatSyncMore", JSONArray(chatSyncMore.sorted()))
+        .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatShade", chatShade)
+        .put("chatSyncWhat", JSONArray(chatSyncWhat.sorted())).put("chatSyncMore", JSONArray(chatSyncMore.sorted())).put("chatSyncKnown", JSONArray(topics.sorted()))
         .put("netSeen", JSONObject(netSeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
         .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
         .put("nameFrom", nameFrom).put("nameOwn", nameOwn).put("nameMaker", nameMaker)
+        .put("voiceButton", voiceButton).put("voiceAsk", voiceAsk).put("voiceLang", voiceLang).put("voiceAuto", voiceAuto).put("voiceLocal", voiceLocal)
 
     /** The settings as they travel to the other devices, see [Circle]. */
     fun shared(): Map<String, String> = common.associate { it.name to it.get(this) }
@@ -126,6 +142,7 @@ data class Prefs(
                 pick("keep", chatKeeps, { it.chatKeepDays }) { copy(chatKeepDays = it) },
                 pick("keys", ChatClient.KEY_DAYS, { it.chatKeyDays }) { copy(chatKeyDays = it) },
                 flag("shots", { it.chatShots }) { copy(chatShots = it) },
+                flag("shade", { it.chatShade }) { copy(chatShade = it) },
                 flag("note_game", { it.notifyGameFinished }) { copy(notifyGameFinished = it) },
                 flag("note_done", { it.notifyModuleFinished }) { copy(notifyModuleFinished = it) },
                 flag("note_stop", { it.notifyStopped }) { copy(notifyStopped = it) },
@@ -137,7 +154,12 @@ data class Prefs(
                 flag("line_road", { it.liveRoad }) { copy(liveRoad = it) },
                 pick("line_minutes", roadChoices, { it.roadMinutes }) { copy(roadMinutes = it) },
                 flag("line_awake", { it.liveAwake }) { copy(liveAwake = it) },
-                flag("line_chip", { it.liveUpdate }) { copy(liveUpdate = it) },
+                flag("island_on", { it.liveUpdate }) { copy(liveUpdate = it) },
+                flag("island_play", { it.livePlaytime }) { copy(livePlaytime = it) },
+                flag("island_ach", { it.liveAchievements }) { copy(liveAchievements = it) },
+                flag("island_free", { it.liveFree }) { copy(liveFree = it) },
+                flag("island_stop", { it.liveButton }) { copy(liveButton = it) },
+                flag("island_clock", { it.liveClock }) { copy(liveClock = it) },
                 pick("road_way", listOf("auto", "home", "only"), { it.road }) { copy(road = it) },
                 pick("log_lines", logChoices, { it.logLines }) { copy(logLines = it) },
                 pick("log_source", listOf("file", "app"), { it.logSource }) { copy(logSource = it) },
@@ -160,16 +182,35 @@ data class Prefs(
                 flag("update_charging", { it.updateCharging }) { copy(updateCharging = it) },
                 flag("update_told", { it.updateTellAfter }) { copy(updateTellAfter = it) },
                 pick("update_back", Back.choices, { it.updateBack }) { copy(updateBack = it) },
+                pick("app_refresh", paces, { it.refreshSeconds }) { copy(refreshSeconds = it) },
+                flag("app_confirm", { it.confirmStop }) { copy(confirmStop = it) },
+                pick("app_rank", rankViews, { it.rankView }) { copy(rankView = it) },
                 flag("app_maker", { it.nameMaker }) { copy(nameMaker = it) },
+                flag("voice_button", { it.voiceButton }) { copy(voiceButton = it) },
+                pick("voice_ask", Voice.asks, { it.voiceAsk }) { copy(voiceAsk = it) },
+                Common("voice_lang", { it.voiceLang.lowercase(Locale.ROOT) }) { p, text -> (Voice.languages.keys + "app").firstOrNull { it.lowercase(Locale.ROOT) == text }?.let { p.copy(voiceLang = it) } }, // no capitals on the way
+                flag("voice_auto", { it.voiceAuto }) { copy(voiceAuto = it) },
+                flag("voice_local", { it.voiceLocal }) { copy(voiceLocal = it) },
             )
         }
         /** What stands before the underscore, in the order of the settings. */
-        val topics = linkedSetOf("note", "line", "road", "log", "ping", "net", "news", "update", "app")
+        val topics = linkedSetOf("note", "line", "island", "road", "log", "ping", "net", "news", "update", "app", "voice")
+        /**
+         * The topics the user shares. One that came with an update joins in when everything else is shared; whoever left something
+         * out is not overruled, they find it in the settings.
+         */
+        private fun more(j: JSONObject): Set<String> {
+            val chosen = topics.intersect(j.strings("chatSyncMore").toSet())
+            val known = if (j.has("chatSyncKnown")) j.strings("chatSyncKnown").toSet() else topics - "voice" - "island"
+            return if (chosen.containsAll(topics.intersect(known))) chosen + (topics - known) else chosen
+        }
+        val paces = (1..60).toList()
+        val rankViews = listOf("all", "paid", "known")
         val roadChoices = listOf(5, 15, 30, 60)
         val pingChoices = listOf(1, 3, 5, 10)
         val chatNotes = listOf("off", "some", "name", "full")
         val chatKeeps = listOf(0, 1, 7, 30, 90, 365)
-        val chatShared = linkedSetOf("note", "receipts", "secret", "burn", "keep", "keys", "shots", Circle.GROUPS)
+        val chatShared = linkedSetOf("note", "receipts", "secret", "burn", "keep", "keys", "shots", "shade", Circle.GROUPS)
         val logChoices = listOf(100, 200, 500, 1000, 2000, 5000, 0)
         val logPaces = listOf(0, 3, 5, 15, -1)
         /** Until v5.1.1 it was any number from 20 to 1000. */
@@ -201,18 +242,23 @@ data class Prefs(
                 notifyStopped = j.optBoolean("notifyStopped", true), notifyStandby = j.optBoolean("notifyStandby", true),
                 notifyFreeClaimed = j.optBoolean("notifyFreeClaimed", true), notifyStarted = j.optBoolean("notifyStarted"),
                 notifyNews = j.optBoolean("notifyNews", true),
-                liveUpdate = j.optBoolean("liveUpdate", true), scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true),
+                liveUpdate = j.optBoolean("liveUpdate", true), livePlaytime = j.optBoolean("livePlaytime", true), liveAchievements = j.optBoolean("liveAchievements", true),
+                liveFree = j.optBoolean("liveFree"), liveButton = j.optBoolean("liveButton", true), liveClock = j.optBoolean("liveClock", true),
+                refreshSeconds = j.optInt("refreshSeconds", 3).coerceIn(1, 60), confirmStop = j.optBoolean("confirmStop"), haptics = j.optBoolean("haptics", true),
+                scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true), covers = j.optBoolean("covers", true),
                 chatNote = one(j.text("chatNote"), chatNotes, "name"), chatReceipts = j.optBoolean("chatReceipts", true), chatSecret = j.optBoolean("chatSecret"),
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),
-                chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"),
-                chatSyncWhat = if (j.has("chatSyncWhat")) chatShared.intersect(j.strings("chatSyncWhat").toSet()) else chatShared,
-                chatSyncMore = if (j.has("chatSyncMore")) topics.intersect(j.strings("chatSyncMore").toSet()) else topics,
+                chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"), chatShade = j.optBoolean("chatShade", true),
+                chatSyncWhat = if (j.has("chatSyncWhat")) chatShared.intersect(j.strings("chatSyncWhat").toSet()).let { if (!j.has("chatShade") && it.size == chatShared.size - 1) chatShared else it } else chatShared,
+                chatSyncMore = if (j.has("chatSyncMore")) more(j) else topics,
                 netSeen = numbers(j, "netSeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
                 updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
                 updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),
                 updateCharging = j.optBoolean("updateCharging"), updateTellAfter = j.optBoolean("updateTellAfter", true), updateSkip = j.text("updateSkip"),
                 updateBack = one(j.text("updateBack"), Back.choices, "stay"),
                 nameFrom = one(j.text("nameFrom"), ThisPhone.ways, "model"), nameOwn = ThisPhone.clean(j.text("nameOwn")), nameMaker = j.optBoolean("nameMaker"),
+                voiceButton = j.optBoolean("voiceButton", true), voiceAsk = one(j.text("voiceAsk"), Voice.asks, "always"), voiceLang = one(j.text("voiceLang"), Voice.languages.keys, "app"),
+                voiceAuto = j.optBoolean("voiceAuto", true), voiceLocal = j.optBoolean("voiceLocal"),
             )
         }
     }

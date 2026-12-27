@@ -476,6 +476,10 @@ steam-idle serve playtime
 | 5.3.7 | Aplikacja na telefon: demo nie miesza się już z prawdziwym komputerem | ✅ |
 | 5.3.8 | Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC | ✅ |
 | 5.3.9 | Łowca rankingów: miejsca i godziny na jednej liście, karty z liczbami na górze | ✅ |
+| 5.4.7 | Android: widżet na ekran główny | ✅ |
+| 5.4.8 | Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon | ✅ |
+| 5.5.0 | iPhone: widżet dogania Androida | ✅ |
+| 5.5.1 | Aplikacje na Androida i iPhone'a na równym poziomie | ✅ |
 
 ## Społeczność
 

@@ -8,6 +8,38 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.5.1] – 2026-12-27
+
+### Nieuw – Android- en iPhone-app op gelijke hoogte
+- **Android, zonder de app te openen:** de live voortgang is te beperken tot speeltijd, prestaties of gratis pakketten, stopt alles met één knop en toont een aftelling tot het volgende spel dat klaar is. Houd het app-pictogram ingedrukt voor status, speeltijd, gratis pakketten en stoppen.
+- **Android, in de app:** start en stop een spel direct vanuit de lijst, deel de winkelpagina, filter de prestaties en zie wanneer je ze hebt ontgrendeld. Nieuwe instellingen: hoe vaak de cijfers verversen, een vraag voor het stoppen, trillen en een verborgen voorbeeld in het app-overzicht (vanaf Android 13).
+- **iPhone:** lijsten laden vanzelf verder als je het einde bereikt. Blokkeert iOS de camera of de meldingen, dan zegt de app dat nu en brengt je naar de juiste instelling in plaats van een zwart beeld of niets te tonen.
+- **In de pas:** deze instellingen reizen nu tussen Android en iPhone, ook welke uren voor de ranglijst tellen. Kleuren en vormgeving blijven op elk apparaat eigen. Wat maar één systeem toestaat, blijft daar, zoals zichzelf bijwerken op Android.
+
+## [5.5.0] – 2026-12-27
+
+### Nieuw – iPhone: de widget haalt Android in
+- **Grote versie, resterende tijd en knoppen:** de widget is er nu ook in groot, en op de iPad extra groot, met een lijst van de lopende spellen waarvan de cover zich met kleur vult. Hij toont de resterende tijd. Eén knop vraagt opnieuw, een andere start of stopt, zonder de app te openen. Prestaties kun je daar alleen stoppen, omdat de app het vraagt voordat ze worden vrijgespeeld.
+- **Elke widget met eigen instellingen:** houd hem ingedrukt en kies ‘Wijzig widget’. Welke pc, welk onderdeel of alles in één oogopslag, licht of donker, kleur, tekstgrootte, aantal en volgorde van de spellen, hoe vaak hij vraagt en nog veel meer.
+- **Hij vraagt de pc zelf:** elke 30 minuten of zoals je kiest, ook via je Cloudflare-postvak. In de energiebesparingsmodus pauzeert hij. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan.
+- **Een lege widget zegt waarom:** een tik leidt naar een nieuwe pagina in de app met de reden, uitleg en een voorbeeld. Het iPhone-bestand noemt nu het gedeelde vak van app en widgets, zodat AltStore en SideStore het kunnen aanmaken. Met Sideloadly en een gratis Apple ID blijft de widget waarschijnlijk leeg.
+
+## [5.4.8] – 2026-12-27
+
+### Nieuw – Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app
+- **Zeggen of typen:** een microfoonknop in het overzicht opent de pagina. “Start Portal 2”, “Stop alles” en “12 spellen tegelijk” werken, en de pc vindt het spel ook als de naam maar half is verstaan.
+- **Eerst tonen, dan uitvoeren:** je ziet wat er is gehoord en wat de pc zou doen, en pas jouw tik voert het uit. Als je wilt gebeurt het na 3 seconden of wordt alleen bij twijfel gevraagd. Prestaties ontgrendelen vraagt altijd een eigen tik.
+- **Geen nieuwe dienst, geen kosten:** de spraakherkenning van de telefoon luistert, je pc begrijpt de zin, in 17 talen. De Android-app krijgt geen toegang tot de microfoon; de iPhone vraagt het één keer.
+- **iPhone: ook met Siri en Opdrachten:** “Opdracht voor GAMING-PC” vraagt om de zin, herhaalt wat is begrepen en voert het dan uit.
+
+## [5.4.7] – 2026-12-27
+
+### Nieuw – Android: een widget voor het startscherm
+- **Je pc op het startscherm:** de widget toont voortgang, resterende tijd en de lopende spellen met hun cover, die zich met kleur vult naarmate het doel dichterbij komt. Hij past zich aan zijn grootte aan, van een smalle strook tot een hele lijst. Een tik opent de juiste pagina of het spel, één knop vraagt opnieuw, een andere start of stopt. Prestaties kan de widget alleen stoppen, omdat de app vóór het ontgrendelen om bevestiging vraagt.
+- **Elke widget met eigen instellingen:** welke pc, speeltijd, prestaties, gratis pakketten of alles in één oogopslag, licht of donker, doorzichtigheid, tekstgrootte, aantal en volgorde van de spellen en nog veel meer. Voeg hem toe in de app-instellingen of door een vrije plek op het startscherm ingedrukt te houden; vanaf Android 12 houd je de widget ingedrukt om hem te wijzigen.
+- **Spaart de batterij, ook onderweg:** hij vraagt elke 30 minuten (instelbaar, of alleen bij aantikken), pauzeert bij een bijna lege batterij en werkt ook via je Cloudflare-postvak. Zolang de app of ‘Meteen melden’ aan staat, luistert hij gewoon mee. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan. In de demo toont hij alleen de verzonnen pc.
+- **Android: ‘Spelafbeeldingen tonen’ kan uit:** dan laden app noch widget afbeeldingen van Steam. Het privacybeleid beloofde deze schakelaar al, maar tot nu toe had alleen de iPhone-app hem.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nieuw – Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc
@@ -222,7 +254,6 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 ### Opgelost – Messenger in de demo van de iPhone-app
 - **De demo chat weer:** de ingebouwde demo van de iPhone-app toonde een lege messenger als de app zijn sleutel niet in de sleutelhanger kon bewaren. De verzonnen mensen hebben geen sleutel nodig, dus de demo werkt nu zonder.
 - **Zegt wat er mis is:** geeft de sleutelhanger de sleutel van je eigen chats niet vrij, dan zegt de messenger dat. Tot nu toe beweerde hij dat er niemand was. Je chats blijven onaangeroerd.
-
 
 ## [4.9.8] – 2026-12-25
 

@@ -8,6 +8,38 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.5.1] – 2026-12-27
+
+### Nuevo – Las apps de Android y iPhone al mismo nivel
+- **Android, sin abrir la app:** el progreso en directo se puede limitar al tiempo de juego, los logros o los paquetes gratuitos, detiene todo con un botón y muestra una cuenta atrás hasta el próximo juego terminado. Al mantener pulsado el icono aparecen estado, tiempo de juego, paquetes gratuitos y detener.
+- **Android, en la app:** inicia y detén un juego desde la lista, comparte su página de la tienda, filtra sus logros y mira cuándo los desbloqueaste. Ajustes nuevos: cada cuánto se renuevan los números, pregunta antes de detener, vibración y vista previa oculta en el selector de apps (desde Android 13).
+- **iPhone:** las listas siguen cargando solas al llegar al final. Si iOS bloquea la cámara o las notificaciones, la app ahora lo dice y lleva al ajuste correcto en lugar de mostrar una imagen negra o nada.
+- **Al mismo paso:** estos ajustes viajan ahora entre Android y iPhone, también qué horas cuentan para la clasificación. Los colores y el diseño siguen siendo propios de cada dispositivo. Lo que solo permite un sistema se queda allí, por ejemplo la actualización automática en Android.
+
+## [5.5.0] – 2026-12-27
+
+### Nuevo – iPhone: el widget alcanza a Android
+- **Versión grande, tiempo restante y botones:** el widget ahora también existe en grande, y extragrande en el iPad, con una lista de los juegos en marcha cuya carátula se llena de color. Muestra el tiempo restante. Un botón vuelve a preguntar, otro inicia o detiene, sin abrir la app. Los logros solo se pueden detener allí, porque la app pregunta antes de desbloquear.
+- **Cada widget con sus propios ajustes:** mantenlo pulsado y elige «Editar widget». Qué PC, qué área o todo de un vistazo, claro u oscuro, color, tamaño del texto, número y orden de los juegos, cada cuánto pregunta y mucho más.
+- **Pregunta al PC por sí mismo:** cada 30 minutos o como elijas, también a través de tu buzón de Cloudflare. En modo de bajo consumo hace una pausa. Si no se llega al PC, quedan los últimos números con su hora.
+- **Un widget vacío dice por qué:** al tocarlo se abre una página nueva de la app con el motivo, instrucciones y una vista previa. El archivo para iPhone ahora indica el espacio común de la app y los widgets, para que AltStore y SideStore puedan crearlo. Con Sideloadly y un Apple ID gratuito el widget probablemente seguirá vacío.
+
+## [5.4.8] – 2026-12-27
+
+### Nuevo – Dile a tu PC qué hacer: comandos de voz en la app del móvil
+- **Decirlo o escribirlo:** un botón de micrófono en el resumen abre la página. «Inicia Portal 2», «Detén todo» y «12 juegos a la vez» funcionan, y el PC encuentra el juego aunque el nombre se haya entendido a medias.
+- **Primero se muestra, luego se ejecuta:** ves lo que se ha oído y lo que haría el PC, y solo tu toque lo ejecuta. Si quieres, se ejecuta tras 3 segundos o solo pregunta si hay dudas. Desbloquear logros siempre necesita su propio toque.
+- **Sin servicio nuevo ni costes:** escucha el reconocimiento de voz del teléfono y tu PC entiende la frase, en 17 idiomas. La app de Android no tiene acceso al micrófono; el iPhone pregunta una vez.
+- **iPhone: también con Siri y Atajos:** «Comando para GAMING-PC» pide la frase, repite lo que ha entendido y luego lo hace.
+
+## [5.4.7] – 2026-12-27
+
+### Nuevo – Android: un widget para la pantalla de inicio
+- **Tu PC en la pantalla de inicio:** el widget muestra el progreso, el tiempo restante y los juegos en marcha con su carátula, que se llena de color a medida que se acerca la meta. Se adapta a su tamaño, desde una tira estrecha hasta una lista entera. Un toque abre la página correspondiente o el juego, un botón vuelve a preguntar y otro inicia o detiene. El widget solo puede detener los logros, porque la app pregunta antes de desbloquearlos.
+- **Cada widget con sus propios ajustes:** qué PC, tiempo de juego, logros, paquetes gratis o todo de un vistazo, claro u oscuro, transparencia, tamaño del texto, número y orden de los juegos y mucho más. Añádelo en los ajustes de la app o manteniendo pulsado un hueco libre de la pantalla de inicio; desde Android 12, mantén pulsado el widget para cambiarlo.
+- **Cuida la batería, también fuera de casa:** pregunta cada 30 minutos (ajustable, o solo al tocar), hace una pausa con poca batería y funciona también a través de tu buzón de Cloudflare. Mientras la app o «Avisar al instante» esté activa, simplemente escucha. Si no se llega al PC, se quedan los últimos números con su hora. En la demo solo muestra el PC inventado.
+- **Android: «Mostrar portadas de juegos» se puede desactivar:** entonces ni la app ni el widget cargan imágenes de Steam. La política de privacidad ya prometía este interruptor, pero hasta ahora solo lo tenía la app del iPhone.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nuevo – Volver a consultar Steam Ladder con un toque, en el móvil y en el PC
@@ -222,7 +254,6 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 ### Corregido – Mensajería en la demo de la app para iPhone
 - **La demo vuelve a chatear:** la demo integrada de la app para iPhone mostraba una mensajería vacía cuando la app no podía guardar su clave en el llavero. Las personas inventadas no necesitan clave, así que la demo ya funciona sin ella.
 - **Dice qué pasa:** si el llavero no entrega la clave de tus propios chats, la mensajería lo dice. Hasta ahora afirmaba que no había nadie. Tus chats no se tocan.
-
 
 ## [4.9.8] – 2026-12-25
 

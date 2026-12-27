@@ -231,6 +231,8 @@ login_done	Listo, «%1$s» vuelve a tener sesión en Steam.
 login_offline	El PC no logra contactar con Steam y sigue intentándolo.
 login_noapp	La app de Steam no se abrió. Instálala, inicia sesión en ella y vuelve a tocar.
 d_store	Página de la tienda
+d_share	Compartir el enlace de la tienda
+notify_blocked_ios	iOS bloquea las notificaciones de esta app. Permítelas en Ajustes.
 d_old_pc	Tu PC aún usa la versión %1$s. Actualízala para ver aquí todos los detalles.
 d_done_of	%1$d de %2$d terminados
 d_of_n	de %1$s
@@ -329,7 +331,7 @@ w_text	Cómo va tu PC y qué juegos están en marcha.
 w_choice	Qué mostrar
 w_covers	Mostrar portadas
 w_open_once	Abre la app una vez para llenar el widget.
-w_no_group	Los widgets de la pantalla de inicio quedan vacíos en este iPhone: esta copia de la app se firmó sin carpeta compartida. La actividad en directo, Siri y el Centro de control funcionan igual.
+w_no_group	Esta copia de la app se firmó sin un espacio común para la app y sus widgets, así que un widget probablemente quedará vacío. Es normal con Sideloadly y un Apple ID gratuito. Instalada con AltStore o SideStore debería tenerlo, y con TestFlight siempre. La actividad en directo, Siri y el centro de control funcionan igualmente.
 w_group_ok	Los widgets están listos: mantén pulsado un hueco libre de la pantalla de inicio y busca esta app.
 in_part	Área
 in_on	Activado
@@ -684,6 +686,54 @@ tw_fixed_wait	esperando a Steam
 tw_unknown	No se puede comprobar, Steam no da ninguna cifra: %s
 tw_wait_hint	Steam informa tarde y a saltos. Por eso la alarma solo llega tras %s sin un minuto nuevo.
 tw_check	Comprobar ahora
+vo_title	Comando de voz
+vo_say	Di qué debe hacer el PC
+vo_examples	Por ejemplo
+vo_ex_start	Inicia %1$s
+vo_ex_stop	Detén %1$s
+vo_ex_all	Detén todo
+vo_ex_part	Inicia el tiempo de juego
+vo_ex_slots	12 juegos a la vez
+vo_ex_open	Muéstrame %1$s
+vo_ex_status	¿Cuánto falta?
+vo_speak	Hablar
+vo_again	Hablar otra vez
+vo_type	O escríbelo
+vo_heard	He oído
+vo_listening	Te escucho …
+vo_slots	Juegos a la vez: %1$s
+vo_open	Mostrar %1$s
+vo_unknown	No lo he entendido.
+vo_else	O querías decir
+vo_running	Ya está en marcha.
+vo_idle	Ahora mismo no está en marcha.
+vo_excluded	Este juego está excluido. No se iniciará hasta que lo permitas de nuevo en el PC.
+vo_go	Ejecutar
+vo_in	Se ejecuta en %1$s s
+vo_none	Este teléfono no tiene reconocimiento de voz. Puedes escribir el comando.
+vo_nothing	No he oído nada. Inténtalo otra vez.
+vo_denied	La app no puede usar el micrófono o el reconocimiento de voz. Puedes permitir ambos en los ajustes del iPhone o escribir el comando.
+vo_button	Botón de micrófono en el resumen
+vo_ask	Antes de ejecutar un comando
+vo_ask_always	Preguntar siempre
+vo_ask_soon	Esperar 3 segundos y ejecutar
+vo_ask_unsure	Preguntar solo si hay dudas
+vo_ask_hint	Al desbloquear logros siempre se pregunta, porque no se puede deshacer.
+vo_auto	Escuchar nada más abrir
+vo_lang	Idioma que hablas
+vo_lang_app	Como la app
+vo_local	Reconocer en el teléfono si es posible
+vo_local_hint	Así tu voz se queda en el teléfono. Puede que entienda un poco menos, y el idioma tiene que estar descargado.
+vo_privacy	Quien escucha es el reconocimiento de voz de tu teléfono. Esta app no tiene acceso al micrófono: solo recibe el texto y lo envía a tu PC.
+vo_privacy_ios	El reconocimiento de voz de Apple convierte tu voz en texto, en el iPhone o en Apple. Esta app no guarda ninguna grabación y solo envía el texto a tu PC.
+vo_mic	La app escucha mientras dices un comando para tu PC. No guarda ninguna grabación.
+vo_speech	Tu comando hablado se convierte en texto para que tu PC lo entienda.
+in_voice	Comando de voz
+in_voice_text	Di o escribe qué debe hacer el PC, por ejemplo «Inicia Portal 2». Pregunta antes de ejecutarlo.
+in_voice_say	Comando
+in_voice_ask	¿Qué debe hacer el PC?
+in_voice_no	No he entendido «%1$s».
+say_voice	Comando para %1$s
 pcset_title	Todos los ajustes del PC
 pcset_sub	Cambia desde aquí los ajustes del programa del PC
 pcset_search	Buscar ajustes
@@ -755,6 +805,49 @@ d_ladder_key	Steam Ladder no acepta la clave.
 d_ladder_unknown	Steam Ladder no conoce este perfil. Ábrelo una vez en steamladder.com.
 d_ladder_throttled	Steam Ladder pide un descanso. La aplicación lo intentará más tarde.
 d_ladder_network	Ahora mismo no se puede acceder a Steam Ladder.
+wg_title	Widget de la pantalla de inicio
+wg_hint	Muestra en la pantalla de inicio qué hace tu PC, sin abrir la app. También puedes mantener pulsado un sitio libre, tocar Widgets y buscar SIA Remote.
+wg_add	Añadir un widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Todo de un vistazo
+wg_main	PC principal
+wg_button	Botón para iniciar y detener
+wg_button_ach	El widget solo puede detener los logros. Se inician en la app, porque allí se pregunta antes.
+wg_clear	Transparencia
+wg_size	Tamaño del texto
+wg_games	Número máximo de juegos
+wg_order	Orden de los juegos
+wg_order_soon	Casi terminados primero
+wg_order_far	Menos avanzados primero
+wg_order_pc	Como en el PC
+wg_value	Número junto a cada juego
+wg_value_share	Porcentaje
+wg_value_hours	Horas y objetivo
+wg_value_left	Horas restantes
+wg_fill	Las portadas se llenan con el progreso
+wg_name	Nombre del PC
+wg_time	Hora de los datos
+wg_refresh	Botón para actualizar
+wg_now	Actualizar ahora
+wg_tap	Al tocar se abre
+wg_tap_page	La página correspondiente
+wg_tap_home	La página de inicio
+wg_every	Obtener datos nuevos
+wg_every_hint	Android a veces lo retrasa un poco para ahorrar batería. Con los avisos inmediatos activados, también ellos mantienen el widget al día.
+wg_never	Solo al tocar
+wg_spare	Pausa con batería baja
+wg_off	PC no accesible
+wg_as_of	Datos de: %1$s
+wg_loading	Cargando …
+wi_closed	Sin acceso a los datos de la app. Toca para ver por qué.
+wi_like_app	Como la app
+wi_spare	Pausa en modo de bajo consumo
+wi_how	Mantén pulsado un hueco libre de la pantalla de inicio, toca Editar y luego Añadir widget, y busca SIA Remote. Después, mantén pulsado el widget y elige «Editar widget»: cada uno tiene sus propios ajustes.
+wi_buttons	Los botones funcionan sin abrir la app. El widget solo puede detener los logros; se inician en la app, porque allí se pregunta antes.
+wi_every_hint	El widget pregunta por sí mismo a tu PC, cada 30 minutos o como elijas. El momento exacto lo decide iOS. Con la app abierta, ella le pasa sus números.
+wi_ready	Listo
+wi_unsure	Puede quedar vacío
 ch_title	Mensajería
 ch_hint	Escribir del PC a los móviles y de vuelta, de uno en uno o en grupo. Nadie lo necesita. Aun así, aquí está.
 ch_empty	Aún no hay nadie. Vincula un móvil y abre allí una vez la mensajería.

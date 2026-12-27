@@ -8,6 +8,38 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.5.1] – 2026-12-27
+
+### Nowość – Aplikacje na Androida i iPhone'a na równym poziomie
+- **Android, bez otwierania aplikacji:** postęp na żywo można ograniczyć do czasu gry, osiągnięć lub darmowych pakietów, jednym przyciskiem zatrzymuje wszystko i pokazuje odliczanie do następnej ukończonej gry. Przytrzymanie ikony aplikacji daje stan, czas gry, darmowe pakiety i zatrzymanie.
+- **Android, w aplikacji:** uruchamiaj i zatrzymuj grę prosto z listy, udostępniaj jej stronę w sklepie, filtruj osiągnięcia i sprawdzaj, kiedy je odblokowano. Nowe ustawienia: jak często odświeżają się liczby, pytanie przed zatrzymaniem, wibracje i ukryty podgląd na liście aplikacji (od Androida 13).
+- **iPhone:** listy same wczytują się dalej po dojściu do końca. Jeśli iOS blokuje aparat lub powiadomienia, aplikacja teraz o tym mówi i prowadzi do właściwego ustawienia zamiast pokazywać czarny obraz albo nic.
+- **Równym krokiem:** te ustawienia wędrują teraz między Androidem a iPhone'em, także to, które godziny liczą się w rankingu. Kolory i wygląd pozostają osobne na każdym urządzeniu. To, na co pozwala tylko jeden system, zostaje tam, na przykład samodzielna aktualizacja na Androidzie.
+
+## [5.5.0] – 2026-12-27
+
+### Nowość – iPhone: widżet dogania Androida
+- **Duża wersja, pozostały czas i przyciski:** widżet jest teraz także duży, a na iPadzie bardzo duży, z listą uruchomionych gier, których okładki wypełniają się kolorem. Pokazuje pozostały czas. Jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje, bez otwierania aplikacji. Osiągnięcia można tam tylko zatrzymać, bo aplikacja pyta, zanim je odblokuje.
+- **Każdy widżet ma własne ustawienia:** przytrzymaj go i wybierz „Edytuj widżet”. Który komputer, który obszar lub wszystko naraz, jasny lub ciemny, kolor, rozmiar tekstu, liczba i kolejność gier, jak często pyta i wiele więcej.
+- **Sam pyta komputer:** co 30 minut lub jak wybierzesz, także przez twoją skrzynkę Cloudflare. W trybie niskiego zużycia energii robi przerwę. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną.
+- **Pusty widżet mówi dlaczego:** dotknięcie prowadzi do nowej strony w aplikacji z powodem, instrukcją i podglądem. Plik dla iPhone'a podaje teraz schowek wspólny dla aplikacji i widżetów, aby AltStore i SideStore mogły go utworzyć. Z Sideloadly i darmowym Apple ID widżet prawdopodobnie nadal będzie pusty.
+
+## [5.4.8] – 2026-12-27
+
+### Nowość – Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon
+- **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
+- **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.
+- **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 17 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
+- **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
+
+## [5.4.7] – 2026-12-27
+
+### Nowość – Android: widżet na ekran główny
+- **Twój komputer na ekranie głównym:** widżet pokazuje postęp, pozostały czas i uruchomione gry z okładkami, które wypełniają się kolorem w miarę zbliżania się do celu. Dopasowuje się do rozmiaru, od wąskiego paska po całą listę. Dotknięcie otwiera właściwą stronę lub grę, jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje. Osiągnięcia widżet może tylko zatrzymać, bo aplikacja pyta przed ich odblokowaniem.
+- **Każdy widżet ma własne ustawienia:** który komputer, czas gry, osiągnięcia, darmowe pakiety lub wszystko naraz, jasny lub ciemny, przezroczystość, rozmiar tekstu, liczba i kolejność gier i wiele więcej. Dodasz go w ustawieniach aplikacji albo przytrzymując wolne miejsce na ekranie głównym; od Androida 12 zmienisz go, przytrzymując widżet.
+- **Oszczędza baterię, także poza domem:** pyta co 30 minut (można zmienić albo tylko po dotknięciu), robi przerwę przy słabej baterii i działa też przez twoją skrzynkę Cloudflare. Dopóki włączona jest aplikacja lub „Powiadamiaj od razu”, po prostu słucha. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną. W demo pokazuje tylko wymyślony komputer.
+- **Android: „Pokazuj okładki gier” można wyłączyć:** wtedy ani aplikacja, ani widżet nie pobierają obrazów ze Steam. Polityka prywatności już obiecywała ten przełącznik, ale dotąd miała go tylko aplikacja na iPhone'a.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nowość – Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC
@@ -222,7 +254,6 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 ### Naprawiono – Komunikator w wersji demo aplikacji na iPhone'a
 - **Demo znowu rozmawia:** wbudowane demo aplikacji na iPhone'a pokazywało pusty komunikator, gdy aplikacja nie mogła zapisać klucza w pęku kluczy. Zmyślone osoby nie potrzebują klucza, więc demo działa teraz bez niego.
 - **Mówi, co jest nie tak:** jeśli pęk kluczy nie wyda klucza do własnych czatów, komunikator o tym powie. Dotąd twierdził, że nikogo nie ma. Czaty pozostają nietknięte.
-
 
 ## [4.9.8] – 2026-12-25
 

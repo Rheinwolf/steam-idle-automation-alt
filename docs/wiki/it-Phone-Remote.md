@@ -108,6 +108,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Arriva davvero tutto:** con «Tutto» il log poteva fermarsi dopo qualche migliaio di righe, perché una sola risposta persa terminava tutto il caricamento. Con i dati mobili, una VPN o la tua casella Cloudflare succede facilmente. Ora l'app richiede da sola e continua esattamente dalla stessa riga, senza buchi né doppioni.
 - **Si adatta alla linea:** i pezzi crescono con una connessione veloce e si riducono con una cattiva. Se la connessione manca più a lungo, tutto ciò che è già caricato resta, e si continua da soli appena torna, oppure con «Continua a caricare». Solo l'app del telefono deve essere nuova.
 
+## Di' al tuo PC cosa fare: comandi vocali nell'app del telefono (5.4.8)
+
+- **Dirlo o scriverlo:** un pulsante con il microfono nella panoramica apre la pagina. «Avvia Portal 2», «Ferma tutto» e «12 giochi contemporaneamente» funzionano, e il PC trova il gioco anche se il nome è stato capito a metà.
+- **Prima si vede, poi si esegue:** vedi cosa è stato sentito e cosa farebbe il PC, e solo il tuo tocco lo esegue. Se vuoi, parte dopo 3 secondi o chiede solo in caso di dubbio. Sbloccare gli obiettivi richiede sempre un tocco a parte.
+- **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 17 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
+- **iPhone: anche con Siri e Comandi Rapidi:** «Comando per GAMING-PC» chiede la frase, ripete ciò che ha capito e poi lo esegue.
+
 ## App Android: rifatta da zero nello stile Pixel (4.8.8)
 
 - **I mattoncini di Google:** L'app Android usa ora il design più recente di Google, Material 3 Expressive: i colori del tuo sfondo, numeri grandi, onde di avanzamento animate e vere immagini dei giochi. Appare e si muove come le app di un Pixel.
@@ -153,6 +160,27 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Prima della v5.1.3:** Android lo consente solo dopo la disinstallazione, che cancella PC abbinati, impostazioni e messaggi sul telefono. L'app mette il file verificato in «Download» e mostra i tre passaggi mancanti. Sul PC non cambia nulla.
 - **Aggiornamenti automatici dopo:** di norma l'app segnala soltanto le nuove versioni e non risale da sola. Si sceglie nelle impostazioni avanzate degli aggiornamenti dell'app.
 - **Nuovo nome:** l'app per telefono ora si chiama *SIA: Remote Control* su Android e iPhone, in breve *SIA Remote* sotto l'icona. SIA sta per Steam Idle Automation. I PC abbinati restano. Su iPhone il ritorno non esiste, perché Apple non lo consente.
+
+## Android: un widget per la schermata iniziale (5.4.7)
+
+- **Il tuo PC sulla schermata iniziale:** il widget mostra avanzamento, tempo rimanente e i giochi in corso con la copertina, che si riempie di colore man mano che l'obiettivo si avvicina. Si adatta alle sue dimensioni, dalla striscia sottile all'elenco intero. Un tocco apre la pagina giusta o il gioco, un pulsante chiede di nuovo, un altro avvia o ferma. Il widget può solo fermare gli obiettivi, perché l'app chiede conferma prima di sbloccarli.
+- **Ogni widget con le proprie impostazioni:** quale PC, tempo di gioco, obiettivi, pacchetti gratuiti o tutto a colpo d'occhio, chiaro o scuro, trasparenza, dimensione del testo, numero e ordine dei giochi e molto altro. Aggiungilo nelle impostazioni dell'app o tenendo premuto un punto libero della schermata iniziale; da Android 12 tieni premuto il widget per modificarlo.
+- **Risparmia la batteria, anche fuori casa:** chiede ogni 30 minuti (regolabile, o solo al tocco), si mette in pausa con la batteria scarica e funziona anche tramite la tua casella Cloudflare. Finché l'app o «Avvisa subito» è attiva, si limita ad ascoltare. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora. Nella demo mostra solo il PC inventato.
+- **Android: «Mostra copertine dei giochi» si può disattivare:** allora né l'app né il widget caricano immagini da Steam. L'informativa sulla privacy prometteva già questo interruttore, ma finora lo aveva solo l'app per iPhone.
+
+## iPhone: il widget raggiunge Android (5.5.0)
+
+- **Versione grande, tempo rimanente e pulsanti:** ora il widget esiste anche grande, e extra grande su iPad, con l'elenco dei giochi in corso la cui copertina si riempie di colore. Mostra il tempo rimanente. Un pulsante chiede di nuovo, un altro avvia o ferma, senza aprire l'app. Gli obiettivi lì si possono solo fermare, perché l'app chiede conferma prima di sbloccarne.
+- **Ogni widget con le proprie impostazioni:** tienilo premuto e scegli «Modifica widget». Quale PC, quale area o tutto a colpo d'occhio, chiaro o scuro, colore, dimensione del testo, numero e ordine dei giochi, ogni quanto chiede e molto altro.
+- **Interroga il PC da solo:** ogni 30 minuti o come preferisci, anche tramite la tua casella Cloudflare. In risparmio energetico fa una pausa. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora.
+- **Un widget vuoto dice perché:** un tocco porta a una nuova pagina dell'app con il motivo, le istruzioni e un'anteprima. Il file per iPhone ora indica lo spazio comune di app e widget, così AltStore e SideStore possono crearlo. Con Sideloadly e un ID Apple gratuito il widget probabilmente resterà vuoto.
+
+## Le app per Android e iPhone allo stesso livello (5.5.1)
+
+- **Android, senza aprire l'app:** l'avanzamento dal vivo si può limitare a tempo di gioco, obiettivi o pacchetti gratuiti, ferma tutto con un pulsante e mostra un conto alla rovescia fino al prossimo gioco finito. Tenendo premuta l'icona compaiono stato, tempo di gioco, pacchetti gratuiti e stop.
+- **Android, nell'app:** avvia e ferma un gioco direttamente dall'elenco, condividi la sua pagina del negozio, filtra gli obiettivi e guarda quando li hai sbloccati. Nuove impostazioni: ogni quanto si aggiornano i numeri, domanda prima di fermare, vibrazione e anteprima nascosta nel selettore delle app (da Android 13).
+- **iPhone:** gli elenchi continuano a caricarsi da soli quando arrivi in fondo. Se iOS blocca la fotocamera o le notifiche, l'app ora lo dice e porta all'impostazione giusta invece di mostrare un'immagine nera o niente.
+- **Di pari passo:** queste impostazioni ora viaggiano tra Android e iPhone, anche quali ore contano per la classifica. Colori e design restano propri di ogni dispositivo. Ciò che permette un solo sistema resta lì, per esempio l'aggiornamento automatico su Android.
 
 ## App Android: provarla senza PC (5.2.8)
 

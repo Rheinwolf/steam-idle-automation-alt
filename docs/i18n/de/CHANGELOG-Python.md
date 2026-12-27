@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.4.8] – 2026-12-27
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +21 (`tests`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Geändert – Ranglisten-Jäger: Plätze und Stunden in einer Liste, Zahlenkarten ganz oben

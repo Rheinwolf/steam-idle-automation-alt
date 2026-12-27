@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.4.8] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +21 (`tests`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Modifié – Chasseur de classement : places et heures dans une seule liste, cartes de chiffres en haut

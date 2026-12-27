@@ -8,6 +8,38 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.5.1] – 2026-12-27
+
+### Novità – Le app per Android e iPhone allo stesso livello
+- **Android, senza aprire l'app:** l'avanzamento dal vivo si può limitare a tempo di gioco, obiettivi o pacchetti gratuiti, ferma tutto con un pulsante e mostra un conto alla rovescia fino al prossimo gioco finito. Tenendo premuta l'icona compaiono stato, tempo di gioco, pacchetti gratuiti e stop.
+- **Android, nell'app:** avvia e ferma un gioco direttamente dall'elenco, condividi la sua pagina del negozio, filtra gli obiettivi e guarda quando li hai sbloccati. Nuove impostazioni: ogni quanto si aggiornano i numeri, domanda prima di fermare, vibrazione e anteprima nascosta nel selettore delle app (da Android 13).
+- **iPhone:** gli elenchi continuano a caricarsi da soli quando arrivi in fondo. Se iOS blocca la fotocamera o le notifiche, l'app ora lo dice e porta all'impostazione giusta invece di mostrare un'immagine nera o niente.
+- **Di pari passo:** queste impostazioni ora viaggiano tra Android e iPhone, anche quali ore contano per la classifica. Colori e design restano propri di ogni dispositivo. Ciò che permette un solo sistema resta lì, per esempio l'aggiornamento automatico su Android.
+
+## [5.5.0] – 2026-12-27
+
+### Novità – iPhone: il widget raggiunge Android
+- **Versione grande, tempo rimanente e pulsanti:** ora il widget esiste anche grande, e extra grande su iPad, con l'elenco dei giochi in corso la cui copertina si riempie di colore. Mostra il tempo rimanente. Un pulsante chiede di nuovo, un altro avvia o ferma, senza aprire l'app. Gli obiettivi lì si possono solo fermare, perché l'app chiede conferma prima di sbloccarne.
+- **Ogni widget con le proprie impostazioni:** tienilo premuto e scegli «Modifica widget». Quale PC, quale area o tutto a colpo d'occhio, chiaro o scuro, colore, dimensione del testo, numero e ordine dei giochi, ogni quanto chiede e molto altro.
+- **Interroga il PC da solo:** ogni 30 minuti o come preferisci, anche tramite la tua casella Cloudflare. In risparmio energetico fa una pausa. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora.
+- **Un widget vuoto dice perché:** un tocco porta a una nuova pagina dell'app con il motivo, le istruzioni e un'anteprima. Il file per iPhone ora indica lo spazio comune di app e widget, così AltStore e SideStore possono crearlo. Con Sideloadly e un ID Apple gratuito il widget probabilmente resterà vuoto.
+
+## [5.4.8] – 2026-12-27
+
+### Novità – Di' al tuo PC cosa fare: comandi vocali nell'app del telefono
+- **Dirlo o scriverlo:** un pulsante con il microfono nella panoramica apre la pagina. «Avvia Portal 2», «Ferma tutto» e «12 giochi contemporaneamente» funzionano, e il PC trova il gioco anche se il nome è stato capito a metà.
+- **Prima si vede, poi si esegue:** vedi cosa è stato sentito e cosa farebbe il PC, e solo il tuo tocco lo esegue. Se vuoi, parte dopo 3 secondi o chiede solo in caso di dubbio. Sbloccare gli obiettivi richiede sempre un tocco a parte.
+- **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 17 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
+- **iPhone: anche con Siri e Comandi Rapidi:** «Comando per GAMING-PC» chiede la frase, ripete ciò che ha capito e poi lo esegue.
+
+## [5.4.7] – 2026-12-27
+
+### Novità – Android: un widget per la schermata iniziale
+- **Il tuo PC sulla schermata iniziale:** il widget mostra avanzamento, tempo rimanente e i giochi in corso con la copertina, che si riempie di colore man mano che l'obiettivo si avvicina. Si adatta alle sue dimensioni, dalla striscia sottile all'elenco intero. Un tocco apre la pagina giusta o il gioco, un pulsante chiede di nuovo, un altro avvia o ferma. Il widget può solo fermare gli obiettivi, perché l'app chiede conferma prima di sbloccarli.
+- **Ogni widget con le proprie impostazioni:** quale PC, tempo di gioco, obiettivi, pacchetti gratuiti o tutto a colpo d'occhio, chiaro o scuro, trasparenza, dimensione del testo, numero e ordine dei giochi e molto altro. Aggiungilo nelle impostazioni dell'app o tenendo premuto un punto libero della schermata iniziale; da Android 12 tieni premuto il widget per modificarlo.
+- **Risparmia la batteria, anche fuori casa:** chiede ogni 30 minuti (regolabile, o solo al tocco), si mette in pausa con la batteria scarica e funziona anche tramite la tua casella Cloudflare. Finché l'app o «Avvisa subito» è attiva, si limita ad ascoltare. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora. Nella demo mostra solo il PC inventato.
+- **Android: «Mostra copertine dei giochi» si può disattivare:** allora né l'app né il widget caricano immagini da Steam. L'informativa sulla privacy prometteva già questo interruttore, ma finora lo aveva solo l'app per iPhone.
+
 ## [5.3.8] – 2026-12-27
 
 ### Novità – Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC
@@ -222,7 +254,6 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 ### Corretto – Messenger nella demo dell'app per iPhone
 - **La demo chatta di nuovo:** la demo integrata dell'app per iPhone mostrava un messenger vuoto quando l'app non poteva salvare la sua chiave nel portachiavi. Le persone inventate non hanno bisogno di una chiave, quindi ora la demo funziona senza.
 - **Dice che cosa non va:** se il portachiavi non consegna la chiave delle tue chat, il messenger lo dice. Finora sosteneva che non ci fosse nessuno. Le tue chat restano intatte.
-
 
 ## [4.9.8] – 2026-12-25
 

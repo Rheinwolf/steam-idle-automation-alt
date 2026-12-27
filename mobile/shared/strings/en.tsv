@@ -204,6 +204,8 @@ ios_reset_design	Reset design to recommended
 ios_preview	Preview
 ios_done	Done
 d_store	Store page
+d_share	Share the store link
+notify_blocked_ios	iOS blocks the notifications of this app. Please allow them in Settings.
 d_old_pc	Your PC still runs version %1$s. Update it to see all details here.
 d_done_of	%1$d of %2$d finished
 d_of_n	of %1$s
@@ -330,7 +332,7 @@ w_text	How far your PC is and which games are running.
 w_choice	What to show
 w_covers	Show covers
 w_open_once	Open the app once to fill the widget.
-w_no_group	Home screen widgets stay empty on this phone: this copy of the app was signed without a shared folder. The Live Activity, Siri and Control Center work anyway.
+w_no_group	This copy of the app was signed without a drawer that the app and its widgets share, so a widget will probably stay empty. That is usual with Sideloadly and a free Apple ID. A copy installed with AltStore or SideStore should have the drawer, one from TestFlight always does. Live Activity, Siri and Control Center work anyway.
 w_group_ok	Widgets are ready: hold a free spot on your home screen and look for this app.
 in_part	Area
 in_on	On
@@ -684,6 +686,54 @@ tw_fixed_wait	waiting for Steam
 tw_unknown	Cannot be checked, Steam gives no number: %s
 tw_wait_hint	Steam reports late and in steps. That is why an alarm only comes after %s without a new minute.
 tw_check	Check now
+vo_title	Voice command
+vo_say	Say what the PC should do
+vo_examples	For example
+vo_ex_start	Start %1$s
+vo_ex_stop	Stop %1$s
+vo_ex_all	Stop everything
+vo_ex_part	Start playtime
+vo_ex_slots	12 games at once
+vo_ex_open	Show %1$s
+vo_ex_status	How much longer?
+vo_speak	Speak
+vo_again	Speak again
+vo_type	Or type it
+vo_heard	Heard
+vo_listening	I am listening …
+vo_slots	Games at once: %1$s
+vo_open	Show %1$s
+vo_unknown	I did not understand that.
+vo_else	Or did you mean
+vo_running	Is already running.
+vo_idle	Is not running right now.
+vo_excluded	This game is excluded. It will not start until you allow it again on the PC.
+vo_go	Do it
+vo_in	Runs in %1$s s
+vo_none	This phone has no speech recognition. You can type the command instead.
+vo_nothing	I heard nothing. Please try again.
+vo_denied	The app may not use the microphone or the speech recognition. You can allow both in the settings of the iPhone, or type the command.
+vo_button	Microphone button on the overview
+vo_ask	Before a command runs
+vo_ask_always	Always ask
+vo_ask_soon	Wait 3 seconds, then run
+vo_ask_unsure	Only ask when unsure
+vo_ask_hint	Unlocking achievements always asks, because it cannot be undone.
+vo_auto	Listen at once when the page opens
+vo_lang	Language you speak
+vo_lang_app	Like the app
+vo_local	Recognise on the phone if possible
+vo_local_hint	Then your voice stays on the phone. It may understand a little less, and the language has to be downloaded there.
+vo_privacy	The speech recognition of your phone does the listening. This app has no access to the microphone: it only gets the text and sends it to your PC.
+vo_privacy_ios	Apple's speech recognition turns your voice into text, on the iPhone or at Apple. This app keeps no recording and only sends the text to your PC.
+vo_mic	The app listens while you say a command for your PC. It keeps no recording.
+vo_speech	Your spoken command becomes text, so that your PC can understand it.
+in_voice	Voice command
+in_voice_text	Say or type what the PC should do, for example “Start Portal 2”. It asks before it runs.
+in_voice_say	Command
+in_voice_ask	What should the PC do?
+in_voice_no	I did not understand “%1$s”.
+say_voice	Command for %1$s
 pcset_title	All PC settings
 pcset_sub	Change the settings of the PC program from here
 pcset_search	Search settings
@@ -755,6 +805,49 @@ d_ladder_key	Steam Ladder does not accept the key.
 d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
 d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
 d_ladder_network	Steam Ladder cannot be reached right now.
+wg_title	Home screen widget
+wg_hint	Shows on your home screen what your PC is doing, without opening the app. You can also press and hold a free spot there, tap Widgets and look for SIA Remote.
+wg_add	Add a widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Everything at a glance
+wg_main	Main PC
+wg_button	Button to start and stop
+wg_button_ach	The widget only stops achievements. Starting them stays in the app, because it asks first there.
+wg_clear	Transparency
+wg_size	Text size
+wg_games	Number of games at most
+wg_order	Order of the games
+wg_order_soon	Nearly finished first
+wg_order_far	Least progress first
+wg_order_pc	As on the PC
+wg_value	Number beside each game
+wg_value_share	Percent
+wg_value_hours	Hours and goal
+wg_value_left	Hours left
+wg_fill	Covers fill with progress
+wg_name	Name of the PC
+wg_time	Time of the numbers
+wg_refresh	Button to refresh
+wg_now	Refresh now
+wg_tap	A tap opens
+wg_tap_page	The matching page
+wg_tap_home	The start page
+wg_every	Fetch new numbers
+wg_every_hint	Android may shift this a little to save battery. With instant notifications on, the widget is kept up to date by them as well.
+wg_never	Only by tapping
+wg_spare	Pause while the battery is low
+wg_off	PC not reachable
+wg_as_of	As of %1$s
+wg_loading	Loading …
+wi_closed	No access to the app's data. Tap to see why.
+wi_like_app	Like the app
+wi_spare	Pause in Low Power Mode
+wi_how	Hold a free spot on the home screen, tap Edit and then Add Widget, and look for SIA Remote. Later, hold the widget and choose Edit Widget: every widget has settings of its own.
+wi_buttons	The buttons work without opening the app. The widget only stops achievements; starting them stays in the app, because it asks first there.
+wi_every_hint	The widget asks your PC by itself, every 30 minutes unless you choose otherwise. iOS decides about the exact moment. While the app is open it hands its numbers on.
+wi_ready	Ready
+wi_unsure	May stay empty
 ch_title	Messenger
 ch_hint	Write from the PC to the phones and back, one to one or as a group. Nobody needs it. It is here anyway.
 ch_empty	Nobody to write to yet. Pair a phone and open the messenger there once.

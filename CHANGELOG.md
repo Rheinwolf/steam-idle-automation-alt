@@ -8,6 +8,38 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.5.1] – 2026-12-27
+
+### Added – Android and iPhone apps on the same footing
+- **Android, without opening the app:** the live progress can be limited to playtime, achievements or free packages, stops everything with one button and shows a countdown to the next game that finishes. Holding the app icon offers status, playtime, free packages and stop.
+- **Android, in the app:** start and stop a game right from the list, share its store page, filter its achievements and see when you unlocked them. New settings: how often the numbers refresh, a question before stopping, vibration, and a hidden preview in the app switcher (Android 13 and later).
+- **iPhone:** lists load on by themselves when you reach the end. If iOS blocks the camera or the notifications, the app now says so and leads to the right setting instead of showing a black picture or nothing.
+- **In step:** these settings now travel between Android and iPhone, including which hours the ranking counts. Colours and design stay separate on every device. What only one system allows stays there, for example updating itself on Android.
+
+## [5.5.0] – 2026-12-27
+
+### Added – iPhone: the widget catches up with Android
+- **Large version, remaining time and buttons:** the widget now also comes in large, and extra large on the iPad, with a list of the running games whose covers fill with colour. It shows the remaining time. One button asks again, another starts or stops, both without opening the app. Achievements can only be stopped there, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** hold it and choose “Edit Widget”. Which PC, which area or everything at a glance, light or dark, colour, text size, number and order of the games, how often it asks and much more.
+- **It asks the PC by itself:** every 30 minutes unless you choose otherwise, also through your Cloudflare mailbox. In Low Power Mode it pauses. If the PC cannot be reached, the last numbers stay with their time.
+- **An empty widget says why:** a tap leads to a new page in the app with the reason, instructions and a preview. The iPhone file now names the drawer that app and widgets share, so that AltStore and SideStore can set it up. With Sideloadly and a free Apple ID the widget will probably still stay empty.
+
+## [5.4.8] – 2026-12-27
+
+### Added – Tell your PC what to do: voice commands in the phone app
+- **Say it or type it:** a microphone button on the overview opens the page. “Start Portal 2”, “Stop everything” and “12 games at once” work, and the PC finds the game even if the name was only half understood.
+- **First shown, then run:** you see what was heard and what the PC would do, and only your tap runs it. If you like, it runs after 3 seconds or only asks when unsure. Unlocking achievements always needs its own tap.
+- **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 17 languages. The Android app gets no access to the microphone; the iPhone asks once.
+- **iPhone: also with Siri and Shortcuts:** “Command for GAMING-PC” asks for the sentence, repeats what it understood and then does it.
+
+## [5.4.7] – 2026-12-27
+
+### Added – Android: a widget for the home screen
+- **Your PC on the home screen:** the widget shows progress, remaining time and the running games with their covers, which fill with colour as they get closer to the goal. It adapts to its size, from a narrow strip to a whole list. A tap opens the matching page or the game, one button asks again, another starts or stops. The widget can only stop achievements, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** which PC, playtime, achievements, Free Packages or everything at a glance, light or dark, transparency, text size, number and order of the games and much more. Add it in the app settings or by holding a free spot on the home screen; from Android 12 on, hold the widget to change it.
+- **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
+- **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
+
 ## [5.3.8] – 2026-12-27
 
 ### Added – Ask Steam Ladder again with one tap, on the phone and on the PC
@@ -222,7 +254,6 @@ What concerns the desktop app and the phone app together stands here **once**, n
 ### Fixed – Messenger in the demo of the iPhone app
 - **The demo chats again:** The built-in demo of the iPhone app showed an empty messenger when the app could not store its key in the Keychain. The invented people need no key, so the demo now works without one.
 - **Says what is wrong:** If the Keychain does not hand out the key for your own chats, the messenger says so. Until now it claimed that there was nobody to write to. Your chats are not touched in that case.
-
 
 ## [4.9.8] – 2026-12-25
 

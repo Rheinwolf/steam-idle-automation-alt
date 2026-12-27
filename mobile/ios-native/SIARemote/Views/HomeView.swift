@@ -31,6 +31,13 @@ struct HomeView: View {
         .siaRehearsalScroll()
         .refreshable { await model.refresh(); await model.loadDetails() }
         .task(id: model.openId) { await model.followDetails() }
+        .toolbar {
+            if model.voiceOn && model.prefs.voiceButton && model.conn != .out {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink(value: Route.voice) { Image(systemName: "mic.fill") }.accessibilityLabel(t("vo_title"))
+                }
+            }
+        }
         .alert(t("ach_confirm_title"), isPresented: $askAchievements) {
             Button(t("ach_confirm_ok"), role: .destructive) { Task { await model.action("achievements_start", ["confirm": true]) } }
             Button(t("cancel"), role: .cancel) {}
@@ -109,15 +116,6 @@ struct HomeView: View {
             PingCard()
             if let b = st.boom { BoomDoor(boom: b) }
         }
-    }
-}
-
-func waitText(_ reason: String) -> String? {
-    switch reason {
-    case "": return nil
-    case "own_play": return t("d_wait_own"); case "other_device": return t("d_wait_device")
-    case "schedule": return t("d_wait_schedule"); case "steam": return t("d_wait_steam")
-    default: return t("state_standby")
     }
 }
 
