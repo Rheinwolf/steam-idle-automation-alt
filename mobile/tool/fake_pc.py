@@ -498,7 +498,9 @@ def main() -> None:
         bridge.silent, bridge.repairs = {1492610, 1455840}, False
     from types import SimpleNamespace
     from steam_idle import chat_options
+    from steam_idle import phones as phones_module
     from steam_idle.phones import Phones
+    phones_module.JOIN_PER_MINUTE = 1000    # tests and pictures pair side by side
     options = SimpleNamespace(remote_phones="", remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
                               remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True, remote_relay_log=False,
                               remote_control_settings=True,
