@@ -45,6 +45,9 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+        <!-- the button on the live progress, and the shortcuts of the app's icon; closed to other apps -->
+        <receiver android:name=".watch.StopAll" android:exported="false" />
+        <activity android:name=".watch.ShortcutActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true" />
         <service android:name=".watch.PlayTile" android:exported="true" android:icon="@drawable/ic_notification" android:label="Steam Idle" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />

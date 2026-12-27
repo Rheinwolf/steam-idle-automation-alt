@@ -200,7 +200,14 @@ class ChatSyncTest {
             assertEquals(name, Prefs(), Prefs().with(name, text))
         }
         assertEquals(setOf("log_lines", "log_source", "log_every", "log_replay", "log_speed"), Prefs(chatSyncMore = Prefs.topics - "log").kept())
-        val q = Prefs(road = "only", pingCount = 3, logSource = "app", termSpeed = 0, updateMode = "off", updateBack = "keep", roadMinutes = 60, nameMaker = true, netIpAsk = false, chatSyncMore = setOf("log"))
+        // the same names as in AppPrefs.swift: what the phones share has to arrive on both (v5.5.1)
+        for (name in listOf("island_on", "island_play", "island_ach", "island_free", "island_stop", "island_clock", "app_refresh", "app_confirm", "app_rank", "shade")) assertTrue(name, name in Prefs().shared())
+        // the topic that came with an update joins in where everything was shared, and only there
+        fun before(topics: Set<String>) = Prefs.of(JSONObject().put("chatSyncMore", org.json.JSONArray(topics)))
+        assertEquals(Prefs.topics, before(Prefs.topics - "island").chatSyncMore)
+        assertEquals(setOf("log"), before(setOf("log")).chatSyncMore)
+        assertEquals(Prefs.topics - "island", Prefs.of(Prefs(chatSyncMore = Prefs.topics - "island").json()).chatSyncMore)
+        val q = Prefs(liveUpdate = false, livePlaytime = false, liveAchievements = false, liveFree = true, liveButton = false, liveClock = false, refreshSeconds = 60, confirmStop = true, rankView = "known", chatShade = false, road = "only", pingCount = 3, logSource = "app", termSpeed = 0, updateMode = "off", updateBack = "keep", roadMinutes = 60, nameMaker = true, netIpAsk = false, chatSyncMore = setOf("log"))
         assertEquals(q, Prefs.of(q.json()))
         assertEquals(q.copy(chatSyncMore = Prefs.topics), Prefs().sharing(q))
         for ((name, text) in listOf("road_way" to "never", "log_lines" to "7", "log_speed" to "", "news_tests" to "yes", "island_on" to "1")) assertNull(Prefs().with(name, text))
