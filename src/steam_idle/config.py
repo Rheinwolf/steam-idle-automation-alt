@@ -1113,7 +1113,7 @@ class Settings:
     swap_only: bool = False
     swap_people: list[dict] = field(default_factory=list)
     swap_hidden: list[str] = field(default_factory=list)
-    # v5.4.3 playtime compared with friends (see friend_hours.py)
+    # v5.4.9 playtime compared with friends (see friend_hours.py)
     fc_by: str = "total"                   # places by: total | recent (last two weeks)
     fc_view: str = "friends"               # opens with: friends | together | games
     fc_open: bool = True                   # opening the page reads what is too old

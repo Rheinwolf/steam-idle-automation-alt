@@ -538,18 +538,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_hours` | 12 | Wymiana kart – Karty znajomych są aktualne przez tyle godzin (5.0.3) |
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (5.0.3) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (5.0.3) |
-| `fc_by` | `total` | Porównaj ze znajomymi – Miejsca liczą: `total` = wszystkie godziny / `recent` = ostatnie dwa tygodnie (5.4.3) |
-| `fc_view` | `friends` | Porównaj ze znajomymi – Pokaż najpierw: `friends` = Znajomi / `together` = Jeden znajomy / `games` = Gra po grze (5.4.3) |
-| `fc_open` | wł. | Porównaj ze znajomymi – Przy otwarciu strony wczytuj to, co jest za stare (5.4.3) |
-| `fc_free` | wł. | Porównaj ze znajomymi – Licz darmowe gry, w które grano (5.4.3) |
-| `fc_private` | wł. | Porównaj ze znajomymi – Pokazuj też znajomych bez widocznych godzin (5.4.3) |
-| `fc_played` | wył. | Porównaj ze znajomymi – Tylko gry, w które grały obie osoby (5.4.3) |
-| `fc_min_hours` | 0 | Porównaj ze znajomymi – Gry: dopiero od tylu godzin (0 = wszystkie) [0–10000] (5.4.3) |
-| `fc_skip_games` | – | Porównaj ze znajomymi – Pomijaj te gry (AppID) (5.4.3) |
-| `fc_most` | 0 | Porównaj ze znajomymi – Najwyżej tylu znajomych naraz (0 = wszyscy) [0–2000] (5.4.3) |
-| `fc_pause` | 1 | Porównaj ze znajomymi – Przerwa między pytaniami (sekundy) [0–60] (5.4.3) |
-| `fc_hours` | 24 | Porównaj ze znajomymi – Godziny znajomych są aktualne przez tyle godzin [1–720] (5.4.3) |
-| `fc_hidden` | [] | Porównaj ze znajomymi – Nigdy nie pytaj tej osoby (5.4.3) |
+| `fc_by` | `total` | Porównaj ze znajomymi – Miejsca liczą: `total` = wszystkie godziny / `recent` = ostatnie dwa tygodnie (5.4.9) |
+| `fc_view` | `friends` | Porównaj ze znajomymi – Pokaż najpierw: `friends` = Znajomi / `together` = Jeden znajomy / `games` = Gra po grze (5.4.9) |
+| `fc_open` | wł. | Porównaj ze znajomymi – Przy otwarciu strony wczytuj to, co jest za stare (5.4.9) |
+| `fc_free` | wł. | Porównaj ze znajomymi – Licz darmowe gry, w które grano (5.4.9) |
+| `fc_private` | wł. | Porównaj ze znajomymi – Pokazuj też znajomych bez widocznych godzin (5.4.9) |
+| `fc_played` | wył. | Porównaj ze znajomymi – Tylko gry, w które grały obie osoby (5.4.9) |
+| `fc_min_hours` | 0 | Porównaj ze znajomymi – Gry: dopiero od tylu godzin (0 = wszystkie) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Porównaj ze znajomymi – Pomijaj te gry (AppID) (5.4.9) |
+| `fc_most` | 0 | Porównaj ze znajomymi – Najwyżej tylu znajomych naraz (0 = wszyscy) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Porównaj ze znajomymi – Przerwa między pytaniami (sekundy) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Porównaj ze znajomymi – Godziny znajomych są aktualne przez tyle godzin [1–720] (5.4.9) |
+| `fc_hidden` | [] | Porównaj ze znajomymi – Nigdy nie pytaj tej osoby (5.4.9) |
 | `boom_timer_seconds` | 120 | Tryb samozniszczenia – Licznik bezpieczeństwa (sekundy, co najmniej 120) (5.0.4) |
 | `boom_kinds` | game, free, app, extra, family | Tryb samozniszczenia – Co się uruchamia (5.0.4) |
 | `boom_excluded` | off | Tryb samozniszczenia – Uruchamiaj też wykluczone gry (5.0.4) |

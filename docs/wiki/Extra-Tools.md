@@ -143,7 +143,7 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **Nothing estimated:** Steam counts from 1 January to 14 December on all your devices, the app only what it started on this PC. The page says so. If Steam gives no numbers, it tells you why, and a button opens the Replay on Steam's own page.
 - **Honest note:** Reading was tested with real public Replays. A private Replay needs your Steam sign-in or your Web API key; that has only been tested with a simulated Steam so far.
 
-## 👥 Compare with friends (5.4.3)
+## 👥 Compare with friends (5.4.9)
 Your playtime next to that of your Steam friends: all hours, the last two weeks and every game you have in common. The app only sees what Steam shows to everybody; closed profiles are listed as private. What it reads stays on this PC.
 
 - **Three views:** “Friends” lists everybody by hours, with your place and who is right ahead of and behind you. “One friend” puts you next to one person, game by game. “Game by game” shows your place among all friends who own the same game.

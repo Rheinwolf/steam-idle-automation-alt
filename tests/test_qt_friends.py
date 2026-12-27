@@ -1,4 +1,4 @@
-"""The comparison with friends in the window and in the settings (v5.4.3), without asking Steam."""
+"""The comparison with friends in the window and in the settings (v5.4.9), without asking Steam."""
 from __future__ import annotations
 
 import importlib.util

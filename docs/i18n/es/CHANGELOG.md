@@ -8,7 +8,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
-## [5.4.3] – 2026-12-27
+## [5.4.9] – 2026-12-27
 
 ### Nuevo – Compara tu tiempo de juego con el de tus amigos de Steam
 - Tu tiempo de juego junto al de tus amigos de Steam: todas las horas, las dos últimas semanas y cada juego en común. La aplicación solo ve lo que Steam muestra a todos; los perfiles cerrados aparecen como privados. Lo que lee se queda en este PC.

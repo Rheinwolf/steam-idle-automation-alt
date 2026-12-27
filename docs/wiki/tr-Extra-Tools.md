@@ -143,7 +143,7 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Tahmin yok:** Steam 1 Ocak – 14 Aralık arasını tüm cihazlarında sayar, uygulama yalnızca bu bilgisayarda başlattıklarını. Sayfada bu yazar. Steam sayı vermezse nedeni görünür ve bir düğme Replay’i Steam’in sayfasında açar.
 - **Dürüst not:** okuma, gerçek herkese açık Replay’lerle denendi. Gizli bir Replay için Steam oturumun veya Web API anahtarın gerekir; bu şimdilik yalnızca taklit bir Steam ile denendi.
 
-## 👥 Arkadaşlarla karşılaştır (5.4.3)
+## 👥 Arkadaşlarla karşılaştır (5.4.9)
 Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta ve ortak olan her oyun. Uygulama yalnızca Steam'in herkese gösterdiğini görür; kapalı profiller gizli olarak listelenir. Okuduğu her şey bu PC'de kalır.
 
 - **Üç görünüm:** “Arkadaşlar” herkesi saatlere göre sıralar; senin sıranı ve hemen önündekiyle arkandakini gösterir. “Bir arkadaş” seni tek bir kişiyle oyun oyun yan yana koyar. “Oyun oyun” aynı oyuna sahip tüm arkadaşların arasındaki sıranı gösterir.

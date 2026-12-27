@@ -538,18 +538,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `swap_hours` | 12 | Kaarten ruilen – Kaarten van vrienden gelden zoveel uur als actueel (5.0.3) |
 | `swap_people` | [] | Kaarten ruilen – Persoon toevoegen (5.0.3) |
 | `swap_hidden` | [] | Kaarten ruilen – Deze persoon nooit vragen (5.0.3) |
-| `fc_by` | `total` | Vergelijken met vrienden – De plaatsen tellen: `total` = alle uren / `recent` = de laatste twee weken (5.4.3) |
-| `fc_view` | `friends` | Vergelijken met vrienden – Eerst tonen: `friends` = Vrienden / `together` = Eén vriend / `games` = Spel voor spel (5.4.3) |
-| `fc_open` | aan | Vergelijken met vrienden – Bij het openen van de pagina lezen wat te oud is (5.4.3) |
-| `fc_free` | aan | Vergelijken met vrienden – Gespeelde gratis spellen meetellen (5.4.3) |
-| `fc_private` | aan | Vergelijken met vrienden – Ook vrienden zonder zichtbare uren tonen (5.4.3) |
-| `fc_played` | uit | Vergelijken met vrienden – Alleen spellen die beiden hebben gespeeld (5.4.3) |
-| `fc_min_hours` | 0 | Vergelijken met vrienden – Spellen: pas vanaf zoveel uren (0 = alle) [0–10000] (5.4.3) |
-| `fc_skip_games` | – | Vergelijken met vrienden – Deze spellen overslaan (AppID's) (5.4.3) |
-| `fc_most` | 0 | Vergelijken met vrienden – Hoogstens zoveel vrienden per keer (0 = alle) [0–2000] (5.4.3) |
-| `fc_pause` | 1 | Vergelijken met vrienden – Pauze tussen twee vragen (seconden) [0–60] (5.4.3) |
-| `fc_hours` | 24 | Vergelijken met vrienden – Uren van vrienden gelden zoveel uur als actueel [1–720] (5.4.3) |
-| `fc_hidden` | [] | Vergelijken met vrienden – Deze persoon nooit vragen (5.4.3) |
+| `fc_by` | `total` | Vergelijken met vrienden – De plaatsen tellen: `total` = alle uren / `recent` = de laatste twee weken (5.4.9) |
+| `fc_view` | `friends` | Vergelijken met vrienden – Eerst tonen: `friends` = Vrienden / `together` = Eén vriend / `games` = Spel voor spel (5.4.9) |
+| `fc_open` | aan | Vergelijken met vrienden – Bij het openen van de pagina lezen wat te oud is (5.4.9) |
+| `fc_free` | aan | Vergelijken met vrienden – Gespeelde gratis spellen meetellen (5.4.9) |
+| `fc_private` | aan | Vergelijken met vrienden – Ook vrienden zonder zichtbare uren tonen (5.4.9) |
+| `fc_played` | uit | Vergelijken met vrienden – Alleen spellen die beiden hebben gespeeld (5.4.9) |
+| `fc_min_hours` | 0 | Vergelijken met vrienden – Spellen: pas vanaf zoveel uren (0 = alle) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Vergelijken met vrienden – Deze spellen overslaan (AppID's) (5.4.9) |
+| `fc_most` | 0 | Vergelijken met vrienden – Hoogstens zoveel vrienden per keer (0 = alle) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Vergelijken met vrienden – Pauze tussen twee vragen (seconden) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Vergelijken met vrienden – Uren van vrienden gelden zoveel uur als actueel [1–720] (5.4.9) |
+| `fc_hidden` | [] | Vergelijken met vrienden – Deze persoon nooit vragen (5.4.9) |
 | `boom_timer_seconds` | 120 | Zelfvernietigingsmodus – Veiligheidstimer (seconden, minstens 120) (5.0.4) |
 | `boom_kinds` | game, free, app, extra, family | Zelfvernietigingsmodus – Wat start (5.0.4) |
 | `boom_excluded` | off | Zelfvernietigingsmodus – Ook uitgesloten games starten (5.0.4) |

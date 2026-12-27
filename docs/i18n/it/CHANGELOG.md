@@ -8,7 +8,7 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
-## [5.4.3] – 2026-12-27
+## [5.4.9] – 2026-12-27
 
 ### Novità – Confronta il tuo tempo di gioco con quello dei tuoi amici di Steam
 - Il tuo tempo di gioco accanto a quello dei tuoi amici di Steam: tutte le ore, le ultime due settimane e ogni gioco in comune. L'app vede solo ciò che Steam mostra a tutti; i profili chiusi compaiono come privati. Ciò che legge resta su questo PC.

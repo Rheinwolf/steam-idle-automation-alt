@@ -1,4 +1,4 @@
-"""Playtime compared with the own Steam friends (v5.4.3): the rules and what is read, no window.
+"""Playtime compared with the own Steam friends (v5.4.9): the rules and what is read, no window.
 
 Everything comes from Steam's official Web API with the key the app already has, and only what Steam shows to
 everybody: a closed profile is listed as private, never guessed at. Nothing is sent anywhere else. What was read

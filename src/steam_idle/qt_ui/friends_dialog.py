@@ -1,4 +1,4 @@
-"""Playtime compared with the own Steam friends (v5.4.3): everybody, one friend, or game by game."""
+"""Playtime compared with the own Steam friends (v5.4.9): everybody, one friend, or game by game."""
 from __future__ import annotations
 
 import contextlib

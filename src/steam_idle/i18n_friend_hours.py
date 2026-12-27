@@ -1,4 +1,4 @@
-"""Texts of the playtime comparison with friends (v5.4.3) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the playtime comparison with friends (v5.4.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of ``KEYS``.
 """

@@ -4,7 +4,7 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
-## [5.4.3] – 2026-12-27
+## [5.4.9] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 

@@ -538,18 +538,18 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `swap_hours` | 12 | Karten tauschen – Karten von Freunden gelten so viele Stunden als aktuell (5.0.3) |
 | `swap_people` | [] | Karten tauschen – Person hinzufügen (5.0.3) |
 | `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (5.0.3) |
-| `fc_by` | `total` | Mit Freunden vergleichen – Die Plätze zählen: `total` = alle Stunden / `recent` = die letzten zwei Wochen (5.4.3) |
-| `fc_view` | `friends` | Mit Freunden vergleichen – Zuerst zeigen: `friends` = Freunde / `together` = Ein Freund / `games` = Spiel für Spiel (5.4.3) |
-| `fc_open` | an | Mit Freunden vergleichen – Beim Öffnen der Seite einlesen, was zu alt ist (5.4.3) |
-| `fc_free` | an | Mit Freunden vergleichen – Gespielte Gratis-Spiele mitzählen (5.4.3) |
-| `fc_private` | an | Mit Freunden vergleichen – Auch Freunde ohne sichtbare Stunden zeigen (5.4.3) |
-| `fc_played` | aus | Mit Freunden vergleichen – Nur Spiele, die beide gespielt haben (5.4.3) |
-| `fc_min_hours` | 0 | Mit Freunden vergleichen – Spiele: erst ab so vielen Stunden (0 = alle) [0–10000] (5.4.3) |
-| `fc_skip_games` | – | Mit Freunden vergleichen – Diese Spiele auslassen (AppIDs) (5.4.3) |
-| `fc_most` | 0 | Mit Freunden vergleichen – Höchstens so viele Freunde auf einmal (0 = alle) [0–2000] (5.4.3) |
-| `fc_pause` | 1 | Mit Freunden vergleichen – Pause zwischen zwei Fragen (Sekunden) [0–60] (5.4.3) |
-| `fc_hours` | 24 | Mit Freunden vergleichen – Stunden von Freunden gelten so viele Stunden als aktuell [1–720] (5.4.3) |
-| `fc_hidden` | [] | Mit Freunden vergleichen – Diese Person nie fragen (5.4.3) |
+| `fc_by` | `total` | Mit Freunden vergleichen – Die Plätze zählen: `total` = alle Stunden / `recent` = die letzten zwei Wochen (5.4.9) |
+| `fc_view` | `friends` | Mit Freunden vergleichen – Zuerst zeigen: `friends` = Freunde / `together` = Ein Freund / `games` = Spiel für Spiel (5.4.9) |
+| `fc_open` | an | Mit Freunden vergleichen – Beim Öffnen der Seite einlesen, was zu alt ist (5.4.9) |
+| `fc_free` | an | Mit Freunden vergleichen – Gespielte Gratis-Spiele mitzählen (5.4.9) |
+| `fc_private` | an | Mit Freunden vergleichen – Auch Freunde ohne sichtbare Stunden zeigen (5.4.9) |
+| `fc_played` | aus | Mit Freunden vergleichen – Nur Spiele, die beide gespielt haben (5.4.9) |
+| `fc_min_hours` | 0 | Mit Freunden vergleichen – Spiele: erst ab so vielen Stunden (0 = alle) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Mit Freunden vergleichen – Diese Spiele auslassen (AppIDs) (5.4.9) |
+| `fc_most` | 0 | Mit Freunden vergleichen – Höchstens so viele Freunde auf einmal (0 = alle) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Mit Freunden vergleichen – Pause zwischen zwei Fragen (Sekunden) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Mit Freunden vergleichen – Stunden von Freunden gelten so viele Stunden als aktuell [1–720] (5.4.9) |
+| `fc_hidden` | [] | Mit Freunden vergleichen – Diese Person nie fragen (5.4.9) |
 | `boom_timer_seconds` | 120 | Selbstzerstörungsmodus – Sicherheits-Timer (Sekunden, mindestens 120) (5.0.4) |
 | `boom_kinds` | game, free, app, extra, family | Selbstzerstörungsmodus – Was startet (5.0.4) |
 | `boom_excluded` | off | Selbstzerstörungsmodus – Auch ausgeschlossene Spiele starten (5.0.4) |

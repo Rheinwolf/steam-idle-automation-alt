@@ -538,18 +538,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (5.0.3) |
 | `swap_people` | [] | Swap cards – Add person (5.0.3) |
 | `swap_hidden` | [] | Swap cards – Never ask this person (5.0.3) |
-| `fc_by` | `total` | Compare with friends – The places count: `total` = all hours / `recent` = the last two weeks (5.4.3) |
-| `fc_view` | `friends` | Compare with friends – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (5.4.3) |
-| `fc_open` | on | Compare with friends – Read what is too old when the page opens (5.4.3) |
-| `fc_free` | on | Compare with friends – Count free games that were played (5.4.3) |
-| `fc_private` | on | Compare with friends – Also list friends without visible hours (5.4.3) |
-| `fc_played` | off | Compare with friends – Only games both have played (5.4.3) |
-| `fc_min_hours` | 0 | Compare with friends – Games: only from so many hours (0 = all) [0–10000] (5.4.3) |
-| `fc_skip_games` | – | Compare with friends – Skip these games (AppIDs) (5.4.3) |
-| `fc_most` | 0 | Compare with friends – At most this many friends in one go (0 = all) [0–2000] (5.4.3) |
-| `fc_pause` | 1 | Compare with friends – Pause between two questions (seconds) [0–60] (5.4.3) |
-| `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (5.4.3) |
-| `fc_hidden` | [] | Compare with friends – Never ask this person (5.4.3) |
+| `fc_by` | `total` | Compare with friends – The places count: `total` = all hours / `recent` = the last two weeks (5.4.9) |
+| `fc_view` | `friends` | Compare with friends – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (5.4.9) |
+| `fc_open` | on | Compare with friends – Read what is too old when the page opens (5.4.9) |
+| `fc_free` | on | Compare with friends – Count free games that were played (5.4.9) |
+| `fc_private` | on | Compare with friends – Also list friends without visible hours (5.4.9) |
+| `fc_played` | off | Compare with friends – Only games both have played (5.4.9) |
+| `fc_min_hours` | 0 | Compare with friends – Games: only from so many hours (0 = all) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Compare with friends – Skip these games (AppIDs) (5.4.9) |
+| `fc_most` | 0 | Compare with friends – At most this many friends in one go (0 = all) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Compare with friends – Pause between two questions (seconds) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (5.4.9) |
+| `fc_hidden` | [] | Compare with friends – Never ask this person (5.4.9) |
 | `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (5.0.4) |
 | `boom_kinds` | game, free, app, extra, family | Self-destruct mode – What starts (5.0.4) |
 | `boom_excluded` | off | Self-destruct mode – Also start excluded games (5.0.4) |

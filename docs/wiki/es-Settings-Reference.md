@@ -538,18 +538,18 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `swap_hours` | 12 | Cambiar cromos – Los cromos de amigos valen como actuales tantas horas (5.0.3) |
 | `swap_people` | [] | Cambiar cromos – Añadir persona (5.0.3) |
 | `swap_hidden` | [] | Cambiar cromos – No preguntar nunca a esta persona (5.0.3) |
-| `fc_by` | `total` | Comparar con amigos – Los puestos cuentan: `total` = todas las horas / `recent` = las dos últimas semanas (5.4.3) |
-| `fc_view` | `friends` | Comparar con amigos – Mostrar primero: `friends` = Amigos / `together` = Un amigo / `games` = Juego por juego (5.4.3) |
-| `fc_open` | sí | Comparar con amigos – Leer lo que esté anticuado al abrir la página (5.4.3) |
-| `fc_free` | sí | Comparar con amigos – Contar los juegos gratuitos jugados (5.4.3) |
-| `fc_private` | sí | Comparar con amigos – Mostrar también amigos sin horas visibles (5.4.3) |
-| `fc_played` | no | Comparar con amigos – Solo juegos que ambos han jugado (5.4.3) |
-| `fc_min_hours` | 0 | Comparar con amigos – Juegos: solo a partir de estas horas (0 = todos) [0–10000] (5.4.3) |
-| `fc_skip_games` | – | Comparar con amigos – Omitir estos juegos (AppID) (5.4.3) |
-| `fc_most` | 0 | Comparar con amigos – Como máximo estos amigos de una vez (0 = todos) [0–2000] (5.4.3) |
-| `fc_pause` | 1 | Comparar con amigos – Pausa entre dos preguntas (segundos) [0–60] (5.4.3) |
-| `fc_hours` | 24 | Comparar con amigos – Las horas de los amigos valen como actuales durante estas horas [1–720] (5.4.3) |
-| `fc_hidden` | [] | Comparar con amigos – No preguntar nunca a esta persona (5.4.3) |
+| `fc_by` | `total` | Comparar con amigos – Los puestos cuentan: `total` = todas las horas / `recent` = las dos últimas semanas (5.4.9) |
+| `fc_view` | `friends` | Comparar con amigos – Mostrar primero: `friends` = Amigos / `together` = Un amigo / `games` = Juego por juego (5.4.9) |
+| `fc_open` | sí | Comparar con amigos – Leer lo que esté anticuado al abrir la página (5.4.9) |
+| `fc_free` | sí | Comparar con amigos – Contar los juegos gratuitos jugados (5.4.9) |
+| `fc_private` | sí | Comparar con amigos – Mostrar también amigos sin horas visibles (5.4.9) |
+| `fc_played` | no | Comparar con amigos – Solo juegos que ambos han jugado (5.4.9) |
+| `fc_min_hours` | 0 | Comparar con amigos – Juegos: solo a partir de estas horas (0 = todos) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Comparar con amigos – Omitir estos juegos (AppID) (5.4.9) |
+| `fc_most` | 0 | Comparar con amigos – Como máximo estos amigos de una vez (0 = todos) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Comparar con amigos – Pausa entre dos preguntas (segundos) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Comparar con amigos – Las horas de los amigos valen como actuales durante estas horas [1–720] (5.4.9) |
+| `fc_hidden` | [] | Comparar con amigos – No preguntar nunca a esta persona (5.4.9) |
 | `boom_timer_seconds` | 120 | Modo autodestrucción – Temporizador de seguridad (segundos, mínimo 120) (5.0.4) |
 | `boom_kinds` | game, free, app, extra, family | Modo autodestrucción – Qué se inicia (5.0.4) |
 | `boom_excluded` | off | Modo autodestrucción – Iniciar también los juegos excluidos (5.0.4) |

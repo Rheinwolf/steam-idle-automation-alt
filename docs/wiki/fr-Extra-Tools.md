@@ -143,7 +143,7 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Rien d’estimé :** Steam compte du 1er janvier au 14 décembre sur tous vos appareils, l’app seulement ce qu’elle a lancé sur ce PC. La page le précise. Si Steam ne donne aucun chiffre, elle dit pourquoi, et un bouton ouvre le Replay sur le site de Steam.
 - **En toute honnêteté :** la lecture a été testée avec de vrais Replays publics. Un Replay privé demande votre connexion Steam ou votre clé Web API ; cela n’a été testé qu’avec un Steam simulé.
 
-## 👥 Comparer avec les amis (5.4.3)
+## 👥 Comparer avec les amis (5.4.9)
 Votre temps de jeu à côté de celui de vos amis Steam : toutes les heures, les deux dernières semaines et chaque jeu en commun. L'application ne voit que ce que Steam montre à tout le monde ; les profils fermés sont indiqués comme privés. Ce qu'elle lit reste sur ce PC.
 
 - **Trois vues :** « Amis » classe tout le monde par heures, avec votre place et les personnes juste devant et derrière vous. « Un ami » vous compare à une personne, jeu par jeu. « Jeu par jeu » montre votre place parmi tous les amis qui possèdent le même jeu.

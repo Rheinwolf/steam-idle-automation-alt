@@ -1,4 +1,4 @@
-"""Playtime compared with friends (v5.4.3): the rules, what is asked and what is kept. Never asks Steam."""
+"""Playtime compared with friends (v5.4.9): the rules, what is asked and what is kept. Never asks Steam."""
 from __future__ import annotations
 
 import tempfile

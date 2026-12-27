@@ -3570,7 +3570,7 @@ from .i18n_giveaways import TEXTS as _GIVEAWAY_TEXTS  # noqa: E402
 for _lang, _texts in _GIVEAWAY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.4.3: playtime compared with friends, also in its own file (all 17 languages)
+# v5.4.9: playtime compared with friends, also in its own file (all 17 languages)
 from .i18n_friend_hours import TEXTS as _FRIEND_HOURS_TEXTS  # noqa: E402
 
 for _lang, _texts in _FRIEND_HOURS_TEXTS.items():
