@@ -10,6 +10,10 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.4.3] – 2026-12-27
+
+Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
+
 ## [5.4.2] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

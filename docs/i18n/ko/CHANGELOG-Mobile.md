@@ -10,6 +10,10 @@
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.4.3] – 2026-12-27
+
+개별 변경 사항 없음. 이 버전에서는 데스크톱 앱만 바뀝니다.
+
 ## [5.4.2] – 2026-12-27
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

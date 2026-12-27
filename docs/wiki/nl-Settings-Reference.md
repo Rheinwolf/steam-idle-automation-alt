@@ -71,6 +71,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rgb_skip` | [] | Apparaten die meedoen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom van de lijsten en van het hele venster in procent, menu met namen |
+| `qt_list_same` | `true` | Lijsten in elke modus even hoog (aanbevolen) (5.4.3) |
+| `qt_list_where` | `modes` | Welke lijsten de hoogte delen: `modes` = Speeltijd, prestaties, gratis pakketten / `all` = Alle pagina's met een grote lijst (5.4.3) |
+| `qt_list_rows` | `0` | Maximaal zichtbare rijen (0 = zoveel als passen), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Zoomstappen klikken vast op hele rijen (aanbevolen) (5.4.3) |
+| `qt_zoom_rows` | `1` | Rijen meer of minder per zoomstap (1 aanbevolen), 1–5 (5.4.3) |
 | `review_top` | 8 | Jaaroverzicht: Spellen op de takenlijst (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | aan | Jaaroverzicht: Sessies meetellen die alleen achievements ontgrendelen (Python, 4.4.1) |
 | `review_names` | aan | Jaaroverzicht: Namen van spellen tonen (ook in opgeslagen afbeeldingen) (Python, 4.4.1) |
