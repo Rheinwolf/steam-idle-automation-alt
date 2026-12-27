@@ -8,7 +8,7 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-- **Tests:** +36 (`tests`)
+- **Tests:** +35 (`tests`)
 
 ## [5.4.0] – 2026-12-27
 

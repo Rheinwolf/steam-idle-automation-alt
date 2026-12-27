@@ -8,7 +8,7 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-- **Tests:** +36 (`tests`)
+- **Tests:** +35 (`tests`)
 
 ## [5.4.0] – 2026-12-27
 

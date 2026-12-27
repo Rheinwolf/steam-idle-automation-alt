@@ -8,7 +8,7 @@ Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-- **Tests:** +36 (`tests`)
+- **Tests:** +35 (`tests`)
 
 ## [5.4.0] – 2026-12-27
 

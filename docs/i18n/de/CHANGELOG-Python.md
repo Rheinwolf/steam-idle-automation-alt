@@ -8,7 +8,7 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
-- **Tests:** +36 (`tests`)
+- **Tests:** +35 (`tests`)
 
 ## [5.4.0] – 2026-12-27
 

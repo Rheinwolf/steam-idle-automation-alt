@@ -8,7 +8,7 @@ Una versión que falta aquí no contiene cambios en este programa.
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
-- **Tests:** +36 (`tests`)
+- **Tests:** +35 (`tests`)
 
 ## [5.4.0] – 2026-12-27
 
