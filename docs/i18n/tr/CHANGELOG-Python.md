@@ -10,6 +10,15 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Tests:** +34 (`tests`)
 
+## [5.3.9] – 2026-12-27
+
+### Değişti – Sıralama avcısı: sıralar ve saatler tek listede, sayı kartları en üstte
+- **İki yerine tek liste:** sonraki sıralar ve saat hedefleri, saate göre dizilmiş tek bir listede. Her satır sırayı ve saati yan yana gösterir. 20.000 h gibi bir hedefte seni hangi sıraya götürdüğünü de görürsün (≈ = tahmini).
+- **Sağa kadar okumak daha kolay:** iki satırda bir renklidir ve farenin altındaki satır öne çıkar. *Ayarlar → Sıralama avcısı → Sıra ve hedef listesini dönüşümlü renklendir* satır, sütun, ikisi veya hiçbiri seçeneklerini sunar.
+- **Önce genel bakış:** oyun sayısı, toplam süre, hesap değeri ve başarım kartları artık sıralama avcısının üstünde. Bu kapatılabilir (*Sayı kartlarını sıralama avcısının üstünde göster*).
+- **Daha iyi tahmin:** hızlı veya yavaş bir yükseliş artık ilk 100'e yakın sıraları bozmaz ve her satır listenin üstünde yazan hızla hesaplar.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [5.3.8] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

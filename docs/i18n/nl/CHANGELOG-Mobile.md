@@ -10,6 +10,10 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.3.9] – 2026-12-27
+
+Geen eigen wijzigingen. Deze versie verandert alleen de desktop-app.
+
 ## [5.3.8] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

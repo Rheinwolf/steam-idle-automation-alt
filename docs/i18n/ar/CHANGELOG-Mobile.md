@@ -10,6 +10,10 @@
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.3.9] – 2026-12-27
+
+لا توجد تغييرات خاصة. هذا الإصدار يغيّر تطبيق سطح المكتب فقط.
+
 ## [5.3.8] – 2026-12-27
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).

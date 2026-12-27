@@ -167,22 +167,24 @@ class StatsPage(ScrollArea):
         root.addWidget(self.review_line)
 
         self.rank = RankCard(win, body, on_total=self._show_total)
+        numbers = QWidget(body)     # above the rank hunter with its long list, or below it (rank_cards_first)
+        grid = QGridLayout(numbers)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setSpacing(10)
+        self.numbers, self.root = numbers, root
+        root.addWidget(numbers)
         root.addWidget(self.rank)
         self.party_line = HyperlinkButton(body)         # the last goal that was reached, opens its picture
         self.party_line.clicked.connect(lambda: open_milestones(self.win))
         self.party_line.hide()
         root.addWidget(self.party_line, 0, Qt.AlignmentFlag.AlignLeft)
         win.live.milestones.connect(lambda _none: self._show_party())
-
-        grid = QGridLayout()
-        grid.setSpacing(10)
         self.cards: dict[str, NumberCard] = {}
         for r, keys in enumerate(stats_dashboard.CARD_ROWS):
             for c, key in enumerate(keys):
                 card = self.cards[key] = NumberCard(t(key), body)
                 grid.addWidget(card, r, c)
                 grid.setColumnStretch(c, 1)
-        root.addLayout(grid)
 
         root.addWidget(StrongBodyLabel(t("st_buckets"), body))
         self.chart = BucketChart(t, body)
@@ -243,6 +245,11 @@ class StatsPage(ScrollArea):
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
         self.rank.setVisible(self.win.settings.rank_card)
+        first, second = (self.numbers, self.rank) if self.win.settings.rank_cards_first else (self.rank, self.numbers)
+        if self.root.indexOf(first) > self.root.indexOf(second):
+            at = self.root.indexOf(second)
+            self.root.removeWidget(first)
+            self.root.insertWidget(at, first)
         line = reminder(self.win.t, self.win.settings)
         self.review_line.setText(line)
         self.review_line.setVisible(bool(line))

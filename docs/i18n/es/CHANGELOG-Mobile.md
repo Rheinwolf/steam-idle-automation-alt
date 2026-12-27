@@ -10,6 +10,10 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.3.9] – 2026-12-27
+
+Sin cambios propios. Esta versión solo cambia la aplicación de escritorio.
+
 ## [5.3.8] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
