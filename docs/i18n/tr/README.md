@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 5.3.8 | Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de | ✅ |
 | 5.3.9 | Sıralama avcısı: sıralar ve saatler tek listede, sayı kartları en üstte | ✅ |
 | 5.4.0 | Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz | ✅ |
+| 5.4.1 | Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin | ✅ |
 
 ## Topluluk
 
