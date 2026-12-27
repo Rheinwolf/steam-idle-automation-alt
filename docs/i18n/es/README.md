@@ -474,6 +474,7 @@ steam-idle serve playtime
 | 5.3.5 | Los mismos ajustes en todos los dispositivos, no solo en la mensajería | ✅ |
 | 5.3.6 | Los ajustes del programa en el móvil | ✅ |
 | 5.3.7 | App del móvil: la demo ya no se mezcla con tu PC de verdad | ✅ |
+| 5.3.8 | Volver a consultar Steam Ladder con un toque, en el móvil y en el PC | ✅ |
 
 ## Comunidad
 
