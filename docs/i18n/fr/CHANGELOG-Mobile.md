@@ -10,6 +10,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`)
 
+## [5.3.9] – 2026-12-27
+
+Aucun changement propre. Cette version ne modifie que l'application de bureau.
+
 ## [5.3.8] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
