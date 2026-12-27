@@ -504,7 +504,7 @@ private fun Same(m: AppModel, chat: ChatClient) {
 }
 
 private val TOPIC_NAMES = mapOf(
-    "note" to "ios_notify_kinds", "line" to "push_live", "island" to "live_update", "road" to "road_title", "log" to "term_title", "ping" to "ping_title", "net" to "net_group", "news" to "cl_title",
+    "note" to "notifications", "line" to "push_live", "island" to "live_update", "road" to "road_title", "log" to "term_title", "ping" to "ping_title", "net" to "net_group", "news" to "cl_title",
     "update" to "upd_title", "app" to "settings_title", "voice" to "vo_title",
 )
 

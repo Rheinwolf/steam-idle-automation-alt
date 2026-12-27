@@ -91,6 +91,11 @@ abstract class Pictures(private val name: String, private val page: Page, privat
             if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
+        if (name == "pcsettings-end" || page == Page.Same) { // on by itself; a PC with many phones needs a moment longer
+            for (n in 1..400) if (m.chat?.now?.sync?.on != true) { Thread.sleep(60); ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(80) }
+            assertTrue("the same settings on all devices are not on by themselves", m.chat?.now?.sync?.on == true)
+            repeat(12) { ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(80) }
+        }
         if (page in chats && page != Page.ChatSafe) assertTrue(m.chatOn && m.chatError.isEmpty())
         assertTrue("the made-up phones have not said hello", group.isNotEmpty())
         if (m.pcs.isNotEmpty() && name != "signedoff") assertNotNull(m.status)
