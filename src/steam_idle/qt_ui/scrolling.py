@@ -57,6 +57,8 @@ class GlideEngine(QObject):
         self._timer.timeout.connect(self._frame)
         self._settle = QTimer(self, singleShot=True, interval=SETTLE_MS)
         self._settle.timeout.connect(self._to_row)
+        if orient == Qt.Orientation.Vertical:
+            self._bar().valueChanged.connect(self._moved)
 
     def setSmoothMode(self, _mode) -> None:  # noqa: N802 (called by QFluentWidgets)
         """The way of moving comes from :meth:`configure`."""
@@ -127,6 +129,11 @@ class GlideEngine(QObject):
         base = self._target if self.moving else bar.value()
         if row and bar.minimum() < base < bar.maximum() and not self._per_item():
             self.glide_to(round(base / row) * row)
+
+    def _moved(self, value: int) -> None:
+        """Somebody else moved the list, e.g. by dragging the bar (v5.4.3): once it rests it goes to a whole row."""
+        if self.snap_px and not self.moving and value % self.snap_px and not self._per_item():
+            self._settle.start()
 
     # -- moving -------------------------------------------------------------------------------
     def glide_to(self, target: float) -> None:
