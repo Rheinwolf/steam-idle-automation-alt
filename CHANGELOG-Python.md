@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.4.2] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

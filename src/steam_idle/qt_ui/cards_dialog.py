@@ -60,7 +60,7 @@ def summary(t, st: Any) -> str:
 
 class CardsDialog(ToolDialog):
     def __init__(self, win) -> None:
-        super().__init__(win, "cards_title", "cards_hint", 1080, 740)
+        super().__init__(win, "cards_title", "cards_hint", 1200, 740)
         t = self.t
         self.st: Any = None
         self.locale_ = QLocale(t.language)
@@ -88,7 +88,7 @@ class CardsDialog(ToolDialog):
         area = ScrollArea(self)
         area.setWidgetResizable(True)
         area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        area.setFixedWidth(410)
+        area.setFixedWidth(430)
         inner = QWidget(area)
         lay = QVBoxLayout(inner)
         lay.setContentsMargins(0, 0, 14, 0)
@@ -132,7 +132,7 @@ class CardsDialog(ToolDialog):
         line, label = QHBoxLayout(), BodyLabel(text, self)
         label.setWordWrap(True)
         part.setAccessibleName(text)
-        part.setFixedWidth(210)
+        part.setFixedWidth(250 if isinstance(part, ComboBox) else 170)
         line.addWidget(label, 1)
         line.addWidget(part)
         lay.addLayout(line)
@@ -178,16 +178,16 @@ class CardsDialog(ToolDialog):
         lay.setSpacing(6)
         self.table = ListTable((
             Column(t("cards_col_name"), lambda g: g.name),
-            Column(t("cards_col_drops"), lambda g: str(g.drops), 100, key=lambda g: g.drops, right=True),
+            Column(t("cards_col_drops"), lambda g: str(g.drops), 130, key=lambda g: g.drops, right=True),
             Column(t("cards_col_hours"), lambda g: _num(t, f"{g.hours:.1f}"), 80, key=lambda g: g.hours, right=True),
-            Column("", lambda g: state_text(t, g, self.st) if self.st else "", 265,
+            Column("", lambda g: state_text(t, g, self.st) if self.st else "", 290,
                    color=lambda g: GREY if not self.st or g.appid not in self.st.running else AMBER)),
             lambda g: g.appid, t, self, search=False)
         self.came = ListTable((
-            Column(t("cards_col_when"), self._when, 140, key=lambda r: r["at"]),
+            Column(t("cards_col_when"), self._when, 155, key=lambda r: r["at"]),
             Column(t("cards_col_name"), lambda r: r["name"]),
-            Column(t("cards_col_card"), lambda r: r["card"] or "–", 200, color=lambda _r: GREEN),
-            Column(t("cards_col_drops"), lambda r: str(r["left"]), 100, key=lambda r: r["left"], right=True)),
+            Column(t("cards_col_card"), lambda r: r["card"] or "–", 180, color=lambda _r: GREEN),
+            Column(t("cards_col_drops"), lambda r: str(r["left"]), 130, key=lambda r: r["left"], right=True)),
             lambda r: (r["at"], r["appid"], r["left"], r["card"]), t, self, search=False)
         self.came_title = BodyLabel(t("cards_came"), self)
         for table in (self.table, self.came):
