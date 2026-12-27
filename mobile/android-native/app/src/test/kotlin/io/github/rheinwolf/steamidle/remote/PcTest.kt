@@ -389,7 +389,7 @@ class PcTest {
 
     @Test fun messageRingsWhileTheAppIsClosed() = runBlocking {
         val phone = joined("SIA_FAKE_PC_TLS")
-        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full")) }
+        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full", chatSyncWhat = Prefs.chatShared - "note")) } // the PC shares its own from the start (v5.5.2)
         val got = Collections.synchronizedList(ArrayList<Letter>())
         val line = Line(store, News(store, ring = { _, letter -> got += letter }) { _, _, _, _ -> }, phone.pc.id)
         val job = launch(Dispatchers.IO) { line.run() }
