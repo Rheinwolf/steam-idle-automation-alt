@@ -64,6 +64,14 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
   - target from the settings
 - **Also run games from the exclusion list:** Careful: that list holds online games with cheat protection, such as Counter-Strike 2. They stay out unless you want it otherwise.
 
+## Free and paid games idle one after the other, and you choose the first list (5.4.1)
+
+- **Two tables, one above the other:** under “What runs” there is now “Free games first, then paid games” and “Paid games first, then free games”. Each kind has a table of its own, they are never mixed. The lower one starts only when the upper one is through. The order you chose, for example closest to the target first, counts inside each table.
+- **Only one kind:** “Free games only” is new, next to “Paid games only”.
+- **Play every game for a few minutes:** no game stays “never played”. Each one runs until it has 5 minutes, then the next one starts. You set the minutes yourself (1 to 600) under Settings → Playtime, and it works for free or paid games alone or one kind after the other.
+- **The list you want right away:** Settings → General → “First list of a view” decides which tab is selected when you switch to Playtime, Achievements or Free Packages. It starts with “All”, pick “Open” and you never click over again. Each view can differ, and the phone app follows.
+- **Your own rules:** choose where games without a price and games borrowed from the family belong, and whether the lower table may use places the upper one leaves empty. The line between the tables can be dragged.
+
 ## What do I play today? (5.1.8)
 
 The die picks something from your own library, so that you can play for once instead of only idling. You decide what may come up.
@@ -79,6 +87,13 @@ The die picks something from your own library, so that you can play for once ins
 - **A log that outlives the crash:** Every line goes straight to the disk: each game that starts, plus memory, processor and handles every second. After a crash the app shows how long your PC survived, how many games were running and which one was the last.
 - **The safety net:** Before the start the app copies settings, lists and databases. “Stop everything” always works, also from the phone. The mode never starts or carries on by itself after a crash, a restart or an update, and it unlocks no achievements.
 - This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start. Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
+
+### Self-destruct mode: installed games for real, and no phone may start it (5.4.0)
+
+- **Now also for real:** under “Kind of self-destruct” you choose what starts: “The whole library idles” (as before), “All installed games for real” or “Both: installed ones for real, the rest idles”. Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
+- **No phone may start it, not even an admin phone:** that is how it comes. Instead of the red warning the phone shows a green page: “Phew, lucky you! You cannot start this mode from afar. Your PC lives on.” Only the PC can allow it, with “Phones may start this mode”. Stopping always works.
+- **If you allow it, both warn:** the red warning on the phone stays as it was. The PC shows it too, with the name of the phone, the timer and a “Defuse” button.
+- "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself.
 
 ## You start a 33rd game yourself (4.4.2)
 

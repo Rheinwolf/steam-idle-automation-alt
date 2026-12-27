@@ -64,6 +64,14 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
   - cel z ustawień
 - **Uruchamiaj też gry z listy wykluczeń:** Uwaga: na tej liście są gry online z ochroną przed oszustwami, np. Counter-Strike 2. Pozostają wyłączone, chyba że zdecydujesz inaczej.
 
+## Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam (5.4.1)
+
+- **Dwie tabele jedna nad drugą:** w „Co działa” są teraz „Najpierw darmowe, potem płatne gry” i „Najpierw płatne, potem darmowe gry”. Każdy rodzaj ma własną tabelę i nigdy się nie mieszają. Dolna rusza dopiero, gdy górna się skończy. Wybrana kolejność, na przykład najpierw najbliżej celu, obowiązuje w każdej tabeli.
+- **Tylko jeden rodzaj:** „Tylko darmowe gry” to nowość, obok „Tylko płatne gry”.
+- **Każda gra przez kilka minut:** żadna gra nie zostaje „nigdy nieuruchomiona”. Każda działa, aż będzie mieć 5 minut, potem rusza następna. Minuty ustawiasz sam (od 1 do 600) w Ustawienia → Czas gry; działa też tylko dla darmowych lub płatnych gier albo jeden rodzaj po drugim.
+- **Od razu właściwa lista:** Ustawienia → Ogólne → „Pierwsza lista widoku” określa, która karta jest wybrana po przejściu do czasu gry, osiągnięć lub darmowych pakietów. Domyślnie „Wszystkie”, a z „Otwarte” nie trzeba już przełączać. Każdy widok może mieć własną, a aplikacja na telefon robi to samo.
+- **Własne zasady:** wybierz, gdzie trafiają gry bez ceny i pożyczone od rodziny oraz czy dolna tabela może używać miejsc wolnych w górnej. Linię między tabelami można przesuwać.
+
 ## W co dziś zagram? (5.1.8)
 
 Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast tylko nabijać godziny. Ty decydujesz, co może wypaść.
@@ -79,6 +87,13 @@ Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast ty
 - **Dziennik, który przeżyje awarię:** każdy wiersz trafia od razu na dysk: każda uruchomiona gra, a co sekundę pamięć, procesor i uchwyty. Po awarii aplikacja pokazuje, jak długo wytrzymał komputer, ile gier działało i która była ostatnia.
 - **Siatka bezpieczeństwa:** przed startem aplikacja kopiuje ustawienia, listy i bazy danych. „Zatrzymaj wszystko” działa zawsze, także z telefonu. Po awarii, restarcie lub aktualizacji tryb nigdy nie rusza ani nie wznawia się sam i nie odblokowuje osiągnięć.
 - To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz. Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
+
+### Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi (5.4.0)
+
+- **Teraz także naprawdę:** w „Rodzaj samozniszczenia” wybierasz, co się uruchamia: „Cała biblioteka w idle” (jak dotąd), „Wszystkie zainstalowane gry, naprawdę” albo „Oba: zainstalowane naprawdę, reszta w idle”. Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
+- **Żaden telefon nie może go uruchomić, nawet telefon administratora:** tak jest domyślnie. Zamiast czerwonego ostrzeżenia telefon pokazuje zieloną stronę: „Uff, masz szczęście! Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.” Zezwolić może tylko komputer, opcją „Telefony mogą uruchamiać ten tryb”. Zatrzymanie działa zawsze.
+- **Jeśli zezwolisz, ostrzegają oba:** czerwone ostrzeżenie na telefonie zostaje bez zmian. Komputer też je pokazuje, z nazwą telefonu, licznikiem i przyciskiem „Rozbrój”.
+- „Naprawdę” oznacza: Steam uruchamia grę, jakbyś kliknął Graj. Programy, narzędzia, gry wymagające aktualizacji i wszystko, co wykluczają zabezpieczenia, nie biorą udziału. Gry z innym launcherem być może trzeba zamknąć samemu.
 
 ## Sam uruchamiasz 33. grę (4.4.2)
 

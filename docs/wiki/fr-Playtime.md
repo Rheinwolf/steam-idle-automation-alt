@@ -64,6 +64,14 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
   - objectif des paramètres
 - **Lancer aussi les jeux de la liste d'exclusion :** Attention : cette liste contient des jeux en ligne avec anti-triche, comme Counter-Strike 2. Ils restent dehors sauf si vous en décidez autrement.
 
+## Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste (5.4.1)
+
+- **Deux tableaux superposés :** sous « Ce qui tourne », il y a maintenant « D'abord les jeux gratuits, puis les payants » et « D'abord les jeux payants, puis les gratuits ». Chaque type a son propre tableau, ils ne sont jamais mélangés. Celui du bas ne démarre que lorsque celui du haut est terminé. L'ordre choisi, par exemple le plus proche de l'objectif d'abord, vaut dans chaque tableau.
+- **Un seul type :** « Jeux gratuits uniquement » est nouveau, à côté de « Jeux payants uniquement ».
+- **Lancer chaque jeu quelques minutes:** aucun jeu ne reste « jamais joué ». Chacun tourne jusqu'à avoir 5 minutes, puis vient le suivant. Vous réglez les minutes (1 à 600) sous Paramètres → Temps de jeu, et cela marche aussi pour les jeux gratuits ou payants seuls, ou un type après l'autre.
+- **Tout de suite la bonne liste :** Paramètres → Général → « Première liste d'une vue » décide quel onglet est sélectionné quand vous passez au temps de jeu, aux succès ou aux packs gratuits. Au départ c'est « Tout », avec « En attente » vous n'avez plus à changer. Chaque vue peut différer, et l'application mobile suit.
+- **Vos propres règles :** choisissez où vont les jeux sans prix et ceux empruntés à la famille, et si le tableau du bas peut utiliser les places laissées libres par celui du haut. La ligne entre les tableaux se déplace.
+
 ## À quoi je joue aujourd'hui ? (5.1.8)
 
 Le dé choisit un jeu dans votre bibliothèque, pour jouer enfin au lieu de seulement laisser tourner. Vous décidez de ce qui peut sortir.
@@ -79,6 +87,13 @@ Le dé choisit un jeu dans votre bibliothèque, pour jouer enfin au lieu de seul
 - **Un journal qui survit au plantage :** chaque ligne est écrite aussitôt sur le disque : chaque jeu lancé, et chaque seconde la mémoire, le processeur et les handles. Après un plantage, l’appli montre combien de temps le PC a tenu, combien de jeux tournaient et lequel était le dernier.
 - **Le filet de sécurité :** avant le départ, l’appli copie les réglages, les listes et les bases de données. « Tout arrêter » marche toujours, aussi depuis le téléphone. Le mode ne démarre et ne reprend jamais seul après un plantage, un redémarrage ou une mise à jour, et il ne débloque aucun succès.
 - Ceci n'est pas une simulation. Votre temps de jeu sera peut-être enregistré, mais le PC peut se figer ou planter avec un écran bleu. Enregistrez tout et fermez tous les autres programmes AVANT de démarrer. On sait que Steam compte 32 jeux à la fois. Rien ne prouve qu'il en compte plus. Les jeux exclus, empruntés ou encore remboursables restent à l'écart.
+
+### Mode autodestruction : les jeux installés pour de vrai, et aucun téléphone ne peut le lancer (5.4.0)
+
+- **Désormais aussi pour de vrai :** sous « Type d'autodestruction », vous choisissez ce qui démarre : « Toute la bibliothèque en idle » (comme avant), « Tous les jeux installés, pour de vrai » ou « Les deux : installés pour de vrai, le reste en idle ». Les vrais jeux s'ouvrent avec fenêtres, graphismes et son. L'arrêt les ferme, de force s'il le faut : la progression non enregistrée est perdue.
+- **Aucun téléphone ne peut le lancer, pas même un téléphone admin :** c'est le réglage d'origine. Au lieu de l'avertissement rouge, le téléphone affiche une page verte : « Ouf, quelle chance ! Vous ne pouvez pas lancer ce mode à distance. Votre PC reste en vie. » Seul le PC peut l'autoriser, avec « Les téléphones peuvent lancer ce mode ». L'arrêt marche toujours.
+- **Si vous l'autorisez, les deux avertissent :** l'avertissement rouge du téléphone reste tel quel. Le PC l'affiche aussi, avec le nom du téléphone, le minuteur et un bouton « Désamorcer ».
+- « Pour de vrai » : Steam lance le jeu comme si vous aviez cliqué sur Jouer. Les logiciels, les outils, les jeux à mettre à jour et tout ce que les protections écartent restent dehors. Les jeux passant par un autre lanceur devront peut-être être fermés à la main.
 
 ## Tu lances toi-même un 33e jeu (4.4.2)
 

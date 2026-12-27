@@ -211,9 +211,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `slot_share_total` | 32 | Miejsca dla obu trybów razem (1–32) |
 | `slot_share_pick` | `most_left` | Która gra zwalnia miejsce: `most_left` = Najdalej od celu / `least_left` = Najbliżej celu / `newest` = Uruchomiona ostatnio / `longest_run` = Działa najdłużej |
 | `slot_share_same_game` | wł. | Jeśli czekająca gra sama właśnie działa, używa własnego miejsca |
-| `playlist_active` | `""` | Co działa (4.5.1): `""` = Cała biblioteka / `@paid` = Tylko płatne gry / `id` = Playlisty |
+| `playlist_active` | `""` | Co działa (4.5.1): `""` = Cała biblioteka / `@paid` = Tylko płatne gry / `@free` = Tylko darmowe gry / `@free_first` = Najpierw darmowe, potem płatne gry / `@paid_first` = Najpierw płatne, potem darmowe gry / `@touch` = Każda gra przez kilka minut (5.4.1) / `id` = Playlisty |
 | `playlists` | `[]` | Playlisty: `name`, `games` (≤ 32), `goal` = `endless` (aż zatrzymasz) / `total` (aż każda gra będzie mieć X h) / `each` (X h na grę, potem koniec) / `app` (cel z ustawień), `hours`, `parallel` (Gry jednocześnie (0 = automatycznie)), `order` = `list` (jak na tej liście) / `app` (jak wybrano nad biblioteką), `excluded` (Uruchamiaj też gry z listy wykluczeń) |
 | `playlist_paid` | `goal: app` | Tylko płatne gry: `goal`, `hours`, `parallel`, `unsold` (Także gry, których Steam już nie sprzedaje (cena nieznana)) |
+| `playlist_split` | `goal: app` | Najpierw darmowe, potem płatne gry / Najpierw płatne, potem darmowe gry / Tylko darmowe gry: `goal`, `hours`, `parallel`, `fill` (Dolna tabela może używać miejsc wolnych w górnej), `unknown` (Gry bez ceny), `family` (Gry pożyczone od rodziny) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Każda gra przez kilka minut: Minuty na grę, 1–600 (5.4.1) |
+| `touch_games` | `all` | Które gry: `all` = Wszystkie gry razem / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Dodatkowe minuty, 0–30. Steam liczy pełne minuty i z lekkim opóźnieniem. Mały zapas daje pewność osiągnięcia celu. (5.4.1) |
+| `touch_parallel` | `0` | Każda gra przez kilka minut: Gry jednocześnie (0 = automatycznie), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | Pierwsza lista widoku: `all` = Wszystkie / `open` = Otwarte / `done` = Gotowe / `skipped` = Pominięte (5.4.1) |
+| `list_start_when` | `switch` | Kiedy ją wybrać: `switch` = Przy każdym przełączeniu widoku / `start` = Tylko przy starcie programu, potem każdy widok pamięta swoją listę (5.4.1) |
+| `list_start_playtime` | `""` | Pierwsza lista widoku – Czas gry: `""` = Jak dla wszystkich widoków (5.4.1) |
+| `list_start_achievements` | `""` | Pierwsza lista widoku – Osiągnięcia: `""` = Jak dla wszystkich widoków / `checked` = Sprawdzone (5.4.1) |
+| `list_start_free` | `""` | Pierwsza lista widoku – Darmowe pakiety: `""` = Jak dla wszystkich widoków (5.4.1) |
 | `slot_share_resume` | `first` | Wstrzymane gry są wznawiane: `first` = jako pierwsze, przed wszystkimi innymi / `queue` = w zwykłej kolejności |
 | `slot_share_batch` | 1 | Zwolnij miejsce, gdy czeka tyle gier |
 | `slot_share_wait_minutes` | 60 | … lub po tylu minutach czekania (0 = nigdy) |
@@ -405,6 +415,12 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | karty kolekcjonerskie |
 | `cards_order` | fewest_drops | Kolejność: `fewest_drops` najpierw najmniej kart do zdobycia, `most_drops` najpierw najwięcej kart do zdobycia, `least_played` najpierw najkrócej grane, `most_played` najpierw najdłużej grane, `name` według nazwy, `appid` według AppID, `random` losowo (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Rozgrzewka: najpierw uruchom razem gry poniżej tylu godzin (0 = wyłączone) / Gry jednocześnie podczas rozgrzewki (4.0.4) |
+| `cards_mode` | `sweep` | Karty kolekcjonerskie – Sposób: `sweep` = Za jednym zamachem (zalecane) / `all` = Wszystkie naraz / `own` = Własne ustawienia (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Karty kolekcjonerskie – Godziny potrzebne przed kartami (5.4.2) |
+| `cards_quick_minutes` | 5 | Karty kolekcjonerskie – Sprawdzaj nowe karty co (minuty) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Karty kolekcjonerskie – Godziny bez karty, po których inne mają pierwszeństwo (5.4.2) |
+| `cards_hold_others` | wł. | Karty kolekcjonerskie – Wstrzymaj w tym czasie Czas gry i Osiągnięcia (5.4.2) |
+| `cards_tell` | `card` | Karty kolekcjonerskie – Wiadomość na telefon: `card` = przy każdej karcie / `game` = przy każdej ukończonej grze / `end` = dopiero na koniec / `off` = nigdy (5.4.2) |
 | `market_sell_enabled` | off | Zezwól na sprzedaż (zawsze z podglądem i pytaniem) (4.0.4) |
 | `market_strategy` | lowest | Reguła ceny: `lowest` jak najtańsza oferta, `undercut` tuż poniżej najtańszej oferty, `median` mediana ostatnich sprzedaży, `higher` wyższa z oferty i mediany (4.0.4) |
 | `market_undercut` | 1 | Przebij w dół o (setne) (4.0.4) |
@@ -560,6 +576,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (5.0.3) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (5.0.3) |
 | `boom_timer_seconds` | 120 | Tryb samozniszczenia – Licznik bezpieczeństwa (sekundy, co najmniej 120) (5.0.4) |
+| `boom_what` | `idle` | Tryb samozniszczenia – Rodzaj samozniszczenia. „Naprawdę” oznacza: Steam uruchamia grę, jakbyś kliknął Graj. Programy, narzędzia, gry wymagające aktualizacji i wszystko, co wykluczają zabezpieczenia, nie biorą udziału. Gry z innym launcherem być może trzeba zamknąć samemu. `idle` = Cała biblioteka w idle / `real` = Wszystkie zainstalowane gry, naprawdę / `both` = Oba: zainstalowane naprawdę, reszta w idle (5.4.0) |
+| `boom_phone` | off | Tryb samozniszczenia – Telefony mogą uruchamiać ten tryb. Wyłączone (zalecane): żaden telefon go nie uruchomi, nawet telefon administratora. Zatrzymanie działa zawsze. Zmienisz to tylko tutaj, na komputerze. (5.4.0) |
+| `boom_real_pause` | 5.0 | Tryb samozniszczenia – Prawdziwe gry: przerwa między dwiema (sekundy) (5.4.0) |
+| `boom_real_max` | 0 | Tryb samozniszczenia – Prawdziwe gry: najwyżej (0 = wszystkie) (5.4.0) |
+| `boom_real_grace` | 10 | Tryb samozniszczenia – Prawdziwe gry: czas na samodzielne zamknięcie (sekundy) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Tryb samozniszczenia – Co się uruchamia (5.0.4) |
 | `boom_excluded` | off | Tryb samozniszczenia – Uruchamiaj też wykluczone gry (5.0.4) |
 | `boom_wave` | 10 | Tryb samozniszczenia – Gier na falę (5.0.4) |

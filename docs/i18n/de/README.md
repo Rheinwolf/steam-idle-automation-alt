@@ -480,6 +480,9 @@ steam-idle serve playtime
 | 5.3.7 | Handy-App: Die Demo mischt sich nicht mehr mit deinem echten PC | ✅ |
 | 5.3.8 | Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC | ✅ |
 | 5.3.9 | Ranglisten-Jäger: Plätze und Stunden in einer Liste, Zahlenkarten ganz oben | ✅ |
+| 5.4.0 | Selbstzerstörungsmodus: installierte Spiele in echt, und kein Handy darf ihn starten | ✅ |
+| 5.4.1 | Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste | ✅ |
+| 5.4.2 | Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist | ✅ |
 | 5.4.4 | Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy | ✅ |
 
 ## Community

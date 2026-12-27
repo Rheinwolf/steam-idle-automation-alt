@@ -211,9 +211,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `slot_share_total` | 32 | Plazas para ambos modos juntos (1–32) |
 | `slot_share_pick` | `most_left` | Qué juego deja sitio: `most_left` = El más alejado de su objetivo / `least_left` = El más cercano a su objetivo / `newest` = El último iniciado / `longest_run` = El que lleva más tiempo en marcha |
 | `slot_share_same_game` | sí | Si el juego en espera ya está en marcha, usa su propia plaza |
-| `playlist_active` | `""` | Qué se ejecuta (4.5.1): `""` = Toda la biblioteca / `@paid` = Solo juegos de pago / `id` = Listas de juegos |
+| `playlist_active` | `""` | Qué se ejecuta (4.5.1): `""` = Toda la biblioteca / `@paid` = Solo juegos de pago / `@free` = Solo juegos gratuitos / `@free_first` = Primero los gratuitos, luego los de pago / `@paid_first` = Primero los de pago, luego los gratuitos / `@touch` = Jugar unos minutos a cada juego (5.4.1) / `id` = Listas de juegos |
 | `playlists` | `[]` | Listas de juegos: `name`, `games` (≤ 32), `goal` = `endless` (hasta que lo detengas) / `total` (hasta que cada juego tenga X h) / `each` (X h por juego y parar) / `app` (objetivo de los ajustes), `hours`, `parallel` (Juegos a la vez (0 = automático)), `order` = `list` (como en esta lista) / `app` (como se eligió sobre la biblioteca), `excluded` (Ejecutar también juegos de la lista de exclusión) |
 | `playlist_paid` | `goal: app` | Solo juegos de pago: `goal`, `hours`, `parallel`, `unsold` (También juegos que Steam ya no vende (precio desconocido)) |
+| `playlist_split` | `goal: app` | Primero los gratuitos, luego los de pago / Primero los de pago, luego los gratuitos / Solo juegos gratuitos: `goal`, `hours`, `parallel`, `fill` (La tabla de abajo puede usar los puestos que deje libres la de arriba), `unknown` (Juegos sin precio), `family` (Juegos prestados por la familia) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Jugar unos minutos a cada juego: Minutos por juego, 1–600 (5.4.1) |
+| `touch_games` | `all` | Qué juegos: `all` = Todos los juegos juntos / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Minutos extra, 0–30. Steam cuenta minutos enteros y con algo de retraso. Con una pequeña reserva se alcanza seguro el objetivo. (5.4.1) |
+| `touch_parallel` | `0` | Jugar unos minutos a cada juego: Juegos a la vez (0 = automático), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | Primera lista de una vista: `all` = Todos / `open` = Pendientes / `done` = Terminados / `skipped` = Omitidos (5.4.1) |
+| `list_start_when` | `switch` | Cuándo se selecciona: `switch` = Cada vez que cambies de vista / `start` = Solo al iniciar el programa; después cada vista recuerda su lista (5.4.1) |
+| `list_start_playtime` | `""` | Primera lista de una vista – Tiempo de juego: `""` = Como en todas las vistas (5.4.1) |
+| `list_start_achievements` | `""` | Primera lista de una vista – Logros: `""` = Como en todas las vistas / `checked` = Comprobados (5.4.1) |
+| `list_start_free` | `""` | Primera lista de una vista – Paquetes gratis: `""` = Como en todas las vistas (5.4.1) |
 | `slot_share_resume` | `first` | Los juegos en pausa continúan: `first` = primero, antes que los demás / `queue` = en el orden normal |
 | `slot_share_batch` | 1 | Dejar sitio cuando esperen tantos juegos |
 | `slot_share_wait_minutes` | 60 | … o tras tantos minutos de espera (0 = nunca) |
@@ -405,6 +415,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | cromos |
 | `cards_order` | fewest_drops | Orden: `fewest_drops` primero los de menos cromos pendientes, `most_drops` primero los de más cromos pendientes, `least_played` primero los menos jugados, `most_played` primero los más jugados, `name` por nombre, `appid` por AppID, `random` aleatorio (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Calentamiento: ejecutar primero juntos los juegos con menos de estas horas (0 = desactivado) / Juegos a la vez durante el calentamiento (4.0.4) |
+| `cards_mode` | `sweep` | Cromos – Cómo: `sweep` = De una pasada (recomendado) / `all` = Todos a la vez / `own` = Mis propios valores (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Cromos – Horas que un juego necesita antes (5.4.2) |
+| `cards_quick_minutes` | 5 | Cromos – Buscar cromos nuevos cada (minutos) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Cromos – Horas sin cromo hasta que pasen los demás (5.4.2) |
+| `cards_hold_others` | sí | Cromos – Pausar Tiempo de juego y Logros mientras tanto (5.4.2) |
+| `cards_tell` | `card` | Cromos – Aviso al móvil: `card` = con cada cromo / `game` = con cada juego terminado / `end` = solo al terminar todo / `off` = nunca (5.4.2) |
 | `market_sell_enabled` | off | Permitir vender (siempre con vista previa y pregunta) (4.0.4) |
 | `market_strategy` | lowest | Regla de precio: `lowest` igual que la oferta más barata, `undercut` justo por debajo de la oferta más barata, `median` mediana de las ventas recientes, `higher` el mayor entre oferta y mediana (4.0.4) |
 | `market_undercut` | 1 | Rebajar en (céntimos) (4.0.4) |
@@ -560,6 +576,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `swap_people` | [] | Cambiar cromos – Añadir persona (5.0.3) |
 | `swap_hidden` | [] | Cambiar cromos – No preguntar nunca a esta persona (5.0.3) |
 | `boom_timer_seconds` | 120 | Modo autodestrucción – Temporizador de seguridad (segundos, mínimo 120) (5.0.4) |
+| `boom_what` | `idle` | Modo autodestrucción – Tipo de autodestrucción. «De verdad» significa: Steam inicia el juego como si hubieras pulsado Jugar. Quedan fuera los programas, las herramientas, los juegos pendientes de actualizar y todo lo que excluyen las protecciones. Los juegos con otro lanzador quizá tengas que cerrarlos tú. `idle` = Toda la biblioteca en idle / `real` = Todos los juegos instalados, de verdad / `both` = Ambos: los instalados de verdad, el resto en idle (5.4.0) |
+| `boom_phone` | off | Modo autodestrucción – Los móviles pueden iniciar este modo. Desactivado (recomendado): ningún móvil puede iniciarlo, ni siquiera uno de administrador. Parar siempre funciona. Solo se cambia aquí, en el PC. (5.4.0) |
+| `boom_real_pause` | 5.0 | Modo autodestrucción – Juegos reales: pausa entre dos (segundos) (5.4.0) |
+| `boom_real_max` | 0 | Modo autodestrucción – Juegos reales: como máximo (0 = todos) (5.4.0) |
+| `boom_real_grace` | 10 | Modo autodestrucción – Juegos reales: tiempo para cerrarse solos (segundos) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Modo autodestrucción – Qué se inicia (5.0.4) |
 | `boom_excluded` | off | Modo autodestrucción – Iniciar también los juegos excluidos (5.0.4) |
 | `boom_wave` | 10 | Modo autodestrucción – Juegos por oleada (5.0.4) |

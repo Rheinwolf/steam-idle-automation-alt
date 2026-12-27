@@ -203,12 +203,20 @@ final class CoreTests: XCTestCase {
 
     func testSelfDestruct() async throws {
         XCTAssertNil(Status([:]).boom) // an older PC
+        XCTAssertEqual(Status([:]).startFilter(.playtime), "all")
+        let s = Status(["lists": ["playtime": "open", "free": "waiting", "achievements": "unheard of"] as JSON])
+        XCTAssertEqual(GameList.allCases.map { s.startFilter($0) }, ["open", "all", "waiting"])
         let at = ContinuousClock.now, key = Armed(["token": "k", "seconds": 5, "count": 900], at: at)
         XCTAssertEqual(key.seconds, 120) // whatever the PC says, never shorter
         XCTAssertEqual([0.0, 119.5, 120, 400].map { key.left(at + .seconds($0)) }, [120, 1, 0, 0])
         XCTAssertEqual([720.0, 721].map { key.over(at + .seconds($0)) }, [false, true])
         let b = Boom(["phase": "running", "count": 900, "running": 417, "before": ["crashed": true, "seconds": 47, "peak": 417, "last": "Hades"] as JSON])
         XCTAssertTrue(b.on)
+        XCTAssertTrue(b.phone) // a PC before v5.4.0 lets every phone that may control it
+        XCTAssertFalse(Boom(["phone": false]).phone)
+        XCTAssertEqual(key.warning, t("boom_warning", 900.formatted()))
+        XCTAssertEqual(Armed(["count": 41, "what": "real", "real": 41]).warning, t("boom_warning_real", "41"))
+        XCTAssertEqual(Armed(["count": 900, "what": "both", "real": 41]).warning, t("boom_warning_both", 900.formatted(), "41"))
         XCTAssertTrue(b.before?.facts.contains("47 s") == true)
         XCTAssertEqual([120, 9].map(fmtTimer), ["2:00", "0:09"])
 
@@ -388,6 +396,27 @@ final class CoreTests: XCTestCase {
         let events = try await api.events(since: 0)
         XCTAssertTrue(events.events.isEmpty)
         _ = try await api.logPage()
+    }
+
+    /// v5.4.2: every open trading card in one sweep.
+    func testTradingCards() async throws {
+        let c = TradingCards(["on": true, "ready": true, "hold": true, "loaded": true, "count": 3, "drops": 6, "minutes": 95, "arrived": 1,
+                              "games": [["appid": 1, "name": "A", "drops": 2, "state": "waiting", "warm": NSNull(), "next": NSNull()], ["appid": 2, "name": "B", "drops": 1, "state": "running", "next": 12],
+                                        ["appid": 3, "name": "C", "drops": 3, "state": "warming", "warm": 40, "next": NSNull()]] as [JSON],
+                              "came": [["at": 5, "appid": 2, "name": "B", "card": "Bee", "left": 1]] as [JSON]])
+        XCTAssertEqual(c.now?.name, "B"); XCTAssertEqual(c.now?.next, 12); XCTAssertEqual(c.games[2].warm, 40); XCTAssertNil(c.games[0].next); XCTAssertEqual(c.came.first?.card, "Bee")
+        XCTAssertEqual(cardLine(c), "B: " + t("cards_state_next", fmtHM(12)))
+        XCTAssertNil(Details(["stats": NSNull()]).cards) // a PC before v5.4.2
+        let api = API(pc: Demo.pc()), ping = try await api.ping()
+        XCTAssertTrue(ping.can("cards_start"))
+        let before = try await api.details().cards
+        XCTAssertEqual(before?.on, false); XCTAssertEqual(before?.games.reduce(0) { $0 + $1.drops }, before?.drops)
+        try await api.action("cards_start")
+        let during = try await api.details().cards, status = try await api.status()
+        XCTAssertEqual(during?.now?.state, "running"); XCTAssertEqual(status.playtime.paused, "cards"); XCTAssertEqual(status.playtime.active, 0)
+        try await api.action("cards_stop")
+        let after = try await api.status()
+        XCTAssertEqual(after.playtime.paused, "")
     }
 
     func testDemoObeysAndAsksBeforeUnlocking() async throws {

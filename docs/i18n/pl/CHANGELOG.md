@@ -16,6 +16,30 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.
 - **Twoje cele:** 20 000 godzin to dopiero początek. W *Ustawienia → Łowca rankingów → Świętowanie celu* wpiszesz ich dowolnie wiele, także z nazwami, albo świętujesz etapy odliczania. Konfetti, ciszę nocną, kolory i zawartość obrazu też można ustawić.
 
+## [5.4.2] – 2026-12-27
+
+### Nowość – Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej
+- **Jedna po drugiej:** przycisk „Karty kolekcjonerskie” obok listy czasu gry przechodzi przez wszystkie gry, które mają jeszcze karty. Gry poniżej 3 godzin najpierw rozgrzewają się razem, potem każda działa sama aż do ostatniej karty, zostaje zamknięta i rusza następna. Przy kilku grach naraz Steam prawie nie daje kart.
+- **Widzisz, kiedy karta dotarła:** każda gra pokazuje, ilu kart brakuje i kiedy mniej więcej przyjdzie następna. Lista zapamiętuje, co dotarło, z nazwą i godziną, a telefon dostaje powiadomienie: przy każdej karcie, przy każdej ukończonej grze, tylko na końcu albo nigdy. Aplikacja w telefonie ma na to stronę, która też uruchamia i zatrzymuje.
+- **Czas gry i osiągnięcia w tym czasie czekają**, a potem same ruszają dalej, więc nie zbierają wtedy godzin. Jeśli tego nie chcesz, wyłącz „Wstrzymaj w tym czasie Czas gry i Osiągnięcia”; karty przychodzą wtedy wolniej.
+- **Twoje własne liczby zostają:** jeśli liczba gier lub rozgrzewka były już zmienione, wybrane jest „Własne ustawienia”. Wszyscy inni dostają „Za jednym zamachem (zalecane)” zamiast czterech gier naraz.
+
+## [5.4.1] – 2026-12-27
+
+### Nowość – Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam
+- **Dwie tabele jedna nad drugą:** w „Co działa” są teraz „Najpierw darmowe, potem płatne gry” i „Najpierw płatne, potem darmowe gry”. Każdy rodzaj ma własną tabelę i nigdy się nie mieszają. Dolna rusza dopiero, gdy górna się skończy. Wybrana kolejność, na przykład najpierw najbliżej celu, obowiązuje w każdej tabeli.
+- **Tylko jeden rodzaj:** „Tylko darmowe gry” to nowość, obok „Tylko płatne gry”.
+- **Każda gra przez kilka minut:** żadna gra nie zostaje „nigdy nieuruchomiona”. Każda działa, aż będzie mieć 5 minut, potem rusza następna. Minuty ustawiasz sam (od 1 do 600) w Ustawienia → Czas gry; działa też tylko dla darmowych lub płatnych gier albo jeden rodzaj po drugim.
+- **Od razu właściwa lista:** Ustawienia → Ogólne → „Pierwsza lista widoku” określa, która karta jest wybrana po przejściu do czasu gry, osiągnięć lub darmowych pakietów. Domyślnie „Wszystkie”, a z „Otwarte” nie trzeba już przełączać. Każdy widok może mieć własną, a aplikacja na telefon robi to samo.
+- **Własne zasady:** wybierz, gdzie trafiają gry bez ceny i pożyczone od rodziny oraz czy dolna tabela może używać miejsc wolnych w górnej. Linię między tabelami można przesuwać.
+
+## [5.4.0] – 2026-12-27
+
+### Nowość – Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi
+- **Teraz także naprawdę:** w „Rodzaj samozniszczenia” wybierasz, co się uruchamia: „Cała biblioteka w idle” (jak dotąd), „Wszystkie zainstalowane gry, naprawdę” albo „Oba: zainstalowane naprawdę, reszta w idle”. Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
+- **Żaden telefon nie może go uruchomić, nawet telefon administratora:** tak jest domyślnie. Zamiast czerwonego ostrzeżenia telefon pokazuje zieloną stronę: „Uff, masz szczęście! Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.” Zezwolić może tylko komputer, opcją „Telefony mogą uruchamiać ten tryb”. Zatrzymanie działa zawsze.
+- **Jeśli zezwolisz, ostrzegają oba:** czerwone ostrzeżenie na telefonie zostaje bez zmian. Komputer też je pokazuje, z nazwą telefonu, licznikiem i przyciskiem „Rozbrój”.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nowość – Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC

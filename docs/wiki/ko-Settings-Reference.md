@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 두 모드를 합친 자리 수 (1–32) |
 | `slot_share_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
 | `slot_share_same_game` | 켜짐 | 기다리는 게임이 이미 실행 중이면 자기 자리를 사용 |
-| `playlist_active` | `""` | 실행 대상 (4.5.1): `""` = 전체 라이브러리 / `@paid` = 유료 게임만 / `id` = 플레이리스트 |
+| `playlist_active` | `""` | 실행 대상 (4.5.1): `""` = 전체 라이브러리 / `@paid` = 유료 게임만 / `@free` = 무료 게임만 / `@free_first` = 무료 게임 먼저, 그다음 유료 게임 / `@paid_first` = 유료 게임 먼저, 그다음 무료 게임 / `@touch` = 모든 게임을 몇 분씩 (5.4.1) / `id` = 플레이리스트 |
 | `playlists` | `[]` | 플레이리스트: `name`, `games` (≤ 32), `goal` = `endless` (중지할 때까지) / `total` (각 게임이 X시간이 될 때까지) / `each` (게임당 X시간 후 중지) / `app` (설정의 목표), `hours`, `parallel` (동시 실행 수(0 = 자동)), `order` = `list` (이 목록 순서대로) / `app` (라이브러리 위에서 고른 순서), `excluded` (제외 목록의 게임도 실행) |
 | `playlist_paid` | `goal: app` | 유료 게임만: `goal`, `hours`, `parallel`, `unsold` (Steam에서 더 이상 팔지 않는 게임도 포함(가격 알 수 없음)) |
+| `playlist_split` | `goal: app` | 무료 게임 먼저, 그다음 유료 게임 / 유료 게임 먼저, 그다음 무료 게임 / 무료 게임만: `goal`, `hours`, `parallel`, `fill` (위쪽 표가 비워 둔 자리를 아래쪽 표가 사용), `unknown` (가격이 없는 게임), `family` (가족에게 빌린 게임) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | 모든 게임을 몇 분씩: 게임당 분, 1–600 (5.4.1) |
+| `touch_games` | `all` | 대상 게임: `all` = 모든 게임 함께 / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | 추가 분, 0–30. Steam은 분 단위로 조금 늦게 집계합니다. 약간의 여유를 두면 목표에 확실히 도달합니다. (5.4.1) |
+| `touch_parallel` | `0` | 모든 게임을 몇 분씩: 동시 실행 수(0 = 자동), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | 보기의 첫 목록: `all` = 전체 / `open` = 미완료 / `done` = 완료 / `skipped` = 건너뜀 (5.4.1) |
+| `list_start_when` | `switch` | 선택 시점: `switch` = 보기를 전환할 때마다 / `start` = 프로그램 시작 시에만, 이후 보기마다 목록을 기억 (5.4.1) |
+| `list_start_playtime` | `""` | 보기의 첫 목록 – 플레이타임: `""` = 모든 보기와 동일 (5.4.1) |
+| `list_start_achievements` | `""` | 보기의 첫 목록 – 도전 과제: `""` = 모든 보기와 동일 / `checked` = 확인됨 (5.4.1) |
+| `list_start_free` | `""` | 보기의 첫 목록 – 무료 패키지: `""` = 모든 보기와 동일 (5.4.1) |
 | `slot_share_resume` | `first` | 일시 정지된 게임 재개: `first` = 가장 먼저, 다른 게임보다 앞서 / `queue` = 일반 순서대로 |
 | `slot_share_batch` | 1 | 이 수만큼 게임이 기다리면 자리 내주기 |
 | `slot_share_wait_minutes` | 60 | … 또는 이만큼 기다린 뒤(분, 0 = 안 함) |
@@ -405,6 +415,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 트레이딩 카드 |
 | `cards_order` | fewest_drops | 순서: `fewest_drops` 남은 드롭이 적은 순, `most_drops` 남은 드롭이 많은 순, `least_played` 적게 플레이한 순, `most_played` 많이 플레이한 순, `name` 이름순, `appid` AppID순, `random` 무작위 (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 예열: 이 시간보다 적게 한 게임을 먼저 함께 실행 (0 = 끔) / 예열 중 동시에 실행할 게임 수 (4.0.4) |
+| `cards_mode` | `sweep` | 트레이딩 카드 – 방식: `sweep` = 한 번에 끝내기 (권장) / `all` = 모두 동시에 / `own` = 직접 설정 (5.4.2) |
+| `cards_sweep_hours` | 3.0 | 트레이딩 카드 – 먼저 필요한 플레이 시간 (5.4.2) |
+| `cards_quick_minutes` | 5 | 트레이딩 카드 – 새 카드 확인 간격(분) (5.4.2) |
+| `cards_skip_hours` | 6.0 | 트레이딩 카드 – 카드가 없으면 다른 게임을 먼저 할 시간 (5.4.2) |
+| `cards_hold_others` | 켜짐 | 트레이딩 카드 – 그동안 플레이 시간과 도전 과제 일시정지 (5.4.2) |
+| `cards_tell` | `card` | 트레이딩 카드 – 휴대폰 알림: `card` = 카드마다 / `game` = 게임이 끝날 때마다 / `end` = 모두 끝났을 때만 / `off` = 안 함 (5.4.2) |
 | `market_sell_enabled` | off | 판매 허용 (항상 미리보기와 확인) (4.0.4) |
 | `market_strategy` | lowest | 가격 규칙: `lowest` 최저 제안과 같게, `undercut` 최저 제안보다 조금 낮게, `median` 최근 판매의 중앙값, `higher` 제안과 중앙값 중 높은 쪽 (4.0.4) |
 | `market_undercut` | 1 | 낮출 금액 (1/100 단위) (4.0.4) |
@@ -560,6 +576,11 @@
 | `swap_people` | [] | 카드 교환 – 사람 추가 (5.0.3) |
 | `swap_hidden` | [] | 카드 교환 – 이 사람에게 묻지 않기 (5.0.3) |
 | `boom_timer_seconds` | 120 | 자폭 모드 – 안전 타이머(초, 최소 120) (5.0.4) |
+| `boom_what` | `idle` | 자폭 모드 – 자폭 종류. "진짜로"는 플레이를 누른 것처럼 Steam이 게임을 실행한다는 뜻입니다. 프로그램, 도구, 업데이트가 필요한 게임, 보호 기능이 막는 것은 빠집니다. 다른 런처로 실행되는 게임은 직접 닫아야 할 수 있습니다. `idle` = 라이브러리 전체를 방치 실행 / `real` = 설치된 모든 게임을 진짜로 / `both` = 둘 다: 설치된 게임은 진짜로, 나머지는 방치 (5.4.0) |
+| `boom_phone` | off | 자폭 모드 – 휴대폰에서 이 모드 시작 허용. 끔(권장): 관리자 휴대폰을 포함해 어떤 휴대폰도 시작할 수 없습니다. 중지는 항상 됩니다. 이 스위치는 PC에서만 바꿀 수 있습니다. (5.4.0) |
+| `boom_real_pause` | 5.0 | 자폭 모드 – 진짜 게임: 실행 간격(초) (5.4.0) |
+| `boom_real_max` | 0 | 자폭 모드 – 진짜 게임: 최대 개수(0 = 전부) (5.4.0) |
+| `boom_real_grace` | 10 | 자폭 모드 – 진짜 게임: 스스로 닫힐 시간(초) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | 자폭 모드 – 시작할 대상 (5.0.4) |
 | `boom_excluded` | off | 자폭 모드 – 제외한 게임도 시작 (5.0.4) |
 | `boom_wave` | 10 | 자폭 모드 – 한 번에 시작할 게임 수 (5.0.4) |
