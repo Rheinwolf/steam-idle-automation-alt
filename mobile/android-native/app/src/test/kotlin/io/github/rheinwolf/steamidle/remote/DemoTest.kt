@@ -5,6 +5,7 @@ import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.GameList
+import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.Texts
@@ -66,6 +67,7 @@ class DemoTest {
         assertEquals(listOf("Goat Accountant"), api.games(GameList.Playtime, "all", "goat").second.map { it.name })
         assertEquals(2, api.games(GameList.Playtime, "all", "", 10, 50).second.size)
         val d = api.details()
+        Party(d.obj("party")).let { p -> assertEquals(1, p.reached.size); assertEquals(p.newest, p.fresh(0, time / 1000)); assertNull(p.fresh(p.newest!!.at, time / 1000)) }
         assertTrue(Rank(d.obj("rank")).toString().isNotEmpty()); assertEquals(12, d.obj("stats").optInt("games")); assertEquals(6, d.obj("stats").list("buckets").size)
         assertFalse(api.review(0).empty); assertEquals("ready", api.review(0).replay!!.state)
         assertEquals("Potato Farmer 2077", api.game(900_000_001).text("name")); assertEquals(40, api.achievements(900_000_001).size)
@@ -76,6 +78,17 @@ class DemoTest {
         assertEquals(0, refused { runBlocking { api.settle(ping, s) } })
         for (action in listOf("steam_login", "push", "relay")) assertFalse(ping.has(action))
         assertFalse(ping.can("steam_login")); assertFalse(ping.can("push_on"))
+    }
+
+    /** The catch-up calculator (v5.4.5): the page of a game leaves out what it does not know, so the demo must send known words. */
+    @Test fun playersToCatchUpWith() {
+        val players = ask("game", "appid" to "900000001").obj("chase").list("players")
+        assertEquals(2, players.size)
+        for (p in players) {
+            assertEquals(listOf("still", "same", "nonstop"), p.list("cases").map { it.text("case") })
+            for (case in p.list("cases")) assertEquals(case.text("kind") == "reached", case.num("days") != null)
+        }
+        assertEquals(40.0, players[1].list("cases")[1].num("days")!!, 1e-6) // 720 hours at 24 against 6 a day
     }
 
     @Test fun nothingAsksSteamForInventedGames() {

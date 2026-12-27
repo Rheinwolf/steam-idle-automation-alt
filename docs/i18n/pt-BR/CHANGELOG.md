@@ -8,6 +8,29 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.4.6] – 2026-12-27
+
+### Novo – Quanto o idle custa em eletricidade
+- **Um valor simples em vez de um palpite:** a página de estatísticas no PC e a de tempo de jogo no celular mostram quanto o idle custa hoje, em 7 dias, neste mês, neste ano e no total. As horas já registradas também contam. Muitos jogos ao mesmo tempo continuam sendo um só PC, então a energia dele é contada uma vez só.
+- **Uma estimativa, e isso está escrito:** o programa não consegue medir o consumo. Ele começa com valores típicos (60 W, 0,373 € por kWh) e avisa até você informar os seus. Se você mudar um valor, o passado é recalculado.
+- **Se o PC fica ligado de qualquer jeito:** aí só contam os poucos watts a mais do idle, sempre ou nos horários e dias que você escolher. Também dá para usar um segundo preço para a tarifa noturna, e há 30 moedas.
+
+## [5.4.5] – 2026-12-27
+
+### Novo – Calculadora para alcançar outros no ranking de tempo de um jogo
+- **Quando você passa quem:** digite as horas de outros jogadores, várias de uma vez se quiser. O app mostra quanto tempo leva e em que dia você fica na frente: se o outro parar, se continuar assim e se jogar 24 horas por dia. Suas próprias horas já estão lá.
+- **Um link em vez de digitar:** cole o link de um perfil público do Steam, e o PC busca as horas e o ritmo das últimas duas semanas direto no Steam. Para horas digitadas, o app calcula o ritmo assim que você as digitar de novo um dia depois.
+- **Ele também diz “nunca”:** um jogo conta no máximo 24 horas por dia, então quem o deixa rodando sem parar não pode ser alcançado. O app também avisa quando o seu tempo de jogo alvo pararia o jogo antes disso.
+- **Onde fica:** clique com o botão direito em um jogo na lista de tempo de jogo → “Alcançar no ranking …”, ou o botão “Calculadora de ultrapassagem” na página de estatísticas. O celular mostra o resultado na página do jogo. O app não lê os rankings de cada jogo no steamladder.com; um link os abre.
+
+## [5.4.4] – 2026-12-27
+
+### Novo – Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular
+- **20.000 horas só acontecem uma vez:** quando seu tempo total de jogo atinge uma meta, o PC e o app do celular avisam. Cada meta é comemorada exatamente uma vez, mesmo depois de reiniciar. Se você passou dela até 7 dias antes desta atualização, a festa acontece depois.
+- **Ela não atrapalha:** um pequeno aviso com o botão “Mostrar imagem”, nada mais. Ele espera enquanto você mesmo joga, e à noite até de manhã.
+- **Uma imagem para compartilhar:** suas horas, os dias seguidos, a data e o número de jogos, em formato largo, quadrado ou vertical. No PC você salva ou copia, no celular você compartilha. Até lá, ela fica no seu aparelho. Todas as metas alcançadas ficam em *Metas alcançadas*.
+- **Suas metas:** 20.000 horas são só o começo. Em *Configurações → Caçador de ranking → Festa ao atingir uma meta* você digita quantas quiser, também com nome, ou comemora as etapas da contagem regressiva. Confete, horário de silêncio, cores e o conteúdo da imagem também podem ser ajustados.
+
 ## [5.4.2] – 2026-12-27
 
 ### Novo – Todas as cartas restantes de uma vez, com uma mensagem quando uma chega
