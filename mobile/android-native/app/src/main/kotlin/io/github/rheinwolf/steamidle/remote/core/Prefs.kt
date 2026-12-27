@@ -35,6 +35,8 @@ data class Prefs(
     val liveUpdate: Boolean = true,
     /** `system`, `light` or `dark`; [wallpaper]: colours from the phone's wallpaper, else Google's blue */
     val scheme: String = "system", val wallpaper: Boolean = true,
+    /** pictures of the games from Steam (v5.4.7), in the app and in the widgets */
+    val covers: Boolean = true,
     /** The messenger. [chatNote]: `off`, `some`, `name` or `full`; [chatSecret] and [chatBurn] are what a new message starts with. */
     val chatNote: String = "name", val chatReceipts: Boolean = true, val chatSecret: Boolean = false, val chatBurn: Int = 0,
     val chatKeyDays: Int = 7, val chatKeepDays: Int = 0, val chatShots: Boolean = false,
@@ -44,6 +46,8 @@ data class Prefs(
     val chatSyncMore: Set<String> = topics,
     /** the last outage of each PC (its id) whose report was seen here */
     val netSeen: Map<String, Long> = emptyMap(),
+    /** The newest reached goal that was looked at on this phone, for each PC (v5.4.4). */
+    val partySeen: Map<String, Long> = emptyMap(),
     /** the last outage of each PC that was marked as read here (v5.2.3) */
     val netRead: Map<String, Long> = emptyMap(),
     /** ask Cloudflare which address the internet sees; tell the PC which addresses this phone has */
@@ -67,10 +71,10 @@ data class Prefs(
         .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
         .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews)
-        .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper)
+        .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper).put("covers", covers)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
         .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatSyncWhat", JSONArray(chatSyncWhat.sorted())).put("chatSyncMore", JSONArray(chatSyncMore.sorted()))
-        .put("netSeen", JSONObject(netSeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
+        .put("netSeen", JSONObject(netSeen)).put("partySeen", JSONObject(partySeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
         .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
         .put("nameFrom", nameFrom).put("nameOwn", nameOwn).put("nameMaker", nameMaker)
@@ -201,13 +205,13 @@ data class Prefs(
                 notifyStopped = j.optBoolean("notifyStopped", true), notifyStandby = j.optBoolean("notifyStandby", true),
                 notifyFreeClaimed = j.optBoolean("notifyFreeClaimed", true), notifyStarted = j.optBoolean("notifyStarted"),
                 notifyNews = j.optBoolean("notifyNews", true),
-                liveUpdate = j.optBoolean("liveUpdate", true), scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true),
+                liveUpdate = j.optBoolean("liveUpdate", true), scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true), covers = j.optBoolean("covers", true),
                 chatNote = one(j.text("chatNote"), chatNotes, "name"), chatReceipts = j.optBoolean("chatReceipts", true), chatSecret = j.optBoolean("chatSecret"),
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),
                 chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"),
                 chatSyncWhat = if (j.has("chatSyncWhat")) chatShared.intersect(j.strings("chatSyncWhat").toSet()) else chatShared,
                 chatSyncMore = if (j.has("chatSyncMore")) topics.intersect(j.strings("chatSyncMore").toSet()) else topics,
-                netSeen = numbers(j, "netSeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
+                netSeen = numbers(j, "netSeen"), partySeen = numbers(j, "partySeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
                 updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
                 updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),
                 updateCharging = j.optBoolean("updateCharging"), updateTellAfter = j.optBoolean("updateTellAfter", true), updateSkip = j.text("updateSkip"),

@@ -480,6 +480,10 @@ steam-idle serve playtime
 | 5.4.1 | Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam | ✅ |
 | 5.4.2 | Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej | ✅ |
 | 5.4.3 | Listy tej samej wielkości w każdym trybie i tylko całe wiersze | ✅ |
+| 5.4.4 | Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie | ✅ |
+| 5.4.5 | Kalkulator doganiania w rankingu czasu gry jednej gry | ✅ |
+| 5.4.6 | Ile prądu kosztuje idlowanie | ✅ |
+| 5.4.7 | Android: widżet na ekran główny | ✅ |
 
 ## Społeczność
 

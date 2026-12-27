@@ -154,6 +154,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Mises à jour automatiques ensuite :** par défaut, l'app signale seulement les nouvelles versions et ne remonte pas d'elle-même. Vous le choisissez dans les réglages avancés des mises à jour de l'app.
 - **Nouveau nom :** l'app mobile s'appelle désormais *SIA: Remote Control* sur Android et iPhone, en bref *SIA Remote* sous l'icône. SIA signifie Steam Idle Automation. Vos PC associés restent. Le retour n'existe pas sur l'iPhone, car Apple ne le permet pas.
 
+## Android : un widget pour l'écran d'accueil (5.4.7)
+
+- **Votre PC sur l'écran d'accueil :** le widget montre la progression, le temps restant et les jeux en cours avec leur jaquette, qui se remplit de couleur à l'approche de l'objectif. Il s'adapte à sa taille, de la bande étroite à la liste entière. Un appui ouvre la page correspondante ou le jeu, un bouton redemande les chiffres, un autre démarre ou arrête. Le widget peut seulement arrêter les succès, car l'app demande confirmation avant d'en débloquer.
+- **Chaque widget a ses propres réglages :** quel PC, temps de jeu, succès, packs gratuits ou tout en un coup d'œil, clair ou sombre, transparence, taille du texte, nombre et ordre des jeux et bien plus. Ajoutez-le dans les réglages de l'app ou en maintenant le doigt sur un endroit libre de l'écran d'accueil ; à partir d'Android 12, maintenez le widget pour le modifier.
+- **Ménage la batterie, même en déplacement :** il demande toutes les 30 minutes (réglable, ou seulement à l'appui), fait une pause quand la batterie est faible et passe aussi par votre boîte aux lettres Cloudflare. Tant que l'app ou « Prévenir aussitôt » est active, il écoute simplement. Si le PC est injoignable, les derniers chiffres restent avec leur heure. Dans la démo, il ne montre que le PC inventé.
+- **Android : « Afficher les images des jeux » peut être désactivé :** ni l'app ni le widget ne chargent alors d'images de Steam. La politique de confidentialité promettait déjà ce réglage, mais seule l'app iPhone l'avait.
+
 ## App Android : l'essayer sans PC (5.2.8)
 
 - **Démo:** *Essayer la démo* sur la page d'accueil vide (ou tout en bas des réglages de l'app) ouvre un PC inventé avec des jeux inventés. Chaque page s'ouvre et s'utilise, rien n'est envoyé. L'app iPhone le propose depuis un moment.
@@ -344,3 +351,9 @@ Installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et uti
 **Proton VPN & co. n'aident pas ici :** ils mènent le téléphone vers internet, pas vers vos propres appareils, et Android n'autorise qu'un VPN à la fois. Tailscale (gratuit pour un usage privé) relie vos appareils directement et de façon chiffrée.
 
 Développeurs : l'API est décrite dans [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone (5.4.4)
+
+- **20 000 heures, cela n'arrive qu'une fois :** quand votre temps de jeu total atteint un objectif, le PC et l'application mobile vous le disent. Chaque objectif est fêté exactement une fois, même après un redémarrage. S'il a été dépassé jusqu'à 7 jours avant cette mise à jour, la fête est rattrapée.
+- **Elle ne dérange pas :** une petite note avec le bouton « Voir l'image », rien de plus. Elle attend tant que vous jouez vous-même, et la nuit jusqu'au matin.
+- **Une image à partager :** vos heures, les jours d'affilée, la date et le nombre de jeux, en large, carré ou vertical. Sur le PC vous l'enregistrez ou la copiez, sur le téléphone vous la partagez. Jusque-là, elle reste sur votre appareil. Tous les objectifs atteints se trouvent sous *Objectifs atteints*.

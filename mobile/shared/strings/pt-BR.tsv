@@ -927,6 +927,82 @@ cards_none	Nenhuma carta pendente.
 cards_paused	Em pausa enquanto as cartas são coletadas
 cards_login	O PC ainda não entrou no Steam pela web. Faça isso em Pacotes grátis.
 cards_col_drops	Cartas restantes
+pty_title	%1$s alcançadas!
+pty_joke_0	O PC fez o trabalho. A glória é sua.
+pty_joke_1	Ninguém perguntou à conta de luz o que ela acha disso.
+pty_joke_2	Em algum lugar, uma placa de vídeo está pedindo folga.
+pty_line	%1$s alcançadas em %2$s
+pty_line_old	%1$s alcançadas
+pty_show	Mostrar imagem
+pty_window	Metas alcançadas
+pty_hint	Cada meta é comemorada uma única vez. A imagem fica neste dispositivo até você salvar ou compartilhar.
+pty_share	Compartilhar imagem
+pty_none	Nenhuma meta alcançada ainda. A primeira festa ainda está por vir.
+pty_pic_total	Tempo de jogo total na Steam
+pty_pic_days	%1$s sem parar
+pty_pic_games	%1$s jogos jogados
+pty_form_wide	largo
+pty_form_square	quadrado
+pty_form_story	vertical
+pty_day	1 dia
+pty_days	%1$s dias
+d_chase	Calculadora de ultrapassagem
+d_chase_pace	Minhas horas por dia
+d_chase_still	Se ele parar
+d_chase_same	Se continuar assim
+d_chase_nonstop	Se jogar 24 h por dia
+d_chase_passed	já ultrapassado
+d_chase_keeps	nunca, diferença igual
+d_chase_grows	nunca, a diferença cresce
+d_chase_unknown	ritmo desconhecido
+d_cost	Custo da eletricidade
+d_cost_today	Hoje
+d_cost_week	Últimos 7 dias
+d_cost_month	Este mês
+d_cost_year	Este ano
+d_cost_all	Tudo o que foi registrado
+d_cost_estimate	Estimado com %1$s W e %2$s por kWh.
+d_cost_typical	São valores típicos, não os seus. Informe os seus nas configurações.
+d_cost_since	Registrado desde %1$s.
+d_cost_none	Nenhum tempo registrado ainda.
+d_cost_around	Dia e noite, seriam cerca de %1$s em 30 dias.
+d_cost_thousand	1.000 horas de jogo custam cerca de %1$s.
+d_cost_extra	Enquanto o PC estaria ligado de qualquer jeito, só contam %1$s W.
+wg_title	Widget da tela inicial
+wg_hint	Mostra na tela inicial o que o seu PC está fazendo, sem abrir o app. Você também pode manter pressionado um espaço livre, tocar em Widgets e procurar SIA Remote.
+wg_add	Adicionar um widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Tudo de relance
+wg_main	PC principal
+wg_button	Botão para iniciar e parar
+wg_button_ach	O widget só pode parar as conquistas. Elas são iniciadas no app, porque lá ele pergunta antes.
+wg_clear	Transparência
+wg_size	Tamanho do texto
+wg_games	Número máximo de jogos
+wg_order	Ordem dos jogos
+wg_order_soon	Quase concluídos primeiro
+wg_order_far	Menos avançados primeiro
+wg_order_pc	Como no PC
+wg_value	Número ao lado de cada jogo
+wg_value_share	Porcentagem
+wg_value_hours	Horas e meta
+wg_value_left	Horas restantes
+wg_fill	As capas se enchem com o progresso
+wg_name	Nome do PC
+wg_time	Hora dos números
+wg_refresh	Botão para atualizar
+wg_now	Atualizar agora
+wg_tap	Um toque abre
+wg_tap_page	A página correspondente
+wg_tap_home	A página inicial
+wg_every	Buscar números novos
+wg_every_hint	Às vezes o Android adia isso um pouco para poupar bateria. Com os avisos imediatos ligados, eles também mantêm o widget atualizado.
+wg_never	Só ao tocar
+wg_spare	Pausar com bateria fraca
+wg_off	PC inacessível
+wg_as_of	Dados de: %1$s
+wg_loading	Carregando …
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

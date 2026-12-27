@@ -927,6 +927,82 @@ cards_none	No open trading cards.
 cards_paused	Paused while trading cards are being collected
 cards_login	The PC is not signed in to Steam in the browser part yet. You can do that under Free Packages.
 cards_col_drops	Drops left
+pty_title	%1$s reached!
+pty_joke_0	The PC did the work. You get the credit.
+pty_joke_1	Nobody asked the electricity bill how it feels about this.
+pty_joke_2	Somewhere a graphics card is asking for a day off.
+pty_line	%1$s reached on %2$s
+pty_line_old	%1$s reached
+pty_show	Show picture
+pty_window	Reached goals
+pty_hint	Every goal is celebrated once. The picture stays on this device until you save or share it.
+pty_share	Share picture
+pty_none	No goal reached yet. The first party is still to come.
+pty_pic_total	Total playtime on Steam
+pty_pic_days	%1$s without a break
+pty_pic_games	%1$s games played
+pty_form_wide	wide
+pty_form_square	square
+pty_form_story	upright
+pty_day	1 day
+pty_days	%1$s days
+d_chase	Catch-up calculator
+d_chase_pace	My hours a day
+d_chase_still	If they stop
+d_chase_same	If they go on as before
+d_chase_nonstop	If they run it 24/7
+d_chase_passed	already passed
+d_chase_keeps	never, the gap stays
+d_chase_grows	never, the gap grows
+d_chase_unknown	pace unknown
+d_cost	Electricity costs
+d_cost_today	Today
+d_cost_week	Last 7 days
+d_cost_month	This month
+d_cost_year	This year
+d_cost_all	All recorded
+d_cost_estimate	Estimated with %1$s W and %2$s per kWh.
+d_cost_typical	These are typical values, not yours. Enter your own in the settings.
+d_cost_since	Recorded since %1$s.
+d_cost_none	No running time recorded yet.
+d_cost_around	Day and night, that would be about %1$s in 30 days.
+d_cost_thousand	1,000 game hours cost about %1$s.
+d_cost_extra	While the PC would be on anyway, only %1$s W count.
+wg_title	Home screen widget
+wg_hint	Shows on your home screen what your PC is doing, without opening the app. You can also press and hold a free spot there, tap Widgets and look for SIA Remote.
+wg_add	Add a widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Everything at a glance
+wg_main	Main PC
+wg_button	Button to start and stop
+wg_button_ach	The widget only stops achievements. Starting them stays in the app, because it asks first there.
+wg_clear	Transparency
+wg_size	Text size
+wg_games	Number of games at most
+wg_order	Order of the games
+wg_order_soon	Nearly finished first
+wg_order_far	Least progress first
+wg_order_pc	As on the PC
+wg_value	Number beside each game
+wg_value_share	Percent
+wg_value_hours	Hours and goal
+wg_value_left	Hours left
+wg_fill	Covers fill with progress
+wg_name	Name of the PC
+wg_time	Time of the numbers
+wg_refresh	Button to refresh
+wg_now	Refresh now
+wg_tap	A tap opens
+wg_tap_page	The matching page
+wg_tap_home	The start page
+wg_every	Fetch new numbers
+wg_every_hint	Android may shift this a little to save battery. With instant notifications on, the widget is kept up to date by them as well.
+wg_never	Only by tapping
+wg_spare	Pause while the battery is low
+wg_off	PC not reachable
+wg_as_of	As of %1$s
+wg_loading	Loading …
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)
