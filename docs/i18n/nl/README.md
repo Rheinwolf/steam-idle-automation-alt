@@ -473,6 +473,7 @@ steam-idle serve playtime
 | 5.3.4 | Meldingen: één bericht in plaats van 29, en opgeruimde instellingen | ✅ |
 | 5.3.5 | Dezelfde instellingen op alle apparaten, niet alleen in de messenger | ✅ |
 | 5.3.6 | De instellingen van het programma op de telefoon | ✅ |
+| 5.3.7 | Telefoon-app: de demo loopt niet meer door je echte pc heen | ✅ |
 
 ## Community
 

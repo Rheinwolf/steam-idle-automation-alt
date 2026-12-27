@@ -473,6 +473,7 @@ steam-idle serve playtime
 | 5.3.4 | Notifiche: un messaggio invece di 29 e impostazioni più ordinate | ✅ |
 | 5.3.5 | Le stesse impostazioni su tutti i dispositivi, non solo nel messenger | ✅ |
 | 5.3.6 | Le impostazioni del programma sul telefono | ✅ |
+| 5.3.7 | App per telefono: la demo non si mescola più con il tuo vero PC | ✅ |
 
 ## Comunità
 
