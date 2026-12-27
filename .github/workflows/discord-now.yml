@@ -9,8 +9,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: discord-now
+
 jobs:
-  setup:
+  links:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -26,6 +29,21 @@ jobs:
           git checkout -q FETCH_HEAD
       - name: Links
         run: python3 packaging/discord_desk.py invite
+  setup:
+    needs: links
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - name: Setup
         run: python3 packaging/discord_desk.py setup --wait 50
-# run 2
+# run 3
