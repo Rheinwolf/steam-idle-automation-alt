@@ -478,6 +478,7 @@ steam-idle serve playtime
 | 5.3.9 | Łowca rankingów: miejsca i godziny na jednej liście, karty z liczbami na górze | ✅ |
 | 5.4.0 | Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi | ✅ |
 | 5.4.1 | Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam | ✅ |
+| 5.4.3 | Listy tej samej wielkości w każdym trybie i tylko całe wiersze | ✅ |
 
 ## Społeczność
 
