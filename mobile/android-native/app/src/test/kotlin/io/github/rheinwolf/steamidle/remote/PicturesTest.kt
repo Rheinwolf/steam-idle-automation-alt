@@ -4,11 +4,11 @@ import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollToNodeAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import coil3.ImageLoader
@@ -22,7 +22,6 @@ import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.Update
-import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
 import io.github.rheinwolf.steamidle.remote.ui.BackDialog
@@ -88,7 +87,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
             if (group.isEmpty() && name == "group") m.chat?.now?.chats?.keys?.firstOrNull { id -> id.startsWith("g:") }?.let { id -> group = id; m.wantedChat = id }
             if (name == "invite" && it == 40) runBlocking { m.invite("control", 10, 1) }
             if (it == 25) spoken[name]?.let(m::understand)
-            if (name == "pcsettings-end" && it == 50) rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(t("pcset_title")))
+            if (name == "pcsettings-end" && it == 50) rule.onNode(hasScrollToNodeAction()).performSemanticsAction(SemanticsActions.ScrollBy) { by -> by(0f, 100_000f) } // all the way down
             if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
