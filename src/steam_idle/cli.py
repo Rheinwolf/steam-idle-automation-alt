@@ -817,7 +817,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--target", type=_positive, help="idle each game up to this playtime in hours, 0 = no target")
     p.add_argument("--only", type=_appids, metavar="APPIDS", help="only these games, e.g. 440,570")
     p.add_argument("--playlist", metavar="NAME",
-                   help='what Playtime takes: the name of a playlist, "paid", "free", "paid-first", "free-first" or "library"')
+                   help='what Playtime takes: the name of a playlist, "paid", "free", "paid-first", "free-first", "touch" or "library"')
     p.add_argument("--duration", type=_positive, metavar="HOURS", help="end the server after so many hours")
     p.add_argument("--exit-when-done", action="store_true", help="end when nothing is left to do")
     p.add_argument("--wait-steam", type=_positive, metavar="MINUTES", help="wait so long for Steam, 0 = forever")

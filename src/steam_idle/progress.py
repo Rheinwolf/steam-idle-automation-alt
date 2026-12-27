@@ -166,6 +166,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
     up: a library loaded during the run already contains part of it (v4.2.5).
     ``other``: the achievements run. Steam counts the time of its games too (v4.6.1).
     """
+    settings = playlists.table_view(settings)
     session = dict(session_hours or {})
     running = {}
     pending: dict[int, int] = {}  # appid -> position in the live queue

@@ -97,7 +97,7 @@ class SettingsTests(unittest.TestCase):
             path = Path(tmp) / "config.json"
             self.assertEqual(pl.options_from(load_settings(path)),
                              {"playlists": [], "playlist_active": "", "playlist_paid": pl.PAID_DEFAULTS,
-                              "playlist_split": pl.SPLIT_DEFAULTS})
+                              "playlist_split": pl.SPLIT_DEFAULTS, **pl.TOUCH_DEFAULTS})
             s = Settings()
             s.playlists = [pl.create([], "Favourites", range(1, 41))]
             s.playlist_active = "pl1"
@@ -245,7 +245,7 @@ class TextTests(unittest.TestCase):
         self.assertEqual(pl.choices(t, s), [
             ("", "Ganze Bibliothek"), (pl.FREE_FIRST, "Erst kostenlose, dann bezahlte Spiele"),
             (pl.PAID_FIRST, "Erst bezahlte, dann kostenlose Spiele"), (pl.FREE, "Nur kostenlose Spiele"),
-            (pl.PAID, "Nur bezahlte Spiele"), ("a", "A (1)"), ("b", "A (1) #2")])
+            (pl.PAID, "Nur bezahlte Spiele"), (pl.TOUCH, "Jedes Spiel kurz anspielen"), ("a", "A (1)"), ("b", "A (1) #2")])
         self.assertEqual(pl.start_text(t, s, 1, 32), "▶ A: 1 Spiele, bis zu 1 gleichzeitig, bis du stoppst.")
 
 

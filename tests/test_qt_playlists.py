@@ -162,6 +162,23 @@ class QtPlaylistTests(unittest.TestCase):
         self.assertTrue(page.fill.isHidden() and not page.groups_pair.isHidden())
         page.close()
 
+    def test_every_game_for_a_few_minutes(self) -> None:
+        from steam_idle.progress import ROW_OPEN, Row
+        from steam_idle.qt_ui import playlists_dialog, rows
+        dialog = playlists_dialog.open_playlists(self.win)
+        self.addCleanup(dialog.done, 0)
+        dialog.which.setCurrentIndex(dialog.which.findData(pl.TOUCH))
+        self.assertTrue(dialog.goal_pair.isHidden() and not dialog.touch_pairs[0].isHidden())
+        dialog.minutes.setValue(7)
+        dialog.extra.setValue(2)
+        self.assertEqual((self.s.touch_minutes, self.s.touch_extra_minutes, self.s.touch_games), (7, 2, "all"))
+        self.assertTrue(dialog.groups_pair.isHidden())
+        dialog.touched.setCurrentIndex(list(pl.TOUCH_GAMES).index("free_first"))
+        self.assertEqual(self.s.touch_games, "free_first")
+        self.assertFalse(dialog.groups_pair.isHidden())
+        row = Row(1, "X", "game", ROW_OPEN, 2 / 60, 0.4, target=5 / 60)
+        self.assertEqual(rows.progress_text(row, achievements=False), "2 / 5 min")
+
     def test_a_view_begins_with_the_chosen_list(self) -> None:
         win, page = self.win, self.win.overview
         self.assertEqual(page.model.tab, "all")

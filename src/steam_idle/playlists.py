@@ -8,6 +8,8 @@ A run normally takes every game the library filters let through. Now something e
 * **free games only** (:data:`FREE`), and both kinds one after the other (v5.4.1): free games first
   (:data:`FREE_FIRST`) or paid games first (:data:`PAID_FIRST`). The two kinds are never mixed: each has its
   own table, the second one begins when the first is through, and inside each the chosen order counts.
+* **every game for a few minutes** (:data:`TOUCH`, v5.4.1): no game of the library stays "never played". Games
+  that have the minutes already are left out; ``touch_games`` says which games and in which order.
 
 It stays one and the same Playtime run, so stopping, pausing, schedules, the phone, the hand-over
 during an update and "Stop everything" need to know nothing about it. The run just reads its settings
@@ -15,7 +17,8 @@ through :class:`RunView`, which answers with the values of the chosen list and p
 
 ``config.json``: ``playlists`` (list of dicts, see :data:`DEFAULTS`), ``playlist_active`` ("" = the
 whole library, one of :data:`MODES` or the id of a list), ``playlist_paid`` (options of :data:`PAID`) and
-``playlist_split`` (options of the other three, see :data:`SPLIT_DEFAULTS`). The rules are checked against ``tests/fixtures/shared/playlists.json``.
+``playlist_split`` (options of the other three, see :data:`SPLIT_DEFAULTS`); the ``touch_*`` keys belong to
+:data:`TOUCH` and stand on the settings page. The rules are checked against ``tests/fixtures/shared/playlists.json``.
 """
 from __future__ import annotations
 
@@ -28,8 +31,9 @@ PAID = "@paid"
 FREE = "@free"
 FREE_FIRST = "@free_first"
 PAID_FIRST = "@paid_first"
-MODES = (FREE_FIRST, PAID_FIRST, FREE, PAID)        # as the boxes show them
-WORDS = {FREE_FIRST: "free-first", PAID_FIRST: "paid-first", FREE: "free", PAID: "paid"}    # on the command line
+TOUCH = "@touch"
+MODES = (FREE_FIRST, PAID_FIRST, FREE, PAID, TOUCH)        # as the boxes show them
+WORDS = {FREE_FIRST: "free-first", PAID_FIRST: "paid-first", FREE: "free", PAID: "paid", TOUCH: "touch"}    # on the command line
 
 GROUP_FREE, GROUP_PAID, GROUP_SKIP = "free", "paid", "skip"
 GROUPS = (GROUP_FREE, GROUP_PAID, GROUP_SKIP)
@@ -51,7 +55,12 @@ PAID_DEFAULTS: dict[str, Any] = {"goal": GOAL_APP, "hours": 100.0, "parallel": 0
 # more, or Steam did not answer) · family: borrowed games. Both of them belong to one of GROUPS.
 SPLIT_DEFAULTS: dict[str, Any] = {"goal": GOAL_APP, "hours": 100.0, "parallel": 0, "fill": False,
                                   "unknown": GROUP_PAID, "family": GROUP_FREE}
-KEYS = ("playlists", "playlist_active", "playlist_paid", "playlist_split")
+# touch_games: "" = every game together, else one of the words below · touch_extra_minutes: Steam counts whole
+# minutes and a little late, so a game runs this much longer · touch_parallel 0 = as many as the settings say
+TOUCH_GAMES = {"all": "", "free_first": FREE_FIRST, "paid_first": PAID_FIRST, "free": FREE, "paid": PAID}
+TOUCH_DEFAULTS: dict[str, Any] = {"touch_minutes": 5, "touch_games": "all", "touch_extra_minutes": 1, "touch_parallel": 0}
+TOUCH_LIMITS = {"touch_minutes": (1, 600), "touch_extra_minutes": (0, 30), "touch_parallel": (0, MAX_GAMES)}
+KEYS = ("playlists", "playlist_active", "playlist_paid", "playlist_split", *TOUCH_DEFAULTS)
 
 
 # -- cleaning up what config.json says -----------------------------------------------------------
@@ -124,6 +133,15 @@ def normalize_split(value: Any) -> dict[str, Any]:
     return _options(value if isinstance(value, dict) else {}, SPLIT_DEFAULTS)
 
 
+def touch_options(settings: Any) -> dict[str, Any]:
+    """Valid values of the ``touch_*`` keys; ``settings`` is a Settings object or a mapping."""
+    get = settings.get if isinstance(settings, Mapping) else lambda k, d=None: getattr(settings, k, d)
+    out: dict[str, Any] = {key: int(round(_number(get(key, TOUCH_DEFAULTS[key]), TOUCH_DEFAULTS[key], *limits)))
+                           for key, limits in TOUCH_LIMITS.items()}
+    chosen = get("touch_games", "all")
+    return {**out, "touch_games": chosen if isinstance(chosen, str) and chosen in TOUCH_GAMES else "all"}
+
+
 def normalize_active(value: Any, playlists: Iterable[Mapping[str, Any]]) -> str:
     """A list that no longer exists means the whole library again."""
     ident = value if isinstance(value, str) else ""
@@ -136,7 +154,7 @@ def options_from(settings: Any) -> dict[str, Any]:
     lists = normalize_playlists(get("playlists", []))
     return {"playlists": lists, "playlist_active": normalize_active(get("playlist_active", ""), lists),
             "playlist_paid": normalize_paid(get("playlist_paid", {})),
-            "playlist_split": normalize_split(get("playlist_split", {}))}
+            "playlist_split": normalize_split(get("playlist_split", {})), **touch_options(settings)}
 
 
 # -- changing the lists (every function returns new lists, the caller saves them) -----------------
@@ -237,14 +255,20 @@ def groups() -> Optional[dict[int, str]]:
     return _groups
 
 
+def games_of(settings: Any) -> str:
+    """Which of :data:`MODES` says what games run and in which tables, "" = all of them, together."""
+    ident = getattr(settings, "playlist_active", "")
+    return TOUCH_GAMES[touch_options(settings)["touch_games"]] if ident == TOUCH else ident if ident in MODES else ""
+
+
 def needs_prices(settings: Any) -> bool:
-    return getattr(settings, "playlist_active", "") in MODES
+    return bool(games_of(settings))
 
 
 def waits_for_prices(settings: Any) -> bool:
     """Nobody knows yet which games cost money: nothing may be thrown out of a run now."""
-    ident = getattr(settings, "playlist_active", "")
-    return ident in MODES and (_paid if ident == PAID else _groups) is None
+    ident = games_of(settings)
+    return bool(ident) and (_paid if ident == PAID else _groups) is None
 
 
 # -- the settings as a run sees them -----------------------------------------------------------------
@@ -255,6 +279,10 @@ def active(settings: Any) -> Optional[Mapping[str, Any]]:
         return None
     if ident == PAID:
         return {**PAID_DEFAULTS, **(getattr(settings, "playlist_paid", None) or {}), "id": PAID}
+    if ident == TOUCH:
+        own = touch_options(settings)
+        return {"id": TOUCH, "goal": GOAL_TOTAL, "hours": own["touch_minutes"] / 60, "parallel": own["touch_parallel"],
+                "games_of": games_of(settings)}
     if ident in MODES:
         return {**SPLIT_DEFAULTS, **(getattr(settings, "playlist_split", None) or {}), "id": ident}
     return find(getattr(settings, "playlists", ()) or (), ident)
@@ -320,7 +348,9 @@ class _AllBut:
 def _allowed(chosen: Optional[Mapping[str, Any]]) -> Optional[Container[int]]:
     if chosen is None:
         return None
-    ident = chosen["id"]
+    ident = chosen.get("games_of", chosen["id"])
+    if not ident:
+        return None
     if ident == PAID:
         return _paid or frozenset()
     if ident == FREE:
@@ -348,7 +378,7 @@ def split(settings: Any) -> tuple[str, ...]:
     """The groups in the order they run, () = one table. Takes the plain settings or a :class:`RunView`."""
     if _groups is None:
         return ()
-    return SPLITS.get(getattr(settings, "playlist_active", ""), ())
+    return SPLITS.get(games_of(settings), ())
 
 
 def group_of(settings: Any, appid: int) -> str:
@@ -375,6 +405,19 @@ def phase(settings: Any) -> Optional[Callable[[int], int]]:
 def strict(settings: Any) -> bool:
     """The second table waits until the first is through, even while places are empty."""
     return bool(split(settings)) and not normalize_split(getattr(settings, "playlist_split", None))["fill"]
+
+
+def extra_hours(settings: Any, usual: float) -> float:
+    """How much longer than its target a game runs, so that Steam really shows it as reached."""
+    if isinstance(settings, RunView) and getattr(settings, "playlist_active", "") == TOUCH:
+        return touch_options(settings)["touch_extra_minutes"] / 60
+    return usual
+
+
+def table_view(settings: Any) -> Any:
+    """The settings the table is drawn with: a mode with a target of its own shows that one (v5.4.1)."""
+    chosen = active(settings) if getattr(settings, "playlist_active", "") in MODES else None
+    return RunView(settings) if chosen is not None and chosen["goal"] == GOAL_TOTAL else settings
 
 
 def ignores_done(settings: Any) -> bool:
@@ -416,6 +459,8 @@ def choices(t, settings: Any) -> list[tuple[str, str]]:
 
 
 def goal_text(t, chosen: Mapping[str, Any]) -> str:
+    if chosen.get("id") == TOUCH:
+        return t("pl_goal_touch", minutes=round(chosen["hours"] * 60))
     return t("pl_goal_" + chosen["goal"], hours=f"{float(chosen['hours']):g}")
 
 

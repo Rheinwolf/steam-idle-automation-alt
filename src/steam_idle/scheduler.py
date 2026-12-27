@@ -148,6 +148,10 @@ class Selection:
         return estimate_remaining([], durations, slot_share.playtime_slots(settings)) / 3600
 
 
+def buffer_hours(settings: Settings) -> float:
+    return playlists.extra_hours(settings, TARGET_BUFFER_HOURS)
+
+
 def run_seconds(game: Game, settings: Settings) -> float:
     """How long one game runs (``0.0`` means endless until stopped).
 
@@ -161,7 +165,7 @@ def run_seconds(game: Game, settings: Settings) -> float:
     limit = settings.hours_per_game
     target = game_target(game.appid, settings)
     if target > 0:
-        needed = target - game.playtime_hours + TARGET_BUFFER_HOURS
+        needed = target - game.playtime_hours + buffer_hours(settings)
         hours = min(limit, needed) if limit > 0 else needed
         return max(60.0, hours * 3600)
     if limit > 0:
@@ -179,7 +183,7 @@ def start_minutes(rec: "handoff.HandoffJob", settings: Settings) -> int:
     minutes = max(0, int(rec.playtime_minutes))
     target = game_target(rec.appid, settings)
     if target > 0 and settings.hours_per_game <= 0 and rec.seconds > 60:
-        planned = round((target + TARGET_BUFFER_HOURS) * 60 - rec.seconds / 60)
+        planned = round((target + buffer_hours(settings)) * 60 - rec.seconds / 60)
         if 0 <= planned < minutes - 5:
             return planned
     return minutes
@@ -199,7 +203,7 @@ def reaches_target(game: Game, settings: Settings) -> bool:
         return settings.hours_per_game > 0
     if settings.hours_per_game <= 0:
         return True
-    return target - game.playtime_hours + TARGET_BUFFER_HOURS <= settings.hours_per_game
+    return target - game.playtime_hours + buffer_hours(settings) <= settings.hours_per_game
 
 
 def is_endless_mode(settings: Settings) -> bool:
