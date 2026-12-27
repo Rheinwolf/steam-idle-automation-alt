@@ -4,6 +4,12 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [5.5.3] – 2026-12-27
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`)
+
 ## [5.5.2] – 2026-12-27
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

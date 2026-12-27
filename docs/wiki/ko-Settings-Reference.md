@@ -219,6 +219,7 @@
 | `touch_games` | `all` | 대상 게임: `all` = 모든 게임 함께 / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
 | `touch_extra_minutes` | `1` | 추가 분, 0–30. Steam은 분 단위로 조금 늦게 집계합니다. 약간의 여유를 두면 목표에 확실히 도달합니다. (5.4.1) |
 | `touch_parallel` | `0` | 모든 게임을 몇 분씩: 동시 실행 수(0 = 자동), 0–32 (5.4.1) |
+| `run_save_restart` | `all` | 게임이 실행 중일 때 저장하면: `all` = 모든 게임을 멈춘 뒤 다시 시작 / `needed` = 시간이 바뀌는 게임만 다시 시작. 저장 버튼이 있는 설정에 적용됩니다. 실행된 시간은 어느 쪽이든 인정됩니다. (5.5.3) |
 | `list_start_tab` | `all` | 보기의 첫 목록: `all` = 전체 / `open` = 미완료 / `done` = 완료 / `skipped` = 건너뜀 (5.4.1) |
 | `list_start_when` | `switch` | 선택 시점: `switch` = 보기를 전환할 때마다 / `start` = 프로그램 시작 시에만, 이후 보기마다 목록을 기억 (5.4.1) |
 | `list_start_playtime` | `""` | 보기의 첫 목록 – 플레이타임: `""` = 모든 보기와 동일 (5.4.1) |

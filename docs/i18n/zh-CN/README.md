@@ -484,6 +484,7 @@ steam-idle serve playtime
 | 5.5.0 | iPhone：小组件追上 Android | ✅ |
 | 5.5.1 | Android 与 iPhone 应用看齐 | ✅ |
 | 5.5.2 | 手机设置重新整理，从一开始就处处相同 | ✅ |
+| 5.5.3 | 用“保存”按钮代替立即更改 | ✅ |
 
 ## 社区
 

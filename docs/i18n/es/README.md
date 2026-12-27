@@ -484,6 +484,7 @@ steam-idle serve playtime
 | 5.5.0 | iPhone: el widget alcanza a Android | ✅ |
 | 5.5.1 | Las apps de Android y iPhone al mismo nivel | ✅ |
 | 5.5.2 | Ajustes del móvil reordenados, iguales en todas partes desde el principio | ✅ |
+| 5.5.3 | Un botón Guardar en lugar de cambiarlo todo al instante | ✅ |
 
 ## Comunidad
 

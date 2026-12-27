@@ -494,6 +494,7 @@ steam-idle serve playtime
 | 5.5.0 | iPhone: the widget catches up with Android | ✅ |
 | 5.5.1 | Android and iPhone apps on the same footing | ✅ |
 | 5.5.2 | Phone settings in a new order, the same everywhere from the start | ✅ |
+| 5.5.3 | A Save button instead of changing everything at once | ✅ |
 
 ## For developers
 

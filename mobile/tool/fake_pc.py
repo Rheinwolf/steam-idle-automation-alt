@@ -492,6 +492,8 @@ def main() -> None:
     # a new shared code stays the old one here, so that one test cannot lock the others out
     phones = Phones(lambda: options, lambda **values: vars(options).update(values))
     if a.admin:
+        from steam_idle import phones as rules
+        rules.JOIN_PER_MINUTE = 1000                # every test is a new phone, and they come quickly
         for n, (name, model, system, role) in enumerate((("Kitchen tablet", "Pixel Tablet", "Android 16", "read"),
                                                          ("Phone in the sofa", "Pixel 7 Pro", "Android 13", "control"))):
             row = phones.join({"secret": "ab"[n] * 42 + "A", "name": name, "model": model, "os": system, "app": VERSION}, phones.shared())
