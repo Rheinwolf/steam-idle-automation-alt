@@ -162,6 +162,8 @@ class GlideEngine(QObject):
         bar, now = self._bar(), self._clock()
         if bar.value() != self._shown:           # the bar was dragged, a key was pressed, other rows came
             self.stop()
+            if self.orient == Qt.Orientation.Vertical:
+                self._moved(bar.value())     # and from there to a whole row
             return
         passed, self._last = min(LONGEST_FRAME, max(0.0, now - self._last)), now
         self._target = max(float(bar.minimum()), min(float(bar.maximum()), self._target))

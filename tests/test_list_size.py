@@ -40,7 +40,7 @@ class ListSizeTest(unittest.TestCase):
         begin = mock.patch.object(window.MainWindow, "_begin", lambda self: None)
         begin.start()
         cls.addClassCleanup(begin.stop)
-        cls.win = window.MainWindow(cfg.Settings(language="en"), Translator("en"))
+        cls.win = window.MainWindow(cfg.Settings(language="en", close_action="quit"), Translator("en"))
         cls.rows = [Row(100 + i, f"Game {i}", KIND_GAME, "open", 1.0, 0.1) for i in range(400)]
         cls.win.resize(1300, 760)
         cls.win.show()
@@ -79,6 +79,13 @@ class ListSizeTest(unittest.TestCase):
         rows, rest = divmod(table.viewport().height(), table.verticalHeader().defaultSectionSize())
         self.assertEqual(rest, 0, "a row is cut")
         return rows
+
+    def rest(self, bar, value):
+        """A busy test machine may need longer than the glide takes."""
+        end = time.monotonic() + 5
+        while bar.value() != value and time.monotonic() < end:
+            self.pump(0.05)
+        self.assertEqual(bar.value(), value, (bar.minimum(), bar.maximum()))
 
     def test_every_mode_has_a_list_of_the_same_height(self):
         modes = ("playtime", "achievements", "free")
@@ -145,11 +152,15 @@ class ListSizeTest(unittest.TestCase):
         self.assertEqual(self.win.settings.qt_list_zoom, 80)
 
     def test_a_dragged_list_comes_to_rest_on_a_whole_row(self):
+        from steam_idle.qt_ui import scrolling
         table = self.table("playtime")
         bar, row = table.verticalScrollBar(), table.room.row()
         bar.setValue(10 * row + 5)
-        self.pump(0.6)
-        self.assertEqual(bar.value(), 10 * row)
+        self.rest(bar, 10 * row)
+        engine = scrolling.engine_of(table.scrollDelagate)
+        engine.glide_to(20 * row)
+        bar.setValue(12 * row + 5)          # taken by hand in the middle of a glide
+        self.rest(bar, 12 * row)
         self.win.set_option("qt_scroll_snap", "pixel")
         bar.setValue(10 * row + 5)
         self.pump(0.4)
