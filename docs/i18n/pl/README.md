@@ -471,6 +471,7 @@ steam-idle serve playtime
 | 5.3.2 | Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida? | ✅ |
 | 5.3.3 | Komunikator: te same ustawienia na wszystkich urządzeniach | ✅ |
 | 5.3.4 | Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia | ✅ |
+| 5.3.5 | Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze | ✅ |
 
 ## Społeczność
 
