@@ -506,6 +506,7 @@ steam-idle serve playtime
 | 3.0.5 | Lists of the same size in every mode, and only whole rows | ✅ |
 | 3.0.6 | One number for every change, and a page for help and contact | ✅ |
 | 3.0.7 | A small party when your total playtime reaches a goal, on the PC and on the phone | ✅ |
+| 3.0.8 | Catch-up calculator for the playtime ranking of a game | ✅ |
 
 ## For developers
 
