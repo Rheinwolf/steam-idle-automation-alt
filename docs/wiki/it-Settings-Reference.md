@@ -150,6 +150,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `after_schedule` / `after_respect` / `after_repeat` | no / sì / no | Sospensione del PC – La fine della fascia oraria vale come finito / Attendi finché un altro programma tiene attivo il PC (film, download) / Ogni volta (altrimenti solo una volta, poi resta acceso) |
 | `after_window` / `after_from` / `after_to` | no / 22 / 7 | Sospensione del PC – Solo in certe ore / Dalle (ora) / Alle (ora) |
 | `after_desktop` / `after_phone` | sì / sì | Sospensione del PC – Messaggio su questo PC / Messaggio sul telefono |
+| `cost_on` | sì | Costi dell'elettricità – Mostra i costi dell'elettricità (5.4.6) |
+| `cost_watts` | 60 | Costi dell'elettricità – Consumo del PC durante l'idle (watt) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Costi dell'elettricità – Prezzo per kWh [0–10000] / Valuta (5.4.6) |
+| `cost_anyway` | `never` | Costi dell'elettricità – Il PC sarebbe acceso comunque?: `never` = No, è acceso solo per l'idle, `hours` = Sì, in certe ore, `always` = Sì, sempre (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Costi dell'elettricità – Acceso comunque dalle (ora) / Acceso comunque fino alle (ora) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Costi dell'elettricità – In questi giorni: `0` = Lun, `1` = Mar, `2` = Mer, `3` = Gio, `4` = Ven, `5` = Sab, `6` = Dom (5.4.6) |
+| `cost_extra_watts` | 5 | Costi dell'elettricità – Consumo in più dell'idle quando il PC è già acceso (watt) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Costi dell'elettricità – Che cosa conta: `playtime` = Tempo di gioco, `achievements` = Obiettivi (5.4.6) |
+| `cost_main` | `month` | Costi dell'elettricità – Numero grande: `today` = Oggi, `week` = Ultimi 7 giorni, `month` = Questo mese, `year` = Quest'anno, `all` = Tutto il registrato (5.4.6) |
+| `cost_night` | no | Costi dell'elettricità – Secondo prezzo in certe ore (tariffa notturna) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Costi dell'elettricità – Secondo prezzo per kWh [0–10000] / Secondo prezzo dalle (ora) / Secondo prezzo fino alle (ora) (5.4.6) |
 | `net_watch` | sì | Internet assente – Rileva quando manca internet (consigliato) (4.8.9) |
 | `net_check_minutes` | 1 | Internet assente – Controlla internet ogni … minuti (1–60, consigliato 1) (4.8.9) |
 | `net_compare` | sì | Internet assente – Confronta poi con Steam (consigliato) (4.8.9) |

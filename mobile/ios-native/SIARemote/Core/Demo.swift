@@ -267,7 +267,17 @@ final class Demo: @unchecked Sendable {
                 "rank": ["total_hours": hours, "per_day": 96, "reached": next - 100, "games": rows.count, "steps": steps,
                          "running": active, "paid": paid, "known": known, "ladder": NSNull()] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
+                "cost": cost(),
                 "review": Calendar(identifier: .gregorian).component(.year, from: .now)]
+    }
+
+    /// 60 W for 14 hours a day since 40 days.
+    private func cost() -> JSON {
+        let perDay = 0.06 * 14, days: [(String, Double)] = [("today", 0.5), ("week", 6.5), ("month", 20), ("year", 40), ("all", 40)]
+        var periods = JSON()
+        for (key, n) in days { periods[key] = ["cost": n * perDay * 0.373, "kwh": n * perDay, "seconds": Int(n * 50_400), "game_seconds": Int(n * 705_600)] as JSON }
+        return ["currency": "EUR", "main": "month", "typical": true, "since": Int(Date().timeIntervalSince1970) - 40 * 86_400, "watts": 60, "price": 0.373,
+                "extra_watts": NSNull(), "around": 0.06 * 24 * 30 * 0.373, "per_thousand": 1.6, "periods": periods]
     }
 
     /// A made-up year that always looks the same: 200 nights with a break in spring.

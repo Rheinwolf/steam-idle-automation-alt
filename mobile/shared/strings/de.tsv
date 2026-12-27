@@ -898,6 +898,19 @@ d_ladder_key	Steam Ladder nimmt den Schlüssel nicht an.
 d_ladder_unknown	Steam Ladder kennt dieses Profil nicht. Öffne es einmal auf steamladder.com.
 d_ladder_throttled	Steam Ladder bittet um eine Pause. Die App versucht es später noch einmal.
 d_ladder_network	Steam Ladder ist gerade nicht erreichbar.
+d_cost	Stromkosten
+d_cost_today	Heute
+d_cost_week	Letzte 7 Tage
+d_cost_month	Dieser Monat
+d_cost_year	Dieses Jahr
+d_cost_all	Alles Erfasste
+d_cost_estimate	Geschätzt mit %1$s W und %2$s pro kWh.
+d_cost_typical	Das sind typische Werte, nicht deine. Trag deine eigenen in den Einstellungen ein.
+d_cost_since	Erfasst seit %1$s.
+d_cost_none	Noch keine Laufzeit erfasst.
+d_cost_around	Tag und Nacht wären das etwa %1$s in 30 Tagen.
+d_cost_thousand	1.000 Spielstunden kosten etwa %1$s.
+d_cost_extra	Solange der PC sowieso an wäre, zählen nur %1$s W.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

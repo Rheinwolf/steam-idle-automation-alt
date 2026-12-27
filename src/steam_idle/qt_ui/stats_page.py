@@ -21,6 +21,7 @@ from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from .click_away import ClickAway
 from .common import apply_scrolling, flow_row, in_background, list_text_percent, mnemonic_safe, plain, size_rows
+from .cost_view import CostCard
 from .extras_view import UnlockHistory, open_quickest
 from .rank_view import RankCard
 from .review_dialog import open_review, reminder
@@ -167,6 +168,8 @@ class StatsPage(ScrollArea):
 
         self.rank = RankCard(win, body, on_total=self._show_total)
         root.addWidget(self.rank)
+        self.cost = CostCard(win, body)
+        root.addWidget(self.cost)
 
         grid = QGridLayout()
         grid.setSpacing(10)
@@ -237,6 +240,7 @@ class StatsPage(ScrollArea):
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
         self.rank.setVisible(self.win.settings.rank_card)
+        self.cost.setVisible(self.win.settings.cost_on)
         line = reminder(self.win.t, self.win.settings)
         self.review_line.setText(line)
         self.review_line.setVisible(bool(line))

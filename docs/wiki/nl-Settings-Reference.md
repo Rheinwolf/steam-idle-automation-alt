@@ -150,6 +150,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `after_schedule` / `after_respect` / `after_repeat` | uit / aan / uit | Slaapstand pc – Het einde van de schema-uren telt als klaar / Wachten zolang een ander programma de pc wakker houdt (film, download) / Elke keer (anders één keer, daarna blijft hij weer aan) |
 | `after_window` / `after_from` / `after_to` | uit / 22 / 7 | Slaapstand pc – Alleen op bepaalde uren / Van (uur) / Tot (uur) |
 | `after_desktop` / `after_phone` | aan / aan | Slaapstand pc – Melding op deze pc / Melding op de telefoon |
+| `cost_on` | aan | Stroomkosten – Stroomkosten tonen (5.4.6) |
+| `cost_watts` | 60 | Stroomkosten – Verbruik van de pc tijdens het idlen (watt) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Stroomkosten – Prijs per kWh [0–10000] / Valuta (5.4.6) |
+| `cost_anyway` | `never` | Stroomkosten – Zou de pc toch al aan staan?: `never` = Nee, hij draait alleen voor het idlen, `hours` = Ja, op bepaalde uren, `always` = Ja, altijd (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Stroomkosten – Toch al aan vanaf (uur) / Toch al aan tot (uur) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Stroomkosten – Op deze dagen: `0` = Ma, `1` = Di, `2` = Wo, `3` = Do, `4` = Vr, `5` = Za, `6` = Zo (5.4.6) |
+| `cost_extra_watts` | 5 | Stroomkosten – Extra verbruik door idlen als de pc toch al aan staat (watt) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Stroomkosten – Wat meetelt: `playtime` = Speeltijd, `achievements` = Prestaties (5.4.6) |
+| `cost_main` | `month` | Stroomkosten – Groot getal: `today` = Vandaag, `week` = Laatste 7 dagen, `month` = Deze maand, `year` = Dit jaar, `all` = Alles wat is vastgelegd (5.4.6) |
+| `cost_night` | uit | Stroomkosten – Tweede prijs op bepaalde uren (nachttarief) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Stroomkosten – Tweede prijs per kWh [0–10000] / Tweede prijs vanaf (uur) / Tweede prijs tot (uur) (5.4.6) |
 | `net_watch` | aan | Internetstoring – Merken wanneer het internet weg is (aanbevolen) (4.8.9) |
 | `net_check_minutes` | 1 | Internetstoring – Elke … minuten controleren of er internet is (1–60, aanbevolen 1) (4.8.9) |
 | `net_compare` | aan | Internetstoring – Daarna met Steam vergelijken (aanbevolen) (4.8.9) |

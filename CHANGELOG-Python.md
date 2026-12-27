@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.4.6] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_power_cost.py`)
+
 ## [5.3.8] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

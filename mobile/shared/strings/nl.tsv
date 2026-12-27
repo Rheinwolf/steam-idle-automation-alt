@@ -898,6 +898,19 @@ d_ladder_key	Steam Ladder accepteert de sleutel niet.
 d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
 d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
 d_ladder_network	Steam Ladder is nu niet bereikbaar.
+d_cost	Stroomkosten
+d_cost_today	Vandaag
+d_cost_week	Laatste 7 dagen
+d_cost_month	Deze maand
+d_cost_year	Dit jaar
+d_cost_all	Alles wat is vastgelegd
+d_cost_estimate	Geschat met %1$s W en %2$s per kWh.
+d_cost_typical	Dit zijn typische waarden, niet die van jou. Vul je eigen waarden in bij de instellingen.
+d_cost_since	Vastgelegd sinds %1$s.
+d_cost_none	Nog geen looptijd vastgelegd.
+d_cost_around	Dag en nacht zou dat ongeveer %1$s in 30 dagen zijn.
+d_cost_thousand	1.000 speeluren kosten ongeveer %1$s.
+d_cost_extra	Zolang de pc toch al aan zou staan, tellen alleen %1$s W.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

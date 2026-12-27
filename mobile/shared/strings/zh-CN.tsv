@@ -898,6 +898,19 @@ d_ladder_key	Steam Ladder 不接受该密钥。
 d_ladder_unknown	Steam Ladder 不认识这个资料。请在 steamladder.com 上打开一次。
 d_ladder_throttled	Steam Ladder 要求休息一下。应用稍后会再试。
 d_ladder_network	目前无法连接 Steam Ladder。
+d_cost	电费
+d_cost_today	今天
+d_cost_week	最近 7 天
+d_cost_month	本月
+d_cost_year	今年
+d_cost_all	全部记录
+d_cost_estimate	按 %1$s W、每千瓦时 %2$s 估算。
+d_cost_typical	这些是典型值，不是您的数值。请在设置中填写您自己的数值。
+d_cost_since	自 %1$s 起记录。
+d_cost_none	尚无运行时间记录。
+d_cost_around	若日夜运行，30 天约为 %1$s。
+d_cost_thousand	1,000 游戏小时约花费 %1$s。
+d_cost_extra	电脑本来就开着的时间只计 %1$s W。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

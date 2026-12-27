@@ -224,6 +224,9 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                /* 5.2.4: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
                "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
+  "cost": {"currency": "EUR", "main": "month", "typical": false, "since": 1797200000,    // 5.4.6: see below; null = switched off
+           "watts": 85, "price": 0.373, "extra_watts": 5, "around": 15.42, "per_thousand": 0.9127,
+           "periods": {"today": {"cost": 0.26, "kwh": 0.71, "seconds": 30070, "game_seconds": 923000}, "week": {}, "month": {}, "year": {}, "all": {}}},
   "review": 2026                                                            // 5.1.5: the year to look back on, only around New Year; else null
 }
 ```
@@ -238,6 +241,11 @@ once a minute and stop counting after ten minutes without an answer. A page that
 `busy` is false. `error`: how the last look went (`key`, `unknown`, `throttled`, `network` or empty). `wait`: seconds until the action works again.
 `fresh_at`: when Steam Ladder can read the hours again, 0 = right away. `requests` of `most`: what this program has sent in the last hour; Steam
 Ladder does not tell its own count, so other programs with the same key are not in it.
+
+`cost` (5.4.6) is what idling costs in electricity: running time × `watts` × `price` per kWh. It is always an estimate, so show it as one.
+`main`: the period to show first. `week`: today and the six days before. `seconds`: the PC was running games, `game_seconds`: the same, every game for
+itself. `typical`: nobody has entered own values yet. `extra_watts`: what counts while the PC would be on anyway, `null` = it only runs for idling.
+`since`: the oldest run that is known, 0 = none. `around`: 30 days day and night. `per_thousand`: 1,000 game hours, `null` = too little to tell.
 
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
 

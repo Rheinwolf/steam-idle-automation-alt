@@ -357,7 +357,18 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "known" to j("total_hours" to counted, "running" to active, "per_day" to 72, "reached" to above(counted) - 100, "steps" to listOf(step(above(counted), counted, 72)), "left_out" to 3),
             ),
             "schedule" to j("enabled" to false, "rules" to 0, "modes" to JSONObject()),
+            "cost" to cost(),
             "review" to calendar().get(GregorianCalendar.YEAR),
+        )
+    }
+
+    /** 60 W for 14 hours a day since 40 days. */
+    private fun cost(): JSONObject {
+        val days = linkedMapOf("today" to 0.5, "week" to 6.5, "month" to 20.0, "year" to 40.0, "all" to 40.0); val perDay = 0.06 * 14
+        return j(
+            "currency" to "EUR", "main" to "month", "typical" to true, "since" to clock() / 1000 - 40 * 86_400L, "watts" to 60, "price" to 0.373, "extra_watts" to null,
+            "around" to 0.06 * 24 * 30 * 0.373, "per_thousand" to 1.6,
+            "periods" to JSONObject(days.mapValues { (_, n) -> j("cost" to n * perDay * 0.373, "kwh" to n * perDay, "seconds" to (n * 14 * 3600).toInt(), "game_seconds" to (n * 14 * 3600 * 14).toInt()) }),
         )
     }
 

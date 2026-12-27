@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 5.3.6 | Le impostazioni del programma sul telefono | ✅ |
 | 5.3.7 | App per telefono: la demo non si mescola più con il tuo vero PC | ✅ |
 | 5.3.8 | Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC | ✅ |
+| 5.4.6 | Quanto costa l'idle in elettricità | ✅ |
 
 ## Comunità
 
