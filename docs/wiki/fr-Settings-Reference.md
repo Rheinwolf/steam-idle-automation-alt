@@ -261,6 +261,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondes entre deux vérifications / Minutes d'attente après la fin du jeu / Reprendre après ce nombre de minutes sans réponse (0 = continuer d'attendre) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | activé / activé / désactivé / vide | Interroger mes appareils Steam connectés (connexion Steam) / Interroger le profil Steam (clé Web API) / Compter aussi les jeux non Steam (liste des appareils seulement) / Appareils qui ne comptent pas |
 | `rank_card` | activé | Afficher le chasseur de classement sur la page des statistiques (4.3.8) |
+| `rank_cards_first` | activé | Afficher les cartes de chiffres au-dessus du chasseur de classement (5.3.9) |
 | `rank_view` | `all` | Compte à rebours et objectifs pour: `all` = Tout / `paid` = Jeux payants uniquement / `known` = Compte pour Steam (4.8.7) |
 | `rank_table` | activé | Afficher le tableau « tout / jeux payants uniquement » (4.8.7) |
 | `rank_goal_mode` | `list` | Objectifs: `list` = depuis une liste / `step` = toutes les tant d'heures |
@@ -268,6 +269,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_step_hours` | 2000 | Un objectif toutes les … heures |
 | `rank_step_rows` | 5 | Combien en afficher |
 | `rank_far_goal` | 100000 | Deuxième objectif à côté, en heures (0–100000000). Un objectif lointain avec son propre compte à rebours, à côté de celui de la prochaine étape. 0 le désactive ; une fois atteint, il disparaît. |
+| `rank_stripes` | `rows` | Colorer en alternance la liste des places et des objectifs: `rows` = une ligne sur deux / `columns` = une colonne sur deux / `both` = lignes et colonnes / `off` = pas du tout (5.3.9) |
 | `rank_clock` | `seconds` | Compte à rebours: `seconds` = à la seconde / `minutes` = à la minute / `days` = en jours |
 | `rank_titles` | activé | Afficher mon titre |
 | `rank_decimals` | 3 | Décimales du temps de jeu total (0–20). Pour le grand nombre de la page des statistiques et dans l'app mobile ; les petites cartes restent courtes. Steam ne compte que les minutes, le programme compte en direct tout ce qui est plus fin. Son horloge s'arrête aux nanosecondes : ps, fs et as ne sont que du spectacle. |
@@ -539,6 +541,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `swap_people` | [] | Échanger des cartes – Ajouter une personne (5.0.3) |
 | `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (5.0.3) |
 | `boom_timer_seconds` | 120 | Mode autodestruction – Minuteur de sécurité (secondes, au moins 120) (5.0.4) |
+| `boom_what` | `idle` | Mode autodestruction – Type d'autodestruction. « Pour de vrai » : Steam lance le jeu comme si vous aviez cliqué sur Jouer. Les logiciels, les outils, les jeux à mettre à jour et tout ce que les protections écartent restent dehors. Les jeux passant par un autre lanceur devront peut-être être fermés à la main. `idle` = Toute la bibliothèque en idle / `real` = Tous les jeux installés, pour de vrai / `both` = Les deux : installés pour de vrai, le reste en idle (5.4.0) |
+| `boom_phone` | off | Mode autodestruction – Les téléphones peuvent lancer ce mode. Désactivé (recommandé) : aucun téléphone ne peut le lancer, pas même un téléphone admin. L'arrêt marche toujours. Ce réglage ne se change qu'ici, sur le PC. (5.4.0) |
+| `boom_real_pause` | 5.0 | Mode autodestruction – Vrais jeux : pause entre deux (secondes) (5.4.0) |
+| `boom_real_max` | 0 | Mode autodestruction – Vrais jeux : au maximum (0 = tous) (5.4.0) |
+| `boom_real_grace` | 10 | Mode autodestruction – Vrais jeux : délai pour se fermer seuls (secondes) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Mode autodestruction – Ce qui démarre (5.0.4) |
 | `boom_excluded` | off | Mode autodestruction – Lancer aussi les jeux exclus (5.0.4) |
 | `boom_wave` | 10 | Mode autodestruction – Jeux par vague (5.0.4) |

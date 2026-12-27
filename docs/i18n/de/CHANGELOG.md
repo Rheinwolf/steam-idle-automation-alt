@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.4.0] – 2026-12-27
+
+### Neu – Selbstzerstörungsmodus: installierte Spiele in echt, und kein Handy darf ihn starten
+- **Jetzt auch in echt:** Unter „Art der Selbstzerstörung“ wählst du, was startet: „Die ganze Bibliothek im Idle“ (wie bisher), „Alle installierten Spiele in echt“ oder „Beides: Installierte in echt, der Rest im Idle“. Echte Spiele öffnen sich mit Fenster, Grafik und Ton. Beim Stoppen werden sie geschlossen, notfalls mit Gewalt: Nicht gespeicherter Fortschritt ist weg.
+- **Kein Handy darf ihn starten, auch kein Admin-Handy:** So ist es ab Werk. Statt der roten Warnung zeigt das Handy eine grüne Seite: „Puh, Glück gehabt! Du kannst diesen Modus nicht aus der Ferne starten. Dein PC lebt weiter.“ Erlauben kann es nur der PC, mit „Handys dürfen diesen Modus starten“. Stoppen geht immer.
+- **Wenn du es erlaubst, warnen beide:** Die rote Warnung am Handy bleibt, wie sie war. Auch der PC zeigt sie, mit dem Namen des Handys, dem Timer und dem Knopf „Entschärfen“.
+
 ## [5.3.8] – 2026-12-27
 
 ### Neu – Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC

@@ -354,6 +354,10 @@ def _boom(key: str, step: float = 1, **kw) -> Field:
     return number(key, *self_destruct.LIMITS[key], step, **kw)
 
 
+def _boom_real(s: Settings) -> bool:
+    return s.boom_what != "idle"
+
+
 def _rank(key: str, step: float = 1, **kw) -> Field:
     return number(key, *rh.LIMITS[key], step, **kw)
 
@@ -714,6 +718,8 @@ GROUPS: tuple[Group, ...] = (
             switch("limit_watch_phone", "lw_phone", needs=on("limit_watch")),
         ), title="lw_title", advanced=True),
         Section("boom_name", (
+            choice("boom_what", _pairs("boom_what_", self_destruct.WHATS), hint="boom_what_hint"),
+            switch("boom_phone", hint="boom_phone_hint"),
             _boom("boom_timer_seconds", 30),
             Field("boom_kinds", MULTI, choices=_pairs("boom_kind_", self_destruct.KINDS)),
             switch("boom_excluded", hint="boom_excluded_hint"),
@@ -721,6 +727,9 @@ GROUPS: tuple[Group, ...] = (
             _boom("boom_min_free_mb", 256),
             _boom("boom_wave"),
             _boom("boom_wave_pause", 0.5, digits=1),
+            _boom("boom_real_pause", 0.5, digits=1, needs=_boom_real),
+            _boom("boom_real_max", needs=_boom_real),
+            _boom("boom_real_grace", 5, needs=_boom_real),
             switch("boom_low_priority"),
             switch("boom_resume"),
             switch("boom_backup"),
@@ -852,6 +861,7 @@ GROUPS: tuple[Group, ...] = (
     Group("rank", "rk_title", "MARKET", (
         Section(items=(
             switch("rank_card"),
+            switch("rank_cards_first", needs=on("rank_card")),
             choice("rank_view", _pairs("rank_view_", rh.VIEWS)),
             switch("rank_table"),
             switch("rank_titles"),
@@ -864,6 +874,7 @@ GROUPS: tuple[Group, ...] = (
             _rank("rank_step_rows", needs=_steps),
             Field("rank_goals", TEXT, hint="rk_goals_hint", clean=str.strip, check=rh.goals_ok),
             _rank("rank_far_goal", 1000, hint="rk_far_hint"),
+            choice("rank_stripes", _pairs("rank_stripes_", rh.STRIPES)),
             choice("rank_clock", _pairs("rank_clock_", rh.CLOCKS)),
             choice("rank_pace", _pairs("rank_pace_", rh.PACES)),
         )),

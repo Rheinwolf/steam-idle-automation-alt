@@ -261,6 +261,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
 | `rank_card` | on | Show the rank hunter on the statistics page (4.3.8) |
+| `rank_cards_first` | on | Show the number cards above the rank hunter (5.3.9) |
 | `rank_view` | `all` | Countdown and goals for: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (4.8.7) |
 | `rank_table` | on | Show the table "everything / paid games only" (4.8.7) |
 | `rank_goal_mode` | `list` | Goals: `list` = from a list / `step` = every so many hours |
@@ -268,6 +269,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_step_hours` | 2000 | A goal every … hours |
 | `rank_step_rows` | 5 | How many of them to show |
 | `rank_far_goal` | 100000 | Second goal beside it, in hours (0–100000000). A far goal with a countdown of its own, next to the one of the next step. 0 turns it off; once reached it disappears. |
+| `rank_stripes` | `rows` | Shade the list of places and goals: `rows` = every other row / `columns` = every other column / `both` = rows and columns / `off` = not at all (5.3.9) |
 | `rank_clock` | `seconds` | Countdown: `seconds` = to the second / `minutes` = to the minute / `days` = in days |
 | `rank_titles` | on | Show my rank title |
 | `rank_decimals` | 3 | Decimals of the total playtime (0–20). For the big number on the statistics page and in the phone app; small cards stay short. Steam itself only counts minutes, the program counts everything finer live. Its clock ends at nanoseconds: ps, fs and as below that are pure show. |
@@ -539,6 +541,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `swap_people` | [] | Swap cards – Add person (5.0.3) |
 | `swap_hidden` | [] | Swap cards – Never ask this person (5.0.3) |
 | `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (5.0.4) |
+| `boom_what` | `idle` | Self-destruct mode – Kind of self-destruct. "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself. `idle` = The whole library idles / `real` = All installed games for real / `both` = Both: installed ones for real, the rest idles (5.4.0) |
+| `boom_phone` | off | Self-destruct mode – Phones may start this mode. Off (recommended): no phone can start it, not even an admin phone. Stopping always works. This switch can only be changed here on the PC. (5.4.0) |
+| `boom_real_pause` | 5.0 | Self-destruct mode – Real games: pause between two (seconds) (5.4.0) |
+| `boom_real_max` | 0 | Self-destruct mode – Real games: at most (0 = all) (5.4.0) |
+| `boom_real_grace` | 10 | Self-destruct mode – Real games: time to close by themselves (seconds) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Self-destruct mode – What starts (5.0.4) |
 | `boom_excluded` | off | Self-destruct mode – Also start excluded games (5.0.4) |
 | `boom_wave` | 10 | Self-destruct mode – Games per wave (5.0.4) |

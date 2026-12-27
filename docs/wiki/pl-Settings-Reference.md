@@ -261,6 +261,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
 | `rank_card` | wł. | Pokaż łowcę rankingów na stronie statystyk (4.3.8) |
+| `rank_cards_first` | wł. | Pokazuj karty z liczbami nad łowcą rankingów (5.3.9) |
 | `rank_view` | `all` | Odliczanie i cele dla: `all` = Wszystko / `paid` = Tylko płatne gry / `known` = Liczy się dla Steam (4.8.7) |
 | `rank_table` | wł. | Pokaż tabelę „wszystko / tylko płatne gry” (4.8.7) |
 | `rank_goal_mode` | `list` | Cele: `list` = z listy / `step` = co ileś godzin |
@@ -268,6 +269,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_step_hours` | 2000 | Cel co … godzin |
 | `rank_step_rows` | 5 | Ile z nich pokazać |
 | `rank_far_goal` | 100000 | Drugi cel obok, w godzinach (0–100000000). Odległy cel z własnym odliczaniem, obok odliczania do następnego etapu. 0 go wyłącza; po osiągnięciu znika. |
+| `rank_stripes` | `rows` | Cieniowanie listy miejsc i celów na przemian: `rows` = co drugi wiersz / `columns` = co druga kolumna / `both` = wiersze i kolumny / `off` = wcale (5.3.9) |
 | `rank_clock` | `seconds` | Odliczanie: `seconds` = co do sekundy / `minutes` = co do minuty / `days` = w dniach |
 | `rank_titles` | wł. | Pokaż mój tytuł |
 | `rank_decimals` | 3 | Miejsca po przecinku łącznego czasu gry (0–20). Dla dużej liczby na stronie statystyk i w aplikacji na telefon; małe karty pozostają krótkie. Steam liczy tylko minuty, wszystko dokładniejsze program dolicza na żywo. Jego zegar kończy się na nanosekundach: ps, fs i as to czysty pokaz. |
@@ -539,6 +541,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (5.0.3) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (5.0.3) |
 | `boom_timer_seconds` | 120 | Tryb samozniszczenia – Licznik bezpieczeństwa (sekundy, co najmniej 120) (5.0.4) |
+| `boom_what` | `idle` | Tryb samozniszczenia – Rodzaj samozniszczenia. „Naprawdę” oznacza: Steam uruchamia grę, jakbyś kliknął Graj. Programy, narzędzia, gry wymagające aktualizacji i wszystko, co wykluczają zabezpieczenia, nie biorą udziału. Gry z innym launcherem być może trzeba zamknąć samemu. `idle` = Cała biblioteka w idle / `real` = Wszystkie zainstalowane gry, naprawdę / `both` = Oba: zainstalowane naprawdę, reszta w idle (5.4.0) |
+| `boom_phone` | off | Tryb samozniszczenia – Telefony mogą uruchamiać ten tryb. Wyłączone (zalecane): żaden telefon go nie uruchomi, nawet telefon administratora. Zatrzymanie działa zawsze. Zmienisz to tylko tutaj, na komputerze. (5.4.0) |
+| `boom_real_pause` | 5.0 | Tryb samozniszczenia – Prawdziwe gry: przerwa między dwiema (sekundy) (5.4.0) |
+| `boom_real_max` | 0 | Tryb samozniszczenia – Prawdziwe gry: najwyżej (0 = wszystkie) (5.4.0) |
+| `boom_real_grace` | 10 | Tryb samozniszczenia – Prawdziwe gry: czas na samodzielne zamknięcie (sekundy) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Tryb samozniszczenia – Co się uruchamia (5.0.4) |
 | `boom_excluded` | off | Tryb samozniszczenia – Uruchamiaj też wykluczone gry (5.0.4) |
 | `boom_wave` | 10 | Tryb samozniszczenia – Gier na falę (5.0.4) |

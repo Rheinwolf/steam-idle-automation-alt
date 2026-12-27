@@ -475,6 +475,8 @@ steam-idle serve playtime
 | 5.3.6 | Le impostazioni del programma sul telefono | ✅ |
 | 5.3.7 | App per telefono: la demo non si mescola più con il tuo vero PC | ✅ |
 | 5.3.8 | Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC | ✅ |
+| 5.3.9 | Cacciatore di classifica: posizioni e ore in un solo elenco, schede dei numeri in alto | ✅ |
+| 5.4.0 | Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla | ✅ |
 
 ## Comunità
 

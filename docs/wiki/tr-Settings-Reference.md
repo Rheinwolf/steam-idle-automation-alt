@@ -261,6 +261,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | İki denetim arasındaki saniye / Oyun bittikten sonra beklenecek dakika / Yanıtsız geçen bu kadar dakikadan sonra devam et (0 = beklemeyi sürdür) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | açık / açık / kapalı / boş | Oturum açık Steam cihazlarıma sor (Steam girişi) / Steam profiline sor (Web API anahtarı) / Steam dışı oyunları da say (yalnızca cihaz listesi) / Sayılmayan cihazlar |
 | `rank_card` | açık | Sıralama avcısını istatistik sayfasında göster (4.3.8) |
+| `rank_cards_first` | açık | Sayı kartlarını sıralama avcısının üstünde göster (5.3.9) |
 | `rank_view` | `all` | Geri sayım ve hedefler: `all` = Tümü / `paid` = Yalnızca ücretli oyunlar / `known` = Steam'in saydığı (4.8.7) |
 | `rank_table` | açık | “Tümü / yalnızca ücretli oyunlar” tablosunu göster (4.8.7) |
 | `rank_goal_mode` | `list` | Hedefler: `list` = listeden / `step` = belirli saatte bir |
@@ -268,6 +269,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_step_hours` | 2000 | Her … saatte bir hedef |
 | `rank_step_rows` | 5 | Kaç tanesi gösterilsin |
 | `rank_far_goal` | 100000 | Yanında ikinci hedef, saat olarak (0–100000000). Sonraki aşamanın geri sayımının yanında, kendi geri sayımı olan uzak bir hedef. 0 kapatır; ulaşılınca kaybolur. |
+| `rank_stripes` | `rows` | Sıra ve hedef listesini dönüşümlü renklendir: `rows` = iki satırda bir / `columns` = iki sütunda bir / `both` = satırlar ve sütunlar / `off` = hiç (5.3.9) |
 | `rank_clock` | `seconds` | Geri sayım: `seconds` = saniyesine kadar / `minutes` = dakikasına kadar / `days` = gün olarak |
 | `rank_titles` | açık | Unvanımı göster |
 | `rank_decimals` | 3 | Toplam oyun süresinin ondalık basamakları (0–20). İstatistik sayfasındaki ve telefon uygulamasındaki büyük sayı için; küçük kartlar kısa kalır. Steam yalnızca dakikaları sayar, daha ince olan her şeyi program canlı sayar. Saati nanosaniyede biter: altındaki ps, fs ve as tamamen gösteridir. |
@@ -539,6 +541,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `swap_people` | [] | Kart takası – Kişi ekle (5.0.3) |
 | `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (5.0.3) |
 | `boom_timer_seconds` | 120 | Kendini imha modu – Güvenlik sayacı (saniye, en az 120) (5.0.4) |
+| `boom_what` | `idle` | Kendini imha modu – İmha türü. "Gerçekten" şu demek: Steam oyunu, Oyna'ya tıklamışsınız gibi başlatır. Programlar, araçlar, güncelleme bekleyen oyunlar ve korumaların dışladığı her şey dışarıda kalır. Başka bir başlatıcıyla çalışan oyunları kendiniz kapatmanız gerekebilir. `idle` = Tüm kütüphane boşta çalışır / `real` = Yüklü tüm oyunlar, gerçekten / `both` = İkisi de: yüklüler gerçekten, kalanı boşta (5.4.0) |
+| `boom_phone` | off | Kendini imha modu – Telefonlar bu modu başlatabilir. Kapalı (önerilir): hiçbir telefon başlatamaz, yönetici telefonu bile. Durdurmak her zaman çalışır. Yalnızca burada, bilgisayarda değiştirilebilir. (5.4.0) |
+| `boom_real_pause` | 5.0 | Kendini imha modu – Gerçek oyunlar: iki oyun arası (saniye) (5.4.0) |
+| `boom_real_max` | 0 | Kendini imha modu – Gerçek oyunlar: en fazla (0 = hepsi) (5.4.0) |
+| `boom_real_grace` | 10 | Kendini imha modu – Gerçek oyunlar: kendiliğinden kapanma süresi (saniye) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Kendini imha modu – Neler başlar (5.0.4) |
 | `boom_excluded` | off | Kendini imha modu – Hariç tutulan oyunları da başlat (5.0.4) |
 | `boom_wave` | 10 | Kendini imha modu – Dalga başına oyun (5.0.4) |

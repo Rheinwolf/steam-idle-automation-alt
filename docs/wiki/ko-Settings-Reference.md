@@ -261,6 +261,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
 | `rank_card` | 켜짐 | 통계 페이지에 순위 사냥꾼 표시 (4.3.8) |
+| `rank_cards_first` | 켜짐 | 숫자 카드를 순위 사냥꾼 위에 표시 (5.3.9) |
 | `rank_view` | `all` | 카운트다운과 목표 기준: `all` = 전체 / `paid` = 유료 게임만 / `known` = Steam이 세는 수 (4.8.7) |
 | `rank_table` | 켜짐 | “전체 / 유료 게임만” 표 표시 (4.8.7) |
 | `rank_goal_mode` | `list` | 목표: `list` = 목록에서 / `step` = 일정 시간마다 |
@@ -268,6 +269,7 @@
 | `rank_step_hours` | 2000 | … 시간마다 목표 하나 |
 | `rank_step_rows` | 5 | 표시할 개수 |
 | `rank_far_goal` | 100000 | 옆에 표시할 두 번째 목표(시간) (0–100000000). 다음 단계의 카운트다운 옆에 자체 카운트다운이 있는 먼 목표를 표시합니다. 0이면 끄고, 달성하면 사라집니다. |
+| `rank_stripes` | `rows` | 순위와 목표 목록을 번갈아 색칠: `rows` = 한 행씩 걸러 / `columns` = 한 열씩 걸러 / `both` = 행과 열 / `off` = 사용 안 함 (5.3.9) |
 | `rank_clock` | `seconds` | 카운트다운: `seconds` = 초 단위까지 / `minutes` = 분 단위까지 / `days` = 일 단위 |
 | `rank_titles` | 켜짐 | 내 칭호 표시 |
 | `rank_decimals` | 3 | 총 플레이 시간의 소수점 자릿수 (0–20). 통계 페이지와 휴대폰 앱의 큰 숫자에 적용되며 작은 카드는 짧게 유지됩니다. Steam은 분 단위로만 세고, 더 세밀한 부분은 프로그램이 실시간으로 셉니다. 프로그램의 시계는 나노초까지입니다. 그 아래의 ps, fs, as는 순전히 쇼입니다. |
@@ -539,6 +541,11 @@
 | `swap_people` | [] | 카드 교환 – 사람 추가 (5.0.3) |
 | `swap_hidden` | [] | 카드 교환 – 이 사람에게 묻지 않기 (5.0.3) |
 | `boom_timer_seconds` | 120 | 자폭 모드 – 안전 타이머(초, 최소 120) (5.0.4) |
+| `boom_what` | `idle` | 자폭 모드 – 자폭 종류. "진짜로"는 플레이를 누른 것처럼 Steam이 게임을 실행한다는 뜻입니다. 프로그램, 도구, 업데이트가 필요한 게임, 보호 기능이 막는 것은 빠집니다. 다른 런처로 실행되는 게임은 직접 닫아야 할 수 있습니다. `idle` = 라이브러리 전체를 방치 실행 / `real` = 설치된 모든 게임을 진짜로 / `both` = 둘 다: 설치된 게임은 진짜로, 나머지는 방치 (5.4.0) |
+| `boom_phone` | off | 자폭 모드 – 휴대폰에서 이 모드 시작 허용. 끔(권장): 관리자 휴대폰을 포함해 어떤 휴대폰도 시작할 수 없습니다. 중지는 항상 됩니다. 이 스위치는 PC에서만 바꿀 수 있습니다. (5.4.0) |
+| `boom_real_pause` | 5.0 | 자폭 모드 – 진짜 게임: 실행 간격(초) (5.4.0) |
+| `boom_real_max` | 0 | 자폭 모드 – 진짜 게임: 최대 개수(0 = 전부) (5.4.0) |
+| `boom_real_grace` | 10 | 자폭 모드 – 진짜 게임: 스스로 닫힐 시간(초) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | 자폭 모드 – 시작할 대상 (5.0.4) |
 | `boom_excluded` | off | 자폭 모드 – 제외한 게임도 시작 (5.0.4) |
 | `boom_wave` | 10 | 자폭 모드 – 한 번에 시작할 게임 수 (5.0.4) |

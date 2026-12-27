@@ -544,6 +544,8 @@ class Settings:
     rank_ladder_rows: int = 5
     rank_ladder_refresh: bool = True
     rank_ladder_refresh_hours: int = 4
+    rank_stripes: str = "rows"
+    rank_cards_first: bool = True
     rank_places: bool = True
     rank_place_step: int = 0
     rank_place_rows: int = 5
@@ -810,6 +812,11 @@ class Settings:
     boom_backup: bool = True              # copies of settings, lists and databases before the start
     boom_beat_seconds: float = 1.0        # how often the crash log notes the state of the PC
     boom_keep_logs: int = 10
+    boom_what: str = "idle"               # idle = the whole library | real = the installed games, really started | both
+    boom_phone: bool = False              # may a phone start it? Off counts for admin phones too, stopping always works
+    boom_real_pause: float = 5.0          # seconds between two real games
+    boom_real_max: int = 0                # at most so many real games, 0 = all that are installed
+    boom_real_grace: int = 10             # seconds a real game has to close by itself, then it is ended by force
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours

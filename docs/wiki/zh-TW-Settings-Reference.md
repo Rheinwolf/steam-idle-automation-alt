@@ -261,6 +261,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
 | `rank_card` | 開 | 在統計頁面顯示排名獵人 (4.3.8) |
+| `rank_cards_first` | 開 | 在排名獵人上方顯示數字卡片 (5.3.9) |
 | `rank_view` | `all` | 倒數與目標對象: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (4.8.7) |
 | `rank_table` | 開 | 顯示「全部 / 僅付費遊戲」表格 (4.8.7) |
 | `rank_goal_mode` | `list` | 目標: `list` = 來自清單 / `step` = 每隔若干小時 |
@@ -268,6 +269,7 @@
 | `rank_step_hours` | 2000 | 每 … 小時一個目標 |
 | `rank_step_rows` | 5 | 顯示幾個 |
 | `rank_far_goal` | 100000 | 旁邊的第二個目標（小時） (0–100000000). 一個較遠的目標，有自己的倒數，顯示在下一階段的倒數旁邊。0 為關閉；達到後自動消失。 |
+| `rank_stripes` | `rows` | 名次與目標清單交替著色: `rows` = 隔列 / `columns` = 隔欄 / `both` = 列和欄 / `off` = 不著色 (5.3.9) |
 | `rank_clock` | `seconds` | 倒數: `seconds` = 精確到秒 / `minutes` = 精確到分鐘 / `days` = 以天計 |
 | `rank_titles` | 開 | 顯示我的稱號 |
 | `rank_decimals` | 3 | 總遊戲時數的小數位數 (0–20). 用於統計頁面和手機 App 中的大數字；小卡片保持簡短。Steam 本身只按分鐘計算，更細的部分由程式即時累加。程式的時鐘只到奈秒：再往下的 ps、fs 和 as 純屬表演。 |
@@ -539,6 +541,11 @@
 | `swap_people` | [] | 交換卡片 – 新增使用者 (5.0.3) |
 | `swap_hidden` | [] | 交換卡片 – 永不詢問此人 (5.0.3) |
 | `boom_timer_seconds` | 120 | 自毀模式 – 安全倒數（秒，至少 120） (5.0.4) |
+| `boom_what` | `idle` | 自毀模式 – 自毀方式. 「真正啟動」是指 Steam 像您點擊「開始遊戲」那樣啟動遊戲。軟體、工具、需要更新的遊戲以及被保護規則排除的內容不會啟動。透過其他啟動器執行的遊戲可能需要您自行關閉。 `idle` = 整個收藏庫掛機 / `real` = 真正啟動所有已安裝的遊戲 / `both` = 兩者：已安裝的真正啟動，其餘掛機 (5.4.0) |
+| `boom_phone` | off | 自毀模式 – 允許手機啟動此模式. 關閉（建議）：任何手機都不能啟動，管理員手機也不行。停止始終可用。此開關只能在這台電腦上變更。 (5.4.0) |
+| `boom_real_pause` | 5.0 | 自毀模式 – 真正的遊戲：啟動間隔（秒） (5.4.0) |
+| `boom_real_max` | 0 | 自毀模式 – 真正的遊戲：最多（0 = 全部） (5.4.0) |
+| `boom_real_grace` | 10 | 自毀模式 – 真正的遊戲：自行關閉的時間（秒） (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | 自毀模式 – 啟動哪些 (5.0.4) |
 | `boom_excluded` | off | 自毀模式 – 也啟動已排除的遊戲 (5.0.4) |
 | `boom_wave` | 10 | 自毀模式 – 每波遊戲數 (5.0.4) |

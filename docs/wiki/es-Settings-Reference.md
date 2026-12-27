@@ -261,6 +261,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre dos comprobaciones / Minutos de espera al terminar el juego / Continuar tras estos minutos sin respuesta (0 = seguir esperando) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sí / sí / no / vacío | Consultar mis dispositivos de Steam conectados (inicio de sesión) / Consultar el perfil de Steam (clave Web API) / Contar también juegos ajenos a Steam (solo lista de dispositivos) / Dispositivos que no cuentan |
 | `rank_card` | sí | Mostrar el cazador de puestos en la página de estadísticas (4.3.8) |
+| `rank_cards_first` | sí | Mostrar las tarjetas de números encima del cazador de puestos (5.3.9) |
 | `rank_view` | `all` | Cuenta atrás y metas para: `all` = Todo / `paid` = Solo juegos de pago / `known` = Cuenta para Steam (4.8.7) |
 | `rank_table` | sí | Mostrar la tabla «todo / solo juegos de pago» (4.8.7) |
 | `rank_goal_mode` | `list` | Metas: `list` = de una lista / `step` = cada cierto número de horas |
@@ -268,6 +269,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `rank_step_hours` | 2000 | Una meta cada … horas |
 | `rank_step_rows` | 5 | Cuántas mostrar |
 | `rank_far_goal` | 100000 | Segundo objetivo al lado, en horas (0–100000000). Un objetivo lejano con su propia cuenta atrás, junto a la de la próxima etapa. 0 lo desactiva; al alcanzarlo, desaparece. |
+| `rank_stripes` | `rows` | Sombrear alternamente la lista de puestos y metas: `rows` = una de cada dos filas / `columns` = una de cada dos columnas / `both` = filas y columnas / `off` = nada (5.3.9) |
 | `rank_clock` | `seconds` | Cuenta atrás: `seconds` = al segundo / `minutes` = al minuto / `days` = en días |
 | `rank_titles` | sí | Mostrar mi título |
 | `rank_decimals` | 3 | Decimales del tiempo de juego total (0–20). Para el número grande de la página de estadísticas y de la app móvil; las tarjetas pequeñas siguen siendo breves. Steam solo cuenta minutos y el programa cuenta en directo todo lo más fino. Su reloj termina en los nanosegundos: ps, fs y as son puro espectáculo. |
@@ -539,6 +541,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `swap_people` | [] | Cambiar cromos – Añadir persona (5.0.3) |
 | `swap_hidden` | [] | Cambiar cromos – No preguntar nunca a esta persona (5.0.3) |
 | `boom_timer_seconds` | 120 | Modo autodestrucción – Temporizador de seguridad (segundos, mínimo 120) (5.0.4) |
+| `boom_what` | `idle` | Modo autodestrucción – Tipo de autodestrucción. «De verdad» significa: Steam inicia el juego como si hubieras pulsado Jugar. Quedan fuera los programas, las herramientas, los juegos pendientes de actualizar y todo lo que excluyen las protecciones. Los juegos con otro lanzador quizá tengas que cerrarlos tú. `idle` = Toda la biblioteca en idle / `real` = Todos los juegos instalados, de verdad / `both` = Ambos: los instalados de verdad, el resto en idle (5.4.0) |
+| `boom_phone` | off | Modo autodestrucción – Los móviles pueden iniciar este modo. Desactivado (recomendado): ningún móvil puede iniciarlo, ni siquiera uno de administrador. Parar siempre funciona. Solo se cambia aquí, en el PC. (5.4.0) |
+| `boom_real_pause` | 5.0 | Modo autodestrucción – Juegos reales: pausa entre dos (segundos) (5.4.0) |
+| `boom_real_max` | 0 | Modo autodestrucción – Juegos reales: como máximo (0 = todos) (5.4.0) |
+| `boom_real_grace` | 10 | Modo autodestrucción – Juegos reales: tiempo para cerrarse solos (segundos) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Modo autodestrucción – Qué se inicia (5.0.4) |
 | `boom_excluded` | off | Modo autodestrucción – Iniciar también los juegos excluidos (5.0.4) |
 | `boom_wave` | 10 | Modo autodestrucción – Juegos por oleada (5.0.4) |
