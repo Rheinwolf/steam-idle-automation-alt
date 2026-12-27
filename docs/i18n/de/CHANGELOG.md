@@ -8,6 +8,45 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.4.8] – 2026-12-27
+
+### Neu – Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App
+- **Sagen oder tippen:** Ein Mikrofon-Knopf in der Übersicht öffnet die Seite. „Starte Portal 2“, „Stopp alles“ und „12 Spiele gleichzeitig“ klappen, und der PC findet das Spiel auch, wenn der Name nur halb verstanden wurde.
+- **Erst zeigen, dann ausführen:** Du siehst, was gehört wurde und was der PC tun würde, und erst dein Tipp führt es aus. Auf Wunsch läuft es nach 3 Sekunden oder es wird nur bei Zweifeln gefragt. Erfolge freischalten braucht immer einen eigenen Tipp.
+- **Kein neuer Dienst, keine Kosten:** Zuhören tut die Spracherkennung des Handys, den Satz versteht dein PC, in 17 Sprachen. Die Android-App bekommt keinen Zugriff auf das Mikrofon, das iPhone fragt einmal.
+- **iPhone: auch mit Siri und Kurzbefehlen:** „Befehl für GAMING-PC“ fragt nach dem Satz, wiederholt, was verstanden wurde, und führt es dann aus.
+
+## [5.4.7] – 2026-12-27
+
+### Neu – Android: Widget für den Startbildschirm
+- **Dein PC auf dem Startbildschirm:** Das Widget zeigt Fortschritt, Restzeit und die laufenden Spiele mit Cover, das sich mit Farbe füllt, je näher das Ziel rückt. Es passt sich seiner Größe an, vom schmalen Streifen bis zur ganzen Liste. Antippen öffnet die passende Seite oder das Spiel, ein Knopf fragt neu nach, ein anderer startet oder stoppt. Erfolge kann das Widget nur stoppen, weil die App vor dem Freischalten nachfragt.
+- **Jedes Widget mit eigenen Einstellungen:** welcher PC, Spielzeit, Erfolge, Gratis-Pakete oder alles auf einen Blick, hell oder dunkel, Durchsichtigkeit, Schriftgröße, Anzahl und Reihenfolge der Spiele und vieles mehr. Hinzufügen kannst du es in den App-Einstellungen oder indem du eine freie Stelle auf dem Startbildschirm gedrückt hältst; ab Android 12 änderst du es, indem du das Widget gedrückt hältst.
+- **Schont den Akku, auch unterwegs:** Es fragt alle 30 Minuten (einstellbar, oder nur beim Antippen), pausiert bei schwachem Akku und geht auch über dein Cloudflare-Postfach. Solange die App oder „Sofort melden“ an ist, hört es einfach mit. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen. In der Demo zeigt es nur den erfundenen PC.
+- **Android: „Spielbilder zeigen“ lässt sich abschalten:** Dann laden weder App noch Widget Bilder von Steam. Die Datenschutzerklärung versprach diesen Schalter schon, bisher hatte ihn aber nur die iPhone-App.
+
+## [5.4.6] – 2026-12-27
+
+### Neu – Was das Idlen an Strom kostet
+- **Ein schlichter Betrag statt Bauchgefühl:** Die Statistik-Seite am PC und die Seite *Spielzeit* am Handy zeigen, was das Idlen heute, in 7 Tagen, diesen Monat, dieses Jahr und insgesamt kostet. Schon erfasste Stunden zählen mit. Viele Spiele gleichzeitig sind trotzdem nur ein PC, sein Strom wird also nur einmal gezählt.
+- **Eine Schätzung, und so steht es auch da:** Das Programm kann den Verbrauch nicht messen. Es beginnt mit typischen Werten (60 W, 0,373 € pro kWh) und sagt das dazu, bis du deine eigenen einträgst. Änderst du einen Wert, wird die Vergangenheit neu gerechnet.
+- **Wenn der PC sowieso an ist:** Dann zählen nur die paar Watt, die das Idlen zusätzlich braucht, immer oder zu den Uhrzeiten und Tagen, die du auswählst. Ein zweiter Preis für Nachtstrom geht auch, dazu 30 Währungen.
+
+## [5.4.5] – 2026-12-27
+
+### Neu – Aufholrechner für die Spielzeit-Rangliste eines Spiels
+- **Wann überholst du wen:** Trag die Stunden anderer Spieler ein, gern mehrere auf einmal. Die App zeigt, wie lange es dauert und an welchem Tag du vorn liegst: wenn der andere aufhört, wenn er so weitermacht und wenn er 24/7 läuft. Deine eigenen Stunden stehen schon da.
+- **Link statt Tippen:** Füg den Link zu einem öffentlichen Steam-Profil ein, dann holt der PC die Stunden und das Tempo der letzten zwei Wochen direkt von Steam. Bei eingetippten Stunden rechnet die App das Tempo aus, sobald du sie einen Tag später noch einmal einträgst.
+- **Sie sagt auch „nie“:** Ein Spiel zählt höchstens 24 Stunden am Tag, wer rund um die Uhr läuft, ist also nicht einzuholen. Die App warnt auch, wenn deine Ziel-Spielzeit das Spiel vorher stoppen würde.
+- **Wo du ihn findest:** Rechtsklick auf ein Spiel in der Spielzeit-Liste → „In der Rangliste aufholen …“, oder der Knopf „Aufholrechner“ auf der Statistikseite. Das Handy zeigt das Ergebnis auf der Seite des Spiels. Die Ranglisten einzelner Spiele auf steamladder.com liest die App nicht aus, ein Link öffnet sie.
+
+## [5.4.4] – 2026-12-27
+
+### Neu – Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy
+- **20.000 Stunden gibt es nur einmal:** Erreicht deine Gesamtspielzeit ein Ziel, sagen PC und Handy-App Bescheid. Jedes Ziel wird genau einmal gefeiert, auch nach einem Neustart. Lag es bis zu 7 Tage vor diesem Update, wird die Feier nachgeholt.
+- **Sie stört nicht:** ein kleiner Hinweis mit dem Knopf „Bild zeigen“, mehr nicht. Er wartet, solange du selbst spielst, und nachts bis zum Morgen.
+- **Ein Bild zum Teilen:** deine Stunden, die Tage am Stück, das Datum und die Zahl der Spiele, breit, quadratisch oder hochkant. Am PC speicherst oder kopierst du es, am Handy teilst du es. Bis dahin bleibt es auf deinem Gerät. Alle geschafften Ziele stehen unter *Erreichte Ziele*.
+- **Deine Ziele:** 20.000 Stunden sind nur der Anfang. Unter *Einstellungen → Ranglisten-Jäger → Feier bei einem Ziel* trägst du beliebig viele ein, auch mit Namen, oder feierst die Etappen des Countdowns. Konfetti, Ruhezeit, Farben und der Inhalt des Bildes sind ebenfalls einstellbar.
+
 ## [5.4.2] – 2026-12-27
 
 ### Neu – Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist

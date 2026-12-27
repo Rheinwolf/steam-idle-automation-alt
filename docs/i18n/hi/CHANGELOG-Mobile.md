@@ -4,6 +4,36 @@
 
 फ़ोन ऐप का वर्शन नंबर PC प्रोग्राम जैसा ही है और हर रिलीज़ के लिए दोबारा बनाया जाता है। जो वर्शन यहाँ नहीं है, उसमें ऐप में कोई बदलाव नहीं है।
 
+## [5.4.8] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.4.7] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`)
+
+## [5.4.6] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +1 (`CoreTest.kt`)
+
+## [5.4.5] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
+
+## [5.4.4] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.4.3] – 2026-12-27
 
 कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।

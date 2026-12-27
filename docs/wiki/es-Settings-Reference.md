@@ -143,6 +143,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | ¿A qué juego hoy? – «Nunca jugado de verdad» hasta … horas [0–100] / «Olvidado» tras … días sin jugar [1–3650] / No repetir las últimas … sugerencias [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | sí / sí / sí | ¿A qué juego hoy? – Contar solo el juego real: restar el tiempo acumulado por esta app / También juegos gratuitos / También juegos de la familia de Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | no / no / sí | ¿A qué juego hoy? – También demos, herramientas y bandas sonoras / También juegos sin datos / Hacer rodar el dado |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calculadora de alcance – Mis horas al día (5.4.5): `nonstop` = las 24 horas, `weeks` = como en las últimas dos semanas, `own` = número propio [1–24] |
+| `chase_lead` | 1 | Calculadora de alcance – Horas de ventaja que cuentan como superado |
+| `chase_still` / `chase_same` / `chase_nonstop` | sí / sí / sí | Calculadora de alcance – Mostrar estos casos: Si se detiene / Si sigue igual / Si juega las 24 horas |
+| `chase_sort` | `hours` | Calculadora de alcance – Orden: `hours` = más horas primero, `soon` = antes superado primero |
+| `chase_refresh_hours` | 12 | Calculadora de alcance – Volver a leer los perfiles públicos tras … horas (0 = solo con el botón) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Calculadora de alcance – Buscar un juego (AppID) / Jugador |
 | `dice_conds` / `dice_match` | `[]` / `all` | ¿A qué juego hoy? – Condiciones propias / Un juego encaja si cumple: `all` = todas las condiciones, `any` = al menos una condición |
 | `dice_never` / `dice_last` | `[]` / `[]` | ¿A qué juego hoy? – Nunca sugeridos (AppIDs) / No repetir las últimas … sugerencias (AppIDs) |
 | `awake_on` | sí | Reposo del PC – Mantener el PC activo mientras algo esté en marcha (5.1.7) |
@@ -155,6 +161,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `after_schedule` / `after_respect` / `after_repeat` | no / sí / no | Reposo del PC – El fin del horario cuenta como terminado / Esperar mientras otro programa mantenga activo el PC (película, descarga) / Cada vez (si no, solo una vez y luego sigue encendido) |
 | `after_window` / `after_from` / `after_to` | no / 22 / 7 | Reposo del PC – Solo a ciertas horas / Desde (hora) / Hasta (hora) |
 | `after_desktop` / `after_phone` | sí / sí | Reposo del PC – Mensaje en este PC / Mensaje en el teléfono |
+| `cost_on` | sí | Coste de la electricidad – Mostrar el coste de la electricidad (5.4.6) |
+| `cost_watts` | 60 | Coste de la electricidad – Consumo del PC durante el idle (vatios) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Coste de la electricidad – Precio por kWh [0–10000] / Moneda (5.4.6) |
+| `cost_anyway` | `never` | Coste de la electricidad – ¿Estaría el PC encendido de todos modos?: `never` = No, solo funciona para el idle, `hours` = Sí, a ciertas horas, `always` = Sí, siempre (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Coste de la electricidad – Encendido de todos modos desde (hora) / Encendido de todos modos hasta (hora) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Coste de la electricidad – En estos días: `0` = Lun, `1` = Mar, `2` = Mié, `3` = Jue, `4` = Vie, `5` = Sáb, `6` = Dom (5.4.6) |
+| `cost_extra_watts` | 5 | Coste de la electricidad – Consumo extra del idle cuando el PC ya está encendido (vatios) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Coste de la electricidad – Qué cuenta: `playtime` = Tiempo de juego, `achievements` = Logros (5.4.6) |
+| `cost_main` | `month` | Coste de la electricidad – Número grande: `today` = Hoy, `week` = Últimos 7 días, `month` = Este mes, `year` = Este año, `all` = Todo lo registrado (5.4.6) |
+| `cost_night` | no | Coste de la electricidad – Segundo precio a ciertas horas (tarifa nocturna) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Coste de la electricidad – Segundo precio por kWh [0–10000] / Segundo precio desde (hora) / Segundo precio hasta (hora) (5.4.6) |
 | `net_watch` | sí | Corte de internet – Detectar cuando no hay internet (recomendado) (4.8.9) |
 | `net_check_minutes` | 1 | Corte de internet – Comprobar internet cada … minutos (1–60, recomendado 1) (4.8.9) |
 | `net_compare` | sí | Corte de internet – Comparar después con Steam (recomendado) (4.8.9) |
@@ -310,6 +327,25 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `rank_place_rows` | 5 | Cuántos próximos puestos mostrar (5.3.0) |
 | `rank_place_step` | 0 | Pasos entre los puestos. 1 = cada puesto. 0 = automático: números redondos adecuados a tu puesto. (5.3.0) |
 | `rank_place_since` | `day` | Comparar mi puesto con: `day` = el día anterior, `week` = hace una semana, `month` = hace un mes, `start` = la primera consulta (5.3.0) |
+| `party_on` | sí | Celebrar cuando el tiempo de juego total alcance una meta (5.4.4) |
+| `party_goals` | `20000` | Metas para celebrar. Sepáralas con ; y ponles nombre si quieres: 20k; Mitad = 50000 (5.4.4) |
+| `party_source` | `own` | Celebrar: `own` = solo estas metas / `countdown` = las metas de la cuenta atrás / `both` = ambas (5.4.4) |
+| `party_view` | `all` | El total que cuenta: `all` = Todo / `paid` = Solo juegos de pago / `known` = Cuenta para Steam (5.4.4) |
+| `party_late_days` | 7 | Recuperar una fiesta hasta … días después. Para metas alcanzadas antes de que la app pudiera celebrarlas. 0 = nunca. (5.4.4) |
+| `party_show` | `note` | En el PC: `note` = un pequeño aviso con un botón / `open` = la imagen al momento, si la ventana está delante / `off` = nada, solo una línea en las estadísticas (5.4.4) |
+| `party_animate` | sí | Dejar caer un poco de confeti (5.4.4) |
+| `party_wait_play` | sí | Esperar mientras juego (5.4.4) |
+| `party_quiet` | sí | Esperar durante las horas de silencio (5.4.4) |
+| `party_quiet_from` | 22 | Silencio desde (hora) (5.4.4) |
+| `party_quiet_to` | 8 | Silencio hasta (hora) (5.4.4) |
+| `party_phone` | sí | Avisar también a la app del móvil (5.4.4) |
+| `party_humor` | sí | Una frase irónica debajo del número (5.4.4) |
+| `party_pic_form` | `wide` | Formato: `wide` = ancho (1920 × 1080) / `square` = cuadrado (1080 × 1080) / `story` = vertical (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Colores: `auto` = como la ventana / `dark` = oscuro / `light` = claro (5.4.4) |
+| `party_pic_name` | – | Nombre en la imagen. Déjalo vacío para una imagen sin nombre. (5.4.4) |
+| `party_pic_date` | sí | Fecha en la imagen (5.4.4) |
+| `party_pic_days` | sí | Días sin parar en la imagen (5.4.4) |
+| `party_pic_games` | sí | Número de juegos en la imagen (5.4.4) |
 
 ## Logros
 | Clave | Defecto | Significado |
