@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 Everything else comes from the settings; `steam-idle serve --help` lists the options for a single run. If Steam closes or signs out, the server pauses and carries on by itself afterwards. *Ctrl+C* or `steam-idle quit` ends it cleanly.
 
-`steam-idle serve playtime --playlist "Name"` starts a playlist by its name. `paid` takes only paid games, `library` the whole library. (4.5.1)
+`steam-idle serve playtime --playlist "Name"` starts a playlist by its name. `paid` takes only paid games, `library` the whole library. (4.5.1) `free` takes only free games, `free-first` and `paid-first` one kind after the other. `touch` plays every game for a few minutes. (5.4.1)
 
 Start by itself on Linux: save this as `~/.config/systemd/user/steam-idle.service`, then run `systemctl --user enable --now steam-idle`.
 
