@@ -899,7 +899,7 @@ GROUPS: tuple[Group, ...] = (
             choice("party_view", _pairs("rank_view_", rh.VIEWS), needs=on("party_on")),
             number("party_late_days", *milestones.LIMITS["party_late_days"], hint="party_late_hint", needs=on("party_on")),
             switch("party_wait_play", needs=on("party_on")),
-            switch("party_quiet", "pp_quiet", needs=on("party_on")),
+            switch("party_quiet", needs=on("party_on")),
             *(number(f"party_quiet_{side}", 0, 23, label=f"pp_quiet_{side}", when=on("party_quiet"), needs=on("party_on"))
               for side in ("from", "to")),
         )),

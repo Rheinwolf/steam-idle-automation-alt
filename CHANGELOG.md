@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.4.4] – 2026-12-27
+
+### Added – A small party when your total playtime reaches a goal, on the PC and on the phone
+- **20,000 hours happen only once:** when your total playtime reaches a goal, the PC and the phone app say so. Every goal is celebrated exactly once, also after a restart. If you passed it up to 7 days before this update, the party is made up for.
+- **It does not get in the way:** a small note with the button “Show picture”, nothing more. It waits while you are playing yourself, and at night until the morning.
+- **A picture to share:** your hours, the days without a break, the date and the number of games, wide, square or upright. On the PC you save or copy it, on the phone you share it. It stays on your device until you do. All reached goals are kept under *Reached goals*.
+- **Your goals:** 20,000 hours is only the start. Under *Settings → Rank hunter → Party at a goal* you enter as many as you like, also with names, or celebrate the goals of the countdown. Confetti, quiet hours, colours and what is on the picture can be set, too.
+
 ## [5.3.8] – 2026-12-27
 
 ### Added – Ask Steam Ladder again with one tap, on the phone and on the PC

@@ -1556,7 +1556,7 @@ class Engine(BoomMixin, RankMixin):
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
         """v4.4.8: for the detail views of the phone, see ``remote_details``."""
         snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
-                                       self.rank_playing(), tripwire=self.tripwire.status(), party=self.milestones.phone())
+                                       self.rank_playing(), tripwire=self.tripwire.status(), party=self.milestones.for_phone())
         snap.extras = getattr(self, "extras", None)
         if appid and self.games is not None:
             pt_view, ach_view, snap_p, snap_a = self._views()

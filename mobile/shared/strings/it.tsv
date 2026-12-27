@@ -908,9 +908,13 @@ pty_show	Mostra immagine
 pty_window	Traguardi raggiunti
 pty_hint	Ogni traguardo viene festeggiato una sola volta. L'immagine resta su questo dispositivo finché non la salvi o la condividi.
 pty_share	Condividi immagine
+pty_none	Ancora nessun traguardo raggiunto. La prima festa deve ancora arrivare.
 pty_pic_total	Tempo di gioco totale su Steam
 pty_pic_days	%1$s senza sosta
 pty_pic_games	%1$s giochi giocati
+pty_form_wide	largo
+pty_form_square	quadrato
+pty_form_story	verticale
 pty_day	1 giorno
 pty_days	%1$s giorni
 road_title	Telecomando fuori casa (senza VPN)

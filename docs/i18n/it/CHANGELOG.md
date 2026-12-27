@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.4.4] – 2026-12-27
+
+### Novità – Una piccola festa quando il tuo tempo di gioco totale raggiunge un traguardo, sul PC e sul telefono
+- **20.000 ore capitano una volta sola:** quando il tuo tempo di gioco totale raggiunge un traguardo, il PC e l'app per telefono te lo dicono. Ogni traguardo si festeggia esattamente una volta, anche dopo un riavvio. Se l'hai superato fino a 7 giorni prima di questo aggiornamento, la festa viene recuperata.
+- **Non disturba:** un piccolo avviso con il pulsante «Mostra immagine», nient'altro. Aspetta mentre giochi tu, e di notte fino al mattino.
+- **Un'immagine da condividere:** le tue ore, i giorni di fila, la data e il numero di giochi, in formato largo, quadrato o verticale. Sul PC la salvi o la copi, sul telefono la condividi. Fino ad allora resta sul tuo dispositivo. Tutti i traguardi raggiunti sono in *Traguardi raggiunti*.
+- **I tuoi traguardi:** 20.000 ore sono solo l'inizio. In *Impostazioni → Cacciatore di classifica → Festa per un traguardo* ne inserisci quanti vuoi, anche con un nome, oppure festeggi le tappe del conto alla rovescia. Anche coriandoli, ore di silenzio, colori e contenuto dell'immagine sono regolabili.
+
 ## [5.3.8] – 2026-12-27
 
 ### Novità – Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC

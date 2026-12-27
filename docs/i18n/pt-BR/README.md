@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 5.3.6 | As configurações do programa no celular | ✅ |
 | 5.3.7 | App de celular: a demonstração não se mistura mais com o seu PC de verdade | ✅ |
 | 5.3.8 | Consultar o Steam Ladder de novo com um toque, no celular e no PC | ✅ |
+| 5.4.4 | Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular | ✅ |
 
 ## Comunidade
 

@@ -908,9 +908,13 @@ pty_show	이미지 보기
 pty_window	달성한 목표
 pty_hint	모든 목표는 한 번만 축하합니다. 이미지는 저장하거나 공유할 때까지 이 기기에만 있습니다.
 pty_share	이미지 공유
+pty_none	아직 달성한 목표가 없습니다. 첫 축하는 아직 남아 있습니다.
 pty_pic_total	Steam 총 플레이 시간
 pty_pic_days	쉬지 않고 %1$s
 pty_pic_games	플레이한 게임 %1$s개
+pty_form_wide	가로
+pty_form_square	정사각형
+pty_form_story	세로
 pty_day	1일
 pty_days	%1$s일
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)

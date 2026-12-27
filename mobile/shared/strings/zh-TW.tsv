@@ -908,9 +908,13 @@ pty_show	查看圖片
 pty_window	已達成的目標
 pty_hint	每個目標只慶祝一次。在你儲存或分享之前，圖片只留在這台裝置上。
 pty_share	分享圖片
+pty_none	還沒有達成任何目標，第一次慶祝還在後面。
 pty_pic_total	Steam 總遊戲時間
 pty_pic_days	不間斷的 %1$s
 pty_pic_games	玩過 %1$s 款遊戲
+pty_form_wide	寬幅
+pty_form_square	方形
+pty_form_story	直幅
 pty_day	1 天
 pty_days	%1$s 天
 road_title	外出時的手機遙控（無需 VPN）

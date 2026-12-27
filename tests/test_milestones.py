@@ -210,6 +210,22 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.look(20_020), [])
         self.assertEqual([r.hours for r in self.desk.rows], [20_000])
 
+    def test_what_the_phone_shows(self) -> None:
+        self.look(19_990)
+        self.assertIsNone(self.desk.for_phone())
+        self.playing = True
+        self.look(20_001)
+        self.assertIsNone(self.desk.for_phone())        # a party that waits is no news yet
+        self.playing = False
+        self.look(20_002)
+        block = self.desk.for_phone()
+        assert block is not None
+        self.assertEqual([(row["hours"], "told" in row) for row in block["reached"]], [(20_000, False)])
+        self.assertEqual(set(block["picture"]), {"form", "look", "name", "date", "days", "games"})
+        json.dumps(block)
+        self.settings.party_on = False
+        self.assertIsNone(self.desk.for_phone())
+
     def test_waits_while_the_person_plays_and_over_a_restart(self) -> None:
         self.look(19_990)
         self.playing = True

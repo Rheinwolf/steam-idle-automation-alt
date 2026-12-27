@@ -908,9 +908,13 @@ pty_show	عرض الصورة
 pty_window	الأهداف التي تم بلوغها
 pty_hint	يُحتفل بكل هدف مرة واحدة فقط. تبقى الصورة على هذا الجهاز حتى تحفظها أو تشاركها.
 pty_share	مشاركة الصورة
+pty_none	لم يتم بلوغ أي هدف بعد. الاحتفال الأول لا يزال قادمًا.
 pty_pic_total	إجمالي وقت اللعب على Steam
 pty_pic_days	%1$s دون توقف
 pty_pic_games	عدد الألعاب التي لُعبت: %1$s
+pty_form_wide	عريض
+pty_form_square	مربع
+pty_form_story	طولي
 pty_day	يوم واحد
 pty_days	%1$s يوم
 road_title	التحكم من الهاتف خارج المنزل (بدون VPN)

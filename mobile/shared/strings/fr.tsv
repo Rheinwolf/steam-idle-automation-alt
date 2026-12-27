@@ -908,9 +908,13 @@ pty_show	Voir l'image
 pty_window	Objectifs atteints
 pty_hint	Chaque objectif est fêté une seule fois. L'image reste sur cet appareil jusqu'à ce que vous l'enregistriez ou la partagiez.
 pty_share	Partager l'image
+pty_none	Aucun objectif atteint pour l'instant. La première fête est encore à venir.
 pty_pic_total	Temps de jeu total sur Steam
 pty_pic_days	%1$s sans interruption
 pty_pic_games	%1$s jeux joués
+pty_form_wide	large
+pty_form_square	carré
+pty_form_story	vertical
 pty_day	1 jour
 pty_days	%1$s jours
 road_title	Télécommande en déplacement (sans VPN)

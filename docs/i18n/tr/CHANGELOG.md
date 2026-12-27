@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.4.4] – 2026-12-27
+
+### Yeni – Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda
+- **20.000 saat yalnızca bir kez olur:** toplam oyun süren bir hedefe ulaşınca PC ve telefon uygulaması haber verir. Her hedef, yeniden başlatmadan sonra bile tam bir kez kutlanır. Hedefi bu güncellemeden en fazla 7 gün önce geçtiysen kutlama sonradan yapılır.
+- **Rahatsız etmez:** “Resmi göster” düğmesi olan küçük bir bildirim, o kadar. Sen oynarken bekler, geceleri de sabaha kadar bekler.
+- **Paylaşılacak bir resim:** saatlerin, aralıksız gün sayısı, tarih ve oyun sayısı; geniş, kare veya dikey. PC'de kaydeder ya da kopyalarsın, telefonda paylaşırsın. O zamana kadar cihazında kalır. Ulaşılan tüm hedefler *Ulaşılan hedefler* altında durur.
+- **Kendi hedeflerin:** 20.000 saat yalnızca başlangıç. *Ayarlar → Sıralama avcısı → Hedef kutlaması* altında istediğin kadar hedef girebilir, onlara ad verebilir ya da geri sayımın etaplarını kutlayabilirsin. Konfeti, sessiz saatler, renkler ve resmin içeriği de ayarlanabilir.
+
 ## [5.3.8] – 2026-12-27
 
 ### Yeni – Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de

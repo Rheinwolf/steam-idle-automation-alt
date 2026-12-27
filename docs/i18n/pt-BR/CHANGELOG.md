@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.4.4] – 2026-12-27
+
+### Novo – Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular
+- **20.000 horas só acontecem uma vez:** quando seu tempo total de jogo atinge uma meta, o PC e o app do celular avisam. Cada meta é comemorada exatamente uma vez, mesmo depois de reiniciar. Se você passou dela até 7 dias antes desta atualização, a festa acontece depois.
+- **Ela não atrapalha:** um pequeno aviso com o botão “Mostrar imagem”, nada mais. Ele espera enquanto você mesmo joga, e à noite até de manhã.
+- **Uma imagem para compartilhar:** suas horas, os dias seguidos, a data e o número de jogos, em formato largo, quadrado ou vertical. No PC você salva ou copia, no celular você compartilha. Até lá, ela fica no seu aparelho. Todas as metas alcançadas ficam em *Metas alcançadas*.
+- **Suas metas:** 20.000 horas são só o começo. Em *Configurações → Caçador de ranking → Festa ao atingir uma meta* você digita quantas quiser, também com nome, ou comemora as etapas da contagem regressiva. Confete, horário de silêncio, cores e o conteúdo da imagem também podem ser ajustados.
+
 ## [5.3.8] – 2026-12-27
 
 ### Novo – Consultar o Steam Ladder de novo com um toque, no celular e no PC

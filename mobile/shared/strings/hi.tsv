@@ -908,9 +908,13 @@ pty_show	चित्र दिखाएँ
 pty_window	पूरे हुए लक्ष्य
 pty_hint	हर लक्ष्य का जश्न सिर्फ़ एक बार मनाया जाता है। जब तक आप चित्र सहेजते या साझा नहीं करते, वह इसी डिवाइस पर रहता है।
 pty_share	चित्र साझा करें
+pty_none	अभी तक कोई लक्ष्य पूरा नहीं हुआ। पहला जश्न अभी बाकी है।
 pty_pic_total	Steam पर कुल खेल समय
 pty_pic_days	बिना रुके %1$s
 pty_pic_games	%1$s गेम खेले
+pty_form_wide	चौड़ा
+pty_form_square	वर्गाकार
+pty_form_story	खड़ा
 pty_day	1 दिन
 pty_days	%1$s दिन
 road_title	घर से बाहर फ़ोन रिमोट (बिना VPN)

@@ -58,6 +58,11 @@ class QtMilestonesTest(unittest.TestCase):
             self.assertNotIn("dddd", self.md.date_text(Translator(lang), AT))
             self.assertNotEqual(self.md.date_text(Translator(lang), AT)[0], ",")
 
+    def test_the_details_for_the_phone(self):
+        from steam_idle import remote_details
+        block = remote_details.overview(self.win.live.engine.remote_snapshot())["party"]
+        self.assertEqual([row["hours"] for row in block["reached"]], [20_000, 10_000])
+
     def test_what_is_on_the_picture(self):
         opts = ms.options_from({"party_pic_name": "Ich"})
         what = self.md.words(self.win.t, ROWS[0], opts)

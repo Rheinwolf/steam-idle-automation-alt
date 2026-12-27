@@ -908,9 +908,13 @@ pty_show	Ver imagen
 pty_window	Metas alcanzadas
 pty_hint	Cada meta se celebra una sola vez. La imagen se queda en este dispositivo hasta que la guardes o la compartas.
 pty_share	Compartir imagen
+pty_none	Aún no has alcanzado ninguna meta. La primera fiesta está por llegar.
 pty_pic_total	Tiempo de juego total en Steam
 pty_pic_days	%1$s sin parar
 pty_pic_games	%1$s juegos jugados
+pty_form_wide	ancho
+pty_form_square	cuadrado
+pty_form_story	vertical
 pty_day	1 día
 pty_days	%1$s días
 road_title	Control remoto fuera de casa (sin VPN)

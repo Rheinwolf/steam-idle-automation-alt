@@ -152,7 +152,7 @@ class MilestoneDesk:
             self.phone("🎉 " + title, text)
         self.out(title, text)
 
-    def phone(self) -> Optional[dict]:
+    def for_phone(self) -> Optional[dict]:
         """For the phone app: what was celebrated and how its picture looks. A party that still waits is no news yet."""
         rows, o = [r for r in self.rows if r.told], ms.options_from(self._settings())
         if not rows or not o["party_on"]:

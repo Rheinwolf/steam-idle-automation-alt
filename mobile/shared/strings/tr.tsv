@@ -908,9 +908,13 @@ pty_show	Resmi göster
 pty_window	Ulaşılan hedefler
 pty_hint	Her hedef yalnızca bir kez kutlanır. Resim, sen kaydedene veya paylaşana kadar bu cihazda kalır.
 pty_share	Resmi paylaş
+pty_none	Henüz ulaşılan hedef yok. İlk kutlama daha gelmedi.
 pty_pic_total	Steam'de toplam oynama süresi
 pty_pic_days	Aralıksız %1$s
 pty_pic_games	%1$s oyun oynandı
+pty_form_wide	geniş
+pty_form_square	kare
+pty_form_story	dikey
 pty_day	1 gün
 pty_days	%1$s gün
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)

@@ -8,7 +8,7 @@ KEYS = """
 pty_section pty_title pty_text pty_joke_0 pty_joke_1 pty_joke_2 pty_line pty_line_old pty_show pty_window pty_hint
 pty_none pty_copy pty_copied pty_share pty_pic_total pty_pic_days pty_pic_games party_on party_goals party_goals_hint
 party_source party_source_own party_source_countdown party_source_both party_view party_late_days party_late_hint
-party_show party_show_note party_show_open party_show_off party_animate party_wait_play party_phone party_humor
+party_show party_show_note party_show_open party_show_off party_animate party_wait_play party_quiet party_phone party_humor
 pty_section_pic party_pic_form party_pic_form_wide party_pic_form_square party_pic_form_story party_pic_look
 party_pic_look_auto party_pic_look_dark party_pic_look_light party_pic_name party_pic_name_hint party_pic_date
 party_pic_days party_pic_games
@@ -50,6 +50,7 @@ the picture at once, if the window is in front
 nothing, only a line in the statistics
 Let a little confetti fall
 Wait while I am playing
+Wait during the quiet hours
 Also tell the phone app
 One dry sentence below the number
 Picture to share
@@ -102,6 +103,7 @@ gleich das Bild, wenn das Fenster vorne ist
 nichts, nur eine Zeile in der Statistik
 Ein bisschen Konfetti fallen lassen
 Warten, solange ich selbst spiele
+Während der Ruhezeit warten
 Auch der Handy-App Bescheid geben
 Ein trockener Satz unter der Zahl
 Bild zum Teilen
@@ -154,6 +156,7 @@ l'image tout de suite, si la fenêtre est au premier plan
 rien, seulement une ligne dans les statistiques
 Laisser tomber quelques confettis
 Attendre pendant que je joue
+Attendre pendant les heures calmes
 Prévenir aussi l'app mobile
 Une phrase pince-sans-rire sous le nombre
 Image à partager
@@ -206,6 +209,7 @@ la imagen al momento, si la ventana está delante
 nada, solo una línea en las estadísticas
 Dejar caer un poco de confeti
 Esperar mientras juego
+Esperar durante las horas de silencio
 Avisar también a la app del móvil
 Una frase irónica debajo del número
 Imagen para compartir
@@ -258,6 +262,7 @@ subito l'immagine, se la finestra è in primo piano
 niente, solo una riga nelle statistiche
 Lascia cadere un po' di coriandoli
 Aspetta mentre gioco
+Aspetta durante le ore di silenzio
 Avvisa anche l'app per telefono
 Una frase ironica sotto il numero
 Immagine da condividere
@@ -310,6 +315,7 @@ a imagem na hora, se a janela estiver na frente
 nada, só uma linha nas estatísticas
 Deixar cair um pouco de confete
 Esperar enquanto eu jogo
+Esperar durante o horário de silêncio
 Avisar também o app do celular
 Uma frase irônica abaixo do número
 Imagem para compartilhar
@@ -362,6 +368,7 @@ meteen de afbeelding, als het venster vooraan staat
 niets, alleen een regel in de statistieken
 Een beetje confetti laten vallen
 Wachten zolang ik zelf speel
+Wachten tijdens de stille uren
 Ook de telefoon-app laten weten
 Eén droge zin onder het getal
 Afbeelding om te delen
@@ -414,6 +421,7 @@ od razu obraz, jeśli okno jest na wierzchu
 nic, tylko wiersz w statystykach
 Rozsyp trochę konfetti
 Czekaj, gdy sam gram
+Czekaj w czasie ciszy nocnej
 Powiadom też aplikację na telefonie
 Jedno zdanie z przekąsem pod liczbą
 Obraz do udostępnienia
@@ -466,6 +474,7 @@ Liczba gier na obrazie
 ничего, только строка в статистике
 Немного конфетти
 Подождать, пока я играю
+Подождать, пока идут тихие часы
 Сообщить и приложению на телефоне
 Одна ироничная фраза под числом
 Картинка для друзей
@@ -518,6 +527,7 @@ Liczba gier na obrazie
 нічого, лише рядок у статистиці
 Трохи конфеті
 Зачекати, поки я граю
+Зачекати, поки тривають тихі години
 Повідомити й застосунок на телефоні
 Одне іронічне речення під числом
 Зображення для друзів
@@ -570,6 +580,7 @@ pencere öndeyse hemen resim
 hiçbir şey, yalnızca istatistiklerde bir satır
 Biraz konfeti yağdır
 Ben oynarken bekle
+Sessiz saatlerde bekle
 Telefon uygulamasına da haber ver
 Sayının altında esprili bir cümle
 Paylaşılacak resim
@@ -622,6 +633,7 @@ PC では
 何も出さず、統計に 1 行だけ
 紙吹雪を少し降らせる
 自分がプレイしている間は待つ
+静かな時間帯は待つ
 スマホアプリにも知らせる
 数字の下に皮肉をひとこと
 共有する画像
@@ -674,6 +686,7 @@ Steam 总游戏时间
 不提示，只在统计中显示一行
 撒一点彩纸
 我自己在玩时先等等
+安静时段内先等等
 同时通知手机应用
 数字下方加一句冷幽默
 用于分享的图片
@@ -726,6 +739,7 @@ Steam 總遊戲時間
 不提示，只在統計中顯示一行
 撒一點彩紙
 我自己在玩時先等等
+安靜時段內先等等
 同時通知手機應用程式
 數字下方加一句冷幽默
 用於分享的圖片
@@ -778,6 +792,7 @@ PC에서
 알림 없이 통계에 한 줄만
 색종이를 조금 뿌리기
 내가 플레이하는 동안 기다리기
+조용한 시간에는 기다리기
 휴대폰 앱에도 알리기
 숫자 아래에 건조한 농담 한마디
 공유할 이미지
@@ -830,6 +845,7 @@ PC에서
 لا شيء، سطر واحد فقط في الإحصاءات
 إسقاط بعض قصاصات الورق الملونة
 الانتظار بينما ألعب
+الانتظار خلال ساعات الهدوء
 إبلاغ تطبيق الهاتف أيضًا
 جملة ساخرة واحدة تحت الرقم
 صورة للمشاركة
@@ -882,6 +898,7 @@ Steam पर कुल खेल समय
 कुछ नहीं, सिर्फ़ आँकड़ों में एक पंक्ति
 थोड़ी कंफ़ेटी गिराएँ
 जब मैं खेल रहा हूँ तब इंतज़ार करें
+शांत समय में इंतज़ार करें
 फ़ोन ऐप को भी बताएँ
 संख्या के नीचे एक व्यंग्य भरा वाक्य
 साझा करने का चित्र
