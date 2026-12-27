@@ -476,6 +476,7 @@ steam-idle serve playtime
 | 5.3.3 | Messenger: gleiche Einstellungen auf allen Geräten | ✅ |
 | 5.3.4 | Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen | ✅ |
 | 5.3.5 | Gleiche Einstellungen auf allen Geräten, nicht nur im Messenger | ✅ |
+| 5.3.6 | Die Einstellungen des Programms auf dem Handy | ✅ |
 
 ## Community
 

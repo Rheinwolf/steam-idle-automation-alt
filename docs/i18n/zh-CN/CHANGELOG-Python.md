@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [5.3.6] – 2026-12-27
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
+
 ## [5.3.5] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
