@@ -156,6 +156,16 @@ class QtChaseTest(unittest.TestCase):
         self.assertNotIn(12, d.games)                   # a borrowed game counts for its owner
         self.assertEqual(self.dialog(0).appid, 11)
 
+    def test_from_the_statistics_page(self):
+        from steam_idle.qt_ui import rank_view
+        card = rank_view.RankCard(self.win)
+        self.addCleanup(card.deleteLater)
+        shown = []
+        with mock.patch.object(self.cd, "show", shown.append):
+            card.chase_btn.click()
+        self.addCleanup(lambda: shown[0].done(0))
+        self.assertIsInstance(shown[0], self.cd.ChaseDialog)
+
     def test_no_library(self):
         self.win.live.engine.games = []
         self.cd.open_chase(self.win)
