@@ -84,12 +84,6 @@ ROOMS = (
 GERMAN = next(language for language in LANGUAGES if language.name == "Deutsch")
 # how the server looked before: categories that are gone, and channels that were elsewhere or had another name
 OLD_CATEGORIES = {"💬 Talk", "🛠️ Help", "🧪 Testing"}
-OLD_NEWS = {"de": "neuigkeiten", "fr": "nouveautés", "es": "novedades", "it": "novità", "pt-BR": "novidades", "nl": "nieuws",
-            "pl": "nowości", "tr": "yenilikler", "ru": "новости", "uk": "новини", "ja": "更新情報", "ko": "새소식",
-            "ar": "الجديد", "hi": "नया-क्या-है"}
-OLD_PLACES = {(language.category, language.news): (language.category, OLD_NEWS[language.folder.split("/")[-2]])
-              for language in LANGUAGES if language.folder and language.folder.split("/")[-2] in OLD_NEWS}
-OLD_PLACES[ENGLISH.category, ENGLISH.news] = (MAIN, "changelog")
 OLD_NAMES = {(GERMAN.category, GERMAN.chat): "chat-deutsch", (GERMAN.category, GERMAN.news): "changelog-deutsch"}
 # what a fresh server comes with, in English and German
 STOCK_TEXT = {"general", "allgemein"}
@@ -208,23 +202,24 @@ def furnish(discord: Discord, wait: int = 0) -> None:
     categories = {c["name"]: c["id"] for c in channels if c["type"] == CATEGORY}
     places = {}     # (category, name) -> id
 
-    def find(category: str, name: str) -> dict | None:
+    def find(category: str, name: str, kind: int) -> dict | None:
         """In its category, or where it was before the groups (or on a fresh server)."""
         rooms = [c for c in channels if c["type"] not in (CATEGORY, VOICE)]
         for channel in rooms:
             if channel.get("parent_id") == categories[category] and same(channel["name"]) == same(name):
                 return channel
-        before, was = OLD_PLACES.get((category, name), ("", ""))
-        for channel in rooms:
-            if before and channel.get("parent_id") == categories.get(before) and same(channel["name"]) == same(was):
-                return channel
+        if kind == NEWS and category != MAIN:   # the only one of its kind there, whatever it was called before
+            for channel in rooms:
+                if channel["type"] == NEWS and (channel.get("parent_id") == categories[category] or (
+                        name == ENGLISH.news and channel["name"] == name and channel.get("parent_id") == categories[MAIN])):
+                    return channel
         settled = {categories[c] for c, _ in ROOMS if c in categories}
         old = OLD_NAMES.get((category, name), name)
         return next((c for c in rooms if c["name"] == old and c.get("parent_id") not in settled), None) or next(
             (c for c in rooms if c["name"] == old and old != name), None)
 
     def place(category: str, name: str, kind: int, who: str, topic: str, tags: tuple) -> None:
-        channel = find(category, name)
+        channel = find(category, name, kind)
         if channel is None:
             body = {"name": name, "type": kind, "topic": topic, "parent_id": categories[category],
                     "permission_overwrites": rights(who, gid, me)}

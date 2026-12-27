@@ -157,6 +157,7 @@ class DiscordDeskTest(unittest.TestCase):
     def test_furnishing_a_fresh_server(self):
         self.quiet(desk.furnish)
         self.assertEqual(len(desk.ROOMS), 19)
+        self.assertEqual([language.news for language in LANGUAGES][:3], ["changelog", "changelog-de", "changelog-fr"])
         for category, rooms in desk.ROOMS:
             for name, *_ in rooms:
                 self.server.room(category, name)
@@ -169,7 +170,7 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertIn(f"<#{self.server.room('🇮🇹 Italiano', 'errori')['id']}>",
                       self.server.posts[self.server.room("🇮🇹 Italiano", "regole")["id"]][0]["embeds"][0]["description"])
         rooms = {c["name"]: c for c in self.server.channels}
-        rooms["changelog"] = self.server.room("🇮🇹 Italiano", "changelog")
+        rooms["changelog"] = self.server.room("🇮🇹 Italiano", "changelog-it")
         self.assertTrue(int(rooms["changelog"]["permission_overwrites"][0]["deny"]) & desk.SEND)
         mine = rooms["changelog"]["permission_overwrites"][1]
         self.assertEqual((mine["id"], mine["type"], int(mine["allow"])), ("99", 1, desk.POSTMAN))
@@ -192,7 +193,7 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertEqual([o["title"] for o in languages["options"]], [language.name for language in LANGUAGES])
         german = next(o for o in languages["options"] if o["title"] == "Deutsch")
         names = {c["id"]: c["name"] for c in self.server.channels}
-        self.assertEqual([names[i] for i in german["channel_ids"]], ["regeln", "changelog", "plaudern", "hilfe", "fehler", "ideen"])
+        self.assertEqual([names[i] for i in german["channel_ids"]], ["regeln", "changelog-de", "plaudern", "hilfe", "fehler", "ideen"])
         self.assertEqual([names[i] for i in self.server.onboarding["default_channel_ids"]],
                          ["rules", "screenshots", "testers", "announcements"])
         self.assertEqual(len(devices["options"]), 4)
@@ -205,7 +206,7 @@ class DiscordDeskTest(unittest.TestCase):
         before = {}
         for language in LANGUAGES[1:]:
             channel = self.server.room(language.category, language.news)
-            channel["name"] = desk.OLD_PLACES.get((language.category, language.news), ("", language.news))[1]
+            channel["name"] = "novità" if language.name == "Italiano" else "changelog"
             before[language.category] = channel["id"]
         count = len(self.server.channels)
         self.quiet(desk.furnish)
@@ -219,7 +220,7 @@ class DiscordDeskTest(unittest.TestCase):
         out = io.StringIO()
         with redirect_stdout(out):
             desk.check(self.discord)
-        self.assertIn("🇩🇪 Deutsch: #regeln 📢changelog #plaudern 🗂hilfe 🗂fehler 🗂ideen", out.getvalue())
+        self.assertIn("🇩🇪 Deutsch: #regeln 📢changelog-de #plaudern 🗂hilfe 🗂fehler 🗂ideen", out.getvalue())
         self.assertIn("administrator: yes", out.getvalue())
         self.assertIn("missing: nothing", out.getvalue())
 
@@ -242,7 +243,7 @@ class DiscordDeskTest(unittest.TestCase):
         for name, category, now in (
                 ("rules", desk.MAIN, "rules"), ("changelog", "🇬🇧 English", "changelog"), ("testers", desk.MAIN, "testers"),
                 ("chat", "🇬🇧 English", "chat"), ("help", "🇬🇧 English", "help"), ("ideas", "🇬🇧 English", "ideas"),
-                ("chat-deutsch", "🇩🇪 Deutsch", "plaudern"), ("changelog-deutsch", "🇩🇪 Deutsch", "changelog"),
+                ("chat-deutsch", "🇩🇪 Deutsch", "plaudern"), ("changelog-deutsch", "🇩🇪 Deutsch", "changelog-de"),
                 ("team", desk.TEAM, "team")):
             self.assertEqual(self.server.room(category, now)["id"], old[name], name)
         self.assertEqual([c["name"] for c in self.server.channels if c["type"] == 4 and c["name"] in desk.OLD_CATEGORIES], [])
@@ -269,7 +270,7 @@ class DiscordDeskTest(unittest.TestCase):
         for language in LANGUAGES:
             titles = self.server.titles(language.news, language.category)
             self.assertEqual([t.split(" – ")[0] for t in titles], ["v5.3.9", "v5.4.0", "v5.4.1", "v5.4.2"])
-        self.assertIn("Sammelkarten", self.server.titles("changelog", "🇩🇪 Deutsch")[-1])
+        self.assertIn("Sammelkarten", self.server.titles("changelog-de", "🇩🇪 Deutsch")[-1])
         self.quiet(desk.post_logs, versions, redo=True)
         self.assertEqual(len(self.server.titles("changelog", "🇬🇧 English")), 5)
 
