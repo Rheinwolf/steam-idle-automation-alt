@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.4.8 | Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar | ✅ |
 | 5.5.0 | iPhone: widget Android'e yetişiyor | ✅ |
 | 5.5.1 | Android ve iPhone uygulamaları aynı seviyede | ✅ |
+| 5.5.2 | Telefon ayarları yeniden düzenlendi, baştan beri her yerde aynı | ✅ |
 
 ## Topluluk
 

@@ -332,6 +332,15 @@ class PcTest {
         assertFalse(kid.api.optionMenu().change)
         assertEquals("look", option("max_parallel", kid).lock)
         assertEquals(403, refuses<Refused> { kid.api.setOption("max_parallel", 3L, false) }.code)
+        // v5.5.2: buttons, and what stays on the PC
+        val net = all.areas.flatMap { it.second }.map { it.first }.first { g -> boss.api.optionPage(g).sections.flatMap { it.options }.any { it.key == "net:net_check" } }
+        val there = boss.api.optionPage(net).sections.flatMap { it.options }
+        assertTrue(there.single { it.key == "net:net_check" }.button)
+        assertTrue(there.filter { it.kind == "pc" }.all { it.name.isNotEmpty() && it.hint.isNotEmpty() })
+        val pressed = boss.api.pressOption("net:net_check")
+        assertTrue(pressed.message.isNotEmpty() && pressed.page!!.key == net)
+        assertEquals(403, refuses<Refused> { kid.api.pressOption("net:net_check") }.code)
+        assertEquals(404, refuses<Refused> { boss.api.pressOption("net:net_hist_clear") }.code)
         listOf(kid, boss).forEach { it.api.manage("leave") }
     }
 

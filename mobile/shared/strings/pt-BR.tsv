@@ -921,6 +921,8 @@ ch_sync_ask	“%1$s” quer as mesmas configurações em todos os aparelhos. Par
 ch_sync_new	Este celular agora tem as mesmas configurações do seu PC. O design e as cores continuam como estão aqui.
 ch_sync_ok	Tudo bem, manter
 ch_sync_undo	Desfazer e sair
+chat_sync_pick	Escolher o que é compartilhado
+chat_sync_pick_sub	E ver quais aparelhos participam
 ch_sync_yes	Participar
 ch_sync_no	Não, obrigado
 ch_sync_in	Participa

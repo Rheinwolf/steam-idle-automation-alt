@@ -921,6 +921,8 @@ ch_sync_ask	“%1$s” tüm cihazlarda aynı ayarları istiyor. Bu cihazla katı
 ch_sync_new	Bu telefon artık bilgisayarınızla aynı ayarlara sahip. Tasarım ve renkler burada olduğu gibi kalır.
 ch_sync_ok	Tamam, böyle kalsın
 ch_sync_undo	Geri al ve ayrıl
+chat_sync_pick	Nelerin paylaşılacağını seç
+chat_sync_pick_sub	Ve hangi cihazların katıldığını gör
 ch_sync_yes	Katıl
 ch_sync_no	Hayır, teşekkürler
 ch_sync_in	Katılıyor

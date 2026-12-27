@@ -921,6 +921,8 @@ ch_sync_ask	« %1$s » souhaite les mêmes réglages sur tous les appareils. Par
 ch_sync_new	Ce téléphone a maintenant les mêmes réglages que votre PC. Le design et les couleurs restent ici tels quels.
 ch_sync_ok	Très bien, garder
 ch_sync_undo	Annuler et quitter
+chat_sync_pick	Choisir ce qui est partagé
+chat_sync_pick_sub	Et voir quels appareils participent
 ch_sync_yes	Participer
 ch_sync_no	Non merci
 ch_sync_in	Participe

@@ -921,6 +921,8 @@ ch_sync_ask	„%1$s“ möchte auf allen Geräten die gleichen Einstellungen. Mi
 ch_sync_new	Dieses Handy hat jetzt die gleichen Einstellungen wie dein PC. Design und Farben bleiben hier, wie sie sind.
 ch_sync_ok	Gut, so lassen
 ch_sync_undo	Rückgängig, nicht mitmachen
+chat_sync_pick	Auswählen, was geteilt wird
+chat_sync_pick_sub	Und sehen, welche Geräte mitmachen
 ch_sync_yes	Mitmachen
 ch_sync_no	Nein, danke
 ch_sync_in	Macht mit

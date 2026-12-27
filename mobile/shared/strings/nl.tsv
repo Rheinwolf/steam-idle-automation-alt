@@ -921,6 +921,8 @@ ch_sync_ask	“%1$s” wil op alle apparaten dezelfde instellingen. Meedoen met 
 ch_sync_new	Deze telefoon heeft nu dezelfde instellingen als je pc. Ontwerp en kleuren blijven hier zoals ze zijn.
 ch_sync_ok	Prima, zo laten
 ch_sync_undo	Ongedaan maken en stoppen
+chat_sync_pick	Kiezen wat wordt gedeeld
+chat_sync_pick_sub	En zien welke apparaten meedoen
 ch_sync_yes	Meedoen
 ch_sync_no	Nee, bedankt
 ch_sync_in	Doet mee

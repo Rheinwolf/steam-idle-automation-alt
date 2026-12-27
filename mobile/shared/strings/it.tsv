@@ -921,6 +921,8 @@ ch_sync_ask	“%1$s” vuole le stesse impostazioni su tutti i dispositivi. Part
 ch_sync_new	Questo telefono ora ha le stesse impostazioni del PC. Design e colori qui restano come sono.
 ch_sync_ok	Bene, lascia così
 ch_sync_undo	Annulla ed esci
+chat_sync_pick	Scegli cosa condividere
+chat_sync_pick_sub	E vedere quali dispositivi partecipano
 ch_sync_yes	Partecipa
 ch_sync_no	No, grazie
 ch_sync_in	Partecipa

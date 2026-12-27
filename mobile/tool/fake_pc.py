@@ -295,6 +295,7 @@ class FakeBridge:
     def remote_settings(self, language: str) -> Desk:
         """v5.3.6: the real list of settings with values of its own; while the pretend run is on, a new target asks first."""
         return Desk(self.settings, language, store=lambda key, value: setattr(self.settings, key, value), playing=lambda: self.playtime,
+                    presses={"net:net_check": lambda: self.feed.append("net_check")},
                     log=lambda line: self.feed.append(f"{time.strftime('%H:%M:%S')}  {line}"))
 
     def remote_log(self, n: int) -> list[str]:

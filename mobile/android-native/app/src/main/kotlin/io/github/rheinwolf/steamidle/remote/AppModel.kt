@@ -383,6 +383,19 @@ class AppModel(
         }
     }
 
+    /** Presses a button of the PC's settings page (v5.5.2). */
+    suspend fun pressOption(key: String) {
+        val pc = current ?: return
+        try {
+            val got = oneByOne.withLock { api(pc).pressOption(key) }
+            if (openId != pc.id) return
+            got.page?.let { optionPages += it.key to it }
+            if (got.message.isNotEmpty()) message = got.message
+        } catch (e: ApiError) {
+            if (openId == pc.id) { message = reason(e); if (e is SignedOut) failed(e) }
+        }
+    }
+
     suspend fun loadDetails() { 
         val got = ask { it.details() } ?: return
         val all = got.optJSONObject("rank")
@@ -710,6 +723,17 @@ class AppModel(
         val c = chat ?: return
         viewModelScope.launch {
             try { withContext(disk) { work(c) } } catch (e: IOException) { message = e.message } // no room left on the phone
+            syncChat()
+        }
+    }
+
+    /** This phone goes its own way again, with what was set here before it took part by itself. */
+    fun undoSync() {
+        val c = chat ?: return
+        val was = c.now.sync.was.orEmpty()
+        viewModelScope.launch {
+            try { withContext(disk) { c.stopSync() } } catch (e: IOException) { message = e.message }
+            set(was.entries.fold(prefs) { p, (name, text) -> p.with(name, text) ?: p })
             syncChat()
         }
     }

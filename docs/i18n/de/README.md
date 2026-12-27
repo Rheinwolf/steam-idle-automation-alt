@@ -484,6 +484,7 @@ steam-idle serve playtime
 | 5.4.8 | Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App | ✅ |
 | 5.5.0 | iPhone: Das Widget zieht mit Android gleich | ✅ |
 | 5.5.1 | Android- und iPhone-App auf demselben Stand | ✅ |
+| 5.5.2 | Handy-Einstellungen neu geordnet, ab Werk überall gleich | ✅ |
 
 ## Community
 

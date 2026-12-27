@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.4.8 | Di' al tuo PC cosa fare: comandi vocali nell'app del telefono | ✅ |
 | 5.5.0 | iPhone: il widget raggiunge Android | ✅ |
 | 5.5.1 | Le app per Android e iPhone allo stesso livello | ✅ |
+| 5.5.2 | Impostazioni del telefono riordinate, uguali ovunque fin dall'inizio | ✅ |
 
 ## Comunità
 

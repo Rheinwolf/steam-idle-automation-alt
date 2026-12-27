@@ -490,6 +490,7 @@ steam-idle serve playtime
 | 5.4.8 | Tell your PC what to do: voice commands in the phone app | ✅ |
 | 5.5.0 | iPhone: the widget catches up with Android | ✅ |
 | 5.5.1 | Android and iPhone apps on the same footing | ✅ |
+| 5.5.2 | Phone settings in a new order, the same everywhere from the start | ✅ |
 
 ## For developers
 

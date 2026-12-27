@@ -921,6 +921,8 @@ ch_sync_ask	「%1$s」が、すべての端末を同じ設定にしようとし�
 ch_sync_new	このスマホは PC と同じ設定になりました。デザインと色はこのままです。
 ch_sync_ok	このままにする
 ch_sync_undo	元に戻して参加しない
+chat_sync_pick	共有する内容を選ぶ
+chat_sync_pick_sub	参加している端末も確認できます
 ch_sync_yes	参加する
 ch_sync_no	参加しない
 ch_sync_in	参加中

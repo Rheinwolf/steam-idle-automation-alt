@@ -595,6 +595,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_relay_admin` | sí | Los móviles admin también pueden gestionar móviles fuera de casa |
 | `remote_control_login` | sí | Los móviles con «Controlar» también pueden iniciar sesión en Steam |
 | `remote_control_settings` (5.3.6) | sí | Los móviles con «Controlar» pueden cambiar los ajustes del programa. Las páginas sobre acceso, inicios de sesión y otros servicios siempre necesitan un móvil administrador. |
+| `remote_sync_phones` (5.5.2) | sí | Los móviles vinculados que pueden cambiar ajustes comparten los de este PC |
 | `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
 | `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |
 | `remote_away_days` | 0 | Desvincular móviles sin aparecer tantos días (0 = nunca) |

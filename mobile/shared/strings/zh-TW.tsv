@@ -921,6 +921,8 @@ ch_sync_ask	「%1$s」希望所有裝置使用相同設定。要讓此裝置加�
 ch_sync_new	這支手機現在與你的電腦使用相同設定。外觀和顏色保持不變。
 ch_sync_ok	好，保持
 ch_sync_undo	復原並退出
+chat_sync_pick	選擇共用內容
+chat_sync_pick_sub	並查看哪些裝置已加入
 ch_sync_yes	加入
 ch_sync_no	不用了
 ch_sync_in	已加入

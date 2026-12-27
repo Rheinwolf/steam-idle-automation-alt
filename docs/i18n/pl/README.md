@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.4.8 | Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon | ✅ |
 | 5.5.0 | iPhone: widżet dogania Androida | ✅ |
 | 5.5.1 | Aplikacje na Androida i iPhone'a na równym poziomie | ✅ |
+| 5.5.2 | Ustawienia telefonu w nowym układzie, od początku wszędzie takie same | ✅ |
 
 ## Społeczność
 

@@ -921,6 +921,8 @@ ch_sync_ask	“%1$s” wants the same settings on all devices. Join in with this
 ch_sync_new	This phone now has the same settings as your PC. Design and colours stay as they are here.
 ch_sync_ok	Good, keep it
 ch_sync_undo	Undo and leave
+chat_sync_pick	Choose what is shared
+chat_sync_pick_sub	And see which devices take part
 ch_sync_yes	Join in
 ch_sync_no	No, thanks
 ch_sync_in	Takes part

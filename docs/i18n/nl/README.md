@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.4.8 | Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app | ✅ |
 | 5.5.0 | iPhone: de widget haalt Android in | ✅ |
 | 5.5.1 | Android- en iPhone-app op gelijke hoogte | ✅ |
+| 5.5.2 | Telefooninstellingen opnieuw geordend, vanaf het begin overal gelijk | ✅ |
 
 ## Community
 
