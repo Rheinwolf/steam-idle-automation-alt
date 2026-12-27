@@ -473,6 +473,7 @@ steam-idle serve playtime
 | 5.3.4 | Notifications : un message au lieu de 29, et des réglages mieux rangés | ✅ |
 | 5.3.5 | Les mêmes réglages sur tous les appareils, pas seulement dans la messagerie | ✅ |
 | 5.3.6 | Les réglages du programme sur le téléphone | ✅ |
+| 5.3.7 | App mobile : la démo ne se mélange plus avec votre vrai PC | ✅ |
 
 ## Communauté
 

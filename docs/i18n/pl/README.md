@@ -473,6 +473,7 @@ steam-idle serve playtime
 | 5.3.4 | Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia | ✅ |
 | 5.3.5 | Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze | ✅ |
 | 5.3.6 | Ustawienia programu na telefonie | ✅ |
+| 5.3.7 | Aplikacja na telefon: demo nie miesza się już z prawdziwym komputerem | ✅ |
 
 ## Społeczność
 
