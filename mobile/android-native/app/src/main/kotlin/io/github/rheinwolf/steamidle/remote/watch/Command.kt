@@ -64,8 +64,6 @@ object Command {
             if (name == STATUS) return sentence(one.name, s)
             val said = actions(name, s).map { api.action(it) }
             if (said.isEmpty()) return t("lv_nothing")
-            delay(700) // by then the PC shows it
-            Watching.sync(context)
             "${one.name}: ${said.last().ifEmpty { t("sent") }}"
         } catch (e: ApiError) {
             when (e) { is Refused -> e.message.orEmpty(); is Offline -> t("err_offline"); else -> t("fleet_out_title") }
@@ -87,8 +85,10 @@ object Command {
 
 class CommandWork(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        val said = Command.run(applicationContext, inputData.getString("name").orEmpty(), inputData.getString("pc").orEmpty())
+        val name = inputData.getString("name").orEmpty()
+        val said = Command.run(applicationContext, name, inputData.getString("pc").orEmpty())
         Handler(Looper.getMainLooper()).post { Toast.makeText(applicationContext, said, Toast.LENGTH_LONG).show() }
+        if (name != Command.STATUS) { delay(700); Watching.sync(applicationContext) } // by then the PC shows it
         return Result.success()
     }
 }
