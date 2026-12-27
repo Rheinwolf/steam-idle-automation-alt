@@ -927,6 +927,47 @@ cards_none	Aucune carte à récupérer.
 cards_paused	En pause pendant la collecte des cartes
 cards_login	Le PC n'est pas encore connecté à Steam sur le web. Faites-le sous Packs gratuits.
 cards_col_drops	Cartes restantes
+pty_title	%1$s atteintes !
+pty_joke_0	Le PC a fait le travail. La gloire est pour vous.
+pty_joke_1	Personne n'a demandé son avis à la facture d'électricité.
+pty_joke_2	Quelque part, une carte graphique demande un jour de congé.
+pty_line	%1$s atteintes le %2$s
+pty_line_old	%1$s atteintes
+pty_show	Voir l'image
+pty_window	Objectifs atteints
+pty_hint	Chaque objectif est fêté une seule fois. L'image reste sur cet appareil jusqu'à ce que vous l'enregistriez ou la partagiez.
+pty_share	Partager l'image
+pty_none	Aucun objectif atteint pour l'instant. La première fête est encore à venir.
+pty_pic_total	Temps de jeu total sur Steam
+pty_pic_days	%1$s sans interruption
+pty_pic_games	%1$s jeux joués
+pty_form_wide	large
+pty_form_square	carré
+pty_form_story	vertical
+pty_day	1 jour
+pty_days	%1$s jours
+d_chase	Calculateur de rattrapage
+d_chase_pace	Mes heures par jour
+d_chase_still	S'il s'arrête
+d_chase_same	S'il continue ainsi
+d_chase_nonstop	S'il tourne 24 h/24
+d_chase_passed	déjà dépassé
+d_chase_keeps	jamais, l'écart reste
+d_chase_grows	jamais, l'écart grandit
+d_chase_unknown	rythme inconnu
+d_cost	Coût de l'électricité
+d_cost_today	Aujourd'hui
+d_cost_week	7 derniers jours
+d_cost_month	Ce mois-ci
+d_cost_year	Cette année
+d_cost_all	Tout ce qui est enregistré
+d_cost_estimate	Estimé avec %1$s W et %2$s par kWh.
+d_cost_typical	Ce sont des valeurs typiques, pas les vôtres. Saisissez les vôtres dans les réglages.
+d_cost_since	Enregistré depuis le %1$s.
+d_cost_none	Aucune durée enregistrée pour l'instant.
+d_cost_around	Jour et nuit, cela ferait environ %1$s en 30 jours.
+d_cost_thousand	1 000 heures de jeu coûtent environ %1$s.
+d_cost_extra	Tant que le PC serait allumé de toute façon, seuls %1$s W comptent.
 wg_title	Widget de l’écran d’accueil
 wg_hint	Montre sur l’écran d’accueil ce que fait votre PC, sans ouvrir l’app. Vous pouvez aussi y maintenir le doigt sur un endroit libre, toucher Widgets et chercher SIA Remote.
 wg_add	Ajouter un widget

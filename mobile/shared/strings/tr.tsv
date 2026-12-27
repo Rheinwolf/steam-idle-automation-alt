@@ -927,6 +927,47 @@ cards_none	Açık kart yok.
 cards_paused	Kartlar toplanırken duraklatıldı
 cards_login	PC henüz web üzerinden Steam'e giriş yapmadı. Bunu Ücretsiz paketler altında yapabilirsiniz.
 cards_col_drops	Kalan kart
+pty_title	%1$s tamamlandı!
+pty_joke_0	İşi bilgisayar yaptı. Şan şöhret senin.
+pty_joke_1	Elektrik faturasına ne düşündüğünü soran olmadı.
+pty_joke_2	Bir yerlerde bir ekran kartı izin istiyor.
+pty_line	%1$s tamamlandı: %2$s
+pty_line_old	%1$s tamamlandı
+pty_show	Resmi göster
+pty_window	Ulaşılan hedefler
+pty_hint	Her hedef yalnızca bir kez kutlanır. Resim, sen kaydedene veya paylaşana kadar bu cihazda kalır.
+pty_share	Resmi paylaş
+pty_none	Henüz ulaşılan hedef yok. İlk kutlama daha gelmedi.
+pty_pic_total	Steam'de toplam oynama süresi
+pty_pic_days	Aralıksız %1$s
+pty_pic_games	%1$s oyun oynandı
+pty_form_wide	geniş
+pty_form_square	kare
+pty_form_story	dikey
+pty_day	1 gün
+pty_days	%1$s gün
+d_chase	Yakalama hesaplayıcısı
+d_chase_pace	Günlük saatlerim
+d_chase_still	Durursa
+d_chase_same	Böyle devam ederse
+d_chase_nonstop	7/24 çalıştırırsa
+d_chase_passed	zaten geçildi
+d_chase_keeps	asla, fark aynı kalır
+d_chase_grows	asla, fark büyür
+d_chase_unknown	hız bilinmiyor
+d_cost	Elektrik maliyeti
+d_cost_today	Bugün
+d_cost_week	Son 7 gün
+d_cost_month	Bu ay
+d_cost_year	Bu yıl
+d_cost_all	Kaydedilenlerin tümü
+d_cost_estimate	%1$s W ve kWh başına %2$s ile tahmin edildi.
+d_cost_typical	Bunlar tipik değerler, sizinkiler değil. Kendi değerlerinizi ayarlara girin.
+d_cost_since	%1$s tarihinden beri kaydediliyor.
+d_cost_none	Henüz çalışma süresi kaydedilmedi.
+d_cost_around	Gece gündüz çalışsa 30 günde yaklaşık %1$s olurdu.
+d_cost_thousand	1.000 oyun saati yaklaşık %1$s tutar.
+d_cost_extra	Bilgisayarın zaten açık olacağı sürede yalnızca %1$s W sayılır.
 wg_title	Ana ekran araç takımı
 wg_hint	Uygulamayı açmadan bilgisayarının ne yaptığını ana ekranda gösterir. Orada boş bir yere basılı tutup Widget’lar’a dokunarak SIA Remote’u da arayabilirsin.
 wg_add	Araç takımı ekle

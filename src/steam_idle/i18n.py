@@ -3564,6 +3564,12 @@ from .i18n_release_calendar import TEXTS as _RELEASE_TEXTS  # noqa: E402
 for _lang, _texts in _RELEASE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v5.4.4: a party when the total playtime reaches a goal, also in its own file (all 17 languages)
+from .i18n_milestones import TEXTS as _MILESTONE_TEXTS  # noqa: E402
+
+for _lang, _texts in _MILESTONE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v5.1.6: the browser extension, also in its own file (all 17 languages)
 from .i18n_browser import TEXTS as _BROWSER_TEXTS  # noqa: E402
 
@@ -3760,6 +3766,18 @@ for _lang, _texts in _CARDS_TEXTS.items():
 from .i18n_setup_guide import TEXTS as _SETUP_GUIDE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SETUP_GUIDE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v5.4.5: the catch-up calculator, also in its own file (all 17 languages)
+from .i18n_chase import TEXTS as _CHASE_TEXTS  # noqa: E402
+
+for _lang, _texts in _CHASE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v5.4.6: what idling costs in electricity, also in its own file (all 17 languages)
+from .i18n_power_cost import TEXTS as _POWER_COST_TEXTS  # noqa: E402
+
+for _lang, _texts in _POWER_COST_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v5.4.1: which list a view begins with

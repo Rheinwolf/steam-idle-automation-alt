@@ -480,6 +480,9 @@ steam-idle serve playtime
 | 5.4.1 | Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista | ✅ |
 | 5.4.2 | Todos los cromos pendientes de una tirada, con un aviso cuando llega uno | ✅ |
 | 5.4.3 | Listas del mismo tamaño en todos los modos, y solo filas completas | ✅ |
+| 5.4.4 | Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil | ✅ |
+| 5.4.5 | Calculadora para alcanzar a otros en la clasificación de horas de un juego | ✅ |
+| 5.4.6 | Lo que cuesta el idle en electricidad | ✅ |
 | 5.4.7 | Android: un widget para la pantalla de inicio | ✅ |
 
 ## Comunidad

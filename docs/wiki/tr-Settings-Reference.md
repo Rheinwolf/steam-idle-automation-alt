@@ -143,6 +143,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Bugün ne oynasam? – “Hiç oynanmamış” sınırı: … saat [0–100] / “Unutulmuş”: … gün oynanmayınca [1–3650] / Son … öneriyi tekrarlama [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | açık / açık / açık | Bugün ne oynasam? – Yalnızca gerçek oynamayı say: bu uygulamanın biriktirdiği süreyi düş / Ücretsiz oyunlar da / Steam ailesindeki oyunlar da |
 | `dice_other` / `dice_unknown` / `dice_animate` | kapalı / kapalı / açık | Bugün ne oynasam? – Demolar, araçlar ve müzikler de / Bilgisi eksik oyunlar da / Zarı yuvarla |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Yakalama hesaplayıcısı – Günlük saatlerim (5.4.5): `nonstop` = gece gündüz, `weeks` = son iki haftadaki gibi, `own` = kendi sayım [1–24] |
+| `chase_lead` | 1 | Yakalama hesaplayıcısı – Geçilmiş sayılmak için gereken fark (saat) |
+| `chase_still` / `chase_same` / `chase_nonstop` | açık / açık / açık | Yakalama hesaplayıcısı – Bu durumları göster: Durursa / Böyle devam ederse / 7/24 çalıştırırsa |
+| `chase_sort` | `hours` | Yakalama hesaplayıcısı – Sıra: `hours` = önce en çok saat, `soon` = önce en erken geçilecek |
+| `chase_refresh_hours` | 12 | Yakalama hesaplayıcısı – Herkese açık profilleri … saat sonra yeniden oku (0 = yalnızca düğmeyle) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Yakalama hesaplayıcısı – Oyun ara (AppID) / Oyuncu |
 | `dice_conds` / `dice_match` | `[]` / `all` | Bugün ne oynasam? – Kendi koşullarım / Bir oyun şunları karşılarsa uyar:: `all` = tüm koşullar, `any` = en az bir koşul |
 | `dice_never` / `dice_last` | `[]` / `[]` | Bugün ne oynasam? – Asla önerilmeyenler (AppIDs) / Son … öneriyi tekrarlama (AppIDs) |
 | `awake_on` | açık | Bilgisayar uykusu – Bir şey çalışırken bilgisayarı uyanık tut (5.1.7) |
@@ -155,6 +161,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `after_schedule` / `after_respect` / `after_repeat` | kapalı / açık / kapalı | Bilgisayar uykusu – Zamanlama saatlerinin sonu bitmiş sayılır / Başka bir program bilgisayarı uyanık tutarken bekle (film, indirme) / Her seferinde (yoksa yalnızca bir kez, sonra yine açık kalır) |
 | `after_window` / `after_from` / `after_to` | kapalı / 22 / 7 | Bilgisayar uykusu – Yalnızca belirli saatlerde / Başlangıç (saat) / Bitiş (saat) |
 | `after_desktop` / `after_phone` | açık / açık | Bilgisayar uykusu – Bu bilgisayarda ileti / Telefonda ileti |
+| `cost_on` | açık | Elektrik maliyeti – Elektrik maliyetini göster (5.4.6) |
+| `cost_watts` | 60 | Elektrik maliyeti – Idle sırasında bilgisayarın tüketimi (watt) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Elektrik maliyeti – kWh başına fiyat [0–10000] / Para birimi (5.4.6) |
+| `cost_anyway` | `never` | Elektrik maliyeti – Bilgisayar zaten açık olur muydu?: `never` = Hayır, yalnızca idle için çalışıyor, `hours` = Evet, belirli saatlerde, `always` = Evet, her zaman (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Elektrik maliyeti – Zaten açık, başlangıç (saat) / Zaten açık, bitiş (saat) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Elektrik maliyeti – Şu günlerde: `0` = Pzt, `1` = Sal, `2` = Çar, `3` = Per, `4` = Cum, `5` = Cmt, `6` = Paz (5.4.6) |
+| `cost_extra_watts` | 5 | Elektrik maliyeti – Bilgisayar zaten açıkken idle'ın ek tüketimi (watt) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Elektrik maliyeti – Neler sayılır: `playtime` = Oynama süresi, `achievements` = Başarımlar (5.4.6) |
+| `cost_main` | `month` | Elektrik maliyeti – Büyük sayı: `today` = Bugün, `week` = Son 7 gün, `month` = Bu ay, `year` = Bu yıl, `all` = Kaydedilenlerin tümü (5.4.6) |
+| `cost_night` | kapalı | Elektrik maliyeti – Belirli saatlerde ikinci fiyat (gece tarifesi) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Elektrik maliyeti – kWh başına ikinci fiyat [0–10000] / İkinci fiyat başlangıcı (saat) / İkinci fiyat bitişi (saat) (5.4.6) |
 | `net_watch` | açık | İnternet kesintisi – İnternetin kesildiğini fark et (önerilir) (4.8.9) |
 | `net_check_minutes` | 1 | İnternet kesintisi – İnterneti her … dakikada bir denetle (1–60, önerilen 1) (4.8.9) |
 | `net_compare` | açık | İnternet kesintisi – Sonra Steam ile karşılaştır (önerilir) (4.8.9) |
@@ -310,6 +327,25 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_place_rows` | 5 | Kaç sıradaki yer gösterilsin (5.3.0) |
 | `rank_place_step` | 0 | Yerler arasındaki adım. 1 = her bir sıra. 0 = otomatik: sırana uyan yuvarlak sayılar. (5.3.0) |
 | `rank_place_since` | `day` | Sıramı şununla karşılaştır: `day` = bir önceki gün, `week` = bir hafta önce, `month` = bir ay önce, `start` = ilk bakış (5.3.0) |
+| `party_on` | açık | Toplam oynama süresi bir hedefe ulaşınca kutla (5.4.4) |
+| `party_goals` | `20000` | Kutlanacak hedefler. Hedefleri ; ile ayır, istersen ad ver: 20k; Yarı yol = 50000 (5.4.4) |
+| `party_source` | `own` | Kutlanacaklar: `own` = yalnızca bu hedefler / `countdown` = geri sayımın hedefleri / `both` = ikisi de (5.4.4) |
+| `party_view` | `all` | Sayılan toplam: `all` = Tümü / `paid` = Yalnızca ücretli oyunlar / `known` = Steam'in saydığı (5.4.4) |
+| `party_late_days` | 7 | Kutlamayı en fazla … gün sonra telafi et. Uygulama kutlayamadan önce ulaşılan hedefler için. 0 = hiçbir zaman. (5.4.4) |
+| `party_show` | `note` | Bilgisayarda: `note` = düğmeli küçük bir bildirim / `open` = pencere öndeyse hemen resim / `off` = hiçbir şey, yalnızca istatistiklerde bir satır (5.4.4) |
+| `party_animate` | açık | Biraz konfeti yağdır (5.4.4) |
+| `party_wait_play` | açık | Ben oynarken bekle (5.4.4) |
+| `party_quiet` | açık | Sessiz saatlerde bekle (5.4.4) |
+| `party_quiet_from` | 22 | Sessizlik başlangıcı (saat) (5.4.4) |
+| `party_quiet_to` | 8 | Sessizlik bitişi (saat) (5.4.4) |
+| `party_phone` | açık | Telefon uygulamasına da haber ver (5.4.4) |
+| `party_humor` | açık | Sayının altında esprili bir cümle (5.4.4) |
+| `party_pic_form` | `wide` | Biçim: `wide` = geniş (1920 × 1080) / `square` = kare (1080 × 1080) / `story` = dikey (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Renkler: `auto` = pencere gibi / `dark` = koyu / `light` = açık (5.4.4) |
+| `party_pic_name` | – | Resimdeki ad. Adsız bir resim için boş bırak. (5.4.4) |
+| `party_pic_date` | açık | Resimde tarih (5.4.4) |
+| `party_pic_days` | açık | Resimde aralıksız gün sayısı (5.4.4) |
+| `party_pic_games` | açık | Resimde oyun sayısı (5.4.4) |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |

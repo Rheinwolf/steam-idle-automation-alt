@@ -927,6 +927,47 @@ cards_none	沒有剩餘卡片。
 cards_paused	收集卡片期間已暫停
 cards_login	電腦尚未在網頁端登入 Steam。可在免費套件中登入。
 cards_col_drops	剩餘卡牌
+pty_title	已達成 %1$s！
+pty_joke_0	做事的是電腦，榮耀歸你。
+pty_joke_1	沒有人問過電費單的感受。
+pty_joke_2	某處有一張顯示卡正在申請休假。
+pty_line	%2$s 達成 %1$s
+pty_line_old	已達成 %1$s
+pty_show	查看圖片
+pty_window	已達成的目標
+pty_hint	每個目標只慶祝一次。在你儲存或分享之前，圖片只留在這台裝置上。
+pty_share	分享圖片
+pty_none	還沒有達成任何目標，第一次慶祝還在後面。
+pty_pic_total	Steam 總遊戲時間
+pty_pic_days	不間斷的 %1$s
+pty_pic_games	玩過 %1$s 款遊戲
+pty_form_wide	寬幅
+pty_form_square	方形
+pty_form_story	直幅
+pty_day	1 天
+pty_days	%1$s 天
+d_chase	追趕計算器
+d_chase_pace	我每天的時數
+d_chase_still	如果對方停下
+d_chase_same	如果對方照舊
+d_chase_nonstop	如果對方全天執行
+d_chase_passed	已經超過
+d_chase_keeps	永遠不能，差距不變
+d_chase_grows	永遠不能，差距擴大
+d_chase_unknown	速度未知
+d_cost	電費
+d_cost_today	今天
+d_cost_week	最近 7 天
+d_cost_month	本月
+d_cost_year	今年
+d_cost_all	全部記錄
+d_cost_estimate	按 %1$s W、每度 %2$s 估算。
+d_cost_typical	這些是典型值，不是您的數值。請在設定中填寫您自己的數值。
+d_cost_since	自 %1$s 起記錄。
+d_cost_none	尚無執行時間記錄。
+d_cost_around	若日夜執行，30 天約為 %1$s。
+d_cost_thousand	1,000 遊戲小時約花費 %1$s。
+d_cost_extra	電腦本來就開著的時間只計 %1$s W。
 wg_title	主畫面小工具
 wg_hint	不必開啟應用程式，就能在主畫面看到電腦正在做什麼。也可以長按主畫面的空白處，點選「小工具」，再尋找 SIA Remote。
 wg_add	新增小工具
