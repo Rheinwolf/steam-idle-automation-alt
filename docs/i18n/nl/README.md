@@ -477,6 +477,8 @@ steam-idle serve playtime
 | 5.3.8 | Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc | ✅ |
 | 5.3.9 | Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan | ✅ |
 | 5.4.0 | Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten | ✅ |
+| 5.4.1 | Gratis en betaalde games na elkaar, en jij kiest de eerste lijst | ✅ |
+| 5.4.2 | Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is | ✅ |
 | 5.4.8 | Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app | ✅ |
 
 ## Community

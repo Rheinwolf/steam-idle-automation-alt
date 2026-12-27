@@ -211,9 +211,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `slot_share_total` | 32 | Plekken voor beide modi samen (1–32) |
 | `slot_share_pick` | `most_left` | Welk spel plaatsmaakt: `most_left` = Het verst van zijn doel / `least_left` = Het dichtst bij zijn doel / `newest` = Laatst gestart / `longest_run` = Draait het langst |
 | `slot_share_same_game` | aan | Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek |
-| `playlist_active` | `""` | Wat draait (4.5.1): `""` = Hele bibliotheek / `@paid` = Alleen betaalde games / `id` = Playlists |
+| `playlist_active` | `""` | Wat draait (4.5.1): `""` = Hele bibliotheek / `@paid` = Alleen betaalde games / `@free` = Alleen gratis games / `@free_first` = Eerst gratis games, daarna betaalde / `@paid_first` = Eerst betaalde games, daarna gratis / `@touch` = Elke game kort spelen (5.4.1) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (tot je stopt) / `total` (tot elke game X u heeft) / `each` (X u per game, dan stoppen) / `app` (doel uit de instellingen), `hours`, `parallel` (Games tegelijk (0 = automatisch)), `order` = `list` (zoals in deze lijst) / `app` (zoals boven de bibliotheek gekozen), `excluded` (Ook games van de uitsluitingslijst draaien) |
 | `playlist_paid` | `goal: app` | Alleen betaalde games: `goal`, `hours`, `parallel`, `unsold` (Ook games die Steam niet meer verkoopt (prijs onbekend)) |
+| `playlist_split` | `goal: app` | Eerst gratis games, daarna betaalde / Eerst betaalde games, daarna gratis / Alleen gratis games: `goal`, `hours`, `parallel`, `fill` (De onderste tabel mag plekken gebruiken die de bovenste vrijlaat), `unknown` (Games zonder prijs), `family` (Games geleend van de familie) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Elke game kort spelen: Minuten per game, 1–600 (5.4.1) |
+| `touch_games` | `all` | Welke games: `all` = Alle games door elkaar / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Extra minuten, 0–30. Steam telt hele minuten en iets vertraagd. Met een kleine reserve wordt het doel zeker gehaald. (5.4.1) |
+| `touch_parallel` | `0` | Elke game kort spelen: Games tegelijk (0 = automatisch), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | Eerste lijst van een weergave: `all` = Alle / `open` = Open / `done` = Klaar / `skipped` = Overgeslagen (5.4.1) |
+| `list_start_when` | `switch` | Wanneer selecteren: `switch` = Elke keer dat je van weergave wisselt / `start` = Alleen bij het starten, daarna onthoudt elke weergave haar lijst (5.4.1) |
+| `list_start_playtime` | `""` | Eerste lijst van een weergave – Speeltijd: `""` = Zoals voor alle weergaven (5.4.1) |
+| `list_start_achievements` | `""` | Eerste lijst van een weergave – Achievements: `""` = Zoals voor alle weergaven / `checked` = Gecontroleerd (5.4.1) |
+| `list_start_free` | `""` | Eerste lijst van een weergave – Gratis pakketten: `""` = Zoals voor alle weergaven (5.4.1) |
 | `slot_share_resume` | `first` | Gepauzeerde spellen gaan verder: `first` = als eerste, vóór alle andere / `queue` = in de normale volgorde |
 | `slot_share_batch` | 1 | Plaatsmaken zodra zoveel spellen wachten |
 | `slot_share_wait_minutes` | 60 | … of na zoveel minuten wachten (0 = nooit) |
@@ -386,6 +396,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | ruilkaarten |
 | `cards_order` | fewest_drops | Volgorde: `fewest_drops` minste drops eerst, `most_drops` meeste drops eerst, `least_played` minst gespeeld eerst, `most_played` meest gespeeld eerst, `name` op naam, `appid` op AppID, `random` willekeurig (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Opwarmen: spellen onder zoveel uur eerst samen laten draaien (0 = uit) / Spellen tegelijk tijdens het opwarmen (4.0.4) |
+| `cards_mode` | `sweep` | Ruilkaarten – Hoe: `sweep` = In één keer (aanbevolen) / `all` = Allemaal tegelijk / `own` = Eigen waarden (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Ruilkaarten – Uren die een game eerst nodig heeft (5.4.2) |
+| `cards_quick_minutes` | 5 | Ruilkaarten – Kijk naar nieuwe kaarten elke (minuten) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Ruilkaarten – Uren zonder kaart tot andere voorgaan (5.4.2) |
+| `cards_hold_others` | aan | Ruilkaarten – Speeltijd en Prestaties zolang pauzeren (5.4.2) |
+| `cards_tell` | `card` | Ruilkaarten – Melding op de telefoon: `card` = bij elke kaart / `game` = bij elke voltooide game / `end` = alleen als alles klaar is / `off` = nooit (5.4.2) |
 | `market_sell_enabled` | off | Verkopen toestaan (altijd met voorbeeld en vraag) (4.0.4) |
 | `market_strategy` | lowest | Prijsregel: `lowest` gelijk aan het goedkoopste aanbod, `undercut` net onder het goedkoopste aanbod, `median` mediaan van de laatste verkopen, `higher` de hoogste van aanbod en mediaan (4.0.4) |
 | `market_undercut` | 1 | Onderbieden met (cent) (4.0.4) |

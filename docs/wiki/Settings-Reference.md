@@ -211,9 +211,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `slot_share_total` | 32 | Places for both modes together (1–32) |
 | `slot_share_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
 | `slot_share_same_game` | on | If the waiting game is idling itself, it uses its own place |
-| `playlist_active` | `""` | What runs (4.5.1): `""` = Whole library / `@paid` = Paid games only / `id` = Playlists |
+| `playlist_active` | `""` | What runs (4.5.1): `""` = Whole library / `@paid` = Paid games only / `@free` = Free games only / `@free_first` = Free games first, then paid games / `@paid_first` = Paid games first, then free games / `@touch` = Play every game for a few minutes (5.4.1) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (until you stop it) / `total` (until every game has X h) / `each` (X h per game, then stop) / `app` (target from the settings), `hours`, `parallel` (Games at the same time (0 = automatic)), `order` = `list` (as in this list) / `app` (as chosen above the library), `excluded` (Also run games from the exclusion list) |
 | `playlist_paid` | `goal: app` | Paid games only: `goal`, `hours`, `parallel`, `unsold` (Also games Steam no longer sells (price unknown)) |
+| `playlist_split` | `goal: app` | Free games first, then paid games / Paid games first, then free games / Free games only: `goal`, `hours`, `parallel`, `fill` (Let the lower table use places the upper one leaves empty), `unknown` (Games without a price), `family` (Games borrowed from the family) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Play every game for a few minutes: Minutes per game, 1–600 (5.4.1) |
+| `touch_games` | `all` | Which games: `all` = All games together / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Extra minutes, 0–30. Steam counts whole minutes and a little late. With a small reserve the goal is surely reached. (5.4.1) |
+| `touch_parallel` | `0` | Play every game for a few minutes: Games at the same time (0 = automatic), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | First list of a view: `all` = All / `open` = Open / `done` = Done / `skipped` = Skipped (5.4.1) |
+| `list_start_when` | `switch` | When to select it: `switch` = Every time you switch to a view / `start` = Only at program start, then each view remembers its list (5.4.1) |
+| `list_start_playtime` | `""` | First list of a view – Playtime: `""` = Same as for all views (5.4.1) |
+| `list_start_achievements` | `""` | First list of a view – Achievements: `""` = Same as for all views / `checked` = Checked (5.4.1) |
+| `list_start_free` | `""` | First list of a view – Free Packages: `""` = Same as for all views (5.4.1) |
 | `slot_share_resume` | `first` | Paused games continue: `first` = first, before all others / `queue` = in the normal order |
 | `slot_share_batch` | 1 | Make room once this many games wait |
 | `slot_share_wait_minutes` | 60 | … or after this many minutes of waiting (0 = never) |
@@ -386,6 +396,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
 | `cards_order` | fewest_drops | Order: `fewest_drops` fewest drops first, `most_drops` most drops first, `least_played` least played first, `most_played` most played first, `name` by name, `appid` by AppID, `random` random (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Warm-up: first run games below this many hours together (0 = off) / Games at the same time during the warm-up (4.0.4) |
+| `cards_mode` | `sweep` | Trading cards – How: `sweep` = In one sweep (recommended) / `all` = All at the same time / `own` = My own numbers (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Trading cards – Hours a game needs first (5.4.2) |
+| `cards_quick_minutes` | 5 | Trading cards – Look for new cards every (minutes) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Trading cards – Hours without a card until the others go first (5.4.2) |
+| `cards_hold_others` | on | Trading cards – Pause Playtime and Achievements meanwhile (5.4.2) |
+| `cards_tell` | `card` | Trading cards – Message to the phone: `card` = for every card / `game` = for every finished game / `end` = only when everything is done / `off` = never (5.4.2) |
 | `market_sell_enabled` | off | Allow selling (always with a preview and a question) (4.0.4) |
 | `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (4.0.4) |
 | `market_undercut` | 1 | Undercut by (cents) (4.0.4) |

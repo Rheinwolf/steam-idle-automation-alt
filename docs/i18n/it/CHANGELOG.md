@@ -16,6 +16,23 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 17 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
 - **iPhone: anche con Siri e Comandi Rapidi:** «Comando per GAMING-PC» chiede la frase, ripete ciò che ha capito e poi lo esegue.
 
+## [5.4.2] – 2026-12-27
+
+### Novità – Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una
+- **Uno dopo l'altro:** il pulsante “Carte collezionabili” accanto alla lista del tempo di gioco passa per tutti i giochi che hanno ancora carte. I giochi sotto le 3 ore si scaldano prima insieme, poi ognuno gira da solo fino alla sua ultima carta, viene chiuso e parte il successivo. Con più giochi insieme Steam non dà quasi carte.
+- **Vedi quando una carta è arrivata:** ogni gioco mostra quante carte mancano e quando arriva all'incirca la prossima. Una lista conserva ciò che è arrivato, con nome e ora, e il telefono riceve un messaggio: a ogni carta, a ogni gioco finito, solo alla fine o mai. L'app per telefono ha una pagina apposita che avvia e ferma anche.
+- **Tempo di gioco e achievement aspettano intanto** e poi riprendono da soli, quindi in quel tempo non raccolgono ore. Se non lo vuoi, disattiva “Nel frattempo metti in pausa Tempo di gioco e Achievement”; le carte arrivano allora più lentamente.
+- **I tuoi numeri restano:** se avevi già cambiato il numero di giochi o il riscaldamento, è scelto “Valori personalizzati”. Tutti gli altri hanno “In un colpo solo (consigliato)” invece di quattro giochi insieme.
+
+## [5.4.1] – 2026-12-27
+
+### Novità – Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco
+- **Due tabelle, una sopra l'altra:** in «Cosa gira» ora ci sono «Prima i gratuiti, poi quelli a pagamento» e «Prima quelli a pagamento, poi i gratuiti». Ogni tipo ha la propria tabella e non si mescolano mai. Quella in basso parte solo quando quella in alto ha finito. L'ordine scelto, per esempio prima il più vicino all'obiettivo, vale in ogni tabella.
+- **Un solo tipo:** «Solo giochi gratuiti» è nuovo, accanto a «Solo giochi a pagamento».
+- **Avviare ogni gioco per pochi minuti:** nessun gioco resta «mai giocato». Ognuno gira finché ha 5 minuti, poi tocca al successivo. I minuti li imposti tu (da 1 a 600) in Impostazioni → Tempo di gioco, e funziona anche solo per i gratuiti o quelli a pagamento, o un tipo dopo l'altro.
+- **Subito l'elenco giusto:** Impostazioni → Generale → «Primo elenco di una vista» decide quale scheda è selezionata quando passi a tempo di gioco, achievement o pacchetti gratuiti. All'inizio è «Tutti», con «Aperti» non devi più cambiare. Ogni vista può essere diversa e l'app del telefono la segue.
+- **Le tue regole:** scegli dove vanno i giochi senza prezzo e quelli presi in prestito dalla famiglia, e se la tabella in basso può usare i posti lasciati liberi da quella in alto. La linea tra le tabelle si può trascinare.
+
 ## [5.4.0] – 2026-12-27
 
 ### Novità – Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla

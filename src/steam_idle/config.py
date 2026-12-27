@@ -16,7 +16,7 @@ from typing import Iterable, Optional
 from . import credstore, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
-from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS
+from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS, SPLIT_DEFAULTS as _SPLIT_DEFAULTS
 from .stop_all import PARTS as _STOP_PARTS
 
 _BOOM_KINDS = ("game", "free", "app", "extra", "family")      # self_destruct.KINDS, which must not be imported here
@@ -29,7 +29,7 @@ STORAGE_LOCAL = "local"
 STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
-DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json", "market_watch.json")
+DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json", "market_watch.json", "card_drops.json")
 # v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
@@ -762,8 +762,20 @@ class Settings:
     stop_quit_server: bool = True         # also ends a server mode that runs on its own
     # v4.5.1: playlists and "paid games only" (playlists.py explains every key)
     playlists: list = field(default_factory=list)
-    playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid" or the id of a list
+    playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid", "@free", "@free_first", "@paid_first", "@touch" or the id of a list
     playlist_paid: dict = field(default_factory=lambda: dict(_PAID_DEFAULTS))
+    playlist_split: dict = field(default_factory=lambda: dict(_SPLIT_DEFAULTS))     # v5.4.1: free / paid one after the other
+    # v5.4.1: "every game for a few minutes" (playlists.TOUCH), so that none stays "never played"
+    touch_minutes: int = 5                # every game gets this much playtime, 1-600
+    touch_games: str = "all"              # all | free_first | paid_first | free | paid
+    touch_extra_minutes: int = 1          # runs this much longer, Steam counts whole minutes and a little late
+    touch_parallel: int = 0               # games at the same time, 0 = as many as the settings say
+    # v5.4.1: the list a view begins with (list_start.py explains the values)
+    list_start_tab: str = "all"           # all | open | done | skipped
+    list_start_when: str = "switch"       # switch (every time a view is opened) | start (only when the program starts)
+    list_start_playtime: str = ""         # "" = as above, or one of the four names
+    list_start_achievements: str = ""     # ... here also "checked"
+    list_start_free: str = ""
     # v5.1.8: the dice "What do I play today?" (game_dice.py explains the values)
     dice_state: str = "any"               # any | new (never really played) | started | forgotten
     dice_time: int = 0                    # playthrough at most … hours, 0-500 (0 = never mind)
@@ -1028,6 +1040,14 @@ class Settings:
     cards_order: str = "fewest_drops"
     cards_warmup_hours: float = 0.0        # 0 = no warm-up
     cards_warmup_parallel: int = 20
+    # v5.4.2 all open cards in one sweep (card_farming.MODES): sweep = warm up together, then one game at a time;
+    # all = as many as Steam allows at once; own = the three options above
+    cards_mode: str = "sweep"
+    cards_sweep_hours: float = 3.0         # so many hours a game needs before the sweep plays it alone
+    cards_quick_minutes: int = 5           # look at the page of the running game alone, 0 = only at all badges
+    cards_skip_hours: float = 6.0          # no card for so long: the other games go first, 0 = never
+    cards_hold_others: bool = True         # playtime and achievements wait while the cards need Steam for themselves
+    cards_tell: str = "card"               # message for every card | finished game | end | off
     # v4.0.4 inventory & market (market.DEFAULTS explains every key); nothing is sold while this is off
     market_sell_enabled: bool = False
     market_strategy: str = "lowest"
@@ -1634,6 +1654,7 @@ class Settings:
     qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
     qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
     qt_cheats_open: list[str] = field(default_factory=lambda: ["basic"])   # its unfolded parts
+    qt_run_split: int = 50                  # Playtime in two tables: percent of the height for the upper one, 15-85
     qt_demo_rows: int = 0                   # extra test rows for the scroll test (0 = off, max 200000)
 
     @property
@@ -1880,6 +1901,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_warmup_hours = max(0.0, min(market.to_number(settings.cards_warmup_hours, 0.0),
                                                card_farming.WARMUP_MAX_HOURS))
     settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
+    if "cards_mode" not in data and (settings.cards_parallel != Settings.cards_parallel or settings.cards_warmup_hours > 0):
+        settings.cards_mode = card_farming.OWN      # before v5.4.2 these options were all there was
+    settings.cards_mode = card_farming.normalize_mode(settings.cards_mode)
+    settings.cards_sweep_hours = max(0.0, min(market.to_number(settings.cards_sweep_hours, card_farming.SWEEP_HOURS),
+                                              card_farming.WARMUP_MAX_HOURS))
+    settings.cards_quick_minutes = max(0, min(market.to_number(settings.cards_quick_minutes, 5), card_farming.QUICK_MAX))
+    settings.cards_skip_hours = max(0.0, min(market.to_number(settings.cards_skip_hours, 6.0), card_farming.SKIP_MAX_HOURS))
+    settings.cards_hold_others = settings.cards_hold_others is not False
+    if settings.cards_tell not in card_farming.TELL:
+        settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
     from . import card_swap, inventory
@@ -1939,8 +1970,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, playlists, rank_hunter, self_destruct, stop_all
-    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, list_start, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

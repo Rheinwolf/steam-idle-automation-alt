@@ -16,6 +16,23 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Sem serviço novo, sem custos:** o reconhecimento de fala do celular escuta e o seu PC entende a frase, em 17 idiomas. O app Android não tem acesso ao microfone; o iPhone pergunta uma vez.
 - **iPhone: também com Siri e Atalhos:** “Comando para GAMING-PC” pede a frase, repete o que entendeu e então executa.
 
+## [5.4.2] – 2026-12-27
+
+### Novo – Todas as cartas restantes de uma vez, com uma mensagem quando uma chega
+- **Um depois do outro:** o botão “Cartas colecionáveis” ao lado da lista de tempo de jogo passa por todos os jogos que ainda têm cartas. Jogos com menos de 3 horas aquecem primeiro juntos, depois cada um roda sozinho até a última carta, é fechado, e o próximo começa. Com vários jogos ao mesmo tempo, o Steam quase não dá cartas.
+- **Você vê quando uma carta chega:** cada jogo mostra quantas cartas faltam e mais ou menos quando vem a próxima. Uma lista guarda o que chegou, com nome e hora, e seu celular recebe uma mensagem: a cada carta, a cada jogo concluído, só no fim ou nunca. O app do celular tem uma página para isso, que também inicia e para.
+- **Tempo de jogo e conquistas esperam enquanto isso** e depois continuam sozinhos, então não somam horas nesse tempo. Se você não quer isso, desligue “Pausar Tempo de jogo e Conquistas enquanto isso”; as cartas então chegam mais devagar.
+- **Seus próprios números ficam:** se você já tinha mudado o número de jogos ou o aquecimento, “Meus próprios valores” está escolhido. Todos os outros recebem “De uma vez só (recomendado)” em vez de quatro jogos ao mesmo tempo.
+
+## [5.4.1] – 2026-12-27
+
+### Novo – Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista
+- **Duas tabelas, uma acima da outra:** em “O que roda” agora há “Primeiro os gratuitos, depois os pagos” e “Primeiro os pagos, depois os gratuitos”. Cada tipo tem a própria tabela e eles nunca se misturam. A de baixo só começa quando a de cima termina. A ordem escolhida, por exemplo o mais perto da meta primeiro, vale dentro de cada tabela.
+- **Só um tipo:** “Só jogos gratuitos” é novo, ao lado de “Só jogos pagos”.
+- **Rodar cada jogo por alguns minutos:** nenhum jogo fica como “nunca jogado”. Cada um roda até ter 5 minutos e então vem o próximo. Você define os minutos (1 a 600) em Configurações → Tempo de jogo, e também funciona só para gratuitos ou pagos, ou um tipo após o outro.
+- **A lista certa logo de cara:** Configurações → Geral → “Primeira lista de uma tela” decide qual aba fica selecionada ao trocar para tempo de jogo, conquistas ou pacotes grátis. De fábrica é “Todos”; com “Pendentes” você não precisa mais trocar. Cada tela pode ser diferente, e o app do celular acompanha.
+- **Suas próprias regras:** escolha para onde vão os jogos sem preço e os emprestados da família, e se a tabela de baixo pode usar as vagas que a de cima deixar livres. A linha entre as tabelas pode ser arrastada.
+
 ## [5.4.0] – 2026-12-27
 
 ### Novo – Modo autodestruição: os jogos instalados de verdade, e nenhum celular pode iniciá-lo

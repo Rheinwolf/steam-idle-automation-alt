@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 両モード合計の枠数（1〜32） |
 | `slot_share_pick` | `most_left` | 枠を譲るゲーム：`most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
 | `slot_share_same_game` | オン | 待っているゲーム自体が動作中なら、自分の枠を使う |
-| `playlist_active` | `""` | 実行する対象 (4.5.1): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `id` = プレイリスト |
+| `playlist_active` | `""` | 実行する対象 (4.5.1): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `@free` = 無料ゲームのみ / `@free_first` = 無料ゲームが先、次に有料ゲーム / `@paid_first` = 有料ゲームが先、次に無料ゲーム / `@touch` = すべてのゲームを数分ずつ (5.4.1) / `id` = プレイリスト |
 | `playlists` | `[]` | プレイリスト: `name`, `games` (≤ 32), `goal` = `endless` (停止するまで) / `total` (各ゲームがX時間になるまで) / `each` (1本につきX時間で終了) / `app` (設定の目標に従う), `hours`, `parallel` (同時に動かす数（0 = 自動）), `order` = `list` (このリストの順) / `app` (ライブラリ上部で選んだ順), `excluded` (除外リストのゲームも動かす) |
 | `playlist_paid` | `goal: app` | 有料ゲームのみ: `goal`, `hours`, `parallel`, `unsold` (Steamで販売終了したゲームも含める（価格不明）) |
+| `playlist_split` | `goal: app` | 無料ゲームが先、次に有料ゲーム / 有料ゲームが先、次に無料ゲーム / 無料ゲームのみ: `goal`, `hours`, `parallel`, `fill` (上の表で空いた枠を下の表が使ってもよい), `unknown` (価格のないゲーム), `family` (ファミリーから借りたゲーム) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | すべてのゲームを数分ずつ: 1 本あたりの分数, 1–600 (5.4.1) |
+| `touch_games` | `all` | 対象のゲーム: `all` = すべてのゲームをまとめて / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | 追加の分数, 0–30. Steam は 1 分単位で少し遅れて数えます。少し余裕を持たせると確実に目標に届きます。 (5.4.1) |
+| `touch_parallel` | `0` | すべてのゲームを数分ずつ: 同時に動かす数（0 = 自動）, 0–32 (5.4.1) |
+| `list_start_tab` | `all` | 最初に表示するリスト: `all` = すべて / `open` = 未完了 / `done` = 完了 / `skipped` = スキップ (5.4.1) |
+| `list_start_when` | `switch` | 選択するタイミング: `switch` = 表示を切り替えるたび / `start` = 起動時のみ、その後は表示ごとに記憶 (5.4.1) |
+| `list_start_playtime` | `""` | 最初に表示するリスト – プレイ時間: `""` = すべての表示と同じ (5.4.1) |
+| `list_start_achievements` | `""` | 最初に表示するリスト – 実績: `""` = すべての表示と同じ / `checked` = 確認済み (5.4.1) |
+| `list_start_free` | `""` | 最初に表示するリスト – 無料パッケージ: `""` = すべての表示と同じ (5.4.1) |
 | `slot_share_resume` | `first` | 一時停止したゲームの再開：`first` = 最初に（ほかのゲームより先） / `queue` = 通常の順番で |
 | `slot_share_batch` | 1 | この数のゲームが待ったら枠を空ける |
 | `slot_share_wait_minutes` | 60 | …またはこの分数だけ待った後（0＝なし） |
@@ -386,6 +396,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | トレーディングカード |
 | `cards_order` | fewest_drops | 順番: `fewest_drops` 残りドロップが少ない順, `most_drops` 残りドロップが多い順, `least_played` プレイ時間が短い順, `most_played` プレイ時間が長い順, `name` 名前順, `appid` AppID順, `random` ランダム (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | ウォームアップ：この時間未満のゲームを先にまとめて起動（0 = オフ） / ウォームアップ中の同時起動数 (4.0.4) |
+| `cards_mode` | `sweep` | トレーディングカード – 進め方: `sweep` = 一気に片付ける（おすすめ） / `all` = すべて同時に / `own` = 自分で設定 (5.4.2) |
+| `cards_sweep_hours` | 3.0 | トレーディングカード – カード前に必要な時間 (5.4.2) |
+| `cards_quick_minutes` | 5 | トレーディングカード – 新しいカードの確認間隔（分） (5.4.2) |
+| `cards_skip_hours` | 6.0 | トレーディングカード – カードなしで他を優先するまでの時間 (5.4.2) |
+| `cards_hold_others` | オン | トレーディングカード – その間プレイ時間と実績を一時停止 (5.4.2) |
+| `cards_tell` | `card` | トレーディングカード – スマホへの通知: `card` = カードごと / `game` = ゲームが終わるごと / `end` = すべて終わったときだけ / `off` = しない (5.4.2) |
 | `market_sell_enabled` | off | 販売を許可（必ずプレビューと確認あり） (4.0.4) |
 | `market_strategy` | lowest | 価格のルール: `lowest` 最安の出品と同じ, `undercut` 最安の出品の少し下, `median` 最近の販売の中央値, `higher` 出品と中央値の高い方 (4.0.4) |
 | `market_undercut` | 1 | 値下げ幅（1/100単位） (4.0.4) |

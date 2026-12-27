@@ -16,6 +16,23 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yeni hizmet yok, masraf yok:** telefonun konuşma tanıması dinler, cümleyi PC'n anlar, 17 dilde. Android uygulaması mikrofona erişmez; iPhone bir kez sorar.
 - **iPhone: Siri ve Kestirmeler ile de:** “GAMING-PC için komut” cümleyi sorar, ne anladığını tekrarlar ve sonra uygular.
 
+## [5.4.2] – 2026-12-27
+
+### Yeni – Kalan tüm kartlar tek seferde, kart gelince de bildirim
+- **Biri bitince diğeri:** oynama süresi listesinin yanındaki “Koleksiyon kartları” düğmesi, hâlâ kartı olan tüm oyunları sırayla bitirir. 3 saatin altındaki oyunlar önce birlikte ısınır, sonra her biri son kartına kadar tek başına çalışır, kapatılır ve sıradaki başlar. Aynı anda birkaç oyun çalışınca Steam neredeyse hiç kart vermez.
+- **Kartın geldiğini görürsün:** her oyun kaç kartın kaldığını ve sıradakinin yaklaşık ne zaman geleceğini gösterir. Bir liste gelenleri adı ve saatiyle saklar, telefonuna da bildirim gelir: her kartta, biten her oyunda, yalnızca en sonda ya da hiç. Telefon uygulamasında bunun için bir sayfa var, oradan başlatıp durdurabilirsin.
+- **Oynama süresi ve başarımlar bu sırada bekler**, sonra kendiliğinden devam eder; yani o sürede saat toplamazlar. Bunu istemiyorsan “Bu sırada Oynama süresi ve Başarımları duraklat” seçeneğini kapat; kartlar o zaman daha yavaş gelir.
+- **Kendi sayıların kalır:** oyun sayısını ya da ısınmayı önceden değiştirdiysen “Kendi değerlerim” seçilidir. Diğer herkes aynı anda dört oyun yerine “Tek seferde (önerilen)” alır.
+
+## [5.4.1] – 2026-12-27
+
+### Yeni – Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin
+- **Üst üste iki tablo:** “Ne çalışsın” altında artık “Önce ücretsiz, sonra ücretli oyunlar” ve “Önce ücretli, sonra ücretsiz oyunlar” var. Her türün kendi tablosu vardır, asla karışmazlar. Alttaki ancak üstteki bitince başlar. Seçtiğin sıra, örneğin hedefe en yakın olan önce, her tablonun içinde geçerlidir.
+- **Yalnızca tek tür:** “Yalnızca ücretsiz oyunlar” yeni, “Yalnızca ücretli oyunlar” seçeneğinin yanında.
+- **Her oyunu birkaç dakika oyna:** hiçbir oyun “hiç oynanmadı” olarak kalmaz. Her oyun 5 dakikaya ulaşana kadar çalışır, sonra sıradaki başlar. Dakikaları Ayarlar → Oynama süresi altında kendin belirlersin (1-600); yalnızca ücretsiz ya da ücretli oyunlar için veya türler art arda da çalışır.
+- **Hemen doğru liste:** Ayarlar → Genel → “Bir görünümün ilk listesi”, oynama süresine, başarımlara veya ücretsiz paketlere geçince hangi sekmenin seçili olduğunu belirler. Başlangıçta “Tümü”; “Açık” seçersen bir daha değiştirmen gerekmez. Her görünüm farklı olabilir, telefon uygulaması da uyar.
+- **Kendi kuralların:** fiyatı olmayan ve aileden ödünç alınan oyunların nereye ait olduğunu ve alttaki tablonun üsttekinin boş bıraktığı yerleri kullanıp kullanamayacağını seç. Tablolar arasındaki çizgi sürüklenebilir.
+
 ## [5.4.0] – 2026-12-27
 
 ### Yeni – Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz

@@ -487,6 +487,8 @@ steam-idle serve playtime
 | 5.3.8 | Ask Steam Ladder again with one tap, on the phone and on the PC | ✅ |
 | 5.3.9 | Rank hunter: places and hours in one list, and the number cards on top | ✅ |
 | 5.4.0 | Self-destruct mode: installed games for real, and no phone may start it | ✅ |
+| 5.4.1 | Free and paid games idle one after the other, and you choose the first list | ✅ |
+| 5.4.2 | Every open trading card in one sweep, with a message when a card has arrived | ✅ |
 | 5.4.8 | Tell your PC what to do: voice commands in the phone app | ✅ |
 
 ## For developers
