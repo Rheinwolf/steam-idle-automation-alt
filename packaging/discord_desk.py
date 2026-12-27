@@ -5,7 +5,7 @@
     python3 packaging/discord_desk.py changelog [--last N] post finished versions that are not there yet
     python3 packaging/discord_desk.py changelog --redo     delete the bot's change logs and post all of them again
 
-Needs DISCORD_BOT_TOKEN (a repository secret, never in a log) and GITHUB_REPOSITORY; without the token it does
+Needs DISCORD_BOT_TOKEN (a repository secret, never in a log); without the token it does
 nothing. The bot is on exactly one server. ``setup`` only adds what is missing and never deletes a channel with
 messages in it, so it may run again after somebody rearranged the server by hand.
 
@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from release_notes import section  # noqa: E402
 
+REPO = "Rheinwolf/steam-idle-automation"     # fixed: nothing from outside ends up in an address
 API = "https://discord.com/api/v10"
 ADMINISTRATOR = 1 << 3
 VIEW, SEND, HISTORY = 1 << 10, 1 << 11, 1 << 16
@@ -408,17 +409,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--last", type=int, default=0, help="only the newest N versions if the channel is empty")
     parser.add_argument("--redo", action="store_true", help="delete the bot's change logs and post them again")
     args = parser.parse_args(argv)
-    token, repo = os.environ.get("DISCORD_BOT_TOKEN", "").strip(), os.environ["GITHUB_REPOSITORY"]
+    token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
     if not token:
         print("::notice::no secret DISCORD_BOT_TOKEN, nothing to do")
         return 0
-    discord = Discord(token, repo)
+    discord = Discord(token, REPO)
     if args.job == "invite":
         print(f"Bring the bot onto the server: {discord.invite()}")
     elif args.job == "setup":
         furnish(discord)
     else:
-        post_logs(discord, finished_versions(repo, os.environ.get("GH_TOKEN", "")), max(0, args.last), args.redo)
+        post_logs(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")), max(0, args.last), args.redo)
     return 0
 
 
