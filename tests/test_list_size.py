@@ -34,7 +34,7 @@ class ListSizeTest(unittest.TestCase):
         from steam_idle.progress import Row
         from steam_idle.qt_ui import window
         cls.old_dir = cfg.DATA_DIR
-        cls.tmp = tempfile.TemporaryDirectory()
+        cls.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)     # Windows: the cache is still open
         cfg.set_data_dir(Path(cls.tmp.name))
         cls.app = QApplication.instance() or QApplication([])
         begin = mock.patch.object(window.MainWindow, "_begin", lambda self: None)
