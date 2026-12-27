@@ -4,6 +4,33 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.4.3] – 2026-12-27
+
+### Nuevo – Listas del mismo tamaño en todos los modos, y solo filas completas
+- **Un solo tamaño:** las listas de tiempo de juego, logros y paquetes gratis tienen ahora exactamente la misma altura, y nada salta al cambiar de modo. Si quieres, vale para todas las páginas con una lista grande.
+- **Zoom que encaja:** cada paso muestra exactamente una fila más o una menos, y las filas llenan la lista. Ya no se corta ninguna fila abajo, sea cual sea el tamaño de la ventana.
+- **Fila a fila:** el desplazamiento siempre se detiene en una fila completa, ahora también tras arrastrar la barra. El final de la lista también es una fila completa.
+- **En un solo lugar:** *Ajustes → Aspecto → Tamaño de las listas y filas completas*. Allí eliges también un número fijo de filas para todos los modos, las filas por paso de zoom y las filas por paso de rueda.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
+## [5.4.2] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
+## [5.4.1] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +35 (`tests`)
+
+## [5.4.0] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Cambiado – Cazador de puestos: puestos y horas en una sola lista, tarjetas de números arriba

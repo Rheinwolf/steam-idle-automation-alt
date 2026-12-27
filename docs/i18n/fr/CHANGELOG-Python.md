@@ -4,6 +4,33 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.4.3] – 2026-12-27
+
+### Nouveau – Des listes de même taille dans chaque mode, et seulement des lignes entières
+- **Une seule taille :** les listes du temps de jeu, des succès et des packs gratuits ont maintenant exactement la même hauteur, rien ne saute quand vous changez de mode. Au choix, cela vaut pour toutes les pages avec une grande liste.
+- **Un zoom qui s'aligne :** chaque cran montre exactement une ligne de plus ou de moins, et les lignes remplissent la liste. Plus aucune ligne n'est coupée en bas, quelle que soit la taille de la fenêtre.
+- **Ligne par ligne :** le défilement s'arrête toujours sur une ligne entière, désormais aussi après avoir tiré la barre. La fin de la liste est elle aussi une ligne entière.
+- **Un seul endroit :** *Paramètres → Apparence → Taille des listes et lignes entières*. Vous y choisissez aussi un nombre fixe de lignes pour tous les modes, les lignes par cran de zoom et les lignes par cran de molette.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
+## [5.4.2] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
+## [5.4.1] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +35 (`tests`)
+
+## [5.4.0] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Modifié – Chasseur de classement : places et heures dans une seule liste, cartes de chiffres en haut

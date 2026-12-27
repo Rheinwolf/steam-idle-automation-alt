@@ -4,6 +4,33 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.4.3] – 2026-12-27
+
+### Nieuw – Lijsten in elke modus even groot, en alleen hele rijen
+- **Eén grootte:** de lijsten van speeltijd, prestaties en gratis pakketten zijn nu precies even hoog, er verspringt niets meer bij het wisselen. Als je wilt, geldt dat voor alle pagina's met een grote lijst.
+- **Zoom die vastklikt:** elke stap toont precies één rij meer of minder, en de rijen vullen de lijst. Onderaan wordt geen rij meer afgesneden, hoe groot het venster ook is.
+- **Rij voor rij:** scrollen stopt altijd op een hele rij, nu ook na het slepen van de schuifbalk. Ook het einde van de lijst is een hele rij.
+- **Op één plek ingesteld:** *Instellingen → Uiterlijk → Grootte van de lijsten en hele rijen*. Daar kies je ook een vast aantal rijen voor alle modi, de rijen per zoomstap en de rijen per wielklik.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
+## [5.4.2] – 2026-12-27
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
+## [5.4.1] – 2026-12-27
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +35 (`tests`)
+
+## [5.4.0] – 2026-12-27
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Gewijzigd – Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan

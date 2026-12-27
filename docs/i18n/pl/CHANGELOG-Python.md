@@ -4,6 +4,33 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.4.3] – 2026-12-27
+
+### Nowość – Listy tej samej wielkości w każdym trybie i tylko całe wiersze
+- **Jedna wielkość:** listy czasu gry, osiągnięć i darmowych pakietów mają teraz dokładnie tę samą wysokość, więc przy przełączaniu nic nie skacze. Na życzenie dotyczy to wszystkich stron z dużą listą.
+- **Powiększenie, które się dopasowuje:** każdy krok pokazuje dokładnie jeden wiersz więcej lub mniej, a wiersze wypełniają listę. Na dole żaden wiersz nie jest już ucięty, niezależnie od wielkości okna.
+- **Wiersz po wierszu:** przewijanie zawsze zatrzymuje się na całym wierszu, teraz także po przeciągnięciu paska. Koniec listy też jest całym wierszem.
+- **W jednym miejscu:** *Ustawienia → Wygląd → Rozmiar list i całe wiersze*. Wybierzesz tam też stałą liczbę wierszy dla wszystkich trybów, wiersze na krok powiększenia i wiersze na ząbek kółka.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
+## [5.4.2] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
+## [5.4.1] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +35 (`tests`)
+
+## [5.4.0] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Zmienione – Łowca rankingów: miejsca i godziny na jednej liście, karty z liczbami na górze

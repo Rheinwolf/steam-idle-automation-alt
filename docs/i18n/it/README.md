@@ -476,6 +476,10 @@ steam-idle serve playtime
 | 5.3.7 | App per telefono: la demo non si mescola più con il tuo vero PC | ✅ |
 | 5.3.8 | Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC | ✅ |
 | 5.3.9 | Cacciatore di classifica: posizioni e ore in un solo elenco, schede dei numeri in alto | ✅ |
+| 5.4.0 | Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla | ✅ |
+| 5.4.1 | Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco | ✅ |
+| 5.4.2 | Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una | ✅ |
+| 5.4.3 | Elenchi della stessa dimensione in ogni modalità, e solo righe intere | ✅ |
 | 5.4.7 | Android: un widget per la schermata iniziale | ✅ |
 
 ## Comunità

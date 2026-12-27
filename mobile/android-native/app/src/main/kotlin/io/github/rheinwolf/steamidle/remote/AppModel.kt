@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.Armed
+import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.Game
@@ -195,7 +196,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         show(id)
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
         termJob?.cancel(); terminal.reset()
         chat = null; chatError = ""; drafts.clear()
@@ -390,6 +391,27 @@ class AppModel(
     var askingLadder by mutableStateOf(false); private set
     val ladderAsk get() = details?.optJSONObject("rank")?.optJSONObject("ladder_ask")?.let(::LadderAsk)
 
+    /** null on a PC before v5.4.2 */
+    val cards get() = details?.optJSONObject("cards")?.let(::Cards)
+    /** When the page was opened, in Unix seconds: what came after that stands out. */
+    var cardsSince by mutableStateOf(0L); private set
+    private var cardsPressed = 0L
+
+    fun actCards(name: String) {
+        viewModelScope.launch { if (command(name)) { cardsPressed = System.currentTimeMillis(); loadDetails() } }
+    }
+
+    /** While the page is open: the list once if there is none yet, then every 30 seconds, more often right after a tap. */
+    suspend fun followCards() {
+        cardsSince = System.currentTimeMillis() / 1000
+        if (cards?.run { ready && !loaded && !loading && !on } == true && can("cards_load") && command("cards_load", quiet = true)) cardsPressed = System.currentTimeMillis()
+        while (true) {
+            val soon = cards?.run { loading || stopping } == true || System.currentTimeMillis() - cardsPressed < 10_000
+            delay(if (soon) 2_000 else 30_000)
+            loadDetails()
+        }
+    }
+
     fun askLadder() {
         if (askingLadder) return
         askingLadder = true
@@ -428,8 +450,12 @@ class AppModel(
     /** The self-destruct mode while its timer runs: lives here, so turning the phone does not start the timer again. */
     var armed by mutableStateOf<Armed?>(null); private set
 
+    /** v5.4.0: the PC lets no phone start it. The green page lies over the app. */
+    var spared by mutableStateOf(false)
+
     fun arm() {
         val pc = current ?: return
+        if (status?.boom?.phone == false) { spared = true; return }
         viewModelScope.launch {
             try { api(pc).arm(SystemClock::elapsedRealtime).let { if (openId == pc.id) armed = it } } catch (e: ApiError) { sorry(e) }
         }
@@ -464,10 +490,18 @@ class AppModel(
     val games get() = if (rule) items.filter { ColumnFilter.matches(query, "${it.name} ${it.appid} ${gameLine(it)}") } else items
     val found get() = if (rule) games.size else total
 
-    fun show(l: GameList = list, f: String = if (l == list) filter else "all", q: String = if (l == list) query else "") {
+    private var placed = false // the first list of this PC got its filter
+
+    /** The page with the lists comes up. */
+    fun openLists() = show(f = if (placed) filter else startFilter(list))
+
+    private fun startFilter(l: GameList) = status?.startFilter(l) ?: "all"
+
+    fun show(l: GameList = list, f: String = if (l == list) filter else startFilter(l), q: String = if (l == list) query else "") {
         val typed = q != query && l == list
         if (l != list) { items = emptyList(); total = 0 }
         list = l; filter = f; query = q
+        placed = status != null
         load(0, if (typed) 350 else 0)
     }
 

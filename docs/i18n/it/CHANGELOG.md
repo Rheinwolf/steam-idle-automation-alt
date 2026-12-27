@@ -16,6 +16,30 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Risparmia la batteria, anche fuori casa:** chiede ogni 30 minuti (regolabile, o solo al tocco), si mette in pausa con la batteria scarica e funziona anche tramite la tua casella Cloudflare. Finché l'app o «Avvisa subito» è attiva, si limita ad ascoltare. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora. Nella demo mostra solo il PC inventato.
 - **Android: «Mostra copertine dei giochi» si può disattivare:** allora né l'app né il widget caricano immagini da Steam. L'informativa sulla privacy prometteva già questo interruttore, ma finora lo aveva solo l'app per iPhone.
 
+## [5.4.2] – 2026-12-27
+
+### Novità – Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una
+- **Uno dopo l'altro:** il pulsante “Carte collezionabili” accanto alla lista del tempo di gioco passa per tutti i giochi che hanno ancora carte. I giochi sotto le 3 ore si scaldano prima insieme, poi ognuno gira da solo fino alla sua ultima carta, viene chiuso e parte il successivo. Con più giochi insieme Steam non dà quasi carte.
+- **Vedi quando una carta è arrivata:** ogni gioco mostra quante carte mancano e quando arriva all'incirca la prossima. Una lista conserva ciò che è arrivato, con nome e ora, e il telefono riceve un messaggio: a ogni carta, a ogni gioco finito, solo alla fine o mai. L'app per telefono ha una pagina apposita che avvia e ferma anche.
+- **Tempo di gioco e achievement aspettano intanto** e poi riprendono da soli, quindi in quel tempo non raccolgono ore. Se non lo vuoi, disattiva “Nel frattempo metti in pausa Tempo di gioco e Achievement”; le carte arrivano allora più lentamente.
+- **I tuoi numeri restano:** se avevi già cambiato il numero di giochi o il riscaldamento, è scelto “Valori personalizzati”. Tutti gli altri hanno “In un colpo solo (consigliato)” invece di quattro giochi insieme.
+
+## [5.4.1] – 2026-12-27
+
+### Novità – Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco
+- **Due tabelle, una sopra l'altra:** in «Cosa gira» ora ci sono «Prima i gratuiti, poi quelli a pagamento» e «Prima quelli a pagamento, poi i gratuiti». Ogni tipo ha la propria tabella e non si mescolano mai. Quella in basso parte solo quando quella in alto ha finito. L'ordine scelto, per esempio prima il più vicino all'obiettivo, vale in ogni tabella.
+- **Un solo tipo:** «Solo giochi gratuiti» è nuovo, accanto a «Solo giochi a pagamento».
+- **Avviare ogni gioco per pochi minuti:** nessun gioco resta «mai giocato». Ognuno gira finché ha 5 minuti, poi tocca al successivo. I minuti li imposti tu (da 1 a 600) in Impostazioni → Tempo di gioco, e funziona anche solo per i gratuiti o quelli a pagamento, o un tipo dopo l'altro.
+- **Subito l'elenco giusto:** Impostazioni → Generale → «Primo elenco di una vista» decide quale scheda è selezionata quando passi a tempo di gioco, achievement o pacchetti gratuiti. All'inizio è «Tutti», con «Aperti» non devi più cambiare. Ogni vista può essere diversa e l'app del telefono la segue.
+- **Le tue regole:** scegli dove vanno i giochi senza prezzo e quelli presi in prestito dalla famiglia, e se la tabella in basso può usare i posti lasciati liberi da quella in alto. La linea tra le tabelle si può trascinare.
+
+## [5.4.0] – 2026-12-27
+
+### Novità – Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla
+- **Ora anche davvero:** in «Tipo di autodistruzione» scegli cosa parte: «Tutta la libreria in idle» (come prima), «Tutti i giochi installati, davvero» o «Entrambi: installati davvero, il resto in idle». I giochi veri si aprono con finestre, grafica e audio. Fermando vengono chiusi, se serve con la forza: i progressi non salvati vanno persi.
+- **Nessun telefono può avviarla, nemmeno uno admin:** è così di fabbrica. Al posto dell'avviso rosso il telefono mostra una pagina verde: «Fiuu, che fortuna! Non puoi avviare questa modalità da lontano. Il tuo PC vive ancora.» Solo il PC può consentirlo, con «I telefoni possono avviare questa modalità». Fermare funziona sempre.
+- **Se lo consenti, avvisano entrambi:** l'avviso rosso sul telefono resta com'era. Anche il PC lo mostra, con il nome del telefono, il timer e un pulsante «Disinnesca».
+
 ## [5.3.8] – 2026-12-27
 
 ### Novità – Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC
