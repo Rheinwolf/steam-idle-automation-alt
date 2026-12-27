@@ -496,6 +496,7 @@ steam-idle serve playtime
 | 3.0.5 | Elenchi della stessa dimensione in ogni modalità, e solo righe intere | ✅ |
 | 3.0.6 | Un numero per ogni modifica e una pagina per aiuto e contatti | ✅ |
 | 3.0.7 | Una piccola festa quando il tuo tempo di gioco totale raggiunge un traguardo, sul PC e sul telefono | ✅ |
+| 3.0.8 | Calcolatore di rimonta per la classifica del tempo di gioco di un gioco | ✅ |
 
 ## Comunità
 
