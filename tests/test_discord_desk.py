@@ -124,8 +124,20 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertIn("Allgemein", names)    # the voice channel stays
         rooms = {c["name"]: c for c in self.server.channels}
         self.assertTrue(int(rooms["changelog"]["permission_overwrites"][0]["deny"]) & desk.SEND)
+        mine = rooms["changelog"]["permission_overwrites"][1]
+        self.assertEqual((mine["id"], mine["type"], int(mine["allow"])), ("99", 1, desk.POSTMAN))
         self.assertTrue(int(rooms["team"]["permission_overwrites"][0]["deny"]) & desk.VIEW)
         self.assertEqual({r["trigger_type"] for r in self.server.automod}, {3, 4, 5})
+
+    def test_waits_until_the_bot_is_let_in(self):
+        answers, waits = [[], [], [{"id": "1"}], {"id": "1"}], []
+        discord = desk.Discord("t", "o/r", send=lambda *a: answers.pop(0), sleep=waits.append)
+        self.assertEqual(discord.guild(wait=1), {"id": "1"})
+        self.assertEqual(waits, [10, 10])
+
+    def test_after_setup_only_reading_and_posting(self):
+        self.assertTrue(self.discord.invite().endswith("client_id=77&scope=bot&permissions=8"))
+        self.assertTrue(self.discord.invite(desk.POSTMAN).endswith("&permissions=84992"))
 
     def test_furnishing_twice_changes_nothing(self):
         self.quiet(desk.furnish)

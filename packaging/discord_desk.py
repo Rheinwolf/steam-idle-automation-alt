@@ -1,12 +1,13 @@
 """Looks after the project's Discord server: furnishes it once, then posts every change log.
 
-    python3 packaging/discord_desk.py invite               link that brings the bot onto the server
+    python3 packaging/discord_desk.py invite               links: bot as administrator for setup, then as a postman
     python3 packaging/discord_desk.py setup                channels, roles, rules, spam protection (repeatable)
     python3 packaging/discord_desk.py changelog [--last N] post finished versions that are not there yet
     python3 packaging/discord_desk.py changelog --redo     delete the bot's change logs and post all of them again
 
 Needs DISCORD_BOT_TOKEN (a repository secret, never in a log); without the token it does
-nothing. The bot is on exactly one server. ``setup`` only adds what is missing and never deletes a channel with
+nothing. ``setup`` needs an administrator (Discord asks for that to switch on a community); after it the second link
+takes everything away except reading and posting, which is all the change logs need. The bot is on exactly one server. ``setup`` only adds what is missing and never deletes a channel with
 messages in it, so it may run again after somebody rearranged the server by hand.
 
 A version counts as posted if one of the bot's messages in the channel carries its link. Whatever is missing is
@@ -35,6 +36,8 @@ API = "https://discord.com/api/v10"
 ADMINISTRATOR = 1 << 3
 VIEW, SEND, HISTORY = 1 << 10, 1 << 11, 1 << 16
 PUBLIC_THREADS, PRIVATE_THREADS, SEND_IN_THREADS = 1 << 35, 1 << 36, 1 << 38
+EMBED = 1 << 14
+POSTMAN = VIEW | SEND | EMBED | HISTORY
 WRITING = SEND | PUBLIC_THREADS | PRIVATE_THREADS | SEND_IN_THREADS
 TEXT, VOICE, CATEGORY, NEWS, FORUM = 0, 2, 4, 5, 15
 SILENT = 1 << 12            # no sound and no push for a message
@@ -146,16 +149,22 @@ class Discord:
                 self.sleep(2.0 ** attempt)
         raise DiscordError(429, f"no answer to {method} {path} after 8 attempts")
 
-    def guild(self) -> dict:
+    def guild(self, wait: int = 0) -> dict:
+        """``wait``: how many minutes somebody has to let the bot in."""
         guilds = self("GET", "/users/@me/guilds")
+        for _ in range(wait * 6):
+            if guilds:
+                break
+            self.sleep(10)
+            guilds = self("GET", "/users/@me/guilds")
         if len(guilds) != 1:
             raise SystemExit(f"The bot must be on exactly one server, it is on {len(guilds)}. "
                              f"This link brings it there: {self.invite()}")
         return self("GET", f"/guilds/{guilds[0]['id']}")
 
-    def invite(self) -> str:
+    def invite(self, permissions: int = ADMINISTRATOR) -> str:
         app = self("GET", "/applications/@me")
-        return f"https://discord.com/oauth2/authorize?client_id={app['id']}&scope=bot&permissions={ADMINISTRATOR}"
+        return f"https://discord.com/oauth2/authorize?client_id={app['id']}&scope=bot&permissions={permissions}"
 
     def messages(self, channel: str) -> list[dict]:
         found, before = [], ""
@@ -169,12 +178,13 @@ class Discord:
 
 # ---------------------------------------------------------------- setup
 
-def rights(who: str, guild: str) -> list[dict]:
-    """The bot itself is an administrator, so nothing here locks it out."""
+def rights(who: str, guild: str, me: str) -> list[dict]:
+    """The bot keeps its place in the read-only channels, also when it is no administrator any more."""
     if who == "all":
         return []
     allow, deny = (0, VIEW) if who == "team" else (VIEW | HISTORY, WRITING)
-    return [{"id": guild, "type": 0, "allow": str(allow), "deny": str(deny)}]
+    return [{"id": guild, "type": 0, "allow": str(allow), "deny": str(deny)},
+            {"id": me, "type": 1, "allow": str(POSTMAN), "deny": "0"}]
 
 
 def optional(what: str, step) -> None:
@@ -186,8 +196,8 @@ def optional(what: str, step) -> None:
         print(f"::warning::{what}: {error}")
 
 
-def furnish(discord: Discord) -> None:
-    guild = discord.guild()
+def furnish(discord: Discord, wait: int = 0) -> None:
+    guild = discord.guild(wait)
     gid = guild["id"]
     me = discord("GET", "/users/@me")["id"]
     there = {role["name"] for role in discord("GET", f"/guilds/{gid}/roles")}
@@ -212,7 +222,7 @@ def furnish(discord: Discord) -> None:
                                        {"parent_id": categories[category], "topic": topic}))
             return
         body = {"name": name, "type": kind, "topic": topic, "parent_id": categories[category],
-                "permission_overwrites": rights(who, gid)}
+                "permission_overwrites": rights(who, gid, me)}
         if name in TAGS:
             body["available_tags"] = [{"name": tag} for tag in TAGS[name]]
             body["default_reaction_emoji"] = {"emoji_name": "👍"}
@@ -221,7 +231,7 @@ def furnish(discord: Discord) -> None:
     for category, rooms in ROOMS:
         if category not in categories:
             categories[category] = discord("POST", f"/guilds/{gid}/channels", {
-                "name": category, "type": CATEGORY, "permission_overwrites": rights(rooms[0][2], gid)
+                "name": category, "type": CATEGORY, "permission_overwrites": rights(rooms[0][2], gid, me)
                 if rooms[0][2] == "team" else []})["id"]
         for name, kind, who, topic in rooms:
             if kind == TEXT:
@@ -267,6 +277,7 @@ def furnish(discord: Discord) -> None:
         optional("server icon", lambda: discord("PATCH", f"/guilds/{gid}", {"icon": f"data:image/png;base64,{icon}"}))
     invites = [i for i in discord("GET", f"/channels/{by_name['rules']['id']}/invites") if i.get("max_age") == 0]
     code = (invites or [discord("POST", f"/channels/{by_name['rules']['id']}/invites", {"max_age": 0, "max_uses": 0})])[0]
+    print(f"Now make the bot a postman: {discord.invite(POSTMAN)}")
     print(f"Server ready: https://discord.gg/{code['code']}")
 
 
@@ -407,6 +418,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Looks after the project's Discord server.")
     parser.add_argument("job", choices=("invite", "setup", "changelog"))
     parser.add_argument("--last", type=int, default=0, help="only the newest N versions if the channel is empty")
+    parser.add_argument("--wait", type=int, default=0, help="setup: minutes to wait until the bot is on the server")
     parser.add_argument("--redo", action="store_true", help="delete the bot's change logs and post them again")
     args = parser.parse_args(argv)
     token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
@@ -415,9 +427,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     discord = Discord(token, REPO)
     if args.job == "invite":
-        print(f"Bring the bot onto the server: {discord.invite()}")
+        print(f"Bring the bot onto the server, for setup: {discord.invite()}")
+        print(f"After setup, make it a postman: {discord.invite(POSTMAN)}")
     elif args.job == "setup":
-        furnish(discord)
+        furnish(discord, max(0, args.wait))
     else:
         post_logs(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")), max(0, args.last), args.redo)
     return 0
