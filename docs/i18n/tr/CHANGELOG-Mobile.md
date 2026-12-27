@@ -4,6 +4,10 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [5.4.3] – 2026-12-27
+
+Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
+
 ## [5.4.2] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

@@ -71,6 +71,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rgb_skip` | [] | Appareils qui participent: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
+| `qt_list_same` | `true` | Listes de même hauteur dans chaque mode (recommandé) (5.4.3) |
+| `qt_list_where` | `modes` | Listes qui partagent la hauteur: `modes` = Temps de jeu, succès, packs gratuits / `all` = Toutes les pages avec une grande liste (5.4.3) |
+| `qt_list_rows` | `0` | Lignes affichées au maximum (0 = autant que possible), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Les crans de zoom s'alignent sur des lignes entières (recommandé) (5.4.3) |
+| `qt_zoom_rows` | `1` | Lignes en plus ou en moins par cran de zoom (1 recommandé), 1–5 (5.4.3) |
 | `review_top` | 8 | Bilan de l’année: Jeux dans la liste des missions (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | activé | Bilan de l’année: Compter les sessions qui ne font que déverrouiller des succès (Python, 4.4.1) |
 | `review_names` | activé | Bilan de l’année: Afficher le nom des jeux (aussi dans les images enregistrées) (Python, 4.4.1) |

@@ -1631,6 +1631,12 @@ class Settings:
     row_numbers: bool = True                # v4.1.9: place in the list left of the game (both Python windows)
     qt_font_scale: int = 100                # text size in percent (80–150)
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
+    qt_list_same: bool = True               # v5.4.3: the lists have one height in every mode
+    qt_list_where: str = "modes"            # which ones: modes = Playtime, Achievements, Free Packages · all = every page
+    qt_list_rows: int = 0                   # rows they show at most (0 = as many as fit, up to 200)
+    qt_zoom_snap: bool = True               # whole rows only, and every zoom step shows exactly some more or fewer
+    qt_zoom_rows: int = 1                   # how many rows one zoom step is (1–5)
+    qt_list_seen: dict = field(default_factory=dict)    # found out by the window: what each page needs around its list
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
     # v4.7.3: updates in plain sight
     qt_title_update: bool = True            # box "Check for updates" / "Update to vX" in the title bar
