@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 5.3.6 | Ustawienia programu na telefonie | ✅ |
 | 5.3.7 | Aplikacja na telefon: demo nie miesza się już z prawdziwym komputerem | ✅ |
 | 5.3.8 | Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC | ✅ |
+| 5.3.9 | Łowca rankingów: miejsca i godziny na jednej liście, karty z liczbami na górze | ✅ |
 
 ## Społeczność
 
