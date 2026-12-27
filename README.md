@@ -487,6 +487,7 @@ steam-idle serve playtime
 | 5.3.8 | Ask Steam Ladder again with one tap, on the phone and on the PC | ✅ |
 | 5.3.9 | Rank hunter: places and hours in one list, and the number cards on top | ✅ |
 | 5.4.7 | Android: a widget for the home screen | ✅ |
+| 5.5.0 | iPhone: the widget catches up with Android | ✅ |
 
 ## For developers
 

@@ -1,6 +1,6 @@
 # iPhone app: TestFlight and AltStore PAL (v4.4.9)
 
-For the owner of the Apple developer account. Without keys everything here is off and the unsigned `.ipa` for Sideloadly is built as before.
+For the owner of the Apple developer account. Without keys everything here is off and the unsigned `.ipa` for Sideloadly is built as before. Since v5.5.0 that file carries an empty signature that names the App Group of the widgets, so that AltStore and SideStore can ask Apple for it; it is still nobody's signature.
 
 ## Why not the App Store
 Apple checks App Store apps against all rules, also 3.2.2 (vii), "artificially increasing the visibility, status, or rank". For notarization (AltStore PAL) that rule is not marked as applying. TestFlight without outside testers has no review, but Apple's contract still expects test apps to follow the rules. The app, its description and the notes for the reviewers say openly what the PC program does.

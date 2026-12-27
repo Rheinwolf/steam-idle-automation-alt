@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 5.3.8 | Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc | ✅ |
 | 5.3.9 | Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan | ✅ |
 | 5.4.7 | Android: een widget voor het startscherm | ✅ |
+| 5.5.0 | iPhone: de widget haalt Android in | ✅ |
 
 ## Community
 

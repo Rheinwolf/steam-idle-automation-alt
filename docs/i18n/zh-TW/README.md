@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 5.3.8 | 一鍵重新查詢 Steam Ladder,手機和電腦都可以 | ✅ |
 | 5.3.9 | 排名獵人:名次和小時合併到一個清單,數字卡片移到最上方 | ✅ |
 | 5.4.7 | Android：主畫面小工具 | ✅ |
+| 5.5.0 | iPhone：小工具追上 Android | ✅ |
 
 ## 社群
 

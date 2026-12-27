@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 5.3.8 | Steam Ladder를 한 번의 탭으로 다시 조회, 휴대폰과 PC에서 | ✅ |
 | 5.3.9 | 순위 사냥꾼: 순위와 시간을 한 목록에, 숫자 카드를 맨 위에 | ✅ |
 | 5.4.7 | Android: 홈 화면 위젯 | ✅ |
+| 5.5.0 | iPhone: 위젯이 Android를 따라잡았습니다 | ✅ |
 
 ## 커뮤니티
 

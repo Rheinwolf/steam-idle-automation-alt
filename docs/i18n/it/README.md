@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 5.3.8 | Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC | ✅ |
 | 5.3.9 | Cacciatore di classifica: posizioni e ore in un solo elenco, schede dei numeri in alto | ✅ |
 | 5.4.7 | Android: un widget per la schermata iniziale | ✅ |
+| 5.5.0 | iPhone: il widget raggiunge Android | ✅ |
 
 ## Comunità
 
