@@ -4,6 +4,33 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.4.3] – 2026-12-27
+
+### Yeni – Her modda aynı boyutta listeler ve yalnızca tam satırlar
+- **Tek boyut:** oynama süresi, başarımlar ve ücretsiz paketler listeleri artık tam olarak aynı yükseklikte, mod değiştirirken hiçbir şey zıplamaz. İstersen bu, büyük listesi olan tüm sayfalar için geçerli olur.
+- **Oturan yakınlaştırma:** her adım tam olarak bir satır fazla ya da eksik gösterir ve satırlar listeyi doldurur. Pencere ne kadar büyük olursa olsun altta yarım satır kalmaz.
+- **Satır satır:** kaydırma her zaman tam bir satırda durur, artık çubuğu sürükledikten sonra da. Listenin sonu da tam bir satırdır.
+- **Tek yerden ayarlanır:** *Ayarlar → Görünüm → Liste boyutu ve tam satırlar*. Orada tüm modlar için sabit satır sayısını, yakınlaştırma adımı başına satırı ve tekerlek tıkı başına satırı da seçersin.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
+## [5.4.2] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
+## [5.4.1] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +35 (`tests`)
+
+## [5.4.0] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Değişti – Sıralama avcısı: sıralar ve saatler tek listede, sayı kartları en üstte

@@ -16,13 +16,29 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Hij vraagt de pc zelf:** elke 30 minuten of zoals je kiest, ook via je Cloudflare-postvak. In de energiebesparingsmodus pauzeert hij. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan.
 - **Een lege widget zegt waarom:** een tik leidt naar een nieuwe pagina in de app met de reden, uitleg en een voorbeeld. Het iPhone-bestand noemt nu het gedeelde vak van app en widgets, zodat AltStore en SideStore het kunnen aanmaken. Met Sideloadly en een gratis Apple ID blijft de widget waarschijnlijk leeg.
 
-## [5.4.7] – 2026-12-27
+## [5.4.2] – 2026-12-27
 
-### Nieuw – Android: een widget voor het startscherm
-- **Je pc op het startscherm:** de widget toont voortgang, resterende tijd en de lopende spellen met hun cover, die zich met kleur vult naarmate het doel dichterbij komt. Hij past zich aan zijn grootte aan, van een smalle strook tot een hele lijst. Een tik opent de juiste pagina of het spel, één knop vraagt opnieuw, een andere start of stopt. Prestaties kan de widget alleen stoppen, omdat de app vóór het ontgrendelen om bevestiging vraagt.
-- **Elke widget met eigen instellingen:** welke pc, speeltijd, prestaties, gratis pakketten of alles in één oogopslag, licht of donker, doorzichtigheid, tekstgrootte, aantal en volgorde van de spellen en nog veel meer. Voeg hem toe in de app-instellingen of door een vrije plek op het startscherm ingedrukt te houden; vanaf Android 12 houd je de widget ingedrukt om hem te wijzigen.
-- **Spaart de batterij, ook onderweg:** hij vraagt elke 30 minuten (instelbaar, of alleen bij aantikken), pauzeert bij een bijna lege batterij en werkt ook via je Cloudflare-postvak. Zolang de app of ‘Meteen melden’ aan staat, luistert hij gewoon mee. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan. In de demo toont hij alleen de verzonnen pc.
-- **Android: ‘Spelafbeeldingen tonen’ kan uit:** dan laden app noch widget afbeeldingen van Steam. Het privacybeleid beloofde deze schakelaar al, maar tot nu toe had alleen de iPhone-app hem.
+### Nieuw – Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is
+- **Een voor een:** de knop “Ruilkaarten” naast de speeltijdlijst werkt alle games af die nog kaarten hebben. Games onder 3 uur warmen eerst samen op, daarna draait elke game alleen tot de laatste kaart, wordt gesloten, en de volgende start. Met meerdere games tegelijk geeft Steam nauwelijks kaarten.
+- **Je ziet wanneer een kaart er is:** elke game toont hoeveel kaarten er nog ontbreken en wanneer ongeveer de volgende komt. Een lijst bewaart wat er is aangekomen, met naam en tijd, en je telefoon krijgt een melding: bij elke kaart, bij elke voltooide game, alleen aan het eind of nooit. De telefoon-app heeft er een pagina voor, die ook start en stopt.
+- **Speeltijd en achievements wachten zolang** en gaan daarna vanzelf verder; in die tijd verzamelen ze dus geen uren. Wil je dat niet, zet dan “Speeltijd en Prestaties zolang pauzeren” uit; de kaarten komen dan langzamer.
+- **Je eigen getallen blijven:** had je het aantal games of het opwarmen al veranderd, dan is “Eigen waarden” gekozen. Alle anderen krijgen “In één keer (aanbevolen)” in plaats van vier games tegelijk.
+
+## [5.4.1] – 2026-12-27
+
+### Nieuw – Gratis en betaalde games na elkaar, en jij kiest de eerste lijst
+- **Twee tabellen boven elkaar:** onder “Wat draait” staan nu “Eerst gratis games, daarna betaalde” en “Eerst betaalde games, daarna gratis”. Elke soort heeft een eigen tabel, ze worden nooit gemengd. De onderste begint pas als de bovenste klaar is. De gekozen volgorde, bijvoorbeeld het dichtst bij het doel eerst, geldt binnen elke tabel.
+- **Maar één soort:** “Alleen gratis games” is nieuw, naast “Alleen betaalde games”.
+- **Elke game kort spelen:** geen game blijft “nooit gespeeld”. Elke game draait tot ze 5 minuten heeft, dan is de volgende aan de beurt. De minuten stel je zelf in (1 tot 600) onder Instellingen → Speeltijd, en het kan ook alleen voor gratis of betaalde games of de ene soort na de andere.
+- **Meteen de juiste lijst:** Instellingen → Algemeen → “Eerste lijst van een weergave” bepaalt welk tabblad geselecteerd is als je naar speeltijd, prestaties of gratis pakketten gaat. Standaard is dat “Alle”, met “Open” hoef je nooit meer te wisselen. Elke weergave mag afwijken en de telefoonapp doet mee.
+- **Je eigen regels:** kies waar games zonder prijs en uit de familie geleende games horen, en of de onderste tabel plekken mag gebruiken die de bovenste vrijlaat. De lijn tussen de tabellen kun je verslepen.
+
+## [5.4.0] – 2026-12-27
+
+### Nieuw – Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten
+- **Nu ook echt:** bij “Soort zelfvernietiging” kies je wat er start: “De hele bibliotheek in idle” (zoals voorheen), “Alle geïnstalleerde games, echt” of “Allebei: geïnstalleerde echt, de rest in idle”. Echte games openen met vensters, beeld en geluid. Bij het stoppen worden ze gesloten, zo nodig met geweld: niet-opgeslagen voortgang is weg.
+- **Geen telefoon mag hem starten, ook geen beheerderstelefoon:** zo staat het standaard. In plaats van de rode waarschuwing toont de telefoon een groene pagina: “Oef, geluk gehad! Je kunt deze modus niet op afstand starten. Je pc leeft verder.” Alleen de pc kan het toestaan, met “Telefoons mogen deze modus starten”. Stoppen werkt altijd.
+- **Sta je het toe, dan waarschuwen beide:** de rode waarschuwing op de telefoon blijft zoals hij was. Ook de pc toont hem, met de naam van de telefoon, de timer en een knop “Onschadelijk maken”.
 
 ## [5.3.8] – 2026-12-27
 

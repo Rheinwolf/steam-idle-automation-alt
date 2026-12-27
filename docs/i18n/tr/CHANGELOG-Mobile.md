@@ -10,11 +10,23 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
 
-## [5.4.7] – 2026-12-27
+## [5.4.3] – 2026-12-27
+
+Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
+
+## [5.4.2] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-- **Tests:** +15 (`mobile/android-native/app/src/test`)
+## [5.4.1] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.4.0] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 ## [5.3.9] – 2026-12-27
 

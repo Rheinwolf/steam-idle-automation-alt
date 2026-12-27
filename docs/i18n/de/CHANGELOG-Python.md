@@ -4,6 +4,33 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.4.3] – 2026-12-27
+
+### Neu – Listen in jedem Modus gleich groß, und nur noch ganze Zeilen
+- **Eine Größe:** Die Listen von Spielzeit, Achievements und Free Packages sind jetzt genau gleich hoch, beim Umschalten springt nichts mehr. Auf Wunsch gilt das für alle Seiten mit großer Liste.
+- **Zoom, der einrastet:** Jede Stufe zeigt genau eine Zeile mehr oder weniger, und die Zeilen füllen die Liste aus. Unten wird keine Zeile mehr halb abgeschnitten, egal wie groß das Fenster ist.
+- **Zeile für Zeile:** Das Scrollen hält immer auf einer ganzen Zeile, jetzt auch nach dem Ziehen am Scrollbalken. Auch das Ende der Liste ist eine ganze Zeile.
+- **An einer Stelle eingestellt:** *Einstellungen → Aussehen → Listengröße und Einrasten*. Dort wählst du auch eine feste Zeilenzahl für alle Modi, die Zeilen je Zoomstufe und die Zeilen je Mausrad-Raste.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
+## [5.4.2] – 2026-12-27
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
+## [5.4.1] – 2026-12-27
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +35 (`tests`)
+
+## [5.4.0] – 2026-12-27
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Geändert – Ranglisten-Jäger: Plätze und Stunden in einer Liste, Zahlenkarten ganz oben

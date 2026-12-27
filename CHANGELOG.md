@@ -16,13 +16,29 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **It asks the PC by itself:** every 30 minutes unless you choose otherwise, also through your Cloudflare mailbox. In Low Power Mode it pauses. If the PC cannot be reached, the last numbers stay with their time.
 - **An empty widget says why:** a tap leads to a new page in the app with the reason, instructions and a preview. The iPhone file now names the drawer that app and widgets share, so that AltStore and SideStore can set it up. With Sideloadly and a free Apple ID the widget will probably still stay empty.
 
-## [5.4.7] – 2026-12-27
+## [5.4.2] – 2026-12-27
 
-### Added – Android: a widget for the home screen
-- **Your PC on the home screen:** the widget shows progress, remaining time and the running games with their covers, which fill with colour as they get closer to the goal. It adapts to its size, from a narrow strip to a whole list. A tap opens the matching page or the game, one button asks again, another starts or stops. The widget can only stop achievements, because the app asks before it unlocks any.
-- **Every widget with settings of its own:** which PC, playtime, achievements, Free Packages or everything at a glance, light or dark, transparency, text size, number and order of the games and much more. Add it in the app settings or by holding a free spot on the home screen; from Android 12 on, hold the widget to change it.
-- **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
-- **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
+### Added – Every open trading card in one sweep, with a message when a card has arrived
+- **One after the other:** the “Trading cards” button beside the playtime list works through all games that still have cards. Games under 3 hours warm up together first, then each runs alone until its last card, is closed, and the next one starts. With several games at once Steam hardly gives any cards.
+- **You see when a card is there:** every game shows how many cards are left and roughly when the next one comes. A list keeps what has arrived, with name and time, and your phone gets a message: for every card, for every finished game, only at the end, or never. The phone app has a page for it that also starts and stops the sweep.
+- **Playtime and achievements wait meanwhile** and then go on by themselves, so they collect no hours in that time. If you do not want that, switch off “Pause Playtime and Achievements meanwhile”; the cards then come more slowly.
+- **Your own numbers stay:** if you had changed the number of games or the warm-up before, “My own numbers” is selected. Everyone else gets “In one sweep (recommended)” instead of four games at once.
+
+## [5.4.1] – 2026-12-27
+
+### Added – Free and paid games idle one after the other, and you choose the first list
+- **Two tables, one above the other:** under “What runs” there is now “Free games first, then paid games” and “Paid games first, then free games”. Each kind has a table of its own, they are never mixed. The lower one starts only when the upper one is through. The order you chose, for example closest to the target first, counts inside each table.
+- **Only one kind:** “Free games only” is new, next to “Paid games only”.
+- **Play every game for a few minutes:** no game stays “never played”. Each one runs until it has 5 minutes, then the next one starts. You set the minutes yourself (1 to 600) under Settings → Playtime, and it works for free or paid games alone or one kind after the other.
+- **The list you want right away:** Settings → General → “First list of a view” decides which tab is selected when you switch to Playtime, Achievements or Free Packages. It starts with “All”, pick “Open” and you never click over again. Each view can differ, and the phone app follows.
+- **Your own rules:** choose where games without a price and games borrowed from the family belong, and whether the lower table may use places the upper one leaves empty. The line between the tables can be dragged.
+
+## [5.4.0] – 2026-12-27
+
+### Added – Self-destruct mode: installed games for real, and no phone may start it
+- **Now also for real:** under “Kind of self-destruct” you choose what starts: “The whole library idles” (as before), “All installed games for real” or “Both: installed ones for real, the rest idles”. Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
+- **No phone may start it, not even an admin phone:** that is how it comes. Instead of the red warning the phone shows a green page: “Phew, lucky you! You cannot start this mode from afar. Your PC lives on.” Only the PC can allow it, with “Phones may start this mode”. Stopping always works.
+- **If you allow it, both warn:** the red warning on the phone stays as it was. The PC shows it too, with the name of the phone, the timer and a “Defuse” button.
 
 ## [5.3.8] – 2026-12-27
 

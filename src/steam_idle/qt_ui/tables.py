@@ -18,10 +18,11 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import column_filter
 from ..config import Settings
-from . import scrolling
+from . import list_size, scrolling
 from .common import LIST_ZOOM, apply_scrolling, list_text_percent, list_zoom, plain, size_rows
 from .fast_table import FastTable
 from .list_pictures import VisibleRows
+from .list_size import Room
 from .models import CELL_ROLE, LIVE, NO_SORT, PLACE_COLOR, ROW_ROLE
 
 LIVE_COLORS = ("#8fd694", "#1e7d32")        # games that run right now: dark, light
@@ -306,6 +307,7 @@ def zoom_from(widget: QWidget, notches: float) -> None:
 def apply_list_look(s: Settings, table: TableView) -> None:
     """Rows, text and columns of a list in the size the settings ask for."""
     row = size_rows(s, table)
+    list_size.look(s, table)
     table.setAlternatingRowColors(bool(s.qt_alt_rows))
     table.delegate.set_font_scale(list_text_percent(s))
     if getattr(table, "wide_column", None) is not None:
@@ -349,8 +351,9 @@ class ColumnSearch(QWidget):
         return self.boxes[self.columns.index(column)]
 
     def place(self) -> None:
-        header, table = self.table.horizontalHeader(), self.table
-        shift = header.mapTo(table, QPoint(0, 0)).x() + table.x() - self.x()
+        header = self.table.horizontalHeader()
+        # the table need not have the same parent (it can stand in a splitter)
+        shift = self.mapFromGlobal(header.mapToGlobal(QPoint(0, 0))).x()
         for col, box in zip(self.columns, self.boxes):
             box.setVisible(not header.isSectionHidden(col))
             box.setGeometry(shift + header.sectionViewportPosition(col) + 2, 2, max(20, header.sectionSize(col) - 4), 28)
@@ -516,7 +519,8 @@ class ListTable(QWidget):
                                                           if c.search and not c.number), tr)
             self.search.changed.connect(self._searched)
             lay.addWidget(self.search)
-        lay.addWidget(self.table, 1)
+        self.room = Room(self, self.table, self.table)      # v5.4.3: ends with a whole row
+        lay.addWidget(self.room, 1)
         self._after = QTimer(self, interval=120)
         self._after.timeout.connect(self._catch_up)
 

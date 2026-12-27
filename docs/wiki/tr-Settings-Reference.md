@@ -71,6 +71,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
+| `qt_list_same` | `true` | Listeler her modda aynı yükseklikte (önerilir) (5.4.3) |
+| `qt_list_where` | `modes` | Hangi listeler aynı yüksekliği paylaşsın: `modes` = Oynama süresi, başarımlar, ücretsiz paketler / `all` = Büyük listesi olan tüm sayfalar (5.4.3) |
+| `qt_list_rows` | `0` | En fazla gösterilen satır (0 = sığdığı kadar), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Yakınlaştırma adımları tam satırlara oturur (önerilir) (5.4.3) |
+| `qt_zoom_rows` | `1` | Yakınlaştırma adımı başına satır farkı (1 önerilir), 1–5 (5.4.3) |
 | `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | açık | Yılın özeti: Yalnızca başarım açan çalışmaları say (Python, 4.4.1) |
 | `review_names` | açık | Yılın özeti: Oyun adlarını göster (kaydedilen resimlerde de) (Python, 4.4.1) |
@@ -211,9 +216,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `slot_share_total` | 32 | İki mod için toplam yer (1–32) |
 | `slot_share_pick` | `most_left` | Hangi oyun yer açar: `most_left` = Hedefine en uzak olan / `least_left` = Hedefine en yakın olan / `newest` = En son başlatılan / `longest_run` = En uzun süredir çalışan |
 | `slot_share_same_game` | açık | Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır |
-| `playlist_active` | `""` | Ne çalışsın (4.5.1): `""` = Tüm kütüphane / `@paid` = Yalnızca ücretli oyunlar / `id` = Oynatma listeleri |
+| `playlist_active` | `""` | Ne çalışsın (4.5.1): `""` = Tüm kütüphane / `@paid` = Yalnızca ücretli oyunlar / `@free` = Yalnızca ücretsiz oyunlar / `@free_first` = Önce ücretsiz, sonra ücretli oyunlar / `@paid_first` = Önce ücretli, sonra ücretsiz oyunlar / `@touch` = Her oyunu birkaç dakika oyna (5.4.1) / `id` = Oynatma listeleri |
 | `playlists` | `[]` | Oynatma listeleri: `name`, `games` (≤ 32), `goal` = `endless` (siz durdurana kadar) / `total` (her oyun X saate ulaşana kadar) / `each` (oyun başına X saat, sonra dur) / `app` (ayarlardaki hedef), `hours`, `parallel` (Aynı anda oyun (0 = otomatik)), `order` = `list` (bu listedeki gibi) / `app` (kütüphanenin üstünde seçildiği gibi), `excluded` (Hariç tutulan oyunları da çalıştır) |
 | `playlist_paid` | `goal: app` | Yalnızca ücretli oyunlar: `goal`, `hours`, `parallel`, `unsold` (Steam'in artık satmadığı oyunlar da (fiyatı bilinmiyor)) |
+| `playlist_split` | `goal: app` | Önce ücretsiz, sonra ücretli oyunlar / Önce ücretli, sonra ücretsiz oyunlar / Yalnızca ücretsiz oyunlar: `goal`, `hours`, `parallel`, `fill` (Alttaki tablo üsttekinin boş bıraktığı yerleri kullanabilir), `unknown` (Fiyatı olmayan oyunlar), `family` (Aileden ödünç alınan oyunlar) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Her oyunu birkaç dakika oyna: Oyun başına dakika, 1–600 (5.4.1) |
+| `touch_games` | `all` | Hangi oyunlar: `all` = Tüm oyunlar birlikte / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Ek dakika, 0–30. Steam tam dakikaları ve biraz gecikmeyle sayar. Küçük bir payla hedefe kesin ulaşılır. (5.4.1) |
+| `touch_parallel` | `0` | Her oyunu birkaç dakika oyna: Aynı anda oyun (0 = otomatik), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | Bir görünümün ilk listesi: `all` = Tümü / `open` = Açık / `done` = Bitti / `skipped` = Atlananlar (5.4.1) |
+| `list_start_when` | `switch` | Ne zaman seçilsin: `switch` = Bir görünüme her geçişte / `start` = Yalnızca program açılışında, sonra her görünüm listesini hatırlar (5.4.1) |
+| `list_start_playtime` | `""` | Bir görünümün ilk listesi – Oynama süresi: `""` = Tüm görünümlerle aynı (5.4.1) |
+| `list_start_achievements` | `""` | Bir görünümün ilk listesi – Başarımlar: `""` = Tüm görünümlerle aynı / `checked` = Denetlenen (5.4.1) |
+| `list_start_free` | `""` | Bir görünümün ilk listesi – Ücretsiz paketler: `""` = Tüm görünümlerle aynı (5.4.1) |
 | `slot_share_resume` | `first` | Duraklatılan oyunların devamı: `first` = önce, diğerlerinden önce / `queue` = normal sırayla |
 | `slot_share_batch` | 1 | Bu kadar oyun beklediğinde yer aç |
 | `slot_share_wait_minutes` | 60 | … veya bu kadar dakika bekledikten sonra (0 = asla) |
@@ -386,6 +401,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | koleksiyon kartları |
 | `cards_order` | fewest_drops | Sıra: `fewest_drops` önce en az kart kalanlar, `most_drops` önce en çok kart kalanlar, `least_played` önce en az oynananlar, `most_played` önce en çok oynananlar, `name` ada göre, `appid` AppID'ye göre, `random` rastgele (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Isınma: önce bu saatin altındaki oyunları birlikte çalıştır (0 = kapalı) / Isınmada aynı anda çalışan oyun (4.0.4) |
+| `cards_mode` | `sweep` | Koleksiyon kartları – Nasıl: `sweep` = Tek seferde (önerilen) / `all` = Hepsi aynı anda / `own` = Kendi değerlerim (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Koleksiyon kartları – Bir oyunun önce ihtiyaç duyduğu saat (5.4.2) |
+| `cards_quick_minutes` | 5 | Koleksiyon kartları – Yeni kartlara bakma aralığı (dakika) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Koleksiyon kartları – Kartsız kaç saat sonra diğerleri öne geçer (5.4.2) |
+| `cards_hold_others` | açık | Koleksiyon kartları – Bu sırada Oynama süresi ve Başarımları duraklat (5.4.2) |
+| `cards_tell` | `card` | Koleksiyon kartları – Telefona bildirim: `card` = her kartta / `game` = biten her oyunda / `end` = yalnızca hepsi bitince / `off` = asla (5.4.2) |
 | `market_sell_enabled` | off | Satışa izin ver (her zaman önizleme ve soruyla) (4.0.4) |
 | `market_strategy` | lowest | Fiyat kuralı: `lowest` en ucuz teklifle aynı, `undercut` en ucuz teklifin hemen altı, `median` son satışların medyanı, `higher` teklif ve medyanın yüksek olanı (4.0.4) |
 | `market_undercut` | 1 | Şu kadar altına in (kuruş) (4.0.4) |
@@ -541,6 +562,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `swap_people` | [] | Kart takası – Kişi ekle (5.0.3) |
 | `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (5.0.3) |
 | `boom_timer_seconds` | 120 | Kendini imha modu – Güvenlik sayacı (saniye, en az 120) (5.0.4) |
+| `boom_what` | `idle` | Kendini imha modu – İmha türü. "Gerçekten" şu demek: Steam oyunu, Oyna'ya tıklamışsınız gibi başlatır. Programlar, araçlar, güncelleme bekleyen oyunlar ve korumaların dışladığı her şey dışarıda kalır. Başka bir başlatıcıyla çalışan oyunları kendiniz kapatmanız gerekebilir. `idle` = Tüm kütüphane boşta çalışır / `real` = Yüklü tüm oyunlar, gerçekten / `both` = İkisi de: yüklüler gerçekten, kalanı boşta (5.4.0) |
+| `boom_phone` | off | Kendini imha modu – Telefonlar bu modu başlatabilir. Kapalı (önerilir): hiçbir telefon başlatamaz, yönetici telefonu bile. Durdurmak her zaman çalışır. Yalnızca burada, bilgisayarda değiştirilebilir. (5.4.0) |
+| `boom_real_pause` | 5.0 | Kendini imha modu – Gerçek oyunlar: iki oyun arası (saniye) (5.4.0) |
+| `boom_real_max` | 0 | Kendini imha modu – Gerçek oyunlar: en fazla (0 = hepsi) (5.4.0) |
+| `boom_real_grace` | 10 | Kendini imha modu – Gerçek oyunlar: kendiliğinden kapanma süresi (saniye) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Kendini imha modu – Neler başlar (5.0.4) |
 | `boom_excluded` | off | Kendini imha modu – Hariç tutulan oyunları da başlat (5.0.4) |
 | `boom_wave` | 10 | Kendini imha modu – Dalga başına oyun (5.0.4) |

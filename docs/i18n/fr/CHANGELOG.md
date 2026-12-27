@@ -16,13 +16,29 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Il interroge lui-même le PC :** toutes les 30 minutes ou selon votre choix, aussi par votre boîte aux lettres Cloudflare. En mode économie d'énergie, il fait une pause. Si le PC est injoignable, les derniers chiffres restent avec leur heure.
 - **Un widget vide dit pourquoi :** un toucher mène à une nouvelle page de l'app avec la raison, un mode d'emploi et un aperçu. Le fichier iPhone indique désormais l'espace commun à l'app et aux widgets, pour qu'AltStore et SideStore puissent le créer. Avec Sideloadly et un identifiant Apple gratuit, le widget restera probablement vide.
 
-## [5.4.7] – 2026-12-27
+## [5.4.2] – 2026-12-27
 
-### Nouveau – Android : un widget pour l'écran d'accueil
-- **Votre PC sur l'écran d'accueil :** le widget montre la progression, le temps restant et les jeux en cours avec leur jaquette, qui se remplit de couleur à l'approche de l'objectif. Il s'adapte à sa taille, de la bande étroite à la liste entière. Un appui ouvre la page correspondante ou le jeu, un bouton redemande les chiffres, un autre démarre ou arrête. Le widget peut seulement arrêter les succès, car l'app demande confirmation avant d'en débloquer.
-- **Chaque widget a ses propres réglages :** quel PC, temps de jeu, succès, packs gratuits ou tout en un coup d'œil, clair ou sombre, transparence, taille du texte, nombre et ordre des jeux et bien plus. Ajoutez-le dans les réglages de l'app ou en maintenant le doigt sur un endroit libre de l'écran d'accueil ; à partir d'Android 12, maintenez le widget pour le modifier.
-- **Ménage la batterie, même en déplacement :** il demande toutes les 30 minutes (réglable, ou seulement à l'appui), fait une pause quand la batterie est faible et passe aussi par votre boîte aux lettres Cloudflare. Tant que l'app ou « Prévenir aussitôt » est active, il écoute simplement. Si le PC est injoignable, les derniers chiffres restent avec leur heure. Dans la démo, il ne montre que le PC inventé.
-- **Android : « Afficher les images des jeux » peut être désactivé :** ni l'app ni le widget ne chargent alors d'images de Steam. La politique de confidentialité promettait déjà ce réglage, mais seule l'app iPhone l'avait.
+### Nouveau – Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive
+- **L'un après l'autre :** le bouton « Cartes à échanger » à côté de la liste du temps de jeu parcourt tous les jeux qui ont encore des cartes. Les jeux de moins de 3 heures chauffent d'abord ensemble, puis chacun tourne seul jusqu'à sa dernière carte, est fermé, et le suivant démarre. Avec plusieurs jeux à la fois, Steam ne donne presque pas de cartes.
+- **Vous voyez quand une carte est là :** chaque jeu indique combien de cartes il reste et quand la prochaine arrive à peu près. Une liste garde ce qui est arrivé, avec nom et heure, et votre téléphone reçoit un message : à chaque carte, à chaque jeu terminé, seulement à la fin, ou jamais. L'application mobile a une page pour cela, qui lance et arrête aussi.
+- **Le temps de jeu et les succès attendent pendant ce temps**, puis reprennent d'eux-mêmes ; ils n'accumulent donc pas d'heures. Si vous ne le voulez pas, désactivez « Mettre Temps de jeu et Succès en pause pendant ce temps » ; les cartes arrivent alors plus lentement.
+- **Vos propres chiffres restent :** si vous aviez déjà modifié le nombre de jeux ou l'échauffement, « Mes propres valeurs » est choisi. Tous les autres passent à « D'une traite (recommandé) » au lieu de quatre jeux à la fois.
+
+## [5.4.1] – 2026-12-27
+
+### Nouveau – Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste
+- **Deux tableaux superposés :** sous « Ce qui tourne », il y a maintenant « D'abord les jeux gratuits, puis les payants » et « D'abord les jeux payants, puis les gratuits ». Chaque type a son propre tableau, ils ne sont jamais mélangés. Celui du bas ne démarre que lorsque celui du haut est terminé. L'ordre choisi, par exemple le plus proche de l'objectif d'abord, vaut dans chaque tableau.
+- **Un seul type :** « Jeux gratuits uniquement » est nouveau, à côté de « Jeux payants uniquement ».
+- **Lancer chaque jeu quelques minutes:** aucun jeu ne reste « jamais joué ». Chacun tourne jusqu'à avoir 5 minutes, puis vient le suivant. Vous réglez les minutes (1 à 600) sous Paramètres → Temps de jeu, et cela marche aussi pour les jeux gratuits ou payants seuls, ou un type après l'autre.
+- **Tout de suite la bonne liste :** Paramètres → Général → « Première liste d'une vue » décide quel onglet est sélectionné quand vous passez au temps de jeu, aux succès ou aux packs gratuits. Au départ c'est « Tout », avec « En attente » vous n'avez plus à changer. Chaque vue peut différer, et l'application mobile suit.
+- **Vos propres règles :** choisissez où vont les jeux sans prix et ceux empruntés à la famille, et si le tableau du bas peut utiliser les places laissées libres par celui du haut. La ligne entre les tableaux se déplace.
+
+## [5.4.0] – 2026-12-27
+
+### Nouveau – Mode autodestruction : les jeux installés pour de vrai, et aucun téléphone ne peut le lancer
+- **Désormais aussi pour de vrai :** sous « Type d'autodestruction », vous choisissez ce qui démarre : « Toute la bibliothèque en idle » (comme avant), « Tous les jeux installés, pour de vrai » ou « Les deux : installés pour de vrai, le reste en idle ». Les vrais jeux s'ouvrent avec fenêtres, graphismes et son. L'arrêt les ferme, de force s'il le faut : la progression non enregistrée est perdue.
+- **Aucun téléphone ne peut le lancer, pas même un téléphone admin :** c'est le réglage d'origine. Au lieu de l'avertissement rouge, le téléphone affiche une page verte : « Ouf, quelle chance ! Vous ne pouvez pas lancer ce mode à distance. Votre PC reste en vie. » Seul le PC peut l'autoriser, avec « Les téléphones peuvent lancer ce mode ». L'arrêt marche toujours.
+- **Si vous l'autorisez, les deux avertissent :** l'avertissement rouge du téléphone reste tel quel. Le PC l'affiche aussi, avec le nom du téléphone, le minuteur et un bouton « Désamorcer ».
 
 ## [5.3.8] – 2026-12-27
 

@@ -10,11 +10,23 @@
 
 - **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
 
-## [5.4.7] – 2026-12-27
+## [5.4.3] – 2026-12-27
+
+Власних змін немає. Ця версія змінює лише застосунок для ПК.
+
+## [5.4.2] – 2026-12-27
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
 
-- **Tests:** +15 (`mobile/android-native/app/src/test`)
+## [5.4.1] – 2026-12-27
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.4.0] – 2026-12-27
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
 
 ## [5.3.9] – 2026-12-27
 
