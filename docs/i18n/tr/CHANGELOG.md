@@ -16,6 +16,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yeni hizmet yok, masraf yok:** telefonun konuşma tanıması dinler, cümleyi PC'n anlar, 17 dilde. Android uygulaması mikrofona erişmez; iPhone bir kez sorar.
 - **iPhone: Siri ve Kestirmeler ile de:** “GAMING-PC için komut” cümleyi sorar, ne anladığını tekrarlar ve sonra uygular.
 
+## [5.4.0] – 2026-12-27
+
+### Yeni – Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz
+- **Artık gerçekten de:** “İmha türü” altında neyin başlayacağını seçersin: “Tüm kütüphane boşta çalışır” (eskisi gibi), “Yüklü tüm oyunlar, gerçekten” veya “İkisi de: yüklüler gerçekten, kalanı boşta”. Gerçek oyunlar pencere, grafik ve sesle açılır. Durdurunca kapatılırlar, gerekirse zorla: kaydedilmemiş ilerleme kaybolur.
+- **Hiçbir telefon başlatamaz, yönetici telefonu bile:** varsayılan böyledir. Telefon kırmızı uyarı yerine yeşil bir sayfa gösterir: “Oh be, şanslısın! Bu modu uzaktan başlatamazsınız. Bilgisayarınız yaşamaya devam ediyor.” Yalnızca PC izin verebilir, “Telefonlar bu modu başlatabilir” ile. Durdurmak her zaman çalışır.
+- **İzin verirsen ikisi de uyarır:** telefondaki kırmızı uyarı olduğu gibi kalır. PC de onu telefonun adı, sayaç ve “Etkisizleştir” düğmesiyle gösterir.
+
 ## [5.3.8] – 2026-12-27
 
 ### Yeni – Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de

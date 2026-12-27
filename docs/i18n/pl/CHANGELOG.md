@@ -16,6 +16,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 17 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
 - **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
 
+## [5.4.0] – 2026-12-27
+
+### Nowość – Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi
+- **Teraz także naprawdę:** w „Rodzaj samozniszczenia” wybierasz, co się uruchamia: „Cała biblioteka w idle” (jak dotąd), „Wszystkie zainstalowane gry, naprawdę” albo „Oba: zainstalowane naprawdę, reszta w idle”. Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
+- **Żaden telefon nie może go uruchomić, nawet telefon administratora:** tak jest domyślnie. Zamiast czerwonego ostrzeżenia telefon pokazuje zieloną stronę: „Uff, masz szczęście! Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.” Zezwolić może tylko komputer, opcją „Telefony mogą uruchamiać ten tryb”. Zatrzymanie działa zawsze.
+- **Jeśli zezwolisz, ostrzegają oba:** czerwone ostrzeżenie na telefonie zostaje bez zmian. Komputer też je pokazuje, z nazwą telefonu, licznikiem i przyciskiem „Rozbrój”.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nowość – Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC

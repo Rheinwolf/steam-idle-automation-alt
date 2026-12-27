@@ -16,6 +16,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Geen nieuwe dienst, geen kosten:** de spraakherkenning van de telefoon luistert, je pc begrijpt de zin, in 17 talen. De Android-app krijgt geen toegang tot de microfoon; de iPhone vraagt het één keer.
 - **iPhone: ook met Siri en Opdrachten:** “Opdracht voor GAMING-PC” vraagt om de zin, herhaalt wat is begrepen en voert het dan uit.
 
+## [5.4.0] – 2026-12-27
+
+### Nieuw – Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten
+- **Nu ook echt:** bij “Soort zelfvernietiging” kies je wat er start: “De hele bibliotheek in idle” (zoals voorheen), “Alle geïnstalleerde games, echt” of “Allebei: geïnstalleerde echt, de rest in idle”. Echte games openen met vensters, beeld en geluid. Bij het stoppen worden ze gesloten, zo nodig met geweld: niet-opgeslagen voortgang is weg.
+- **Geen telefoon mag hem starten, ook geen beheerderstelefoon:** zo staat het standaard. In plaats van de rode waarschuwing toont de telefoon een groene pagina: “Oef, geluk gehad! Je kunt deze modus niet op afstand starten. Je pc leeft verder.” Alleen de pc kan het toestaan, met “Telefoons mogen deze modus starten”. Stoppen werkt altijd.
+- **Sta je het toe, dan waarschuwen beide:** de rode waarschuwing op de telefoon blijft zoals hij was. Ook de pc toont hem, met de naam van de telefoon, de timer en een knop “Onschadelijk maken”.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nieuw – Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc

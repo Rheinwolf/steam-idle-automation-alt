@@ -10,6 +10,10 @@
 
 - **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.4.0] – 2026-12-27
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
 ## [5.3.9] – 2026-12-27
 
 لا توجد تغييرات خاصة. هذا الإصدار يغيّر تطبيق سطح المكتب فقط.

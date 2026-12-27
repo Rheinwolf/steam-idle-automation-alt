@@ -541,6 +541,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (5.0.3) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (5.0.3) |
 | `boom_timer_seconds` | 120 | Tryb samozniszczenia – Licznik bezpieczeństwa (sekundy, co najmniej 120) (5.0.4) |
+| `boom_what` | `idle` | Tryb samozniszczenia – Rodzaj samozniszczenia. „Naprawdę” oznacza: Steam uruchamia grę, jakbyś kliknął Graj. Programy, narzędzia, gry wymagające aktualizacji i wszystko, co wykluczają zabezpieczenia, nie biorą udziału. Gry z innym launcherem być może trzeba zamknąć samemu. `idle` = Cała biblioteka w idle / `real` = Wszystkie zainstalowane gry, naprawdę / `both` = Oba: zainstalowane naprawdę, reszta w idle (5.4.0) |
+| `boom_phone` | off | Tryb samozniszczenia – Telefony mogą uruchamiać ten tryb. Wyłączone (zalecane): żaden telefon go nie uruchomi, nawet telefon administratora. Zatrzymanie działa zawsze. Zmienisz to tylko tutaj, na komputerze. (5.4.0) |
+| `boom_real_pause` | 5.0 | Tryb samozniszczenia – Prawdziwe gry: przerwa między dwiema (sekundy) (5.4.0) |
+| `boom_real_max` | 0 | Tryb samozniszczenia – Prawdziwe gry: najwyżej (0 = wszystkie) (5.4.0) |
+| `boom_real_grace` | 10 | Tryb samozniszczenia – Prawdziwe gry: czas na samodzielne zamknięcie (sekundy) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Tryb samozniszczenia – Co się uruchamia (5.0.4) |
 | `boom_excluded` | off | Tryb samozniszczenia – Uruchamiaj też wykluczone gry (5.0.4) |
 | `boom_wave` | 10 | Tryb samozniszczenia – Gier na falę (5.0.4) |

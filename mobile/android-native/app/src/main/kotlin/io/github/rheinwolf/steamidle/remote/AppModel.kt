@@ -454,8 +454,12 @@ class AppModel(
     /** The self-destruct mode while its timer runs: lives here, so turning the phone does not start the timer again. */
     var armed by mutableStateOf<Armed?>(null); private set
 
+    /** v5.4.0: the PC lets no phone start it. The green page lies over the app. */
+    var spared by mutableStateOf(false)
+
     fun arm() {
         val pc = current ?: return
+        if (status?.boom?.phone == false) { spared = true; return }
         viewModelScope.launch {
             try { api(pc).arm(SystemClock::elapsedRealtime).let { if (openId == pc.id) armed = it } } catch (e: ApiError) { sorry(e) }
         }

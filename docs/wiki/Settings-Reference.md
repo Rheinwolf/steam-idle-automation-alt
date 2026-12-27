@@ -541,6 +541,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `swap_people` | [] | Swap cards – Add person (5.0.3) |
 | `swap_hidden` | [] | Swap cards – Never ask this person (5.0.3) |
 | `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (5.0.4) |
+| `boom_what` | `idle` | Self-destruct mode – Kind of self-destruct. "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself. `idle` = The whole library idles / `real` = All installed games for real / `both` = Both: installed ones for real, the rest idles (5.4.0) |
+| `boom_phone` | off | Self-destruct mode – Phones may start this mode. Off (recommended): no phone can start it, not even an admin phone. Stopping always works. This switch can only be changed here on the PC. (5.4.0) |
+| `boom_real_pause` | 5.0 | Self-destruct mode – Real games: pause between two (seconds) (5.4.0) |
+| `boom_real_max` | 0 | Self-destruct mode – Real games: at most (0 = all) (5.4.0) |
+| `boom_real_grace` | 10 | Self-destruct mode – Real games: time to close by themselves (seconds) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Self-destruct mode – What starts (5.0.4) |
 | `boom_excluded` | off | Self-destruct mode – Also start excluded games (5.0.4) |
 | `boom_wave` | 10 | Self-destruct mode – Games per wave (5.0.4) |

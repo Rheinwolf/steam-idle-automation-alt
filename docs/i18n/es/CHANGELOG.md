@@ -16,6 +16,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Sin servicio nuevo ni costes:** escucha el reconocimiento de voz del teléfono y tu PC entiende la frase, en 17 idiomas. La app de Android no tiene acceso al micrófono; el iPhone pregunta una vez.
 - **iPhone: también con Siri y Atajos:** «Comando para GAMING-PC» pide la frase, repite lo que ha entendido y luego lo hace.
 
+## [5.4.0] – 2026-12-27
+
+### Nuevo – Modo autodestrucción: los juegos instalados de verdad, y ningún móvil puede iniciarlo
+- **Ahora también de verdad:** en «Tipo de autodestrucción» eliges qué se inicia: «Toda la biblioteca en idle» (como antes), «Todos los juegos instalados, de verdad» o «Ambos: los instalados de verdad, el resto en idle». Los juegos reales se abren con ventanas, gráficos y sonido. Al parar se cierran, a la fuerza si hace falta: el progreso no guardado se pierde.
+- **Ningún móvil puede iniciarlo, ni siquiera uno de administrador:** así viene de fábrica. En lugar del aviso rojo, el móvil muestra una página verde: «¡Uf, qué suerte! No puedes iniciar este modo a distancia. Tu PC sigue vivo.» Solo el PC puede permitirlo, con «Los móviles pueden iniciar este modo». Parar siempre funciona.
+- **Si lo permites, avisan los dos:** el aviso rojo del móvil sigue igual. El PC también lo muestra, con el nombre del móvil, el temporizador y un botón «Desactivar».
+
 ## [5.3.8] – 2026-12-27
 
 ### Nuevo – Volver a consultar Steam Ladder con un toque, en el móvil y en el PC

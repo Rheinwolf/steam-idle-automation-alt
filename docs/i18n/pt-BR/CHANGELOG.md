@@ -16,6 +16,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Sem serviço novo, sem custos:** o reconhecimento de fala do celular escuta e o seu PC entende a frase, em 17 idiomas. O app Android não tem acesso ao microfone; o iPhone pergunta uma vez.
 - **iPhone: também com Siri e Atalhos:** “Comando para GAMING-PC” pede a frase, repete o que entendeu e então executa.
 
+## [5.4.0] – 2026-12-27
+
+### Novo – Modo autodestruição: os jogos instalados de verdade, e nenhum celular pode iniciá-lo
+- **Agora também de verdade:** em “Tipo de autodestruição” você escolhe o que inicia: “Toda a biblioteca em idle” (como antes), “Todos os jogos instalados, de verdade” ou “Ambos: instalados de verdade, o resto em idle”. Os jogos reais abrem com janelas, gráficos e som. Ao parar, são fechados, à força se preciso: o progresso não salvo se perde.
+- **Nenhum celular pode iniciá-lo, nem um celular admin:** é assim de fábrica. Em vez do aviso vermelho, o celular mostra uma página verde: “Ufa, que sorte! Você não pode iniciar este modo à distância. Seu PC continua vivo.” Só o PC pode permitir, com “Celulares podem iniciar este modo”. Parar sempre funciona.
+- **Se você permitir, os dois avisam:** o aviso vermelho no celular continua como era. O PC também o mostra, com o nome do celular, o timer e um botão “Desarmar”.
+
 ## [5.3.8] – 2026-12-27
 
 ### Novo – Consultar o Steam Ladder de novo com um toque, no celular e no PC
