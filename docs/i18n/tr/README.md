@@ -479,6 +479,7 @@ steam-idle serve playtime
 | 5.4.0 | Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz | ✅ |
 | 5.4.1 | Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin | ✅ |
 | 5.4.2 | Kalan tüm kartlar tek seferde, kart gelince de bildirim | ✅ |
+| 5.4.3 | Her modda aynı boyutta listeler ve yalnızca tam satırlar | ✅ |
 | 5.4.8 | Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar | ✅ |
 
 ## Topluluk

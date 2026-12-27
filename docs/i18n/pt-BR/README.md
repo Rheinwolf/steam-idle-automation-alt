@@ -479,6 +479,7 @@ steam-idle serve playtime
 | 5.4.0 | Modo autodestruição: os jogos instalados de verdade, e nenhum celular pode iniciá-lo | ✅ |
 | 5.4.1 | Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista | ✅ |
 | 5.4.2 | Todas as cartas restantes de uma vez, com uma mensagem quando uma chega | ✅ |
+| 5.4.3 | Listas do mesmo tamanho em todos os modos, e só linhas inteiras | ✅ |
 | 5.4.8 | Diga ao seu PC o que fazer: comandos de voz no app do celular | ✅ |
 
 ## Comunidade

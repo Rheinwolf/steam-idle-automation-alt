@@ -10,6 +10,10 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.4.3] – 2026-12-27
+
+Sem mudanças próprias. Esta versão muda apenas o app de desktop.
+
 ## [5.4.2] – 2026-12-27
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

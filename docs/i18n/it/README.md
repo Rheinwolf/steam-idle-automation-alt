@@ -479,6 +479,7 @@ steam-idle serve playtime
 | 5.4.0 | Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla | ✅ |
 | 5.4.1 | Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco | ✅ |
 | 5.4.2 | Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una | ✅ |
+| 5.4.3 | Elenchi della stessa dimensione in ogni modalità, e solo righe intere | ✅ |
 | 5.4.8 | Di' al tuo PC cosa fare: comandi vocali nell'app del telefono | ✅ |
 
 ## Comunità

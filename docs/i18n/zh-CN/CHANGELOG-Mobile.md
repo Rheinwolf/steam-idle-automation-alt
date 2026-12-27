@@ -10,6 +10,10 @@
 
 - **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.4.3] – 2026-12-27
+
+没有单独的更改。此版本只更改桌面应用。
+
 ## [5.4.2] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

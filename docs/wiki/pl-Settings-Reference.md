@@ -71,6 +71,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rgb_skip` | [] | Urządzenia, które biorą udział: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): powiększenie list i całego okna w procentach, menu z nazwami |
+| `qt_list_same` | `true` | Listy tej samej wysokości w każdym trybie (zalecane) (5.4.3) |
+| `qt_list_where` | `modes` | Które listy mają wspólną wysokość: `modes` = Czas gry, osiągnięcia, darmowe pakiety / `all` = Wszystkie strony z dużą listą (5.4.3) |
+| `qt_list_rows` | `0` | Najwięcej widocznych wierszy (0 = ile się zmieści), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Kroki powiększenia dopasowują się do całych wierszy (zalecane) (5.4.3) |
+| `qt_zoom_rows` | `1` | Wierszy więcej lub mniej na krok powiększenia (1 zalecane), 1–5 (5.4.3) |
 | `review_top` | 8 | Podsumowanie roku: Gry na liście zadań (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | wł. | Podsumowanie roku: Licz sesje, które tylko odblokowują osiągnięcia (Python, 4.4.1) |
 | `review_names` | wł. | Podsumowanie roku: Pokazuj nazwy gier (także na zapisanych obrazach) (Python, 4.4.1) |
