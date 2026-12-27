@@ -15,6 +15,30 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Una estimación, y así se indica:** el programa no puede medir el consumo. Empieza con valores típicos (60 W, 0,373 € por kWh) y lo dice hasta que pongas los tuyos. Si cambias un valor, se recalcula el pasado.
 - **Si el PC está encendido de todos modos:** entonces solo cuentan los pocos vatios de más del idle, siempre o a las horas y días que elijas. También puedes poner un segundo precio para la tarifa nocturna, y hay 30 monedas.
 
+## [5.4.5] – 2026-12-27
+
+### Nuevo – Calculadora para alcanzar a otros en la clasificación de horas de un juego
+- **Cuándo adelantas a quién:** escribe las horas de otros jugadores, varias a la vez si quieres. La aplicación muestra cuánto tardas y qué día te pones delante: si el otro se detiene, si sigue igual y si juega las 24 horas. Tus propias horas ya están puestas.
+- **Un enlace en vez de escribir:** pega el enlace a un perfil público de Steam y el PC obtiene las horas y el ritmo de las últimas dos semanas directamente de Steam. Con horas escritas a mano, la aplicación calcula el ritmo en cuanto las escribas otra vez un día después.
+- **También dice «nunca»:** un juego cuenta como máximo 24 horas al día, así que no se puede alcanzar a quien lo tiene en marcha sin parar. La aplicación avisa además si tu tiempo de juego objetivo detendría el juego antes.
+- **Dónde está:** clic derecho en un juego de la lista de tiempo de juego → «Alcanzar en la clasificación …», o el botón «Calculadora de alcance» en la página de estadísticas. El móvil muestra el resultado en la página del juego. La aplicación no lee las clasificaciones de cada juego en steamladder.com; un enlace las abre.
+
+## [5.4.4] – 2026-12-27
+
+### Nuevo – Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil
+- **20.000 horas solo se cumplen una vez:** cuando tu tiempo total de juego llega a una meta, el PC y la aplicación móvil te avisan. Cada meta se celebra exactamente una vez, también tras un reinicio. Si la superaste hasta 7 días antes de esta actualización, la fiesta se recupera.
+- **No molesta:** un pequeño aviso con el botón «Ver imagen», nada más. Espera mientras juegas tú mismo, y por la noche hasta la mañana.
+- **Una imagen para compartir:** tus horas, los días seguidos, la fecha y el número de juegos, en formato ancho, cuadrado o vertical. En el PC la guardas o la copias, en el móvil la compartes. Hasta entonces se queda en tu dispositivo. Todas las metas alcanzadas están en *Metas alcanzadas*.
+- **Tus metas:** 20.000 horas son solo el principio. En *Ajustes → Cazador de puestos → Fiesta al llegar a una meta* escribes todas las que quieras, también con nombre, o celebras las etapas de la cuenta atrás. El confeti, las horas de silencio, los colores y el contenido de la imagen también se pueden ajustar.
+
+## [5.4.2] – 2026-12-27
+
+### Nuevo – Todos los cromos pendientes de una tirada, con un aviso cuando llega uno
+- **Uno tras otro:** el botón «Cromos» junto a la lista de tiempo de juego recorre todos los juegos que aún tienen cromos. Los juegos con menos de 3 horas calientan primero juntos, luego cada uno corre solo hasta su último cromo, se cierra y empieza el siguiente. Con varios juegos a la vez Steam apenas da cromos.
+- **Ves cuándo llega un cromo:** cada juego muestra cuántos cromos faltan y cuándo llega más o menos el siguiente. Una lista guarda lo que ha llegado, con nombre y hora, y tu móvil recibe un aviso: con cada cromo, con cada juego terminado, solo al final o nunca. La app del móvil tiene una página para ello que también inicia y detiene.
+- **El tiempo de juego y los logros esperan mientras tanto** y luego siguen solos, así que en ese tiempo no suman horas. Si no lo quieres, desactiva «Pausar Tiempo de juego y Logros mientras tanto»; entonces los cromos llegan más despacio.
+- **Tus propios números se quedan:** si ya habías cambiado el número de juegos o el calentamiento, está elegido «Mis propios valores». Los demás reciben «De una pasada (recomendado)» en lugar de cuatro juegos a la vez.
+
 ## [5.4.1] – 2026-12-27
 
 ### Nuevo – Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista

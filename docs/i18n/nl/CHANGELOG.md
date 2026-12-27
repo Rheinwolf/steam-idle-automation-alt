@@ -15,6 +15,30 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Een schatting, en dat staat er ook:** het programma kan het verbruik niet meten. Het begint met typische waarden (60 W, 0,373 € per kWh) en zegt dat erbij tot je je eigen invult. Verander je een waarde, dan wordt het verleden opnieuw berekend.
 - **Als de pc toch al aan staat:** dan tellen alleen de paar extra watts van het idlen, altijd of op de uren en dagen die je kiest. Een tweede prijs voor nachtstroom kan ook, en er zijn 30 valuta's.
 
+## [5.4.5] – 2026-12-27
+
+### Nieuw – Inhaalcalculator voor de speeltijdranglijst van een game
+- **Wanneer haal je wie in:** vul de uren van andere spelers in, gerust meerdere tegelijk. De app toont hoelang het duurt en op welke dag je voor ligt: als de ander stopt, als hij zo doorgaat en als hij 24/7 draait. Je eigen uren staan er al.
+- **Een link in plaats van typen:** plak de link naar een openbaar Steam-profiel, dan haalt de pc de uren en het tempo van de laatste twee weken rechtstreeks bij Steam op. Bij getypte uren berekent de app het tempo zodra je ze een dag later nog eens invult.
+- **Hij zegt ook “nooit”:** een game telt hoogstens 24 uur per dag, dus wie dag en nacht draait, is niet in te halen. De app waarschuwt ook als je doelspeeltijd de game eerder zou stoppen.
+- **Waar je hem vindt:** klik met rechts op een game in de speeltijdlijst → “Inhalen op de ranglijst …”, of de knop “Inhaalcalculator” op de statistiekpagina. De telefoon toont het resultaat op de pagina van de game. De app leest de ranglijsten per game op steamladder.com niet uit; een link opent ze.
+
+## [5.4.4] – 2026-12-27
+
+### Nieuw – Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon
+- **20.000 uur bereik je maar één keer:** als je totale speeltijd een doel bereikt, melden de pc en de telefoon-app het. Elk doel wordt precies één keer gevierd, ook na een herstart. Was het tot 7 dagen voor deze update al bereikt, dan wordt het feestje ingehaald.
+- **Het stoort niet:** een kleine melding met de knop “Afbeelding tonen”, meer niet. Ze wacht zolang je zelf speelt, en 's nachts tot de ochtend.
+- **Een afbeelding om te delen:** je uren, de dagen achter elkaar, de datum en het aantal games, breed, vierkant of staand. Op de pc bewaar of kopieer je haar, op de telefoon deel je haar. Tot dan blijft ze op je apparaat. Alle bereikte doelen staan onder *Bereikte doelen*.
+- **Jouw doelen:** 20.000 uur is pas het begin. Onder *Instellingen → Ranglijstjager → Feestje bij een doel* vul je er zoveel in als je wilt, ook met naam, of vier je de etappes van het aftellen. Confetti, stille uren, kleuren en de inhoud van de afbeelding zijn ook instelbaar.
+
+## [5.4.2] – 2026-12-27
+
+### Nieuw – Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is
+- **Een voor een:** de knop “Ruilkaarten” naast de speeltijdlijst werkt alle games af die nog kaarten hebben. Games onder 3 uur warmen eerst samen op, daarna draait elke game alleen tot de laatste kaart, wordt gesloten, en de volgende start. Met meerdere games tegelijk geeft Steam nauwelijks kaarten.
+- **Je ziet wanneer een kaart er is:** elke game toont hoeveel kaarten er nog ontbreken en wanneer ongeveer de volgende komt. Een lijst bewaart wat er is aangekomen, met naam en tijd, en je telefoon krijgt een melding: bij elke kaart, bij elke voltooide game, alleen aan het eind of nooit. De telefoon-app heeft er een pagina voor, die ook start en stopt.
+- **Speeltijd en achievements wachten zolang** en gaan daarna vanzelf verder; in die tijd verzamelen ze dus geen uren. Wil je dat niet, zet dan “Speeltijd en Prestaties zolang pauzeren” uit; de kaarten komen dan langzamer.
+- **Je eigen getallen blijven:** had je het aantal games of het opwarmen al veranderd, dan is “Eigen waarden” gekozen. Alle anderen krijgen “In één keer (aanbevolen)” in plaats van vier games tegelijk.
+
 ## [5.4.1] – 2026-12-27
 
 ### Nieuw – Gratis en betaalde games na elkaar, en jij kiest de eerste lijst

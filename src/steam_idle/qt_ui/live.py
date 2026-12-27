@@ -99,6 +99,7 @@ class Snapshot:
     kept: float = 0.0         # v4.5.7: the list comes from the cache and is from then; Steam has not answered yet
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
     used: int = 0             # places at Steam in use, whoever holds them
+    cards_held: bool = False  # the runs wait until the trading cards are there
 
 
 class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, PackagesMixin, MarketCatalogMixin, MarketHistoryMixin, MarketWatchMixin, ExtrasMixin,
@@ -321,6 +322,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
         snap = super().remote_snapshot(appid)
         snap.blocks["steam_events"] = self.steam_events.status()
+        snap.blocks["cards"] = self.card_block()
         return snap
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
@@ -345,10 +347,25 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if action == "stop_all":
             self.stop_all()
             return {"ok": True, "message": self.t("stopall_btn")}
+        if action.startswith("cards_"):         # v5.4.2
+            return self._card_action(action)
         if action == "free_stop":
             self.free.stop_claiming()
             return {"ok": True, "message": self.t("remote_msg_free_stopped")}
         return super().remote_action(action, body)
+
+    def _card_action(self, action: str) -> dict:
+        t, missing = self.t, ""
+        if action == "cards_start":
+            missing = self.start_cards_by_hand() if not self.stop_event.is_set() else "closing"
+        elif action == "cards_stop":
+            self.stop_cards()
+        elif action == "cards_load":
+            self.load_cards()
+        else:
+            return {"ok": False, "error": "unknown action"}
+        return {"ok": False, "error": missing} if missing else {
+            "ok": True, "message": t({"cards_start": "cards_msg_on", "cards_stop": "cards_msg_off"}.get(action, "cards_loading"))}
 
     def remote_set(self, key: str, value: Any, patience: float = 8.0) -> None:
         """v5.3.6: a phone changes a setting. The window does it, the same way as its own settings page."""
@@ -451,6 +468,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.giveaways.options_changed()
         if "steam_id" in keys or any(k.startswith("cal_") for k in keys):
             self.releases.options_changed()
+        if "steam_id" in keys or any(k.startswith(("party_", "rank_count_")) or k in ("rank_goals", "rank_far_goal", "rank_goal_mode") for k in keys):
+            self.milestones.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
         if any(k.startswith("out_") for k in keys):
@@ -773,7 +792,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.achievement_table(view) if mode == ACHIEVEMENTS and view.achievements_total else None,
             self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
             0.0 if self.games is not None else self.kept.fetched, time.perf_counter() - began,
-            self.slot_pool.counts()[0])
+            self.slot_pool.counts()[0], bool(self._cards_held()))
 
 
 class Live(QObject):
@@ -804,6 +823,8 @@ class Live(QObject):
     events = Signal(object)           # the Steam event helper has news
     giveaways = Signal(object)        # free games at Epic, GOG and Prime: the list changed
     releases = Signal(object)         # release calendar of the wishlist: something has changed
+    party = Signal(object)            # a goal is reached and may be celebrated now: milestones.Reached
+    milestones = Signal(object)       # the list of reached goals changed
     net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
     chat = Signal(object)             # the messenger moved; number of new messages
@@ -835,7 +856,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
-                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases,
+                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "party": self.party, "milestones": self.milestones,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "answer": self.answer, "setting": self.setting,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)

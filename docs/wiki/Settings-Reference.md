@@ -71,6 +71,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
+| `qt_list_same` | `true` | Lists of the same height in every mode (recommended) (5.4.3) |
+| `qt_list_where` | `modes` | Which lists share the height: `modes` = Playtime, achievements, free packages / `all` = All pages with a large list (5.4.3) |
+| `qt_list_rows` | `0` | Rows shown at most (0 = as many as fit), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Zoom steps snap to whole rows (recommended) (5.4.3) |
+| `qt_zoom_rows` | `1` | Rows more or fewer per zoom step (1 recommended), 1–5 (5.4.3) |
 | `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
 | `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |
@@ -138,6 +143,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | What do I play today? – “Never really played” up to … hours [0–100] / “Forgotten” after … days without playing [1–3650] / Do not repeat the last … suggestions [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | on / on / on | What do I play today? – Only count real playing: take off the time this app idled / Free games too / Games of the Steam family too |
 | `dice_other` / `dice_unknown` / `dice_animate` | off / off / on | What do I play today? – Demos, tools and soundtracks too / Also games whose details are missing / Let the die tumble |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Catch-up calculator – My hours a day (5.4.5): `nonstop` = around the clock, `weeks` = as in the last two weeks, `own` = own number [1–24] |
+| `chase_lead` | 1 | Catch-up calculator – So many hours ahead count as passed |
+| `chase_still` / `chase_same` / `chase_nonstop` | on / on / on | Catch-up calculator – Show these cases: If they stop / If they go on as before / If they run it 24/7 |
+| `chase_sort` | `hours` | Catch-up calculator – Order: `hours` = most hours first, `soon` = passed soonest first |
+| `chase_refresh_hours` | 12 | Catch-up calculator – Read public profiles again after … hours (0 = only with the button) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Catch-up calculator – Find a game (AppID) / Player |
 | `dice_conds` / `dice_match` | `[]` / `all` | What do I play today? – Own conditions / A game fits if it meets: `all` = all conditions, `any` = at least one condition |
 | `dice_never` / `dice_last` | `[]` / `[]` | What do I play today? – Never suggested (AppIDs) / Do not repeat the last … suggestions (AppIDs) |
 | `awake_on` | on | PC sleep – Keep the PC awake while something runs (5.1.7) |
@@ -316,6 +327,25 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_place_rows` | 5 | How many next places to show (5.3.0) |
 | `rank_place_step` | 0 | Steps between the places. 1 = every single place. 0 = automatic: round numbers that suit your place. (5.3.0) |
 | `rank_place_since` | `day` | Compare my place with: `day` = the day before, `week` = a week ago, `month` = a month ago, `start` = the very first look (5.3.0) |
+| `party_on` | on | Celebrate when the total playtime reaches a goal (5.4.4) |
+| `party_goals` | `20000` | Goals to celebrate. Separate them with ; and give them a name if you like: 20k; Halfway = 50000 (5.4.4) |
+| `party_source` | `own` | Celebrate: `own` = only these goals / `countdown` = the goals of the countdown / `both` = both (5.4.4) |
+| `party_view` | `all` | The total that counts: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (5.4.4) |
+| `party_late_days` | 7 | Make up for a party up to … days later. For goals that were passed before the app could celebrate them. 0 = never. (5.4.4) |
+| `party_show` | `note` | On the PC: `note` = a small note with a button / `open` = the picture at once, if the window is in front / `off` = nothing, only a line in the statistics (5.4.4) |
+| `party_animate` | on | Let a little confetti fall (5.4.4) |
+| `party_wait_play` | on | Wait while I am playing (5.4.4) |
+| `party_quiet` | on | Wait during the quiet hours (5.4.4) |
+| `party_quiet_from` | 22 | Quiet from (hour) (5.4.4) |
+| `party_quiet_to` | 8 | Quiet until (hour) (5.4.4) |
+| `party_phone` | on | Also tell the phone app (5.4.4) |
+| `party_humor` | on | One dry sentence below the number (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = wide (1920 × 1080) / `square` = square (1080 × 1080) / `story` = upright (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Colours: `auto` = like the window / `dark` = dark / `light` = light (5.4.4) |
+| `party_pic_name` | – | Name on the picture. Leave it empty for a picture without a name. (5.4.4) |
+| `party_pic_date` | on | Date on the picture (5.4.4) |
+| `party_pic_days` | on | Days without a break on the picture (5.4.4) |
+| `party_pic_games` | on | Number of games on the picture (5.4.4) |
 
 ## Achievements
 | Key | Default | Meaning |
@@ -407,6 +437,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
 | `cards_order` | fewest_drops | Order: `fewest_drops` fewest drops first, `most_drops` most drops first, `least_played` least played first, `most_played` most played first, `name` by name, `appid` by AppID, `random` random (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Warm-up: first run games below this many hours together (0 = off) / Games at the same time during the warm-up (4.0.4) |
+| `cards_mode` | `sweep` | Trading cards – How: `sweep` = In one sweep (recommended) / `all` = All at the same time / `own` = My own numbers (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Trading cards – Hours a game needs first (5.4.2) |
+| `cards_quick_minutes` | 5 | Trading cards – Look for new cards every (minutes) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Trading cards – Hours without a card until the others go first (5.4.2) |
+| `cards_hold_others` | on | Trading cards – Pause Playtime and Achievements meanwhile (5.4.2) |
+| `cards_tell` | `card` | Trading cards – Message to the phone: `card` = for every card / `game` = for every finished game / `end` = only when everything is done / `off` = never (5.4.2) |
 | `market_sell_enabled` | off | Allow selling (always with a preview and a question) (4.0.4) |
 | `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (4.0.4) |
 | `market_undercut` | 1 | Undercut by (cents) (4.0.4) |

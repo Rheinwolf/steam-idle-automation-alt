@@ -488,6 +488,10 @@ steam-idle serve playtime
 | 5.3.9 | Rank hunter: places and hours in one list, and the number cards on top | ✅ |
 | 5.4.0 | Self-destruct mode: installed games for real, and no phone may start it | ✅ |
 | 5.4.1 | Free and paid games idle one after the other, and you choose the first list | ✅ |
+| 5.4.2 | Every open trading card in one sweep, with a message when a card has arrived | ✅ |
+| 5.4.3 | Lists of the same size in every mode, and only whole rows | ✅ |
+| 5.4.4 | A small party when your total playtime reaches a goal, on the PC and on the phone | ✅ |
+| 5.4.5 | Catch-up calculator for the playtime ranking of a game | ✅ |
 | 5.4.6 | What idling costs in electricity | ✅ |
 
 ## For developers

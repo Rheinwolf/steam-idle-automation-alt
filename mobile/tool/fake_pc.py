@@ -163,6 +163,10 @@ class FakeBridge:
                                                                   ("region", 72765, 0.2, (72500, 72000, 71500, 71000, 70500)),
                                                                   ("world", 202410, 0.07, (202000, 201000, 200000, 199000, 198000)))}},
                      "ladder_ask": self._ladder_ask()},
+            "party": {"reached": [{"hours": h, "name": n, "at": now - d * 86400, "total": h + 0.2, "games": g, "view": "all"}
+                                  for h, n, d, g in ((18000, "", 0.1, 902), (15000, "", 9, 871), (10000, "", 40, 640))],
+                      "animate": True, "humor": True,
+                      "picture": {"form": "square", "look": "auto", "name": "", "date": True, "days": True, "games": True}},
             "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
             "tripwire": self._tripwire(), "steam_events": self._events(), "review": time.localtime().tm_year,
         }
@@ -270,7 +274,14 @@ class FakeBridge:
                 "price": {"currency": "EUR", "free": False, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": None,
                           "chosen": 8.99, "per_hour": round(8.99 / max(1.0, row["hours"]), 4), "target_hours": 18.0},
                 "beat": {"main": 24.5, "extra": 51.0, "full": 103.0, "own": None, "chosen": 24.5},
-                "proton": {"tier": "platinum", "reports": 1893}}
+                "proton": {"tier": "platinum", "reports": 1893},
+                "chase": {"pace": 24.0, "players": [
+                    {"name": "Place 1", "hours": 17268.0, "gap": 16068.0, "pace": 6.0, "cases": [
+                        {"case": "still", "kind": "reached", "days": 669.5}, {"case": "same", "kind": "reached", "days": 892.7},
+                        {"case": "nonstop", "kind": "keeps", "days": None}]},
+                    {"name": "", "hours": 1100.0, "gap": -100.0, "pace": None, "cases": [
+                        {"case": "still", "kind": "passed", "days": None}, {"case": "same", "kind": "unknown", "days": None},
+                        {"case": "nonstop", "kind": "passed", "days": None}]}]}}
 
     def remote_achievements(self, appid: int) -> dict | None:
         if all(a != appid for a, _ in GAMES):

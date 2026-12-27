@@ -25,12 +25,13 @@ from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import boom, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
+from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .fast_table import FastTable
+from .list_size import Room
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLACE, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      COLUMNS, NO_SORT, ROW_ROLE, LibraryModel)
@@ -230,6 +231,11 @@ class OverviewPage(QWidget):
         self.dice_btn = PushButton(FIF.GAME, plain(t("dice_title")), self)
         self.dice_btn.clicked.connect(lambda: dice_dialog.open_dice(win))
         bar.addWidget(self.dice_btn)
+        self.cards_btn = PushButton(FIF.TILES, plain(t("cards_open")), self)
+        self.cards_btn.setToolTip(plain(t("cards_title")))
+        self.cards_btn.clicked.connect(lambda: cards_dialog.open_cards(win))
+        win.live.cards.connect(self._cards_text)
+        bar.addWidget(self.cards_btn)
         root.addLayout(bar)
 
         # the table
@@ -258,7 +264,9 @@ class OverviewPage(QWidget):
         root.addWidget(self.column_search)
         self.stack = TableStack(self, self.table, int(s.qt_run_split))
         self.stack.moved.connect(lambda percent: win.set_option("qt_run_split", percent))
-        root.addWidget(self.stack, 1)
+        self.room = Room(self, self.stack)      # v5.4.3: as high as in the other modes
+        win.sizes.add(lambda: self.mode, self, self.room, self.table)
+        root.addWidget(self.room, 1)
         self.lower: Optional[LowerTable] = None         # made when it is needed for the first time
         self._order: tuple[str, ...] = ()               # the groups of the two tables, () = one table
 
@@ -390,7 +398,7 @@ class OverviewPage(QWidget):
             card.set_tight(self.height() < self.TIGHT)
             card.fill(table)
             if not self._table_asked:
-                left = self.table.height() - (0 if card.isVisible() else card.sizeHint().height() + 10)
+                left = self.room.height() - (0 if card.isVisible() else card.sizeHint().height() + 10)
                 if self.isVisible() and left < self.LIST_LEFT:
                     table = None
         card.show_table(table)
@@ -473,6 +481,11 @@ class OverviewPage(QWidget):
                 self.column_search.place()
         self.kind_boxes[KIND_FAMILY].setVisible(family.borrowed_count(family.current()) > 0)
 
+    def _cards_text(self, st) -> None:
+        """While the sweep runs, the button counts down."""
+        name = plain(self.win.t("cards_open"))
+        self.cards_btn.setText(f"{name} · {st.drops}" if st.on and st.drops else name)
+
     def _state(self, mode: str) -> RunState:
         if self.last is None:
             return RunState()
@@ -498,6 +511,8 @@ class OverviewPage(QWidget):
             return t("od_paused_status", games=snap.other_play)
         if self.mode in snap.schedule_paused:
             return t("qt_paused_schedule")
+        if snap.cards_held and state.on:
+            return t("cards_paused")
         if snap.used >= STEAM_PARALLEL_LIMIT:
             running = [f"{sign}{self._state(mode).active}" for mode, sign in ((PLAYTIME, "⏱"), (ACHIEVEMENTS, "🏆"))
                        if self._state(mode).on]
@@ -625,6 +640,7 @@ class OverviewPage(QWidget):
         self.mode = mode
         self.title.setText(self.names[mode])
         self.mode_changed.emit(mode)
+        self.win.sizes.later()
         self._sync_mode_boxes()
         if mode == ACHIEVEMENTS and not self._ach_loaded:
             self._ach_loaded = True
@@ -683,6 +699,7 @@ class OverviewPage(QWidget):
         self.what_pair.setVisible(self.mode == PLAYTIME)
         self.lists_btn.setVisible(self.mode == PLAYTIME)
         self.dice_btn.setVisible(self.mode == PLAYTIME)
+        self.cards_btn.setVisible(self.mode == PLAYTIME)
         self.sync_playlists()               # and the number of games at once
         self.retry_btn.setVisible(False)
 
@@ -801,6 +818,7 @@ class OverviewPage(QWidget):
                 add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
                 add(FIF.HISTORY, "beat_ctx_own", lambda: self.ask_own_time(row))
                 add(FIF.SEARCH, "beat_ctx_lookup", lambda: webbrowser.open(beat_times.LOOKUP_PAGE + quote(row.name)))
+                add(FIF.SPEED_HIGH, "chase_open", lambda: chase_dialog.open_chase(self.win, row.appid))
                 menu.addMenu(playlists_dialog.menu(self.win, menu, row.appid))
         menu.addSeparator()
         if row.appid < FIRST_DEMO_APPID:

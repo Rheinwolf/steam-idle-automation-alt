@@ -114,7 +114,7 @@ ping and `os` was missing). To recognise the program use the ping, it does not t
 `eta` and `eta_sub` are already translated into the PC's language; everything else is language-neutral.
 
 `paused` (since 4.3.5; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
-`other_device`, `schedule`, `steam` (Steam is closed, server mode only) or `""` when it does not wait.
+`other_device`, `schedule`, `steam` (Steam is closed, server mode only), `cards` (5.4.2: one game collects its trading cards alone) or `""` when it does not wait.
 
 `net` (since 4.8.9; missing in older versions) tells about the PC's internet:
 
@@ -219,11 +219,15 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                       "areas": {"region": {"measured": 0, "next": []}}},    // 5.3.8: `measured` and `next` of country, region and world
            "ladder_ask": {"busy": false, "error": "", "wait": 0, "fresh_at": 1798040000,    // 5.3.8: see below; null = off, or no key
                           "requests": 26, "most": 1000}},
+  "party": {"reached": [{"hours": 20000, "name": "", "at": 1798500000, "total": 20000.4, "games": 902, "view": "all"}],   // 5.4.4: see below; null = none yet, or off
+            "animate": true, "humor": true,
+            "picture": {"form": "wide", "look": "auto", "name": "", "date": true, "days": true, "games": true}},
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4,
                /* 5.2.4: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
                "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
+  "cards": {/* 5.4.2: every open trading card in one sweep, see below */},
   "cost": {"currency": "EUR", "main": "month", "typical": false, "since": 1797200000,    // 5.4.6: see below; null = switched off
            "watts": 85, "price": 0.373, "extra_watts": 5, "around": 15.42, "per_thousand": 0.9127,
            "periods": {"today": {"cost": 0.26, "kwh": 0.71, "seconds": 30070, "game_seconds": 923000}, "week": {}, "month": {}, "year": {}, "all": {}}},
@@ -241,6 +245,26 @@ once a minute and stop counting after ten minutes without an answer. A page that
 `busy` is false. `error`: how the last look went (`key`, `unknown`, `throttled`, `network` or empty). `wait`: seconds until the action works again.
 `fresh_at`: when Steam Ladder can read the hours again, 0 = right away. `requests` of `most`: what this program has sent in the last hour; Steam
 Ladder does not tell its own count, so other programs with the same key are not in it.
+
+`party` (5.4.4): the goals of the total playtime that are behind, the biggest first. The PC decides when a goal is celebrated and does it exactly once; the
+note on the phone is an ordinary `notice`. `at` in Unix seconds, 0 = unknown. `view`: which total reached it (`all`, `paid`, `known`). `picture`: how the
+person wants the picture to share, `form` is `wide`, `square` or `story`, `look` is `auto`, `dark` or `light`. Each phone draws the picture itself and
+remembers which goal it has shown.
+
+`cards` (5.4.2, capability `cards`) shows the sweep through all games that still have trading cards, one after the other:
+
+```jsonc
+{"on": true, "stopping": false, "paused": false, "loading": false, "loaded": true, "error": "",     // loaded: the list was read, so an empty one means none are left
+ "ready": true,                                       // false: the PC is not signed in to Steam on the web
+ "mode": "sweep", "hold": true, "held": true,         // hold: playtime and achievements wait meanwhile (a setting); held: they do right now
+ "games": [{"appid": 220, "name": "…", "drops": 2, "hours": 4.2,
+            "state": "running", "warm": null, "next": 12}],    // running, warming (warm: minutes until cards can drop) or waiting; next: minutes until the next card, a guess
+ "count": 5, "drops": 13, "minutes": 372, "pace": 30, // all games and cards (games holds 200 at most), minutes until everything is done, minutes per card so far
+ "arrived": 3, "today": 3,                            // cards in this run, cards today
+ "came": [{"at": 1798370000, "appid": 220, "name": "…", "card": "Alyx Vance", "left": 2}]}    // the newest first; card is empty when Steam did not say which
+```
+
+The actions `cards_start`, `cards_stop` and `cards_load` (reads the list without starting) answer at once; the PC works on a thread of its own, so read the details again.
 
 `cost` (5.4.6) is what idling costs in electricity: running time × `watts` × `price` per kWh. It is always an estimate, so show it as one.
 `main`: the period to show first. `week`: today and the six days before. `seconds`: the PC was running games, `game_seconds`: the same, every game for
@@ -271,7 +295,12 @@ Since 5.2.4 the tripwire explains itself. `missing` is the sum of all missing mi
   "price":  {"currency": "EUR", "free": false, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": null,
              "chosen": 8.99, "per_hour": 0.72, "target_hours": 18.0},
   "beat":   {"main": 24.5, "extra": 51.0, "full": 103.0, "own": null, "chosen": 24.5},
-  "proton": {"tier": "platinum", "reports": 1893}
+  "proton": {"tier": "platinum", "reports": 1893},
+  "chase":  {"pace": 24.0,                             // catch-up calculator (5.4.5): the own hours a day; null = nobody typed in on the PC
+             "players": [{"name": "Place 1", "hours": 17268.0, "gap": 16068.0, "pace": 6.0,      // pace: null = unknown
+                          "cases": [{"case": "still", "kind": "reached", "days": 669.5},         // still: the other one stops
+                                    {"case": "same", "kind": "reached", "days": 892.7},          // same: goes on as before
+                                    {"case": "nonstop", "kind": "keeps", "days": null}]}]}       // kind: "passed" already, "reached" in so many days, "keeps"/"grows" never, "unknown"
 }
 ```
 

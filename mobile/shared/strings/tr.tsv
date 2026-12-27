@@ -905,6 +905,56 @@ boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
 boom_crash_app	Geçen sefer program hayatta kalamadı.
 boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
 boom_seen	Anladım
+cards_open	Koleksiyon kartları
+cards_start	Toplamayı başlat
+cards_stop	Toplamayı durdur
+cards_title	Kalan tüm kartları topla
+cards_loading	Rozet sayfanız okunuyor …
+cards_stopping	Kart toplama duruyor …
+cards_hint	Hâlâ kart düşürebilecek tüm oyunları sırayla işler, her birini son kartıyla kapatır ve sıradakini başlatır. Birden fazla oyun açıkken Steam neredeyse hiç kart vermez, bu yüzden oyunlar tek tek çalışır.
+cards_hold_note	Kartlar toplanırken Oynama süresi ve Başarımlar duraklar, sonra kendiliğinden devam eder.
+cards_state_warm	ısınıyor, %1$s kaldı
+cards_state_next	sonraki kart yaklaşık %1$s sonra
+cards_state_soon	sonraki kart her an gelebilir
+cards_state_wait	bekliyor
+cards_sum	Oyun: %1$s · kalan kart: %2$s
+cards_sum_time	hepsi yaklaşık %1$s içinde biter
+cards_sum_now	bu turda gelen: %1$s
+cards_sum_paused	duraklatıldı
+cards_came	Gelen kartlar
+cards_came_none	Henüz kart gelmedi.
+cards_none	Açık kart yok.
+cards_paused	Kartlar toplanırken duraklatıldı
+cards_login	PC henüz web üzerinden Steam'e giriş yapmadı. Bunu Ücretsiz paketler altında yapabilirsiniz.
+cards_col_drops	Kalan kart
+pty_title	%1$s tamamlandı!
+pty_joke_0	İşi bilgisayar yaptı. Şan şöhret senin.
+pty_joke_1	Elektrik faturasına ne düşündüğünü soran olmadı.
+pty_joke_2	Bir yerlerde bir ekran kartı izin istiyor.
+pty_line	%1$s tamamlandı: %2$s
+pty_line_old	%1$s tamamlandı
+pty_show	Resmi göster
+pty_window	Ulaşılan hedefler
+pty_hint	Her hedef yalnızca bir kez kutlanır. Resim, sen kaydedene veya paylaşana kadar bu cihazda kalır.
+pty_share	Resmi paylaş
+pty_none	Henüz ulaşılan hedef yok. İlk kutlama daha gelmedi.
+pty_pic_total	Steam'de toplam oynama süresi
+pty_pic_days	Aralıksız %1$s
+pty_pic_games	%1$s oyun oynandı
+pty_form_wide	geniş
+pty_form_square	kare
+pty_form_story	dikey
+pty_day	1 gün
+pty_days	%1$s gün
+d_chase	Yakalama hesaplayıcısı
+d_chase_pace	Günlük saatlerim
+d_chase_still	Durursa
+d_chase_same	Böyle devam ederse
+d_chase_nonstop	7/24 çalıştırırsa
+d_chase_passed	zaten geçildi
+d_chase_keeps	asla, fark aynı kalır
+d_chase_grows	asla, fark büyür
+d_chase_unknown	hız bilinmiyor
 d_cost	Elektrik maliyeti
 d_cost_today	Bugün
 d_cost_week	Son 7 gün

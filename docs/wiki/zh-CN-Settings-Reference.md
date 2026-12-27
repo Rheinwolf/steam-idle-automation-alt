@@ -71,6 +71,11 @@
 | `rgb_skip` | [] | 参与的设备: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：列表和整个窗口的缩放百分比、带名称的菜单 |
+| `qt_list_same` | `true` | 所有模式的列表高度相同（推荐） (5.4.3) |
+| `qt_list_where` | `modes` | 哪些列表共用高度: `modes` = 游戏时间、成就、免费包 / `all` = 所有带大列表的页面 (5.4.3) |
+| `qt_list_rows` | `0` | 最多显示的行数（0 = 能放多少放多少）, 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | 缩放步进对齐整行（推荐） (5.4.3) |
+| `qt_zoom_rows` | `1` | 每级缩放增减的行数（推荐 1）, 1–5 (5.4.3) |
 | `review_top` | 8 | 年度回顾: 任务列表中的游戏数 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | 开 | 年度回顾: 计入仅解锁成就的运行 (Python, 4.4.1) |
 | `review_names` | 开 | 年度回顾: 显示游戏名称（保存的图片中也显示） (Python, 4.4.1) |
@@ -138,6 +143,12 @@
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 今天玩什么？ – “从未真正玩过”：不超过 … 小时 [0–100] / “被遗忘”：… 天没玩 [1–3650] / 不重复最近 … 个建议 [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | 开 / 开 / 开 | 今天玩什么？ – 只算真正玩过的时间：扣除本应用挂机的时长 / 包括免费游戏 / 包括 Steam 家庭的游戏 |
 | `dice_other` / `dice_unknown` / `dice_animate` | 关 / 关 / 开 | 今天玩什么？ – 包括试玩版、工具和原声音轨 / 包括资料不全的游戏 / 显示骰子滚动动画 |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | 追赶计算器 – 我每天的小时数 (5.4.5): `nonstop` = 全天不停, `weeks` = 与最近两周相同, `own` = 自定数值 [1–24] |
+| `chase_lead` | 1 | 追赶计算器 – 领先多少小时算超过 |
+| `chase_still` / `chase_same` / `chase_nonstop` | 开 / 开 / 开 | 追赶计算器 – 显示这些情况: 如果对方停下 / 如果对方照旧 / 如果对方全天运行 |
+| `chase_sort` | `hours` | 追赶计算器 – 排序: `hours` = 时长最多的在前, `soon` = 最快超过的在前 |
+| `chase_refresh_hours` | 12 | 追赶计算器 – … 小时后重新读取公开的个人资料（0 = 仅用按钮） |
+| `chase_game` / `chase_rivals` | 0 / `{}` | 追赶计算器 – 查找游戏 (AppID) / 玩家 |
 | `dice_conds` / `dice_match` | `[]` / `all` | 今天玩什么？ – 自定义条件 / 游戏符合的要求：: `all` = 满足所有条件, `any` = 至少满足一个条件 |
 | `dice_never` / `dice_last` | `[]` / `[]` | 今天玩什么？ – 永不建议 (AppIDs) / 不重复最近 … 个建议 (AppIDs) |
 | `awake_on` | 开 | 电脑睡眠 – 有任务运行时保持电脑唤醒 (5.1.7) |
@@ -316,6 +327,25 @@
 | `rank_place_rows` | 5 | 显示多少个接下来的名次 (5.3.0) |
 | `rank_place_step` | 0 | 名次之间的间隔. 1 = 每一个名次。0 = 自动：适合你名次的整数。 (5.3.0) |
 | `rank_place_since` | `day` | 将我的名次与以下时间比较: `day` = 前一天, `week` = 一周前, `month` = 一个月前, `start` = 第一次查询时 (5.3.0) |
+| `party_on` | 开 | 总游戏时间达到目标时庆祝 (5.4.4) |
+| `party_goals` | `20000` | 要庆祝的目标. 用 ; 分隔，也可以取名字：20k; 半程 = 50000 (5.4.4) |
+| `party_source` | `own` | 庆祝: `own` = 仅这些目标 / `countdown` = 倒计时的目标 / `both` = 两者都要 (5.4.4) |
+| `party_view` | `all` | 计入的总时间: `all` = 全部 / `paid` = 仅付费游戏 / `known` = Steam 计入 (5.4.4) |
+| `party_late_days` | 7 | 最多可在 … 天内补办庆祝. 适用于应用还来不及庆祝就已达成的目标。0 = 从不。 (5.4.4) |
+| `party_show` | `note` | 在电脑上: `note` = 带按钮的小提示 / `open` = 窗口在最前面时直接显示图片 / `off` = 不提示，只在统计中显示一行 (5.4.4) |
+| `party_animate` | 开 | 撒一点彩纸 (5.4.4) |
+| `party_wait_play` | 开 | 我自己在玩时先等等 (5.4.4) |
+| `party_quiet` | 开 | 安静时段内先等等 (5.4.4) |
+| `party_quiet_from` | 22 | 安静开始（点） (5.4.4) |
+| `party_quiet_to` | 8 | 安静结束（点） (5.4.4) |
+| `party_phone` | 开 | 同时通知手机应用 (5.4.4) |
+| `party_humor` | 开 | 数字下方加一句冷幽默 (5.4.4) |
+| `party_pic_form` | `wide` | 格式: `wide` = 宽幅 (1920 × 1080) / `square` = 方形 (1080 × 1080) / `story` = 竖幅 (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | 颜色: `auto` = 与窗口相同 / `dark` = 深色 / `light` = 浅色 (5.4.4) |
+| `party_pic_name` | – | 图片上的名字. 留空则图片上没有名字。 (5.4.4) |
+| `party_pic_date` | 开 | 图片上显示日期 (5.4.4) |
+| `party_pic_days` | 开 | 图片上显示不间断的天数 (5.4.4) |
+| `party_pic_games` | 开 | 图片上显示游戏数量 (5.4.4) |
 
 ## 成就
 | 键 | 默认值 | 含义 |
@@ -407,6 +437,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集换式卡牌 |
 | `cards_order` | fewest_drops | 顺序: `fewest_drops` 剩余掉落最少的优先, `most_drops` 剩余掉落最多的优先, `least_played` 游玩最少的优先, `most_played` 游玩最多的优先, `name` 按名称, `appid` 按 AppID, `random` 随机 (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 预热：先一起运行低于此小时数的游戏（0 = 关闭） / 预热时同时运行的游戏数 (4.0.4) |
+| `cards_mode` | `sweep` | 集换式卡牌 – 方式: `sweep` = 一口气完成（推荐） / `all` = 全部同时 / `own` = 自定义数值 (5.4.2) |
+| `cards_sweep_hours` | 3.0 | 集换式卡牌 – 游戏需先达到的小时数 (5.4.2) |
+| `cards_quick_minutes` | 5 | 集换式卡牌 – 每隔多久查看新卡牌（分钟） (5.4.2) |
+| `cards_skip_hours` | 6.0 | 集换式卡牌 – 多少小时没有卡牌就先换其他游戏 (5.4.2) |
+| `cards_hold_others` | 开 | 集换式卡牌 – 期间暂停游戏时长和成就 (5.4.2) |
+| `cards_tell` | `card` | 集换式卡牌 – 手机通知: `card` = 每张卡牌 / `game` = 每个完成的游戏 / `end` = 仅在全部完成时 / `off` = 从不 (5.4.2) |
 | `market_sell_enabled` | off | 允许出售（始终有预览和确认） (4.0.4) |
 | `market_strategy` | lowest | 价格规则: `lowest` 与最低报价相同, `undercut` 略低于最低报价, `median` 近期成交的中位数, `higher` 报价与中位数中较高者 (4.0.4) |
 | `market_undercut` | 1 | 低于最低价（百分之一单位） (4.0.4) |

@@ -15,6 +15,30 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Une estimation, et c'est écrit :** le programme ne peut pas mesurer la consommation. Il part de valeurs typiques (60 W, 0,373 € par kWh) et le dit tant que vous n'avez pas saisi les vôtres. Si vous changez une valeur, le passé est recalculé.
 - **Si le PC est allumé de toute façon :** seuls comptent alors les quelques watts en plus de l'idle, toujours ou aux heures et jours choisis. Un second prix pour les heures creuses est possible, ainsi que 30 devises.
 
+## [5.4.5] – 2026-12-27
+
+### Nouveau – Calculateur de rattrapage pour le classement du temps de jeu d'un jeu
+- **Quand dépassez-vous qui :** saisissez les heures d'autres joueurs, plusieurs à la fois si vous voulez. L'application montre combien de temps il faut et quel jour vous passez devant : si l'autre s'arrête, s'il continue ainsi et s'il tourne 24 h/24. Vos propres heures y sont déjà.
+- **Un lien au lieu de la saisie :** collez le lien d'un profil Steam public, et le PC récupère les heures et le rythme des deux dernières semaines directement chez Steam. Pour les heures saisies, l'application calcule le rythme dès que vous les saisissez à nouveau un jour plus tard.
+- **Elle dit aussi « jamais » :** un jeu compte au plus 24 heures par jour, celui qui tourne sans arrêt ne peut donc pas être rattrapé. L'application prévient aussi quand votre temps de jeu cible arrêterait le jeu avant.
+- **Où le trouver :** clic droit sur un jeu dans la liste du temps de jeu → « Rattraper au classement … », ou le bouton « Calculateur de rattrapage » sur la page des statistiques. Le téléphone affiche le résultat sur la page du jeu. L'application ne lit pas les classements par jeu sur steamladder.com ; un lien les ouvre.
+
+## [5.4.4] – 2026-12-27
+
+### Nouveau – Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone
+- **20 000 heures, cela n'arrive qu'une fois :** quand votre temps de jeu total atteint un objectif, le PC et l'application mobile vous le disent. Chaque objectif est fêté exactement une fois, même après un redémarrage. S'il a été dépassé jusqu'à 7 jours avant cette mise à jour, la fête est rattrapée.
+- **Elle ne dérange pas :** une petite note avec le bouton « Voir l'image », rien de plus. Elle attend tant que vous jouez vous-même, et la nuit jusqu'au matin.
+- **Une image à partager :** vos heures, les jours d'affilée, la date et le nombre de jeux, en large, carré ou vertical. Sur le PC vous l'enregistrez ou la copiez, sur le téléphone vous la partagez. Jusque-là, elle reste sur votre appareil. Tous les objectifs atteints se trouvent sous *Objectifs atteints*.
+- **Vos objectifs :** 20 000 heures, ce n'est qu'un début. Sous *Paramètres → Chasseur de classement → Fête pour un objectif*, vous en saisissez autant que vous voulez, même avec un nom, ou vous fêtez les étapes du compte à rebours. Confettis, heures calmes, couleurs et contenu de l'image sont aussi réglables.
+
+## [5.4.2] – 2026-12-27
+
+### Nouveau – Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive
+- **L'un après l'autre :** le bouton « Cartes à échanger » à côté de la liste du temps de jeu parcourt tous les jeux qui ont encore des cartes. Les jeux de moins de 3 heures chauffent d'abord ensemble, puis chacun tourne seul jusqu'à sa dernière carte, est fermé, et le suivant démarre. Avec plusieurs jeux à la fois, Steam ne donne presque pas de cartes.
+- **Vous voyez quand une carte est là :** chaque jeu indique combien de cartes il reste et quand la prochaine arrive à peu près. Une liste garde ce qui est arrivé, avec nom et heure, et votre téléphone reçoit un message : à chaque carte, à chaque jeu terminé, seulement à la fin, ou jamais. L'application mobile a une page pour cela, qui lance et arrête aussi.
+- **Le temps de jeu et les succès attendent pendant ce temps**, puis reprennent d'eux-mêmes ; ils n'accumulent donc pas d'heures. Si vous ne le voulez pas, désactivez « Mettre Temps de jeu et Succès en pause pendant ce temps » ; les cartes arrivent alors plus lentement.
+- **Vos propres chiffres restent :** si vous aviez déjà modifié le nombre de jeux ou l'échauffement, « Mes propres valeurs » est choisi. Tous les autres passent à « D'une traite (recommandé) » au lieu de quatre jeux à la fois.
+
 ## [5.4.1] – 2026-12-27
 
 ### Nouveau – Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste

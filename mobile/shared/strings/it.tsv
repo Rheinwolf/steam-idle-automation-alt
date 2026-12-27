@@ -905,6 +905,56 @@ boom_crash_pc	L'ultima volta il PC non è sopravvissuto.
 boom_crash_app	L'ultima volta il programma non è sopravvissuto.
 boom_crash_facts	Inizio %1$s, durata %2$s, fino a %3$s giochi su %4$s, memoria libera alla fine: %5$s, ultimo gioco avviato: %6$s.
 boom_seen	Capito
+cards_open	Carte collezionabili
+cards_start	Avvia il farm
+cards_stop	Ferma il farm
+cards_title	Raccogli tutte le carte rimaste
+cards_loading	Lettura della tua pagina delle medaglie …
+cards_stopping	Il farm di carte si sta fermando …
+cards_hint	Passa in rassegna tutti i giochi che hanno ancora carte da dare, chiude ognuno con l'ultima carta e avvia il successivo. Con più giochi aperti Steam non dà quasi nessuna carta, quindi vanno uno dopo l'altro.
+cards_hold_note	Tempo di gioco e Achievement sono in pausa durante la raccolta delle carte, poi riprendono da soli.
+cards_state_warm	si scalda, ancora %1$s
+cards_state_next	prossima carta tra circa %1$s
+cards_state_soon	prossima carta a momenti
+cards_state_wait	in attesa
+cards_sum	Giochi: %1$s · carte in arrivo: %2$s
+cards_sum_time	tutto finito tra circa %1$s
+cards_sum_now	arrivate in questa sessione: %1$s
+cards_sum_paused	in pausa
+cards_came	Carte arrivate
+cards_came_none	Nessuna carta arrivata finora.
+cards_none	Nessuna carta da raccogliere.
+cards_paused	In pausa durante la raccolta delle carte
+cards_login	Il PC non ha ancora effettuato l'accesso a Steam sul web. Puoi farlo in Pacchetti gratuiti.
+cards_col_drops	Carte rimanenti
+pty_title	%1$s raggiunte!
+pty_joke_0	Il PC ha fatto il lavoro. La gloria va a te.
+pty_joke_1	Nessuno ha chiesto un parere alla bolletta della luce.
+pty_joke_2	Da qualche parte una scheda grafica sta chiedendo un giorno di ferie.
+pty_line	%1$s raggiunte il %2$s
+pty_line_old	%1$s raggiunte
+pty_show	Mostra immagine
+pty_window	Traguardi raggiunti
+pty_hint	Ogni traguardo viene festeggiato una sola volta. L'immagine resta su questo dispositivo finché non la salvi o la condividi.
+pty_share	Condividi immagine
+pty_none	Ancora nessun traguardo raggiunto. La prima festa deve ancora arrivare.
+pty_pic_total	Tempo di gioco totale su Steam
+pty_pic_days	%1$s senza sosta
+pty_pic_games	%1$s giochi giocati
+pty_form_wide	largo
+pty_form_square	quadrato
+pty_form_story	verticale
+pty_day	1 giorno
+pty_days	%1$s giorni
+d_chase	Calcolatore di rimonta
+d_chase_pace	Le mie ore al giorno
+d_chase_still	Se si ferma
+d_chase_same	Se continua così
+d_chase_nonstop	Se gioca 24 ore su 24
+d_chase_passed	già superato
+d_chase_keeps	mai, il distacco resta
+d_chase_grows	mai, il distacco cresce
+d_chase_unknown	ritmo sconosciuto
 d_cost	Costi dell'elettricità
 d_cost_today	Oggi
 d_cost_week	Ultimi 7 giorni

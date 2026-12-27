@@ -905,6 +905,56 @@ boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
 boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
 boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
 boom_seen	Verstanden
+cards_open	Sammelkarten
+cards_start	Farmen starten
+cards_stop	Farmen stoppen
+cards_title	Alle offenen Sammelkarten holen
+cards_loading	Lese deine Abzeichen-Seite …
+cards_stopping	Karten-Farmen wird gestoppt …
+cards_hint	Arbeitet alle Spiele ab, bei denen noch Sammelkarten offen sind, schließt jedes mit seiner letzten Karte und startet das nächste. Solange mehrere Spiele laufen, rückt Steam kaum Karten heraus, deshalb kommt eins nach dem anderen dran.
+cards_hold_note	Spielzeit und Achievements pausieren, solange Karten gesammelt werden, und laufen danach von selbst weiter.
+cards_state_warm	läuft sich warm, noch %1$s
+cards_state_next	nächste Karte in etwa %1$s
+cards_state_soon	nächste Karte jeden Moment
+cards_state_wait	wartet
+cards_sum	Spiele: %1$s · Karten offen: %2$s
+cards_sum_time	alles fertig in etwa %1$s
+cards_sum_now	in diesem Lauf angekommen: %1$s
+cards_sum_paused	pausiert
+cards_came	Angekommene Karten
+cards_came_none	Noch ist keine Karte angekommen.
+cards_none	Keine Sammelkarten offen.
+cards_paused	Pausiert, solange Sammelkarten geholt werden
+cards_login	Der PC ist noch nicht bei Steam im Web angemeldet. Das geht unter Gratis-Pakete.
+cards_col_drops	Drops übrig
+pty_title	%1$s geschafft!
+pty_joke_0	Der PC hat gearbeitet. Den Ruhm bekommst du.
+pty_joke_1	Die Stromrechnung wurde dazu nicht befragt.
+pty_joke_2	Irgendwo beantragt gerade eine Grafikkarte Urlaub.
+pty_line	%1$s erreicht am %2$s
+pty_line_old	%1$s erreicht
+pty_show	Bild zeigen
+pty_window	Erreichte Ziele
+pty_hint	Jedes Ziel wird genau einmal gefeiert. Das Bild bleibt auf diesem Gerät, bis du es speicherst oder teilst.
+pty_share	Bild teilen
+pty_none	Noch kein Ziel erreicht. Die erste Feier steht noch bevor.
+pty_pic_total	Gesamtspielzeit auf Steam
+pty_pic_days	%1$s am Stück
+pty_pic_games	%1$s Spiele gespielt
+pty_form_wide	breit
+pty_form_square	quadratisch
+pty_form_story	hochkant
+pty_day	1 Tag
+pty_days	%1$s Tage
+d_chase	Aufholrechner
+d_chase_pace	Meine Stunden am Tag
+d_chase_still	Wenn er aufhört
+d_chase_same	Wenn er so weitermacht
+d_chase_nonstop	Wenn er 24/7 läuft
+d_chase_passed	schon überholt
+d_chase_keeps	nie, der Abstand bleibt
+d_chase_grows	nie, der Abstand wächst
+d_chase_unknown	Tempo unbekannt
 d_cost	Stromkosten
 d_cost_today	Heute
 d_cost_week	Letzte 7 Tage

@@ -15,6 +15,30 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Szacunek, i tak jest to opisane:** program nie może zmierzyć poboru mocy. Zaczyna od typowych wartości (60 W, 0,373 € za kWh) i mówi o tym, dopóki nie wpiszesz własnych. Po zmianie wartości przeszłość jest przeliczana.
 - **Gdy PC i tak jest włączony:** wtedy liczy się tylko kilka dodatkowych watów idlowania, zawsze albo w wybranych godzinach i dniach. Można też podać drugą cenę dla taryfy nocnej, a walut jest 30.
 
+## [5.4.5] – 2026-12-27
+
+### Nowość – Kalkulator doganiania w rankingu czasu gry jednej gry
+- **Kiedy kogo wyprzedzisz:** wpisz godziny innych graczy, także kilku naraz. Aplikacja pokazuje, jak długo to potrwa i którego dnia będziesz z przodu: jeśli ktoś przestanie, jeśli gra jak dotąd i jeśli gra całą dobę. Twoje własne godziny już tam są.
+- **Link zamiast pisania:** wklej link do publicznego profilu Steam, a PC pobierze godziny i tempo z ostatnich dwóch tygodni prosto ze Steam. Przy wpisanych godzinach aplikacja obliczy tempo, gdy wpiszesz je ponownie dzień później.
+- **Powie też „nigdy”:** gra liczy najwyżej 24 godziny na dobę, więc kogoś, kto gra bez przerwy, nie da się dogonić. Aplikacja ostrzega też, gdy twój docelowy czas gry zatrzymałby grę wcześniej.
+- **Gdzie to jest:** kliknij grę prawym przyciskiem na liście czasu gry → „Dogoń w rankingu …” albo przycisk „Kalkulator pościgu” na stronie statystyk. Telefon pokazuje wynik na stronie gry. Aplikacja nie odczytuje rankingów poszczególnych gier na steamladder.com; otwiera je link.
+
+## [5.4.4] – 2026-12-27
+
+### Nowość – Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie
+- **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
+- **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.
+- **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.
+- **Twoje cele:** 20 000 godzin to dopiero początek. W *Ustawienia → Łowca rankingów → Świętowanie celu* wpiszesz ich dowolnie wiele, także z nazwami, albo świętujesz etapy odliczania. Konfetti, ciszę nocną, kolory i zawartość obrazu też można ustawić.
+
+## [5.4.2] – 2026-12-27
+
+### Nowość – Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej
+- **Jedna po drugiej:** przycisk „Karty kolekcjonerskie” obok listy czasu gry przechodzi przez wszystkie gry, które mają jeszcze karty. Gry poniżej 3 godzin najpierw rozgrzewają się razem, potem każda działa sama aż do ostatniej karty, zostaje zamknięta i rusza następna. Przy kilku grach naraz Steam prawie nie daje kart.
+- **Widzisz, kiedy karta dotarła:** każda gra pokazuje, ilu kart brakuje i kiedy mniej więcej przyjdzie następna. Lista zapamiętuje, co dotarło, z nazwą i godziną, a telefon dostaje powiadomienie: przy każdej karcie, przy każdej ukończonej grze, tylko na końcu albo nigdy. Aplikacja w telefonie ma na to stronę, która też uruchamia i zatrzymuje.
+- **Czas gry i osiągnięcia w tym czasie czekają**, a potem same ruszają dalej, więc nie zbierają wtedy godzin. Jeśli tego nie chcesz, wyłącz „Wstrzymaj w tym czasie Czas gry i Osiągnięcia”; karty przychodzą wtedy wolniej.
+- **Twoje własne liczby zostają:** jeśli liczba gier lub rozgrzewka były już zmienione, wybrane jest „Własne ustawienia”. Wszyscy inni dostają „Za jednym zamachem (zalecane)” zamiast czterech gier naraz.
+
 ## [5.4.1] – 2026-12-27
 
 ### Nowość – Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam

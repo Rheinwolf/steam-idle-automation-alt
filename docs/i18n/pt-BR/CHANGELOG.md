@@ -15,6 +15,30 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Uma estimativa, e isso está escrito:** o programa não consegue medir o consumo. Ele começa com valores típicos (60 W, 0,373 € por kWh) e avisa até você informar os seus. Se você mudar um valor, o passado é recalculado.
 - **Se o PC fica ligado de qualquer jeito:** aí só contam os poucos watts a mais do idle, sempre ou nos horários e dias que você escolher. Também dá para usar um segundo preço para a tarifa noturna, e há 30 moedas.
 
+## [5.4.5] – 2026-12-27
+
+### Novo – Calculadora para alcançar outros no ranking de tempo de um jogo
+- **Quando você passa quem:** digite as horas de outros jogadores, várias de uma vez se quiser. O app mostra quanto tempo leva e em que dia você fica na frente: se o outro parar, se continuar assim e se jogar 24 horas por dia. Suas próprias horas já estão lá.
+- **Um link em vez de digitar:** cole o link de um perfil público do Steam, e o PC busca as horas e o ritmo das últimas duas semanas direto no Steam. Para horas digitadas, o app calcula o ritmo assim que você as digitar de novo um dia depois.
+- **Ele também diz “nunca”:** um jogo conta no máximo 24 horas por dia, então quem o deixa rodando sem parar não pode ser alcançado. O app também avisa quando o seu tempo de jogo alvo pararia o jogo antes disso.
+- **Onde fica:** clique com o botão direito em um jogo na lista de tempo de jogo → “Alcançar no ranking …”, ou o botão “Calculadora de ultrapassagem” na página de estatísticas. O celular mostra o resultado na página do jogo. O app não lê os rankings de cada jogo no steamladder.com; um link os abre.
+
+## [5.4.4] – 2026-12-27
+
+### Novo – Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular
+- **20.000 horas só acontecem uma vez:** quando seu tempo total de jogo atinge uma meta, o PC e o app do celular avisam. Cada meta é comemorada exatamente uma vez, mesmo depois de reiniciar. Se você passou dela até 7 dias antes desta atualização, a festa acontece depois.
+- **Ela não atrapalha:** um pequeno aviso com o botão “Mostrar imagem”, nada mais. Ele espera enquanto você mesmo joga, e à noite até de manhã.
+- **Uma imagem para compartilhar:** suas horas, os dias seguidos, a data e o número de jogos, em formato largo, quadrado ou vertical. No PC você salva ou copia, no celular você compartilha. Até lá, ela fica no seu aparelho. Todas as metas alcançadas ficam em *Metas alcançadas*.
+- **Suas metas:** 20.000 horas são só o começo. Em *Configurações → Caçador de ranking → Festa ao atingir uma meta* você digita quantas quiser, também com nome, ou comemora as etapas da contagem regressiva. Confete, horário de silêncio, cores e o conteúdo da imagem também podem ser ajustados.
+
+## [5.4.2] – 2026-12-27
+
+### Novo – Todas as cartas restantes de uma vez, com uma mensagem quando uma chega
+- **Um depois do outro:** o botão “Cartas colecionáveis” ao lado da lista de tempo de jogo passa por todos os jogos que ainda têm cartas. Jogos com menos de 3 horas aquecem primeiro juntos, depois cada um roda sozinho até a última carta, é fechado, e o próximo começa. Com vários jogos ao mesmo tempo, o Steam quase não dá cartas.
+- **Você vê quando uma carta chega:** cada jogo mostra quantas cartas faltam e mais ou menos quando vem a próxima. Uma lista guarda o que chegou, com nome e hora, e seu celular recebe uma mensagem: a cada carta, a cada jogo concluído, só no fim ou nunca. O app do celular tem uma página para isso, que também inicia e para.
+- **Tempo de jogo e conquistas esperam enquanto isso** e depois continuam sozinhos, então não somam horas nesse tempo. Se você não quer isso, desligue “Pausar Tempo de jogo e Conquistas enquanto isso”; as cartas então chegam mais devagar.
+- **Seus próprios números ficam:** se você já tinha mudado o número de jogos ou o aquecimento, “Meus próprios valores” está escolhido. Todos os outros recebem “De uma vez só (recomendado)” em vez de quatro jogos ao mesmo tempo.
+
 ## [5.4.1] – 2026-12-27
 
 ### Novo – Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista

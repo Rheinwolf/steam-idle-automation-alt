@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.Armed
+import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.Game
@@ -28,6 +29,7 @@ import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
+import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Ping
 import io.github.rheinwolf.steamidle.remote.core.PingHistory
@@ -37,6 +39,7 @@ import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.Reached
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadError
@@ -231,7 +234,7 @@ class AppModel(
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
             withContext(disk) { store.save(id, null); store.forgetChat(id) }
-            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, netRead = prefs.netRead - id))
+            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, partySeen = prefs.partySeen - id, netRead = prefs.netRead - id))
             withContext(disk) { phone.sync() }
             show(null)
             if (!prefs.overview) startPc?.let(::open)
@@ -375,6 +378,16 @@ class AppModel(
         }
     }
 
+    /** The goals of the total playtime that are behind, and how their picture looks (PC v5.4.4+). */
+    val party: Party? get() = details?.optJSONObject("party")?.let(::Party)?.takeIf { it.reached.isNotEmpty() }
+    /** A goal of the last two weeks whose picture was not looked at yet. */
+    val freshGoal: Reached? get() = party?.fresh(prefs.partySeen[openId] ?: 0)
+
+    fun sawParty() {
+        val id = openId ?: return; val goal = party?.newest ?: return
+        if (goal.at > (prefs.partySeen[id] ?: 0)) set(prefs.copy(partySeen = prefs.partySeen + (id to goal.at)), sync = false)
+    }
+
     suspend fun loadDetails() { 
         val got = ask { it.details() } ?: return
         val all = got.optJSONObject("rank")
@@ -385,6 +398,27 @@ class AppModel(
     /** The PC asks Steam Ladder on a thread of its own, so the answer is in one of the next details. */
     var askingLadder by mutableStateOf(false); private set
     val ladderAsk get() = details?.optJSONObject("rank")?.optJSONObject("ladder_ask")?.let(::LadderAsk)
+
+    /** null on a PC before v5.4.2 */
+    val cards get() = details?.optJSONObject("cards")?.let(::Cards)
+    /** When the page was opened, in Unix seconds: what came after that stands out. */
+    var cardsSince by mutableStateOf(0L); private set
+    private var cardsPressed = 0L
+
+    fun actCards(name: String) {
+        viewModelScope.launch { if (command(name)) { cardsPressed = System.currentTimeMillis(); loadDetails() } }
+    }
+
+    /** While the page is open: the list once if there is none yet, then every 30 seconds, more often right after a tap. */
+    suspend fun followCards() {
+        cardsSince = System.currentTimeMillis() / 1000
+        if (cards?.run { ready && !loaded && !loading && !on } == true && can("cards_load") && command("cards_load", quiet = true)) cardsPressed = System.currentTimeMillis()
+        while (true) {
+            val soon = cards?.run { loading || stopping } == true || System.currentTimeMillis() - cardsPressed < 10_000
+            delay(if (soon) 2_000 else 30_000)
+            loadDetails()
+        }
+    }
 
     fun askLadder() {
         if (askingLadder) return

@@ -905,6 +905,56 @@ boom_crash_pc	पिछली बार PC नहीं बच पाया।
 boom_crash_app	पिछली बार प्रोग्राम नहीं बच पाया।
 boom_crash_facts	शुरुआत %1$s, टिका %2$s, %4$s में से %3$s तक गेम चले, अंत में खाली मेमोरी: %5$s, आखिरी शुरू हुआ गेम: %6$s।
 boom_seen	समझ गया
+cards_open	ट्रेडिंग कार्ड
+cards_start	फ़ार्मिंग शुरू करें
+cards_stop	फ़ार्मिंग रोकें
+cards_title	बचे हुए सभी कार्ड इकट्ठा करें
+cards_loading	आपका बैज पेज पढ़ा जा रहा है …
+cards_stopping	कार्ड फ़ार्मिंग रुक रही है …
+cards_hint	जिन गेम में अभी भी कार्ड बाकी हैं उन सबको बारी-बारी चलाता है, आखिरी कार्ड मिलते ही गेम बंद करके अगला शुरू करता है। कई गेम एक साथ चलने पर Steam लगभग कोई कार्ड नहीं देता, इसलिए वे एक-एक करके चलते हैं।
+cards_hold_note	कार्ड इकट्ठा होने तक प्लेटाइम और अचीवमेंट रुके रहते हैं, फिर अपने आप आगे बढ़ते हैं।
+cards_state_warm	वॉर्म-अप, %1$s बाकी
+cards_state_next	अगला कार्ड लगभग %1$s में
+cards_state_soon	अगला कार्ड किसी भी पल
+cards_state_wait	इंतज़ार में
+cards_sum	गेम: %1$s · बाकी कार्ड: %2$s
+cards_sum_time	सब लगभग %1$s में पूरा
+cards_sum_now	इस बार मिले: %1$s
+cards_sum_paused	रुका हुआ
+cards_came	मिले हुए कार्ड
+cards_came_none	अभी तक कोई कार्ड नहीं मिला।
+cards_none	कोई कार्ड बाकी नहीं।
+cards_paused	कार्ड इकट्ठा होने तक रुका हुआ
+cards_login	PC अभी वेब पर Steam में साइन इन नहीं है। यह मुफ़्त पैकेज में किया जा सकता है।
+cards_col_drops	बाकी ड्रॉप
+pty_title	%1$s पूरे!
+pty_joke_0	काम पीसी ने किया। वाहवाही आपकी।
+pty_joke_1	बिजली के बिल से किसी ने उसकी राय नहीं पूछी।
+pty_joke_2	कहीं एक ग्राफ़िक्स कार्ड छुट्टी माँग रहा है।
+pty_line	%1$s पूरे हुए: %2$s
+pty_line_old	%1$s पूरे हुए
+pty_show	चित्र दिखाएँ
+pty_window	पूरे हुए लक्ष्य
+pty_hint	हर लक्ष्य का जश्न सिर्फ़ एक बार मनाया जाता है। जब तक आप चित्र सहेजते या साझा नहीं करते, वह इसी डिवाइस पर रहता है।
+pty_share	चित्र साझा करें
+pty_none	अभी तक कोई लक्ष्य पूरा नहीं हुआ। पहला जश्न अभी बाकी है।
+pty_pic_total	Steam पर कुल खेल समय
+pty_pic_days	बिना रुके %1$s
+pty_pic_games	%1$s गेम खेले
+pty_form_wide	चौड़ा
+pty_form_square	वर्गाकार
+pty_form_story	खड़ा
+pty_day	1 दिन
+pty_days	%1$s दिन
+d_chase	पीछा कैलकुलेटर
+d_chase_pace	मेरे रोज़ के घंटे
+d_chase_still	अगर वह रुक जाए
+d_chase_same	अगर वह ऐसे ही चले
+d_chase_nonstop	अगर वह चौबीसों घंटे चलाए
+d_chase_passed	पहले ही पीछे छोड़ा
+d_chase_keeps	कभी नहीं, अंतर बना रहेगा
+d_chase_grows	कभी नहीं, अंतर बढ़ेगा
+d_chase_unknown	रफ़्तार पता नहीं
 d_cost	बिजली का खर्च
 d_cost_today	आज
 d_cost_week	पिछले 7 दिन

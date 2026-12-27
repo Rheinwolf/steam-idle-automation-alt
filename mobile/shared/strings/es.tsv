@@ -905,6 +905,56 @@ boom_crash_pc	La última vez el PC no sobrevivió.
 boom_crash_app	La última vez el programa no sobrevivió.
 boom_crash_facts	Inicio %1$s, aguantó %2$s, hasta %3$s de %4$s juegos, memoria libre al final: %5$s, último juego iniciado: %6$s.
 boom_seen	Entendido
+cards_open	Cromos
+cards_start	Empezar a conseguir cromos
+cards_stop	Dejar de conseguir cromos
+cards_title	Conseguir todos los cromos pendientes
+cards_loading	Leyendo tu página de insignias …
+cards_stopping	La obtención de cromos se está deteniendo …
+cards_hint	Recorre todos los juegos que aún tienen cromos pendientes, cierra cada uno con su último cromo e inicia el siguiente. Steam apenas da cromos mientras hay varios juegos abiertos, por eso van uno tras otro.
+cards_hold_note	Tiempo de juego y Logros se pausan mientras se consiguen los cromos y luego siguen solos.
+cards_state_warm	calentando, faltan %1$s
+cards_state_next	próximo cromo en unos %1$s
+cards_state_soon	próximo cromo en cualquier momento
+cards_state_wait	en espera
+cards_sum	Juegos: %1$s · cromos pendientes: %2$s
+cards_sum_time	todo listo en unos %1$s
+cards_sum_now	recibidos en esta pasada: %1$s
+cards_sum_paused	en pausa
+cards_came	Cromos recibidos
+cards_came_none	Aún no ha llegado ningún cromo.
+cards_none	No hay cromos pendientes.
+cards_paused	En pausa mientras se consiguen cromos
+cards_login	El PC aún no ha iniciado sesión en la web de Steam. Puedes hacerlo en Paquetes gratis.
+cards_col_drops	Cromos restantes
+pty_title	¡%1$s alcanzadas!
+pty_joke_0	El PC hizo el trabajo. La gloria es tuya.
+pty_joke_1	Nadie le preguntó a la factura de la luz qué opina.
+pty_joke_2	En algún lugar, una tarjeta gráfica está pidiendo un día libre.
+pty_line	%1$s alcanzadas el %2$s
+pty_line_old	%1$s alcanzadas
+pty_show	Ver imagen
+pty_window	Metas alcanzadas
+pty_hint	Cada meta se celebra una sola vez. La imagen se queda en este dispositivo hasta que la guardes o la compartas.
+pty_share	Compartir imagen
+pty_none	Aún no has alcanzado ninguna meta. La primera fiesta está por llegar.
+pty_pic_total	Tiempo de juego total en Steam
+pty_pic_days	%1$s sin parar
+pty_pic_games	%1$s juegos jugados
+pty_form_wide	ancho
+pty_form_square	cuadrado
+pty_form_story	vertical
+pty_day	1 día
+pty_days	%1$s días
+d_chase	Calculadora de alcance
+d_chase_pace	Mis horas al día
+d_chase_still	Si se detiene
+d_chase_same	Si sigue igual
+d_chase_nonstop	Si juega las 24 horas
+d_chase_passed	ya superado
+d_chase_keeps	nunca, distancia igual
+d_chase_grows	nunca, la distancia crece
+d_chase_unknown	ritmo desconocido
 d_cost	Coste de la electricidad
 d_cost_today	Hoy
 d_cost_week	Últimos 7 días

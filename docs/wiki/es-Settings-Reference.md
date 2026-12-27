@@ -71,6 +71,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `rgb_skip` | [] | Dispositivos que participan: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom de las listas y de toda la ventana en por ciento, menú con sus nombres |
+| `qt_list_same` | `true` | Listas de la misma altura en todos los modos (recomendado) (5.4.3) |
+| `qt_list_where` | `modes` | Qué listas comparten la altura: `modes` = Tiempo de juego, logros, paquetes gratis / `all` = Todas las páginas con una lista grande (5.4.3) |
+| `qt_list_rows` | `0` | Filas visibles como máximo (0 = las que quepan), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Los pasos de zoom encajan en filas completas (recomendado) (5.4.3) |
+| `qt_zoom_rows` | `1` | Filas más o menos por paso de zoom (1 recomendado), 1–5 (5.4.3) |
 | `review_top` | 8 | Resumen del año: Juegos en la lista de tareas (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | sí | Resumen del año: Contar las sesiones que solo desbloquean logros (Python, 4.4.1) |
 | `review_names` | sí | Resumen del año: Mostrar los nombres de los juegos (también en las imágenes guardadas) (Python, 4.4.1) |
@@ -138,6 +143,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | ¿A qué juego hoy? – «Nunca jugado de verdad» hasta … horas [0–100] / «Olvidado» tras … días sin jugar [1–3650] / No repetir las últimas … sugerencias [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | sí / sí / sí | ¿A qué juego hoy? – Contar solo el juego real: restar el tiempo acumulado por esta app / También juegos gratuitos / También juegos de la familia de Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | no / no / sí | ¿A qué juego hoy? – También demos, herramientas y bandas sonoras / También juegos sin datos / Hacer rodar el dado |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calculadora de alcance – Mis horas al día (5.4.5): `nonstop` = las 24 horas, `weeks` = como en las últimas dos semanas, `own` = número propio [1–24] |
+| `chase_lead` | 1 | Calculadora de alcance – Horas de ventaja que cuentan como superado |
+| `chase_still` / `chase_same` / `chase_nonstop` | sí / sí / sí | Calculadora de alcance – Mostrar estos casos: Si se detiene / Si sigue igual / Si juega las 24 horas |
+| `chase_sort` | `hours` | Calculadora de alcance – Orden: `hours` = más horas primero, `soon` = antes superado primero |
+| `chase_refresh_hours` | 12 | Calculadora de alcance – Volver a leer los perfiles públicos tras … horas (0 = solo con el botón) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Calculadora de alcance – Buscar un juego (AppID) / Jugador |
 | `dice_conds` / `dice_match` | `[]` / `all` | ¿A qué juego hoy? – Condiciones propias / Un juego encaja si cumple: `all` = todas las condiciones, `any` = al menos una condición |
 | `dice_never` / `dice_last` | `[]` / `[]` | ¿A qué juego hoy? – Nunca sugeridos (AppIDs) / No repetir las últimas … sugerencias (AppIDs) |
 | `awake_on` | sí | Reposo del PC – Mantener el PC activo mientras algo esté en marcha (5.1.7) |
@@ -316,6 +327,25 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `rank_place_rows` | 5 | Cuántos próximos puestos mostrar (5.3.0) |
 | `rank_place_step` | 0 | Pasos entre los puestos. 1 = cada puesto. 0 = automático: números redondos adecuados a tu puesto. (5.3.0) |
 | `rank_place_since` | `day` | Comparar mi puesto con: `day` = el día anterior, `week` = hace una semana, `month` = hace un mes, `start` = la primera consulta (5.3.0) |
+| `party_on` | sí | Celebrar cuando el tiempo de juego total alcance una meta (5.4.4) |
+| `party_goals` | `20000` | Metas para celebrar. Sepáralas con ; y ponles nombre si quieres: 20k; Mitad = 50000 (5.4.4) |
+| `party_source` | `own` | Celebrar: `own` = solo estas metas / `countdown` = las metas de la cuenta atrás / `both` = ambas (5.4.4) |
+| `party_view` | `all` | El total que cuenta: `all` = Todo / `paid` = Solo juegos de pago / `known` = Cuenta para Steam (5.4.4) |
+| `party_late_days` | 7 | Recuperar una fiesta hasta … días después. Para metas alcanzadas antes de que la app pudiera celebrarlas. 0 = nunca. (5.4.4) |
+| `party_show` | `note` | En el PC: `note` = un pequeño aviso con un botón / `open` = la imagen al momento, si la ventana está delante / `off` = nada, solo una línea en las estadísticas (5.4.4) |
+| `party_animate` | sí | Dejar caer un poco de confeti (5.4.4) |
+| `party_wait_play` | sí | Esperar mientras juego (5.4.4) |
+| `party_quiet` | sí | Esperar durante las horas de silencio (5.4.4) |
+| `party_quiet_from` | 22 | Silencio desde (hora) (5.4.4) |
+| `party_quiet_to` | 8 | Silencio hasta (hora) (5.4.4) |
+| `party_phone` | sí | Avisar también a la app del móvil (5.4.4) |
+| `party_humor` | sí | Una frase irónica debajo del número (5.4.4) |
+| `party_pic_form` | `wide` | Formato: `wide` = ancho (1920 × 1080) / `square` = cuadrado (1080 × 1080) / `story` = vertical (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Colores: `auto` = como la ventana / `dark` = oscuro / `light` = claro (5.4.4) |
+| `party_pic_name` | – | Nombre en la imagen. Déjalo vacío para una imagen sin nombre. (5.4.4) |
+| `party_pic_date` | sí | Fecha en la imagen (5.4.4) |
+| `party_pic_days` | sí | Días sin parar en la imagen (5.4.4) |
+| `party_pic_games` | sí | Número de juegos en la imagen (5.4.4) |
 
 ## Logros
 | Clave | Defecto | Significado |
@@ -407,6 +437,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | cromos |
 | `cards_order` | fewest_drops | Orden: `fewest_drops` primero los de menos cromos pendientes, `most_drops` primero los de más cromos pendientes, `least_played` primero los menos jugados, `most_played` primero los más jugados, `name` por nombre, `appid` por AppID, `random` aleatorio (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Calentamiento: ejecutar primero juntos los juegos con menos de estas horas (0 = desactivado) / Juegos a la vez durante el calentamiento (4.0.4) |
+| `cards_mode` | `sweep` | Cromos – Cómo: `sweep` = De una pasada (recomendado) / `all` = Todos a la vez / `own` = Mis propios valores (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Cromos – Horas que un juego necesita antes (5.4.2) |
+| `cards_quick_minutes` | 5 | Cromos – Buscar cromos nuevos cada (minutos) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Cromos – Horas sin cromo hasta que pasen los demás (5.4.2) |
+| `cards_hold_others` | sí | Cromos – Pausar Tiempo de juego y Logros mientras tanto (5.4.2) |
+| `cards_tell` | `card` | Cromos – Aviso al móvil: `card` = con cada cromo / `game` = con cada juego terminado / `end` = solo al terminar todo / `off` = nunca (5.4.2) |
 | `market_sell_enabled` | off | Permitir vender (siempre con vista previa y pregunta) (4.0.4) |
 | `market_strategy` | lowest | Regla de precio: `lowest` igual que la oferta más barata, `undercut` justo por debajo de la oferta más barata, `median` mediana de las ventas recientes, `higher` el mayor entre oferta y mediana (4.0.4) |
 | `market_undercut` | 1 | Rebajar en (céntimos) (4.0.4) |

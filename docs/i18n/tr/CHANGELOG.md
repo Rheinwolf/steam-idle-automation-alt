@@ -15,6 +15,30 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Bu bir tahmindir ve öyle de yazılır:** program tüketimi ölçemez. Tipik değerlerle başlar (60 W, kWh başına 0,373 €) ve siz kendi değerlerinizi girene kadar bunu belirtir. Bir değeri değiştirirseniz geçmiş yeniden hesaplanır.
 - **PC zaten açıksa:** o zaman yalnızca idle'ın birkaç ek wattı sayılır, her zaman ya da seçtiğiniz saat ve günlerde. Gece tarifesi için ikinci bir fiyat girilebilir ve 30 para birimi vardır.
 
+## [5.4.5] – 2026-12-27
+
+### Yeni – Bir oyunun oynama süresi sıralaması için yetişme hesaplayıcısı
+- **Kimi ne zaman geçersin:** diğer oyuncuların saatlerini yaz, istersen birkaçını birden. Uygulama ne kadar süreceğini ve hangi gün öne geçeceğini gösterir: diğeri durursa, böyle devam ederse ve 7/24 çalıştırırsa. Kendi saatlerin zaten yazılı.
+- **Yazmak yerine bağlantı:** herkese açık bir Steam profilinin bağlantısını yapıştır, PC saatleri ve son iki haftanın temposunu doğrudan Steam'den alır. Elle yazılan saatlerde uygulama, bir gün sonra yeniden yazdığında tempoyu hesaplar.
+- **“Asla” da der:** bir oyun günde en fazla 24 saat sayar, bu yüzden durmadan çalıştırana yetişilemez. Hedef oynama süren oyunu daha önce durduracaksa uygulama seni uyarır.
+- **Nerede:** oynama süresi listesinde bir oyuna sağ tıkla → “Sıralamada yakala …” ya da istatistik sayfasındaki “Yakalama hesaplayıcısı” düğmesi. Telefon sonucu oyunun sayfasında gösterir. Uygulama steamladder.com'daki tek tek oyun sıralamalarını okumaz; bir bağlantı onları açar.
+
+## [5.4.4] – 2026-12-27
+
+### Yeni – Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda
+- **20.000 saat yalnızca bir kez olur:** toplam oyun süren bir hedefe ulaşınca PC ve telefon uygulaması haber verir. Her hedef, yeniden başlatmadan sonra bile tam bir kez kutlanır. Hedefi bu güncellemeden en fazla 7 gün önce geçtiysen kutlama sonradan yapılır.
+- **Rahatsız etmez:** “Resmi göster” düğmesi olan küçük bir bildirim, o kadar. Sen oynarken bekler, geceleri de sabaha kadar bekler.
+- **Paylaşılacak bir resim:** saatlerin, aralıksız gün sayısı, tarih ve oyun sayısı; geniş, kare veya dikey. PC'de kaydeder ya da kopyalarsın, telefonda paylaşırsın. O zamana kadar cihazında kalır. Ulaşılan tüm hedefler *Ulaşılan hedefler* altında durur.
+- **Kendi hedeflerin:** 20.000 saat yalnızca başlangıç. *Ayarlar → Sıralama avcısı → Hedef kutlaması* altında istediğin kadar hedef girebilir, onlara ad verebilir ya da geri sayımın etaplarını kutlayabilirsin. Konfeti, sessiz saatler, renkler ve resmin içeriği de ayarlanabilir.
+
+## [5.4.2] – 2026-12-27
+
+### Yeni – Kalan tüm kartlar tek seferde, kart gelince de bildirim
+- **Biri bitince diğeri:** oynama süresi listesinin yanındaki “Koleksiyon kartları” düğmesi, hâlâ kartı olan tüm oyunları sırayla bitirir. 3 saatin altındaki oyunlar önce birlikte ısınır, sonra her biri son kartına kadar tek başına çalışır, kapatılır ve sıradaki başlar. Aynı anda birkaç oyun çalışınca Steam neredeyse hiç kart vermez.
+- **Kartın geldiğini görürsün:** her oyun kaç kartın kaldığını ve sıradakinin yaklaşık ne zaman geleceğini gösterir. Bir liste gelenleri adı ve saatiyle saklar, telefonuna da bildirim gelir: her kartta, biten her oyunda, yalnızca en sonda ya da hiç. Telefon uygulamasında bunun için bir sayfa var, oradan başlatıp durdurabilirsin.
+- **Oynama süresi ve başarımlar bu sırada bekler**, sonra kendiliğinden devam eder; yani o sürede saat toplamazlar. Bunu istemiyorsan “Bu sırada Oynama süresi ve Başarımları duraklat” seçeneğini kapat; kartlar o zaman daha yavaş gelir.
+- **Kendi sayıların kalır:** oyun sayısını ya da ısınmayı önceden değiştirdiysen “Kendi değerlerim” seçilidir. Diğer herkes aynı anda dört oyun yerine “Tek seferde (önerilen)” alır.
+
 ## [5.4.1] – 2026-12-27
 
 ### Yeni – Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin

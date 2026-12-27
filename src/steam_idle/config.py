@@ -29,7 +29,7 @@ STORAGE_LOCAL = "local"
 STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
-DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json", "market_watch.json")
+DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json", "market_watch.json", "card_drops.json")
 # v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
@@ -551,6 +551,26 @@ class Settings:
     rank_place_rows: int = 5
     rank_place_since: str = "day"
     ladder_key: str = ""                   # own Steam Ladder key
+    # v5.4.4 a party when the total reaches a goal (milestones.DEFAULTS explains every key)
+    party_on: bool = True
+    party_goals: str = "20000"
+    party_source: str = "own"
+    party_view: str = "all"
+    party_late_days: int = 7
+    party_show: str = "note"
+    party_animate: bool = True
+    party_wait_play: bool = True
+    party_quiet: bool = True
+    party_quiet_from: int = 22
+    party_quiet_to: int = 8
+    party_phone: bool = True
+    party_humor: bool = True
+    party_pic_form: str = "wide"
+    party_pic_look: str = "auto"
+    party_pic_name: str = ""
+    party_pic_date: bool = True
+    party_pic_days: bool = True
+    party_pic_games: bool = True
     # v4.1.2 Steam Families (family.DEFAULTS explains every key)
     family_enabled: bool = True
     include_family: bool = True
@@ -799,6 +819,17 @@ class Settings:
     dice_never: list = field(default_factory=list)      # AppIDs that never come up
     dice_last: list = field(default_factory=list)       # what came up, latest first
     dice_animate: bool = True
+    # v5.4.5: the catch-up calculator for the ranking of one game (chase.py explains the values)
+    chase_pace: str = "nonstop"           # my own hours a day: nonstop | weeks (the last two) | own
+    chase_pace_hours: int = 12            # ... typed in, 1-24
+    chase_lead: int = 1                   # so many hours ahead counts as passed, 0-10000
+    chase_still: bool = True              # columns: the other one stops, goes on as before, runs around the clock
+    chase_same: bool = True
+    chase_nonstop: bool = True
+    chase_sort: str = "hours"             # hours | soon (who is passed first)
+    chase_refresh_hours: int = 12         # read public profiles again after so long, 0-720 (0 = only with the button)
+    chase_game: int = 0                   # the game looked at last
+    chase_rivals: dict = field(default_factory=dict)    # AppID -> players with their readings
     # v5.0.4: self-destruct mode, the whole library at once (self_destruct.py). That it runs is never saved.
     boom_timer_seconds: int = 120         # wait before "Start" can be clicked, never less than 120
     boom_kinds: list = field(default_factory=lambda: list(_BOOM_KINDS))
@@ -1040,6 +1071,14 @@ class Settings:
     cards_order: str = "fewest_drops"
     cards_warmup_hours: float = 0.0        # 0 = no warm-up
     cards_warmup_parallel: int = 20
+    # v5.4.2 all open cards in one sweep (card_farming.MODES): sweep = warm up together, then one game at a time;
+    # all = as many as Steam allows at once; own = the three options above
+    cards_mode: str = "sweep"
+    cards_sweep_hours: float = 3.0         # so many hours a game needs before the sweep plays it alone
+    cards_quick_minutes: int = 5           # look at the page of the running game alone, 0 = only at all badges
+    cards_skip_hours: float = 6.0          # no card for so long: the other games go first, 0 = never
+    cards_hold_others: bool = True         # playtime and achievements wait while the cards need Steam for themselves
+    cards_tell: str = "card"               # message for every card | finished game | end | off
     # v4.0.4 inventory & market (market.DEFAULTS explains every key); nothing is sold while this is off
     market_sell_enabled: bool = False
     market_strategy: str = "lowest"
@@ -1236,7 +1275,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1244,7 +1283,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1255,7 +1294,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1264,7 +1303,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -1639,6 +1678,12 @@ class Settings:
     row_numbers: bool = True                # v4.1.9: place in the list left of the game (both Python windows)
     qt_font_scale: int = 100                # text size in percent (80–150)
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
+    qt_list_same: bool = True               # v5.4.3: the lists have one height in every mode
+    qt_list_where: str = "modes"            # which ones: modes = Playtime, Achievements, Free Packages · all = every page
+    qt_list_rows: int = 0                   # rows they show at most (0 = as many as fit, up to 200)
+    qt_zoom_snap: bool = True               # whole rows only, and every zoom step shows exactly some more or fewer
+    qt_zoom_rows: int = 1                   # how many rows one zoom step is (1–5)
+    qt_list_seen: dict = field(default_factory=dict)    # found out by the window: what each page needs around its list
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
     # v4.7.3: updates in plain sight
     qt_title_update: bool = True            # box "Check for updates" / "Update to vX" in the title bar
@@ -1909,6 +1954,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_warmup_hours = max(0.0, min(market.to_number(settings.cards_warmup_hours, 0.0),
                                                card_farming.WARMUP_MAX_HOURS))
     settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
+    if "cards_mode" not in data and (settings.cards_parallel != Settings.cards_parallel or settings.cards_warmup_hours > 0):
+        settings.cards_mode = card_farming.OWN      # before v5.4.2 these options were all there was
+    settings.cards_mode = card_farming.normalize_mode(settings.cards_mode)
+    settings.cards_sweep_hours = max(0.0, min(market.to_number(settings.cards_sweep_hours, card_farming.SWEEP_HOURS),
+                                              card_farming.WARMUP_MAX_HOURS))
+    settings.cards_quick_minutes = max(0, min(market.to_number(settings.cards_quick_minutes, 5), card_farming.QUICK_MAX))
+    settings.cards_skip_hours = max(0.0, min(market.to_number(settings.cards_skip_hours, 6.0), card_farming.SKIP_MAX_HOURS))
+    settings.cards_hold_others = settings.cards_hold_others is not False
+    if settings.cards_tell not in card_farming.TELL:
+        settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
     from . import card_swap, inventory
@@ -1968,8 +2023,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, list_start, playlists, rank_hunter, self_destruct, stop_all
-    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, chase, dlc_sets, family, free_dlc, game_dice, licence, list_start, milestones, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*chase.options_from(settings).items(), *game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *milestones.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

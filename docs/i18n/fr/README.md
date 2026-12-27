@@ -478,6 +478,10 @@ steam-idle serve playtime
 | 5.3.9 | Chasseur de classement : places et heures dans une seule liste, cartes de chiffres en haut | ✅ |
 | 5.4.0 | Mode autodestruction : les jeux installés pour de vrai, et aucun téléphone ne peut le lancer | ✅ |
 | 5.4.1 | Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste | ✅ |
+| 5.4.2 | Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive | ✅ |
+| 5.4.3 | Des listes de même taille dans chaque mode, et seulement des lignes entières | ✅ |
+| 5.4.4 | Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone | ✅ |
+| 5.4.5 | Calculateur de rattrapage pour le classement du temps de jeu d'un jeu | ✅ |
 | 5.4.6 | Ce que l'idle coûte en électricité | ✅ |
 
 ## Communauté

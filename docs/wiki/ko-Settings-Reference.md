@@ -71,6 +71,11 @@
 | `rgb_skip` | [] | 참여하는 기기: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
+| `qt_list_same` | `true` | 모든 모드에서 목록 높이 동일(권장) (5.4.3) |
+| `qt_list_where` | `modes` | 높이를 맞출 목록: `modes` = 플레이 시간, 도전 과제, 무료 패키지 / `all` = 큰 목록이 있는 모든 페이지 (5.4.3) |
+| `qt_list_rows` | `0` | 최대 표시 행 수(0 = 들어가는 만큼), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | 확대/축소 단계를 온전한 행에 맞춤(권장) (5.4.3) |
+| `qt_zoom_rows` | `1` | 확대/축소 단계당 증감 행 수(1 권장), 1–5 (5.4.3) |
 | `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | 켜짐 | 연간 결산: 도전 과제만 달성하는 실행도 포함 (Python, 4.4.1) |
 | `review_names` | 켜짐 | 연간 결산: 게임 이름 표시 (저장한 그림에도) (Python, 4.4.1) |
@@ -138,6 +143,12 @@
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 오늘 뭐 하지? – ‘제대로 안 해 본 게임’ 기준: … 시간까지 [0–100] / ‘잊힌 게임’ 기준: … 일 동안 안 함 [1–3650] / 최근 제안 … 개는 반복하지 않기 [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | 켜짐 / 켜짐 / 켜짐 | 오늘 뭐 하지? – 실제 플레이만 계산: 이 앱이 쌓은 시간 빼기 / 무료 게임도 포함 / Steam 가족의 게임도 포함 |
 | `dice_other` / `dice_unknown` / `dice_animate` | 꺼짐 / 꺼짐 / 켜짐 | 오늘 뭐 하지? – 데모, 도구, 사운드트랙도 포함 / 정보가 없는 게임도 포함 / 주사위 굴러가는 효과 |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | 따라잡기 계산기 – 나의 하루 시간 (5.4.5): `nonstop` = 24시간 내내, `weeks` = 최근 2주와 같이, `own` = 직접 입력 [1–24] |
+| `chase_lead` | 1 | 따라잡기 계산기 – 몇 시간 앞서야 앞지른 것으로 볼지 |
+| `chase_still` / `chase_same` / `chase_nonstop` | 켜짐 / 켜짐 / 켜짐 | 따라잡기 계산기 – 표시할 경우: 상대가 멈추면 / 상대가 지금처럼 하면 / 상대가 24시간 내내 하면 |
+| `chase_sort` | `hours` | 따라잡기 계산기 – 정렬: `hours` = 시간이 많은 순, `soon` = 빨리 앞지르는 순 |
+| `chase_refresh_hours` | 12 | 따라잡기 계산기 – 공개 프로필을 … 시간 뒤 다시 읽기 (0 = 버튼으로만) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | 따라잡기 계산기 – 게임 찾기 (AppID) / 플레이어 |
 | `dice_conds` / `dice_match` | `[]` / `all` | 오늘 뭐 하지? – 직접 정한 조건 / 게임이 맞는 기준:: `all` = 모든 조건 충족, `any` = 조건 하나 이상 충족 |
 | `dice_never` / `dice_last` | `[]` / `[]` | 오늘 뭐 하지? – 제안하지 않을 게임 (AppIDs) / 최근 제안 … 개는 반복하지 않기 (AppIDs) |
 | `awake_on` | 켜짐 | PC 절전 – 실행 중에는 PC를 깨어 있게 하기 (5.1.7) |
@@ -316,6 +327,25 @@
 | `rank_place_rows` | 5 | 표시할 다음 순위 수 (5.3.0) |
 | `rank_place_step` | 0 | 순위 간격. 1 = 모든 순위. 0 = 자동: 내 순위에 맞는 딱 떨어지는 숫자. (5.3.0) |
 | `rank_place_since` | `day` | 내 순위 비교 대상: `day` = 전날, `week` = 일주일 전, `month` = 한 달 전, `start` = 맨 처음 확인한 때 (5.3.0) |
+| `party_on` | 켜짐 | 총 플레이 시간이 목표에 도달하면 축하하기 (5.4.4) |
+| `party_goals` | `20000` | 축하할 목표. ;로 구분하고, 원하면 이름을 붙이세요: 20k; 절반 = 50000 (5.4.4) |
+| `party_source` | `own` | 축하 대상: `own` = 이 목표만 / `countdown` = 카운트다운의 목표 / `both` = 둘 다 (5.4.4) |
+| `party_view` | `all` | 기준이 되는 총 시간: `all` = 전체 / `paid` = 유료 게임만 / `known` = Steam이 세는 수 (5.4.4) |
+| `party_late_days` | 7 | 최대 …일 뒤까지 늦게라도 축하하기. 앱이 축하하기 전에 이미 달성한 목표를 위한 설정입니다. 0 = 안 함. (5.4.4) |
+| `party_show` | `note` | PC에서: `note` = 버튼이 있는 작은 알림 / `open` = 창이 앞에 있으면 바로 이미지 / `off` = 알림 없이 통계에 한 줄만 (5.4.4) |
+| `party_animate` | 켜짐 | 색종이를 조금 뿌리기 (5.4.4) |
+| `party_wait_play` | 켜짐 | 내가 플레이하는 동안 기다리기 (5.4.4) |
+| `party_quiet` | 켜짐 | 조용한 시간에는 기다리기 (5.4.4) |
+| `party_quiet_from` | 22 | 조용한 시간 시작(시) (5.4.4) |
+| `party_quiet_to` | 8 | 조용한 시간 끝(시) (5.4.4) |
+| `party_phone` | 켜짐 | 휴대폰 앱에도 알리기 (5.4.4) |
+| `party_humor` | 켜짐 | 숫자 아래에 건조한 농담 한마디 (5.4.4) |
+| `party_pic_form` | `wide` | 형식: `wide` = 가로 (1920 × 1080) / `square` = 정사각형 (1080 × 1080) / `story` = 세로 (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | 색상: `auto` = 창과 같게 / `dark` = 어둡게 / `light` = 밝게 (5.4.4) |
+| `party_pic_name` | – | 이미지에 넣을 이름. 비워 두면 이름 없는 이미지가 됩니다. (5.4.4) |
+| `party_pic_date` | 켜짐 | 이미지에 날짜 넣기 (5.4.4) |
+| `party_pic_days` | 켜짐 | 이미지에 쉬지 않은 일수 넣기 (5.4.4) |
+| `party_pic_games` | 켜짐 | 이미지에 게임 수 넣기 (5.4.4) |
 
 ## 도전 과제
 | 키 | 기본값 | 의미 |
@@ -407,6 +437,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 트레이딩 카드 |
 | `cards_order` | fewest_drops | 순서: `fewest_drops` 남은 드롭이 적은 순, `most_drops` 남은 드롭이 많은 순, `least_played` 적게 플레이한 순, `most_played` 많이 플레이한 순, `name` 이름순, `appid` AppID순, `random` 무작위 (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 예열: 이 시간보다 적게 한 게임을 먼저 함께 실행 (0 = 끔) / 예열 중 동시에 실행할 게임 수 (4.0.4) |
+| `cards_mode` | `sweep` | 트레이딩 카드 – 방식: `sweep` = 한 번에 끝내기 (권장) / `all` = 모두 동시에 / `own` = 직접 설정 (5.4.2) |
+| `cards_sweep_hours` | 3.0 | 트레이딩 카드 – 먼저 필요한 플레이 시간 (5.4.2) |
+| `cards_quick_minutes` | 5 | 트레이딩 카드 – 새 카드 확인 간격(분) (5.4.2) |
+| `cards_skip_hours` | 6.0 | 트레이딩 카드 – 카드가 없으면 다른 게임을 먼저 할 시간 (5.4.2) |
+| `cards_hold_others` | 켜짐 | 트레이딩 카드 – 그동안 플레이 시간과 도전 과제 일시정지 (5.4.2) |
+| `cards_tell` | `card` | 트레이딩 카드 – 휴대폰 알림: `card` = 카드마다 / `game` = 게임이 끝날 때마다 / `end` = 모두 끝났을 때만 / `off` = 안 함 (5.4.2) |
 | `market_sell_enabled` | off | 판매 허용 (항상 미리보기와 확인) (4.0.4) |
 | `market_strategy` | lowest | 가격 규칙: `lowest` 최저 제안과 같게, `undercut` 최저 제안보다 조금 낮게, `median` 최근 판매의 중앙값, `higher` 제안과 중앙값 중 높은 쪽 (4.0.4) |
 | `market_undercut` | 1 | 낮출 금액 (1/100 단위) (4.0.4) |

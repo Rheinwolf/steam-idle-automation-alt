@@ -71,6 +71,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
+| `qt_list_same` | `true` | Listeler her modda aynı yükseklikte (önerilir) (5.4.3) |
+| `qt_list_where` | `modes` | Hangi listeler aynı yüksekliği paylaşsın: `modes` = Oynama süresi, başarımlar, ücretsiz paketler / `all` = Büyük listesi olan tüm sayfalar (5.4.3) |
+| `qt_list_rows` | `0` | En fazla gösterilen satır (0 = sığdığı kadar), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Yakınlaştırma adımları tam satırlara oturur (önerilir) (5.4.3) |
+| `qt_zoom_rows` | `1` | Yakınlaştırma adımı başına satır farkı (1 önerilir), 1–5 (5.4.3) |
 | `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | açık | Yılın özeti: Yalnızca başarım açan çalışmaları say (Python, 4.4.1) |
 | `review_names` | açık | Yılın özeti: Oyun adlarını göster (kaydedilen resimlerde de) (Python, 4.4.1) |
@@ -138,6 +143,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Bugün ne oynasam? – “Hiç oynanmamış” sınırı: … saat [0–100] / “Unutulmuş”: … gün oynanmayınca [1–3650] / Son … öneriyi tekrarlama [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | açık / açık / açık | Bugün ne oynasam? – Yalnızca gerçek oynamayı say: bu uygulamanın biriktirdiği süreyi düş / Ücretsiz oyunlar da / Steam ailesindeki oyunlar da |
 | `dice_other` / `dice_unknown` / `dice_animate` | kapalı / kapalı / açık | Bugün ne oynasam? – Demolar, araçlar ve müzikler de / Bilgisi eksik oyunlar da / Zarı yuvarla |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Yakalama hesaplayıcısı – Günlük saatlerim (5.4.5): `nonstop` = gece gündüz, `weeks` = son iki haftadaki gibi, `own` = kendi sayım [1–24] |
+| `chase_lead` | 1 | Yakalama hesaplayıcısı – Geçilmiş sayılmak için gereken fark (saat) |
+| `chase_still` / `chase_same` / `chase_nonstop` | açık / açık / açık | Yakalama hesaplayıcısı – Bu durumları göster: Durursa / Böyle devam ederse / 7/24 çalıştırırsa |
+| `chase_sort` | `hours` | Yakalama hesaplayıcısı – Sıra: `hours` = önce en çok saat, `soon` = önce en erken geçilecek |
+| `chase_refresh_hours` | 12 | Yakalama hesaplayıcısı – Herkese açık profilleri … saat sonra yeniden oku (0 = yalnızca düğmeyle) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Yakalama hesaplayıcısı – Oyun ara (AppID) / Oyuncu |
 | `dice_conds` / `dice_match` | `[]` / `all` | Bugün ne oynasam? – Kendi koşullarım / Bir oyun şunları karşılarsa uyar:: `all` = tüm koşullar, `any` = en az bir koşul |
 | `dice_never` / `dice_last` | `[]` / `[]` | Bugün ne oynasam? – Asla önerilmeyenler (AppIDs) / Son … öneriyi tekrarlama (AppIDs) |
 | `awake_on` | açık | Bilgisayar uykusu – Bir şey çalışırken bilgisayarı uyanık tut (5.1.7) |
@@ -316,6 +327,25 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_place_rows` | 5 | Kaç sıradaki yer gösterilsin (5.3.0) |
 | `rank_place_step` | 0 | Yerler arasındaki adım. 1 = her bir sıra. 0 = otomatik: sırana uyan yuvarlak sayılar. (5.3.0) |
 | `rank_place_since` | `day` | Sıramı şununla karşılaştır: `day` = bir önceki gün, `week` = bir hafta önce, `month` = bir ay önce, `start` = ilk bakış (5.3.0) |
+| `party_on` | açık | Toplam oynama süresi bir hedefe ulaşınca kutla (5.4.4) |
+| `party_goals` | `20000` | Kutlanacak hedefler. Hedefleri ; ile ayır, istersen ad ver: 20k; Yarı yol = 50000 (5.4.4) |
+| `party_source` | `own` | Kutlanacaklar: `own` = yalnızca bu hedefler / `countdown` = geri sayımın hedefleri / `both` = ikisi de (5.4.4) |
+| `party_view` | `all` | Sayılan toplam: `all` = Tümü / `paid` = Yalnızca ücretli oyunlar / `known` = Steam'in saydığı (5.4.4) |
+| `party_late_days` | 7 | Kutlamayı en fazla … gün sonra telafi et. Uygulama kutlayamadan önce ulaşılan hedefler için. 0 = hiçbir zaman. (5.4.4) |
+| `party_show` | `note` | Bilgisayarda: `note` = düğmeli küçük bir bildirim / `open` = pencere öndeyse hemen resim / `off` = hiçbir şey, yalnızca istatistiklerde bir satır (5.4.4) |
+| `party_animate` | açık | Biraz konfeti yağdır (5.4.4) |
+| `party_wait_play` | açık | Ben oynarken bekle (5.4.4) |
+| `party_quiet` | açık | Sessiz saatlerde bekle (5.4.4) |
+| `party_quiet_from` | 22 | Sessizlik başlangıcı (saat) (5.4.4) |
+| `party_quiet_to` | 8 | Sessizlik bitişi (saat) (5.4.4) |
+| `party_phone` | açık | Telefon uygulamasına da haber ver (5.4.4) |
+| `party_humor` | açık | Sayının altında esprili bir cümle (5.4.4) |
+| `party_pic_form` | `wide` | Biçim: `wide` = geniş (1920 × 1080) / `square` = kare (1080 × 1080) / `story` = dikey (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Renkler: `auto` = pencere gibi / `dark` = koyu / `light` = açık (5.4.4) |
+| `party_pic_name` | – | Resimdeki ad. Adsız bir resim için boş bırak. (5.4.4) |
+| `party_pic_date` | açık | Resimde tarih (5.4.4) |
+| `party_pic_days` | açık | Resimde aralıksız gün sayısı (5.4.4) |
+| `party_pic_games` | açık | Resimde oyun sayısı (5.4.4) |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |
@@ -407,6 +437,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | koleksiyon kartları |
 | `cards_order` | fewest_drops | Sıra: `fewest_drops` önce en az kart kalanlar, `most_drops` önce en çok kart kalanlar, `least_played` önce en az oynananlar, `most_played` önce en çok oynananlar, `name` ada göre, `appid` AppID'ye göre, `random` rastgele (4.0.4) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Isınma: önce bu saatin altındaki oyunları birlikte çalıştır (0 = kapalı) / Isınmada aynı anda çalışan oyun (4.0.4) |
+| `cards_mode` | `sweep` | Koleksiyon kartları – Nasıl: `sweep` = Tek seferde (önerilen) / `all` = Hepsi aynı anda / `own` = Kendi değerlerim (5.4.2) |
+| `cards_sweep_hours` | 3.0 | Koleksiyon kartları – Bir oyunun önce ihtiyaç duyduğu saat (5.4.2) |
+| `cards_quick_minutes` | 5 | Koleksiyon kartları – Yeni kartlara bakma aralığı (dakika) (5.4.2) |
+| `cards_skip_hours` | 6.0 | Koleksiyon kartları – Kartsız kaç saat sonra diğerleri öne geçer (5.4.2) |
+| `cards_hold_others` | açık | Koleksiyon kartları – Bu sırada Oynama süresi ve Başarımları duraklat (5.4.2) |
+| `cards_tell` | `card` | Koleksiyon kartları – Telefona bildirim: `card` = her kartta / `game` = biten her oyunda / `end` = yalnızca hepsi bitince / `off` = asla (5.4.2) |
 | `market_sell_enabled` | off | Satışa izin ver (her zaman önizleme ve soruyla) (4.0.4) |
 | `market_strategy` | lowest | Fiyat kuralı: `lowest` en ucuz teklifle aynı, `undercut` en ucuz teklifin hemen altı, `median` son satışların medyanı, `higher` teklif ve medyanın yüksek olanı (4.0.4) |
 | `market_undercut` | 1 | Şu kadar altına in (kuruş) (4.0.4) |

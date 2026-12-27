@@ -905,6 +905,56 @@ boom_crash_pc	Ostatnim razem komputer nie przeżył.
 boom_crash_app	Ostatnim razem program nie przeżył.
 boom_crash_facts	Start %1$s, wytrzymał %2$s, do %3$s z %4$s gier, wolna pamięć na końcu: %5$s, ostatnia uruchomiona gra: %6$s.
 boom_seen	Rozumiem
+cards_open	Karty kolekcjonerskie
+cards_start	Zacznij farmić
+cards_stop	Przestań farmić
+cards_title	Zbierz wszystkie pozostałe karty
+cards_loading	Odczyt twojej strony odznak …
+cards_stopping	Farmienie kart się zatrzymuje …
+cards_hint	Przechodzi przez wszystkie gry, z których mogą jeszcze wypaść karty, zamyka każdą po ostatniej karcie i uruchamia następną. Gdy działa kilka gier naraz, Steam prawie nie daje kart, dlatego idą po kolei.
+cards_hold_note	Czas gry i Osiągnięcia są wstrzymane na czas zbierania kart, a potem same ruszają dalej.
+cards_state_warm	rozgrzewa się, jeszcze %1$s
+cards_state_next	następna karta za około %1$s
+cards_state_soon	następna karta lada chwila
+cards_state_wait	czeka
+cards_sum	Gry: %1$s · karty do zdobycia: %2$s
+cards_sum_time	wszystko gotowe za około %1$s
+cards_sum_now	zdobyte w tym przebiegu: %1$s
+cards_sum_paused	wstrzymane
+cards_came	Zdobyte karty
+cards_came_none	Nie ma jeszcze żadnej karty.
+cards_none	Brak kart do zdobycia.
+cards_paused	Wstrzymane na czas zbierania kart
+cards_login	Komputer nie jest jeszcze zalogowany do Steam w sieci. Zrobisz to w Darmowych pakietach.
+cards_col_drops	Pozostałe karty
+pty_title	%1$s osiągnięte!
+pty_joke_0	Pracował komputer. Chwała należy się tobie.
+pty_joke_1	Nikt nie zapytał rachunku za prąd, co o tym sądzi.
+pty_joke_2	Gdzieś karta graficzna właśnie prosi o dzień wolny.
+pty_line	%1$s osiągnięte %2$s
+pty_line_old	%1$s osiągnięte
+pty_show	Pokaż obraz
+pty_window	Osiągnięte cele
+pty_hint	Każdy cel jest świętowany tylko raz. Obraz zostaje na tym urządzeniu, dopóki go nie zapiszesz lub nie udostępnisz.
+pty_share	Udostępnij obraz
+pty_none	Nie osiągnięto jeszcze żadnego celu. Pierwsze świętowanie dopiero nadejdzie.
+pty_pic_total	Łączny czas gry na Steam
+pty_pic_days	%1$s bez przerwy
+pty_pic_games	Zagrane gry: %1$s
+pty_form_wide	szeroki
+pty_form_square	kwadratowy
+pty_form_story	pionowy
+pty_day	1 dzień
+pty_days	%1$s dni
+d_chase	Kalkulator pościgu
+d_chase_pace	Moje godziny dziennie
+d_chase_still	Jeśli przestanie
+d_chase_same	Jeśli gra jak dotąd
+d_chase_nonstop	Jeśli gra całą dobę
+d_chase_passed	już wyprzedzony
+d_chase_keeps	nigdy, różnica zostaje
+d_chase_grows	nigdy, różnica rośnie
+d_chase_unknown	tempo nieznane
 d_cost	Koszty prądu
 d_cost_today	Dzisiaj
 d_cost_week	Ostatnie 7 dni
