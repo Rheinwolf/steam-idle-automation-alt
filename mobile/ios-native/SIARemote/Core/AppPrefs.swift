@@ -96,6 +96,8 @@ struct AppPrefs: Codable, Equatable {
 
     /// The last outage of each PC whose report was seen on this phone (v4.8.9).
     var netSeen: [String: Int] = [:]
+    /// The newest reached goal that was looked at on this phone, for each PC (v5.4.4).
+    var partySeen: [String: Int] = [:]
     /// The last outage of each PC that was marked as read here (v5.2.3).
     var netRead: [String: Int] = [:]
     /// Ask Cloudflare which address the internet sees; tell the PC which addresses this phone has.
@@ -188,7 +190,7 @@ struct AppPrefs: Codable, Equatable {
         pingId = v(.pingId, d.pingId); if pingId.range(of: "^[a-z0-9]{4,16}$", options: .regularExpression) == nil { pingId = "" }
         liveActivity = v(.liveActivity, d.liveActivity); livePlaytime = v(.livePlaytime, d.livePlaytime)
         liveAchievements = v(.liveAchievements, d.liveAchievements); liveFree = v(.liveFree, d.liveFree)
-        netSeen = v(.netSeen, d.netSeen); netRead = v(.netRead, d.netRead); netIpAsk = v(.netIpAsk, d.netIpAsk); netIpShare = v(.netIpShare, d.netIpShare)
+        netSeen = v(.netSeen, d.netSeen); partySeen = v(.partySeen, d.partySeen); netRead = v(.netRead, d.netRead); netIpAsk = v(.netIpAsk, d.netIpAsk); netIpShare = v(.netIpShare, d.netIpShare)
         liveButton = v(.liveButton, d.liveButton); liveClock = v(.liveClock, d.liveClock)
         notifyGameFinished = v(.notifyGameFinished, d.notifyGameFinished); notifyModuleFinished = v(.notifyModuleFinished, d.notifyModuleFinished)
         notifyStopped = v(.notifyStopped, d.notifyStopped); notifyStandby = v(.notifyStandby, d.notifyStandby)
@@ -213,6 +215,7 @@ struct AppPrefs: Codable, Equatable {
         let old = self
         self = AppPrefs()
         (start, overview, hidden, lastOpen, pingId) = (old.start, old.overview, old.hidden, old.lastOpen, old.pingId)
+        partySeen = old.partySeen
         (netSeen, netRead, nameFrom, nameOwn, nameSettings) = (old.netSeen, old.netRead, old.nameFrom, old.nameOwn, old.nameSettings)
         (chatSyncWhat, chatSyncMore) = (old.chatSyncWhat, old.chatSyncMore)
         for (name, text) in old.shared { _ = take(name, text) }

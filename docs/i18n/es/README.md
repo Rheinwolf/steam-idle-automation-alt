@@ -479,8 +479,13 @@ steam-idle serve playtime
 | 5.4.0 | Modo autodestrucción: los juegos instalados de verdad, y ningún móvil puede iniciarlo | ✅ |
 | 5.4.1 | Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista | ✅ |
 | 5.4.2 | Todos los cromos pendientes de una tirada, con un aviso cuando llega uno | ✅ |
+| 5.4.3 | Listas del mismo tamaño en todos los modos, y solo filas completas | ✅ |
+| 5.4.4 | Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil | ✅ |
+| 5.4.5 | Calculadora para alcanzar a otros en la clasificación de horas de un juego | ✅ |
+| 5.4.6 | Lo que cuesta el idle en electricidad | ✅ |
 | 5.4.7 | Android: un widget para la pantalla de inicio | ✅ |
 | 5.4.8 | Dile a tu PC qué hacer: comandos de voz en la app del móvil | ✅ |
+| 5.4.9 | Compara tu tiempo de juego con el de tus amigos de Steam | ✅ |
 | 5.5.0 | iPhone: el widget alcanza a Android | ✅ |
 | 5.5.1 | Las apps de Android y iPhone al mismo nivel | ✅ |
 | 5.5.2 | Ajustes del móvil reordenados, iguales en todas partes desde el principio | ✅ |

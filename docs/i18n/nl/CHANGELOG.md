@@ -32,6 +32,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Hij vraagt de pc zelf:** elke 30 minuten of zoals je kiest, ook via je Cloudflare-postvak. In de energiebesparingsmodus pauzeert hij. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan.
 - **Een lege widget zegt waarom:** een tik leidt naar een nieuwe pagina in de app met de reden, uitleg en een voorbeeld. Het iPhone-bestand noemt nu het gedeelde vak van app en widgets, zodat AltStore en SideStore het kunnen aanmaken. Met Sideloadly en een gratis Apple ID blijft de widget waarschijnlijk leeg.
 
+## [5.4.9] – 2026-12-27
+
+### Nieuw – Je speeltijd vergelijken met die van je Steam-vrienden
+- Jouw speeltijd naast die van je Steam-vrienden: alle uren, de laatste twee weken en elk gezamenlijk spel. De app ziet alleen wat Steam aan iedereen toont; gesloten profielen staan als privé in de lijst. Wat ze leest, blijft op deze pc.
+- **Drie weergaven:** “Vrienden” sorteert iedereen op uren, met jouw plaats en wie er vlak voor en achter je staat. “Eén vriend” zet je naast één persoon, spel voor spel. “Spel voor spel” toont jouw plaats onder alle vrienden die hetzelfde spel hebben.
+- **Voor iedereen dezelfde regel:** je eigen uren worden op dezelfde manier opgevraagd als die van je vrienden, dus niemand krijgt een voorsprong. Zolang er spellen draaien, groeien je uren in de lijst mee.
+- **Waar je het vindt:** de knop “Vergelijken met vrienden” op de pagina *Statistieken*. De app vraagt de vrienden één voor één op, hooguit eens per dag, tenzij je het eerder wilt. Losse personen en losse spellen kun je weglaten.
+
 ## [5.4.8] – 2026-12-27
 
 ### Nieuw – Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app
@@ -47,6 +55,29 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Elke widget met eigen instellingen:** welke pc, speeltijd, prestaties, gratis pakketten of alles in één oogopslag, licht of donker, doorzichtigheid, tekstgrootte, aantal en volgorde van de spellen en nog veel meer. Voeg hem toe in de app-instellingen of door een vrije plek op het startscherm ingedrukt te houden; vanaf Android 12 houd je de widget ingedrukt om hem te wijzigen.
 - **Spaart de batterij, ook onderweg:** hij vraagt elke 30 minuten (instelbaar, of alleen bij aantikken), pauzeert bij een bijna lege batterij en werkt ook via je Cloudflare-postvak. Zolang de app of ‘Meteen melden’ aan staat, luistert hij gewoon mee. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan. In de demo toont hij alleen de verzonnen pc.
 - **Android: ‘Spelafbeeldingen tonen’ kan uit:** dan laden app noch widget afbeeldingen van Steam. Het privacybeleid beloofde deze schakelaar al, maar tot nu toe had alleen de iPhone-app hem.
+
+## [5.4.6] – 2026-12-27
+
+### Nieuw – Wat idlen aan stroom kost
+- **Een gewoon bedrag in plaats van een gevoel:** de statistiekpagina op de pc en de pagina voor speeltijd op de telefoon tonen wat idlen vandaag, in 7 dagen, deze maand, dit jaar en in totaal kost. Al vastgelegde uren tellen mee. Veel games tegelijk blijven één pc, dus zijn stroom telt maar één keer.
+- **Een schatting, en dat staat er ook:** het programma kan het verbruik niet meten. Het begint met typische waarden (60 W, 0,373 € per kWh) en zegt dat erbij tot je je eigen invult. Verander je een waarde, dan wordt het verleden opnieuw berekend.
+- **Als de pc toch al aan staat:** dan tellen alleen de paar extra watts van het idlen, altijd of op de uren en dagen die je kiest. Een tweede prijs voor nachtstroom kan ook, en er zijn 30 valuta's.
+
+## [5.4.5] – 2026-12-27
+
+### Nieuw – Inhaalcalculator voor de speeltijdranglijst van een game
+- **Wanneer haal je wie in:** vul de uren van andere spelers in, gerust meerdere tegelijk. De app toont hoelang het duurt en op welke dag je voor ligt: als de ander stopt, als hij zo doorgaat en als hij 24/7 draait. Je eigen uren staan er al.
+- **Een link in plaats van typen:** plak de link naar een openbaar Steam-profiel, dan haalt de pc de uren en het tempo van de laatste twee weken rechtstreeks bij Steam op. Bij getypte uren berekent de app het tempo zodra je ze een dag later nog eens invult.
+- **Hij zegt ook “nooit”:** een game telt hoogstens 24 uur per dag, dus wie dag en nacht draait, is niet in te halen. De app waarschuwt ook als je doelspeeltijd de game eerder zou stoppen.
+- **Waar je hem vindt:** klik met rechts op een game in de speeltijdlijst → “Inhalen op de ranglijst …”, of de knop “Inhaalcalculator” op de statistiekpagina. De telefoon toont het resultaat op de pagina van de game. De app leest de ranglijsten per game op steamladder.com niet uit; een link opent ze.
+
+## [5.4.4] – 2026-12-27
+
+### Nieuw – Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon
+- **20.000 uur bereik je maar één keer:** als je totale speeltijd een doel bereikt, melden de pc en de telefoon-app het. Elk doel wordt precies één keer gevierd, ook na een herstart. Was het tot 7 dagen voor deze update al bereikt, dan wordt het feestje ingehaald.
+- **Het stoort niet:** een kleine melding met de knop “Afbeelding tonen”, meer niet. Ze wacht zolang je zelf speelt, en 's nachts tot de ochtend.
+- **Een afbeelding om te delen:** je uren, de dagen achter elkaar, de datum en het aantal games, breed, vierkant of staand. Op de pc bewaar of kopieer je haar, op de telefoon deel je haar. Tot dan blijft ze op je apparaat. Alle bereikte doelen staan onder *Bereikte doelen*.
+- **Jouw doelen:** 20.000 uur is pas het begin. Onder *Instellingen → Ranglijstjager → Feestje bij een doel* vul je er zoveel in als je wilt, ook met naam, of vier je de etappes van het aftellen. Confetti, stille uren, kleuren en de inhoud van de afbeelding zijn ook instelbaar.
 
 ## [5.4.2] – 2026-12-27
 
@@ -286,6 +317,7 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 ### Opgelost – Messenger in de demo van de iPhone-app
 - **De demo chat weer:** de ingebouwde demo van de iPhone-app toonde een lege messenger als de app zijn sleutel niet in de sleutelhanger kon bewaren. De verzonnen mensen hebben geen sleutel nodig, dus de demo werkt nu zonder.
 - **Zegt wat er mis is:** geeft de sleutelhanger de sleutel van je eigen chats niet vrij, dan zegt de messenger dat. Tot nu toe beweerde hij dat er niemand was. Je chats blijven onaangeroerd.
+
 
 ## [4.9.8] – 2026-12-25
 

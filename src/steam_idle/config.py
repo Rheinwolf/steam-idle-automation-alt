@@ -34,7 +34,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "friend_hours.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -551,6 +551,26 @@ class Settings:
     rank_place_rows: int = 5
     rank_place_since: str = "day"
     ladder_key: str = ""                   # own Steam Ladder key
+    # v5.4.4 a party when the total reaches a goal (milestones.DEFAULTS explains every key)
+    party_on: bool = True
+    party_goals: str = "20000"
+    party_source: str = "own"
+    party_view: str = "all"
+    party_late_days: int = 7
+    party_show: str = "note"
+    party_animate: bool = True
+    party_wait_play: bool = True
+    party_quiet: bool = True
+    party_quiet_from: int = 22
+    party_quiet_to: int = 8
+    party_phone: bool = True
+    party_humor: bool = True
+    party_pic_form: str = "wide"
+    party_pic_look: str = "auto"
+    party_pic_name: str = ""
+    party_pic_date: bool = True
+    party_pic_days: bool = True
+    party_pic_games: bool = True
     # v4.1.2 Steam Families (family.DEFAULTS explains every key)
     family_enabled: bool = True
     include_family: bool = True
@@ -799,6 +819,17 @@ class Settings:
     dice_never: list = field(default_factory=list)      # AppIDs that never come up
     dice_last: list = field(default_factory=list)       # what came up, latest first
     dice_animate: bool = True
+    # v5.4.5: the catch-up calculator for the ranking of one game (chase.py explains the values)
+    chase_pace: str = "nonstop"           # my own hours a day: nonstop | weeks (the last two) | own
+    chase_pace_hours: int = 12            # ... typed in, 1-24
+    chase_lead: int = 1                   # so many hours ahead counts as passed, 0-10000
+    chase_still: bool = True              # columns: the other one stops, goes on as before, runs around the clock
+    chase_same: bool = True
+    chase_nonstop: bool = True
+    chase_sort: str = "hours"             # hours | soon (who is passed first)
+    chase_refresh_hours: int = 12         # read public profiles again after so long, 0-720 (0 = only with the button)
+    chase_game: int = 0                   # the game looked at last
+    chase_rivals: dict = field(default_factory=dict)    # AppID -> players with their readings
     # v5.0.4: self-destruct mode, the whole library at once (self_destruct.py). That it runs is never saved.
     boom_timer_seconds: int = 120         # wait before "Start" can be clicked, never less than 120
     boom_kinds: list = field(default_factory=lambda: list(_BOOM_KINDS))
@@ -1141,6 +1172,19 @@ class Settings:
     swap_only: bool = False
     swap_people: list[dict] = field(default_factory=list)
     swap_hidden: list[str] = field(default_factory=list)
+    # v5.4.9 playtime compared with friends (see friend_hours.py)
+    fc_by: str = "total"                   # places by: total | recent (last two weeks)
+    fc_view: str = "friends"               # opens with: friends | together | games
+    fc_open: bool = True                   # opening the page reads what is too old
+    fc_free: bool = True                   # free games that were played count too
+    fc_private: bool = True                # also list friends whose hours Steam does not show
+    fc_played: bool = False                # only games both have played
+    fc_min_hours: int = 0                  # games from so many hours, 0-10000
+    fc_skip_games: str = ""                # AppIDs that never count
+    fc_most: int = 0                       # friends read in one go, 0-2000, 0 = all
+    fc_pause: int = 1                      # seconds between two friends, 0-60
+    fc_hours: int = 24                     # their hours count this long, 1-720
+    fc_hidden: list[str] = field(default_factory=list)     # SteamIDs that are never asked
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -1245,7 +1289,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1253,7 +1297,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1264,7 +1308,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1273,7 +1317,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -1355,6 +1399,22 @@ class Settings:
     after_repeat: bool = False             # stays set after it has happened once
     after_desktop: bool = True
     after_phone: bool = True
+    # v5.4.6 what idling costs in electricity, always an estimate (see power_cost.py)
+    cost_on: bool = True
+    cost_watts: float = 60.0               # the PC while nothing but idling runs, 1-3000
+    cost_price: float = 0.373              # per kWh, in the currency below
+    cost_currency: str = "EUR"
+    cost_anyway: str = "never"             # would the PC be on anyway? never | hours | always
+    cost_from: int = 8                     # 0-23
+    cost_to: int = 23                      # 0-23
+    cost_days: list[int] = field(default_factory=lambda: [0, 1, 2, 3, 4, 5, 6])     # 0 = Monday
+    cost_extra_watts: float = 5.0          # what idling adds while the PC is on anyway
+    cost_parts: list[str] = field(default_factory=lambda: ["playtime", "achievements"])
+    cost_main: str = "month"               # the large number: today | week | month | year | all
+    cost_night: bool = False               # a second price ...
+    cost_night_price: float = 0.3
+    cost_night_from: int = 22              # ... between these hours, 0-23
+    cost_night_to: int = 6
     # v4.3.9 good-morning report: what happened since yesterday (see morning_report.py)
     morning_enabled: bool = True
     morning_hour: int = 8                  # 0-23
@@ -1632,6 +1692,12 @@ class Settings:
     row_numbers: bool = True                # v4.1.9: place in the list left of the game (both Python windows)
     qt_font_scale: int = 100                # text size in percent (80–150)
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
+    qt_list_same: bool = True               # v5.4.3: the lists have one height in every mode
+    qt_list_where: str = "modes"            # which ones: modes = Playtime, Achievements, Free Packages · all = every page
+    qt_list_rows: int = 0                   # rows they show at most (0 = as many as fit, up to 200)
+    qt_zoom_snap: bool = True               # whole rows only, and every zoom step shows exactly some more or fewer
+    qt_zoom_rows: int = 1                   # how many rows one zoom step is (1–5)
+    qt_list_seen: dict = field(default_factory=dict)    # found out by the window: what each page needs around its list
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
     # v4.7.3: updates in plain sight
     qt_title_update: bool = True            # box "Check for updates" / "Update to vX" in the title bar
@@ -1914,8 +1980,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
-    from . import card_swap, inventory
-    for key, value in (inventory.options_from(settings) | card_swap.options_from(settings)).items():
+    from . import card_swap, friend_hours, inventory
+    for key, value in (inventory.options_from(settings) | card_swap.options_from(settings) | friend_hours.options_from(settings)).items():
         setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
@@ -1930,9 +1996,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import giveaways, net_watch, pc_power, release_calendar, tripwire
+    from . import giveaways, net_watch, pc_power, power_cost, release_calendar, tripwire
     for key, value in {**giveaways.options_from(settings), **release_calendar.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
-                       **pc_power.options_from(settings)}.items():
+                       **pc_power.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync
     for key, value in rgb_sync.options_from(settings).items():
@@ -1971,8 +2037,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, list_start, playlists, rank_hunter, self_destruct, stop_all
-    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, chase, dlc_sets, family, free_dlc, game_dice, licence, list_start, milestones, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*chase.options_from(settings).items(), *game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *milestones.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

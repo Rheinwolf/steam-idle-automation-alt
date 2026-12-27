@@ -789,49 +789,6 @@ d_ladder_key	Steam Ladder 不接受該金鑰。
 d_ladder_unknown	Steam Ladder 不認識這個個人檔案。請在 steamladder.com 上開啟一次。
 d_ladder_throttled	Steam Ladder 要求休息一下。應用程式稍後會再試。
 d_ladder_network	目前無法連線到 Steam Ladder。
-wg_title	主畫面小工具
-wg_hint	不必開啟應用程式，就能在主畫面看到電腦正在做什麼。也可以長按主畫面的空白處，點選「小工具」，再尋找 SIA Remote。
-wg_add	新增小工具
-wg_one	小工具 %1$d
-wg_pc	電腦
-wg_all	一覽全部
-wg_main	主要電腦
-wg_button	開始與停止按鈕
-wg_button_ach	小工具只能停止成就。開始要在應用程式裡進行，因為那裡會先詢問。
-wg_clear	透明度
-wg_size	文字大小
-wg_games	最多顯示的遊戲數
-wg_order	遊戲順序
-wg_order_soon	快完成的在前
-wg_order_far	進度最少的在前
-wg_order_pc	與電腦相同
-wg_value	每個遊戲旁的數字
-wg_value_share	百分比
-wg_value_hours	時數與目標
-wg_value_left	剩餘時數
-wg_fill	封面隨進度填滿顏色
-wg_name	電腦名稱
-wg_time	資料的時間
-wg_refresh	重新整理按鈕
-wg_now	立即重新整理
-wg_tap	點按後開啟
-wg_tap_page	對應的頁面
-wg_tap_home	起始頁面
-wg_every	取得新資料
-wg_every_hint	為了省電，Android 有時會稍微延後。開啟即時通知後，通知也會讓小工具保持最新。
-wg_never	僅在點按時
-wg_spare	電量低時暫停
-wg_off	無法連線到電腦
-wg_as_of	截至 %1$s
-wg_loading	載入中…
-wi_closed	無法存取 App 的資料。點一下查看原因。
-wi_like_app	與 App 相同
-wi_spare	低耗電模式時暫停
-wi_how	按住主畫面的空白處，點一下「編輯」，再點「加入小工具」，然後尋找 SIA Remote。之後按住小工具並選擇「編輯小工具」：每個小工具都有自己的設定。
-wi_buttons	按鈕不必打開 App 就能使用。小工具只能停止成就；啟動仍在 App 中進行，因為那裡會先詢問。
-wi_every_hint	小工具會自己詢問你的電腦，每 30 分鐘一次，也可自行選擇。確切時刻由 iOS 決定。App 開啟時會把數字傳給它。
-wi_ready	就緒
-wi_unsure	可能空白
 boom_name	自毀模式
 boom_warning	警告！此模式會同時啟動您的整個收藏庫！！（您共有 %1$s 個應用程式）
 boom_warning_real	警告！此模式會真正啟動所有已安裝的遊戲，而且是同時啟動！！（您共有 %1$s 款遊戲）
@@ -877,6 +834,90 @@ cards_none	沒有剩餘卡片。
 cards_paused	收集卡片期間已暫停
 cards_login	電腦尚未在網頁端登入 Steam。可在免費套件中登入。
 cards_col_drops	剩餘卡牌
+pty_title	已達成 %1$s！
+pty_joke_0	做事的是電腦，榮耀歸你。
+pty_joke_1	沒有人問過電費單的感受。
+pty_joke_2	某處有一張顯示卡正在申請休假。
+pty_line	%2$s 達成 %1$s
+pty_line_old	已達成 %1$s
+pty_show	查看圖片
+pty_window	已達成的目標
+pty_hint	每個目標只慶祝一次。在你儲存或分享之前，圖片只留在這台裝置上。
+pty_share	分享圖片
+pty_none	還沒有達成任何目標，第一次慶祝還在後面。
+pty_pic_total	Steam 總遊戲時間
+pty_pic_days	不間斷的 %1$s
+pty_pic_games	玩過 %1$s 款遊戲
+pty_form_wide	寬幅
+pty_form_square	方形
+pty_form_story	直幅
+pty_day	1 天
+pty_days	%1$s 天
+d_chase	追趕計算器
+d_chase_pace	我每天的時數
+d_chase_still	如果對方停下
+d_chase_same	如果對方照舊
+d_chase_nonstop	如果對方全天執行
+d_chase_passed	已經超過
+d_chase_keeps	永遠不能，差距不變
+d_chase_grows	永遠不能，差距擴大
+d_chase_unknown	速度未知
+d_cost	電費
+d_cost_today	今天
+d_cost_week	最近 7 天
+d_cost_month	本月
+d_cost_year	今年
+d_cost_all	全部記錄
+d_cost_estimate	按 %1$s W、每度 %2$s 估算。
+d_cost_typical	這些是典型值，不是您的數值。請在設定中填寫您自己的數值。
+d_cost_since	自 %1$s 起記錄。
+d_cost_none	尚無執行時間記錄。
+d_cost_around	若日夜執行，30 天約為 %1$s。
+d_cost_thousand	1,000 遊戲小時約花費 %1$s。
+d_cost_extra	電腦本來就開著的時間只計 %1$s W。
+wg_title	主畫面小工具
+wg_hint	不必開啟應用程式，就能在主畫面看到電腦正在做什麼。也可以長按主畫面的空白處，點選「小工具」，再尋找 SIA Remote。
+wg_add	新增小工具
+wg_one	小工具 %1$d
+wg_pc	電腦
+wg_all	一覽全部
+wg_main	主要電腦
+wg_button	開始與停止按鈕
+wg_button_ach	小工具只能停止成就。開始要在應用程式裡進行，因為那裡會先詢問。
+wg_clear	透明度
+wg_size	文字大小
+wg_games	最多顯示的遊戲數
+wg_order	遊戲順序
+wg_order_soon	快完成的在前
+wg_order_far	進度最少的在前
+wg_order_pc	與電腦相同
+wg_value	每個遊戲旁的數字
+wg_value_share	百分比
+wg_value_hours	時數與目標
+wg_value_left	剩餘時數
+wg_fill	封面隨進度填滿顏色
+wg_name	電腦名稱
+wg_time	資料的時間
+wg_refresh	重新整理按鈕
+wg_now	立即重新整理
+wg_tap	點按後開啟
+wg_tap_page	對應的頁面
+wg_tap_home	起始頁面
+wg_every	取得新資料
+wg_every_hint	為了省電，Android 有時會稍微延後。開啟即時通知後，通知也會讓小工具保持最新。
+wg_never	僅在點按時
+wg_spare	電量低時暫停
+wg_off	無法連線到電腦
+wg_as_of	截至 %1$s
+wg_loading	載入中…
+wi_closed	無法存取 App 的資料。點一下查看原因。
+wi_like_app	與 App 相同
+wi_spare	低耗電模式時暫停
+wi_how	按住主畫面的空白處，點一下「編輯」，再點「加入小工具」，然後尋找 SIA Remote。之後按住小工具並選擇「編輯小工具」：每個小工具都有自己的設定。
+wi_buttons	按鈕不必打開 App 就能使用。小工具只能停止成就；啟動仍在 App 中進行，因為那裡會先詢問。
+wi_every_hint	小工具會自己詢問你的電腦，每 30 分鐘一次，也可自行選擇。確切時刻由 iOS 決定。App 開啟時會把數字傳給它。
+wi_ready	就緒
+wi_unsure	可能空白
 ch_title	訊息
 ch_hint	在電腦和手機之間互傳訊息，可單獨聊也可群聊。沒人需要它，但它就在這裡。
 ch_empty	還沒有可以聊天的對象。請配對一支手機，並在上面開啟一次訊息功能。

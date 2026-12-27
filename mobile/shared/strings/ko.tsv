@@ -789,49 +789,6 @@ d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다.
 d_ladder_unknown	Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
 d_ladder_throttled	Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.
 d_ladder_network	지금은 Steam Ladder에 연결할 수 없습니다.
-wg_title	홈 화면 위젯
-wg_hint	앱을 열지 않고도 PC가 지금 무엇을 하는지 홈 화면에 보여 줍니다. 홈 화면의 빈 곳을 길게 누르고 위젯에서 SIA Remote를 찾아도 됩니다.
-wg_add	위젯 추가
-wg_one	위젯 %1$d
-wg_pc	PC
-wg_all	한눈에 모두 보기
-wg_main	기본 PC
-wg_button	시작 및 중지 버튼
-wg_button_ach	위젯에서는 도전 과제를 중지만 할 수 있습니다. 시작은 먼저 확인을 묻는 앱에서 합니다.
-wg_clear	투명도
-wg_size	글자 크기
-wg_games	최대 게임 수
-wg_order	게임 순서
-wg_order_soon	거의 끝난 것부터
-wg_order_far	진행이 적은 것부터
-wg_order_pc	PC와 같게
-wg_value	게임 옆의 숫자
-wg_value_share	퍼센트
-wg_value_hours	시간과 목표
-wg_value_left	남은 시간 수
-wg_fill	진행에 따라 커버가 채워짐
-wg_name	PC 이름
-wg_time	숫자의 시각
-wg_refresh	새로고침 버튼
-wg_now	지금 새로고침
-wg_tap	누르면 열기
-wg_tap_page	해당 페이지
-wg_tap_home	시작 페이지
-wg_every	새 숫자 가져오기
-wg_every_hint	배터리를 아끼려고 Android가 시점을 조금 옮길 때가 있습니다. 즉시 알림이 켜져 있으면 알림도 위젯을 최신으로 유지합니다.
-wg_never	누를 때만
-wg_spare	배터리가 부족하면 멈춤
-wg_off	PC에 연결할 수 없음
-wg_as_of	%1$s 기준
-wg_loading	불러오는 중…
-wi_closed	앱 데이터에 접근할 수 없습니다. 탭하면 이유가 나옵니다.
-wi_like_app	앱과 같게
-wi_spare	저전력 모드에서 일시 정지
-wi_how	홈 화면의 빈 곳을 길게 누르고 편집, 위젯 추가를 차례로 탭한 뒤 SIA Remote를 찾으세요. 나중에 위젯을 길게 눌러 ‘위젯 편집’을 선택하면 위젯마다 따로 설정할 수 있습니다.
-wi_buttons	버튼은 앱을 열지 않아도 작동합니다. 위젯은 도전 과제를 중지만 할 수 있습니다. 시작은 먼저 확인을 받는 앱에서 합니다.
-wi_every_hint	위젯이 직접 PC에 물어봅니다. 30분마다 또는 원하는 간격으로 묻고, 정확한 시점은 iOS가 정합니다. 앱이 열려 있으면 앱이 숫자를 전달합니다.
-wi_ready	준비됨
-wi_unsure	비어 있을 수 있음
 boom_name	자폭 모드
 boom_warning	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개)
 boom_warning_real	경고! 이 모드는 설치된 모든 게임을 진짜로, 한꺼번에 실행합니다!! (현재 게임 %1$s개)
@@ -877,6 +834,90 @@ cards_none	남은 카드가 없습니다.
 cards_paused	카드를 모으는 동안 일시정지
 cards_login	PC가 아직 Steam 웹에 로그인하지 않았습니다. 무료 패키지에서 로그인할 수 있습니다.
 cards_col_drops	남은 드롭
+pty_title	%1$s 달성!
+pty_joke_0	일은 PC가 했고, 영광은 당신의 것입니다.
+pty_joke_1	전기 요금 고지서의 의견은 아무도 묻지 않았습니다.
+pty_joke_2	어딘가에서 그래픽 카드가 휴가를 신청하고 있습니다.
+pty_line	%2$s에 %1$s 달성
+pty_line_old	%1$s 달성
+pty_show	이미지 보기
+pty_window	달성한 목표
+pty_hint	모든 목표는 한 번만 축하합니다. 이미지는 저장하거나 공유할 때까지 이 기기에만 있습니다.
+pty_share	이미지 공유
+pty_none	아직 달성한 목표가 없습니다. 첫 축하는 아직 남아 있습니다.
+pty_pic_total	Steam 총 플레이 시간
+pty_pic_days	쉬지 않고 %1$s
+pty_pic_games	플레이한 게임 %1$s개
+pty_form_wide	가로
+pty_form_square	정사각형
+pty_form_story	세로
+pty_day	1일
+pty_days	%1$s일
+d_chase	따라잡기 계산기
+d_chase_pace	나의 하루 시간
+d_chase_still	상대가 멈추면
+d_chase_same	상대가 지금처럼 하면
+d_chase_nonstop	상대가 24시간 내내 하면
+d_chase_passed	이미 앞지름
+d_chase_keeps	불가능, 차이가 그대로
+d_chase_grows	불가능, 차이가 커짐
+d_chase_unknown	속도 알 수 없음
+d_cost	전기 요금
+d_cost_today	오늘
+d_cost_week	최근 7일
+d_cost_month	이번 달
+d_cost_year	올해
+d_cost_all	기록 전체
+d_cost_estimate	%1$sW, kWh당 %2$s 기준 추정치입니다.
+d_cost_typical	일반적인 값이며 내 값이 아닙니다. 설정에서 직접 입력하세요.
+d_cost_since	%1$s부터 기록.
+d_cost_none	아직 기록된 실행 시간이 없습니다.
+d_cost_around	밤낮으로 돌리면 30일에 약 %1$s입니다.
+d_cost_thousand	게임 1,000시간에 약 %1$s입니다.
+d_cost_extra	PC가 어차피 켜져 있는 동안은 %1$sW만 계산합니다.
+wg_title	홈 화면 위젯
+wg_hint	앱을 열지 않고도 PC가 지금 무엇을 하는지 홈 화면에 보여 줍니다. 홈 화면의 빈 곳을 길게 누르고 위젯에서 SIA Remote를 찾아도 됩니다.
+wg_add	위젯 추가
+wg_one	위젯 %1$d
+wg_pc	PC
+wg_all	한눈에 모두 보기
+wg_main	기본 PC
+wg_button	시작 및 중지 버튼
+wg_button_ach	위젯에서는 도전 과제를 중지만 할 수 있습니다. 시작은 먼저 확인을 묻는 앱에서 합니다.
+wg_clear	투명도
+wg_size	글자 크기
+wg_games	최대 게임 수
+wg_order	게임 순서
+wg_order_soon	거의 끝난 것부터
+wg_order_far	진행이 적은 것부터
+wg_order_pc	PC와 같게
+wg_value	게임 옆의 숫자
+wg_value_share	퍼센트
+wg_value_hours	시간과 목표
+wg_value_left	남은 시간 수
+wg_fill	진행에 따라 커버가 채워짐
+wg_name	PC 이름
+wg_time	숫자의 시각
+wg_refresh	새로고침 버튼
+wg_now	지금 새로고침
+wg_tap	누르면 열기
+wg_tap_page	해당 페이지
+wg_tap_home	시작 페이지
+wg_every	새 숫자 가져오기
+wg_every_hint	배터리를 아끼려고 Android가 시점을 조금 옮길 때가 있습니다. 즉시 알림이 켜져 있으면 알림도 위젯을 최신으로 유지합니다.
+wg_never	누를 때만
+wg_spare	배터리가 부족하면 멈춤
+wg_off	PC에 연결할 수 없음
+wg_as_of	%1$s 기준
+wg_loading	불러오는 중…
+wi_closed	앱 데이터에 접근할 수 없습니다. 탭하면 이유가 나옵니다.
+wi_like_app	앱과 같게
+wi_spare	저전력 모드에서 일시 정지
+wi_how	홈 화면의 빈 곳을 길게 누르고 편집, 위젯 추가를 차례로 탭한 뒤 SIA Remote를 찾으세요. 나중에 위젯을 길게 눌러 ‘위젯 편집’을 선택하면 위젯마다 따로 설정할 수 있습니다.
+wi_buttons	버튼은 앱을 열지 않아도 작동합니다. 위젯은 도전 과제를 중지만 할 수 있습니다. 시작은 먼저 확인을 받는 앱에서 합니다.
+wi_every_hint	위젯이 직접 PC에 물어봅니다. 30분마다 또는 원하는 간격으로 묻고, 정확한 시점은 iOS가 정합니다. 앱이 열려 있으면 앱이 숫자를 전달합니다.
+wi_ready	준비됨
+wi_unsure	비어 있을 수 있음
 ch_title	메신저
 ch_hint	PC와 휴대폰 사이에서 일대일이나 그룹으로 주고받습니다. 아무도 필요 없지만 그래도 있습니다.
 ch_empty	아직 상대가 없습니다. 휴대폰을 페어링하고 거기서 메신저를 한 번 여세요.

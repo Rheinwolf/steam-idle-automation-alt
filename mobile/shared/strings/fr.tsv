@@ -789,49 +789,6 @@ d_ladder_key	Steam Ladder refuse la clé.
 d_ladder_unknown	Steam Ladder ne connaît pas ce profil. Ouvrez-le une fois sur steamladder.com.
 d_ladder_throttled	Steam Ladder demande une pause. L'application réessaiera plus tard.
 d_ladder_network	Steam Ladder est injoignable pour le moment.
-wg_title	Widget de l’écran d’accueil
-wg_hint	Montre sur l’écran d’accueil ce que fait votre PC, sans ouvrir l’app. Vous pouvez aussi y maintenir le doigt sur un endroit libre, toucher Widgets et chercher SIA Remote.
-wg_add	Ajouter un widget
-wg_one	Widget %1$d
-wg_pc	PC
-wg_all	Tout en un coup d’œil
-wg_main	PC principal
-wg_button	Bouton pour démarrer et arrêter
-wg_button_ach	Le widget peut seulement arrêter les succès. Ils se lancent dans l’app, car elle demande d’abord confirmation.
-wg_clear	Transparence
-wg_size	Taille du texte
-wg_games	Nombre maximal de jeux
-wg_order	Ordre des jeux
-wg_order_soon	Presque terminés d’abord
-wg_order_far	Moins avancés d’abord
-wg_order_pc	Comme sur le PC
-wg_value	Nombre à côté de chaque jeu
-wg_value_share	Pourcentage
-wg_value_hours	Heures et objectif
-wg_value_left	Heures restantes
-wg_fill	Les jaquettes se remplissent avec la progression
-wg_name	Nom du PC
-wg_time	Heure des chiffres
-wg_refresh	Bouton pour actualiser
-wg_now	Actualiser maintenant
-wg_tap	Un appui ouvre
-wg_tap_page	La page correspondante
-wg_tap_home	La page d’accueil
-wg_every	Récupérer les nouveaux chiffres
-wg_every_hint	Android décale parfois un peu ce moment pour économiser la batterie. Si les notifications immédiates sont activées, elles tiennent aussi le widget à jour.
-wg_never	Seulement en appuyant
-wg_spare	Pause quand la batterie est faible
-wg_off	PC injoignable
-wg_as_of	État : %1$s
-wg_loading	Chargement …
-wi_closed	Pas d'accès aux données de l'app. Touchez pour savoir pourquoi.
-wi_like_app	Comme l'app
-wi_spare	Pause en mode économie d'énergie
-wi_how	Maintenez un endroit libre de l'écran d'accueil, touchez Modifier, puis Ajouter un widget, et cherchez SIA Remote. Ensuite, maintenez le widget et choisissez « Modifier le widget » : chacun a ses propres réglages.
-wi_buttons	Les boutons fonctionnent sans ouvrir l'app. Le widget peut seulement arrêter les succès ; ils se lancent dans l'app, car elle demande d'abord confirmation.
-wi_every_hint	Le widget interroge lui-même votre PC, toutes les 30 minutes ou selon votre choix. iOS décide du moment exact. Quand l'app est ouverte, elle transmet ses chiffres.
-wi_ready	Prêt
-wi_unsure	Peut rester vide
 boom_name	Mode autodestruction
 boom_warning	ATTENTION ! Ce mode lance TOUTE VOTRE BIBLIOTHÈQUE EN MÊME TEMPS !! (Chez vous : %1$s applications)
 boom_warning_real	ATTENTION ! Ce mode lance POUR DE VRAI TOUS LES JEUX INSTALLÉS, TOUS EN MÊME TEMPS !! (Chez vous : %1$s jeux)
@@ -877,6 +834,90 @@ cards_none	Aucune carte à récupérer.
 cards_paused	En pause pendant la collecte des cartes
 cards_login	Le PC n'est pas encore connecté à Steam sur le web. Faites-le sous Packs gratuits.
 cards_col_drops	Cartes restantes
+pty_title	%1$s atteintes !
+pty_joke_0	Le PC a fait le travail. La gloire est pour vous.
+pty_joke_1	Personne n'a demandé son avis à la facture d'électricité.
+pty_joke_2	Quelque part, une carte graphique demande un jour de congé.
+pty_line	%1$s atteintes le %2$s
+pty_line_old	%1$s atteintes
+pty_show	Voir l'image
+pty_window	Objectifs atteints
+pty_hint	Chaque objectif est fêté une seule fois. L'image reste sur cet appareil jusqu'à ce que vous l'enregistriez ou la partagiez.
+pty_share	Partager l'image
+pty_none	Aucun objectif atteint pour l'instant. La première fête est encore à venir.
+pty_pic_total	Temps de jeu total sur Steam
+pty_pic_days	%1$s sans interruption
+pty_pic_games	%1$s jeux joués
+pty_form_wide	large
+pty_form_square	carré
+pty_form_story	vertical
+pty_day	1 jour
+pty_days	%1$s jours
+d_chase	Calculateur de rattrapage
+d_chase_pace	Mes heures par jour
+d_chase_still	S'il s'arrête
+d_chase_same	S'il continue ainsi
+d_chase_nonstop	S'il tourne 24 h/24
+d_chase_passed	déjà dépassé
+d_chase_keeps	jamais, l'écart reste
+d_chase_grows	jamais, l'écart grandit
+d_chase_unknown	rythme inconnu
+d_cost	Coût de l'électricité
+d_cost_today	Aujourd'hui
+d_cost_week	7 derniers jours
+d_cost_month	Ce mois-ci
+d_cost_year	Cette année
+d_cost_all	Tout ce qui est enregistré
+d_cost_estimate	Estimé avec %1$s W et %2$s par kWh.
+d_cost_typical	Ce sont des valeurs typiques, pas les vôtres. Saisissez les vôtres dans les réglages.
+d_cost_since	Enregistré depuis le %1$s.
+d_cost_none	Aucune durée enregistrée pour l'instant.
+d_cost_around	Jour et nuit, cela ferait environ %1$s en 30 jours.
+d_cost_thousand	1 000 heures de jeu coûtent environ %1$s.
+d_cost_extra	Tant que le PC serait allumé de toute façon, seuls %1$s W comptent.
+wg_title	Widget de l’écran d’accueil
+wg_hint	Montre sur l’écran d’accueil ce que fait votre PC, sans ouvrir l’app. Vous pouvez aussi y maintenir le doigt sur un endroit libre, toucher Widgets et chercher SIA Remote.
+wg_add	Ajouter un widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Tout en un coup d’œil
+wg_main	PC principal
+wg_button	Bouton pour démarrer et arrêter
+wg_button_ach	Le widget peut seulement arrêter les succès. Ils se lancent dans l’app, car elle demande d’abord confirmation.
+wg_clear	Transparence
+wg_size	Taille du texte
+wg_games	Nombre maximal de jeux
+wg_order	Ordre des jeux
+wg_order_soon	Presque terminés d’abord
+wg_order_far	Moins avancés d’abord
+wg_order_pc	Comme sur le PC
+wg_value	Nombre à côté de chaque jeu
+wg_value_share	Pourcentage
+wg_value_hours	Heures et objectif
+wg_value_left	Heures restantes
+wg_fill	Les jaquettes se remplissent avec la progression
+wg_name	Nom du PC
+wg_time	Heure des chiffres
+wg_refresh	Bouton pour actualiser
+wg_now	Actualiser maintenant
+wg_tap	Un appui ouvre
+wg_tap_page	La page correspondante
+wg_tap_home	La page d’accueil
+wg_every	Récupérer les nouveaux chiffres
+wg_every_hint	Android décale parfois un peu ce moment pour économiser la batterie. Si les notifications immédiates sont activées, elles tiennent aussi le widget à jour.
+wg_never	Seulement en appuyant
+wg_spare	Pause quand la batterie est faible
+wg_off	PC injoignable
+wg_as_of	État : %1$s
+wg_loading	Chargement …
+wi_closed	Pas d'accès aux données de l'app. Touchez pour savoir pourquoi.
+wi_like_app	Comme l'app
+wi_spare	Pause en mode économie d'énergie
+wi_how	Maintenez un endroit libre de l'écran d'accueil, touchez Modifier, puis Ajouter un widget, et cherchez SIA Remote. Ensuite, maintenez le widget et choisissez « Modifier le widget » : chacun a ses propres réglages.
+wi_buttons	Les boutons fonctionnent sans ouvrir l'app. Le widget peut seulement arrêter les succès ; ils se lancent dans l'app, car elle demande d'abord confirmation.
+wi_every_hint	Le widget interroge lui-même votre PC, toutes les 30 minutes ou selon votre choix. iOS décide du moment exact. Quand l'app est ouverte, elle transmet ses chiffres.
+wi_ready	Prêt
+wi_unsure	Peut rester vide
 ch_title	Messagerie
 ch_hint	Écrire du PC aux téléphones et retour, en tête-à-tête ou en groupe. Personne n'en a besoin. C'est là quand même.
 ch_empty	Personne à qui écrire pour l'instant. Associez un téléphone et ouvrez-y une fois la messagerie.

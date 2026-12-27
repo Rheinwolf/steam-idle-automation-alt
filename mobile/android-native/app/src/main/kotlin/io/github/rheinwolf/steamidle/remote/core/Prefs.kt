@@ -54,6 +54,8 @@ data class Prefs(
     val chatSyncMore: Set<String> = topics,
     /** the last outage of each PC (its id) whose report was seen here */
     val netSeen: Map<String, Long> = emptyMap(),
+    /** The newest reached goal that was looked at on this phone, for each PC (v5.4.4). */
+    val partySeen: Map<String, Long> = emptyMap(),
     /** the last outage of each PC that was marked as read here (v5.2.3) */
     val netRead: Map<String, Long> = emptyMap(),
     /** ask Cloudflare which address the internet sees; tell the PC which addresses this phone has */
@@ -85,7 +87,7 @@ data class Prefs(
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
         .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatShade", chatShade)
         .put("chatSyncWhat", JSONArray(chatSyncWhat.sorted())).put("chatSyncMore", JSONArray(chatSyncMore.sorted())).put("chatSyncKnown", JSONArray(topics.sorted()))
-        .put("netSeen", JSONObject(netSeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
+        .put("netSeen", JSONObject(netSeen)).put("partySeen", JSONObject(partySeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
         .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
         .put("nameFrom", nameFrom).put("nameOwn", nameOwn).put("nameMaker", nameMaker)
@@ -251,7 +253,7 @@ data class Prefs(
                 chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"), chatShade = j.optBoolean("chatShade", true),
                 chatSyncWhat = if (j.has("chatSyncWhat")) chatShared.intersect(j.strings("chatSyncWhat").toSet()).let { if (!j.has("chatShade") && it.size == chatShared.size - 1) chatShared else it } else chatShared,
                 chatSyncMore = if (j.has("chatSyncMore")) more(j) else topics,
-                netSeen = numbers(j, "netSeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
+                netSeen = numbers(j, "netSeen"), partySeen = numbers(j, "partySeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
                 updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
                 updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),
                 updateCharging = j.optBoolean("updateCharging"), updateTellAfter = j.optBoolean("updateTellAfter", true), updateSkip = j.text("updateSkip"),
