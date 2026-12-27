@@ -78,6 +78,11 @@ enum Remote {
         for part in [Part.playtime, .achievements, .free] where part.running(s) { try await turn(part, on: false) }
     }
 
+    /// What the PC makes of a sentence (v5.4.8); an older PC does not know the question.
+    static func voice(_ text: String) async throws -> Heard {
+        do { return try await api(pc()).voice(String(text.prefix(200)), Voice.language(Store.shared.loadPrefs())) } catch { throw plain(error) }
+    }
+
     static func games(_ query: String, limit: Int = 30) async throws -> [Game] {
         do { return try await api(pc()).games(.playtime, filter: "all", query: query, offset: 0, limit: limit).items } catch { throw plain(error) }
     }
@@ -96,6 +101,27 @@ struct StopEverything: LiveActivityIntent {
     static let description = IntentDescription(LocalizedStringResource("in_stop_all_text", defaultValue: "Stops playtime, achievements and free packages on the PC."))
     func perform() async throws -> some IntentResult {
         try await Remote.stopAll()
+        return .result()
+    }
+}
+
+/// The buttons of a widget (v5.5.0): `act` is one of `WidgetDesk.acts`, or empty = only fresh numbers.
+/// iOS starts the app for it without showing it, paints the widget anew afterwards and lets nobody press it on a locked phone.
+struct PressWidget: LiveActivityIntent {
+    static let title = LocalizedStringResource("wg_now", defaultValue: "Refresh now")
+    static let isDiscoverable = false
+    static let authenticationPolicy = IntentAuthenticationPolicy.requiresAuthentication
+    @Parameter(title: LocalizedStringResource("wg_pc", defaultValue: "PC")) var pc: String
+    @Parameter(title: LocalizedStringResource("in_part", defaultValue: "Area")) var act: String
+
+    init() {}
+    init(pc: String, act: String = "") { self.pc = pc; self.act = act }
+
+    func perform() async throws -> some IntentResult {
+        let list = SharedBox.inWidget ? WidgetDesk.share()?.inView() ?? [] : Store.shared.inView()
+        // the widget may show an old picture: the PC could be gone meanwhile, or the demo open
+        if let pc = list.first(where: { $0.id == pc }), act.isEmpty || WidgetDesk.acts.contains(act) { _ = await WidgetDesk.ask(pc, act) }
+        WidgetDesk.reload()
         return .result()
     }
 }

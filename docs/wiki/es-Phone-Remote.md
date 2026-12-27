@@ -108,6 +108,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Llega todo de verdad:** con «Todo», el registro podía pararse tras unos miles de líneas, porque una sola respuesta perdida terminaba toda la carga. Con datos móviles, a través de una VPN o de tu buzón de Cloudflare, eso pasa con facilidad. Ahora la app vuelve a preguntar sola y sigue exactamente en la misma línea, sin huecos ni repeticiones.
 - **Se adapta a la conexión:** los trozos crecen si es rápida y se encogen si es mala. Si la conexión falta más tiempo, todo lo cargado se queda, y la carga sigue sola en cuanto vuelve, o con «Seguir cargando». Solo la app del móvil tiene que ser nueva.
 
+## Dile a tu PC qué hacer: comandos de voz en la app del móvil (5.4.8)
+
+- **Decirlo o escribirlo:** un botón de micrófono en el resumen abre la página. «Inicia Portal 2», «Detén todo» y «12 juegos a la vez» funcionan, y el PC encuentra el juego aunque el nombre se haya entendido a medias.
+- **Primero se muestra, luego se ejecuta:** ves lo que se ha oído y lo que haría el PC, y solo tu toque lo ejecuta. Si quieres, se ejecuta tras 3 segundos o solo pregunta si hay dudas. Desbloquear logros siempre necesita su propio toque.
+- **Sin servicio nuevo ni costes:** escucha el reconocimiento de voz del teléfono y tu PC entiende la frase, en 17 idiomas. La app de Android no tiene acceso al micrófono; el iPhone pregunta una vez.
+- **iPhone: también con Siri y Atajos:** «Comando para GAMING-PC» pide la frase, repite lo que ha entendido y luego lo hace.
+
 ## App de Android: rehecha desde cero con el aspecto Pixel (4.8.8)
 
 - **Las piezas de Google:** La app de Android usa ahora el diseño más nuevo de Google, Material 3 Expressive: los colores de tu fondo de pantalla, números grandes, ondas de progreso en movimiento e imágenes reales de los juegos. Se ve y se mueve como las apps de un Pixel.
@@ -153,6 +160,27 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Anteriores a la v5.1.3:** Android solo lo permite tras desinstalar, y eso borra los PC vinculados, ajustes y mensajes del teléfono. La app deja el archivo comprobado en «Descargas» y muestra los tres pasos que faltan. En el PC no cambia nada.
 - **Actualizaciones automáticas después:** de forma predeterminada la app solo avisa de versiones nuevas y no vuelve a subir sola. Se elige en los ajustes avanzados de actualizaciones de la app.
 - **Nombre nuevo:** la app del móvil se llama ahora *SIA: Remote Control* en Android y iPhone, abreviado *SIA Remote* bajo el icono. SIA significa Steam Idle Automation. Tus PC vinculados se conservan. En el iPhone no se puede volver atrás porque Apple no lo permite.
+
+## Android: un widget para la pantalla de inicio (5.4.7)
+
+- **Tu PC en la pantalla de inicio:** el widget muestra el progreso, el tiempo restante y los juegos en marcha con su carátula, que se llena de color a medida que se acerca la meta. Se adapta a su tamaño, desde una tira estrecha hasta una lista entera. Un toque abre la página correspondiente o el juego, un botón vuelve a preguntar y otro inicia o detiene. El widget solo puede detener los logros, porque la app pregunta antes de desbloquearlos.
+- **Cada widget con sus propios ajustes:** qué PC, tiempo de juego, logros, paquetes gratis o todo de un vistazo, claro u oscuro, transparencia, tamaño del texto, número y orden de los juegos y mucho más. Añádelo en los ajustes de la app o manteniendo pulsado un hueco libre de la pantalla de inicio; desde Android 12, mantén pulsado el widget para cambiarlo.
+- **Cuida la batería, también fuera de casa:** pregunta cada 30 minutos (ajustable, o solo al tocar), hace una pausa con poca batería y funciona también a través de tu buzón de Cloudflare. Mientras la app o «Avisar al instante» esté activa, simplemente escucha. Si no se llega al PC, se quedan los últimos números con su hora. En la demo solo muestra el PC inventado.
+- **Android: «Mostrar portadas de juegos» se puede desactivar:** entonces ni la app ni el widget cargan imágenes de Steam. La política de privacidad ya prometía este interruptor, pero hasta ahora solo lo tenía la app del iPhone.
+
+## iPhone: el widget alcanza a Android (5.5.0)
+
+- **Versión grande, tiempo restante y botones:** el widget ahora también existe en grande, y extragrande en el iPad, con una lista de los juegos en marcha cuya carátula se llena de color. Muestra el tiempo restante. Un botón vuelve a preguntar, otro inicia o detiene, sin abrir la app. Los logros solo se pueden detener allí, porque la app pregunta antes de desbloquear.
+- **Cada widget con sus propios ajustes:** mantenlo pulsado y elige «Editar widget». Qué PC, qué área o todo de un vistazo, claro u oscuro, color, tamaño del texto, número y orden de los juegos, cada cuánto pregunta y mucho más.
+- **Pregunta al PC por sí mismo:** cada 30 minutos o como elijas, también a través de tu buzón de Cloudflare. En modo de bajo consumo hace una pausa. Si no se llega al PC, quedan los últimos números con su hora.
+- **Un widget vacío dice por qué:** al tocarlo se abre una página nueva de la app con el motivo, instrucciones y una vista previa. El archivo para iPhone ahora indica el espacio común de la app y los widgets, para que AltStore y SideStore puedan crearlo. Con Sideloadly y un Apple ID gratuito el widget probablemente seguirá vacío.
+
+## Las apps de Android y iPhone al mismo nivel (5.5.1)
+
+- **Android, sin abrir la app:** el progreso en directo se puede limitar al tiempo de juego, los logros o los paquetes gratuitos, detiene todo con un botón y muestra una cuenta atrás hasta el próximo juego terminado. Al mantener pulsado el icono aparecen estado, tiempo de juego, paquetes gratuitos y detener.
+- **Android, en la app:** inicia y detén un juego desde la lista, comparte su página de la tienda, filtra sus logros y mira cuándo los desbloqueaste. Ajustes nuevos: cada cuánto se renuevan los números, pregunta antes de detener, vibración y vista previa oculta en el selector de apps (desde Android 13).
+- **iPhone:** las listas siguen cargando solas al llegar al final. Si iOS bloquea la cámara o las notificaciones, la app ahora lo dice y lleva al ajuste correcto en lugar de mostrar una imagen negra o nada.
+- **Al mismo paso:** estos ajustes viajan ahora entre Android y iPhone, también qué horas cuentan para la clasificación. Los colores y el diseño siguen siendo propios de cada dispositivo. Lo que solo permite un sistema se queda allí, por ejemplo la actualización automática en Android.
 
 ## App para Android: probarla sin PC (5.2.8)
 
@@ -344,3 +372,9 @@ Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la direcc
 **Proton VPN y similares no sirven aquí:** llevan el teléfono a internet, no a tus propios dispositivos, y Android solo permite una VPN a la vez. Tailscale (gratis para uso privado) conecta tus dispositivos directamente y cifrado.
 
 Desarrolladores: la API está descrita en [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil (5.4.4)
+
+- **20.000 horas solo se cumplen una vez:** cuando tu tiempo total de juego llega a una meta, el PC y la aplicación móvil te avisan. Cada meta se celebra exactamente una vez, también tras un reinicio. Si la superaste hasta 7 días antes de esta actualización, la fiesta se recupera.
+- **No molesta:** un pequeño aviso con el botón «Ver imagen», nada más. Espera mientras juegas tú mismo, y por la noche hasta la mañana.
+- **Una imagen para compartir:** tus horas, los días seguidos, la fecha y el número de juegos, en formato ancho, cuadrado o vertical. En el PC la guardas o la copias, en el móvil la compartes. Hasta entonces se queda en tu dispositivo. Todas las metas alcanzadas están en *Metas alcanzadas*.

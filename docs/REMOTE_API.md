@@ -59,6 +59,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET · POST | `/api/v1/phones` (4.9.5) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
 | GET · POST | `/api/v1/settings` (5.3.6) | ✔ | read, search and change the settings of the program (see below) |
 | GET · POST | `/api/v1/chat/…` (4.9.6) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
+| GET | `/api/v1/voice?q=…` (5.4.8) | ✔ | what a spoken command means, without running it (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code, or `"signed_out": true`), `403` (this phone's rights are not enough), `404`, `413`, `429`, `500`.
@@ -219,12 +220,18 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                       "areas": {"region": {"measured": 0, "next": []}}},    // 5.3.8: `measured` and `next` of country, region and world
            "ladder_ask": {"busy": false, "error": "", "wait": 0, "fresh_at": 1798040000,    // 5.3.8: see below; null = off, or no key
                           "requests": 26, "most": 1000}},
+  "party": {"reached": [{"hours": 20000, "name": "", "at": 1798500000, "total": 20000.4, "games": 902, "view": "all"}],   // 5.4.4: see below; null = none yet, or off
+            "animate": true, "humor": true,
+            "picture": {"form": "wide", "look": "auto", "name": "", "date": true, "days": true, "games": true}},
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4,
                /* 5.2.4: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
                "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
   "cards": {/* 5.4.2: every open trading card in one sweep, see below */},
+  "cost": {"currency": "EUR", "main": "month", "typical": false, "since": 1797200000,    // 5.4.6: see below; null = switched off
+           "watts": 85, "price": 0.373, "extra_watts": 5, "around": 15.42, "per_thousand": 0.9127,
+           "periods": {"today": {"cost": 0.26, "kwh": 0.71, "seconds": 30070, "game_seconds": 923000}, "week": {}, "month": {}, "year": {}, "all": {}}},
   "review": 2026                                                            // 5.1.5: the year to look back on, only around New Year; else null
 }
 ```
@@ -240,6 +247,11 @@ once a minute and stop counting after ten minutes without an answer. A page that
 `fresh_at`: when Steam Ladder can read the hours again, 0 = right away. `requests` of `most`: what this program has sent in the last hour; Steam
 Ladder does not tell its own count, so other programs with the same key are not in it.
 
+`party` (5.4.4): the goals of the total playtime that are behind, the biggest first. The PC decides when a goal is celebrated and does it exactly once; the
+note on the phone is an ordinary `notice`. `at` in Unix seconds, 0 = unknown. `view`: which total reached it (`all`, `paid`, `known`). `picture`: how the
+person wants the picture to share, `form` is `wide`, `square` or `story`, `look` is `auto`, `dark` or `light`. Each phone draws the picture itself and
+remembers which goal it has shown.
+
 `cards` (5.4.2, capability `cards`) shows the sweep through all games that still have trading cards, one after the other:
 
 ```jsonc
@@ -254,6 +266,11 @@ Ladder does not tell its own count, so other programs with the same key are not 
 ```
 
 The actions `cards_start`, `cards_stop` and `cards_load` (reads the list without starting) answer at once; the PC works on a thread of its own, so read the details again.
+
+`cost` (5.4.6) is what idling costs in electricity: running time × `watts` × `price` per kWh. It is always an estimate, so show it as one.
+`main`: the period to show first. `week`: today and the six days before. `seconds`: the PC was running games, `game_seconds`: the same, every game for
+itself. `typical`: nobody has entered own values yet. `extra_watts`: what counts while the PC would be on anyway, `null` = it only runs for idling.
+`since`: the oldest run that is known, 0 = none. `around`: 30 days day and night. `per_thousand`: 1,000 game hours, `null` = too little to tell.
 
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
 
@@ -279,7 +296,12 @@ Since 5.2.4 the tripwire explains itself. `missing` is the sum of all missing mi
   "price":  {"currency": "EUR", "free": false, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": null,
              "chosen": 8.99, "per_hour": 0.72, "target_hours": 18.0},
   "beat":   {"main": 24.5, "extra": 51.0, "full": 103.0, "own": null, "chosen": 24.5},
-  "proton": {"tier": "platinum", "reports": 1893}
+  "proton": {"tier": "platinum", "reports": 1893},
+  "chase":  {"pace": 24.0,                             // catch-up calculator (5.4.5): the own hours a day; null = nobody typed in on the PC
+             "players": [{"name": "Place 1", "hours": 17268.0, "gap": 16068.0, "pace": 6.0,      // pace: null = unknown
+                          "cases": [{"case": "still", "kind": "reached", "days": 669.5},         // still: the other one stops
+                                    {"case": "same", "kind": "reached", "days": 892.7},          // same: goes on as before
+                                    {"case": "nonstop", "kind": "keeps", "days": null}]}]}       // kind: "passed" already, "reached" in so many days, "keeps"/"grows" never, "unknown"
 }
 ```
 
@@ -399,6 +421,25 @@ Capability `net`. `GET ?limit=100&since=<seconds since 1970>` (both optional) an
 
 `POST {"do": "addresses", "addresses": [{"ip": "192.168.178.31", "kind": "wifi"}], "public": "203.0.113.20", "country": "DE"}` tells the PC the addresses of this phone, for the overview on the PC. Only a phone with a key of its own can do that. The PC keeps only the last ones, in its cache database; empty values make it forget them, and so does removing the phone. Send them when they change, else at most every 15 minutes.
 
+### `GET /api/v1/voice?q=…&lang=de` (5.4.8)
+
+What a spoken or typed sentence means. It never runs anything: the phone shows the answer and sends the matching action once the user agrees. Capability `voice`.
+
+```json
+{"ok": true, "heard": "Starte Portal", "kind": "game_start", "sure": true, "note": "",
+ "games": [{"appid": 620, "name": "Portal 2", "state": ""}]}
+```
+
+- `kind`: `game_start`, `game_stop`, `start`, `stop`, `stop_all`, `slots`, `status`, `reload`, `open` (show a game) or `unknown`. A client treats any other word as `unknown`.
+- `sure` is `false` when the sentence or the name was ambiguous. Never run such a command without asking.
+- `part` belongs to `start` and `stop`: `playtime`, `achievements` or `free`. `value` belongs to `slots`: 1 to 32.
+- `games`: the best match first, then others that sound alike. `state` is `running`, `excluded` or empty.
+- `note`: `already` if there is nothing to do, `excluded` if the game may not start.
+- `lang` is one of the 17 languages of the program, else the language of the PC. English always works too.
+- Without `q`: `{"ok": true, "hints": ["Portal 2", …]}`, up to 100 names of games that the speech recognition should expect.
+
+The sentence is neither stored nor written to the log.
+
 ### `POST /api/v1/action`
 
 Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok": false, "error": "…"}` (HTTP 400). `message` is translated. When the PC would normally ask in a dialog, the dialog is not shown and its text comes back as `error`.
@@ -411,7 +452,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `free_start` / `free_stop` | – | needs the Steam login set up on the PC |
 | `library_reload` | – | |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
-| `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs |
+| `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (5.4.8) it only does that and leaves a game alone that is already there |
+| `stop_all` (5.4.8) | – | stops playtime, achievements, free packages, trading cards and every single game (what exactly: settings of the PC, "Stop everything") |
 | `tripwire_fix` (5.2.4) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
 | `tripwire_check` (5.2.4) | – | asks Steam right now |
 | `tripwire_auto` (5.2.4) | `"value": true` | the PC repairs by itself, or no longer |
@@ -577,13 +619,15 @@ letter is sealed like a message. Two more kinds of content, both with the time `
 | `gset` | `c`, `name`, `ids` | asks the founder of the group `c` to change it |
 
 - `v` holds the values as texts, `w` for each of them the Unix time of the last change. Names: `note`, `receipts`, `secret`, `burn`, `keep`,
-  `keys` everywhere, `shots` only on Android and `shade` only on the iPhone. A name is `[a-z]{1,16}(_[a-z]{1,16})?`, a value `[a-z0-9_-]{0,16}`, and there are at
+  `keys` everywhere, `shade` on both phones and `shots` only on Android. A name is `[a-z]{1,16}(_[a-z]{1,16})?`, a value `[a-z0-9_-]{0,16}`, and there are at
   most 72 (before 5.3.5: no underscore, 24). What a client does not know it keeps and passes on; what is malformed it leaves out.
 - **Names with an underscore** (5.3.5) are the settings beyond the messenger: a topic the user can leave out, and the setting. All devices:
   `news_others`, `news_tests`, `net_ask`. PC and Android: `update_told`, `update_back`. Phones: `note_game`, `note_done`, `note_stop`,
   `note_standby`, `note_free`, `note_start`, `note_news`, `road_way`, `log_lines`, `log_source`, `log_every`, `log_replay`, `log_speed`,
-  `ping_count`, `ping_jokes`, `ping_both`, `ping_dir`, `ping_period`, `net_share`, `app_maker`. Android: `line_*`, the other `update_*`.
-  iPhone: `island_*`, `app_refresh`, `app_confirm`, `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
+  `ping_count`, `ping_jokes`, `ping_both`, `ping_dir`, `ping_period`, `net_share`, `app_maker`, `voice_button`, `voice_ask`, `voice_lang`
+  (lower case: `pt-br`), `voice_auto`, `voice_local` (5.4.8), and since 5.5.1 also
+  `island_*` (what the live progress shows), `app_refresh`, `app_confirm`, `app_rank`. Android: `line_*`, the other `update_*`.
+  iPhone: `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
   one PC, folders, and anything secret.
 - **Asked once more** (5.3.5): a device that agreed when there was only the messenger treats names with an underscore like settings it keeps
   to itself (it still stores them and passes them on) until the user says yes to them too. It asks as soon as the circle has such a value.

@@ -8,6 +8,69 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.5.1] – 2026-12-27
+
+### Novo – Apps de Android e iPhone no mesmo nível
+- **Android, sem abrir o app:** o progresso ao vivo pode se limitar a tempo de jogo, conquistas ou pacotes gratuitos, para tudo com um botão e mostra uma contagem regressiva até o próximo jogo concluído. Segurar o ícone do app oferece status, tempo de jogo, pacotes gratuitos e parar.
+- **Android, no app:** inicie e pare um jogo direto da lista, compartilhe a página da loja, filtre as conquistas e veja quando você as desbloqueou. Novos ajustes: com que frequência os números se renovam, pergunta antes de parar, vibração e prévia oculta no seletor de apps (a partir do Android 13).
+- **iPhone:** as listas continuam carregando sozinhas quando você chega ao fim. Se o iOS bloquear a câmera ou as notificações, o app agora avisa e leva ao ajuste certo em vez de mostrar uma imagem preta ou nada.
+- **No mesmo passo:** esses ajustes agora viajam entre Android e iPhone, inclusive quais horas contam para o ranking. Cores e design continuam próprios de cada aparelho. O que só um sistema permite fica nele, por exemplo a atualização automática no Android.
+
+## [5.5.0] – 2026-12-27
+
+### Novo – iPhone: o widget alcança o Android
+- **Versão grande, tempo restante e botões:** o widget agora também existe em tamanho grande, e extragrande no iPad, com a lista dos jogos em andamento cuja capa se enche de cor. Ele mostra o tempo restante. Um botão consulta de novo, outro inicia ou para, sem abrir o app. As conquistas só podem ser paradas ali, porque o app pergunta antes de desbloquear.
+- **Cada widget com seus próprios ajustes:** segure-o e escolha “Editar Widget”. Qual PC, qual área ou tudo de relance, claro ou escuro, cor, tamanho do texto, número e ordem dos jogos, com que frequência consulta e muito mais.
+- **Ele consulta o PC sozinho:** a cada 30 minutos ou como você escolher, também pela sua caixa de correio Cloudflare. No Modo Pouca Energia ele faz uma pausa. Se o PC não puder ser alcançado, os últimos números ficam com o horário.
+- **Um widget vazio diz por quê:** um toque leva a uma nova página do app com o motivo, instruções e uma prévia. O arquivo para iPhone agora indica o espaço comum do app e dos widgets, para que AltStore e SideStore possam criá-lo. Com Sideloadly e um Apple ID gratuito, o widget provavelmente continuará vazio.
+
+## [5.4.9] – 2026-12-27
+
+### Novo – Compare seu tempo de jogo com o dos seus amigos do Steam
+- Seu tempo de jogo ao lado do tempo dos seus amigos do Steam: todas as horas, as últimas duas semanas e cada jogo em comum. O app só vê o que o Steam mostra a todos; perfis fechados aparecem como privados. O que ele lê fica neste PC.
+- **Três visões:** “Amigos” ordena todos por horas, com sua posição e quem está logo à frente e atrás de você. “Um amigo” coloca você ao lado de uma pessoa, jogo a jogo. “Jogo a jogo” mostra sua posição entre todos os amigos que têm o mesmo jogo.
+- **A mesma regra para todos:** suas próprias horas são consultadas do mesmo jeito que as dos seus amigos, então ninguém sai na frente. Enquanto jogos estão rodando, suas horas continuam crescendo na lista.
+- **Onde fica:** o botão “Comparar com amigos” na página *Estatísticas*. O app consulta um amigo após o outro, no máximo uma vez por dia, a não ser que você queira antes. Dá para deixar de fora pessoas e jogos específicos.
+
+## [5.4.8] – 2026-12-27
+
+### Novo – Diga ao seu PC o que fazer: comandos de voz no app do celular
+- **Falar ou digitar:** um botão de microfone na visão geral abre a página. “Inicie Portal 2”, “Pare tudo” e “12 jogos ao mesmo tempo” funcionam, e o PC encontra o jogo mesmo que o nome tenha sido entendido pela metade.
+- **Primeiro mostra, depois executa:** você vê o que foi ouvido e o que o PC faria, e só o seu toque executa. Se quiser, roda após 3 segundos ou só pergunta em caso de dúvida. Desbloquear conquistas sempre precisa de um toque próprio.
+- **Sem serviço novo, sem custos:** o reconhecimento de fala do celular escuta e o seu PC entende a frase, em 17 idiomas. O app Android não tem acesso ao microfone; o iPhone pergunta uma vez.
+- **iPhone: também com Siri e Atalhos:** “Comando para GAMING-PC” pede a frase, repete o que entendeu e então executa.
+
+## [5.4.7] – 2026-12-27
+
+### Novo – Android: um widget para a tela inicial
+- **O seu PC na tela inicial:** o widget mostra o progresso, o tempo restante e os jogos em andamento com a capa, que se enche de cor conforme a meta se aproxima. Ele se adapta ao tamanho, de uma faixa estreita a uma lista inteira. Um toque abre a página certa ou o jogo, um botão pergunta de novo e outro inicia ou para. O widget só pode parar as conquistas, porque o app pergunta antes de desbloqueá-las.
+- **Cada widget com as próprias configurações:** qual PC, tempo de jogo, conquistas, pacotes grátis ou tudo de uma vez, claro ou escuro, transparência, tamanho do texto, número e ordem dos jogos e muito mais. Adicione-o nas configurações do app ou segurando um espaço livre da tela inicial; a partir do Android 12, segure o widget para alterá-lo.
+- **Poupa a bateria, também fora de casa:** ele pergunta a cada 30 minutos (ajustável, ou só ao tocar), faz uma pausa com a bateria fraca e funciona também pela sua caixa de correio do Cloudflare. Enquanto o app ou “Avisar na hora” estiver ativo, ele apenas escuta. Se o PC não responder, os últimos números ficam com o horário. Na demonstração ele mostra só o PC inventado.
+- **Android: “Mostrar capas dos jogos” pode ser desativado:** nesse caso nem o app nem o widget carregam imagens da Steam. A política de privacidade já prometia essa opção, mas até agora só o app do iPhone a tinha.
+
+## [5.4.6] – 2026-12-27
+
+### Novo – Quanto o idle custa em eletricidade
+- **Um valor simples em vez de um palpite:** a página de estatísticas no PC e a de tempo de jogo no celular mostram quanto o idle custa hoje, em 7 dias, neste mês, neste ano e no total. As horas já registradas também contam. Muitos jogos ao mesmo tempo continuam sendo um só PC, então a energia dele é contada uma vez só.
+- **Uma estimativa, e isso está escrito:** o programa não consegue medir o consumo. Ele começa com valores típicos (60 W, 0,373 € por kWh) e avisa até você informar os seus. Se você mudar um valor, o passado é recalculado.
+- **Se o PC fica ligado de qualquer jeito:** aí só contam os poucos watts a mais do idle, sempre ou nos horários e dias que você escolher. Também dá para usar um segundo preço para a tarifa noturna, e há 30 moedas.
+
+## [5.4.5] – 2026-12-27
+
+### Novo – Calculadora para alcançar outros no ranking de tempo de um jogo
+- **Quando você passa quem:** digite as horas de outros jogadores, várias de uma vez se quiser. O app mostra quanto tempo leva e em que dia você fica na frente: se o outro parar, se continuar assim e se jogar 24 horas por dia. Suas próprias horas já estão lá.
+- **Um link em vez de digitar:** cole o link de um perfil público do Steam, e o PC busca as horas e o ritmo das últimas duas semanas direto no Steam. Para horas digitadas, o app calcula o ritmo assim que você as digitar de novo um dia depois.
+- **Ele também diz “nunca”:** um jogo conta no máximo 24 horas por dia, então quem o deixa rodando sem parar não pode ser alcançado. O app também avisa quando o seu tempo de jogo alvo pararia o jogo antes disso.
+- **Onde fica:** clique com o botão direito em um jogo na lista de tempo de jogo → “Alcançar no ranking …”, ou o botão “Calculadora de ultrapassagem” na página de estatísticas. O celular mostra o resultado na página do jogo. O app não lê os rankings de cada jogo no steamladder.com; um link os abre.
+
+## [5.4.4] – 2026-12-27
+
+### Novo – Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular
+- **20.000 horas só acontecem uma vez:** quando seu tempo total de jogo atinge uma meta, o PC e o app do celular avisam. Cada meta é comemorada exatamente uma vez, mesmo depois de reiniciar. Se você passou dela até 7 dias antes desta atualização, a festa acontece depois.
+- **Ela não atrapalha:** um pequeno aviso com o botão “Mostrar imagem”, nada mais. Ele espera enquanto você mesmo joga, e à noite até de manhã.
+- **Uma imagem para compartilhar:** suas horas, os dias seguidos, a data e o número de jogos, em formato largo, quadrado ou vertical. No PC você salva ou copia, no celular você compartilha. Até lá, ela fica no seu aparelho. Todas as metas alcançadas ficam em *Metas alcançadas*.
+- **Suas metas:** 20.000 horas são só o começo. Em *Configurações → Caçador de ranking → Festa ao atingir uma meta* você digita quantas quiser, também com nome, ou comemora as etapas da contagem regressiva. Confete, horário de silêncio, cores e o conteúdo da imagem também podem ser ajustados.
+
 ## [5.4.2] – 2026-12-27
 
 ### Novo – Todas as cartas restantes de uma vez, com uma mensagem quando uma chega

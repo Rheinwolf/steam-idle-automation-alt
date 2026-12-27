@@ -26,6 +26,21 @@ enum ApiError: Error, Equatable {
         default: false
         }
     }
+
+    /// The same in the user's words.
+    var reason: String {
+        switch self {
+        case .server(_, let text): return text // e.g. switched off on the road
+        case .signedOut: return t("fleet_out_title")
+        case .auth: return t("err_auth")
+        case .locked: return t("err_locked")
+        case .tooNew: return t("err_api")
+        case .cert: return t("conn_cert")
+        case .road("offline"), .road("silent"): return t("road_offline")
+        case .road(let code) where ["key", "limit", "gone"].contains(code): return t("road_\(code)")
+        default: return t("offline_banner")
+        }
+    }
 }
 
 /// Remembers per PC address how far the PC's clock is ahead and which PCs take no one-time codes.
@@ -238,6 +253,13 @@ final class API: @unchecked Sendable {
     func manage(_ what: String, _ id: String = "", _ more: JSON = [:]) async throws {
         _ = try await call("POST", "phones", body: more.merging(["do": what, "id": id]) { $1 })
     }
+
+    /// What the PC makes of a spoken sentence (v5.4.8). It only answers, nothing happens yet.
+    func voice(_ text: String, _ lang: String) async throws -> Heard {
+        Heard(try await call("GET", "voice?q=\(text.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")&lang=\(lang)"))
+    }
+    /// Names of games, so that the speech recognition expects them.
+    func voiceHints() async throws -> [String] { try await call("GET", "voice")["hints"] as? [String] ?? [] }
 
     // MARK: - the settings of the program (v5.3.6), in the language of this phone
 

@@ -108,6 +108,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Es kommt wirklich alles an:** Bei „Alle“ konnte das Protokoll nach ein paar tausend Zeilen stehen bleiben, weil eine einzige verlorene Antwort das ganze Laden beendete. Über Mobilfunk, ein VPN oder dein Cloudflare-Postfach passiert das leicht. Jetzt fragt die App von selbst noch einmal und macht an genau derselben Zeile weiter, ohne Lücke und ohne Doppeltes.
 - **Es passt sich der Leitung an:** Bei schneller Verbindung werden die Stücke größer, bei schlechter kleiner. Bleibt die Verbindung länger weg, bleibt alles schon Geladene stehen, und es geht von selbst weiter, sobald sie wieder da ist, oder mit „Weiterladen“. Neu sein muss dafür nur die Handy-App.
 
+## Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App (5.4.8)
+
+- **Sagen oder tippen:** Ein Mikrofon-Knopf in der Übersicht öffnet die Seite. „Starte Portal 2“, „Stopp alles“ und „12 Spiele gleichzeitig“ klappen, und der PC findet das Spiel auch, wenn der Name nur halb verstanden wurde.
+- **Erst zeigen, dann ausführen:** Du siehst, was gehört wurde und was der PC tun würde, und erst dein Tipp führt es aus. Auf Wunsch läuft es nach 3 Sekunden oder es wird nur bei Zweifeln gefragt. Erfolge freischalten braucht immer einen eigenen Tipp.
+- **Kein neuer Dienst, keine Kosten:** Zuhören tut die Spracherkennung des Handys, den Satz versteht dein PC, in 17 Sprachen. Die Android-App bekommt keinen Zugriff auf das Mikrofon, das iPhone fragt einmal.
+- **iPhone: auch mit Siri und Kurzbefehlen:** „Befehl für GAMING-PC“ fragt nach dem Satz, wiederholt, was verstanden wurde, und führt es dann aus.
+
 ## Android-App: von Grund auf neu im Pixel-Look (4.8.8)
 
 - **Googles eigene Bausteine:** Die Android-App nutzt jetzt Googles neuestes Design, Material 3 Expressive: die Farben deines Hintergrundbilds, große Zahlen, bewegte Fortschrittswellen und echte Spielbilder. Sie sieht aus und bewegt sich wie die Apps auf einem Pixel.
@@ -153,6 +160,27 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Älter als v5.1.3:** Das erlaubt Android nur nach dem Deinstallieren, und das löscht die gekoppelten PCs, Einstellungen und Nachrichten auf dem Handy. Die App legt die geprüfte Datei in „Downloads“ und zeigt die drei Schritte, die noch fehlen. Am PC ändert sich nichts.
 - **Automatische Updates danach:** Von Haus aus sagt die App nur noch Bescheid, wenn es eine neue Version gibt, und klettert nicht von selbst wieder hoch. Einstellbar unter *App-Einstellungen → App-Updates → Erweitert*.
 - **Neuer Name:** Die Handy-App heißt jetzt auf Android und iPhone *SIA: Remote Control*, unter dem Symbol kurz *SIA Remote*. SIA steht für Steam Idle Automation. Deine gekoppelten PCs bleiben. Auf dem iPhone gibt es den Weg zurück nicht, weil Apple ihn nicht erlaubt.
+
+## Android: Widget für den Startbildschirm (5.4.7)
+
+- **Dein PC auf dem Startbildschirm:** Das Widget zeigt Fortschritt, Restzeit und die laufenden Spiele mit Cover, das sich mit Farbe füllt, je näher das Ziel rückt. Es passt sich seiner Größe an, vom schmalen Streifen bis zur ganzen Liste. Antippen öffnet die passende Seite oder das Spiel, ein Knopf fragt neu nach, ein anderer startet oder stoppt. Erfolge kann das Widget nur stoppen, weil die App vor dem Freischalten nachfragt.
+- **Jedes Widget mit eigenen Einstellungen:** welcher PC, Spielzeit, Erfolge, Gratis-Pakete oder alles auf einen Blick, hell oder dunkel, Durchsichtigkeit, Schriftgröße, Anzahl und Reihenfolge der Spiele und vieles mehr. Hinzufügen kannst du es in den App-Einstellungen oder indem du eine freie Stelle auf dem Startbildschirm gedrückt hältst; ab Android 12 änderst du es, indem du das Widget gedrückt hältst.
+- **Schont den Akku, auch unterwegs:** Es fragt alle 30 Minuten (einstellbar, oder nur beim Antippen), pausiert bei schwachem Akku und geht auch über dein Cloudflare-Postfach. Solange die App oder „Sofort melden“ an ist, hört es einfach mit. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen. In der Demo zeigt es nur den erfundenen PC.
+- **Android: „Spielbilder zeigen“ lässt sich abschalten:** Dann laden weder App noch Widget Bilder von Steam. Die Datenschutzerklärung versprach diesen Schalter schon, bisher hatte ihn aber nur die iPhone-App.
+
+## iPhone: Das Widget zieht mit Android gleich (5.5.0)
+
+- **Große Fassung, Restzeit und Knöpfe:** Das Widget gibt es jetzt auch in Groß, auf dem iPad sogar extragroß, mit einer Liste der laufenden Spiele, deren Cover sich mit Farbe füllen. Es zeigt die Restzeit. Ein Knopf fragt neu nach, ein anderer startet oder stoppt, beide ohne die App zu öffnen. Erfolge lassen sich dort nur stoppen, weil die App vor dem Freischalten nachfragt.
+- **Jedes Widget mit eigenen Einstellungen:** gedrückt halten und „Widget bearbeiten“ wählen. Welcher PC, welcher Bereich oder alles auf einen Blick, hell oder dunkel, Farbe, Schriftgröße, Zahl und Reihenfolge der Spiele, wie oft es nachfragt und vieles mehr.
+- **Es fragt den PC selbst:** alle 30 Minuten oder wie du es einstellst, auch über dein Cloudflare-Postfach. Im Stromsparmodus macht es Pause. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen.
+- **Ein leeres Widget sagt, warum:** Antippen führt zu einer neuen Seite in der App mit dem Grund, einer Anleitung und einer Vorschau. Die iPhone-Datei nennt jetzt das gemeinsame Fach von App und Widgets, damit AltStore und SideStore es einrichten können. Mit Sideloadly und kostenloser Apple-ID bleibt das Widget wahrscheinlich weiter leer.
+
+## Android- und iPhone-App auf demselben Stand (5.5.1)
+
+- **Android, ohne die App zu öffnen:** Der Live-Fortschritt lässt sich auf Spielzeit, Erfolge oder Gratis-Pakete eingrenzen, stoppt alles mit einem Knopf und zeigt einen Countdown bis zum nächsten fertigen Spiel. Langes Drücken auf das App-Symbol bietet Status, Spielzeit, Gratis-Pakete und Stoppen an.
+- **Android, in der App:** ein Spiel direkt aus der Liste starten und stoppen, seine Shop-Seite teilen, seine Erfolge filtern und sehen, wann du sie freigeschaltet hast. Neue Einstellungen: wie oft sich die Zahlen erneuern, Rückfrage vor dem Stoppen, Vibration und eine verdeckte Vorschau in der App-Übersicht (ab Android 13).
+- **iPhone:** Listen laden am Ende von selbst weiter. Sperrt iOS die Kamera oder die Mitteilungen, sagt die App das jetzt und führt zur richtigen Einstellung, statt ein schwarzes Bild oder gar nichts zu zeigen.
+- **Im Gleichschritt:** Diese Einstellungen wandern jetzt zwischen Android und iPhone, auch die Wahl, welche Stunden für die Rangliste zählen. Farben und Design bleiben auf jedem Gerät eigen. Was nur ein System erlaubt, bleibt dort, zum Beispiel das Selbst-Update auf Android.
 
 ## Android-App: ohne PC ausprobieren (5.2.8)
 
@@ -344,3 +372,9 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 **Proton VPN & Co. helfen hier nicht:** Sie führen das Handy ins Internet, nicht zu deinen eigenen Geräten, und Android erlaubt nur ein VPN gleichzeitig. Tailscale (privat kostenlos) verbindet deine eigenen Geräte direkt und verschlüsselt.
 
 Entwickler: Die API ist in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md) beschrieben.
+
+## Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy (5.4.4)
+
+- **20.000 Stunden gibt es nur einmal:** Erreicht deine Gesamtspielzeit ein Ziel, sagen PC und Handy-App Bescheid. Jedes Ziel wird genau einmal gefeiert, auch nach einem Neustart. Lag es bis zu 7 Tage vor diesem Update, wird die Feier nachgeholt.
+- **Sie stört nicht:** ein kleiner Hinweis mit dem Knopf „Bild zeigen“, mehr nicht. Er wartet, solange du selbst spielst, und nachts bis zum Morgen.
+- **Ein Bild zum Teilen:** deine Stunden, die Tage am Stück, das Datum und die Zahl der Spiele, breit, quadratisch oder hochkant. Am PC speicherst oder kopierst du es, am Handy teilst du es. Bis dahin bleibt es auf deinem Gerät. Alle geschafften Ziele stehen unter *Erreichte Ziele*.

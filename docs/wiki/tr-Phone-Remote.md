@@ -108,6 +108,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Gerçekten her şey geliyor:** “Tümü” seçiliyken günlük birkaç bin satırdan sonra durabiliyordu, çünkü kaybolan tek bir yanıt bütün yüklemeyi bitiriyordu. Mobil veride, VPN üzerinden ya da Cloudflare posta kutunuzla bu kolayca olur. Artık uygulama kendiliğinden yeniden soruyor ve tam aynı satırdan, eksiksiz ve tekrarsız devam ediyor.
 - **Bağlantıya uyum sağlıyor:** parçalar hızlı bağlantıda büyür, kötü bağlantıda küçülür. Bağlantı daha uzun süre gelmezse yüklenen her şey kalır ve bağlantı döner dönmez ya da “Yüklemeye devam et” ile sürer. Bunun için yalnızca telefon uygulamasının yeni olması gerekir.
 
+## Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar (5.4.8)
+
+- **Söyle veya yaz:** genel bakıştaki mikrofon düğmesi sayfayı açar. “Portal 2 başlat”, “Her şeyi durdur” ve “Aynı anda 12 oyun” çalışır; ad yarım anlaşılsa bile PC oyunu bulur.
+- **Önce göster, sonra uygula:** ne duyulduğunu ve PC'nin ne yapacağını görürsün, yalnızca senin dokunuşun uygular. İstersen 3 saniye sonra çalışır ya da yalnızca emin değilse sorar. Başarım açmak her zaman ayrı bir dokunuş ister.
+- **Yeni hizmet yok, masraf yok:** telefonun konuşma tanıması dinler, cümleyi PC'n anlar, 17 dilde. Android uygulaması mikrofona erişmez; iPhone bir kez sorar.
+- **iPhone: Siri ve Kestirmeler ile de:** “GAMING-PC için komut” cümleyi sorar, ne anladığını tekrarlar ve sonra uygular.
+
 ## Android uygulaması: Pixel görünümüyle sıfırdan yapıldı (4.8.8)
 
 - **Google'ın kendi yapı taşları:** Android uygulaması artık Google'ın en yeni tasarımı Material 3 Expressive'i kullanıyor: duvar kâğıdının renkleri, büyük rakamlar, hareketli ilerleme dalgaları ve gerçek oyun görselleri. Bir Pixel'deki uygulamalar gibi görünüyor ve hareket ediyor.
@@ -153,6 +160,27 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **v5.1.3 öncesi:** Android buna yalnızca kaldırdıktan sonra izin verir; bu da telefondaki eşlenen bilgisayarları, ayarları ve mesajları siler. Uygulama denetlenen dosyayı “İndirilenler”e koyar ve kalan üç adımı gösterir. Bilgisayarda hiçbir şey değişmez.
 - **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
 - **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
+
+## Android: ana ekran için widget (5.4.7)
+
+- **Bilgisayarın ana ekranda:** widget ilerlemeyi, kalan süreyi ve çalışan oyunları kapaklarıyla gösterir; kapaklar hedefe yaklaştıkça renkle dolar. İnce bir şeritten tam bir listeye kadar boyutuna uyum sağlar. Dokununca ilgili sayfa ya da oyun açılır, bir düğme yeniden sorar, bir diğeri başlatır veya durdurur. Widget başarımları yalnızca durdurabilir, çünkü uygulama açmadan önce onay ister.
+- **Her widget'ın kendi ayarları var:** hangi bilgisayar, oyun süresi, başarımlar, ücretsiz paketler ya da hepsi bir arada, açık veya koyu, saydamlık, yazı boyutu, oyunların sayısı ve sırası ve çok daha fazlası. Uygulama ayarlarından ya da ana ekranda boş bir yere basılı tutarak ekleyebilirsin; Android 12'den itibaren değiştirmek için widget'a basılı tut.
+- **Pili korur, dışarıdayken de:** 30 dakikada bir sorar (ayarlanabilir ya da yalnızca dokununca), pil azaldığında ara verir ve Cloudflare posta kutun üzerinden de çalışır. Uygulama ya da “Hemen haber ver” açıkken yalnızca dinler. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır. Demoda yalnızca uydurma bilgisayarı gösterir.
+- **Android: “Oyun kapaklarını göster” kapatılabilir:** o zaman ne uygulama ne de widget Steam'den resim yükler. Gizlilik politikası bu anahtarı zaten vaat ediyordu, ama şimdiye kadar yalnızca iPhone uygulamasında vardı.
+
+## iPhone: widget Android'e yetişiyor (5.5.0)
+
+- **Büyük sürüm, kalan süre ve düğmeler:** widget artık büyük boyda, iPad'de ise ekstra büyük boyda da var; çalışan oyunların listesinde kapaklar renkle dolar. Kalan süreyi gösterir. Bir düğme yeniden sorar, diğeri başlatır ya da durdurur; uygulama açılmaz. Başarımlar orada yalnızca durdurulabilir, çünkü uygulama açmadan önce sorar.
+- **Her widget'ın kendi ayarları:** basılı tutun ve “Araç Takımını Düzenle”yi seçin. Hangi bilgisayar, hangi alan ya da her şey bir bakışta, açık veya koyu, renk, yazı boyutu, oyunların sayısı ve sırası, ne sıklıkla sorduğu ve daha fazlası.
+- **Bilgisayara kendisi sorar:** 30 dakikada bir ya da seçtiğiniz gibi, Cloudflare posta kutunuz üzerinden de. Düşük Güç Modunda ara verir. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır.
+- **Boş widget nedenini söyler:** dokununca uygulamada nedeni, yönergeyi ve önizlemeyi gösteren yeni bir sayfa açılır. iPhone dosyası artık uygulama ile widget'ların ortak alanını belirtir; böylece AltStore ve SideStore onu oluşturabilir. Sideloadly ve ücretsiz Apple kimliğiyle widget büyük olasılıkla yine boş kalır.
+
+## Android ve iPhone uygulamaları aynı seviyede (5.5.1)
+
+- **Android, uygulamayı açmadan:** canlı ilerleme oynama süresi, başarımlar veya ücretsiz paketlerle sınırlanabilir, tek düğmeyle her şeyi durdurur ve bir sonraki biten oyuna kadar geri sayım gösterir. Uygulama simgesine basılı tutunca durum, oynama süresi, ücretsiz paketler ve durdurma çıkar.
+- **Android, uygulamada:** bir oyunu doğrudan listeden başlatıp durdurun, mağaza sayfasını paylaşın, başarımlarını süzün ve ne zaman açtığınızı görün. Yeni ayarlar: sayıların ne sıklıkla yenileneceği, durdurmadan önce soru, titreşim ve uygulama geçişinde gizli önizleme (Android 13 ve sonrası).
+- **iPhone:** listeler sona gelince kendiliğinden yüklenmeye devam eder. iOS kamerayı veya bildirimleri engellerse uygulama artık bunu söyler ve siyah bir görüntü ya da hiçbir şey göstermek yerine doğru ayara götürür.
+- **Aynı adımda:** bu ayarlar artık Android ile iPhone arasında dolaşır, sıralamada hangi saatlerin sayıldığı da. Renkler ve tasarım her cihazda ayrı kalır. Yalnızca bir sistemin izin verdiği şeyler orada kalır, örneğin Android'de kendini güncelleme.
 
 ## Android uygulaması: PC olmadan deneyin (5.2.8)
 
@@ -344,3 +372,9 @@ PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretl
 **Proton VPN ve benzerleri burada işe yaramaz:** telefonu kendi cihazlarınıza değil internete götürürler ve Android aynı anda yalnızca bir VPN çalıştırır. Tailscale (kişisel kullanım için ücretsiz) kendi cihazlarınızı doğrudan ve şifreli bağlar.
 
 Geliştiriciler: API [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md) içinde açıklanmıştır.
+
+## Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda (5.4.4)
+
+- **20.000 saat yalnızca bir kez olur:** toplam oyun süren bir hedefe ulaşınca PC ve telefon uygulaması haber verir. Her hedef, yeniden başlatmadan sonra bile tam bir kez kutlanır. Hedefi bu güncellemeden en fazla 7 gün önce geçtiysen kutlama sonradan yapılır.
+- **Rahatsız etmez:** “Resmi göster” düğmesi olan küçük bir bildirim, o kadar. Sen oynarken bekler, geceleri de sabaha kadar bekler.
+- **Paylaşılacak bir resim:** saatlerin, aralıksız gün sayısı, tarih ve oyun sayısı; geniş, kare veya dikey. PC'de kaydeder ya da kopyalarsın, telefonda paylaşırsın. O zamana kadar cihazında kalır. Ulaşılan tüm hedefler *Ulaşılan hedefler* altında durur.

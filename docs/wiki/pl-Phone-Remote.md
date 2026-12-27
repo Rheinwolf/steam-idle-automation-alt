@@ -108,6 +108,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Naprawdę dociera wszystko:** przy „Wszystko” dziennik mógł stanąć po kilku tysiącach wierszy, bo jedna zgubiona odpowiedź kończyła całe wczytywanie. Przez internet mobilny, VPN lub twoją skrzynkę Cloudflare zdarza się to łatwo. Teraz aplikacja sama pyta ponownie i kontynuuje dokładnie od tego samego wiersza, bez luk i powtórzeń.
 - **Dopasowuje się do łącza:** porcje rosną przy szybkim połączeniu i maleją przy słabym. Gdy połączenia nie ma dłużej, wszystko, co już wczytano, zostaje, a wczytywanie samo rusza dalej, gdy tylko wróci, albo po dotknięciu „Wczytuj dalej”. Nowa musi być tylko aplikacja na telefonie.
 
+## Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon (5.4.8)
+
+- **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
+- **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.
+- **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 17 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
+- **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
+
 ## Aplikacja na Androida: zbudowana od nowa w stylu Pixela (4.8.8)
 
 - **Klocki samego Google:** Aplikacja na Androida korzysta teraz z najnowszego wyglądu Google, Material 3 Expressive: kolory z Twojej tapety, duże liczby, ruchome fale postępu i prawdziwe obrazki gier. Wygląda i porusza się jak aplikacje na Pixelu.
@@ -153,6 +160,27 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Starsze niż v5.1.3:** Android pozwala na to dopiero po odinstalowaniu, a to usuwa sparowane komputery, ustawienia i wiadomości z telefonu. Aplikacja umieszcza sprawdzony plik w „Pobrane” i pokazuje trzy pozostałe kroki. Na komputerze nic się nie zmienia.
 - **Automatyczne aktualizacje potem:** domyślnie aplikacja tylko powiadamia o nowych wersjach i nie wraca sama w górę. Wybierzesz to w zaawansowanych ustawieniach aktualizacji aplikacji.
 - **Nowa nazwa:** aplikacja na telefon nazywa się teraz *SIA: Remote Control* na Androidzie i iPhonie, krótko *SIA Remote* pod ikoną. SIA to Steam Idle Automation. Sparowane komputery zostają. Na iPhonie nie ma powrotu, bo Apple na to nie pozwala.
+
+## Android: widżet na ekran główny (5.4.7)
+
+- **Twój komputer na ekranie głównym:** widżet pokazuje postęp, pozostały czas i uruchomione gry z okładkami, które wypełniają się kolorem w miarę zbliżania się do celu. Dopasowuje się do rozmiaru, od wąskiego paska po całą listę. Dotknięcie otwiera właściwą stronę lub grę, jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje. Osiągnięcia widżet może tylko zatrzymać, bo aplikacja pyta przed ich odblokowaniem.
+- **Każdy widżet ma własne ustawienia:** który komputer, czas gry, osiągnięcia, darmowe pakiety lub wszystko naraz, jasny lub ciemny, przezroczystość, rozmiar tekstu, liczba i kolejność gier i wiele więcej. Dodasz go w ustawieniach aplikacji albo przytrzymując wolne miejsce na ekranie głównym; od Androida 12 zmienisz go, przytrzymując widżet.
+- **Oszczędza baterię, także poza domem:** pyta co 30 minut (można zmienić albo tylko po dotknięciu), robi przerwę przy słabej baterii i działa też przez twoją skrzynkę Cloudflare. Dopóki włączona jest aplikacja lub „Powiadamiaj od razu”, po prostu słucha. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną. W demo pokazuje tylko wymyślony komputer.
+- **Android: „Pokazuj okładki gier” można wyłączyć:** wtedy ani aplikacja, ani widżet nie pobierają obrazów ze Steam. Polityka prywatności już obiecywała ten przełącznik, ale dotąd miała go tylko aplikacja na iPhone'a.
+
+## iPhone: widżet dogania Androida (5.5.0)
+
+- **Duża wersja, pozostały czas i przyciski:** widżet jest teraz także duży, a na iPadzie bardzo duży, z listą uruchomionych gier, których okładki wypełniają się kolorem. Pokazuje pozostały czas. Jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje, bez otwierania aplikacji. Osiągnięcia można tam tylko zatrzymać, bo aplikacja pyta, zanim je odblokuje.
+- **Każdy widżet ma własne ustawienia:** przytrzymaj go i wybierz „Edytuj widżet”. Który komputer, który obszar lub wszystko naraz, jasny lub ciemny, kolor, rozmiar tekstu, liczba i kolejność gier, jak często pyta i wiele więcej.
+- **Sam pyta komputer:** co 30 minut lub jak wybierzesz, także przez twoją skrzynkę Cloudflare. W trybie niskiego zużycia energii robi przerwę. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną.
+- **Pusty widżet mówi dlaczego:** dotknięcie prowadzi do nowej strony w aplikacji z powodem, instrukcją i podglądem. Plik dla iPhone'a podaje teraz schowek wspólny dla aplikacji i widżetów, aby AltStore i SideStore mogły go utworzyć. Z Sideloadly i darmowym Apple ID widżet prawdopodobnie nadal będzie pusty.
+
+## Aplikacje na Androida i iPhone'a na równym poziomie (5.5.1)
+
+- **Android, bez otwierania aplikacji:** postęp na żywo można ograniczyć do czasu gry, osiągnięć lub darmowych pakietów, jednym przyciskiem zatrzymuje wszystko i pokazuje odliczanie do następnej ukończonej gry. Przytrzymanie ikony aplikacji daje stan, czas gry, darmowe pakiety i zatrzymanie.
+- **Android, w aplikacji:** uruchamiaj i zatrzymuj grę prosto z listy, udostępniaj jej stronę w sklepie, filtruj osiągnięcia i sprawdzaj, kiedy je odblokowano. Nowe ustawienia: jak często odświeżają się liczby, pytanie przed zatrzymaniem, wibracje i ukryty podgląd na liście aplikacji (od Androida 13).
+- **iPhone:** listy same wczytują się dalej po dojściu do końca. Jeśli iOS blokuje aparat lub powiadomienia, aplikacja teraz o tym mówi i prowadzi do właściwego ustawienia zamiast pokazywać czarny obraz albo nic.
+- **Równym krokiem:** te ustawienia wędrują teraz między Androidem a iPhone'em, także to, które godziny liczą się w rankingu. Kolory i wygląd pozostają osobne na każdym urządzeniu. To, na co pozwala tylko jeden system, zostaje tam, na przykład samodzielna aktualizacja na Androidzie.
 
 ## Aplikacja na Androida: wypróbuj bez komputera (5.2.8)
 
@@ -344,3 +372,9 @@ Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj
 **Proton VPN i podobne tu nie pomogą:** prowadzą telefon do internetu, a nie do Twoich urządzeń, a Android pozwala na jeden VPN naraz. Tailscale (darmowy do użytku prywatnego) łączy Twoje urządzenia bezpośrednio i szyfrowanie.
 
 Programiści: API jest opisane w [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie (5.4.4)
+
+- **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
+- **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.
+- **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.

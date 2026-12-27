@@ -92,6 +92,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "game" -> game(n("appid"))
             "review" -> review(n("year"))
             "achievements" -> achievements(n("appid"))
+            "voice" -> voice(q("q"))
             "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
             "pings" -> if (post) timed(b) else history(q("since").toLongOrNull() ?: 0)
             "net" -> if (post) j("ok" to true) else net(n("limit", 100))
@@ -101,9 +102,10 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         }
     }
 
+    private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards") + listOf(
-        "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle",
+    private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice") + listOf(
+        "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "stop_all",
         "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load",
     ).map { "action:$it" }
 
@@ -164,9 +166,25 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         return j(
             "ok" to true, "appid" to appid, "name" to r.name, "kind" to "game", "hours" to r.hours, "recent_hours" to r.hours / 2, "playtime" to play,
             "price" to j("currency" to "EUR", "free" to false, "regular" to 19.99, "current" to 9.99, "lowest" to 4.99, "chosen" to 9.99, "per_hour" to 9.99 / maxOf(1.0, r.hours), "target_hours" to GOAL),
-            "beat" to j("main" to 12.0, "extra" to 20.0, "full" to 35.0), "proton" to j("tier" to "gold", "reports" to 42),
+            "beat" to j("main" to 12.0, "extra" to 20.0, "full" to 35.0), "proton" to j("tier" to "gold", "reports" to 42), "chase" to chase(r.hours),
         ).apply { if (r.total > 0) put("achievements", json(r, on).put("mode", "achievements").put("state", if (r.ach >= r.total) "done" else "open").put("protected", 0)) }
     }
+
+    /** Two players to catch up with: the first one stopped, the second one goes on with six hours a day. */
+    private fun chase(mine: Double) = j(
+        "pace" to 24.0,
+        "players" to listOf(Triple("1", mine + 2400, null), Triple("2", mine + 720, 6.0)).map { (name, hours, pace) ->
+            fun case(id: String, kind: String, days: Double?) = j("case" to id, "kind" to kind, "days" to days)
+            val gap = hours - mine
+            j(
+                "name" to "Player $name", "hours" to hours, "gap" to gap, "pace" to pace,
+                "cases" to listOf(
+                    case("still", "reached", gap / 24), if (pace == null) case("same", "unknown", null) else case("same", "reached", gap / (24 - pace)),
+                    case("nonstop", "keeps", null),
+                ),
+            )
+        },
+    )
 
     private fun achievements(appid: Int): JSONObject {
         val r = row(appid)
@@ -177,6 +195,29 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "time" to if (open) 0 else now - (i + 1) * 86_400L, "percent" to maxOf(1.5, 90 - i * 88.0 / r.total),
             )
         })
+    }
+
+    // ---- voice commands ----
+    /** The demo only knows the example sentences and the names of its games; the understanding itself is the work of a PC. */
+    private fun voice(said: String): JSONObject {
+        if (said.isBlank()) return j("ok" to true, "hints" to rows.map { it.name })
+        fun plain(s: String) = s.lowercase(Locale.ROOT).map { if (it.isLetterOrDigit()) it else ' ' }.joinToString("").split(' ').filter { it.isNotEmpty() }
+        fun rest(key: String) = plain(t(key).replace("%1\$s", " "))
+        val words = plain(said); val all = words.joinToString(" "); val on = running()
+        fun same(key: String) = all == rest(key).joinToString(" ")
+        fun has(key: String) = rest(key).let { r -> r.isNotEmpty() && r.all { w -> w in words || (w.length > 3 || w.any { it.code > 0x2E80 }) && w in all } }
+        fun answer(kind: String, sure: Boolean, vararg more: Pair<String, Any?>) = j("ok" to true, "heard" to said.trim(), "kind" to kind, "sure" to sure, "note" to "", "games" to emptyList<JSONObject>(), *more)
+        when {
+            same("vo_ex_all") -> return answer("stop_all", true)
+            same("vo_ex_part") -> return answer("start", true, "part" to "playtime")
+            same("vo_ex_status") -> return answer("status", true)
+        }
+        words.firstNotNullOfOrNull { w -> Regex("\\d+").find(w)?.value?.toIntOrNull()?.takeIf { it in 1..32 } }?.let { if (rows.none { r -> r.name.lowercase(Locale.ROOT) in said.lowercase(Locale.ROOT) }) return answer("slots", true, "value" to it) }
+        val full = rows.filter { plain(it.name).joinToString(" ") in all }
+        val hits = full.ifEmpty { rows.filter { r -> plain(r.name).any { it.length > 3 && it in all } } }
+        if (hits.isEmpty()) return answer("unknown", false)
+        val kind = if (has("vo_ex_stop")) "game_stop" else if (has("vo_ex_open")) "open" else "game_start"
+        return answer(kind, full.size == 1, "games" to hits.take(5).map { j("appid" to it.appid, "name" to it.name, "state" to if (it in on) "running" else if (it.done) "done" else "") })
     }
 
     // ---- commands ----
@@ -193,7 +234,11 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             }
             "free_start", "free_stop" -> freeOn = start
             "set_playtime_slots" -> slots = body.optInt("value", slots).coerceIn(1, 32)
-            "game_toggle" -> rows.filter { it.appid == body.optInt("appid") }.forEach { it.picked = !it.picked }
+            "game_toggle" -> rows.filter { it.appid == body.optInt("appid") }.forEach {
+                it.picked = when (body.text("want")) { "start" -> true; "stop" -> false; else -> !it.picked }
+                if (body.text("want") == "start") playtimeOn = true
+            }
+            "stop_all" -> { playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = 0; cardsDone = cardsNow(); cardsAt = 0 }
             "notify_test" -> news += j("seq" to news.size + 1, "kind" to "notice", "text" to t("ios_demo_banner"))
             "library_reload", "boom_seen", "cards_load" -> { }
             "cards_start" -> if (cardsAt == 0L) cardsAt = clock()
@@ -358,8 +403,12 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "paid" to j("total_hours" to part, "running" to active / 2, "per_day" to 48, "reached" to above(part) - 100, "steps" to listOf(step(above(part), part, 48))),
                 "known" to j("total_hours" to counted, "running" to active, "per_day" to 72, "reached" to above(counted) - 100, "steps" to listOf(step(above(counted), counted, 72)), "left_out" to 3),
             ),
+            "party" to j(
+                "reached" to listOf(j("hours" to next - 100, "name" to "", "at" to reachedAt, "total" to next - 99.8, "games" to rows.size, "view" to "all")),
+                "animate" to true, "humor" to true, "picture" to j("form" to "square", "look" to "auto", "name" to "", "date" to true, "days" to true, "games" to true),
+            ),
             "schedule" to j("enabled" to false, "rules" to 0, "modes" to JSONObject()),
-            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(),
+            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(), "cost" to cost(),
         )
     }
 
@@ -379,6 +428,16 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "on" to on, "stopping" to false, "paused" to false, "loading" to false, "loaded" to true, "error" to "", "ready" to true, "mode" to "sweep", "hold" to true, "held" to on,
             "games" to open, "count" to open.size, "drops" to left.size, "minutes" to if (left.isEmpty()) null else left.size * 30 - if (on) 30 - next else 0, "pace" to 30, "arrived" to came, "today" to came,
             "came" to deal.take(came).mapIndexed { i, r -> j("at" to now - (came - 1 - i) * 30L, "appid" to r.appid, "name" to r.name, "card" to "${r.name} #${i + 1}", "left" to deal.drop(i + 1).count { it === r }) }.reversed(),
+        )
+    }
+
+    /** 60 W for 14 hours a day since 40 days. */
+    private fun cost(): JSONObject {
+        val days = linkedMapOf("today" to 0.5, "week" to 6.5, "month" to 20.0, "year" to 40.0, "all" to 40.0); val perDay = 0.06 * 14
+        return j(
+            "currency" to "EUR", "main" to "month", "typical" to true, "since" to clock() / 1000 - 40 * 86_400L, "watts" to 60, "price" to 0.373, "extra_watts" to null,
+            "around" to 0.06 * 24 * 30 * 0.373, "per_thousand" to 1.6,
+            "periods" to JSONObject(days.mapValues { (_, n) -> j("cost" to n * perDay * 0.373, "kwh" to n * perDay, "seconds" to (n * 14 * 3600).toInt(), "game_seconds" to (n * 14 * 3600 * 14).toInt()) }),
         )
     }
 
