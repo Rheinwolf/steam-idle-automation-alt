@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.4.0] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Alterado – Caçador de ranking: posições e horas em uma só lista, cartões de números no topo

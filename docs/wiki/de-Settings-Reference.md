@@ -541,6 +541,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `swap_people` | [] | Karten tauschen – Person hinzufügen (5.0.3) |
 | `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (5.0.3) |
 | `boom_timer_seconds` | 120 | Selbstzerstörungsmodus – Sicherheits-Timer (Sekunden, mindestens 120) (5.0.4) |
+| `boom_what` | `idle` | Selbstzerstörungsmodus – Art der Selbstzerstörung. „In echt“ heißt: Steam startet das Spiel, als hättest du auf Spielen geklickt. Programme, Werkzeuge und Spiele, die noch ein Update brauchen, bleiben draußen, ebenso alles, was die Schutzregeln aussperren. Spiele, die über einen anderen Launcher laufen, musst du eventuell selbst schließen. `idle` = Die ganze Bibliothek im Idle / `real` = Alle installierten Spiele in echt / `both` = Beides: Installierte in echt, der Rest im Idle (5.4.0) |
+| `boom_phone` | off | Selbstzerstörungsmodus – Handys dürfen diesen Modus starten. Aus (empfohlen): Kein Handy kann ihn starten, auch kein Admin-Handy. Stoppen geht immer. Diesen Schalter kann man nur hier am PC ändern. (5.4.0) |
+| `boom_real_pause` | 5.0 | Selbstzerstörungsmodus – Echte Spiele: Pause zwischen zwei (Sekunden) (5.4.0) |
+| `boom_real_max` | 0 | Selbstzerstörungsmodus – Echte Spiele: höchstens (0 = alle) (5.4.0) |
+| `boom_real_grace` | 10 | Selbstzerstörungsmodus – Echte Spiele: Zeit zum freiwilligen Schließen (Sekunden) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Selbstzerstörungsmodus – Was startet (5.0.4) |
 | `boom_excluded` | off | Selbstzerstörungsmodus – Auch ausgeschlossene Spiele starten (5.0.4) |
 | `boom_wave` | 10 | Selbstzerstörungsmodus – Spiele je Welle (5.0.4) |

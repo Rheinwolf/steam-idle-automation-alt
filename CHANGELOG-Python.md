@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.4.0] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Changed – Rank hunter: places and hours in one list, and the number cards on top

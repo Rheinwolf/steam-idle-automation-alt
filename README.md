@@ -486,6 +486,7 @@ steam-idle serve playtime
 | 5.3.7 | Phone app: the demo no longer mixes with your real PC | ✅ |
 | 5.3.8 | Ask Steam Ladder again with one tap, on the phone and on the PC | ✅ |
 | 5.3.9 | Rank hunter: places and hours in one list, and the number cards on top | ✅ |
+| 5.4.0 | Self-destruct mode: installed games for real, and no phone may start it | ✅ |
 
 ## For developers
 
