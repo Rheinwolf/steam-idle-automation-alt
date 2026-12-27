@@ -10,6 +10,10 @@
 
 - **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.3.9] – 2026-12-27
+
+개별 변경 사항 없음. 이 버전에서는 데스크톱 앱만 바뀝니다.
+
 ## [5.3.8] – 2026-12-27
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

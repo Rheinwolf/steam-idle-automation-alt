@@ -10,6 +10,15 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +21 (`tests`)
 
+## [5.3.9] – 2026-12-27
+
+### Modifié – Chasseur de classement : places et heures dans une seule liste, cartes de chiffres en haut
+- **Une liste au lieu de deux :** les prochaines places et les objectifs en heures sont réunis dans une liste triée par heures. Chaque ligne montre la place et les heures côte à côte. Pour un objectif comme 20 000 h, vous voyez aussi à quelle place il mène (≈ = estimation).
+- **Plus facile à lire jusqu'au bout :** une ligne sur deux est colorée et la ligne sous la souris ressort. *Paramètres → Chasseur de classement → Colorer en alternance la liste des places et des objectifs* propose lignes, colonnes, les deux ou rien.
+- **La vue d'ensemble d'abord :** les cartes avec les titres, le temps de jeu total, la valeur du compte et les succès sont maintenant au-dessus du chasseur de classement. Cela peut être désactivé (*Afficher les cartes de chiffres au-dessus du chasseur de classement*).
+- **Meilleure estimation :** une progression rapide ou lente ne fausse plus les places proches du top 100, et chaque ligne utilise le rythme affiché au-dessus de la liste.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [5.3.8] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
