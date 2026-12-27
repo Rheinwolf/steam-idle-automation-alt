@@ -13,6 +13,12 @@ A version that is missing here contains no changes to this program.
 - **Set in one place:** *Settings → Look → Size of the lists and whole rows*. There you also choose a fixed number of rows for all modes, the rows per zoom step and the rows per wheel notch.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

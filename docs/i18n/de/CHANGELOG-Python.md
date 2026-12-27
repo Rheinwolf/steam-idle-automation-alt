@@ -13,6 +13,12 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 - **An einer Stelle eingestellt:** *Einstellungen → Aussehen → Listengröße und Einrasten*. Dort wählst du auch eine feste Zeilenzahl für alle Modi, die Zeilen je Zoomstufe und die Zeilen je Mausrad-Raste.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

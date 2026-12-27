@@ -13,6 +13,12 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 - **Tek yerden ayarlanır:** *Ayarlar → Görünüm → Liste boyutu ve tam satırlar*. Orada tüm modlar için sabit satır sayısını, yakınlaştırma adımı başına satırı ve tekerlek tıkı başına satırı da seçersin.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

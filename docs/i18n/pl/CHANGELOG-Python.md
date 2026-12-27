@@ -13,6 +13,12 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 - **W jednym miejscu:** *Ustawienia → Wygląd → Rozmiar list i całe wiersze*. Wybierzesz tam też stałą liczbę wierszy dla wszystkich trybów, wiersze na krok powiększenia i wiersze na ząbek kółka.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

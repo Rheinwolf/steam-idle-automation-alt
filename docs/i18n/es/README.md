@@ -478,6 +478,7 @@ steam-idle serve playtime
 | 5.3.9 | Cazador de puestos: puestos y horas en una sola lista, tarjetas de números arriba | ✅ |
 | 5.4.0 | Modo autodestrucción: los juegos instalados de verdad, y ningún móvil puede iniciarlo | ✅ |
 | 5.4.1 | Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista | ✅ |
+| 5.4.2 | Todos los cromos pendientes de una tirada, con un aviso cuando llega uno | ✅ |
 | 5.4.3 | Listas del mismo tamaño en todos los modos, y solo filas completas | ✅ |
 
 ## Comunidad

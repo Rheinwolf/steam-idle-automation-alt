@@ -13,6 +13,12 @@ Una versione assente qui non contiene modifiche a questo programma.
 - **In un solo posto:** *Impostazioni → Aspetto → Dimensione degli elenchi e righe intere*. Lì scegli anche un numero fisso di righe per tutte le modalità, le righe per scatto di zoom e le righe per scatto della rotella.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -13,6 +13,12 @@
 - **한곳에서 설정:** *설정 → 모양 → 목록 크기와 온전한 행*. 모든 모드의 고정 행 수, 확대/축소 단계당 행 수, 휠 한 칸당 행 수도 여기서 고릅니다.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

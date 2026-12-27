@@ -13,6 +13,12 @@
 - **一处设置：** *设置 → 外观 → 列表大小与整行显示*。在那里还可以选择所有模式的固定行数、每级缩放的行数和滚轮每格的行数。
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

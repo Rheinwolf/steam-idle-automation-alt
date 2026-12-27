@@ -8,6 +8,10 @@ De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor
 
 Geen eigen wijzigingen. Deze versie verandert alleen de desktop-app.
 
+## [5.4.2] – 2026-12-27
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
 ## [5.4.1] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -8,6 +8,10 @@ The phone app shares the version number of the PC programs and is rebuilt for ev
 
 No individual changes. This version only changes the desktop app.
 
+## [5.4.2] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [5.4.1] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

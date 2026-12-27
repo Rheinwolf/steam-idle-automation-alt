@@ -13,6 +13,12 @@ Une version absente ici ne contient aucune modification de ce programme.
 - **Un seul endroit :** *Paramètres → Apparence → Taille des listes et lignes entières*. Vous y choisissez aussi un nombre fixe de lignes pour tous les modes, les lignes par cran de zoom et les lignes par cran de molette.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

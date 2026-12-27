@@ -13,6 +13,12 @@ Uma versão que não aparece aqui não traz mudanças para este programa.
 - **Em um só lugar:** *Configurações → Aparência → Tamanho das listas e linhas inteiras*. Lá você também escolhe um número fixo de linhas para todos os modos, as linhas por passo de zoom e as linhas por passo da roda.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
+## [5.4.2] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [5.4.1] – 2026-12-27
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

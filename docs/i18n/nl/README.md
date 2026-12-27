@@ -478,6 +478,7 @@ steam-idle serve playtime
 | 5.3.9 | Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan | ✅ |
 | 5.4.0 | Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten | ✅ |
 | 5.4.1 | Gratis en betaalde games na elkaar, en jij kiest de eerste lijst | ✅ |
+| 5.4.2 | Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is | ✅ |
 | 5.4.3 | Lijsten in elke modus even groot, en alleen hele rijen | ✅ |
 
 ## Community

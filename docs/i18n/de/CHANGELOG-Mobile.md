@@ -8,6 +8,10 @@ Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jed
 
 Keine eigenen Änderungen. Diese Version ändert nur die Desktop-App.
 
+## [5.4.2] – 2026-12-27
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [5.4.1] – 2026-12-27
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
