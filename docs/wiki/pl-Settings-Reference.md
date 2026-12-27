@@ -143,6 +143,12 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | W co dziś zagram? – „Nigdy naprawdę niegrane” do … godzin [0–100] / „Zapomniane” po … dniach bez grania [1–3650] / Nie powtarzaj ostatnich … propozycji [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | wł. / wł. / wł. | W co dziś zagram? – Licz tylko prawdziwe granie: odejmij czas nabity przez tę aplikację / Także darmowe gry / Także gry z rodziny Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | wył. / wył. / wł. | W co dziś zagram? – Także dema, narzędzia i ścieżki dźwiękowe / Także gry bez pełnych danych / Animuj toczenie kostki |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Kalkulator pościgu – Moje godziny dziennie (5.4.5): `nonstop` = całą dobę, `weeks` = jak w ostatnich dwóch tygodniach, `own` = własna liczba [1–24] |
+| `chase_lead` | 1 | Kalkulator pościgu – Tyle godzin przewagi liczy się jako wyprzedzenie |
+| `chase_still` / `chase_same` / `chase_nonstop` | wł. / wł. / wł. | Kalkulator pościgu – Pokaż te przypadki: Jeśli przestanie / Jeśli gra jak dotąd / Jeśli gra całą dobę |
+| `chase_sort` | `hours` | Kalkulator pościgu – Kolejność: `hours` = najpierw najwięcej godzin, `soon` = najpierw najszybciej wyprzedzeni |
+| `chase_refresh_hours` | 12 | Kalkulator pościgu – Czytaj publiczne profile ponownie po … godzinach (0 = tylko przyciskiem) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Kalkulator pościgu – Szukaj gry (AppID) / Gracz |
 | `dice_conds` / `dice_match` | `[]` / `all` | W co dziś zagram? – Własne warunki / Gra pasuje, jeśli spełnia: `all` = wszystkie warunki, `any` = co najmniej jeden warunek |
 | `dice_never` / `dice_last` | `[]` / `[]` | W co dziś zagram? – Nigdy nie proponuj (AppIDs) / Nie powtarzaj ostatnich … propozycji (AppIDs) |
 | `awake_on` | wł. | Uśpienie komputera – Nie usypiaj komputera, dopóki coś działa (5.1.7) |
@@ -310,6 +316,25 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_place_rows` | 5 | Ile następnych miejsc pokazywać (5.3.0) |
 | `rank_place_step` | 0 | Odstęp między miejscami. 1 = każde miejsce. 0 = automatycznie: okrągłe liczby pasujące do twojego miejsca. (5.3.0) |
 | `rank_place_since` | `day` | Porównuj moje miejsce z: `day` = poprzednim dniem, `week` = stanem sprzed tygodnia, `month` = stanem sprzed miesiąca, `start` = pierwszym odczytem (5.3.0) |
+| `party_on` | wł. | Świętuj, gdy łączny czas gry osiągnie cel (5.4.4) |
+| `party_goals` | `20000` | Cele do świętowania. Oddziel je znakiem ; i nadaj im nazwę, jeśli chcesz: 20k; Połowa = 50000 (5.4.4) |
+| `party_source` | `own` | Świętuj: `own` = tylko te cele / `countdown` = cele odliczania / `both` = jedne i drugie (5.4.4) |
+| `party_view` | `all` | Liczony czas łączny: `all` = Wszystko / `paid` = Tylko płatne gry / `known` = Liczy się dla Steam (5.4.4) |
+| `party_late_days` | 7 | Nadrób świętowanie do … dni później. Dla celów osiągniętych, zanim aplikacja mogła je świętować. 0 = nigdy. (5.4.4) |
+| `party_show` | `note` | Na komputerze: `note` = mały komunikat z przyciskiem / `open` = od razu obraz, jeśli okno jest na wierzchu / `off` = nic, tylko wiersz w statystykach (5.4.4) |
+| `party_animate` | wł. | Rozsyp trochę konfetti (5.4.4) |
+| `party_wait_play` | wł. | Czekaj, gdy sam gram (5.4.4) |
+| `party_quiet` | wł. | Czekaj w czasie ciszy nocnej (5.4.4) |
+| `party_quiet_from` | 22 | Cisza od (godzina) (5.4.4) |
+| `party_quiet_to` | 8 | Cisza do (godzina) (5.4.4) |
+| `party_phone` | wł. | Powiadom też aplikację na telefonie (5.4.4) |
+| `party_humor` | wł. | Jedno zdanie z przekąsem pod liczbą (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = szeroki (1920 × 1080) / `square` = kwadratowy (1080 × 1080) / `story` = pionowy (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Kolory: `auto` = jak okno / `dark` = ciemne / `light` = jasne (5.4.4) |
+| `party_pic_name` | – | Nazwa na obrazie. Zostaw puste, aby obraz był bez nazwy. (5.4.4) |
+| `party_pic_date` | wł. | Data na obrazie (5.4.4) |
+| `party_pic_days` | wł. | Dni bez przerwy na obrazie (5.4.4) |
+| `party_pic_games` | wł. | Liczba gier na obrazie (5.4.4) |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |

@@ -143,6 +143,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Was spiele ich heute? – „Nie richtig gespielt“ bis … Stunden [0–100] / „Vergessen“ nach … Tagen ohne Spielen [1–3650] / Die letzten … Vorschläge nicht wiederholen [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | an / an / an | Was spiele ich heute? – Nur echtes Spielen zählen: die Idle-Zeit dieser App abziehen / Auch kostenlose Spiele / Auch Spiele der Steam-Familie |
 | `dice_other` / `dice_unknown` / `dice_animate` | aus / aus / an | Was spiele ich heute? – Auch Demos, Werkzeuge und Soundtracks / Auch Spiele, zu denen Angaben fehlen / Würfel rollen lassen |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Aufholrechner – Meine Stunden am Tag (5.4.5): `nonstop` = rund um die Uhr, `weeks` = wie in den letzten zwei Wochen, `own` = eigene Zahl [1–24] |
+| `chase_lead` | 1 | Aufholrechner – So viele Stunden Vorsprung gelten als überholt |
+| `chase_still` / `chase_same` / `chase_nonstop` | an / an / an | Aufholrechner – Diese Fälle zeigen: Wenn er aufhört / Wenn er so weitermacht / Wenn er 24/7 läuft |
+| `chase_sort` | `hours` | Aufholrechner – Reihenfolge: `hours` = meiste Stunden zuerst, `soon` = am schnellsten überholt zuerst |
+| `chase_refresh_hours` | 12 | Aufholrechner – Öffentliche Profile neu lesen nach … Stunden (0 = nur mit dem Knopf) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Aufholrechner – Spiel suchen (AppID) / Spieler |
 | `dice_conds` / `dice_match` | `[]` / `all` | Was spiele ich heute? – Eigene Bedingungen / Ein Spiel passt, wenn es: `all` = alle Bedingungen erfüllt, `any` = mindestens eine Bedingung erfüllt |
 | `dice_never` / `dice_last` | `[]` / `[]` | Was spiele ich heute? – Nie vorschlagen (AppIDs) / Die letzten … Vorschläge nicht wiederholen (AppIDs) |
 | `awake_on` | an | PC-Schlaf – PC wach halten, solange etwas läuft (5.1.7) |
@@ -310,6 +316,25 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_place_rows` | 5 | So viele nächste Plätze zeigen (5.3.0) |
 | `rank_place_step` | 0 | Schritte zwischen den Plätzen. 1 = jeder einzelne Platz. 0 = automatisch: runde Zahlen, die zu deinem Platz passen. (5.3.0) |
 | `rank_place_since` | `day` | Meinen Platz vergleichen mit: `day` = dem Vortag, `week` = der Vorwoche, `month` = dem Vormonat, `start` = dem allerersten Blick (5.3.0) |
+| `party_on` | an | Feiern, wenn die Gesamtspielzeit ein Ziel erreicht (5.4.4) |
+| `party_goals` | `20000` | Ziele zum Feiern. Mit ; trennen, auf Wunsch mit Namen: 20k; Halbzeit = 50000 (5.4.4) |
+| `party_source` | `own` | Gefeiert werden: `own` = nur diese Ziele / `countdown` = die Etappen des Countdowns / `both` = beide (5.4.4) |
+| `party_view` | `all` | Diese Gesamtspielzeit zählt: `all` = Gesamt / `paid` = Nur bezahlte Spiele / `known` = Zählt für Steam (5.4.4) |
+| `party_late_days` | 7 | Eine Feier bis zu … Tage später nachholen. Für Ziele, die erreicht wurden, bevor die App sie feiern konnte. 0 = nie. (5.4.4) |
+| `party_show` | `note` | Am PC: `note` = ein kleiner Hinweis mit Knopf / `open` = gleich das Bild, wenn das Fenster vorne ist / `off` = nichts, nur eine Zeile in der Statistik (5.4.4) |
+| `party_animate` | an | Ein bisschen Konfetti fallen lassen (5.4.4) |
+| `party_wait_play` | an | Warten, solange ich selbst spiele (5.4.4) |
+| `party_quiet` | an | Während der Ruhezeit warten (5.4.4) |
+| `party_quiet_from` | 22 | Ruhe ab (Uhr) (5.4.4) |
+| `party_quiet_to` | 8 | Ruhe bis (Uhr) (5.4.4) |
+| `party_phone` | an | Auch der Handy-App Bescheid geben (5.4.4) |
+| `party_humor` | an | Ein trockener Satz unter der Zahl (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = breit (1920 × 1080) / `square` = quadratisch (1080 × 1080) / `story` = hochkant (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Farben: `auto` = wie das Fenster / `dark` = dunkel / `light` = hell (5.4.4) |
+| `party_pic_name` | – | Name auf dem Bild. Leer lassen für ein Bild ohne Namen. (5.4.4) |
+| `party_pic_date` | an | Datum auf dem Bild (5.4.4) |
+| `party_pic_days` | an | Tage am Stück auf dem Bild (5.4.4) |
+| `party_pic_games` | an | Anzahl der Spiele auf dem Bild (5.4.4) |
 
 ## Achievements
 | Schlüssel | Standard | Bedeutung |

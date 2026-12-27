@@ -8,6 +8,22 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.4.5] – 2026-12-27
+
+### Novità – Calcolatore di rimonta per la classifica del tempo di gioco di un gioco
+- **Quando superi chi:** inserisci le ore di altri giocatori, anche più di uno alla volta. L'app mostra quanto ci vuole e in che giorno passi davanti: se l'altro si ferma, se continua così e se gioca 24 ore su 24. Le tue ore ci sono già.
+- **Un link invece di scrivere:** incolla il link a un profilo Steam pubblico e il PC prende le ore e il ritmo delle ultime due settimane direttamente da Steam. Per le ore scritte a mano l'app calcola il ritmo appena le inserisci di nuovo un giorno dopo.
+- **Dice anche «mai»:** un gioco conta al massimo 24 ore al giorno, quindi chi lo tiene sempre acceso non si può raggiungere. L'app avvisa anche quando il tuo tempo di gioco obiettivo fermerebbe il gioco prima.
+- **Dove si trova:** clic destro su un gioco nell'elenco del tempo di gioco → «Rimonta in classifica …», oppure il pulsante «Calcolatore di rimonta» nella pagina delle statistiche. Il telefono mostra il risultato nella pagina del gioco. L'app non legge le classifiche dei singoli giochi su steamladder.com; un link le apre.
+
+## [5.4.4] – 2026-12-27
+
+### Novità – Una piccola festa quando il tuo tempo di gioco totale raggiunge un traguardo, sul PC e sul telefono
+- **20.000 ore capitano una volta sola:** quando il tuo tempo di gioco totale raggiunge un traguardo, il PC e l'app per telefono te lo dicono. Ogni traguardo si festeggia esattamente una volta, anche dopo un riavvio. Se l'hai superato fino a 7 giorni prima di questo aggiornamento, la festa viene recuperata.
+- **Non disturba:** un piccolo avviso con il pulsante «Mostra immagine», nient'altro. Aspetta mentre giochi tu, e di notte fino al mattino.
+- **Un'immagine da condividere:** le tue ore, i giorni di fila, la data e il numero di giochi, in formato largo, quadrato o verticale. Sul PC la salvi o la copi, sul telefono la condividi. Fino ad allora resta sul tuo dispositivo. Tutti i traguardi raggiunti sono in *Traguardi raggiunti*.
+- **I tuoi traguardi:** 20.000 ore sono solo l'inizio. In *Impostazioni → Cacciatore di classifica → Festa per un traguardo* ne inserisci quanti vuoi, anche con un nome, oppure festeggi le tappe del conto alla rovescia. Anche coriandoli, ore di silenzio, colori e contenuto dell'immagine sono regolabili.
+
 ## [5.4.2] – 2026-12-27
 
 ### Novità – Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una

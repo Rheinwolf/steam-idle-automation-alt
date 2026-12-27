@@ -143,6 +143,12 @@
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 今天玩什麼？ – 「從未真正玩過」：不超過 … 小時 [0–100] / 「被遺忘」：… 天沒玩 [1–3650] / 不重複最近 … 個建議 [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | 開 / 開 / 開 | 今天玩什麼？ – 只算真正玩過的時間：扣除本程式掛機的時數 / 包括免費遊戲 / 包括 Steam 家庭的遊戲 |
 | `dice_other` / `dice_unknown` / `dice_animate` | 關 / 關 / 開 | 今天玩什麼？ – 包括試玩版、工具和原聲帶 / 包括資料不全的遊戲 / 顯示骰子滾動動畫 |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | 追趕計算器 – 我每天的時數 (5.4.5): `nonstop` = 全天不停, `weeks` = 與最近兩週相同, `own` = 自訂數值 [1–24] |
+| `chase_lead` | 1 | 追趕計算器 – 領先多少小時算超過 |
+| `chase_still` / `chase_same` / `chase_nonstop` | 開 / 開 / 開 | 追趕計算器 – 顯示這些情況: 如果對方停下 / 如果對方照舊 / 如果對方全天執行 |
+| `chase_sort` | `hours` | 追趕計算器 – 排序: `hours` = 時數最多的在前, `soon` = 最快超過的在前 |
+| `chase_refresh_hours` | 12 | 追趕計算器 – … 小時後重新讀取公開的個人檔案（0 = 僅用按鈕） |
+| `chase_game` / `chase_rivals` | 0 / `{}` | 追趕計算器 – 尋找遊戲 (AppID) / 玩家 |
 | `dice_conds` / `dice_match` | `[]` / `all` | 今天玩什麼？ – 自訂條件 / 遊戲符合的要求：: `all` = 滿足所有條件, `any` = 至少滿足一個條件 |
 | `dice_never` / `dice_last` | `[]` / `[]` | 今天玩什麼？ – 永不建議 (AppIDs) / 不重複最近 … 個建議 (AppIDs) |
 | `awake_on` | 開 | 電腦睡眠 – 有工作執行時保持電腦喚醒 (5.1.7) |
@@ -310,6 +316,25 @@
 | `rank_place_rows` | 5 | 顯示多少個接下來的名次 (5.3.0) |
 | `rank_place_step` | 0 | 名次之間的間隔. 1 = 每一個名次。0 = 自動：適合你名次的整數。 (5.3.0) |
 | `rank_place_since` | `day` | 將我的名次與以下時間比較: `day` = 前一天, `week` = 一週前, `month` = 一個月前, `start` = 第一次查詢時 (5.3.0) |
+| `party_on` | 開 | 總遊戲時間達到目標時慶祝 (5.4.4) |
+| `party_goals` | `20000` | 要慶祝的目標. 用 ; 分隔，也可以取名字：20k; 半程 = 50000 (5.4.4) |
+| `party_source` | `own` | 慶祝: `own` = 僅這些目標 / `countdown` = 倒數計時的目標 / `both` = 兩者都要 (5.4.4) |
+| `party_view` | `all` | 計入的總時間: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (5.4.4) |
+| `party_late_days` | 7 | 最多可在 … 天內補辦慶祝. 適用於應用程式還來不及慶祝就已達成的目標。0 = 從不。 (5.4.4) |
+| `party_show` | `note` | 在電腦上: `note` = 帶按鈕的小提示 / `open` = 視窗在最前面時直接顯示圖片 / `off` = 不提示，只在統計中顯示一行 (5.4.4) |
+| `party_animate` | 開 | 撒一點彩紙 (5.4.4) |
+| `party_wait_play` | 開 | 我自己在玩時先等等 (5.4.4) |
+| `party_quiet` | 開 | 安靜時段內先等等 (5.4.4) |
+| `party_quiet_from` | 22 | 安靜開始（點） (5.4.4) |
+| `party_quiet_to` | 8 | 安靜結束（點） (5.4.4) |
+| `party_phone` | 開 | 同時通知手機應用程式 (5.4.4) |
+| `party_humor` | 開 | 數字下方加一句冷幽默 (5.4.4) |
+| `party_pic_form` | `wide` | 格式: `wide` = 寬幅 (1920 × 1080) / `square` = 方形 (1080 × 1080) / `story` = 直幅 (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | 顏色: `auto` = 與視窗相同 / `dark` = 深色 / `light` = 淺色 (5.4.4) |
+| `party_pic_name` | – | 圖片上的名字. 留空則圖片上沒有名字。 (5.4.4) |
+| `party_pic_date` | 開 | 圖片上顯示日期 (5.4.4) |
+| `party_pic_days` | 開 | 圖片上顯示不間斷的天數 (5.4.4) |
+| `party_pic_games` | 開 | 圖片上顯示遊戲數量 (5.4.4) |
 
 ## 成就
 | 鍵 | 預設值 | 含義 |

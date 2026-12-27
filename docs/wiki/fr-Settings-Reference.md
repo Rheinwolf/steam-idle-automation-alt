@@ -143,6 +143,12 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | À quoi je joue aujourd'hui ? – « Jamais vraiment joué » jusqu'à … heures [0–100] / « Oublié » après … jours sans jouer [1–3650] / Ne pas répéter les … dernières propositions [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | activé / activé / activé | À quoi je joue aujourd'hui ? – Ne compter que le vrai jeu : retirer le temps généré par cette application / Aussi les jeux gratuits / Aussi les jeux de la famille Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | désactivé / désactivé / activé | À quoi je joue aujourd'hui ? – Aussi les démos, outils et bandes-son / Aussi les jeux dont les données manquent / Faire rouler le dé |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calculateur de rattrapage – Mes heures par jour (5.4.5): `nonstop` = 24 heures sur 24, `weeks` = comme ces deux dernières semaines, `own` = nombre personnel [1–24] |
+| `chase_lead` | 1 | Calculateur de rattrapage – Nombre d'heures d'avance pour compter comme dépassé |
+| `chase_still` / `chase_same` / `chase_nonstop` | activé / activé / activé | Calculateur de rattrapage – Afficher ces cas: S'il s'arrête / S'il continue ainsi / S'il tourne 24 h/24 |
+| `chase_sort` | `hours` | Calculateur de rattrapage – Ordre: `hours` = le plus d'heures d'abord, `soon` = dépassé le plus tôt d'abord |
+| `chase_refresh_hours` | 12 | Calculateur de rattrapage – Relire les profils publics après … heures (0 = seulement avec le bouton) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Calculateur de rattrapage – Chercher un jeu (AppID) / Joueur |
 | `dice_conds` / `dice_match` | `[]` / `all` | À quoi je joue aujourd'hui ? – Conditions personnelles / Un jeu correspond s'il remplit: `all` = toutes les conditions, `any` = au moins une condition |
 | `dice_never` / `dice_last` | `[]` / `[]` | À quoi je joue aujourd'hui ? – Jamais proposés (AppIDs) / Ne pas répéter les … dernières propositions (AppIDs) |
 | `awake_on` | activé | Veille du PC – Garder le PC éveillé tant que quelque chose tourne (5.1.7) |
@@ -310,6 +316,25 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_place_rows` | 5 | Nombre de prochaines places à afficher (5.3.0) |
 | `rank_place_step` | 0 | Écart entre les places. 1 = chaque place. 0 = automatique : des nombres ronds adaptés à votre place. (5.3.0) |
 | `rank_place_since` | `day` | Comparer ma place avec: `day` = la veille, `week` = il y a une semaine, `month` = il y a un mois, `start` = le tout premier relevé (5.3.0) |
+| `party_on` | activé | Fêter quand le temps de jeu total atteint un objectif (5.4.4) |
+| `party_goals` | `20000` | Objectifs à fêter. Séparez-les par ; et nommez-les si vous le souhaitez : 20k; Mi-chemin = 50000 (5.4.4) |
+| `party_source` | `own` | Fêter: `own` = seulement ces objectifs / `countdown` = les objectifs du compte à rebours / `both` = les deux (5.4.4) |
+| `party_view` | `all` | Le total qui compte: `all` = Tout / `paid` = Jeux payants uniquement / `known` = Compte pour Steam (5.4.4) |
+| `party_late_days` | 7 | Rattraper une fête jusqu'à … jours plus tard. Pour les objectifs atteints avant que l'app puisse les fêter. 0 = jamais. (5.4.4) |
+| `party_show` | `note` | Sur le PC: `note` = un petit message avec un bouton / `open` = l'image tout de suite, si la fenêtre est au premier plan / `off` = rien, seulement une ligne dans les statistiques (5.4.4) |
+| `party_animate` | activé | Laisser tomber quelques confettis (5.4.4) |
+| `party_wait_play` | activé | Attendre pendant que je joue (5.4.4) |
+| `party_quiet` | activé | Attendre pendant les heures calmes (5.4.4) |
+| `party_quiet_from` | 22 | Calme à partir de (heure) (5.4.4) |
+| `party_quiet_to` | 8 | Calme jusqu'à (heure) (5.4.4) |
+| `party_phone` | activé | Prévenir aussi l'app mobile (5.4.4) |
+| `party_humor` | activé | Une phrase pince-sans-rire sous le nombre (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = large (1920 × 1080) / `square` = carré (1080 × 1080) / `story` = vertical (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Couleurs: `auto` = comme la fenêtre / `dark` = sombre / `light` = clair (5.4.4) |
+| `party_pic_name` | – | Nom sur l'image. Laissez vide pour une image sans nom. (5.4.4) |
+| `party_pic_date` | activé | Date sur l'image (5.4.4) |
+| `party_pic_days` | activé | Jours sans interruption sur l'image (5.4.4) |
+| `party_pic_games` | activé | Nombre de jeux sur l'image (5.4.4) |
 
 ## Succès
 | Clé | Défaut | Signification |

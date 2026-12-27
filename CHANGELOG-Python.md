@@ -4,6 +4,18 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.4.5] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
+## [5.4.4] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +45 (`tests`)
+
 ## [5.4.3] – 2026-12-27
 
 ### Added – Lists of the same size in every mode, and only whole rows
