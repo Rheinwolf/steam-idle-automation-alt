@@ -138,6 +138,7 @@ class Files(unittest.TestCase):
             pc.read(self.folder), pc.read(self.folder)
             self.assertEqual(read.call_count, 1)
             self.write(2026, {"1": {idle: {f"{a}-10": a + 36000}}})
+            os.utime(self.folder / "play_history_2026.json", (NOW, NOW))  # the clock of Windows files ticks too slowly for two writes in a row
             self.assertEqual(pc.read(self.folder), [[(a, a + 36000)]])
 
     def test_block_for_the_phone(self):
