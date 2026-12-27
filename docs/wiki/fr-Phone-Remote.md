@@ -108,6 +108,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Tout arrive vraiment :** avec « Tout », le journal pouvait s'arrêter après quelques milliers de lignes, car une seule réponse perdue mettait fin au chargement. En données mobiles, par un VPN ou votre boîte aux lettres Cloudflare, cela arrive facilement. L'application redemande maintenant d'elle-même et continue exactement à la même ligne, sans trou ni doublon.
 - **Il s'adapte à la connexion :** les morceaux grandissent quand elle est rapide et rétrécissent quand elle est mauvaise. Si la connexion reste absente plus longtemps, tout ce qui est chargé reste, et la suite arrive d'elle-même dès son retour, ou avec « Continuer le chargement ». Seule l'application du téléphone doit être à jour.
 
+## Dites à votre PC quoi faire : commandes vocales dans l'app mobile (5.4.8)
+
+- **Dire ou taper :** un bouton micro dans l'aperçu ouvre la page. « Lance Portal 2 », « Arrête tout » et « 12 jeux en même temps » fonctionnent, et le PC trouve le jeu même si le nom n'a été compris qu'à moitié.
+- **Montrer d'abord, exécuter ensuite :** vous voyez ce qui a été entendu et ce que le PC ferait, et seul votre appui l'exécute. Au choix, la commande part après 3 secondes ou ne demande qu'en cas de doute. Débloquer des succès exige toujours un appui à part.
+- **Aucun nouveau service, aucun coût :** la reconnaissance vocale du téléphone écoute, votre PC comprend la phrase, en 17 langues. L'app Android n'a pas accès au micro ; l'iPhone demande une fois.
+- **iPhone : aussi avec Siri et Raccourcis :** « Commande pour GAMING-PC » demande la phrase, répète ce qui a été compris, puis l'exécute.
+
 ## Application Android : entièrement refaite dans le style Pixel (4.8.8)
 
 - **Les briques de Google :** L'application Android utilise maintenant le design le plus récent de Google, Material 3 Expressive : les couleurs de votre fond d'écran, de grands chiffres, des vagues de progression animées et de vraies images de jeux. Elle ressemble aux applications d'un Pixel et bouge comme elles.
@@ -358,3 +365,9 @@ Installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et uti
 **Proton VPN & co. n'aident pas ici :** ils mènent le téléphone vers internet, pas vers vos propres appareils, et Android n'autorise qu'un VPN à la fois. Tailscale (gratuit pour un usage privé) relie vos appareils directement et de façon chiffrée.
 
 Développeurs : l'API est décrite dans [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone (5.4.4)
+
+- **20 000 heures, cela n'arrive qu'une fois :** quand votre temps de jeu total atteint un objectif, le PC et l'application mobile vous le disent. Chaque objectif est fêté exactement une fois, même après un redémarrage. S'il a été dépassé jusqu'à 7 jours avant cette mise à jour, la fête est rattrapée.
+- **Elle ne dérange pas :** une petite note avec le bouton « Voir l'image », rien de plus. Elle attend tant que vous jouez vous-même, et la nuit jusqu'au matin.
+- **Une image à partager :** vos heures, les jours d'affilée, la date et le nombre de jeux, en large, carré ou vertical. Sur le PC vous l'enregistrez ou la copiez, sur le téléphone vous la partagez. Jusque-là, elle reste sur votre appareil. Tous les objectifs atteints se trouvent sous *Objectifs atteints*.

@@ -108,6 +108,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Alles komt echt aan:** bij “Alles” kon het logboek na een paar duizend regels stoppen, omdat één enkel verloren antwoord het hele laden beëindigde. Via mobiele data, een VPN of je Cloudflare-postbus gebeurt dat snel. Nu vraagt de app vanzelf opnieuw en gaat ze op precies dezelfde regel verder, zonder gaten en zonder dubbele regels.
 - **Het past zich aan de verbinding aan:** de stukken groeien bij een snelle verbinding en krimpen bij een slechte. Blijft de verbinding langer weg, dan blijft alles wat al geladen is staan, en gaat het vanzelf verder zodra ze terug is, of met “Verder laden”. Alleen de telefoon-app moet hiervoor nieuw zijn.
 
+## Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app (5.4.8)
+
+- **Zeggen of typen:** een microfoonknop in het overzicht opent de pagina. “Start Portal 2”, “Stop alles” en “12 spellen tegelijk” werken, en de pc vindt het spel ook als de naam maar half is verstaan.
+- **Eerst tonen, dan uitvoeren:** je ziet wat er is gehoord en wat de pc zou doen, en pas jouw tik voert het uit. Als je wilt gebeurt het na 3 seconden of wordt alleen bij twijfel gevraagd. Prestaties ontgrendelen vraagt altijd een eigen tik.
+- **Geen nieuwe dienst, geen kosten:** de spraakherkenning van de telefoon luistert, je pc begrijpt de zin, in 17 talen. De Android-app krijgt geen toegang tot de microfoon; de iPhone vraagt het één keer.
+- **iPhone: ook met Siri en Opdrachten:** “Opdracht voor GAMING-PC” vraagt om de zin, herhaalt wat is begrepen en voert het dan uit.
+
 ## Android-app: van de grond af opnieuw gebouwd in Pixel-stijl (4.8.8)
 
 - **Googles eigen bouwstenen:** De Android-app gebruikt nu Googles nieuwste ontwerp, Material 3 Expressive: de kleuren van je achtergrond, grote getallen, bewegende voortgangsgolven en echte spelafbeeldingen. Hij ziet eruit en beweegt als de apps op een Pixel.
@@ -358,3 +365,9 @@ Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het 
 **Proton VPN en co. helpen hier niet:** ze leiden de telefoon naar internet, niet naar je eigen apparaten, en Android draait maar één VPN tegelijk. Tailscale (gratis voor privégebruik) verbindt je eigen apparaten direct en versleuteld.
 
 Ontwikkelaars: de API staat beschreven in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon (5.4.4)
+
+- **20.000 uur bereik je maar één keer:** als je totale speeltijd een doel bereikt, melden de pc en de telefoon-app het. Elk doel wordt precies één keer gevierd, ook na een herstart. Was het tot 7 dagen voor deze update al bereikt, dan wordt het feestje ingehaald.
+- **Het stoort niet:** een kleine melding met de knop “Afbeelding tonen”, meer niet. Ze wacht zolang je zelf speelt, en 's nachts tot de ochtend.
+- **Een afbeelding om te delen:** je uren, de dagen achter elkaar, de datum en het aantal games, breed, vierkant of staand. Op de pc bewaar of kopieer je haar, op de telefoon deel je haar. Tot dan blijft ze op je apparaat. Alle bereikte doelen staan onder *Bereikte doelen*.

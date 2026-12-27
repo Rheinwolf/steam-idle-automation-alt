@@ -108,6 +108,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Naprawdę dociera wszystko:** przy „Wszystko” dziennik mógł stanąć po kilku tysiącach wierszy, bo jedna zgubiona odpowiedź kończyła całe wczytywanie. Przez internet mobilny, VPN lub twoją skrzynkę Cloudflare zdarza się to łatwo. Teraz aplikacja sama pyta ponownie i kontynuuje dokładnie od tego samego wiersza, bez luk i powtórzeń.
 - **Dopasowuje się do łącza:** porcje rosną przy szybkim połączeniu i maleją przy słabym. Gdy połączenia nie ma dłużej, wszystko, co już wczytano, zostaje, a wczytywanie samo rusza dalej, gdy tylko wróci, albo po dotknięciu „Wczytuj dalej”. Nowa musi być tylko aplikacja na telefonie.
 
+## Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon (5.4.8)
+
+- **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
+- **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.
+- **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 17 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
+- **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
+
 ## Aplikacja na Androida: zbudowana od nowa w stylu Pixela (4.8.8)
 
 - **Klocki samego Google:** Aplikacja na Androida korzysta teraz z najnowszego wyglądu Google, Material 3 Expressive: kolory z Twojej tapety, duże liczby, ruchome fale postępu i prawdziwe obrazki gier. Wygląda i porusza się jak aplikacje na Pixelu.
@@ -358,3 +365,9 @@ Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj
 **Proton VPN i podobne tu nie pomogą:** prowadzą telefon do internetu, a nie do Twoich urządzeń, a Android pozwala na jeden VPN naraz. Tailscale (darmowy do użytku prywatnego) łączy Twoje urządzenia bezpośrednio i szyfrowanie.
 
 Programiści: API jest opisane w [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie (5.4.4)
+
+- **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
+- **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.
+- **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.

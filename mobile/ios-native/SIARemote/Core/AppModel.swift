@@ -55,6 +55,13 @@ final class AppModel {
         var p = prefs; p.netSeen[id] = r.id; setPrefs(p)
     }
 
+    /// A goal of the last two weeks whose picture was not looked at yet (v5.4.4).
+    var freshGoal: Reached? { details?.party?.fresh(seen: openId.flatMap { prefs.partySeen[$0] } ?? 0) }
+    func sawParty() {
+        guard let id = openId, let goal = details?.party?.newest, goal.at > (prefs.partySeen[id] ?? 0) else { return }
+        var p = prefs; p.partySeen[id] = goal.at; setPrefs(p)
+    }
+
     // lists
     var list: GameList = .playtime
     var filter = "all"
@@ -598,11 +605,11 @@ final class AppModel {
     /// The PC offers it and this phone may do it. The PC checks that once more itself.
     func can(_ action: String) -> Bool { status?.me?.may(action) != false && ping?.can(action) ?? true }
 
-    func action(_ name: String, _ extra: JSON = [:]) async {
+    func action(_ name: String, _ extra: JSON = [:], title: String = "") async {
         guard let pc = current else { return }
         do {
             let msg = try await api(pc).action(name, extra)
-            show(msg.isEmpty ? t("sent") : msg)
+            show([title, msg.isEmpty ? t("sent") : msg].filter { !$0.isEmpty }.joined(separator: ": "))
             if name.hasSuffix("_start") { Haptics.started(prefs) } else if name.hasSuffix("_stop") { Haptics.stopped(prefs) } else { Haptics.success(prefs) }
         } catch let e as ApiError {
             sorry(e)
@@ -621,6 +628,28 @@ final class AppModel {
         case .cert: conn = .cert
         default: show(t("err_offline")); Haptics.error(prefs)
         }
+    }
+
+    // MARK: - voice commands (v5.4.8)
+
+    /// The PC understands sentences, and this phone may do more than look.
+    var voiceOn: Bool { ping?.canVoice == true && can("game_toggle") }
+    var voiceHints: [String] { hints.pc == openId ? hints.names : [] }
+    private var hints: (pc: String?, names: [String]) = (nil, [])
+
+    func loadVoiceHints() async {
+        guard let pc = current, voiceHints.isEmpty, let names = try? await api(pc).voiceHints() else { return }
+        hints = (pc.id, names)
+    }
+
+    /// Asks the PC what the text means. Nothing happens there.
+    func understand(_ text: String) async -> Heard? {
+        guard let pc = current else { return nil }
+        do {
+            let got = try await api(pc).voice(String(text.prefix(200)), Voice.language(prefs))
+            return openId == pc.id ? got : nil
+        } catch let e as ApiError { if !Task.isCancelled { sorry(e) } } catch {}
+        return nil
     }
 
     // MARK: - self-destruct mode (v5.0.4)
@@ -926,7 +955,7 @@ final class AppModel {
         var p = prefs
         p.hidden.removeAll { $0 == id }
         if p.start == id { p.start = "auto" }
-        p.netSeen[id] = nil; p.netRead[id] = nil
+        p.netSeen[id] = nil; p.netRead[id] = nil; p.partySeen[id] = nil
         setPrefs(p)
         openId = nil
         if !p.overview { openStart() }

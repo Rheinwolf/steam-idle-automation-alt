@@ -108,6 +108,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Gerçekten her şey geliyor:** “Tümü” seçiliyken günlük birkaç bin satırdan sonra durabiliyordu, çünkü kaybolan tek bir yanıt bütün yüklemeyi bitiriyordu. Mobil veride, VPN üzerinden ya da Cloudflare posta kutunuzla bu kolayca olur. Artık uygulama kendiliğinden yeniden soruyor ve tam aynı satırdan, eksiksiz ve tekrarsız devam ediyor.
 - **Bağlantıya uyum sağlıyor:** parçalar hızlı bağlantıda büyür, kötü bağlantıda küçülür. Bağlantı daha uzun süre gelmezse yüklenen her şey kalır ve bağlantı döner dönmez ya da “Yüklemeye devam et” ile sürer. Bunun için yalnızca telefon uygulamasının yeni olması gerekir.
 
+## Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar (5.4.8)
+
+- **Söyle veya yaz:** genel bakıştaki mikrofon düğmesi sayfayı açar. “Portal 2 başlat”, “Her şeyi durdur” ve “Aynı anda 12 oyun” çalışır; ad yarım anlaşılsa bile PC oyunu bulur.
+- **Önce göster, sonra uygula:** ne duyulduğunu ve PC'nin ne yapacağını görürsün, yalnızca senin dokunuşun uygular. İstersen 3 saniye sonra çalışır ya da yalnızca emin değilse sorar. Başarım açmak her zaman ayrı bir dokunuş ister.
+- **Yeni hizmet yok, masraf yok:** telefonun konuşma tanıması dinler, cümleyi PC'n anlar, 17 dilde. Android uygulaması mikrofona erişmez; iPhone bir kez sorar.
+- **iPhone: Siri ve Kestirmeler ile de:** “GAMING-PC için komut” cümleyi sorar, ne anladığını tekrarlar ve sonra uygular.
+
 ## Android uygulaması: Pixel görünümüyle sıfırdan yapıldı (4.8.8)
 
 - **Google'ın kendi yapı taşları:** Android uygulaması artık Google'ın en yeni tasarımı Material 3 Expressive'i kullanıyor: duvar kâğıdının renkleri, büyük rakamlar, hareketli ilerleme dalgaları ve gerçek oyun görselleri. Bir Pixel'deki uygulamalar gibi görünüyor ve hareket ediyor.
@@ -358,3 +365,9 @@ PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretl
 **Proton VPN ve benzerleri burada işe yaramaz:** telefonu kendi cihazlarınıza değil internete götürürler ve Android aynı anda yalnızca bir VPN çalıştırır. Tailscale (kişisel kullanım için ücretsiz) kendi cihazlarınızı doğrudan ve şifreli bağlar.
 
 Geliştiriciler: API [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md) içinde açıklanmıştır.
+
+## Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda (5.4.4)
+
+- **20.000 saat yalnızca bir kez olur:** toplam oyun süren bir hedefe ulaşınca PC ve telefon uygulaması haber verir. Her hedef, yeniden başlatmadan sonra bile tam bir kez kutlanır. Hedefi bu güncellemeden en fazla 7 gün önce geçtiysen kutlama sonradan yapılır.
+- **Rahatsız etmez:** “Resmi göster” düğmesi olan küçük bir bildirim, o kadar. Sen oynarken bekler, geceleri de sabaha kadar bekler.
+- **Paylaşılacak bir resim:** saatlerin, aralıksız gün sayısı, tarih ve oyun sayısı; geniş, kare veya dikey. PC'de kaydeder ya da kopyalarsın, telefonda paylaşırsın. O zamana kadar cihazında kalır. Ulaşılan tüm hedefler *Ulaşılan hedefler* altında durur.

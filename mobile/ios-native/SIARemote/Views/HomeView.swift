@@ -31,6 +31,13 @@ struct HomeView: View {
         .siaRehearsalScroll()
         .refreshable { await model.refresh(); await model.loadDetails() }
         .task(id: model.openId) { await model.followDetails() }
+        .toolbar {
+            if model.voiceOn && model.prefs.voiceButton && model.conn != .out {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink(value: Route.voice) { Image(systemName: "mic.fill") }.accessibilityLabel(t("vo_title"))
+                }
+            }
+        }
         .alert(t("ach_confirm_title"), isPresented: $askAchievements) {
             Button(t("ach_confirm_ok"), role: .destructive) { Task { await model.action("achievements_start", ["confirm": true]) } }
             Button(t("cancel"), role: .cancel) {}
@@ -90,6 +97,9 @@ struct HomeView: View {
                         Text("–").font(.figure(24)).foregroundStyle(Color.soft)
                     }
                 }
+            }
+            if let goal = model.freshGoal { // until the person has seen the picture on this phone
+                Strip(route: .party, icon: "flag.checkered", color: d.accent, title: t("pty_title", goal.title), text: t("pty_show"))
             }
             if let year = model.details?.review, year > 0, model.ping?.canReview == true { // only around New Year
                 Strip(route: .review(.cover), icon: "folder.fill", color: d.accent, title: t("rv_title", String(year)), text: t("rv_button"))

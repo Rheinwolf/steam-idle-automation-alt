@@ -254,6 +254,7 @@ struct AppSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var advanced = false
     @State private var liveMore = false
+    @State private var voiceMore = false
 
     var body: some View {
         let r = AppPrefs.recommended
@@ -348,6 +349,18 @@ struct AppSettingsView: View {
                             .navigationTitle(t("wg_title")).navigationBarTitleDisplayMode(.inline)
                     } label: { LabeledContent(t("wg_title"), value: t(SharedBox.available ? "wi_ready" : "wi_unsure")) }
                 } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint")) }
+                .listRowBackground(RowBackground())
+
+                Section {
+                    toggle(t("vo_button"), \.voiceButton)
+                    picker(t("vo_ask"), \.voiceAsk, Voice.asks.map { ($0, t("vo_ask_\($0)")) }, r.voiceAsk)
+                    picker(t("vo_lang"), \.voiceLang, [("app", t("vo_lang_app"))] + Voice.languages.map { ($0.app, Voice.name($0.app)) }, r.voiceLang)
+                    DisclosureGroup(t("ios_advanced"), isExpanded: $voiceMore) {
+                        toggle(t("vo_auto"), \.voiceAuto)
+                        toggle(t("vo_local"), \.voiceLocal)
+                        Text(t("vo_local_hint")).font(.footnote).foregroundStyle(.secondary)
+                    }
+                } header: { Text(t("vo_title")) } footer: { Text(t("vo_ask_hint") + "\n\n" + t("vo_privacy_ios")) }
                 .listRowBackground(RowBackground())
 
                 Section {

@@ -108,6 +108,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Arriva davvero tutto:** con «Tutto» il log poteva fermarsi dopo qualche migliaio di righe, perché una sola risposta persa terminava tutto il caricamento. Con i dati mobili, una VPN o la tua casella Cloudflare succede facilmente. Ora l'app richiede da sola e continua esattamente dalla stessa riga, senza buchi né doppioni.
 - **Si adatta alla linea:** i pezzi crescono con una connessione veloce e si riducono con una cattiva. Se la connessione manca più a lungo, tutto ciò che è già caricato resta, e si continua da soli appena torna, oppure con «Continua a caricare». Solo l'app del telefono deve essere nuova.
 
+## Di' al tuo PC cosa fare: comandi vocali nell'app del telefono (5.4.8)
+
+- **Dirlo o scriverlo:** un pulsante con il microfono nella panoramica apre la pagina. «Avvia Portal 2», «Ferma tutto» e «12 giochi contemporaneamente» funzionano, e il PC trova il gioco anche se il nome è stato capito a metà.
+- **Prima si vede, poi si esegue:** vedi cosa è stato sentito e cosa farebbe il PC, e solo il tuo tocco lo esegue. Se vuoi, parte dopo 3 secondi o chiede solo in caso di dubbio. Sbloccare gli obiettivi richiede sempre un tocco a parte.
+- **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 17 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
+- **iPhone: anche con Siri e Comandi Rapidi:** «Comando per GAMING-PC» chiede la frase, ripete ciò che ha capito e poi lo esegue.
+
 ## App Android: rifatta da zero nello stile Pixel (4.8.8)
 
 - **I mattoncini di Google:** L'app Android usa ora il design più recente di Google, Material 3 Expressive: i colori del tuo sfondo, numeri grandi, onde di avanzamento animate e vere immagini dei giochi. Appare e si muove come le app di un Pixel.
@@ -358,3 +365,9 @@ Installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo 
 **Proton VPN e simili qui non aiutano:** portano il telefono su internet, non ai tuoi dispositivi, e Android consente una sola VPN alla volta. Tailscale (gratis per uso privato) collega i tuoi dispositivi direttamente e in modo cifrato.
 
 Sviluppatori: l'API è descritta in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Una piccola festa quando il tuo tempo di gioco totale raggiunge un traguardo, sul PC e sul telefono (5.4.4)
+
+- **20.000 ore capitano una volta sola:** quando il tuo tempo di gioco totale raggiunge un traguardo, il PC e l'app per telefono te lo dicono. Ogni traguardo si festeggia esattamente una volta, anche dopo un riavvio. Se l'hai superato fino a 7 giorni prima di questo aggiornamento, la festa viene recuperata.
+- **Non disturba:** un piccolo avviso con il pulsante «Mostra immagine», nient'altro. Aspetta mentre giochi tu, e di notte fino al mattino.
+- **Un'immagine da condividere:** le tue ore, i giorni di fila, la data e il numero di giochi, in formato largo, quadrato o verticale. Sul PC la salvi o la copi, sul telefono la condividi. Fino ad allora resta sul tuo dispositivo. Tutti i traguardi raggiunti sono in *Traguardi raggiunti*.

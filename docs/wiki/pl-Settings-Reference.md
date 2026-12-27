@@ -143,6 +143,12 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | W co dziś zagram? – „Nigdy naprawdę niegrane” do … godzin [0–100] / „Zapomniane” po … dniach bez grania [1–3650] / Nie powtarzaj ostatnich … propozycji [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | wł. / wł. / wł. | W co dziś zagram? – Licz tylko prawdziwe granie: odejmij czas nabity przez tę aplikację / Także darmowe gry / Także gry z rodziny Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | wył. / wył. / wł. | W co dziś zagram? – Także dema, narzędzia i ścieżki dźwiękowe / Także gry bez pełnych danych / Animuj toczenie kostki |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Kalkulator pościgu – Moje godziny dziennie (5.4.5): `nonstop` = całą dobę, `weeks` = jak w ostatnich dwóch tygodniach, `own` = własna liczba [1–24] |
+| `chase_lead` | 1 | Kalkulator pościgu – Tyle godzin przewagi liczy się jako wyprzedzenie |
+| `chase_still` / `chase_same` / `chase_nonstop` | wł. / wł. / wł. | Kalkulator pościgu – Pokaż te przypadki: Jeśli przestanie / Jeśli gra jak dotąd / Jeśli gra całą dobę |
+| `chase_sort` | `hours` | Kalkulator pościgu – Kolejność: `hours` = najpierw najwięcej godzin, `soon` = najpierw najszybciej wyprzedzeni |
+| `chase_refresh_hours` | 12 | Kalkulator pościgu – Czytaj publiczne profile ponownie po … godzinach (0 = tylko przyciskiem) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Kalkulator pościgu – Szukaj gry (AppID) / Gracz |
 | `dice_conds` / `dice_match` | `[]` / `all` | W co dziś zagram? – Własne warunki / Gra pasuje, jeśli spełnia: `all` = wszystkie warunki, `any` = co najmniej jeden warunek |
 | `dice_never` / `dice_last` | `[]` / `[]` | W co dziś zagram? – Nigdy nie proponuj (AppIDs) / Nie powtarzaj ostatnich … propozycji (AppIDs) |
 | `awake_on` | wł. | Uśpienie komputera – Nie usypiaj komputera, dopóki coś działa (5.1.7) |
@@ -155,6 +161,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `after_schedule` / `after_respect` / `after_repeat` | wył. / wł. / wył. | Uśpienie komputera – Koniec godzin harmonogramu liczy się jako skończone / Czekaj, gdy inny program nie pozwala zasnąć (film, pobieranie) / Za każdym razem (inaczej tylko raz, potem znów zostaje włączony) |
 | `after_window` / `after_from` / `after_to` | wył. / 22 / 7 | Uśpienie komputera – Tylko w określonych godzinach / Od (godzina) / Do (godzina) |
 | `after_desktop` / `after_phone` | wł. / wł. | Uśpienie komputera – Wiadomość na tym komputerze / Wiadomość na telefonie |
+| `cost_on` | wł. | Koszty prądu – Pokazuj koszty prądu (5.4.6) |
+| `cost_watts` | 60 | Koszty prądu – Pobór mocy PC podczas idlowania (waty) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Koszty prądu – Cena za kWh [0–10000] / Waluta (5.4.6) |
+| `cost_anyway` | `never` | Koszty prądu – Czy PC i tak byłby włączony?: `never` = Nie, działa tylko dla idlowania, `hours` = Tak, w określonych godzinach, `always` = Tak, zawsze (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Koszty prądu – I tak włączony od (godzina) / I tak włączony do (godzina) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Koszty prądu – W te dni: `0` = Pn, `1` = Wt, `2` = Śr, `3` = Cz, `4` = Pt, `5` = So, `6` = Nd (5.4.6) |
+| `cost_extra_watts` | 5 | Koszty prądu – Dodatkowy pobór przez idlowanie, gdy PC i tak działa (waty) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Koszty prądu – Co się liczy: `playtime` = Czas gry, `achievements` = Osiągnięcia (5.4.6) |
+| `cost_main` | `month` | Koszty prądu – Duża liczba: `today` = Dzisiaj, `week` = Ostatnie 7 dni, `month` = Ten miesiąc, `year` = Ten rok, `all` = Wszystko zapisane (5.4.6) |
+| `cost_night` | wył. | Koszty prądu – Druga cena w określonych godzinach (taryfa nocna) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Koszty prądu – Druga cena za kWh [0–10000] / Druga cena od (godzina) / Druga cena do (godzina) (5.4.6) |
 | `net_watch` | wł. | Awaria internetu – Wykrywaj brak internetu (zalecane) (4.8.9) |
 | `net_check_minutes` | 1 | Awaria internetu – Sprawdzaj internet co … minut (1–60, zalecane 1) (4.8.9) |
 | `net_compare` | wł. | Awaria internetu – Potem porównaj ze Steam (zalecane) (4.8.9) |
@@ -310,6 +327,25 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_place_rows` | 5 | Ile następnych miejsc pokazywać (5.3.0) |
 | `rank_place_step` | 0 | Odstęp między miejscami. 1 = każde miejsce. 0 = automatycznie: okrągłe liczby pasujące do twojego miejsca. (5.3.0) |
 | `rank_place_since` | `day` | Porównuj moje miejsce z: `day` = poprzednim dniem, `week` = stanem sprzed tygodnia, `month` = stanem sprzed miesiąca, `start` = pierwszym odczytem (5.3.0) |
+| `party_on` | wł. | Świętuj, gdy łączny czas gry osiągnie cel (5.4.4) |
+| `party_goals` | `20000` | Cele do świętowania. Oddziel je znakiem ; i nadaj im nazwę, jeśli chcesz: 20k; Połowa = 50000 (5.4.4) |
+| `party_source` | `own` | Świętuj: `own` = tylko te cele / `countdown` = cele odliczania / `both` = jedne i drugie (5.4.4) |
+| `party_view` | `all` | Liczony czas łączny: `all` = Wszystko / `paid` = Tylko płatne gry / `known` = Liczy się dla Steam (5.4.4) |
+| `party_late_days` | 7 | Nadrób świętowanie do … dni później. Dla celów osiągniętych, zanim aplikacja mogła je świętować. 0 = nigdy. (5.4.4) |
+| `party_show` | `note` | Na komputerze: `note` = mały komunikat z przyciskiem / `open` = od razu obraz, jeśli okno jest na wierzchu / `off` = nic, tylko wiersz w statystykach (5.4.4) |
+| `party_animate` | wł. | Rozsyp trochę konfetti (5.4.4) |
+| `party_wait_play` | wł. | Czekaj, gdy sam gram (5.4.4) |
+| `party_quiet` | wł. | Czekaj w czasie ciszy nocnej (5.4.4) |
+| `party_quiet_from` | 22 | Cisza od (godzina) (5.4.4) |
+| `party_quiet_to` | 8 | Cisza do (godzina) (5.4.4) |
+| `party_phone` | wł. | Powiadom też aplikację na telefonie (5.4.4) |
+| `party_humor` | wł. | Jedno zdanie z przekąsem pod liczbą (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = szeroki (1920 × 1080) / `square` = kwadratowy (1080 × 1080) / `story` = pionowy (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Kolory: `auto` = jak okno / `dark` = ciemne / `light` = jasne (5.4.4) |
+| `party_pic_name` | – | Nazwa na obrazie. Zostaw puste, aby obraz był bez nazwy. (5.4.4) |
+| `party_pic_date` | wł. | Data na obrazie (5.4.4) |
+| `party_pic_days` | wł. | Dni bez przerwy na obrazie (5.4.4) |
+| `party_pic_games` | wł. | Liczba gier na obrazie (5.4.4) |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |
@@ -561,6 +597,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_hours` | 12 | Wymiana kart – Karty znajomych są aktualne przez tyle godzin (5.0.3) |
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (5.0.3) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (5.0.3) |
+| `fc_by` | `total` | Porównaj ze znajomymi – Miejsca liczą: `total` = wszystkie godziny / `recent` = ostatnie dwa tygodnie (5.4.9) |
+| `fc_view` | `friends` | Porównaj ze znajomymi – Pokaż najpierw: `friends` = Znajomi / `together` = Jeden znajomy / `games` = Gra po grze (5.4.9) |
+| `fc_open` | wł. | Porównaj ze znajomymi – Przy otwarciu strony wczytuj to, co jest za stare (5.4.9) |
+| `fc_free` | wł. | Porównaj ze znajomymi – Licz darmowe gry, w które grano (5.4.9) |
+| `fc_private` | wł. | Porównaj ze znajomymi – Pokazuj też znajomych bez widocznych godzin (5.4.9) |
+| `fc_played` | wył. | Porównaj ze znajomymi – Tylko gry, w które grały obie osoby (5.4.9) |
+| `fc_min_hours` | 0 | Porównaj ze znajomymi – Gry: dopiero od tylu godzin (0 = wszystkie) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Porównaj ze znajomymi – Pomijaj te gry (AppID) (5.4.9) |
+| `fc_most` | 0 | Porównaj ze znajomymi – Najwyżej tylu znajomych naraz (0 = wszyscy) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Porównaj ze znajomymi – Przerwa między pytaniami (sekundy) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Porównaj ze znajomymi – Godziny znajomych są aktualne przez tyle godzin [1–720] (5.4.9) |
+| `fc_hidden` | [] | Porównaj ze znajomymi – Nigdy nie pytaj tej osoby (5.4.9) |
 | `boom_timer_seconds` | 120 | Tryb samozniszczenia – Licznik bezpieczeństwa (sekundy, co najmniej 120) (5.0.4) |
 | `boom_what` | `idle` | Tryb samozniszczenia – Rodzaj samozniszczenia. „Naprawdę” oznacza: Steam uruchamia grę, jakbyś kliknął Graj. Programy, narzędzia, gry wymagające aktualizacji i wszystko, co wykluczają zabezpieczenia, nie biorą udziału. Gry z innym launcherem być może trzeba zamknąć samemu. `idle` = Cała biblioteka w idle / `real` = Wszystkie zainstalowane gry, naprawdę / `both` = Oba: zainstalowane naprawdę, reszta w idle (5.4.0) |
 | `boom_phone` | off | Tryb samozniszczenia – Telefony mogą uruchamiać ten tryb. Wyłączone (zalecane): żaden telefon go nie uruchomi, nawet telefon administratora. Zatrzymanie działa zawsze. Zmienisz to tylko tutaj, na komputerze. (5.4.0) |

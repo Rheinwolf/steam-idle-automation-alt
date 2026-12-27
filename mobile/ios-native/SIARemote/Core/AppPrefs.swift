@@ -93,6 +93,8 @@ struct AppPrefs: Codable, Equatable {
 
     /// The last outage of each PC whose report was seen on this phone (v4.8.9).
     var netSeen: [String: Int] = [:]
+    /// The newest reached goal that was looked at on this phone, for each PC (v5.4.4).
+    var partySeen: [String: Int] = [:]
     /// The last outage of each PC that was marked as read here (v5.2.3).
     var netRead: [String: Int] = [:]
     /// Ask Cloudflare which address the internet sees; tell the PC which addresses this phone has.
@@ -124,6 +126,19 @@ struct AppPrefs: Codable, Equatable {
     var chatSyncWhat = Set(AppPrefs.chatShared)
     /// And beyond the messenger, by topic (v5.3.5).
     var chatSyncMore = Set(AppPrefs.topics)
+    /// The topics there were when this was saved: who shares everything also shares one that came with an update.
+    var chatSyncKnown = Set(AppPrefs.topics)
+
+    // ---- voice commands (v5.4.8), see Voice.swift ----
+    var voiceButton = true
+    /// `always` · `soon` · `unsure`
+    var voiceAsk = "always"
+    /// `app` or one of `Voice.languages`
+    var voiceLang = "app"
+    /// Listens as soon as the page opens.
+    var voiceAuto = true
+    /// The voice stays on the iPhone if it can recognise this language by itself.
+    var voiceLocal = false
     static let chatShared = ["note", "receipts", "secret", "burn", "keep", "keys", "shade", "groups"]
     static let chatNotes = ["off", "some", "name", "full"], chatKeeps = [0, 1, 7, 30, 90, 365]
 
@@ -170,7 +185,7 @@ struct AppPrefs: Codable, Equatable {
         pingId = v(.pingId, d.pingId); if pingId.range(of: "^[a-z0-9]{4,16}$", options: .regularExpression) == nil { pingId = "" }
         liveActivity = v(.liveActivity, d.liveActivity); livePlaytime = v(.livePlaytime, d.livePlaytime)
         liveAchievements = v(.liveAchievements, d.liveAchievements); liveFree = v(.liveFree, d.liveFree)
-        netSeen = v(.netSeen, d.netSeen); netRead = v(.netRead, d.netRead); netIpAsk = v(.netIpAsk, d.netIpAsk); netIpShare = v(.netIpShare, d.netIpShare)
+        netSeen = v(.netSeen, d.netSeen); partySeen = v(.partySeen, d.partySeen); netRead = v(.netRead, d.netRead); netIpAsk = v(.netIpAsk, d.netIpAsk); netIpShare = v(.netIpShare, d.netIpShare)
         liveButton = v(.liveButton, d.liveButton); liveClock = v(.liveClock, d.liveClock)
         notifyGameFinished = v(.notifyGameFinished, d.notifyGameFinished); notifyModuleFinished = v(.notifyModuleFinished, d.notifyModuleFinished)
         notifyStopped = v(.notifyStopped, d.notifyStopped); notifyStandby = v(.notifyStandby, d.notifyStandby)
@@ -183,6 +198,11 @@ struct AppPrefs: Codable, Equatable {
         chatKeepDays = v(.chatKeepDays, d.chatKeepDays); if !Self.chatKeeps.contains(chatKeepDays) { chatKeepDays = 0 }
         chatSyncWhat = v(.chatSyncWhat, d.chatSyncWhat).intersection(Self.chatShared)
         chatSyncMore = v(.chatSyncMore, d.chatSyncMore).intersection(Self.topics)
+        let known = v(.chatSyncKnown, d.chatSyncKnown.subtracting(["voice"])).intersection(Self.topics) // until v5.4.1 nobody noted them
+        if chatSyncMore.isSuperset(of: known) { chatSyncMore.formUnion(d.chatSyncKnown.subtracting(known)) }
+        voiceButton = v(.voiceButton, d.voiceButton); voiceAuto = v(.voiceAuto, d.voiceAuto); voiceLocal = v(.voiceLocal, d.voiceLocal)
+        voiceAsk = v(.voiceAsk, d.voiceAsk); if !Voice.asks.contains(voiceAsk) { voiceAsk = "always" }
+        voiceLang = v(.voiceLang, d.voiceLang); if !Voice.languages.contains(where: { $0.app == voiceLang }) { voiceLang = "app" }
     }
 
     /// Puts every design setting back to the recommended value. What belongs to this phone stays, and so does all that other devices can share.
@@ -190,6 +210,7 @@ struct AppPrefs: Codable, Equatable {
         let old = self
         self = AppPrefs()
         (start, overview, hidden, lastOpen, pingId) = (old.start, old.overview, old.hidden, old.lastOpen, old.pingId)
+        partySeen = old.partySeen
         (netSeen, netRead, nameFrom, nameOwn, nameSettings) = (old.netSeen, old.netRead, old.nameFrom, old.nameOwn, old.nameSettings)
         (chatSyncWhat, chatSyncMore) = (old.chatSyncWhat, old.chatSyncMore)
         for (name, text) in old.shared { _ = take(name, text) }
@@ -231,10 +252,16 @@ struct AppPrefs: Codable, Equatable {
         all += [.pick("ping_dir", \.pingDir, ["both", "up", "down"]), .pick("ping_period", \.pingPeriod, ["day", "week", "all"])]
         all += [.flag("net_ask", \.netIpAsk), .flag("net_share", \.netIpShare), .flag("news_others", \.logOthers), .flag("news_tests", \.logTests)]
         all += [.pick("app_refresh", \.refreshSeconds, Array(1...60)), .flag("app_confirm", \.confirmStop), .flag("app_tell", \.updateTell), .flag("app_maker", \.nameMaker)]
+        all += [.flag("voice_button", \.voiceButton), .pick("voice_ask", \.voiceAsk, Voice.asks), .flag("voice_auto", \.voiceAuto), .flag("voice_local", \.voiceLocal)]
+        all.append(Common(name: "voice_lang", get: { $0.voiceLang.lowercased() }, set: { p, text in // no capitals on the way
+            guard let lang = (["app"] + Voice.languages.map(\.app)).first(where: { $0.lowercased() == text }) else { return false }
+            p.voiceLang = lang
+            return true
+        }))
         return all
     }()
     /// What stands before the underscore, in the order of the settings.
-    static let topics = ["note", "island", "road", "log", "ping", "net", "news", "app"]
+    static let topics = ["note", "island", "road", "log", "ping", "net", "news", "app", "voice"]
 
     /// The settings as they travel to the other devices, see `ChatCircle`.
     var shared: [String: String] { Self.common.reduce(into: [:]) { $0[$1.name] = $1.get(self) } }

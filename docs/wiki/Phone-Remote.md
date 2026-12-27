@@ -108,6 +108,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Everything really arrives:** with “All” the log could stop after a few thousand lines, because one single lost answer ended the whole load. On mobile data, through a VPN or your Cloudflare mailbox that happens easily. Now the app asks again by itself and goes on at exactly the same line, with nothing missing and nothing twice.
 - **It adapts to the line:** the pieces grow on a quick connection and shrink on a bad one. If the connection stays away for longer, everything loaded so far stays, and the log goes on by itself as soon as it is back, or with “Go on loading”. Only the phone app has to be new for this.
 
+## Tell your PC what to do: voice commands in the phone app (5.4.8)
+
+- **Say it or type it:** a microphone button on the overview opens the page. “Start Portal 2”, “Stop everything” and “12 games at once” work, and the PC finds the game even if the name was only half understood.
+- **First shown, then run:** you see what was heard and what the PC would do, and only your tap runs it. If you like, it runs after 3 seconds or only asks when unsure. Unlocking achievements always needs its own tap.
+- **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 17 languages. The Android app gets no access to the microphone; the iPhone asks once.
+- **iPhone: also with Siri and Shortcuts:** “Command for GAMING-PC” asks for the sentence, repeats what it understood and then does it.
+
 ## Android app: rebuilt from the ground up in the Pixel look (4.8.8)
 
 - **Google's own building blocks:** The Android app now uses Google's newest design, Material 3 Expressive: the colours of your wallpaper, large numbers, moving progress waves and real game covers. It looks and moves like the apps of a Pixel phone.
@@ -358,3 +365,9 @@ Install [Tailscale](https://tailscale.com/) on PC and phone and use the address 
 **Proton VPN & co. don't help here:** they lead your phone to the internet, not to your own devices, and Android runs only one VPN at a time. Tailscale (free for private use) connects your own devices directly and encrypted.
 
 Developers: the API is described in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## A small party when your total playtime reaches a goal, on the PC and on the phone (5.4.4)
+
+- **20,000 hours happen only once:** when your total playtime reaches a goal, the PC and the phone app say so. Every goal is celebrated exactly once, also after a restart. If you passed it up to 7 days before this update, the party is made up for.
+- **It does not get in the way:** a small note with the button “Show picture”, nothing more. It waits while you are playing yourself, and at night until the morning.
+- **A picture to share:** your hours, the days without a break, the date and the number of games, wide, square or upright. On the PC you save or copy it, on the phone you share it. It stays on your device until you do. All reached goals are kept under *Reached goals*.
