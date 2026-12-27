@@ -898,6 +898,21 @@ d_ladder_key	Steam Ladder non accetta la chiave.
 d_ladder_unknown	Steam Ladder non conosce questo profilo. Aprilo una volta su steamladder.com.
 d_ladder_throttled	Steam Ladder chiede una pausa. L'app riproverà più tardi.
 d_ladder_network	Steam Ladder non è raggiungibile al momento.
+pty_title	%1$s raggiunte!
+pty_joke_0	Il PC ha fatto il lavoro. La gloria va a te.
+pty_joke_1	Nessuno ha chiesto un parere alla bolletta della luce.
+pty_joke_2	Da qualche parte una scheda grafica sta chiedendo un giorno di ferie.
+pty_line	%1$s raggiunte il %2$s
+pty_line_old	%1$s raggiunte
+pty_show	Mostra immagine
+pty_window	Traguardi raggiunti
+pty_hint	Ogni traguardo viene festeggiato una sola volta. L'immagine resta su questo dispositivo finché non la salvi o la condividi.
+pty_share	Condividi immagine
+pty_pic_total	Tempo di gioco totale su Steam
+pty_pic_days	%1$s senza sosta
+pty_pic_games	%1$s giochi giocati
+pty_day	1 giorno
+pty_days	%1$s giorni
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

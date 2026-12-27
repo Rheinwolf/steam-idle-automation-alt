@@ -898,6 +898,21 @@ d_ladder_key	Steam Ladder refuse la clé.
 d_ladder_unknown	Steam Ladder ne connaît pas ce profil. Ouvrez-le une fois sur steamladder.com.
 d_ladder_throttled	Steam Ladder demande une pause. L'application réessaiera plus tard.
 d_ladder_network	Steam Ladder est injoignable pour le moment.
+pty_title	%1$s atteintes !
+pty_joke_0	Le PC a fait le travail. La gloire est pour vous.
+pty_joke_1	Personne n'a demandé son avis à la facture d'électricité.
+pty_joke_2	Quelque part, une carte graphique demande un jour de congé.
+pty_line	%1$s atteintes le %2$s
+pty_line_old	%1$s atteintes
+pty_show	Voir l'image
+pty_window	Objectifs atteints
+pty_hint	Chaque objectif est fêté une seule fois. L'image reste sur cet appareil jusqu'à ce que vous l'enregistriez ou la partagiez.
+pty_share	Partager l'image
+pty_pic_total	Temps de jeu total sur Steam
+pty_pic_days	%1$s sans interruption
+pty_pic_games	%1$s jeux joués
+pty_day	1 jour
+pty_days	%1$s jours
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

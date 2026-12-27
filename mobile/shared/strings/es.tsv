@@ -898,6 +898,21 @@ d_ladder_key	Steam Ladder no acepta la clave.
 d_ladder_unknown	Steam Ladder no conoce este perfil. Ábrelo una vez en steamladder.com.
 d_ladder_throttled	Steam Ladder pide un descanso. La aplicación lo intentará más tarde.
 d_ladder_network	Ahora mismo no se puede acceder a Steam Ladder.
+pty_title	¡%1$s alcanzadas!
+pty_joke_0	El PC hizo el trabajo. La gloria es tuya.
+pty_joke_1	Nadie le preguntó a la factura de la luz qué opina.
+pty_joke_2	En algún lugar, una tarjeta gráfica está pidiendo un día libre.
+pty_line	%1$s alcanzadas el %2$s
+pty_line_old	%1$s alcanzadas
+pty_show	Ver imagen
+pty_window	Metas alcanzadas
+pty_hint	Cada meta se celebra una sola vez. La imagen se queda en este dispositivo hasta que la guardes o la compartas.
+pty_share	Compartir imagen
+pty_pic_total	Tiempo de juego total en Steam
+pty_pic_days	%1$s sin parar
+pty_pic_games	%1$s juegos jugados
+pty_day	1 día
+pty_days	%1$s días
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

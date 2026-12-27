@@ -898,6 +898,21 @@ d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다.
 d_ladder_unknown	Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
 d_ladder_throttled	Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.
 d_ladder_network	지금은 Steam Ladder에 연결할 수 없습니다.
+pty_title	%1$s 달성!
+pty_joke_0	일은 PC가 했고, 영광은 당신의 것입니다.
+pty_joke_1	전기 요금 고지서의 의견은 아무도 묻지 않았습니다.
+pty_joke_2	어딘가에서 그래픽 카드가 휴가를 신청하고 있습니다.
+pty_line	%2$s에 %1$s 달성
+pty_line_old	%1$s 달성
+pty_show	이미지 보기
+pty_window	달성한 목표
+pty_hint	모든 목표는 한 번만 축하합니다. 이미지는 저장하거나 공유할 때까지 이 기기에만 있습니다.
+pty_share	이미지 공유
+pty_pic_total	Steam 총 플레이 시간
+pty_pic_days	쉬지 않고 %1$s
+pty_pic_games	플레이한 게임 %1$s개
+pty_day	1일
+pty_days	%1$s일
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

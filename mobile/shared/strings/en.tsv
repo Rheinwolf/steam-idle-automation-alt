@@ -898,6 +898,21 @@ d_ladder_key	Steam Ladder does not accept the key.
 d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
 d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
 d_ladder_network	Steam Ladder cannot be reached right now.
+pty_title	%1$s reached!
+pty_joke_0	The PC did the work. You get the credit.
+pty_joke_1	Nobody asked the electricity bill how it feels about this.
+pty_joke_2	Somewhere a graphics card is asking for a day off.
+pty_line	%1$s reached on %2$s
+pty_line_old	%1$s reached
+pty_show	Show picture
+pty_window	Reached goals
+pty_hint	Every goal is celebrated once. The picture stays on this device until you save or share it.
+pty_share	Share picture
+pty_pic_total	Total playtime on Steam
+pty_pic_days	%1$s without a break
+pty_pic_games	%1$s games played
+pty_day	1 day
+pty_days	%1$s days
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)
