@@ -496,6 +496,7 @@ steam-idle serve playtime
 | 3.0.5 | Her modda aynı boyutta listeler ve yalnızca tam satırlar | ✅ |
 | 3.0.6 | Her değişiklik için bir numara ve bir yardım ve iletişim sayfası | ✅ |
 | 3.0.7 | Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda | ✅ |
+| 3.0.8 | Bir oyunun oynama süresi sıralaması için yetişme hesaplayıcısı | ✅ |
 
 ## Topluluk
 
