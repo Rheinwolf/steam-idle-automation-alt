@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.3.8] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +11 (`tests`)
+
 ## [5.3.6] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

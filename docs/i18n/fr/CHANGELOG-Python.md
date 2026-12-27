@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.3.8] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +11 (`tests`)
+
 ## [5.3.6] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

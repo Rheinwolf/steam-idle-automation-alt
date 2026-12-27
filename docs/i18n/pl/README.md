@@ -474,6 +474,7 @@ steam-idle serve playtime
 | 5.3.5 | Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze | ✅ |
 | 5.3.6 | Ustawienia programu na telefonie | ✅ |
 | 5.3.7 | Aplikacja na telefon: demo nie miesza się już z prawdziwym komputerem | ✅ |
+| 5.3.8 | Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC | ✅ |
 
 ## Społeczność
 
