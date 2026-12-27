@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.4.2] – 2026-12-27
+
+### Added – Tell your PC what to do: voice commands in the phone app
+- **Say it or type it:** a microphone button on the overview opens the page. “Start Portal 2”, “Stop everything” and “12 games at once” work, and the PC finds the game even if the name was only half understood.
+- **First shown, then run:** you see what was heard and what the PC would do, and only your tap runs it. If you like, it runs after 3 seconds or only asks when unsure. Unlocking achievements always needs its own tap.
+- **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 17 languages. The Android app gets no access to the microphone; the iPhone asks once.
+- **iPhone: also with Siri and Shortcuts:** “Command for GAMING-PC” asks for the sentence, repeats what it understood and then does it.
+
 ## [5.3.8] – 2026-12-27
 
 ### Added – Ask Steam Ladder again with one tap, on the phone and on the PC
