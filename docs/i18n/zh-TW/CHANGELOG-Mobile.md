@@ -4,6 +4,46 @@
 
 手機 App 與電腦程式使用相同的版本號，並在每個版本中重新建置。此處缺少的版本表示 App 沒有變更。
 
+## [5.5.0] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
+
+## [5.4.9] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+## [5.4.8] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.4.7] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`)
+
+## [5.4.6] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +1 (`CoreTest.kt`)
+
+## [5.4.5] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
+
+## [5.4.4] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.4.3] – 2026-12-27
 
 沒有單獨的變更。此版本只變更桌面應用程式。

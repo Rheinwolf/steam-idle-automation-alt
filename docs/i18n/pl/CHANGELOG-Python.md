@@ -4,6 +4,36 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.4.9] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
+
+## [5.4.8] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +21 (`tests`)
+
+## [5.4.6] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_power_cost.py`)
+
+## [5.4.5] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
+## [5.4.4] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +45 (`tests`)
+
 ## [5.4.3] – 2026-12-27
 
 ### Nowość – Listy tej samej wielkości w każdym trybie i tylko całe wiersze

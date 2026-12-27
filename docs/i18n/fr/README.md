@@ -480,6 +480,13 @@ steam-idle serve playtime
 | 5.4.1 | Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste | ✅ |
 | 5.4.2 | Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive | ✅ |
 | 5.4.3 | Des listes de même taille dans chaque mode, et seulement des lignes entières | ✅ |
+| 5.4.4 | Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone | ✅ |
+| 5.4.5 | Calculateur de rattrapage pour le classement du temps de jeu d'un jeu | ✅ |
+| 5.4.6 | Ce que l'idle coûte en électricité | ✅ |
+| 5.4.7 | Android : un widget pour l'écran d'accueil | ✅ |
+| 5.4.8 | Dites à votre PC quoi faire : commandes vocales dans l'app mobile | ✅ |
+| 5.4.9 | Comparer votre temps de jeu avec celui de vos amis Steam | ✅ |
+| 5.5.0 | iPhone : le widget rattrape Android | ✅ |
 
 ## Communauté
 

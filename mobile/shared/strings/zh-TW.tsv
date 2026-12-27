@@ -329,7 +329,7 @@ w_text	你的電腦進展如何，以及正在執行哪些遊戲。
 w_choice	顯示內容
 w_covers	顯示封面
 w_open_once	打開一次 App 即可填入小工具。
-w_no_group	這台 iPhone 的主畫面小工具會保持空白：這份 App 簽署時沒有共用資料夾。即時動態、Siri 和控制中心仍可使用。
+w_no_group	此 App 副本簽署時沒有 App 與小工具共用的儲存區，因此小工具很可能會一直空白。使用 Sideloadly 和免費 Apple ID 時這很正常。透過 AltStore 或 SideStore 安裝的應該會有，TestFlight 則一定有。即時動態、Siri 和控制中心仍可使用。
 w_group_ok	小工具已就緒：按住主畫面的空白處並尋找此 App。
 in_part	項目
 in_on	開啟
@@ -688,6 +688,54 @@ pcset_range	%1$s 到 %2$s
 pcset_save	儲存
 pcset_sure	更改
 pcset_many	還有更多，請在搜尋中再加一個詞。
+vo_title	語音指令
+vo_say	說出電腦要做什麼
+vo_examples	例如
+vo_ex_start	啟動%1$s
+vo_ex_stop	停止%1$s
+vo_ex_all	全部停止
+vo_ex_part	開始遊戲時間
+vo_ex_slots	同時12個遊戲
+vo_ex_open	查看%1$s
+vo_ex_status	還要多久
+vo_speak	說話
+vo_again	再說一次
+vo_type	或者輸入
+vo_heard	聽到的內容
+vo_listening	正在聆聽……
+vo_slots	同時執行的遊戲：%1$s
+vo_open	查看%1$s
+vo_unknown	沒有聽懂。
+vo_else	或者你是想說
+vo_running	已經在執行。
+vo_idle	現在沒有執行。
+vo_excluded	這個遊戲已被排除。在電腦上重新允許後才會啟動。
+vo_go	執行
+vo_in	%1$s 秒後執行
+vo_none	這支手機沒有語音辨識。你可以輸入指令。
+vo_nothing	什麼也沒聽到。請再試一次。
+vo_denied	應用程式不能使用麥克風或語音辨識。你可以在 iPhone 設定中允許這兩項，或者輸入指令。
+vo_button	在總覽中顯示麥克風按鈕
+vo_ask	執行指令之前
+vo_ask_always	一律詢問
+vo_ask_soon	等待 3 秒後執行
+vo_ask_unsure	不確定時才詢問
+vo_ask_hint	解鎖成就無法復原，所以一律會詢問。
+vo_auto	開啟後立即聆聽
+vo_lang	你說的語言
+vo_lang_app	與應用程式相同
+vo_local	盡量在手機上辨識
+vo_local_hint	這樣你的聲音會留在手機上。辨識可能稍差一些，而且需要先下載該語言。
+vo_privacy	負責聆聽的是手機內建的語音辨識。這個應用程式無法使用麥克風，只會收到文字並傳送到你的電腦。
+vo_privacy_ios	Apple 的語音辨識會在 iPhone 上或在 Apple 把你的聲音變成文字。這個應用程式不保存錄音，只把文字傳送到你的電腦。
+vo_mic	在你對電腦說指令時，應用程式會聆聽。不保存錄音。
+vo_speech	你說的指令會變成文字，讓電腦能夠理解。
+in_voice	語音指令
+in_voice_text	說出或輸入電腦要做什麼，例如「啟動Portal 2」。執行前會先詢問。
+in_voice_say	指令
+in_voice_ask	電腦要做什麼？
+in_voice_no	沒有聽懂「%1$s」。
+say_voice	給%1$s的指令
 fleet_role_read	僅檢視
 fleet_role_control	控制
 fleet_role_admin	管理員
@@ -927,6 +975,90 @@ cards_none	沒有剩餘卡片。
 cards_paused	收集卡片期間已暫停
 cards_login	電腦尚未在網頁端登入 Steam。可在免費套件中登入。
 cards_col_drops	剩餘卡牌
+pty_title	已達成 %1$s！
+pty_joke_0	做事的是電腦，榮耀歸你。
+pty_joke_1	沒有人問過電費單的感受。
+pty_joke_2	某處有一張顯示卡正在申請休假。
+pty_line	%2$s 達成 %1$s
+pty_line_old	已達成 %1$s
+pty_show	查看圖片
+pty_window	已達成的目標
+pty_hint	每個目標只慶祝一次。在你儲存或分享之前，圖片只留在這台裝置上。
+pty_share	分享圖片
+pty_none	還沒有達成任何目標，第一次慶祝還在後面。
+pty_pic_total	Steam 總遊戲時間
+pty_pic_days	不間斷的 %1$s
+pty_pic_games	玩過 %1$s 款遊戲
+pty_form_wide	寬幅
+pty_form_square	方形
+pty_form_story	直幅
+pty_day	1 天
+pty_days	%1$s 天
+d_chase	追趕計算器
+d_chase_pace	我每天的時數
+d_chase_still	如果對方停下
+d_chase_same	如果對方照舊
+d_chase_nonstop	如果對方全天執行
+d_chase_passed	已經超過
+d_chase_keeps	永遠不能，差距不變
+d_chase_grows	永遠不能，差距擴大
+d_chase_unknown	速度未知
+d_cost	電費
+d_cost_today	今天
+d_cost_week	最近 7 天
+d_cost_month	本月
+d_cost_year	今年
+d_cost_all	全部記錄
+d_cost_estimate	按 %1$s W、每度 %2$s 估算。
+d_cost_typical	這些是典型值，不是您的數值。請在設定中填寫您自己的數值。
+d_cost_since	自 %1$s 起記錄。
+d_cost_none	尚無執行時間記錄。
+d_cost_around	若日夜執行，30 天約為 %1$s。
+d_cost_thousand	1,000 遊戲小時約花費 %1$s。
+d_cost_extra	電腦本來就開著的時間只計 %1$s W。
+wg_title	主畫面小工具
+wg_hint	不必開啟應用程式，就能在主畫面看到電腦正在做什麼。也可以長按主畫面的空白處，點選「小工具」，再尋找 SIA Remote。
+wg_add	新增小工具
+wg_one	小工具 %1$d
+wg_pc	電腦
+wg_all	一覽全部
+wg_main	主要電腦
+wg_button	開始與停止按鈕
+wg_button_ach	小工具只能停止成就。開始要在應用程式裡進行，因為那裡會先詢問。
+wg_clear	透明度
+wg_size	文字大小
+wg_games	最多顯示的遊戲數
+wg_order	遊戲順序
+wg_order_soon	快完成的在前
+wg_order_far	進度最少的在前
+wg_order_pc	與電腦相同
+wg_value	每個遊戲旁的數字
+wg_value_share	百分比
+wg_value_hours	時數與目標
+wg_value_left	剩餘時數
+wg_fill	封面隨進度填滿顏色
+wg_name	電腦名稱
+wg_time	資料的時間
+wg_refresh	重新整理按鈕
+wg_now	立即重新整理
+wg_tap	點按後開啟
+wg_tap_page	對應的頁面
+wg_tap_home	起始頁面
+wg_every	取得新資料
+wg_every_hint	為了省電，Android 有時會稍微延後。開啟即時通知後，通知也會讓小工具保持最新。
+wg_never	僅在點按時
+wg_spare	電量低時暫停
+wg_off	無法連線到電腦
+wg_as_of	截至 %1$s
+wg_loading	載入中…
+wi_closed	無法存取 App 的資料。點一下查看原因。
+wi_like_app	與 App 相同
+wi_spare	低耗電模式時暫停
+wi_how	按住主畫面的空白處，點一下「編輯」，再點「加入小工具」，然後尋找 SIA Remote。之後按住小工具並選擇「編輯小工具」：每個小工具都有自己的設定。
+wi_buttons	按鈕不必打開 App 就能使用。小工具只能停止成就；啟動仍在 App 中進行，因為那裡會先詢問。
+wi_every_hint	小工具會自己詢問你的電腦，每 30 分鐘一次，也可自行選擇。確切時刻由 iOS 決定。App 開啟時會把數字傳給它。
+wi_ready	就緒
+wi_unsure	可能空白
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

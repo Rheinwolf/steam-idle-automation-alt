@@ -8,6 +8,61 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.5.0] – 2026-12-27
+
+### Novità – iPhone: il widget raggiunge Android
+- **Versione grande, tempo rimanente e pulsanti:** ora il widget esiste anche grande, e extra grande su iPad, con l'elenco dei giochi in corso la cui copertina si riempie di colore. Mostra il tempo rimanente. Un pulsante chiede di nuovo, un altro avvia o ferma, senza aprire l'app. Gli obiettivi lì si possono solo fermare, perché l'app chiede conferma prima di sbloccarne.
+- **Ogni widget con le proprie impostazioni:** tienilo premuto e scegli «Modifica widget». Quale PC, quale area o tutto a colpo d'occhio, chiaro o scuro, colore, dimensione del testo, numero e ordine dei giochi, ogni quanto chiede e molto altro.
+- **Interroga il PC da solo:** ogni 30 minuti o come preferisci, anche tramite la tua casella Cloudflare. In risparmio energetico fa una pausa. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora.
+- **Un widget vuoto dice perché:** un tocco porta a una nuova pagina dell'app con il motivo, le istruzioni e un'anteprima. Il file per iPhone ora indica lo spazio comune di app e widget, così AltStore e SideStore possono crearlo. Con Sideloadly e un ID Apple gratuito il widget probabilmente resterà vuoto.
+
+## [5.4.9] – 2026-12-27
+
+### Novità – Confronta il tuo tempo di gioco con quello dei tuoi amici di Steam
+- Il tuo tempo di gioco accanto a quello dei tuoi amici di Steam: tutte le ore, le ultime due settimane e ogni gioco in comune. L'app vede solo ciò che Steam mostra a tutti; i profili chiusi compaiono come privati. Ciò che legge resta su questo PC.
+- **Tre viste:** «Amici» ordina tutti per ore, con il tuo posto e chi è subito davanti e dietro di te. «Un amico» ti mette accanto a una persona, gioco per gioco. «Gioco per gioco» mostra il tuo posto tra tutti gli amici che possiedono lo stesso gioco.
+- **La stessa regola per tutti:** le tue ore vengono chieste nello stesso modo di quelle dei tuoi amici, così nessuno parte in vantaggio. Mentre i giochi sono in esecuzione, le tue ore continuano a crescere nell'elenco.
+- **Dove si trova:** il pulsante «Confronta con gli amici» nella pagina *Statistiche*. L'app interroga un amico dopo l'altro, al massimo una volta al giorno, a meno che tu non lo voglia prima. Si possono escludere singole persone e singoli giochi.
+
+## [5.4.8] – 2026-12-27
+
+### Novità – Di' al tuo PC cosa fare: comandi vocali nell'app del telefono
+- **Dirlo o scriverlo:** un pulsante con il microfono nella panoramica apre la pagina. «Avvia Portal 2», «Ferma tutto» e «12 giochi contemporaneamente» funzionano, e il PC trova il gioco anche se il nome è stato capito a metà.
+- **Prima si vede, poi si esegue:** vedi cosa è stato sentito e cosa farebbe il PC, e solo il tuo tocco lo esegue. Se vuoi, parte dopo 3 secondi o chiede solo in caso di dubbio. Sbloccare gli obiettivi richiede sempre un tocco a parte.
+- **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 17 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
+- **iPhone: anche con Siri e Comandi Rapidi:** «Comando per GAMING-PC» chiede la frase, ripete ciò che ha capito e poi lo esegue.
+
+## [5.4.7] – 2026-12-27
+
+### Novità – Android: un widget per la schermata iniziale
+- **Il tuo PC sulla schermata iniziale:** il widget mostra avanzamento, tempo rimanente e i giochi in corso con la copertina, che si riempie di colore man mano che l'obiettivo si avvicina. Si adatta alle sue dimensioni, dalla striscia sottile all'elenco intero. Un tocco apre la pagina giusta o il gioco, un pulsante chiede di nuovo, un altro avvia o ferma. Il widget può solo fermare gli obiettivi, perché l'app chiede conferma prima di sbloccarli.
+- **Ogni widget con le proprie impostazioni:** quale PC, tempo di gioco, obiettivi, pacchetti gratuiti o tutto a colpo d'occhio, chiaro o scuro, trasparenza, dimensione del testo, numero e ordine dei giochi e molto altro. Aggiungilo nelle impostazioni dell'app o tenendo premuto un punto libero della schermata iniziale; da Android 12 tieni premuto il widget per modificarlo.
+- **Risparmia la batteria, anche fuori casa:** chiede ogni 30 minuti (regolabile, o solo al tocco), si mette in pausa con la batteria scarica e funziona anche tramite la tua casella Cloudflare. Finché l'app o «Avvisa subito» è attiva, si limita ad ascoltare. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora. Nella demo mostra solo il PC inventato.
+- **Android: «Mostra copertine dei giochi» si può disattivare:** allora né l'app né il widget caricano immagini da Steam. L'informativa sulla privacy prometteva già questo interruttore, ma finora lo aveva solo l'app per iPhone.
+
+## [5.4.6] – 2026-12-27
+
+### Novità – Quanto costa l'idle in elettricità
+- **Un importo semplice invece di una sensazione:** la pagina delle statistiche sul PC e quella del tempo di gioco sul telefono mostrano quanto costa l'idle oggi, in 7 giorni, questo mese, quest'anno e in totale. Contano anche le ore già registrate. Molti giochi insieme restano un solo PC, quindi la sua corrente si conta una volta sola.
+- **Una stima, e c'è scritto:** il programma non può misurare il consumo. Parte da valori tipici (60 W, 0,373 € per kWh) e lo dice finché non inserisci i tuoi. Se cambi un valore, il passato viene ricalcolato.
+- **Se il PC è acceso comunque:** allora contano solo i pochi watt in più dell'idle, sempre o nelle ore e nei giorni che scegli. È possibile un secondo prezzo per la tariffa notturna, e ci sono 30 valute.
+
+## [5.4.5] – 2026-12-27
+
+### Novità – Calcolatore di rimonta per la classifica del tempo di gioco di un gioco
+- **Quando superi chi:** inserisci le ore di altri giocatori, anche più di uno alla volta. L'app mostra quanto ci vuole e in che giorno passi davanti: se l'altro si ferma, se continua così e se gioca 24 ore su 24. Le tue ore ci sono già.
+- **Un link invece di scrivere:** incolla il link a un profilo Steam pubblico e il PC prende le ore e il ritmo delle ultime due settimane direttamente da Steam. Per le ore scritte a mano l'app calcola il ritmo appena le inserisci di nuovo un giorno dopo.
+- **Dice anche «mai»:** un gioco conta al massimo 24 ore al giorno, quindi chi lo tiene sempre acceso non si può raggiungere. L'app avvisa anche quando il tuo tempo di gioco obiettivo fermerebbe il gioco prima.
+- **Dove si trova:** clic destro su un gioco nell'elenco del tempo di gioco → «Rimonta in classifica …», oppure il pulsante «Calcolatore di rimonta» nella pagina delle statistiche. Il telefono mostra il risultato nella pagina del gioco. L'app non legge le classifiche dei singoli giochi su steamladder.com; un link le apre.
+
+## [5.4.4] – 2026-12-27
+
+### Novità – Una piccola festa quando il tuo tempo di gioco totale raggiunge un traguardo, sul PC e sul telefono
+- **20.000 ore capitano una volta sola:** quando il tuo tempo di gioco totale raggiunge un traguardo, il PC e l'app per telefono te lo dicono. Ogni traguardo si festeggia esattamente una volta, anche dopo un riavvio. Se l'hai superato fino a 7 giorni prima di questo aggiornamento, la festa viene recuperata.
+- **Non disturba:** un piccolo avviso con il pulsante «Mostra immagine», nient'altro. Aspetta mentre giochi tu, e di notte fino al mattino.
+- **Un'immagine da condividere:** le tue ore, i giorni di fila, la data e il numero di giochi, in formato largo, quadrato o verticale. Sul PC la salvi o la copi, sul telefono la condividi. Fino ad allora resta sul tuo dispositivo. Tutti i traguardi raggiunti sono in *Traguardi raggiunti*.
+- **I tuoi traguardi:** 20.000 ore sono solo l'inizio. In *Impostazioni → Cacciatore di classifica → Festa per un traguardo* ne inserisci quanti vuoi, anche con un nome, oppure festeggi le tappe del conto alla rovescia. Anche coriandoli, ore di silenzio, colori e contenuto dell'immagine sono regolabili.
+
 ## [5.4.2] – 2026-12-27
 
 ### Novità – Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una

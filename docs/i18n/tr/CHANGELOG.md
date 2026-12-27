@@ -8,6 +8,61 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.5.0] – 2026-12-27
+
+### Yeni – iPhone: widget Android'e yetişiyor
+- **Büyük sürüm, kalan süre ve düğmeler:** widget artık büyük boyda, iPad'de ise ekstra büyük boyda da var; çalışan oyunların listesinde kapaklar renkle dolar. Kalan süreyi gösterir. Bir düğme yeniden sorar, diğeri başlatır ya da durdurur; uygulama açılmaz. Başarımlar orada yalnızca durdurulabilir, çünkü uygulama açmadan önce sorar.
+- **Her widget'ın kendi ayarları:** basılı tutun ve “Araç Takımını Düzenle”yi seçin. Hangi bilgisayar, hangi alan ya da her şey bir bakışta, açık veya koyu, renk, yazı boyutu, oyunların sayısı ve sırası, ne sıklıkla sorduğu ve daha fazlası.
+- **Bilgisayara kendisi sorar:** 30 dakikada bir ya da seçtiğiniz gibi, Cloudflare posta kutunuz üzerinden de. Düşük Güç Modunda ara verir. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır.
+- **Boş widget nedenini söyler:** dokununca uygulamada nedeni, yönergeyi ve önizlemeyi gösteren yeni bir sayfa açılır. iPhone dosyası artık uygulama ile widget'ların ortak alanını belirtir; böylece AltStore ve SideStore onu oluşturabilir. Sideloadly ve ücretsiz Apple kimliğiyle widget büyük olasılıkla yine boş kalır.
+
+## [5.4.9] – 2026-12-27
+
+### Yeni – Oyun süreni Steam arkadaşlarınınkiyle karşılaştır
+- Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta ve ortak olan her oyun. Uygulama yalnızca Steam'in herkese gösterdiğini görür; kapalı profiller gizli olarak listelenir. Okuduğu her şey bu PC'de kalır.
+- **Üç görünüm:** “Arkadaşlar” herkesi saatlere göre sıralar; senin sıranı ve hemen önündekiyle arkandakini gösterir. “Bir arkadaş” seni tek bir kişiyle oyun oyun yan yana koyar. “Oyun oyun” aynı oyuna sahip tüm arkadaşların arasındaki sıranı gösterir.
+- **Herkes için aynı kural:** kendi saatlerin de arkadaşlarınınkiyle aynı şekilde sorulur, kimse önde başlamaz. Oyunlar çalıştıkça listedeki saatlerin artmaya devam eder.
+- **Nerede:** *İstatistikler* sayfasındaki “Arkadaşlarla karşılaştır” düğmesi. Uygulama arkadaşları tek tek sorar; sen daha erken istemedikçe günde en fazla bir kez. Tek tek kişiler ve oyunlar dışarıda bırakılabilir.
+
+## [5.4.8] – 2026-12-27
+
+### Yeni – Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar
+- **Söyle veya yaz:** genel bakıştaki mikrofon düğmesi sayfayı açar. “Portal 2 başlat”, “Her şeyi durdur” ve “Aynı anda 12 oyun” çalışır; ad yarım anlaşılsa bile PC oyunu bulur.
+- **Önce göster, sonra uygula:** ne duyulduğunu ve PC'nin ne yapacağını görürsün, yalnızca senin dokunuşun uygular. İstersen 3 saniye sonra çalışır ya da yalnızca emin değilse sorar. Başarım açmak her zaman ayrı bir dokunuş ister.
+- **Yeni hizmet yok, masraf yok:** telefonun konuşma tanıması dinler, cümleyi PC'n anlar, 17 dilde. Android uygulaması mikrofona erişmez; iPhone bir kez sorar.
+- **iPhone: Siri ve Kestirmeler ile de:** “GAMING-PC için komut” cümleyi sorar, ne anladığını tekrarlar ve sonra uygular.
+
+## [5.4.7] – 2026-12-27
+
+### Yeni – Android: ana ekran için widget
+- **Bilgisayarın ana ekranda:** widget ilerlemeyi, kalan süreyi ve çalışan oyunları kapaklarıyla gösterir; kapaklar hedefe yaklaştıkça renkle dolar. İnce bir şeritten tam bir listeye kadar boyutuna uyum sağlar. Dokununca ilgili sayfa ya da oyun açılır, bir düğme yeniden sorar, bir diğeri başlatır veya durdurur. Widget başarımları yalnızca durdurabilir, çünkü uygulama açmadan önce onay ister.
+- **Her widget'ın kendi ayarları var:** hangi bilgisayar, oyun süresi, başarımlar, ücretsiz paketler ya da hepsi bir arada, açık veya koyu, saydamlık, yazı boyutu, oyunların sayısı ve sırası ve çok daha fazlası. Uygulama ayarlarından ya da ana ekranda boş bir yere basılı tutarak ekleyebilirsin; Android 12'den itibaren değiştirmek için widget'a basılı tut.
+- **Pili korur, dışarıdayken de:** 30 dakikada bir sorar (ayarlanabilir ya da yalnızca dokununca), pil azaldığında ara verir ve Cloudflare posta kutun üzerinden de çalışır. Uygulama ya da “Hemen haber ver” açıkken yalnızca dinler. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır. Demoda yalnızca uydurma bilgisayarı gösterir.
+- **Android: “Oyun kapaklarını göster” kapatılabilir:** o zaman ne uygulama ne de widget Steam'den resim yükler. Gizlilik politikası bu anahtarı zaten vaat ediyordu, ama şimdiye kadar yalnızca iPhone uygulamasında vardı.
+
+## [5.4.6] – 2026-12-27
+
+### Yeni – Idle'ın elektrik maliyeti
+- **Tahmin yürütmek yerine sade bir tutar:** PC'deki istatistik sayfası ve telefondaki oynama süresi sayfası, idle'ın bugün, 7 günde, bu ay, bu yıl ve toplamda ne kadara mal olduğunu gösterir. Önceden kaydedilen saatler de sayılır. Aynı anda birçok oyun yine tek bir PC'dir, bu yüzden elektriği yalnızca bir kez sayılır.
+- **Bu bir tahmindir ve öyle de yazılır:** program tüketimi ölçemez. Tipik değerlerle başlar (60 W, kWh başına 0,373 €) ve siz kendi değerlerinizi girene kadar bunu belirtir. Bir değeri değiştirirseniz geçmiş yeniden hesaplanır.
+- **PC zaten açıksa:** o zaman yalnızca idle'ın birkaç ek wattı sayılır, her zaman ya da seçtiğiniz saat ve günlerde. Gece tarifesi için ikinci bir fiyat girilebilir ve 30 para birimi vardır.
+
+## [5.4.5] – 2026-12-27
+
+### Yeni – Bir oyunun oynama süresi sıralaması için yetişme hesaplayıcısı
+- **Kimi ne zaman geçersin:** diğer oyuncuların saatlerini yaz, istersen birkaçını birden. Uygulama ne kadar süreceğini ve hangi gün öne geçeceğini gösterir: diğeri durursa, böyle devam ederse ve 7/24 çalıştırırsa. Kendi saatlerin zaten yazılı.
+- **Yazmak yerine bağlantı:** herkese açık bir Steam profilinin bağlantısını yapıştır, PC saatleri ve son iki haftanın temposunu doğrudan Steam'den alır. Elle yazılan saatlerde uygulama, bir gün sonra yeniden yazdığında tempoyu hesaplar.
+- **“Asla” da der:** bir oyun günde en fazla 24 saat sayar, bu yüzden durmadan çalıştırana yetişilemez. Hedef oynama süren oyunu daha önce durduracaksa uygulama seni uyarır.
+- **Nerede:** oynama süresi listesinde bir oyuna sağ tıkla → “Sıralamada yakala …” ya da istatistik sayfasındaki “Yakalama hesaplayıcısı” düğmesi. Telefon sonucu oyunun sayfasında gösterir. Uygulama steamladder.com'daki tek tek oyun sıralamalarını okumaz; bir bağlantı onları açar.
+
+## [5.4.4] – 2026-12-27
+
+### Yeni – Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda
+- **20.000 saat yalnızca bir kez olur:** toplam oyun süren bir hedefe ulaşınca PC ve telefon uygulaması haber verir. Her hedef, yeniden başlatmadan sonra bile tam bir kez kutlanır. Hedefi bu güncellemeden en fazla 7 gün önce geçtiysen kutlama sonradan yapılır.
+- **Rahatsız etmez:** “Resmi göster” düğmesi olan küçük bir bildirim, o kadar. Sen oynarken bekler, geceleri de sabaha kadar bekler.
+- **Paylaşılacak bir resim:** saatlerin, aralıksız gün sayısı, tarih ve oyun sayısı; geniş, kare veya dikey. PC'de kaydeder ya da kopyalarsın, telefonda paylaşırsın. O zamana kadar cihazında kalır. Ulaşılan tüm hedefler *Ulaşılan hedefler* altında durur.
+- **Kendi hedeflerin:** 20.000 saat yalnızca başlangıç. *Ayarlar → Sıralama avcısı → Hedef kutlaması* altında istediğin kadar hedef girebilir, onlara ad verebilir ya da geri sayımın etaplarını kutlayabilirsin. Konfeti, sessiz saatler, renkler ve resmin içeriği de ayarlanabilir.
+
 ## [5.4.2] – 2026-12-27
 
 ### Yeni – Kalan tüm kartlar tek seferde, kart gelince de bildirim

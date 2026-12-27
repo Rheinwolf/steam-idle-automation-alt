@@ -329,7 +329,7 @@ w_text	你的电脑进展如何，以及正在运行哪些游戏。
 w_choice	显示内容
 w_covers	显示封面
 w_open_once	打开一次应用即可填充小组件。
-w_no_group	这台 iPhone 的主屏幕小组件会保持空白：此应用副本签名时没有共享文件夹。实时活动、Siri 和控制中心仍可使用。
+w_no_group	此应用副本签名时没有应用与小组件共用的存储区，因此小组件很可能会一直为空。使用 Sideloadly 和免费 Apple ID 时这很正常。通过 AltStore 或 SideStore 安装的应该会有，TestFlight 则一定有。实时活动、Siri 和控制中心仍可使用。
 w_group_ok	小组件已就绪：按住主屏幕的空白处并查找此应用。
 in_part	项目
 in_on	开启
@@ -688,6 +688,54 @@ pcset_range	%1$s 到 %2$s
 pcset_save	保存
 pcset_sure	更改
 pcset_many	还有更多，请在搜索中再加一个词。
+vo_title	语音命令
+vo_say	说出电脑要做什么
+vo_examples	例如
+vo_ex_start	启动%1$s
+vo_ex_stop	停止%1$s
+vo_ex_all	全部停止
+vo_ex_part	开始游戏时间
+vo_ex_slots	同时12个游戏
+vo_ex_open	查看%1$s
+vo_ex_status	还要多久
+vo_speak	说话
+vo_again	再说一次
+vo_type	或者输入
+vo_heard	听到的内容
+vo_listening	正在听……
+vo_slots	同时运行的游戏：%1$s
+vo_open	查看%1$s
+vo_unknown	没有听懂。
+vo_else	或者你是想说
+vo_running	已经在运行。
+vo_idle	现在没有运行。
+vo_excluded	这个游戏已被排除。在电脑上重新允许后才会启动。
+vo_go	执行
+vo_in	%1$s 秒后执行
+vo_none	这部手机没有语音识别。你可以输入命令。
+vo_nothing	什么也没听到。请再试一次。
+vo_denied	应用不能使用麦克风或语音识别。你可以在 iPhone 设置中允许这两项，或者输入命令。
+vo_button	在概览中显示麦克风按钮
+vo_ask	执行命令之前
+vo_ask_always	总是询问
+vo_ask_soon	等待 3 秒后执行
+vo_ask_unsure	不确定时才询问
+vo_ask_hint	解锁成就无法撤销，所以总会询问。
+vo_auto	打开后立即开始听
+vo_lang	你说的语言
+vo_lang_app	与应用相同
+vo_local	尽量在手机上识别
+vo_local_hint	这样你的声音会留在手机上。识别可能稍差一些，并且需要先下载该语言。
+vo_privacy	负责听的是手机自带的语音识别。本应用无法访问麦克风，只会收到文字并发送到你的电脑。
+vo_privacy_ios	Apple 的语音识别会在 iPhone 上或在 Apple 把你的声音变成文字。本应用不保存录音，只把文字发送到你的电脑。
+vo_mic	在你对电脑说命令时，应用会聆听。不保存录音。
+vo_speech	你说的命令会变成文字，让电脑能够理解。
+in_voice	语音命令
+in_voice_text	说出或输入电脑要做什么，例如“启动Portal 2”。执行前会先询问。
+in_voice_say	命令
+in_voice_ask	电脑要做什么？
+in_voice_no	没有听懂“%1$s”。
+say_voice	给%1$s的命令
 fleet_role_read	仅查看
 fleet_role_control	控制
 fleet_role_admin	管理员
@@ -927,6 +975,90 @@ cards_none	没有剩余卡牌。
 cards_paused	收集卡牌期间已暂停
 cards_login	电脑尚未在网页端登录 Steam。可在免费礼包中登录。
 cards_col_drops	剩余卡牌
+pty_title	已达成 %1$s！
+pty_joke_0	干活的是电脑，荣耀归你。
+pty_joke_1	没有人问过电费单的感受。
+pty_joke_2	某处有一块显卡正在申请休假。
+pty_line	%2$s 达成 %1$s
+pty_line_old	已达成 %1$s
+pty_show	查看图片
+pty_window	已达成的目标
+pty_hint	每个目标只庆祝一次。在你保存或分享之前，图片只留在这台设备上。
+pty_share	分享图片
+pty_none	还没有达成任何目标，第一次庆祝还在后面。
+pty_pic_total	Steam 总游戏时间
+pty_pic_days	不间断的 %1$s
+pty_pic_games	玩过 %1$s 款游戏
+pty_form_wide	宽幅
+pty_form_square	方形
+pty_form_story	竖幅
+pty_day	1 天
+pty_days	%1$s 天
+d_chase	追赶计算器
+d_chase_pace	我每天的小时数
+d_chase_still	如果对方停下
+d_chase_same	如果对方照旧
+d_chase_nonstop	如果对方全天运行
+d_chase_passed	已经超过
+d_chase_keeps	永远不能，差距不变
+d_chase_grows	永远不能，差距扩大
+d_chase_unknown	速度未知
+d_cost	电费
+d_cost_today	今天
+d_cost_week	最近 7 天
+d_cost_month	本月
+d_cost_year	今年
+d_cost_all	全部记录
+d_cost_estimate	按 %1$s W、每千瓦时 %2$s 估算。
+d_cost_typical	这些是典型值，不是您的数值。请在设置中填写您自己的数值。
+d_cost_since	自 %1$s 起记录。
+d_cost_none	尚无运行时间记录。
+d_cost_around	若日夜运行，30 天约为 %1$s。
+d_cost_thousand	1,000 游戏小时约花费 %1$s。
+d_cost_extra	电脑本来就开着的时间只计 %1$s W。
+wg_title	主屏幕小组件
+wg_hint	无需打开应用，就能在主屏幕上看到电脑正在做什么。也可以长按主屏幕的空白处，点按“小组件”，然后查找 SIA Remote。
+wg_add	添加小组件
+wg_one	小组件 %1$d
+wg_pc	电脑
+wg_all	一览全部
+wg_main	主电脑
+wg_button	开始和停止按钮
+wg_button_ach	小组件只能停止成就。开始要在应用里进行，因为应用会先询问。
+wg_clear	透明度
+wg_size	文字大小
+wg_games	最多显示的游戏数
+wg_order	游戏顺序
+wg_order_soon	快完成的在前
+wg_order_far	进度最少的在前
+wg_order_pc	与电脑相同
+wg_value	每个游戏旁的数字
+wg_value_share	百分比
+wg_value_hours	小时数和目标
+wg_value_left	剩余小时数
+wg_fill	封面随进度填满颜色
+wg_name	电脑名称
+wg_time	数据的时间
+wg_refresh	刷新按钮
+wg_now	立即刷新
+wg_tap	点按后打开
+wg_tap_page	对应的页面
+wg_tap_home	起始页面
+wg_every	获取新数据
+wg_every_hint	为了省电，Android 有时会稍微推迟。开启即时通知后，通知也会让小组件保持最新。
+wg_never	仅在点按时
+wg_spare	电量低时暂停
+wg_off	无法连接电脑
+wg_as_of	截至 %1$s
+wg_loading	正在加载…
+wi_closed	无法访问应用的数据。轻点查看原因。
+wi_like_app	与应用相同
+wi_spare	低电量模式下暂停
+wi_how	按住主屏幕的空白处，轻点“编辑”，再轻点“添加小组件”，然后查找 SIA Remote。之后按住小组件并选择“编辑小组件”：每个小组件都有自己的设置。
+wi_buttons	按钮无需打开应用即可使用。小组件只能停止成就；启动仍在应用中进行，因为那里会先询问。
+wi_every_hint	小组件会自己询问你的电脑，每 30 分钟一次，也可自行选择。具体时刻由 iOS 决定。应用打开时会把数字传给它。
+wi_ready	就绪
+wi_unsure	可能为空
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）
