@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.4.1 | Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista | ✅ |
 | 5.4.2 | Todas as cartas restantes de uma vez, com uma mensagem quando uma chega | ✅ |
 | 5.4.3 | Listas do mesmo tamanho em todos os modos, e só linhas inteiras | ✅ |
+| 5.4.4 | Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular | ✅ |
 
 ## Comunidade
 

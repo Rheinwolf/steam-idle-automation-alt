@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.4.4] – 2026-12-27
+
+### Nouveau – Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone
+- **20 000 heures, cela n'arrive qu'une fois :** quand votre temps de jeu total atteint un objectif, le PC et l'application mobile vous le disent. Chaque objectif est fêté exactement une fois, même après un redémarrage. S'il a été dépassé jusqu'à 7 jours avant cette mise à jour, la fête est rattrapée.
+- **Elle ne dérange pas :** une petite note avec le bouton « Voir l'image », rien de plus. Elle attend tant que vous jouez vous-même, et la nuit jusqu'au matin.
+- **Une image à partager :** vos heures, les jours d'affilée, la date et le nombre de jeux, en large, carré ou vertical. Sur le PC vous l'enregistrez ou la copiez, sur le téléphone vous la partagez. Jusque-là, elle reste sur votre appareil. Tous les objectifs atteints se trouvent sous *Objectifs atteints*.
+- **Vos objectifs :** 20 000 heures, ce n'est qu'un début. Sous *Paramètres → Chasseur de classement → Fête pour un objectif*, vous en saisissez autant que vous voulez, même avec un nom, ou vous fêtez les étapes du compte à rebours. Confettis, heures calmes, couleurs et contenu de l'image sont aussi réglables.
+
 ## [5.4.2] – 2026-12-27
 
 ### Nouveau – Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive

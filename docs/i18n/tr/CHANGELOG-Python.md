@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.4.4] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +45 (`tests`)
+
 ## [5.4.3] – 2026-12-27
 
 ### Yeni – Her modda aynı boyutta listeler ve yalnızca tam satırlar

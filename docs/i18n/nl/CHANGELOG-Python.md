@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.4.4] – 2026-12-27
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +45 (`tests`)
+
 ## [5.4.3] – 2026-12-27
 
 ### Nieuw – Lijsten in elke modus even groot, en alleen hele rijen

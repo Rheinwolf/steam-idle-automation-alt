@@ -310,6 +310,25 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rank_place_rows` | 5 | Quantas próximas posições mostrar (5.3.0) |
 | `rank_place_step` | 0 | Passos entre as posições. 1 = cada posição. 0 = automático: números redondos adequados à sua posição. (5.3.0) |
 | `rank_place_since` | `day` | Comparar minha posição com: `day` = o dia anterior, `week` = uma semana atrás, `month` = um mês atrás, `start` = a primeira consulta (5.3.0) |
+| `party_on` | sim | Comemorar quando o tempo de jogo total atingir uma meta (5.4.4) |
+| `party_goals` | `20000` | Metas para comemorar. Separe com ; e dê um nome se quiser: 20k; Metade = 50000 (5.4.4) |
+| `party_source` | `own` | Comemorar: `own` = somente estas metas / `countdown` = as metas da contagem regressiva / `both` = ambas (5.4.4) |
+| `party_view` | `all` | O total que conta: `all` = Tudo / `paid` = Só jogos pagos / `known` = Conta para a Steam (5.4.4) |
+| `party_late_days` | 7 | Compensar uma festa até … dias depois. Para metas alcançadas antes que o app pudesse comemorá-las. 0 = nunca. (5.4.4) |
+| `party_show` | `note` | No PC: `note` = um pequeno aviso com um botão / `open` = a imagem na hora, se a janela estiver na frente / `off` = nada, só uma linha nas estatísticas (5.4.4) |
+| `party_animate` | sim | Deixar cair um pouco de confete (5.4.4) |
+| `party_wait_play` | sim | Esperar enquanto eu jogo (5.4.4) |
+| `party_quiet` | sim | Esperar durante o horário de silêncio (5.4.4) |
+| `party_quiet_from` | 22 | Silêncio a partir de (hora) (5.4.4) |
+| `party_quiet_to` | 8 | Silêncio até (hora) (5.4.4) |
+| `party_phone` | sim | Avisar também o app do celular (5.4.4) |
+| `party_humor` | sim | Uma frase irônica abaixo do número (5.4.4) |
+| `party_pic_form` | `wide` | Formato: `wide` = largo (1920 × 1080) / `square` = quadrado (1080 × 1080) / `story` = vertical (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Cores: `auto` = como a janela / `dark` = escuro / `light` = claro (5.4.4) |
+| `party_pic_name` | – | Nome na imagem. Deixe vazio para uma imagem sem nome. (5.4.4) |
+| `party_pic_date` | sim | Data na imagem (5.4.4) |
+| `party_pic_days` | sim | Dias sem parar na imagem (5.4.4) |
+| `party_pic_games` | sim | Número de jogos na imagem (5.4.4) |
 
 ## Conquistas
 | Chave | Padrão | Significado |

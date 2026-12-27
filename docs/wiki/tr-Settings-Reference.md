@@ -310,6 +310,25 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_place_rows` | 5 | Kaç sıradaki yer gösterilsin (5.3.0) |
 | `rank_place_step` | 0 | Yerler arasındaki adım. 1 = her bir sıra. 0 = otomatik: sırana uyan yuvarlak sayılar. (5.3.0) |
 | `rank_place_since` | `day` | Sıramı şununla karşılaştır: `day` = bir önceki gün, `week` = bir hafta önce, `month` = bir ay önce, `start` = ilk bakış (5.3.0) |
+| `party_on` | açık | Toplam oynama süresi bir hedefe ulaşınca kutla (5.4.4) |
+| `party_goals` | `20000` | Kutlanacak hedefler. Hedefleri ; ile ayır, istersen ad ver: 20k; Yarı yol = 50000 (5.4.4) |
+| `party_source` | `own` | Kutlanacaklar: `own` = yalnızca bu hedefler / `countdown` = geri sayımın hedefleri / `both` = ikisi de (5.4.4) |
+| `party_view` | `all` | Sayılan toplam: `all` = Tümü / `paid` = Yalnızca ücretli oyunlar / `known` = Steam'in saydığı (5.4.4) |
+| `party_late_days` | 7 | Kutlamayı en fazla … gün sonra telafi et. Uygulama kutlayamadan önce ulaşılan hedefler için. 0 = hiçbir zaman. (5.4.4) |
+| `party_show` | `note` | Bilgisayarda: `note` = düğmeli küçük bir bildirim / `open` = pencere öndeyse hemen resim / `off` = hiçbir şey, yalnızca istatistiklerde bir satır (5.4.4) |
+| `party_animate` | açık | Biraz konfeti yağdır (5.4.4) |
+| `party_wait_play` | açık | Ben oynarken bekle (5.4.4) |
+| `party_quiet` | açık | Sessiz saatlerde bekle (5.4.4) |
+| `party_quiet_from` | 22 | Sessizlik başlangıcı (saat) (5.4.4) |
+| `party_quiet_to` | 8 | Sessizlik bitişi (saat) (5.4.4) |
+| `party_phone` | açık | Telefon uygulamasına da haber ver (5.4.4) |
+| `party_humor` | açık | Sayının altında esprili bir cümle (5.4.4) |
+| `party_pic_form` | `wide` | Biçim: `wide` = geniş (1920 × 1080) / `square` = kare (1080 × 1080) / `story` = dikey (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Renkler: `auto` = pencere gibi / `dark` = koyu / `light` = açık (5.4.4) |
+| `party_pic_name` | – | Resimdeki ad. Adsız bir resim için boş bırak. (5.4.4) |
+| `party_pic_date` | açık | Resimde tarih (5.4.4) |
+| `party_pic_days` | açık | Resimde aralıksız gün sayısı (5.4.4) |
+| `party_pic_games` | açık | Resimde oyun sayısı (5.4.4) |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |

@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.4.1 | Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam | ✅ |
 | 5.4.2 | Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej | ✅ |
 | 5.4.3 | Listy tej samej wielkości w każdym trybie i tylko całe wiersze | ✅ |
+| 5.4.4 | Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie | ✅ |
 
 ## Społeczność
 

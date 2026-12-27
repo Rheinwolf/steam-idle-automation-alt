@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.4.4] – 2026-12-27
+
+### Nieuw – Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon
+- **20.000 uur bereik je maar één keer:** als je totale speeltijd een doel bereikt, melden de pc en de telefoon-app het. Elk doel wordt precies één keer gevierd, ook na een herstart. Was het tot 7 dagen voor deze update al bereikt, dan wordt het feestje ingehaald.
+- **Het stoort niet:** een kleine melding met de knop “Afbeelding tonen”, meer niet. Ze wacht zolang je zelf speelt, en 's nachts tot de ochtend.
+- **Een afbeelding om te delen:** je uren, de dagen achter elkaar, de datum en het aantal games, breed, vierkant of staand. Op de pc bewaar of kopieer je haar, op de telefoon deel je haar. Tot dan blijft ze op je apparaat. Alle bereikte doelen staan onder *Bereikte doelen*.
+- **Jouw doelen:** 20.000 uur is pas het begin. Onder *Instellingen → Ranglijstjager → Feestje bij een doel* vul je er zoveel in als je wilt, ook met naam, of vier je de etappes van het aftellen. Confetti, stille uren, kleuren en de inhoud van de afbeelding zijn ook instelbaar.
+
 ## [5.4.2] – 2026-12-27
 
 ### Nieuw – Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is

@@ -310,6 +310,25 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_place_rows` | 5 | So viele nächste Plätze zeigen (5.3.0) |
 | `rank_place_step` | 0 | Schritte zwischen den Plätzen. 1 = jeder einzelne Platz. 0 = automatisch: runde Zahlen, die zu deinem Platz passen. (5.3.0) |
 | `rank_place_since` | `day` | Meinen Platz vergleichen mit: `day` = dem Vortag, `week` = der Vorwoche, `month` = dem Vormonat, `start` = dem allerersten Blick (5.3.0) |
+| `party_on` | an | Feiern, wenn die Gesamtspielzeit ein Ziel erreicht (5.4.4) |
+| `party_goals` | `20000` | Ziele zum Feiern. Mit ; trennen, auf Wunsch mit Namen: 20k; Halbzeit = 50000 (5.4.4) |
+| `party_source` | `own` | Gefeiert werden: `own` = nur diese Ziele / `countdown` = die Etappen des Countdowns / `both` = beide (5.4.4) |
+| `party_view` | `all` | Diese Gesamtspielzeit zählt: `all` = Gesamt / `paid` = Nur bezahlte Spiele / `known` = Zählt für Steam (5.4.4) |
+| `party_late_days` | 7 | Eine Feier bis zu … Tage später nachholen. Für Ziele, die erreicht wurden, bevor die App sie feiern konnte. 0 = nie. (5.4.4) |
+| `party_show` | `note` | Am PC: `note` = ein kleiner Hinweis mit Knopf / `open` = gleich das Bild, wenn das Fenster vorne ist / `off` = nichts, nur eine Zeile in der Statistik (5.4.4) |
+| `party_animate` | an | Ein bisschen Konfetti fallen lassen (5.4.4) |
+| `party_wait_play` | an | Warten, solange ich selbst spiele (5.4.4) |
+| `party_quiet` | an | Während der Ruhezeit warten (5.4.4) |
+| `party_quiet_from` | 22 | Ruhe ab (Uhr) (5.4.4) |
+| `party_quiet_to` | 8 | Ruhe bis (Uhr) (5.4.4) |
+| `party_phone` | an | Auch der Handy-App Bescheid geben (5.4.4) |
+| `party_humor` | an | Ein trockener Satz unter der Zahl (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = breit (1920 × 1080) / `square` = quadratisch (1080 × 1080) / `story` = hochkant (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Farben: `auto` = wie das Fenster / `dark` = dunkel / `light` = hell (5.4.4) |
+| `party_pic_name` | – | Name auf dem Bild. Leer lassen für ein Bild ohne Namen. (5.4.4) |
+| `party_pic_date` | an | Datum auf dem Bild (5.4.4) |
+| `party_pic_days` | an | Tage am Stück auf dem Bild (5.4.4) |
+| `party_pic_games` | an | Anzahl der Spiele auf dem Bild (5.4.4) |
 
 ## Achievements
 | Schlüssel | Standard | Bedeutung |

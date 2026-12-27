@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.4.4] – 2026-12-27
+
+### Nowość – Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie
+- **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
+- **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.
+- **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.
+- **Twoje cele:** 20 000 godzin to dopiero początek. W *Ustawienia → Łowca rankingów → Świętowanie celu* wpiszesz ich dowolnie wiele, także z nazwami, albo świętujesz etapy odliczania. Konfetti, ciszę nocną, kolory i zawartość obrazu też można ustawić.
+
 ## [5.4.2] – 2026-12-27
 
 ### Nowość – Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej
