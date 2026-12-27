@@ -898,6 +898,15 @@ d_ladder_key	Steam Ladder 不接受該金鑰。
 d_ladder_unknown	Steam Ladder 不認識這個個人檔案。請在 steamladder.com 上開啟一次。
 d_ladder_throttled	Steam Ladder 要求休息一下。應用程式稍後會再試。
 d_ladder_network	目前無法連線到 Steam Ladder。
+d_chase	追趕計算器
+d_chase_pace	我每天的時數
+d_chase_still	如果對方停下
+d_chase_same	如果對方照舊
+d_chase_nonstop	如果對方全天執行
+d_chase_passed	已經超過
+d_chase_keeps	永遠不能，差距不變
+d_chase_grows	永遠不能，差距擴大
+d_chase_unknown	速度未知
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

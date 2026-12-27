@@ -898,6 +898,15 @@ d_ladder_key	Steam Ladder がキーを受け付けません。
 d_ladder_unknown	Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
 d_ladder_throttled	Steam Ladder が休憩を求めています。後でもう一度試します。
 d_ladder_network	現在 Steam Ladder に接続できません。
+d_chase	追い越し計算機
+d_chase_pace	自分の1日の時間
+d_chase_still	相手がやめたら
+d_chase_same	相手が今のペースなら
+d_chase_nonstop	相手が24時間なら
+d_chase_passed	追い越し済み
+d_chase_keeps	不可能、差は変わらない
+d_chase_grows	不可能、差が広がる
+d_chase_unknown	ペース不明
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

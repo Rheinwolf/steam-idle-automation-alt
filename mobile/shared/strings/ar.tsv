@@ -898,6 +898,15 @@ d_ladder_key	لا يقبل Steam Ladder المفتاح.
 d_ladder_unknown	لا يعرف Steam Ladder هذا الملف الشخصي. افتحه مرة على steamladder.com.
 d_ladder_throttled	يطلب Steam Ladder استراحة. سيحاول التطبيق لاحقًا.
 d_ladder_network	لا يمكن الوصول إلى Steam Ladder الآن.
+d_chase	حاسبة اللحاق
+d_chase_pace	ساعاتي في اليوم
+d_chase_still	إذا توقف
+d_chase_same	إذا استمر كما هو
+d_chase_nonstop	إذا لعب على مدار الساعة
+d_chase_passed	تم تجاوزه
+d_chase_keeps	أبدًا، يبقى الفارق
+d_chase_grows	أبدًا، يكبر الفارق
+d_chase_unknown	السرعة غير معروفة
 road_title	التحكم من الهاتف خارج المنزل (بدون VPN)
 road_hint	في المنزل يتحدث التطبيق مع الحاسوب مباشرة. وخارجه يستخدم صندوق البريد في حساب Cloudflare الخاص بك؛ ولا يقرأ ما يمر به سوى هذا الهاتف والحاسوب.
 road_auto	الاختيار تلقائيًا (موصى به)

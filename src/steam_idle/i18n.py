@@ -3767,3 +3767,9 @@ from .i18n_setup_guide import TEXTS as _SETUP_GUIDE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SETUP_GUIDE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v5.4.5: the catch-up calculator, also in its own file (all 17 languages)
+from .i18n_chase import TEXTS as _CHASE_TEXTS  # noqa: E402
+
+for _lang, _texts in _CHASE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

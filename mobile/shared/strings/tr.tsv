@@ -898,6 +898,15 @@ d_ladder_key	Steam Ladder anahtarı kabul etmiyor.
 d_ladder_unknown	Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.
 d_ladder_throttled	Steam Ladder ara istiyor. Uygulama daha sonra yeniden dener.
 d_ladder_network	Steam Ladder'a şu anda ulaşılamıyor.
+d_chase	Yakalama hesaplayıcısı
+d_chase_pace	Günlük saatlerim
+d_chase_still	Durursa
+d_chase_same	Böyle devam ederse
+d_chase_nonstop	7/24 çalıştırırsa
+d_chase_passed	zaten geçildi
+d_chase_keeps	asla, fark aynı kalır
+d_chase_grows	asla, fark büyür
+d_chase_unknown	hız bilinmiyor
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)
