@@ -684,7 +684,7 @@ tw_fixed_wait	正在等待 Steam
 tw_unknown	無法檢查，Steam 未提供數字：%s
 tw_wait_hint	Steam 的更新有延遲且成批出現，因此只有在 %s 沒有新增分鐘後才會示警。
 tw_check	立即檢查
-pcset_title	程式設定
+pcset_title	所有電腦設定
 pcset_sub	在這裡更改電腦程式的設定
 pcset_search	搜尋設定
 pcset_none	找不到設定。
@@ -736,6 +736,25 @@ fleet_add_minutes	有效時間（分鐘）
 fleet_add_count	可配對的手機數
 fleet_add_go	建立 QR 碼
 fleet_add_send	傳送連結
+d_places	接下來的名次
+d_place_up	▲ %1$s（自 %2$s 起）
+d_place_down	▼ %1$s（自 %2$s 起）
+d_place_same	自 %1$s 起沒有變化
+d_place_estimated	根據你的名次、你的時數和榜首玩家估算。等你攀升滿一天後，就會按你的真實速度計算。
+d_place_measured	根據你自 %1$s 以來的真實攀升計算。
+d_area_country	國家
+d_area_region	地區
+d_area_world	世界
+d_rank_ladder	Steam Ladder(%1$s):它知道你的 %2$s。
+d_ladder_ask	重新詢問 Steam Ladder
+d_ladder_fresh	Steam Ladder 從 %1$s 起才會重新讀取你的時數。
+d_ladder_wait	%1$s 起可以再次詢問。
+d_ladder_asking	正在詢問 Steam Ladder …
+d_ladder_limit	限額：過去一小時已用 %1$s / %2$s 次請求。
+d_ladder_key	Steam Ladder 不接受該金鑰。
+d_ladder_unknown	Steam Ladder 不認識這個個人檔案。請在 steamladder.com 上開啟一次。
+d_ladder_throttled	Steam Ladder 要求休息一下。應用程式稍後會再試。
+d_ladder_network	目前無法連線到 Steam Ladder。
 ch_title	訊息
 ch_hint	在電腦和手機之間互傳訊息，可單獨聊也可群聊。沒人需要它，但它就在這裡。
 ch_empty	還沒有可以聊天的對象。請配對一支手機，並在上面開啟一次訊息功能。
@@ -804,8 +823,11 @@ chat_burn	新訊息閱後即焚
 chat_key_days	信件金鑰更換間隔
 chat_keep_days	此裝置上的訊息保留
 ch_sync	所有裝置使用相同設定
-ch_sync_hint	在這裡更改設定，其他裝置也會跟著更改：包括訊息功能以及你在下面選擇的所有內容。外觀、顏色、登入資訊和資料夾始終由每台裝置自己保留。每台裝置會詢問你一次是否加入。一開始以你開啟此功能的裝置的設定為準。所有裝置都需要 5.3.5 版本。
+ch_sync_hint	在這裡更改設定，其他裝置也會跟著更改：包括訊息功能以及你在下面選擇的所有內容。外觀、顏色、登入資訊和資料夾始終由每台裝置自己保留。你的電腦與其手機之間預設開啟（建議）；其他裝置會詢問你一次。一開始以你開啟此功能的裝置的設定為準。所有裝置都需要 5.3.5 版本。
 ch_sync_ask	「%1$s」希望所有裝置使用相同設定。要讓此裝置加入嗎？這裡的設定可能會改變，但外觀不會。
+ch_sync_new	這支手機現在與你的電腦使用相同設定。外觀和顏色保持不變。
+ch_sync_ok	好，保持
+ch_sync_undo	復原並退出
 ch_sync_yes	加入
 ch_sync_no	不用了
 ch_sync_in	已加入
@@ -879,25 +901,6 @@ net_ip_copied	位址已複製
 net_ip_ask	查詢網際網路上的位址（詢問 Cloudflare）
 net_ip_share	在電腦上顯示這支手機的位址
 net_old_pc	此功能需要電腦程式 v5.2.3 或更新版本。
-d_places	接下來的名次
-d_place_up	▲ %1$s（自 %2$s 起）
-d_place_down	▼ %1$s（自 %2$s 起）
-d_place_same	自 %1$s 起沒有變化
-d_place_estimated	根據你的名次、你的時數和榜首玩家估算。等你攀升滿一天後，就會按你的真實速度計算。
-d_place_measured	根據你自 %1$s 以來的真實攀升計算。
-d_area_country	國家
-d_area_region	地區
-d_area_world	世界
-d_rank_ladder	Steam Ladder(%1$s):它知道你的 %2$s。
-d_ladder_ask	重新詢問 Steam Ladder
-d_ladder_fresh	Steam Ladder 從 %1$s 起才會重新讀取你的時數。
-d_ladder_wait	%1$s 起可以再次詢問。
-d_ladder_asking	正在詢問 Steam Ladder …
-d_ladder_limit	限額：過去一小時已用 %1$s / %2$s 次請求。
-d_ladder_key	Steam Ladder 不接受該金鑰。
-d_ladder_unknown	Steam Ladder 不認識這個個人檔案。請在 steamladder.com 上開啟一次。
-d_ladder_throttled	Steam Ladder 要求休息一下。應用程式稍後會再試。
-d_ladder_network	目前無法連線到 Steam Ladder。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

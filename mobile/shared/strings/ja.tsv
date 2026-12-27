@@ -684,7 +684,7 @@ tw_fixed_wait	Steam を待っています
 tw_unknown	確認できません（Steam が数字を出しません）：%s
 tw_wait_hint	Steam の反映は遅く、まとめて届きます。そのため %s 増えなかったときに初めて警告します。
 tw_check	今すぐ確認
-pcset_title	プログラムの設定
+pcset_title	PC のすべての設定
 pcset_sub	PC のプログラムの設定をここから変更
 pcset_search	設定を検索
 pcset_none	設定が見つかりません。
@@ -736,6 +736,25 @@ fleet_add_minutes	有効時間（分）
 fleet_add_count	入れる台数
 fleet_add_go	QR コードを作成
 fleet_add_send	リンクを送る
+d_places	次の順位
+d_place_up	▲ %1$s（%2$s から）
+d_place_down	▼ %1$s（%2$s から）
+d_place_same	%1$s から変化なし
+d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
+d_place_measured	%1$s からの実際の上昇をもとに計算しています。
+d_area_country	国
+d_area_region	地域
+d_area_world	世界
+d_rank_ladder	Steam Ladder(%1$s): あなたの %2$s を把握しています。
+d_ladder_ask	Steam Ladder にもう一度問い合わせる
+d_ladder_fresh	Steam Ladder が時間を再び読み込むのは %1$s 以降です。
+d_ladder_wait	%1$s 以降にもう一度問い合わせできます。
+d_ladder_asking	Steam Ladder に問い合わせ中 …
+d_ladder_limit	上限: 直近1時間のリクエスト %1$s / %2$s 件。
+d_ladder_key	Steam Ladder がキーを受け付けません。
+d_ladder_unknown	Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
+d_ladder_throttled	Steam Ladder が休憩を求めています。後でもう一度試します。
+d_ladder_network	現在 Steam Ladder に接続できません。
 ch_title	メッセンジャー
 ch_hint	PC とスマホの間で、1 対 1 でもグループでもやり取りできます。誰にも必要ありません。それでもあります。
 ch_empty	まだ相手がいません。スマホをペアリングし、そちらで一度メッセンジャーを開いてください。
@@ -804,8 +823,11 @@ chat_burn	新しいメッセージは読んだ後に消滅
 chat_key_days	手紙の鍵を取り替える間隔
 chat_keep_days	この端末のメッセージを削除するまでの期間
 ch_sync	すべての端末で同じ設定にする
-ch_sync_hint	ここで設定を変えると、ほかの端末でも変わります。対象はメッセンジャーと、下で選んだすべての設定です。デザイン、色、サインイン、フォルダーは常に端末ごとのままです。各端末は、参加してよいか一度だけ確認します。最初は、これをオンにした端末の設定が使われます。すべての端末にバージョン 5.3.5 が必要です。
+ch_sync_hint	ここで設定を変えると、ほかの端末でも変わります。対象はメッセンジャーと、下で選んだすべての設定です。デザイン、色、サインイン、フォルダーは常に端末ごとのままです。PC とそのスマホの間では最初からオンです (推奨)。それ以外の端末は一度だけ確認します。最初は、これをオンにした端末の設定が使われます。すべての端末にバージョン 5.3.5 が必要です。
 ch_sync_ask	「%1$s」が、すべての端末を同じ設定にしようとしています。この端末も参加しますか？ここの設定が変わることがありますが、デザインは変わりません。
+ch_sync_new	このスマホは PC と同じ設定になりました。デザインと色はこのままです。
+ch_sync_ok	このままにする
+ch_sync_undo	元に戻して参加しない
 ch_sync_yes	参加する
 ch_sync_no	参加しない
 ch_sync_in	参加中
@@ -879,25 +901,6 @@ net_ip_copied	アドレスをコピーしました
 net_ip_ask	インターネット上のアドレスを調べる（Cloudflare に照会）
 net_ip_share	このスマホのアドレスを PC に表示する
 net_old_pc	これには PC プログラム v5.2.3 以降が必要です。
-d_places	次の順位
-d_place_up	▲ %1$s（%2$s から）
-d_place_down	▼ %1$s（%2$s から）
-d_place_same	%1$s から変化なし
-d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
-d_place_measured	%1$s からの実際の上昇をもとに計算しています。
-d_area_country	国
-d_area_region	地域
-d_area_world	世界
-d_rank_ladder	Steam Ladder(%1$s): あなたの %2$s を把握しています。
-d_ladder_ask	Steam Ladder にもう一度問い合わせる
-d_ladder_fresh	Steam Ladder が時間を再び読み込むのは %1$s 以降です。
-d_ladder_wait	%1$s 以降にもう一度問い合わせできます。
-d_ladder_asking	Steam Ladder に問い合わせ中 …
-d_ladder_limit	上限: 直近1時間のリクエスト %1$s / %2$s 件。
-d_ladder_key	Steam Ladder がキーを受け付けません。
-d_ladder_unknown	Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
-d_ladder_throttled	Steam Ladder が休憩を求めています。後でもう一度試します。
-d_ladder_network	現在 Steam Ladder に接続できません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

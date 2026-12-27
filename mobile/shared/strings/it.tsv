@@ -684,7 +684,7 @@ tw_fixed_wait	in attesa di Steam
 tw_unknown	Non controllabili, Steam non dà numeri: %s
 tw_wait_hint	Steam aggiorna in ritardo e a scatti. Per questo l'allarme arriva solo dopo %s senza un nuovo minuto.
 tw_check	Controlla ora
-pcset_title	Impostazioni del programma
+pcset_title	Tutte le impostazioni del PC
 pcset_sub	Cambia da qui le impostazioni del programma sul PC
 pcset_search	Cerca impostazioni
 pcset_none	Nessuna impostazione trovata.
@@ -736,6 +736,25 @@ fleet_add_minutes	Validità (minuti)
 fleet_add_count	Telefoni ammessi
 fleet_add_go	Crea codice QR
 fleet_add_send	Invia link
+d_places	Prossime posizioni
+d_place_up	▲ %1$s dal %2$s
+d_place_down	▼ %1$s dal %2$s
+d_place_same	invariato dal %1$s
+d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
+d_place_measured	Calcolato dalla tua salita reale dal %1$s.
+d_area_country	Paese
+d_area_region	Regione
+d_area_world	Mondo
+d_rank_ladder	Steam Ladder il %1$s: conosce %2$s tue.
+d_ladder_ask	Chiedi di nuovo a Steam Ladder
+d_ladder_fresh	Steam Ladder rileggerà le tue ore dalle %1$s.
+d_ladder_wait	Puoi chiedere di nuovo dalle %1$s.
+d_ladder_asking	Richiesta a Steam Ladder …
+d_ladder_limit	Limite: %1$s richieste su %2$s nell'ultima ora.
+d_ladder_key	Steam Ladder non accetta la chiave.
+d_ladder_unknown	Steam Ladder non conosce questo profilo. Aprilo una volta su steamladder.com.
+d_ladder_throttled	Steam Ladder chiede una pausa. L'app riproverà più tardi.
+d_ladder_network	Steam Ladder non è raggiungibile al momento.
 ch_title	Messenger
 ch_hint	Scrivere dal PC ai telefoni e viceversa, a tu per tu o in gruppo. Non serve a nessuno. C'è lo stesso.
 ch_empty	Ancora nessuno. Associa un telefono e apri lì il messenger una volta.
@@ -804,8 +823,11 @@ chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
 chat_key_days	Nuova chiave delle lettere dopo
 chat_keep_days	Elimina i messaggi su questo dispositivo dopo
 ch_sync	Stesse impostazioni su tutti i dispositivi
-ch_sync_hint	Se cambi qui un'impostazione, cambia anche sugli altri: nel messenger e in tutto ciò che scegli qui sotto. Design, colori, accessi e cartelle restano sempre di ogni dispositivo. Ogni dispositivo ti chiede una volta se può partecipare. All'inizio valgono le impostazioni del dispositivo su cui lo attivi. Serve la versione 5.3.5 ovunque.
+ch_sync_hint	Se cambi qui un'impostazione, cambia anche sugli altri: nel messenger e in tutto ciò che scegli qui sotto. Design, colori, accessi e cartelle restano sempre di ogni dispositivo. Tra il PC e i suoi telefoni è attivo da subito (consigliato); ogni altro dispositivo ti chiede una volta. All'inizio valgono le impostazioni del dispositivo su cui lo attivi. Serve la versione 5.3.5 ovunque.
 ch_sync_ask	“%1$s” vuole le stesse impostazioni su tutti i dispositivi. Partecipare con questo dispositivo? Le impostazioni qui possono cambiare, il design no.
+ch_sync_new	Questo telefono ora ha le stesse impostazioni del PC. Design e colori qui restano come sono.
+ch_sync_ok	Bene, lascia così
+ch_sync_undo	Annulla ed esci
 ch_sync_yes	Partecipa
 ch_sync_no	No, grazie
 ch_sync_in	Partecipa
@@ -879,25 +901,6 @@ net_ip_copied	Indirizzo copiato
 net_ip_ask	Trova l'indirizzo su internet (chiede a Cloudflare)
 net_ip_share	Mostra sul PC gli indirizzi di questo telefono
 net_old_pc	Per questo il programma per PC deve essere v5.2.3 o successivo.
-d_places	Prossime posizioni
-d_place_up	▲ %1$s dal %2$s
-d_place_down	▼ %1$s dal %2$s
-d_place_same	invariato dal %1$s
-d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
-d_place_measured	Calcolato dalla tua salita reale dal %1$s.
-d_area_country	Paese
-d_area_region	Regione
-d_area_world	Mondo
-d_rank_ladder	Steam Ladder il %1$s: conosce %2$s tue.
-d_ladder_ask	Chiedi di nuovo a Steam Ladder
-d_ladder_fresh	Steam Ladder rileggerà le tue ore dalle %1$s.
-d_ladder_wait	Puoi chiedere di nuovo dalle %1$s.
-d_ladder_asking	Richiesta a Steam Ladder …
-d_ladder_limit	Limite: %1$s richieste su %2$s nell'ultima ora.
-d_ladder_key	Steam Ladder non accetta la chiave.
-d_ladder_unknown	Steam Ladder non conosce questo profilo. Aprilo una volta su steamladder.com.
-d_ladder_throttled	Steam Ladder chiede una pausa. L'app riproverà più tardi.
-d_ladder_network	Steam Ladder non è raggiungibile al momento.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

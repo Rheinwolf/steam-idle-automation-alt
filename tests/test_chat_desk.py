@@ -56,6 +56,7 @@ class Base(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.folder, self.key = Path(tmp.name), os.urandom(32)
         self.p = Program(self, **chat_options.options_from({}))
+        self.p.s.remote_sync_phones = False                     # what it does on its own is in SyncFromTheStart
         self.notes, self.changes, self.jobs = [], [], []
         self.desk = self.open()
         self.p.bridge.remote_chat, self.p.bridge.remote_chat_on = self.desk.answer, self.desk.on

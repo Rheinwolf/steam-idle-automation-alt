@@ -684,7 +684,7 @@ tw_fixed_wait	waiting for Steam
 tw_unknown	Cannot be checked, Steam gives no number: %s
 tw_wait_hint	Steam reports late and in steps. That is why an alarm only comes after %s without a new minute.
 tw_check	Check now
-pcset_title	Program settings
+pcset_title	All PC settings
 pcset_sub	Change the settings of the PC program from here
 pcset_search	Search settings
 pcset_none	No setting found.
@@ -736,6 +736,25 @@ fleet_add_minutes	Valid for (minutes)
 fleet_add_count	Phones it lets in
 fleet_add_go	Make QR code
 fleet_add_send	Send link
+d_places	Next places
+d_place_up	▲ %1$s since %2$s
+d_place_down	▼ %1$s since %2$s
+d_place_same	unchanged since %1$s
+d_place_estimated	Estimated from your place, your hours and the players at the top. As soon as you have climbed for a day, your real climb counts.
+d_place_measured	Calculated from your real climb since %1$s.
+d_area_country	Country
+d_area_region	Region
+d_area_world	World
+d_rank_ladder	Steam Ladder on %1$s: it knows %2$s of yours.
+d_ladder_ask	Ask Steam Ladder again
+d_ladder_fresh	Steam Ladder reads your hours again from %1$s on.
+d_ladder_wait	You can ask again at %1$s.
+d_ladder_asking	Asking Steam Ladder …
+d_ladder_limit	Limit: %1$s of %2$s requests in the last hour.
+d_ladder_key	Steam Ladder does not accept the key.
+d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
+d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
+d_ladder_network	Steam Ladder cannot be reached right now.
 ch_title	Messenger
 ch_hint	Write from the PC to the phones and back, one to one or as a group. Nobody needs it. It is here anyway.
 ch_empty	Nobody to write to yet. Pair a phone and open the messenger there once.
@@ -804,8 +823,11 @@ chat_burn	New messages destroy themselves after reading
 chat_key_days	New letter key after
 chat_keep_days	Delete messages on this device after
 ch_sync	Same settings on all devices
-ch_sync_hint	Change a setting here and it changes on the others too, in the messenger and in everything you pick below. Design, colours, sign-ins and folders always stay with each device. Every device asks you once whether it may take part. To begin with, the settings of the device where you switch this on apply. Needs version 5.3.5 everywhere.
+ch_sync_hint	Change a setting here and it changes on the others too, in the messenger and in everything you pick below. Design, colours, sign-ins and folders always stay with each device. Between your PC and its phones this is on from the start (recommended); every other device asks you once. To begin with, the settings of the device where you switch this on apply. Needs version 5.3.5 everywhere.
 ch_sync_ask	“%1$s” wants the same settings on all devices. Join in with this device? The settings here may change, but not the design.
+ch_sync_new	This phone now has the same settings as your PC. Design and colours stay as they are here.
+ch_sync_ok	Good, keep it
+ch_sync_undo	Undo and leave
 ch_sync_yes	Join in
 ch_sync_no	No, thanks
 ch_sync_in	Takes part
@@ -879,25 +901,6 @@ net_ip_copied	Address copied
 net_ip_ask	Look up the address on the internet (asks Cloudflare)
 net_ip_share	Show the addresses of this phone on the PC
 net_old_pc	The PC program needs v5.2.3 or newer for this.
-d_places	Next places
-d_place_up	▲ %1$s since %2$s
-d_place_down	▼ %1$s since %2$s
-d_place_same	unchanged since %1$s
-d_place_estimated	Estimated from your place, your hours and the players at the top. As soon as you have climbed for a day, your real climb counts.
-d_place_measured	Calculated from your real climb since %1$s.
-d_area_country	Country
-d_area_region	Region
-d_area_world	World
-d_rank_ladder	Steam Ladder on %1$s: it knows %2$s of yours.
-d_ladder_ask	Ask Steam Ladder again
-d_ladder_fresh	Steam Ladder reads your hours again from %1$s on.
-d_ladder_wait	You can ask again at %1$s.
-d_ladder_asking	Asking Steam Ladder …
-d_ladder_limit	Limit: %1$s of %2$s requests in the last hour.
-d_ladder_key	Steam Ladder does not accept the key.
-d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
-d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
-d_ladder_network	Steam Ladder cannot be reached right now.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

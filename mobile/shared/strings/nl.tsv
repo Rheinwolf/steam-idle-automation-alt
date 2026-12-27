@@ -684,7 +684,7 @@ tw_fixed_wait	wacht op Steam
 tw_unknown	Niet te controleren, Steam geeft geen getal: %s
 tw_wait_hint	Steam meldt laat en in sprongen. Daarom komt een alarm pas na %s zonder nieuwe minuut.
 tw_check	Nu controleren
-pcset_title	Instellingen van het programma
+pcset_title	Alle pc-instellingen
 pcset_sub	Wijzig hier de instellingen van het pc-programma
 pcset_search	Instellingen zoeken
 pcset_none	Geen instelling gevonden.
@@ -736,6 +736,25 @@ fleet_add_minutes	Geldig (minuten)
 fleet_add_count	Aantal telefoons
 fleet_add_go	QR-code maken
 fleet_add_send	Link versturen
+d_places	Volgende plaatsen
+d_place_up	▲ %1$s sinds %2$s
+d_place_down	▼ %1$s sinds %2$s
+d_place_same	onveranderd sinds %1$s
+d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
+d_place_measured	Berekend uit je echte klim sinds %1$s.
+d_area_country	Land
+d_area_region	Regio
+d_area_world	Wereld
+d_rank_ladder	Steam Ladder op %1$s: kent %2$s van je.
+d_ladder_ask	Steam Ladder opnieuw vragen
+d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
+d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
+d_ladder_asking	Steam Ladder wordt gevraagd …
+d_ladder_limit	Limiet: %1$s van %2$s verzoeken in het afgelopen uur.
+d_ladder_key	Steam Ladder accepteert de sleutel niet.
+d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
+d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
+d_ladder_network	Steam Ladder is nu niet bereikbaar.
 ch_title	Messenger
 ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
 ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
@@ -804,8 +823,11 @@ chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
 chat_key_days	Nieuwe briefsleutel na
 chat_keep_days	Berichten op dit apparaat verwijderen na
 ch_sync	Dezelfde instellingen op alle apparaten
-ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Elk apparaat vraagt je één keer of het mag meedoen. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 5.3.5 nodig.
+ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Tussen je pc en zijn telefoons staat dit standaard aan (aanbevolen); elk ander apparaat vraagt het je één keer. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 5.3.5 nodig.
 ch_sync_ask	“%1$s” wil op alle apparaten dezelfde instellingen. Meedoen met dit apparaat? De instellingen hier kunnen veranderen, het ontwerp niet.
+ch_sync_new	Deze telefoon heeft nu dezelfde instellingen als je pc. Ontwerp en kleuren blijven hier zoals ze zijn.
+ch_sync_ok	Prima, zo laten
+ch_sync_undo	Ongedaan maken en stoppen
 ch_sync_yes	Meedoen
 ch_sync_no	Nee, bedankt
 ch_sync_in	Doet mee
@@ -879,25 +901,6 @@ net_ip_copied	Adres gekopieerd
 net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
 net_ip_share	Adressen van deze telefoon op de pc tonen
 net_old_pc	Hiervoor heeft het pc-programma v5.2.3 of nieuwer nodig.
-d_places	Volgende plaatsen
-d_place_up	▲ %1$s sinds %2$s
-d_place_down	▼ %1$s sinds %2$s
-d_place_same	onveranderd sinds %1$s
-d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
-d_place_measured	Berekend uit je echte klim sinds %1$s.
-d_area_country	Land
-d_area_region	Regio
-d_area_world	Wereld
-d_rank_ladder	Steam Ladder op %1$s: kent %2$s van je.
-d_ladder_ask	Steam Ladder opnieuw vragen
-d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
-d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
-d_ladder_asking	Steam Ladder wordt gevraagd …
-d_ladder_limit	Limiet: %1$s van %2$s verzoeken in het afgelopen uur.
-d_ladder_key	Steam Ladder accepteert de sleutel niet.
-d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
-d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
-d_ladder_network	Steam Ladder is nu niet bereikbaar.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

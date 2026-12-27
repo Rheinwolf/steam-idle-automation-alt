@@ -684,7 +684,7 @@ tw_fixed_wait	esperando a Steam
 tw_unknown	No se puede comprobar, Steam no da ninguna cifra: %s
 tw_wait_hint	Steam informa tarde y a saltos. Por eso la alarma solo llega tras %s sin un minuto nuevo.
 tw_check	Comprobar ahora
-pcset_title	Ajustes del programa
+pcset_title	Todos los ajustes del PC
 pcset_sub	Cambia desde aquí los ajustes del programa del PC
 pcset_search	Buscar ajustes
 pcset_none	No se encontró ningún ajuste.
@@ -736,6 +736,25 @@ fleet_add_minutes	Validez (minutos)
 fleet_add_count	Móviles que deja entrar
 fleet_add_go	Crear código QR
 fleet_add_send	Enviar enlace
+d_places	Próximos puestos
+d_place_up	▲ %1$s desde el %2$s
+d_place_down	▼ %1$s desde el %2$s
+d_place_same	sin cambios desde el %1$s
+d_place_estimated	Estimado a partir de tu puesto, tus horas y los jugadores de la cima. En cuanto hayas subido durante un día, contará tu avance real.
+d_place_measured	Calculado a partir de tu avance real desde el %1$s.
+d_area_country	País
+d_area_region	Región
+d_area_world	Mundo
+d_rank_ladder	Steam Ladder el %1$s: te conoce %2$s.
+d_ladder_ask	Volver a preguntar a Steam Ladder
+d_ladder_fresh	Steam Ladder volverá a leer tus horas a partir de las %1$s.
+d_ladder_wait	Puedes volver a preguntar a las %1$s.
+d_ladder_asking	Preguntando a Steam Ladder …
+d_ladder_limit	Límite: %1$s de %2$s consultas en la última hora.
+d_ladder_key	Steam Ladder no acepta la clave.
+d_ladder_unknown	Steam Ladder no conoce este perfil. Ábrelo una vez en steamladder.com.
+d_ladder_throttled	Steam Ladder pide un descanso. La aplicación lo intentará más tarde.
+d_ladder_network	Ahora mismo no se puede acceder a Steam Ladder.
 ch_title	Mensajería
 ch_hint	Escribir del PC a los móviles y de vuelta, de uno en uno o en grupo. Nadie lo necesita. Aun así, aquí está.
 ch_empty	Aún no hay nadie. Vincula un móvil y abre allí una vez la mensajería.
@@ -804,8 +823,11 @@ chat_burn	Los mensajes nuevos se autodestruyen al leerlos
 chat_key_days	Nueva clave de cartas tras
 chat_keep_days	Eliminar mensajes de este dispositivo tras
 ch_sync	Mismos ajustes en todos los dispositivos
-ch_sync_hint	Si cambias aquí un ajuste, también cambia en los demás: en la mensajería y en todo lo que elijas abajo. El diseño, los colores, los inicios de sesión y las carpetas siempre se quedan en cada dispositivo. Cada dispositivo te pregunta una vez si puede participar. Al principio valen los ajustes del dispositivo donde lo activas. Requiere la versión 5.3.5 en todos.
+ch_sync_hint	Si cambias aquí un ajuste, también cambia en los demás: en la mensajería y en todo lo que elijas abajo. El diseño, los colores, los inicios de sesión y las carpetas siempre se quedan en cada dispositivo. Entre tu PC y sus móviles está activado de fábrica (recomendado); cualquier otro dispositivo te pregunta una vez. Al principio valen los ajustes del dispositivo donde lo activas. Requiere la versión 5.3.5 en todos.
 ch_sync_ask	«%1$s» quiere los mismos ajustes en todos los dispositivos. ¿Participar con este dispositivo? Los ajustes de aquí pueden cambiar, el diseño no.
+ch_sync_new	Este móvil tiene ahora los mismos ajustes que tu PC. El diseño y los colores se quedan aquí como están.
+ch_sync_ok	Bien, dejarlo así
+ch_sync_undo	Deshacer y salir
 ch_sync_yes	Participar
 ch_sync_no	No, gracias
 ch_sync_in	Participa
@@ -879,25 +901,6 @@ net_ip_copied	Dirección copiada
 net_ip_ask	Averiguar la dirección en internet (pregunta a Cloudflare)
 net_ip_share	Mostrar las direcciones de este móvil en el PC
 net_old_pc	Para esto el programa del PC necesita la v5.2.3 o posterior.
-d_places	Próximos puestos
-d_place_up	▲ %1$s desde el %2$s
-d_place_down	▼ %1$s desde el %2$s
-d_place_same	sin cambios desde el %1$s
-d_place_estimated	Estimado a partir de tu puesto, tus horas y los jugadores de la cima. En cuanto hayas subido durante un día, contará tu avance real.
-d_place_measured	Calculado a partir de tu avance real desde el %1$s.
-d_area_country	País
-d_area_region	Región
-d_area_world	Mundo
-d_rank_ladder	Steam Ladder el %1$s: te conoce %2$s.
-d_ladder_ask	Volver a preguntar a Steam Ladder
-d_ladder_fresh	Steam Ladder volverá a leer tus horas a partir de las %1$s.
-d_ladder_wait	Puedes volver a preguntar a las %1$s.
-d_ladder_asking	Preguntando a Steam Ladder …
-d_ladder_limit	Límite: %1$s de %2$s consultas en la última hora.
-d_ladder_key	Steam Ladder no acepta la clave.
-d_ladder_unknown	Steam Ladder no conoce este perfil. Ábrelo una vez en steamladder.com.
-d_ladder_throttled	Steam Ladder pide un descanso. La aplicación lo intentará más tarde.
-d_ladder_network	Ahora mismo no se puede acceder a Steam Ladder.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

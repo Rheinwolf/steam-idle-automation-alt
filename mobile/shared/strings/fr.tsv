@@ -684,7 +684,7 @@ tw_fixed_wait	en attente de Steam
 tw_unknown	Non vérifiable, Steam ne donne aucun chiffre : %s
 tw_wait_hint	Steam répond en retard et par à-coups. L'alerte ne vient donc qu'après %s sans nouvelle minute.
 tw_check	Vérifier maintenant
-pcset_title	Réglages du programme
+pcset_title	Tous les réglages du PC
 pcset_sub	Modifier d'ici les réglages du programme sur le PC
 pcset_search	Rechercher un réglage
 pcset_none	Aucun réglage trouvé.
@@ -736,6 +736,25 @@ fleet_add_minutes	Validité (minutes)
 fleet_add_count	Téléphones admis
 fleet_add_go	Créer un QR code
 fleet_add_send	Envoyer le lien
+d_places	Prochaines places
+d_place_up	▲ %1$s depuis le %2$s
+d_place_down	▼ %1$s depuis le %2$s
+d_place_same	inchangé depuis le %1$s
+d_place_estimated	Estimé d'après votre place, vos heures et les joueurs en tête. Dès que vous aurez progressé pendant une journée, c'est votre vraie progression qui comptera.
+d_place_measured	Calculé d'après votre vraie progression depuis le %1$s.
+d_area_country	Pays
+d_area_region	Région
+d_area_world	Monde
+d_rank_ladder	Steam Ladder le %1$s : il vous connaît %2$s.
+d_ladder_ask	Interroger à nouveau Steam Ladder
+d_ladder_fresh	Steam Ladder relira vos heures à partir de %1$s.
+d_ladder_wait	Nouvelle demande possible à partir de %1$s.
+d_ladder_asking	Interrogation de Steam Ladder …
+d_ladder_limit	Limite : %1$s requêtes sur %2$s au cours de la dernière heure.
+d_ladder_key	Steam Ladder refuse la clé.
+d_ladder_unknown	Steam Ladder ne connaît pas ce profil. Ouvrez-le une fois sur steamladder.com.
+d_ladder_throttled	Steam Ladder demande une pause. L'application réessaiera plus tard.
+d_ladder_network	Steam Ladder est injoignable pour le moment.
 ch_title	Messagerie
 ch_hint	Écrire du PC aux téléphones et retour, en tête-à-tête ou en groupe. Personne n'en a besoin. C'est là quand même.
 ch_empty	Personne à qui écrire pour l'instant. Associez un téléphone et ouvrez-y une fois la messagerie.
@@ -804,8 +823,11 @@ chat_burn	Les nouveaux messages s'autodétruisent après lecture
 chat_key_days	Nouvelle clé de lettre après
 chat_keep_days	Supprimer les messages de cet appareil après
 ch_sync	Mêmes réglages sur tous les appareils
-ch_sync_hint	Modifiez un réglage ici et il change aussi sur les autres, dans la messagerie et dans tout ce que vous choisissez ci-dessous. Le design, les couleurs, les connexions et les dossiers restent toujours propres à chaque appareil. Chaque appareil vous demande une fois s'il peut participer. Au départ, les réglages de l'appareil où vous activez cette option s'appliquent. Version 5.3.5 requise partout.
+ch_sync_hint	Modifiez un réglage ici et il change aussi sur les autres, dans la messagerie et dans tout ce que vous choisissez ci-dessous. Le design, les couleurs, les connexions et les dossiers restent toujours propres à chaque appareil. Entre votre PC et ses téléphones, c'est actif d'office (recommandé) ; tout autre appareil vous demande une fois. Au départ, les réglages de l'appareil où vous activez cette option s'appliquent. Version 5.3.5 requise partout.
 ch_sync_ask	« %1$s » souhaite les mêmes réglages sur tous les appareils. Participer avec cet appareil ? Les réglages ici peuvent changer, mais pas le design.
+ch_sync_new	Ce téléphone a maintenant les mêmes réglages que votre PC. Le design et les couleurs restent ici tels quels.
+ch_sync_ok	Très bien, garder
+ch_sync_undo	Annuler et quitter
 ch_sync_yes	Participer
 ch_sync_no	Non merci
 ch_sync_in	Participe
@@ -879,25 +901,6 @@ net_ip_copied	Adresse copiée
 net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
 net_ip_share	Afficher les adresses de ce téléphone sur le PC
 net_old_pc	Le programme PC doit être en v5.2.3 ou plus récent.
-d_places	Prochaines places
-d_place_up	▲ %1$s depuis le %2$s
-d_place_down	▼ %1$s depuis le %2$s
-d_place_same	inchangé depuis le %1$s
-d_place_estimated	Estimé d'après votre place, vos heures et les joueurs en tête. Dès que vous aurez progressé pendant une journée, c'est votre vraie progression qui comptera.
-d_place_measured	Calculé d'après votre vraie progression depuis le %1$s.
-d_area_country	Pays
-d_area_region	Région
-d_area_world	Monde
-d_rank_ladder	Steam Ladder le %1$s : il vous connaît %2$s.
-d_ladder_ask	Interroger à nouveau Steam Ladder
-d_ladder_fresh	Steam Ladder relira vos heures à partir de %1$s.
-d_ladder_wait	Nouvelle demande possible à partir de %1$s.
-d_ladder_asking	Interrogation de Steam Ladder …
-d_ladder_limit	Limite : %1$s requêtes sur %2$s au cours de la dernière heure.
-d_ladder_key	Steam Ladder refuse la clé.
-d_ladder_unknown	Steam Ladder ne connaît pas ce profil. Ouvrez-le une fois sur steamladder.com.
-d_ladder_throttled	Steam Ladder demande une pause. L'application réessaiera plus tard.
-d_ladder_network	Steam Ladder est injoignable pour le moment.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)
