@@ -396,6 +396,8 @@ class PcTest {
         try {
             val chat = store.chat(phone.pc.id)
             withTimeout(15_000) { while (!chat.now.canWrite("pc")) delay(50) } // the service opens the messenger by itself
+            withTimeout(15_000) { while (line.ok != true || chat.now.out.isNotEmpty()) delay(50) }
+            delay(1000) // the settings have gone back and forth: otherwise the answer comes to the sync below, which does not ring
             assertTrue(chat.write("pc", "moo"))
             chat.sync(phone.api.post)
             withTimeout(15_000) { while (got.isEmpty()) delay(20) }
