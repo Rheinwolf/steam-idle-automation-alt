@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.4.8] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +21 (`tests`)
+
 ## [5.3.9] – 2026-12-27
 
 ### Alterado – Caçador de ranking: posições e horas em uma só lista, cartões de números no topo

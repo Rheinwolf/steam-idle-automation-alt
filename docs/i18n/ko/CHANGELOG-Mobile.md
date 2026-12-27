@@ -16,6 +16,12 @@
 
 - **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
 
+## [5.4.8] – 2026-12-27
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.4.7] – 2026-12-27
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

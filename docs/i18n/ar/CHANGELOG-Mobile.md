@@ -16,6 +16,12 @@
 
 - **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
 
+## [5.4.8] – 2026-12-27
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.4.7] – 2026-12-27
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).

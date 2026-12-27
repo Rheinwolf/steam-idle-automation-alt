@@ -24,6 +24,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Sam pyta komputer:** co 30 minut lub jak wybierzesz, także przez twoją skrzynkę Cloudflare. W trybie niskiego zużycia energii robi przerwę. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną.
 - **Pusty widżet mówi dlaczego:** dotknięcie prowadzi do nowej strony w aplikacji z powodem, instrukcją i podglądem. Plik dla iPhone'a podaje teraz schowek wspólny dla aplikacji i widżetów, aby AltStore i SideStore mogły go utworzyć. Z Sideloadly i darmowym Apple ID widżet prawdopodobnie nadal będzie pusty.
 
+## [5.4.8] – 2026-12-27
+
+### Nowość – Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon
+- **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
+- **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.
+- **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 17 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
+- **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
+
 ## [5.4.7] – 2026-12-27
 
 ### Nowość – Android: widżet na ekran główny
@@ -246,7 +254,6 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 ### Naprawiono – Komunikator w wersji demo aplikacji na iPhone'a
 - **Demo znowu rozmawia:** wbudowane demo aplikacji na iPhone'a pokazywało pusty komunikator, gdy aplikacja nie mogła zapisać klucza w pęku kluczy. Zmyślone osoby nie potrzebują klucza, więc demo działa teraz bez niego.
 - **Mówi, co jest nie tak:** jeśli pęk kluczy nie wyda klucza do własnych czatów, komunikator o tym powie. Dotąd twierdził, że nikogo nie ma. Czaty pozostają nietknięte.
-
 
 ## [4.9.8] – 2026-12-25
 

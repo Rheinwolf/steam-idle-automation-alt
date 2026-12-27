@@ -25,8 +25,9 @@ ANDROID_TEXTS = {
     "live_update": "Android's name for the Live Activity", "wallpaper": "colours from the wallpaper", "scheme_system": "", "minutes_n": "",
     "notify_blocked": "names Android", "net_ask": "permission of Android 17", "n_channel": "Android's channels", "chat_shots": "iOS lets no app forbid screenshots",
     "name_sys": "Android tells an app its name", "name_none": "", "pair_again": "from the old app",
+    "wg_": "the app's own page for a widget; the iPhone's stands in iOS (Edit Widget)",
     "ach_progress": "only the wording: the iPhone writes d_of_n", "back": "iOS names its back button itself", "d_share": "iOS names its share button itself",
-    "nt_other_android": "nt_other_ios is the same line for iOS", "start_hint": "only a line below the choice",
+    "nt_other_android": "nt_other_ios is the same line for iOS", "start_hint": "only a line below the choice", "vo_privacy": "vo_privacy_ios is the same line for iOS",
 }
 IPHONE_TEXTS = {
     "ios_": "design of the iPhone app, Apple's rules and names", "lv_": "Live Activity", "in_": "Siri, Shortcuts and Control Center", "wd_": "widgets", "w_": "widgets",

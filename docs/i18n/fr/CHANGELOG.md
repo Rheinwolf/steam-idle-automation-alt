@@ -24,6 +24,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Il interroge lui-même le PC :** toutes les 30 minutes ou selon votre choix, aussi par votre boîte aux lettres Cloudflare. En mode économie d'énergie, il fait une pause. Si le PC est injoignable, les derniers chiffres restent avec leur heure.
 - **Un widget vide dit pourquoi :** un toucher mène à une nouvelle page de l'app avec la raison, un mode d'emploi et un aperçu. Le fichier iPhone indique désormais l'espace commun à l'app et aux widgets, pour qu'AltStore et SideStore puissent le créer. Avec Sideloadly et un identifiant Apple gratuit, le widget restera probablement vide.
 
+## [5.4.8] – 2026-12-27
+
+### Nouveau – Dites à votre PC quoi faire : commandes vocales dans l'app mobile
+- **Dire ou taper :** un bouton micro dans l'aperçu ouvre la page. « Lance Portal 2 », « Arrête tout » et « 12 jeux en même temps » fonctionnent, et le PC trouve le jeu même si le nom n'a été compris qu'à moitié.
+- **Montrer d'abord, exécuter ensuite :** vous voyez ce qui a été entendu et ce que le PC ferait, et seul votre appui l'exécute. Au choix, la commande part après 3 secondes ou ne demande qu'en cas de doute. Débloquer des succès exige toujours un appui à part.
+- **Aucun nouveau service, aucun coût :** la reconnaissance vocale du téléphone écoute, votre PC comprend la phrase, en 17 langues. L'app Android n'a pas accès au micro ; l'iPhone demande une fois.
+- **iPhone : aussi avec Siri et Raccourcis :** « Commande pour GAMING-PC » demande la phrase, répète ce qui a été compris, puis l'exécute.
+
 ## [5.4.7] – 2026-12-27
 
 ### Nouveau – Android : un widget pour l'écran d'accueil
@@ -246,7 +254,6 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 ### Corrigé – Messagerie dans la démo de l'app iPhone
 - **La démo discute à nouveau :** la démo intégrée de l'app iPhone affichait une messagerie vide quand l'app ne pouvait pas ranger sa clé dans le trousseau. Les personnes inventées n'ont pas besoin de clé, la démo s'en passe donc désormais.
 - **Dit ce qui ne va pas :** si le trousseau ne donne pas la clé de vos propres discussions, la messagerie le dit. Jusqu'ici, elle prétendait qu'il n'y avait personne. Vos discussions restent intactes.
-
 
 ## [4.9.8] – 2026-12-25
 

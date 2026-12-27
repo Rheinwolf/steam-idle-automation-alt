@@ -2,6 +2,7 @@ package io.github.rheinwolf.steamidle.remote.core
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 
 /** Settings of this app. A value nobody knows falls back to the recommended one. */
 data class Prefs(
@@ -67,6 +68,8 @@ data class Prefs(
     val updateBack: String = "stay",
     /** what the PC calls this phone (v5.2.5): the `model` ([nameMaker]: with its maker), the name of the `system` or an `own` one */
     val nameFrom: String = "model", val nameOwn: String = "", val nameMaker: Boolean = false,
+    /** voice commands (v5.4.8): see [Voice.asks]; [voiceLang] is `app` or one of [Voice.languages]; [voiceLocal] keeps the voice on the phone if it can */
+    val voiceButton: Boolean = true, val voiceAsk: String = "always", val voiceLang: String = "app", val voiceAuto: Boolean = true, val voiceLocal: Boolean = false,
 ) {
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
@@ -86,6 +89,7 @@ data class Prefs(
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
         .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
         .put("nameFrom", nameFrom).put("nameOwn", nameOwn).put("nameMaker", nameMaker)
+        .put("voiceButton", voiceButton).put("voiceAsk", voiceAsk).put("voiceLang", voiceLang).put("voiceAuto", voiceAuto).put("voiceLocal", voiceLocal)
 
     /** The settings as they travel to the other devices, see [Circle]. */
     fun shared(): Map<String, String> = common.associate { it.name to it.get(this) }
@@ -182,17 +186,22 @@ data class Prefs(
                 flag("app_confirm", { it.confirmStop }) { copy(confirmStop = it) },
                 pick("app_rank", rankViews, { it.rankView }) { copy(rankView = it) },
                 flag("app_maker", { it.nameMaker }) { copy(nameMaker = it) },
+                flag("voice_button", { it.voiceButton }) { copy(voiceButton = it) },
+                pick("voice_ask", Voice.asks, { it.voiceAsk }) { copy(voiceAsk = it) },
+                Common("voice_lang", { it.voiceLang.lowercase(Locale.ROOT) }) { p, text -> (Voice.languages.keys + "app").firstOrNull { it.lowercase(Locale.ROOT) == text }?.let { p.copy(voiceLang = it) } }, // no capitals on the way
+                flag("voice_auto", { it.voiceAuto }) { copy(voiceAuto = it) },
+                flag("voice_local", { it.voiceLocal }) { copy(voiceLocal = it) },
             )
         }
         /** What stands before the underscore, in the order of the settings. */
-        val topics = linkedSetOf("note", "line", "island", "road", "log", "ping", "net", "news", "update", "app")
+        val topics = linkedSetOf("note", "line", "island", "road", "log", "ping", "net", "news", "update", "app", "voice")
         /**
          * The topics the user shares. One that came with an update joins in when everything else is shared; whoever left something
          * out is not overruled, they find it in the settings.
          */
         private fun more(j: JSONObject): Set<String> {
             val chosen = topics.intersect(j.strings("chatSyncMore").toSet())
-            val known = if (j.has("chatSyncKnown")) j.strings("chatSyncKnown").toSet() else topics - "island"
+            val known = if (j.has("chatSyncKnown")) j.strings("chatSyncKnown").toSet() else topics - "voice" - "island"
             return if (chosen.containsAll(topics.intersect(known))) chosen + (topics - known) else chosen
         }
         val paces = (1..60).toList()
@@ -248,6 +257,8 @@ data class Prefs(
                 updateCharging = j.optBoolean("updateCharging"), updateTellAfter = j.optBoolean("updateTellAfter", true), updateSkip = j.text("updateSkip"),
                 updateBack = one(j.text("updateBack"), Back.choices, "stay"),
                 nameFrom = one(j.text("nameFrom"), ThisPhone.ways, "model"), nameOwn = ThisPhone.clean(j.text("nameOwn")), nameMaker = j.optBoolean("nameMaker"),
+                voiceButton = j.optBoolean("voiceButton", true), voiceAsk = one(j.text("voiceAsk"), Voice.asks, "always"), voiceLang = one(j.text("voiceLang"), Voice.languages.keys, "app"),
+                voiceAuto = j.optBoolean("voiceAuto", true), voiceLocal = j.optBoolean("voiceLocal"),
             )
         }
     }

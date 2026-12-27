@@ -481,6 +481,7 @@ steam-idle serve playtime
 | 5.3.8 | Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC | ✅ |
 | 5.3.9 | Ranglisten-Jäger: Plätze und Stunden in einer Liste, Zahlenkarten ganz oben | ✅ |
 | 5.4.7 | Android: Widget für den Startbildschirm | ✅ |
+| 5.4.8 | Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App | ✅ |
 | 5.5.0 | iPhone: Das Widget zieht mit Android gleich | ✅ |
 | 5.5.1 | Android- und iPhone-App auf demselben Stand | ✅ |
 

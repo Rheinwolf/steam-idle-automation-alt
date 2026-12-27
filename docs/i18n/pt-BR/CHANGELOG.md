@@ -24,6 +24,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Ele consulta o PC sozinho:** a cada 30 minutos ou como você escolher, também pela sua caixa de correio Cloudflare. No Modo Pouca Energia ele faz uma pausa. Se o PC não puder ser alcançado, os últimos números ficam com o horário.
 - **Um widget vazio diz por quê:** um toque leva a uma nova página do app com o motivo, instruções e uma prévia. O arquivo para iPhone agora indica o espaço comum do app e dos widgets, para que AltStore e SideStore possam criá-lo. Com Sideloadly e um Apple ID gratuito, o widget provavelmente continuará vazio.
 
+## [5.4.8] – 2026-12-27
+
+### Novo – Diga ao seu PC o que fazer: comandos de voz no app do celular
+- **Falar ou digitar:** um botão de microfone na visão geral abre a página. “Inicie Portal 2”, “Pare tudo” e “12 jogos ao mesmo tempo” funcionam, e o PC encontra o jogo mesmo que o nome tenha sido entendido pela metade.
+- **Primeiro mostra, depois executa:** você vê o que foi ouvido e o que o PC faria, e só o seu toque executa. Se quiser, roda após 3 segundos ou só pergunta em caso de dúvida. Desbloquear conquistas sempre precisa de um toque próprio.
+- **Sem serviço novo, sem custos:** o reconhecimento de fala do celular escuta e o seu PC entende a frase, em 17 idiomas. O app Android não tem acesso ao microfone; o iPhone pergunta uma vez.
+- **iPhone: também com Siri e Atalhos:** “Comando para GAMING-PC” pede a frase, repete o que entendeu e então executa.
+
 ## [5.4.7] – 2026-12-27
 
 ### Novo – Android: um widget para a tela inicial
@@ -246,7 +254,6 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 ### Corrigido – Mensageiro na demonstração do app para iPhone
 - **A demonstração conversa de novo:** a demonstração embutida do app para iPhone mostrava um mensageiro vazio quando o app não conseguia guardar sua chave nas Chaves do iPhone. As pessoas inventadas não precisam de chave, então a demonstração agora funciona sem ela.
 - **Diz o que há de errado:** se as Chaves não entregam a chave das suas próprias conversas, o mensageiro avisa. Até agora ele dizia que não havia ninguém. Suas conversas não são tocadas.
-
 
 ## [4.9.8] – 2026-12-25
 

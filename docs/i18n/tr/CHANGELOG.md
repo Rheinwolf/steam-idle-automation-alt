@@ -24,6 +24,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Bilgisayara kendisi sorar:** 30 dakikada bir ya da seçtiğiniz gibi, Cloudflare posta kutunuz üzerinden de. Düşük Güç Modunda ara verir. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır.
 - **Boş widget nedenini söyler:** dokununca uygulamada nedeni, yönergeyi ve önizlemeyi gösteren yeni bir sayfa açılır. iPhone dosyası artık uygulama ile widget'ların ortak alanını belirtir; böylece AltStore ve SideStore onu oluşturabilir. Sideloadly ve ücretsiz Apple kimliğiyle widget büyük olasılıkla yine boş kalır.
 
+## [5.4.8] – 2026-12-27
+
+### Yeni – Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar
+- **Söyle veya yaz:** genel bakıştaki mikrofon düğmesi sayfayı açar. “Portal 2 başlat”, “Her şeyi durdur” ve “Aynı anda 12 oyun” çalışır; ad yarım anlaşılsa bile PC oyunu bulur.
+- **Önce göster, sonra uygula:** ne duyulduğunu ve PC'nin ne yapacağını görürsün, yalnızca senin dokunuşun uygular. İstersen 3 saniye sonra çalışır ya da yalnızca emin değilse sorar. Başarım açmak her zaman ayrı bir dokunuş ister.
+- **Yeni hizmet yok, masraf yok:** telefonun konuşma tanıması dinler, cümleyi PC'n anlar, 17 dilde. Android uygulaması mikrofona erişmez; iPhone bir kez sorar.
+- **iPhone: Siri ve Kestirmeler ile de:** “GAMING-PC için komut” cümleyi sorar, ne anladığını tekrarlar ve sonra uygular.
+
 ## [5.4.7] – 2026-12-27
 
 ### Yeni – Android: ana ekran için widget
@@ -246,7 +254,6 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 ### Düzeltildi – iPhone uygulamasının demosunda mesajlaşma
 - **Demo yeniden yazışıyor:** iPhone uygulamasının yerleşik demosu, uygulama anahtarını Anahtar Zinciri'ne kaydedemediğinde boş bir mesajlaşma gösteriyordu. Uydurma kişilerin anahtara ihtiyacı yok, bu yüzden demo artık anahtarsız çalışıyor.
 - **Sorunu söylüyor:** Anahtar Zinciri kendi sohbetlerinizin anahtarını vermezse mesajlaşma bunu söyler. Şimdiye kadar yazacak kimse olmadığını iddia ediyordu. Sohbetlerinize dokunulmaz.
-
 
 ## [4.9.8] – 2026-12-25
 

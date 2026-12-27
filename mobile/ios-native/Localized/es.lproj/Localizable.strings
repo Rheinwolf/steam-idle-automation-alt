@@ -50,6 +50,11 @@
 "in_name_text" = "Toma el nombre de este dispositivo de la acción anterior, para que el PC no muestre solo «iPhone».";
 "in_name_is" = "Nombre";
 "in_name_sum ${name}" = "Llamar a este dispositivo ${name}";
+"in_voice" = "Comando de voz";
+"in_voice_text" = "Di o escribe qué debe hacer el PC, por ejemplo «Inicia Portal 2». Pregunta antes de ejecutarlo.";
+"in_voice_say" = "Comando";
+"in_voice_ask" = "¿Qué debe hacer el PC?";
+"in_voice_no" = "No he entendido «${part}».";
 "wg_title" = "Widget de la pantalla de inicio";
 "wg_hint" = "Muestra en la pantalla de inicio qué hace tu PC, sin abrir la app. También puedes mantener pulsado un sitio libre, tocar Widgets y buscar SIA Remote.";
 "wg_add" = "Añadir un widget";

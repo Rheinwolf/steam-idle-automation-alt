@@ -24,6 +24,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Interroga il PC da solo:** ogni 30 minuti o come preferisci, anche tramite la tua casella Cloudflare. In risparmio energetico fa una pausa. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora.
 - **Un widget vuoto dice perché:** un tocco porta a una nuova pagina dell'app con il motivo, le istruzioni e un'anteprima. Il file per iPhone ora indica lo spazio comune di app e widget, così AltStore e SideStore possono crearlo. Con Sideloadly e un ID Apple gratuito il widget probabilmente resterà vuoto.
 
+## [5.4.8] – 2026-12-27
+
+### Novità – Di' al tuo PC cosa fare: comandi vocali nell'app del telefono
+- **Dirlo o scriverlo:** un pulsante con il microfono nella panoramica apre la pagina. «Avvia Portal 2», «Ferma tutto» e «12 giochi contemporaneamente» funzionano, e il PC trova il gioco anche se il nome è stato capito a metà.
+- **Prima si vede, poi si esegue:** vedi cosa è stato sentito e cosa farebbe il PC, e solo il tuo tocco lo esegue. Se vuoi, parte dopo 3 secondi o chiede solo in caso di dubbio. Sbloccare gli obiettivi richiede sempre un tocco a parte.
+- **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 17 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
+- **iPhone: anche con Siri e Comandi Rapidi:** «Comando per GAMING-PC» chiede la frase, ripete ciò che ha capito e poi lo esegue.
+
 ## [5.4.7] – 2026-12-27
 
 ### Novità – Android: un widget per la schermata iniziale
@@ -246,7 +254,6 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 ### Corretto – Messenger nella demo dell'app per iPhone
 - **La demo chatta di nuovo:** la demo integrata dell'app per iPhone mostrava un messenger vuoto quando l'app non poteva salvare la sua chiave nel portachiavi. Le persone inventate non hanno bisogno di una chiave, quindi ora la demo funziona senza.
 - **Dice che cosa non va:** se il portachiavi non consegna la chiave delle tue chat, il messenger lo dice. Finora sosteneva che non ci fosse nessuno. Le tue chat restano intatte.
-
 
 ## [4.9.8] – 2026-12-25
 

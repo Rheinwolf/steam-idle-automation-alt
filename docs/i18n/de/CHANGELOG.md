@@ -24,6 +24,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Es fragt den PC selbst:** alle 30 Minuten oder wie du es einstellst, auch über dein Cloudflare-Postfach. Im Stromsparmodus macht es Pause. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen.
 - **Ein leeres Widget sagt, warum:** Antippen führt zu einer neuen Seite in der App mit dem Grund, einer Anleitung und einer Vorschau. Die iPhone-Datei nennt jetzt das gemeinsame Fach von App und Widgets, damit AltStore und SideStore es einrichten können. Mit Sideloadly und kostenloser Apple-ID bleibt das Widget wahrscheinlich weiter leer.
 
+## [5.4.8] – 2026-12-27
+
+### Neu – Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App
+- **Sagen oder tippen:** Ein Mikrofon-Knopf in der Übersicht öffnet die Seite. „Starte Portal 2“, „Stopp alles“ und „12 Spiele gleichzeitig“ klappen, und der PC findet das Spiel auch, wenn der Name nur halb verstanden wurde.
+- **Erst zeigen, dann ausführen:** Du siehst, was gehört wurde und was der PC tun würde, und erst dein Tipp führt es aus. Auf Wunsch läuft es nach 3 Sekunden oder es wird nur bei Zweifeln gefragt. Erfolge freischalten braucht immer einen eigenen Tipp.
+- **Kein neuer Dienst, keine Kosten:** Zuhören tut die Spracherkennung des Handys, den Satz versteht dein PC, in 17 Sprachen. Die Android-App bekommt keinen Zugriff auf das Mikrofon, das iPhone fragt einmal.
+- **iPhone: auch mit Siri und Kurzbefehlen:** „Befehl für GAMING-PC“ fragt nach dem Satz, wiederholt, was verstanden wurde, und führt es dann aus.
+
 ## [5.4.7] – 2026-12-27
 
 ### Neu – Android: Widget für den Startbildschirm
@@ -246,7 +254,6 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 ### Behoben – Messenger in der Demo der iPhone-App
 - **Die Demo chattet wieder:** Die eingebaute Demo der iPhone-App zeigte einen leeren Messenger, wenn die App ihren Schlüssel nicht im Schlüsselbund ablegen konnte. Die erfundenen Leute brauchen keinen Schlüssel, deshalb geht die Demo jetzt ohne.
 - **Sagt, was los ist:** Gibt der Schlüsselbund den Schlüssel für deine eigenen Chats nicht heraus, sagt der Messenger das. Bisher behauptete er, es sei niemand da. Deine Chats bleiben dabei unangetastet.
-
 
 ## [4.9.8] – 2026-12-25
 

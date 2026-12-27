@@ -24,6 +24,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Pregunta al PC por sí mismo:** cada 30 minutos o como elijas, también a través de tu buzón de Cloudflare. En modo de bajo consumo hace una pausa. Si no se llega al PC, quedan los últimos números con su hora.
 - **Un widget vacío dice por qué:** al tocarlo se abre una página nueva de la app con el motivo, instrucciones y una vista previa. El archivo para iPhone ahora indica el espacio común de la app y los widgets, para que AltStore y SideStore puedan crearlo. Con Sideloadly y un Apple ID gratuito el widget probablemente seguirá vacío.
 
+## [5.4.8] – 2026-12-27
+
+### Nuevo – Dile a tu PC qué hacer: comandos de voz en la app del móvil
+- **Decirlo o escribirlo:** un botón de micrófono en el resumen abre la página. «Inicia Portal 2», «Detén todo» y «12 juegos a la vez» funcionan, y el PC encuentra el juego aunque el nombre se haya entendido a medias.
+- **Primero se muestra, luego se ejecuta:** ves lo que se ha oído y lo que haría el PC, y solo tu toque lo ejecuta. Si quieres, se ejecuta tras 3 segundos o solo pregunta si hay dudas. Desbloquear logros siempre necesita su propio toque.
+- **Sin servicio nuevo ni costes:** escucha el reconocimiento de voz del teléfono y tu PC entiende la frase, en 17 idiomas. La app de Android no tiene acceso al micrófono; el iPhone pregunta una vez.
+- **iPhone: también con Siri y Atajos:** «Comando para GAMING-PC» pide la frase, repite lo que ha entendido y luego lo hace.
+
 ## [5.4.7] – 2026-12-27
 
 ### Nuevo – Android: un widget para la pantalla de inicio
@@ -246,7 +254,6 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 ### Corregido – Mensajería en la demo de la app para iPhone
 - **La demo vuelve a chatear:** la demo integrada de la app para iPhone mostraba una mensajería vacía cuando la app no podía guardar su clave en el llavero. Las personas inventadas no necesitan clave, así que la demo ya funciona sin ella.
 - **Dice qué pasa:** si el llavero no entrega la clave de tus propios chats, la mensajería lo dice. Hasta ahora afirmaba que no había nadie. Tus chats no se tocan.
-
 
 ## [4.9.8] – 2026-12-25
 

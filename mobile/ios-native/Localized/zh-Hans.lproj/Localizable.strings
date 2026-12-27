@@ -50,6 +50,11 @@
 "in_name_text" = "从前一个操作获取此设备的名称，让电脑不再只显示“iPhone”。";
 "in_name_is" = "名称";
 "in_name_sum ${name}" = "将此设备命名为${name}";
+"in_voice" = "语音命令";
+"in_voice_text" = "说出或输入电脑要做什么，例如“启动Portal 2”。执行前会先询问。";
+"in_voice_say" = "命令";
+"in_voice_ask" = "电脑要做什么？";
+"in_voice_no" = "没有听懂“${part}”。";
 "wg_title" = "主屏幕小组件";
 "wg_hint" = "无需打开应用，就能在主屏幕上看到电脑正在做什么。也可以长按主屏幕的空白处，点按“小组件”，然后查找 SIA Remote。";
 "wg_add" = "添加小组件";

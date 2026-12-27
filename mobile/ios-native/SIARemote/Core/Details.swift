@@ -313,7 +313,7 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 
 /// Every card and every row leads to one of these.
 enum Route: Hashable {
-    case playtime, achievements, free, library, rank, tripwire, events, ping, internet, changelog
+    case playtime, achievements, free, library, rank, tripwire, events, ping, internet, changelog, voice
     case game(appid: Int, name: String)
     /// The messenger (v4.9.6): all chats, and one of them.
     case chats, talk(id: String)
@@ -336,6 +336,7 @@ enum Route: Hashable {
         case "ping": self = .ping
         case "internet": self = .internet
         case "changelog": self = .changelog
+        case "voice": self = .voice
         case "chats": self = .chats
         case "widget": self = .widget
         case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)

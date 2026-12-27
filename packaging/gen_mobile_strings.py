@@ -30,6 +30,8 @@ APPLE_KEYS = ("sec_playtime", "sec_achievements", "sec_free", "err_offline", "k_
 APPLE_PREFIXES = ("in_", "w_", "wg_", "wi_", "ios_acc_", "ios_scheme")
 # sentences of the Shortcuts app and what stands in them
 SUMMARIES = {"in_start_sum": "${part}", "in_stop_sum": "${part}", "in_name_sum": "${name}"}
+# why the app asks for the microphone and the speech recognition: iOS shows that in its own question
+PLIST = {"vo_mic": "NSMicrophoneUsageDescription", "vo_speech": "NSSpeechRecognitionUsageDescription"}
 PLACEHOLDER = re.compile(r"%(\d+\$)?([sd%])")
 
 
@@ -50,7 +52,7 @@ def placeholders(text: str) -> list[str]:
 
 
 def apple(tables: dict[str, dict[str, str]]) -> None:
-    """Localizable.strings (titles) and AppShortcuts.strings (what one says to Siri; key = the English phrase)."""
+    """Localizable.strings (titles), InfoPlist.strings (questions of iOS) and AppShortcuts.strings (what one says to Siri; key = the English phrase)."""
     en = tables["en"]
     for lang, table in tables.items():
         folder = APPLE / f"{APPLE_LANG.get(lang, lang)}.lproj"
@@ -64,6 +66,7 @@ def apple(tables: dict[str, dict[str, str]]) -> None:
         app = "${applicationName}"
         phrases = [(en[k].replace("%1$s", app), table.get(k, en[k]).replace("%1$s", app)) for k in en if k.startswith("say_")]
         (folder / "AppShortcuts.strings").write_text(head + "".join(f"{q(k)} = {q(v)};\n" for k, v in phrases), encoding="utf-8")
+        (folder / "InfoPlist.strings").write_text(head + "".join(f"{q(name)} = {q(table.get(k, en[k]))};\n" for k, name in PLIST.items()), encoding="utf-8")
 
 
 def android(tables: dict[str, dict[str, str]]) -> None:

@@ -24,6 +24,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **It asks the PC by itself:** every 30 minutes unless you choose otherwise, also through your Cloudflare mailbox. In Low Power Mode it pauses. If the PC cannot be reached, the last numbers stay with their time.
 - **An empty widget says why:** a tap leads to a new page in the app with the reason, instructions and a preview. The iPhone file now names the drawer that app and widgets share, so that AltStore and SideStore can set it up. With Sideloadly and a free Apple ID the widget will probably still stay empty.
 
+## [5.4.8] – 2026-12-27
+
+### Added – Tell your PC what to do: voice commands in the phone app
+- **Say it or type it:** a microphone button on the overview opens the page. “Start Portal 2”, “Stop everything” and “12 games at once” work, and the PC finds the game even if the name was only half understood.
+- **First shown, then run:** you see what was heard and what the PC would do, and only your tap runs it. If you like, it runs after 3 seconds or only asks when unsure. Unlocking achievements always needs its own tap.
+- **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 17 languages. The Android app gets no access to the microphone; the iPhone asks once.
+- **iPhone: also with Siri and Shortcuts:** “Command for GAMING-PC” asks for the sentence, repeats what it understood and then does it.
+
 ## [5.4.7] – 2026-12-27
 
 ### Added – Android: a widget for the home screen
@@ -246,7 +254,6 @@ What concerns the desktop app and the phone app together stands here **once**, n
 ### Fixed – Messenger in the demo of the iPhone app
 - **The demo chats again:** The built-in demo of the iPhone app showed an empty messenger when the app could not store its key in the Keychain. The invented people need no key, so the demo now works without one.
 - **Says what is wrong:** If the Keychain does not hand out the key for your own chats, the messenger says so. Until now it claimed that there was nobody to write to. Your chats are not touched in that case.
-
 
 ## [4.9.8] – 2026-12-25
 
