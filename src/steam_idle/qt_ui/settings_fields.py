@@ -12,13 +12,14 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, release_calendar, card_swap, friend_hours, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
-from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES
+from .. import power_cost, stats_dashboard
+from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, decimal_comma
 from . import designs
 
 SWITCH, NUMBER, CHOICE, TEXT, SECRET, IDS, WORDS, MULTI = (
@@ -257,6 +258,24 @@ def _after(s: Settings) -> bool:
     return s.after_action != pc_power.NONE
 
 
+def _cost(key: str, step: float = 1, needs: When = None, digits: int = 1, hint: str = "") -> Field:
+    return number(key, *power_cost.NUMBERS[key][1:], step, hint=hint, digits=digits, needs=needs or on("cost_on"))
+
+
+def _cost_hours(s: Settings) -> bool:
+    return s.cost_on and s.cost_anyway == power_cost.HOURS
+
+
+def _cost_night(s: Settings) -> bool:
+    return s.cost_on and s.cost_night
+
+
+def cost_note(t: Tr, s: Settings) -> str:
+    opts = power_cost.options_from(s)
+    around = stats_dashboard.money(power_cost.around_the_clock(opts), opts["cost_currency"], decimal_comma(t.language))
+    return t("cost_around", cost=around) if s.cost_on else ""
+
+
 def _prices(s: Settings) -> bool:
     return price_target.uses_prices(s.target_mode)
 
@@ -349,6 +368,10 @@ def _watch(key: str, step: float = 1, label: str = "") -> Field:
 
 def _swap(key: str, step: float = 1, **kw) -> Field:
     return number(key, *card_swap.RANGES[key], step, **kw)
+
+
+def _friends(key: str, step: float = 1, **kw) -> Field:
+    return number(key, *friend_hours.LIMITS[key], step, **kw)
 
 
 def _country(text: str) -> bool:
@@ -550,6 +573,30 @@ GROUPS: tuple[Group, ...] = (
             switch("after_phone", "ev_phone", needs=_after),
         )),
     ), hint="pw_hint"),
+    Group("cost", "cost_title", "CALORIES", (
+        Section(items=(
+            switch("cost_on"),
+            _cost("cost_watts", hint="cost_watts_hint"),
+            _cost("cost_price", 0.01, digits=4, hint="cost_price_hint"),
+            choice("cost_currency", tuple((c, "=" + c) for c in power_cost.CURRENCIES), needs=on("cost_on")),
+            Note(cost_note),
+        )),
+        Section(items=(
+            choice("cost_anyway", _pairs("cost_anyway_", power_cost.ANYWAY), hint="cost_anyway_hint", needs=on("cost_on")),
+            number("cost_from", 0, 23, needs=_cost_hours),
+            number("cost_to", 0, 23, needs=_cost_hours),
+            Field("cost_days", MULTI, choices=tuple((d, f"mr_day_{d}") for d in power_cost.DAYS), needs=_cost_hours),
+            _cost("cost_extra_watts", needs=lambda s: s.cost_on and s.cost_anyway != power_cost.NEVER),
+        )),
+        Section(advanced=True, items=(
+            choice("cost_main", _pairs("cost_p_", power_cost.PERIODS), needs=on("cost_on")),
+            Field("cost_parts", MULTI, choices=_pairs("schedule_mode_", power_cost.PARTS), needs=on("cost_on")),
+            switch("cost_night", needs=on("cost_on")),
+            _cost("cost_night_price", 0.01, digits=4, needs=_cost_night),
+            number("cost_night_from", 0, 23, needs=_cost_night),
+            number("cost_night_to", 0, 23, needs=_cost_night),
+        )),
+    ), hint="cost_hint"),
     Group("watch", "mw_title", "TAG", (
         Section(items=(
             switch("mw_on"),
@@ -913,6 +960,24 @@ GROUPS: tuple[Group, ...] = (
             _rank("rank_place_step", hint="rk_place_step_hint", needs=_places),
             choice("rank_place_since", _pairs("rank_place_since_", rank_places.SINCE), needs=on("rank_ladder")),
         ), "rk_ladder_hint"),
+        Section("pty_section", (
+            switch("party_on"),
+            Part("milestones", ("pty_window",)),
+            Field("party_goals", TEXT, hint="party_goals_hint", clean=str.strip, check=rh.goals_ok,
+                  needs=lambda s: s.party_on and s.party_source != "countdown"),
+            choice("party_show", _pairs("party_show_", milestones.SHOWS), needs=on("party_on")),
+            switch("party_phone", needs=on("party_on")),
+            switch("party_animate"),
+            switch("party_humor"),
+        )),
+        Section("pty_section_pic", (
+            choice("party_pic_form", _pairs("party_pic_form_", milestones.FORMS)),
+            choice("party_pic_look", _pairs("party_pic_look_", milestones.LOOKS)),
+            Field("party_pic_name", TEXT, hint="party_pic_name_hint", clean=lambda text: " ".join(text.split())[:milestones.NAME_MAX]),
+            switch("party_pic_date"),
+            switch("party_pic_days"),
+            switch("party_pic_games"),
+        )),
         Section(advanced=True, items=(
             _rank("rank_window_days", needs=_measured),
             _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
@@ -921,6 +986,13 @@ GROUPS: tuple[Group, ...] = (
             switch("rank_count_family"),
             switch("rank_paid_unsold"),
             _rank("rank_ladder_rows", needs=on("rank_ladder")),
+            choice("party_source", _pairs("party_source_", milestones.SOURCES), needs=on("party_on")),
+            choice("party_view", _pairs("rank_view_", rh.VIEWS), needs=on("party_on")),
+            number("party_late_days", *milestones.LIMITS["party_late_days"], hint="party_late_hint", needs=on("party_on")),
+            switch("party_wait_play", needs=on("party_on")),
+            switch("party_quiet", needs=on("party_on")),
+            *(number(f"party_quiet_{side}", 0, 23, label=f"pp_quiet_{side}", when=on("party_quiet"), needs=on("party_on"))
+              for side in ("from", "to")),
         )),
     )),
     Group("library", "group_library", "LIBRARY", (
@@ -1434,6 +1506,23 @@ GROUPS: tuple[Group, ...] = (
             switch("swap_only"),
         )),
     ), hint="sw_hint"),
+    Group("friends", "fc_title", "PEOPLE", (
+        Section(items=(
+            Part("friends", ("fc_title",)),
+            choice("fc_by", _pairs("fc_by_", friend_hours.MEASURES)),
+            choice("fc_view", _pairs("fc_view_", friend_hours.VIEWS)),
+            switch("fc_open"),
+            switch("fc_private"),
+        )),
+        Section(advanced=True, items=(
+            switch("fc_free"),
+            switch("fc_played"),
+            _friends("fc_min_hours"),
+            Field("fc_skip_games", TEXT, "swap_skip_games", clean=str.strip),
+            _friends("fc_most", 10),
+            _friends("fc_pause", label="mkt_pause"),
+        )),
+    ), hint="fc_hint"),
     Group("cache", "cache_group", "SAVE", (
         Section("cache_index", (Part("cache_index"),)),
         Section("cache_sec_where", (Part("cache_place", ("cache_dir", "cache_storage")),)),
@@ -1491,6 +1580,7 @@ GROUPS: tuple[Group, ...] = (
             *(number(key, *market._RANGES[key], label="mk_opt_" + key.removeprefix("market_"))
               for key, _kind in market_desk.CACHE_OPTIONS),
             _swap("swap_hours"),
+            _friends("fc_hours"),
         ), "cache_inv_hint"),
         Section("inv_log", (
             Part("inventory_log", ("inv_view_log", "inv_log", "il_load_prices", "il_open", "il_read_now")),
@@ -1605,7 +1695,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "morning")),
+    ("nav_idle", ("run", "achievements", "rank", "friends", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "cost", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

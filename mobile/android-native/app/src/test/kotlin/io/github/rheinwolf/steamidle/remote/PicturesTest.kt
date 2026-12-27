@@ -94,6 +94,11 @@ abstract class Pictures(private val name: String, private val page: Page, privat
             if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
+        if (name == "pcsettings-end" || page == Page.Same) { // on by itself; a PC with many phones needs a moment longer
+            for (n in 1..400) if (m.chat?.now?.sync?.on != true) { Thread.sleep(60); ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(80) }
+            assertTrue("the same settings on all devices are not on by themselves", m.chat?.now?.sync?.on == true)
+            repeat(12) { ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(80) }
+        }
         if (page in chats && page != Page.ChatSafe) assertTrue(m.chatOn && m.chatError.isEmpty())
         assertTrue("the made-up phones have not said hello", group.isNotEmpty())
         if (m.pcs.isNotEmpty() && name != "signedoff") assertNotNull(m.status)
@@ -130,7 +135,7 @@ private val options = setOf(Page.Options, Page.OptionGroup("run", "Spielzeit"), 
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
     arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
-    arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank),
+    arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank), arrayOf("party", Page.Party),
     *Sheet.entries.map { arrayOf<Any>("review-${it.name.lowercase()}", Page.Review(it)) }.toTypedArray(),
     arrayOf("pings", Page.Pings), arrayOf("internet", Page.Internet), arrayOf("pcsettings", Page.PcSettings), arrayOf("pcsettings-end", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),
     arrayOf("update", Page.ChangeLog), arrayOf("update-loading", Page.ChangeLog), arrayOf("update-settings", Page.Settings),

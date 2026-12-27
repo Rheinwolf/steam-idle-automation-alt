@@ -792,49 +792,6 @@ d_ladder_key	Steam Ladder がキーを受け付けません。
 d_ladder_unknown	Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
 d_ladder_throttled	Steam Ladder が休憩を求めています。後でもう一度試します。
 d_ladder_network	現在 Steam Ladder に接続できません。
-wg_title	ホーム画面のウィジェット
-wg_hint	アプリを開かずに、PC の今の様子をホーム画面に表示します。ホーム画面の空いた場所を長押しし、「ウィジェット」から SIA Remote を探すこともできます。
-wg_add	ウィジェットを追加
-wg_one	ウィジェット %1$d
-wg_pc	PC
-wg_all	すべてを一目で
-wg_main	メイン PC
-wg_button	開始と停止のボタン
-wg_button_ach	ウィジェットでは実績の停止だけができます。開始は先に確認があるアプリで行います。
-wg_clear	透明度
-wg_size	文字の大きさ
-wg_games	表示するゲームの上限
-wg_order	ゲームの順番
-wg_order_soon	完了間近を先に
-wg_order_far	進みの少ない順
-wg_order_pc	PC と同じ
-wg_value	ゲームの横の数字
-wg_value_share	パーセント
-wg_value_hours	時間と目標
-wg_value_left	残り時間数
-wg_fill	カバーが進み具合で色づく
-wg_name	PC の名前
-wg_time	数字の時刻
-wg_refresh	更新ボタン
-wg_now	今すぐ更新
-wg_tap	タップで開く
-wg_tap_page	対応するページ
-wg_tap_home	最初のページ
-wg_every	新しい数字を取得
-wg_every_hint	電池節約のため、Android が時刻を少しずらすことがあります。すぐに届く通知がオンなら、それもウィジェットを最新に保ちます。
-wg_never	タップしたときだけ
-wg_spare	電池残量が少ないときは休止
-wg_off	PC に接続できません
-wg_as_of	%1$s 時点
-wg_loading	読み込み中…
-wi_closed	アプリのデータにアクセスできません。タップすると理由がわかります。
-wi_like_app	アプリと同じ
-wi_spare	低電力モードでは休止
-wi_how	ホーム画面の空いた場所を長押しし、「編集」から「ウィジェットを追加」をタップして SIA Remote を探します。後からウィジェットを長押しして「ウィジェットを編集」を選ぶと、ウィジェットごとに設定できます。
-wi_buttons	ボタンはアプリを開かずに使えます。実績はウィジェットからは停止だけできます。開始はアプリで行います。そこでは先に確認するためです。
-wi_every_hint	ウィジェットは自分で PC に問い合わせます。30 分ごと、または選んだ間隔です。正確なタイミングは iOS が決めます。アプリを開いている間は、アプリが数字を渡します。
-wi_ready	準備完了
-wi_unsure	空の可能性あり
 boom_name	自爆モード
 boom_warning	警告！このモードはライブラリ全体を同時に起動します！！（あなたの場合：%1$s本）
 boom_warning_real	警告！このモードはインストール済みの全ゲームを本当に、すべて同時に起動します！！（あなたの場合：%1$s本）
@@ -880,6 +837,90 @@ cards_none	残っているカードはありません。
 cards_paused	カード収集中のため一時停止
 cards_login	PCはまだSteamのWebにログインしていません。無料パッケージからログインできます。
 cards_col_drops	残りのカード
+pty_title	%1$s 達成！
+pty_joke_0	働いたのは PC。栄光はあなたのもの。
+pty_joke_1	電気代の気持ちは、誰も聞いていません。
+pty_joke_2	どこかでグラフィックボードが休暇を申請しています。
+pty_line	%2$s に %1$s 達成
+pty_line_old	%1$s 達成
+pty_show	画像を表示
+pty_window	達成した目標
+pty_hint	どの目標もお祝いは一度だけです。画像は、保存または共有するまでこの端末から出ません。
+pty_share	画像を共有
+pty_none	まだ達成した目標はありません。最初のお祝いはこれからです。
+pty_pic_total	Steam の合計プレイ時間
+pty_pic_days	休みなしで %1$s
+pty_pic_games	プレイしたゲーム：%1$s 本
+pty_form_wide	横長
+pty_form_square	正方形
+pty_form_story	縦長
+pty_day	1 日
+pty_days	%1$s 日
+d_chase	追い越し計算機
+d_chase_pace	自分の1日の時間
+d_chase_still	相手がやめたら
+d_chase_same	相手が今のペースなら
+d_chase_nonstop	相手が24時間なら
+d_chase_passed	追い越し済み
+d_chase_keeps	不可能、差は変わらない
+d_chase_grows	不可能、差が広がる
+d_chase_unknown	ペース不明
+d_cost	電気代
+d_cost_today	今日
+d_cost_week	過去7日間
+d_cost_month	今月
+d_cost_year	今年
+d_cost_all	記録のすべて
+d_cost_estimate	%1$s W、1kWhあたり%2$sで推定。
+d_cost_typical	これは一般的な値で、あなたの値ではありません。設定で自分の値を入力してください。
+d_cost_since	%1$sから記録。
+d_cost_none	まだ稼働時間の記録がありません。
+d_cost_around	昼夜動かすと30日で約%1$sです。
+d_cost_thousand	ゲーム1,000時間で約%1$sです。
+d_cost_extra	PCがどのみち付いている間は%1$s Wだけを数えます。
+wg_title	ホーム画面のウィジェット
+wg_hint	アプリを開かずに、PC の今の様子をホーム画面に表示します。ホーム画面の空いた場所を長押しし、「ウィジェット」から SIA Remote を探すこともできます。
+wg_add	ウィジェットを追加
+wg_one	ウィジェット %1$d
+wg_pc	PC
+wg_all	すべてを一目で
+wg_main	メイン PC
+wg_button	開始と停止のボタン
+wg_button_ach	ウィジェットでは実績の停止だけができます。開始は先に確認があるアプリで行います。
+wg_clear	透明度
+wg_size	文字の大きさ
+wg_games	表示するゲームの上限
+wg_order	ゲームの順番
+wg_order_soon	完了間近を先に
+wg_order_far	進みの少ない順
+wg_order_pc	PC と同じ
+wg_value	ゲームの横の数字
+wg_value_share	パーセント
+wg_value_hours	時間と目標
+wg_value_left	残り時間数
+wg_fill	カバーが進み具合で色づく
+wg_name	PC の名前
+wg_time	数字の時刻
+wg_refresh	更新ボタン
+wg_now	今すぐ更新
+wg_tap	タップで開く
+wg_tap_page	対応するページ
+wg_tap_home	最初のページ
+wg_every	新しい数字を取得
+wg_every_hint	電池節約のため、Android が時刻を少しずらすことがあります。すぐに届く通知がオンなら、それもウィジェットを最新に保ちます。
+wg_never	タップしたときだけ
+wg_spare	電池残量が少ないときは休止
+wg_off	PC に接続できません
+wg_as_of	%1$s 時点
+wg_loading	読み込み中…
+wi_closed	アプリのデータにアクセスできません。タップすると理由がわかります。
+wi_like_app	アプリと同じ
+wi_spare	低電力モードでは休止
+wi_how	ホーム画面の空いた場所を長押しし、「編集」から「ウィジェットを追加」をタップして SIA Remote を探します。後からウィジェットを長押しして「ウィジェットを編集」を選ぶと、ウィジェットごとに設定できます。
+wi_buttons	ボタンはアプリを開かずに使えます。実績はウィジェットからは停止だけできます。開始はアプリで行います。そこでは先に確認するためです。
+wi_every_hint	ウィジェットは自分で PC に問い合わせます。30 分ごと、または選んだ間隔です。正確なタイミングは iOS が決めます。アプリを開いている間は、アプリが数字を渡します。
+wi_ready	準備完了
+wi_unsure	空の可能性あり
 ch_title	メッセンジャー
 ch_hint	PC とスマホの間で、1 対 1 でもグループでもやり取りできます。誰にも必要ありません。それでもあります。
 ch_empty	まだ相手がいません。スマホをペアリングし、そちらで一度メッセンジャーを開いてください。

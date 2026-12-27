@@ -71,6 +71,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rgb_skip` | [] | Appareils qui participent: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
+| `qt_list_same` | `true` | Listes de même hauteur dans chaque mode (recommandé) (5.4.3) |
+| `qt_list_where` | `modes` | Listes qui partagent la hauteur: `modes` = Temps de jeu, succès, packs gratuits / `all` = Toutes les pages avec une grande liste (5.4.3) |
+| `qt_list_rows` | `0` | Lignes affichées au maximum (0 = autant que possible), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Les crans de zoom s'alignent sur des lignes entières (recommandé) (5.4.3) |
+| `qt_zoom_rows` | `1` | Lignes en plus ou en moins par cran de zoom (1 recommandé), 1–5 (5.4.3) |
 | `review_top` | 8 | Bilan de l’année: Jeux dans la liste des missions (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | activé | Bilan de l’année: Compter les sessions qui ne font que déverrouiller des succès (Python, 4.4.1) |
 | `review_names` | activé | Bilan de l’année: Afficher le nom des jeux (aussi dans les images enregistrées) (Python, 4.4.1) |
@@ -138,6 +143,12 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | À quoi je joue aujourd'hui ? – « Jamais vraiment joué » jusqu'à … heures [0–100] / « Oublié » après … jours sans jouer [1–3650] / Ne pas répéter les … dernières propositions [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | activé / activé / activé | À quoi je joue aujourd'hui ? – Ne compter que le vrai jeu : retirer le temps généré par cette application / Aussi les jeux gratuits / Aussi les jeux de la famille Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | désactivé / désactivé / activé | À quoi je joue aujourd'hui ? – Aussi les démos, outils et bandes-son / Aussi les jeux dont les données manquent / Faire rouler le dé |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calculateur de rattrapage – Mes heures par jour (5.4.5): `nonstop` = 24 heures sur 24, `weeks` = comme ces deux dernières semaines, `own` = nombre personnel [1–24] |
+| `chase_lead` | 1 | Calculateur de rattrapage – Nombre d'heures d'avance pour compter comme dépassé |
+| `chase_still` / `chase_same` / `chase_nonstop` | activé / activé / activé | Calculateur de rattrapage – Afficher ces cas: S'il s'arrête / S'il continue ainsi / S'il tourne 24 h/24 |
+| `chase_sort` | `hours` | Calculateur de rattrapage – Ordre: `hours` = le plus d'heures d'abord, `soon` = dépassé le plus tôt d'abord |
+| `chase_refresh_hours` | 12 | Calculateur de rattrapage – Relire les profils publics après … heures (0 = seulement avec le bouton) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Calculateur de rattrapage – Chercher un jeu (AppID) / Joueur |
 | `dice_conds` / `dice_match` | `[]` / `all` | À quoi je joue aujourd'hui ? – Conditions personnelles / Un jeu correspond s'il remplit: `all` = toutes les conditions, `any` = au moins une condition |
 | `dice_never` / `dice_last` | `[]` / `[]` | À quoi je joue aujourd'hui ? – Jamais proposés (AppIDs) / Ne pas répéter les … dernières propositions (AppIDs) |
 | `awake_on` | activé | Veille du PC – Garder le PC éveillé tant que quelque chose tourne (5.1.7) |
@@ -150,6 +161,17 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `after_schedule` / `after_respect` / `after_repeat` | désactivé / activé / désactivé | Veille du PC – La fin d'une plage horaire compte comme terminé / Attendre tant qu'un autre programme garde le PC éveillé (film, téléchargement) / À chaque fois (sinon une seule fois, puis il reste allumé) |
 | `after_window` / `after_from` / `after_to` | désactivé / 22 / 7 | Veille du PC – Seulement à certaines heures / De (heure) / À (heure) |
 | `after_desktop` / `after_phone` | activé / activé | Veille du PC – Message sur ce PC / Message sur le téléphone |
+| `cost_on` | activé | Coût de l'électricité – Afficher le coût de l'électricité (5.4.6) |
+| `cost_watts` | 60 | Coût de l'électricité – Consommation du PC pendant l'idle (watts) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Coût de l'électricité – Prix par kWh [0–10000] / Devise (5.4.6) |
+| `cost_anyway` | `never` | Coût de l'électricité – Le PC serait-il allumé de toute façon ?: `never` = Non, il ne tourne que pour l'idle, `hours` = Oui, à certaines heures, `always` = Oui, toujours (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Coût de l'électricité – Allumé de toute façon à partir de (heure) / Allumé de toute façon jusqu'à (heure) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Coût de l'électricité – Ces jours-là: `0` = Lun, `1` = Mar, `2` = Mer, `3` = Jeu, `4` = Ven, `5` = Sam, `6` = Dim (5.4.6) |
+| `cost_extra_watts` | 5 | Coût de l'électricité – Consommation en plus due à l'idle quand le PC est déjà allumé (watts) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Coût de l'électricité – Ce qui compte: `playtime` = Temps de jeu, `achievements` = Succès (5.4.6) |
+| `cost_main` | `month` | Coût de l'électricité – Grand nombre: `today` = Aujourd'hui, `week` = 7 derniers jours, `month` = Ce mois-ci, `year` = Cette année, `all` = Tout ce qui est enregistré (5.4.6) |
+| `cost_night` | désactivé | Coût de l'électricité – Deuxième prix à certaines heures (tarif de nuit) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Coût de l'électricité – Deuxième prix par kWh [0–10000] / Deuxième prix à partir de (heure) / Deuxième prix jusqu'à (heure) (5.4.6) |
 | `net_watch` | activé | Panne d'internet – Détecter la perte d'internet (recommandé) (4.8.9) |
 | `net_check_minutes` | 1 | Panne d'internet – Vérifier internet toutes les … minutes (1–60, conseillé 1) (4.8.9) |
 | `net_compare` | activé | Panne d'internet – Comparer ensuite avec Steam (recommandé) (4.8.9) |
@@ -306,6 +328,25 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_place_rows` | 5 | Nombre de prochaines places à afficher (5.3.0) |
 | `rank_place_step` | 0 | Écart entre les places. 1 = chaque place. 0 = automatique : des nombres ronds adaptés à votre place. (5.3.0) |
 | `rank_place_since` | `day` | Comparer ma place avec: `day` = la veille, `week` = il y a une semaine, `month` = il y a un mois, `start` = le tout premier relevé (5.3.0) |
+| `party_on` | activé | Fêter quand le temps de jeu total atteint un objectif (5.4.4) |
+| `party_goals` | `20000` | Objectifs à fêter. Séparez-les par ; et nommez-les si vous le souhaitez : 20k; Mi-chemin = 50000 (5.4.4) |
+| `party_source` | `own` | Fêter: `own` = seulement ces objectifs / `countdown` = les objectifs du compte à rebours / `both` = les deux (5.4.4) |
+| `party_view` | `all` | Le total qui compte: `all` = Tout / `paid` = Jeux payants uniquement / `known` = Compte pour Steam (5.4.4) |
+| `party_late_days` | 7 | Rattraper une fête jusqu'à … jours plus tard. Pour les objectifs atteints avant que l'app puisse les fêter. 0 = jamais. (5.4.4) |
+| `party_show` | `note` | Sur le PC: `note` = un petit message avec un bouton / `open` = l'image tout de suite, si la fenêtre est au premier plan / `off` = rien, seulement une ligne dans les statistiques (5.4.4) |
+| `party_animate` | activé | Laisser tomber quelques confettis (5.4.4) |
+| `party_wait_play` | activé | Attendre pendant que je joue (5.4.4) |
+| `party_quiet` | activé | Attendre pendant les heures calmes (5.4.4) |
+| `party_quiet_from` | 22 | Calme à partir de (heure) (5.4.4) |
+| `party_quiet_to` | 8 | Calme jusqu'à (heure) (5.4.4) |
+| `party_phone` | activé | Prévenir aussi l'app mobile (5.4.4) |
+| `party_humor` | activé | Une phrase pince-sans-rire sous le nombre (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = large (1920 × 1080) / `square` = carré (1080 × 1080) / `story` = vertical (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Couleurs: `auto` = comme la fenêtre / `dark` = sombre / `light` = clair (5.4.4) |
+| `party_pic_name` | – | Nom sur l'image. Laissez vide pour une image sans nom. (5.4.4) |
+| `party_pic_date` | activé | Date sur l'image (5.4.4) |
+| `party_pic_days` | activé | Jours sans interruption sur l'image (5.4.4) |
+| `party_pic_games` | activé | Nombre de jeux sur l'image (5.4.4) |
 
 ## Succès
 | Clé | Défaut | Signification |
@@ -557,6 +598,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `swap_hours` | 12 | Échanger des cartes – Les cartes des amis restent à jour pendant tant d'heures (5.0.3) |
 | `swap_people` | [] | Échanger des cartes – Ajouter une personne (5.0.3) |
 | `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (5.0.3) |
+| `fc_by` | `total` | Comparer avec les amis – Les places comptent: `total` = toutes les heures / `recent` = les deux dernières semaines (5.4.9) |
+| `fc_view` | `friends` | Comparer avec les amis – Afficher d'abord: `friends` = Amis / `together` = Un ami / `games` = Jeu par jeu (5.4.9) |
+| `fc_open` | activé | Comparer avec les amis – Lire ce qui est trop ancien à l'ouverture de la page (5.4.9) |
+| `fc_free` | activé | Comparer avec les amis – Compter les jeux gratuits joués (5.4.9) |
+| `fc_private` | activé | Comparer avec les amis – Afficher aussi les amis sans heures visibles (5.4.9) |
+| `fc_played` | désactivé | Comparer avec les amis – Seulement les jeux joués par les deux (5.4.9) |
+| `fc_min_hours` | 0 | Comparer avec les amis – Jeux : seulement à partir de ce nombre d'heures (0 = tous) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Comparer avec les amis – Ignorer ces jeux (AppID) (5.4.9) |
+| `fc_most` | 0 | Comparer avec les amis – Au plus ce nombre d'amis à la fois (0 = tous) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Comparer avec les amis – Pause entre deux questions (secondes) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Comparer avec les amis – Les heures des amis restent valables ce nombre d'heures [1–720] (5.4.9) |
+| `fc_hidden` | [] | Comparer avec les amis – Ne jamais demander à cette personne (5.4.9) |
 | `boom_timer_seconds` | 120 | Mode autodestruction – Minuteur de sécurité (secondes, au moins 120) (5.0.4) |
 | `boom_what` | `idle` | Mode autodestruction – Type d'autodestruction. « Pour de vrai » : Steam lance le jeu comme si vous aviez cliqué sur Jouer. Les logiciels, les outils, les jeux à mettre à jour et tout ce que les protections écartent restent dehors. Les jeux passant par un autre lanceur devront peut-être être fermés à la main. `idle` = Toute la bibliothèque en idle / `real` = Tous les jeux installés, pour de vrai / `both` = Les deux : installés pour de vrai, le reste en idle (5.4.0) |
 | `boom_phone` | off | Mode autodestruction – Les téléphones peuvent lancer ce mode. Désactivé (recommandé) : aucun téléphone ne peut le lancer, pas même un téléphone admin. L'arrêt marche toujours. Ce réglage ne se change qu'ici, sur le PC. (5.4.0) |

@@ -4,11 +4,44 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.4.9] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
+
 ## [5.4.8] – 2026-12-27
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +21 (`tests`)
+
+## [5.4.6] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_power_cost.py`)
+
+## [5.4.5] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
+## [5.4.4] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +45 (`tests`)
+
+## [5.4.3] – 2026-12-27
+
+### Novo – Listas do mesmo tamanho em todos os modos, e só linhas inteiras
+- **Um só tamanho:** as listas de tempo de jogo, conquistas e pacotes grátis agora têm exatamente a mesma altura, e nada pula ao trocar de modo. Se quiser, isso vale para todas as páginas com uma lista grande.
+- **Zoom que encaixa:** cada passo mostra exatamente uma linha a mais ou a menos, e as linhas preenchem a lista. Nenhuma linha fica mais cortada embaixo, qualquer que seja o tamanho da janela.
+- **Linha a linha:** a rolagem sempre para em uma linha inteira, agora também depois de arrastar a barra. O fim da lista também é uma linha inteira.
+- **Em um só lugar:** *Configurações → Aparência → Tamanho das listas e linhas inteiras*. Lá você também escolhe um número fixo de linhas para todos os modos, as linhas por passo de zoom e as linhas por passo da roda.
+- **Tests:** +8 (`tests/test_list_size.py`)
 
 ## [5.4.2] – 2026-12-27
 

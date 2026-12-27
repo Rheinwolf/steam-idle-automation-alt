@@ -71,6 +71,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
+| `qt_list_same` | `true` | Lists of the same height in every mode (recommended) (5.4.3) |
+| `qt_list_where` | `modes` | Which lists share the height: `modes` = Playtime, achievements, free packages / `all` = All pages with a large list (5.4.3) |
+| `qt_list_rows` | `0` | Rows shown at most (0 = as many as fit), 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | Zoom steps snap to whole rows (recommended) (5.4.3) |
+| `qt_zoom_rows` | `1` | Rows more or fewer per zoom step (1 recommended), 1–5 (5.4.3) |
 | `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
 | `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |
@@ -138,6 +143,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | What do I play today? – “Never really played” up to … hours [0–100] / “Forgotten” after … days without playing [1–3650] / Do not repeat the last … suggestions [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | on / on / on | What do I play today? – Only count real playing: take off the time this app idled / Free games too / Games of the Steam family too |
 | `dice_other` / `dice_unknown` / `dice_animate` | off / off / on | What do I play today? – Demos, tools and soundtracks too / Also games whose details are missing / Let the die tumble |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Catch-up calculator – My hours a day (5.4.5): `nonstop` = around the clock, `weeks` = as in the last two weeks, `own` = own number [1–24] |
+| `chase_lead` | 1 | Catch-up calculator – So many hours ahead count as passed |
+| `chase_still` / `chase_same` / `chase_nonstop` | on / on / on | Catch-up calculator – Show these cases: If they stop / If they go on as before / If they run it 24/7 |
+| `chase_sort` | `hours` | Catch-up calculator – Order: `hours` = most hours first, `soon` = passed soonest first |
+| `chase_refresh_hours` | 12 | Catch-up calculator – Read public profiles again after … hours (0 = only with the button) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Catch-up calculator – Find a game (AppID) / Player |
 | `dice_conds` / `dice_match` | `[]` / `all` | What do I play today? – Own conditions / A game fits if it meets: `all` = all conditions, `any` = at least one condition |
 | `dice_never` / `dice_last` | `[]` / `[]` | What do I play today? – Never suggested (AppIDs) / Do not repeat the last … suggestions (AppIDs) |
 | `awake_on` | on | PC sleep – Keep the PC awake while something runs (5.1.7) |
@@ -150,6 +161,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `after_schedule` / `after_respect` / `after_repeat` | off / on / off | PC sleep – The end of a schedule's hours counts as finished / Wait while another program keeps the PC awake (film, download) / Every time (otherwise only once, then it stays on again) |
 | `after_window` / `after_from` / `after_to` | off / 22 / 7 | PC sleep – Only at certain hours / From (hour) / To (hour) |
 | `after_desktop` / `after_phone` | on / on | PC sleep – Message on this PC / Message on the phone |
+| `cost_on` | on | Electricity costs – Show the electricity costs (5.4.6) |
+| `cost_watts` | 60 | Electricity costs – Power draw of the PC while idling (watts) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Electricity costs – Price per kWh [0–10000] / Currency (5.4.6) |
+| `cost_anyway` | `never` | Electricity costs – Would the PC be on anyway?: `never` = No, it only runs for idling, `hours` = Yes, at certain hours, `always` = Yes, always (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Electricity costs – On anyway from (hour) / On anyway until (hour) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Electricity costs – On these days: `0` = Mon, `1` = Tue, `2` = Wed, `3` = Thu, `4` = Fri, `5` = Sat, `6` = Sun (5.4.6) |
+| `cost_extra_watts` | 5 | Electricity costs – Extra draw of idling while the PC is on anyway (watts) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Electricity costs – What counts: `playtime` = Playtime, `achievements` = Achievements (5.4.6) |
+| `cost_main` | `month` | Electricity costs – Large number: `today` = Today, `week` = Last 7 days, `month` = This month, `year` = This year, `all` = All recorded (5.4.6) |
+| `cost_night` | off | Electricity costs – Second price at certain hours (night rate) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Electricity costs – Second price per kWh [0–10000] / Second price from (hour) / Second price until (hour) (5.4.6) |
 | `net_watch` | on | Internet outage – Notice when the internet is gone (recommended) (4.8.9) |
 | `net_check_minutes` | 1 | Internet outage – Check every … minutes whether the internet is there (1–60, recommended 1) (4.8.9) |
 | `net_compare` | on | Internet outage – Compare with Steam afterwards (recommended) (4.8.9) |
@@ -306,6 +328,25 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_place_rows` | 5 | How many next places to show (5.3.0) |
 | `rank_place_step` | 0 | Steps between the places. 1 = every single place. 0 = automatic: round numbers that suit your place. (5.3.0) |
 | `rank_place_since` | `day` | Compare my place with: `day` = the day before, `week` = a week ago, `month` = a month ago, `start` = the very first look (5.3.0) |
+| `party_on` | on | Celebrate when the total playtime reaches a goal (5.4.4) |
+| `party_goals` | `20000` | Goals to celebrate. Separate them with ; and give them a name if you like: 20k; Halfway = 50000 (5.4.4) |
+| `party_source` | `own` | Celebrate: `own` = only these goals / `countdown` = the goals of the countdown / `both` = both (5.4.4) |
+| `party_view` | `all` | The total that counts: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (5.4.4) |
+| `party_late_days` | 7 | Make up for a party up to … days later. For goals that were passed before the app could celebrate them. 0 = never. (5.4.4) |
+| `party_show` | `note` | On the PC: `note` = a small note with a button / `open` = the picture at once, if the window is in front / `off` = nothing, only a line in the statistics (5.4.4) |
+| `party_animate` | on | Let a little confetti fall (5.4.4) |
+| `party_wait_play` | on | Wait while I am playing (5.4.4) |
+| `party_quiet` | on | Wait during the quiet hours (5.4.4) |
+| `party_quiet_from` | 22 | Quiet from (hour) (5.4.4) |
+| `party_quiet_to` | 8 | Quiet until (hour) (5.4.4) |
+| `party_phone` | on | Also tell the phone app (5.4.4) |
+| `party_humor` | on | One dry sentence below the number (5.4.4) |
+| `party_pic_form` | `wide` | Format: `wide` = wide (1920 × 1080) / `square` = square (1080 × 1080) / `story` = upright (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Colours: `auto` = like the window / `dark` = dark / `light` = light (5.4.4) |
+| `party_pic_name` | – | Name on the picture. Leave it empty for a picture without a name. (5.4.4) |
+| `party_pic_date` | on | Date on the picture (5.4.4) |
+| `party_pic_days` | on | Days without a break on the picture (5.4.4) |
+| `party_pic_games` | on | Number of games on the picture (5.4.4) |
 
 ## Achievements
 | Key | Default | Meaning |
@@ -557,6 +598,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (5.0.3) |
 | `swap_people` | [] | Swap cards – Add person (5.0.3) |
 | `swap_hidden` | [] | Swap cards – Never ask this person (5.0.3) |
+| `fc_by` | `total` | Compare with friends – The places count: `total` = all hours / `recent` = the last two weeks (5.4.9) |
+| `fc_view` | `friends` | Compare with friends – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (5.4.9) |
+| `fc_open` | on | Compare with friends – Read what is too old when the page opens (5.4.9) |
+| `fc_free` | on | Compare with friends – Count free games that were played (5.4.9) |
+| `fc_private` | on | Compare with friends – Also list friends without visible hours (5.4.9) |
+| `fc_played` | off | Compare with friends – Only games both have played (5.4.9) |
+| `fc_min_hours` | 0 | Compare with friends – Games: only from so many hours (0 = all) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Compare with friends – Skip these games (AppIDs) (5.4.9) |
+| `fc_most` | 0 | Compare with friends – At most this many friends in one go (0 = all) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Compare with friends – Pause between two questions (seconds) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (5.4.9) |
+| `fc_hidden` | [] | Compare with friends – Never ask this person (5.4.9) |
 | `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (5.0.4) |
 | `boom_what` | `idle` | Self-destruct mode – Kind of self-destruct. "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself. `idle` = The whole library idles / `real` = All installed games for real / `both` = Both: installed ones for real, the rest idles (5.4.0) |
 | `boom_phone` | off | Self-destruct mode – Phones may start this mode. Off (recommended): no phone can start it, not even an admin phone. Stopping always works. This switch can only be changed here on the PC. (5.4.0) |

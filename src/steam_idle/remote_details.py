@@ -18,7 +18,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
-from . import ach_extras, beat_times, config as cfg, idle_review, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
+from . import ach_extras, beat_times, chase, config as cfg, idle_review, power_cost, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
 from .rank_engine import View, account_id, asking, make_views
@@ -69,7 +69,7 @@ def game_row(row: Any, base: dict) -> dict:
 def overview(snap: Snapshot) -> dict:
     """Answer of ``GET /api/v1/details``."""
     return {"stats": _stats(snap), "rank": _rank(snap), "schedule": _schedule(snap.settings),
-            "review": idle_review.reminder_year(snap.settings), **snap.blocks}
+            "review": idle_review.reminder_year(snap.settings), "cost": power_cost.document(snap.settings, cfg.DATA_DIR), **snap.blocks}
 
 
 def _prices(snap: Snapshot, appids: list[int]) -> tuple[dict, dict]:
@@ -180,7 +180,8 @@ def game(snap: Snapshot, appid: int) -> Optional[dict]:
             "playtime": {**row, "run": snap.runs.get("playtime")} if row else None,
             "achievements": ({**snap.rows["achievements"], "run": snap.runs.get("achievements")}
                              if snap.rows.get("achievements") else None),
-            "price": _price(snap, g, hours), "beat": _beat(snap.settings, appid), "proton": _proton(appid)}
+            "price": _price(snap, g, hours), "beat": _beat(snap.settings, appid), "proton": _proton(appid),
+            "chase": _chase(snap.settings, g, hours)}
 
 
 def _price(snap: Snapshot, g: Any, hours: float) -> Optional[dict]:
@@ -213,6 +214,20 @@ def _beat(s: cfg.Settings, appid: int) -> Optional[dict]:
             "full": entry.full if entry else None, "own": own,
             "chosen": beat_times.base_hours(appid, {appid: entry} if entry else {}, {appid: own} if own else {},
                                             beat_times.options_from(s))}
+
+
+def _chase(s: cfg.Settings, g: Any, hours: float) -> Optional[dict]:
+    """The players to catch up with (v5.4.5), typed in on the PC."""
+    opts = chase.options_from(s)
+    rivals = opts["chase_rivals"].get(str(g.appid))
+    if not rivals:
+        return None
+    pace = chase.own_pace(opts, g.recent_minutes)
+    return {"pace": round(pace, 2), "players": [
+        {"name": x.name, "hours": round(x.hours, 1), "gap": round(x.gap, 1), "pace": None if x.speed is None else round(x.speed, 2),
+         "cases": [{"case": case, "kind": o.kind, "days": None if o.days is None else round(o.days, 2)}
+                   for case, o in x.outcomes.items() if opts["chase_" + case]]}
+        for x in chase.lines(rivals, hours, pace, opts, time.time())]}
 
 
 def _proton(appid: int) -> Optional[dict]:

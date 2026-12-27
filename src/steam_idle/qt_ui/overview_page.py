@@ -25,12 +25,13 @@ from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import boom, cards_dialog, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
+from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .fast_table import FastTable
+from .list_size import Room
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLACE, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      COLUMNS, NO_SORT, ROW_ROLE, LibraryModel)
@@ -263,7 +264,9 @@ class OverviewPage(QWidget):
         root.addWidget(self.column_search)
         self.stack = TableStack(self, self.table, int(s.qt_run_split))
         self.stack.moved.connect(lambda percent: win.set_option("qt_run_split", percent))
-        root.addWidget(self.stack, 1)
+        self.room = Room(self, self.stack)      # v5.4.3: as high as in the other modes
+        win.sizes.add(lambda: self.mode, self, self.room, self.table)
+        root.addWidget(self.room, 1)
         self.lower: Optional[LowerTable] = None         # made when it is needed for the first time
         self._order: tuple[str, ...] = ()               # the groups of the two tables, () = one table
 
@@ -395,7 +398,7 @@ class OverviewPage(QWidget):
             card.set_tight(self.height() < self.TIGHT)
             card.fill(table)
             if not self._table_asked:
-                left = self.table.height() - (0 if card.isVisible() else card.sizeHint().height() + 10)
+                left = self.room.height() - (0 if card.isVisible() else card.sizeHint().height() + 10)
                 if self.isVisible() and left < self.LIST_LEFT:
                     table = None
         card.show_table(table)
@@ -637,6 +640,7 @@ class OverviewPage(QWidget):
         self.mode = mode
         self.title.setText(self.names[mode])
         self.mode_changed.emit(mode)
+        self.win.sizes.later()
         self._sync_mode_boxes()
         if mode == ACHIEVEMENTS and not self._ach_loaded:
             self._ach_loaded = True
@@ -814,6 +818,7 @@ class OverviewPage(QWidget):
                 add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
                 add(FIF.HISTORY, "beat_ctx_own", lambda: self.ask_own_time(row))
                 add(FIF.SEARCH, "beat_ctx_lookup", lambda: webbrowser.open(beat_times.LOOKUP_PAGE + quote(row.name)))
+                add(FIF.SPEED_HIGH, "chase_open", lambda: chase_dialog.open_chase(self.win, row.appid))
                 menu.addMenu(playlists_dialog.menu(self.win, menu, row.appid))
         menu.addSeparator()
         if row.appid < FIRST_DEMO_APPID:
