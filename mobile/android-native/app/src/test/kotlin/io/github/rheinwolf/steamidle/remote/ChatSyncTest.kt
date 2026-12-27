@@ -210,13 +210,13 @@ class ChatSyncTest {
         val q = Prefs(liveUpdate = false, livePlaytime = false, liveAchievements = false, liveFree = true, liveButton = false, liveClock = false, refreshSeconds = 60, confirmStop = true, rankView = "known", chatShade = false, road = "only", pingCount = 3, logSource = "app", termSpeed = 0, updateMode = "off", updateBack = "keep", roadMinutes = 60, nameMaker = true, netIpAsk = false, chatSyncMore = setOf("log"))
         assertEquals(q, Prefs.of(q.json()))
         assertEquals(q.copy(chatSyncMore = Prefs.topics), Prefs().sharing(q))
-        for ((name, text) in listOf("road_way" to "never", "log_lines" to "7", "log_speed" to "", "news_tests" to "yes", "island_on" to "1")) assertNull(Prefs().with(name, text))
+        for ((name, text) in listOf("road_way" to "never", "log_lines" to "7", "log_speed" to "", "news_tests" to "yes", "island_on" to "yes")) assertNull(Prefs().with(name, text))
         val p = Prefs(chatNote = "full", chatReceipts = false, chatSecret = true, chatBurn = 3600, chatKeepDays = 90, chatKeyDays = 1, chatShots = true)
         assertEquals(p, Prefs().sharing(p))
         assertEquals(p, Prefs.of(p.json()))
         assertEquals(Prefs.chatShared, Prefs.of(JSONObject()).chatSyncWhat)
         assertEquals(emptySet<String>(), Prefs.of(Prefs(chatSyncWhat = emptySet()).json()).chatSyncWhat)
-        for ((name, text) in listOf("note" to "loud", "burn" to "7", "burn" to "060", "receipts" to "yes", "shade" to "1")) assertNull(Prefs().with(name, text))
+        for ((name, text) in listOf("note" to "loud", "burn" to "7", "burn" to "060", "receipts" to "yes", "shade" to "yes")) assertNull(Prefs().with(name, text))
     }
 
     @Test fun onePhoneWithTwoPcs() {

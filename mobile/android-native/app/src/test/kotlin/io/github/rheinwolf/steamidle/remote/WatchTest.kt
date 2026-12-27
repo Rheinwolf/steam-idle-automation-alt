@@ -147,13 +147,14 @@ class WatchTest {
     }
 
     @Test fun aCommandReachesThePc() {
-        val s = Store.of(app); s.change { listOf(demo) }; s.demo(true)
+        val s = store(temp.root); Store.pretend(s); s.change { listOf(demo) }; s.demo(true)
         fun say(name: String) = kotlinx.coroutines.runBlocking { Command.run(app, name) }
         try {
             assertTrue(say(Command.STATUS).startsWith(t("ios_demo_pc")))
             assertTrue(say(Command.STOP).startsWith(t("ios_demo_pc")))
             assertEquals(t("lv_nothing"), say(Command.STOP)) // there is nothing left to stop
-        } finally { s.demo(false); s.change { emptyList() } }
-        assertEquals(t("in_no_pc"), say(Command.STATUS))
+            s.demo(false); s.change { emptyList() }
+            assertEquals(t("in_no_pc"), say(Command.STATUS))
+        } finally { Store.pretend(null) }
     }
 }
