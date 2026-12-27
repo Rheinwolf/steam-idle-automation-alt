@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.5.1] – 2026-12-27
+
+### Added – Android and iPhone apps on the same footing
+- **Android, without opening the app:** the live progress can be limited to playtime, achievements or free packages, stops everything with one button and shows a countdown to the next game that finishes. Holding the app icon offers status, playtime, free packages and stop.
+- **Android, in the app:** start and stop a game right from the list, share its store page, filter its achievements and see when you unlocked them. New settings: how often the numbers refresh, a question before stopping, vibration, and a hidden preview in the app switcher (Android 13 and later).
+- **iPhone:** lists load on by themselves when you reach the end. If iOS blocks the camera or the notifications, the app now says so and leads to the right setting instead of showing a black picture or nothing.
+- **In step:** these settings now travel between Android and iPhone, including which hours the ranking counts. Colours and design stay separate on every device. What only one system allows stays there, for example updating itself on Android.
+
 ## [5.3.8] – 2026-12-27
 
 ### Added – Ask Steam Ladder again with one tap, on the phone and on the PC

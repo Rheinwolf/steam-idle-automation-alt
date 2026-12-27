@@ -154,6 +154,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Atualizações automáticas depois:** por padrão o app só avisa sobre novas versões e não sobe de novo sozinho. Você escolhe isso nas configurações avançadas de atualização do app.
 - **Novo nome:** o app de celular agora se chama *SIA: Remote Control* no Android e no iPhone, abreviado *SIA Remote* sob o ícone. SIA significa Steam Idle Automation. Seus PCs pareados ficam. No iPhone não há volta, porque a Apple não permite.
 
+## Apps de Android e iPhone no mesmo nível (5.5.1)
+
+- **Android, sem abrir o app:** o progresso ao vivo pode se limitar a tempo de jogo, conquistas ou pacotes gratuitos, para tudo com um botão e mostra uma contagem regressiva até o próximo jogo concluído. Segurar o ícone do app oferece status, tempo de jogo, pacotes gratuitos e parar.
+- **Android, no app:** inicie e pare um jogo direto da lista, compartilhe a página da loja, filtre as conquistas e veja quando você as desbloqueou. Novos ajustes: com que frequência os números se renovam, pergunta antes de parar, vibração e prévia oculta no seletor de apps (a partir do Android 13).
+- **iPhone:** as listas continuam carregando sozinhas quando você chega ao fim. Se o iOS bloquear a câmera ou as notificações, o app agora avisa e leva ao ajuste certo em vez de mostrar uma imagem preta ou nada.
+- **No mesmo passo:** esses ajustes agora viajam entre Android e iPhone, inclusive quais horas contam para o ranking. Cores e design continuam próprios de cada aparelho. O que só um sistema permite fica nele, por exemplo a atualização automática no Android.
+
 ## App Android: experimente sem PC (5.2.8)
 
 - **Demonstração:** *Experimentar a demonstração* na página inicial vazia (ou no fim das configurações do app) abre um PC inventado com jogos inventados. Todas as páginas podem ser abertas e usadas, nada é enviado. O app para iPhone já tinha isso.

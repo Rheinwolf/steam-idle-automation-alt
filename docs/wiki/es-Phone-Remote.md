@@ -154,6 +154,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Actualizaciones automáticas después:** de forma predeterminada la app solo avisa de versiones nuevas y no vuelve a subir sola. Se elige en los ajustes avanzados de actualizaciones de la app.
 - **Nombre nuevo:** la app del móvil se llama ahora *SIA: Remote Control* en Android y iPhone, abreviado *SIA Remote* bajo el icono. SIA significa Steam Idle Automation. Tus PC vinculados se conservan. En el iPhone no se puede volver atrás porque Apple no lo permite.
 
+## Las apps de Android y iPhone al mismo nivel (5.5.1)
+
+- **Android, sin abrir la app:** el progreso en directo se puede limitar al tiempo de juego, los logros o los paquetes gratuitos, detiene todo con un botón y muestra una cuenta atrás hasta el próximo juego terminado. Al mantener pulsado el icono aparecen estado, tiempo de juego, paquetes gratuitos y detener.
+- **Android, en la app:** inicia y detén un juego desde la lista, comparte su página de la tienda, filtra sus logros y mira cuándo los desbloqueaste. Ajustes nuevos: cada cuánto se renuevan los números, pregunta antes de detener, vibración y vista previa oculta en el selector de apps (desde Android 13).
+- **iPhone:** las listas siguen cargando solas al llegar al final. Si iOS bloquea la cámara o las notificaciones, la app ahora lo dice y lleva al ajuste correcto en lugar de mostrar una imagen negra o nada.
+- **Al mismo paso:** estos ajustes viajan ahora entre Android y iPhone, también qué horas cuentan para la clasificación. Los colores y el diseño siguen siendo propios de cada dispositivo. Lo que solo permite un sistema se queda allí, por ejemplo la actualización automática en Android.
+
 ## App para Android: probarla sin PC (5.2.8)
 
 - **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.

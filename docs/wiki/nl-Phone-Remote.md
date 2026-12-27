@@ -154,6 +154,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Automatische updates daarna:** standaard meldt de app nieuwe versies alleen en klimt ze niet vanzelf weer omhoog. Je kiest dit bij de geavanceerde update-instellingen van de app.
 - **Nieuwe naam:** de telefoon-app heet nu *SIA: Remote Control* op Android en iPhone, kort *SIA Remote* onder het pictogram. SIA staat voor Steam Idle Automation. Je gekoppelde pc's blijven. Op de iPhone bestaat de weg terug niet, omdat Apple dat niet toestaat.
 
+## Android- en iPhone-app op gelijke hoogte (5.5.1)
+
+- **Android, zonder de app te openen:** de live voortgang is te beperken tot speeltijd, prestaties of gratis pakketten, stopt alles met één knop en toont een aftelling tot het volgende spel dat klaar is. Houd het app-pictogram ingedrukt voor status, speeltijd, gratis pakketten en stoppen.
+- **Android, in de app:** start en stop een spel direct vanuit de lijst, deel de winkelpagina, filter de prestaties en zie wanneer je ze hebt ontgrendeld. Nieuwe instellingen: hoe vaak de cijfers verversen, een vraag voor het stoppen, trillen en een verborgen voorbeeld in het app-overzicht (vanaf Android 13).
+- **iPhone:** lijsten laden vanzelf verder als je het einde bereikt. Blokkeert iOS de camera of de meldingen, dan zegt de app dat nu en brengt je naar de juiste instelling in plaats van een zwart beeld of niets te tonen.
+- **In de pas:** deze instellingen reizen nu tussen Android en iPhone, ook welke uren voor de ranglijst tellen. Kleuren en vormgeving blijven op elk apparaat eigen. Wat maar één systeem toestaat, blijft daar, zoals zichzelf bijwerken op Android.
+
 ## Android-app: uitproberen zonder pc (5.2.8)
 
 - **Demo:** *Demo proberen* op de lege startpagina (of helemaal onderaan de app-instellingen) opent een verzonnen pc met verzonnen games. Elke pagina kun je openen en gebruiken, er wordt niets verstuurd. De iPhone-app had dit al langer.

@@ -476,6 +476,7 @@ steam-idle serve playtime
 | 5.3.7 | Telefon uygulaması: demo artık gerçek bilgisayarınla karışmıyor | ✅ |
 | 5.3.8 | Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de | ✅ |
 | 5.3.9 | Sıralama avcısı: sıralar ve saatler tek listede, sayı kartları en üstte | ✅ |
+| 5.5.1 | Android ve iPhone uygulamaları aynı seviyede | ✅ |
 
 ## Topluluk
 

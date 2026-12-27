@@ -154,6 +154,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
 - **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
 
+## Android ve iPhone uygulamaları aynı seviyede (5.5.1)
+
+- **Android, uygulamayı açmadan:** canlı ilerleme oynama süresi, başarımlar veya ücretsiz paketlerle sınırlanabilir, tek düğmeyle her şeyi durdurur ve bir sonraki biten oyuna kadar geri sayım gösterir. Uygulama simgesine basılı tutunca durum, oynama süresi, ücretsiz paketler ve durdurma çıkar.
+- **Android, uygulamada:** bir oyunu doğrudan listeden başlatıp durdurun, mağaza sayfasını paylaşın, başarımlarını süzün ve ne zaman açtığınızı görün. Yeni ayarlar: sayıların ne sıklıkla yenileneceği, durdurmadan önce soru, titreşim ve uygulama geçişinde gizli önizleme (Android 13 ve sonrası).
+- **iPhone:** listeler sona gelince kendiliğinden yüklenmeye devam eder. iOS kamerayı veya bildirimleri engellerse uygulama artık bunu söyler ve siyah bir görüntü ya da hiçbir şey göstermek yerine doğru ayara götürür.
+- **Aynı adımda:** bu ayarlar artık Android ile iPhone arasında dolaşır, sıralamada hangi saatlerin sayıldığı da. Renkler ve tasarım her cihazda ayrı kalır. Yalnızca bir sistemin izin verdiği şeyler orada kalır, örneğin Android'de kendini güncelleme.
+
 ## Android uygulaması: PC olmadan deneyin (5.2.8)
 
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.

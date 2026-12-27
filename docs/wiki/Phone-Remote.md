@@ -154,6 +154,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
 - **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
 
+## Android and iPhone apps on the same footing (5.5.1)
+
+- **Android, without opening the app:** the live progress can be limited to playtime, achievements or free packages, stops everything with one button and shows a countdown to the next game that finishes. Holding the app icon offers status, playtime, free packages and stop.
+- **Android, in the app:** start and stop a game right from the list, share its store page, filter its achievements and see when you unlocked them. New settings: how often the numbers refresh, a question before stopping, vibration, and a hidden preview in the app switcher (Android 13 and later).
+- **iPhone:** lists load on by themselves when you reach the end. If iOS blocks the camera or the notifications, the app now says so and leads to the right setting instead of showing a black picture or nothing.
+- **In step:** these settings now travel between Android and iPhone, including which hours the ranking counts. Colours and design stay separate on every device. What only one system allows stays there, for example updating itself on Android.
+
 ## Android app: try it without a PC (5.2.8)
 
 - **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.
