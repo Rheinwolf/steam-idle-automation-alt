@@ -1,4 +1,4 @@
-"""Understands what somebody said to the phone (v5.4.2): "start Buckshot Roulette", "stop everything".
+"""Understands what somebody said to the phone (v5.4.8): "start Buckshot Roulette", "stop everything".
 
 The phone only listens, shows and asks; the sentence is understood here, where the whole library is. Nothing is carried
 out: the answer says what was meant, how sure that is and which games come into question. Then the phone uses the actions

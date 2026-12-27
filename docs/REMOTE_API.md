@@ -59,7 +59,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET · POST | `/api/v1/phones` (4.9.5) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
 | GET · POST | `/api/v1/settings` (5.3.6) | ✔ | read, search and change the settings of the program (see below) |
 | GET · POST | `/api/v1/chat/…` (4.9.6) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
-| GET | `/api/v1/voice?q=…` (5.4.2) | ✔ | what a spoken command means, without running it (see below) |
+| GET | `/api/v1/voice?q=…` (5.4.8) | ✔ | what a spoken command means, without running it (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code, or `"signed_out": true`), `403` (this phone's rights are not enough), `404`, `413`, `429`, `500`.
@@ -384,7 +384,7 @@ Capability `net`. `GET ?limit=100&since=<seconds since 1970>` (both optional) an
 
 `POST {"do": "addresses", "addresses": [{"ip": "192.168.178.31", "kind": "wifi"}], "public": "203.0.113.20", "country": "DE"}` tells the PC the addresses of this phone, for the overview on the PC. Only a phone with a key of its own can do that. The PC keeps only the last ones, in its cache database; empty values make it forget them, and so does removing the phone. Send them when they change, else at most every 15 minutes.
 
-### `GET /api/v1/voice?q=…&lang=de` (5.4.2)
+### `GET /api/v1/voice?q=…&lang=de` (5.4.8)
 
 What a spoken or typed sentence means. It never runs anything: the phone shows the answer and sends the matching action once the user agrees. Capability `voice`.
 
@@ -415,8 +415,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `free_start` / `free_stop` | – | needs the Steam login set up on the PC |
 | `library_reload` | – | |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
-| `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (5.4.2) it only does that and leaves a game alone that is already there |
-| `stop_all` (5.4.2) | – | stops playtime, achievements, free packages and every single game |
+| `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (5.4.8) it only does that and leaves a game alone that is already there |
+| `stop_all` (5.4.8) | – | stops playtime, achievements, free packages and every single game |
 | `tripwire_fix` (5.2.4) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
 | `tripwire_check` (5.2.4) | – | asks Steam right now |
 | `tripwire_auto` (5.2.4) | `"value": true` | the PC repairs by itself, or no longer |
@@ -578,7 +578,7 @@ letter is sealed like a message. Two more kinds of content, both with the time `
   `news_others`, `news_tests`, `net_ask`. PC and Android: `update_told`, `update_back`. Phones: `note_game`, `note_done`, `note_stop`,
   `note_standby`, `note_free`, `note_start`, `note_news`, `road_way`, `log_lines`, `log_source`, `log_every`, `log_replay`, `log_speed`,
   `ping_count`, `ping_jokes`, `ping_both`, `ping_dir`, `ping_period`, `net_share`, `app_maker`, `voice_button`, `voice_ask`, `voice_lang`
-  (lower case: `pt-br`), `voice_auto`, `voice_local` (5.4.2). Android: `line_*`, the other `update_*`.
+  (lower case: `pt-br`), `voice_auto`, `voice_local` (5.4.8). Android: `line_*`, the other `update_*`.
   iPhone: `island_*`, `app_refresh`, `app_confirm`, `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
   one PC, folders, and anything secret.
 - **Asked once more** (5.3.5): a device that agreed when there was only the messenger treats names with an underscore like settings it keeps

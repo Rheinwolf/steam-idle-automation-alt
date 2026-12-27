@@ -108,7 +108,7 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Tout arrive vraiment :** avec « Tout », le journal pouvait s'arrêter après quelques milliers de lignes, car une seule réponse perdue mettait fin au chargement. En données mobiles, par un VPN ou votre boîte aux lettres Cloudflare, cela arrive facilement. L'application redemande maintenant d'elle-même et continue exactement à la même ligne, sans trou ni doublon.
 - **Il s'adapte à la connexion :** les morceaux grandissent quand elle est rapide et rétrécissent quand elle est mauvaise. Si la connexion reste absente plus longtemps, tout ce qui est chargé reste, et la suite arrive d'elle-même dès son retour, ou avec « Continuer le chargement ». Seule l'application du téléphone doit être à jour.
 
-## Dites à votre PC quoi faire : commandes vocales dans l'app mobile (5.4.2)
+## Dites à votre PC quoi faire : commandes vocales dans l'app mobile (5.4.8)
 
 - **Dire ou taper :** un bouton micro dans l'aperçu ouvre la page. « Lance Portal 2 », « Arrête tout » et « 12 jeux en même temps » fonctionnent, et le PC trouve le jeu même si le nom n'a été compris qu'à moitié.
 - **Montrer d'abord, exécuter ensuite :** vous voyez ce qui a été entendu et ce que le PC ferait, et seul votre appui l'exécute. Au choix, la commande part après 3 secondes ou ne demande qu'en cas de doute. Débloquer des succès exige toujours un appui à part.

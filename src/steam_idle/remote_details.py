@@ -39,7 +39,7 @@ class Snapshot:
     done: set = field(default_factory=set)
     keeper: Any = None                              # rank_hunter.Keeper
     playing: frozenset[int] = frozenset()           # AppIDs that collect playtime right now
-    busy: frozenset[int] = frozenset()              # AppIDs with a job, also while everything is paused (v5.4.2)
+    busy: frozenset[int] = frozenset()              # AppIDs with a job, also while everything is paused (v5.4.8)
     rows: dict[str, dict] = field(default_factory=dict)     # mode -> the row of the asked game
     runs: dict[str, dict] = field(default_factory=dict)     # mode -> its running job
     blocks: dict[str, dict] = field(default_factory=dict)   # tripwire, steam_events

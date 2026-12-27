@@ -402,7 +402,7 @@ final class CoreTests: XCTestCase {
         try await api.action("set_playtime_slots", ["value": 4])
     }
 
-    // MARK: - voice commands (v5.4.2)
+    // MARK: - voice commands (v5.4.8)
 
     private func heard(_ kind: String, sure: Bool = true, _ more: JSON = [:]) -> Heard { Heard(["heard": "x", "kind": kind, "sure": sure].merging(more) { $1 }) }
 
@@ -458,7 +458,7 @@ final class CoreTests: XCTestCase {
         var q = AppPrefs()
         for (name, text) in p.shared { XCTAssertTrue(q.take(name, text), name) }
         XCTAssertEqual(q, p)
-        // who shared everything before v5.4.2 also shares this topic, who chose does not
+        // who shared everything before v5.4.8 also shares this topic, who chose does not
         func old(_ topics: Set<String>) throws -> Set<String> {
             var before = AppPrefs(); before.chatSyncMore = topics
             var j = try JSONSerialization.jsonObject(with: JSONEncoder().encode(before)) as? JSON ?? [:]

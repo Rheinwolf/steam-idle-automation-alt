@@ -82,7 +82,7 @@ class FakeBridge:
         return [self._row(i, a, n) for i, (a, n) in enumerate(GAMES)]
 
     def remote_voice(self, heard: str, lang: str) -> dict:
-        """v5.4.2: the real understanding, with the made-up library."""
+        """v5.4.8: the real understanding, with the made-up library."""
         rows = self.rows()
         games = [Game(r["appid"], r["name"], playtime_minutes=int(r["hours"] * 60)) for r in rows]
         return voice.answer(remote_details.snapshot(self.settings, "en", games, {r["appid"] for r in rows if r["state"] == "done"},

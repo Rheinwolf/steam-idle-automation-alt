@@ -127,7 +127,7 @@ struct AppPrefs: Codable, Equatable {
     /// The topics there were when this was saved: who shares everything also shares one that came with an update.
     var chatSyncKnown = Set(AppPrefs.topics)
 
-    // ---- voice commands (v5.4.2), see Voice.swift ----
+    // ---- voice commands (v5.4.8), see Voice.swift ----
     var voiceButton = true
     /// `always` · `soon` · `unsure`
     var voiceAsk = "always"

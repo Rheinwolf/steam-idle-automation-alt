@@ -877,7 +877,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 found = bridge.remote_game(appid) if endpoint == "game" else bridge.remote_achievements(appid)
                 self._json(200 if found is not None else 404, found or {"error": "unknown game"})
             elif method == "GET" and endpoint == "voice" and hasattr(bridge, "remote_voice"):
-                self._json(200, bridge.remote_voice(q("q")[:1000], q("lang")[:20]))     # v5.4.2: only understands, starts nothing
+                self._json(200, bridge.remote_voice(q("q")[:1000], q("lang")[:20]))     # v5.4.8: only understands, starts nothing
             elif endpoint == "steam_login" and not server.may_login(who):
                 self._denied(who, "ph_no_login", "this phone may not sign in to Steam")
             elif method == "GET" and endpoint == "steam_login" and hasattr(bridge, "remote_steam_login"):

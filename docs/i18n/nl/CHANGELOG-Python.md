@@ -4,7 +4,7 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [5.4.2] – 2026-12-27
+## [5.4.8] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 

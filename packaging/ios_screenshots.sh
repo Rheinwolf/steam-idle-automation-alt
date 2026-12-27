@@ -44,7 +44,7 @@ for lang in $langs; do
       outage) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18766/?t=TESTTEST" ;;
       main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v4.6.7: no arrow to the overview
       options*) export SIMCTL_CHILD_SIA_PAIR="https://127.0.0.1:18763/?t=TESTTEST&fp=$tls" SIMCTL_CHILD_SIA_TAB="$page" ;; # v5.3.6
-      voice*) # v5.4.2: what was said, without a microphone
+      voice*) # v5.4.8: what was said, without a microphone
         case "$page" in voice/game) say="Hollow Knight starten" ;; voice/unlock) say="Erfolge starten" ;; *) say="" ;; esac
         export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://voice" SIMCTL_CHILD_SIA_SAY="$say" ;;
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;

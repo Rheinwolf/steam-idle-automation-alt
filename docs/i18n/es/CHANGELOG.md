@@ -8,7 +8,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
-## [5.4.2] – 2026-12-27
+## [5.4.8] – 2026-12-27
 
 ### Nuevo – Dile a tu PC qué hacer: comandos de voz en la app del móvil
 - **Decirlo o escribirlo:** un botón de micrófono en el resumen abre la página. «Inicia Portal 2», «Detén todo» y «12 juegos a la vez» funcionan, y el PC encuentra el juego aunque el nombre se haya entendido a medias.

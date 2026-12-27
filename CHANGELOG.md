@@ -8,7 +8,7 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
-## [5.4.2] – 2026-12-27
+## [5.4.8] – 2026-12-27
 
 ### Added – Tell your PC what to do: voice commands in the phone app
 - **Say it or type it:** a microphone button on the overview opens the page. “Start Portal 2”, “Stop everything” and “12 games at once” work, and the PC finds the game even if the name was only half understood.

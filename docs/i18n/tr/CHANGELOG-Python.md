@@ -4,7 +4,7 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [5.4.2] – 2026-12-27
+## [5.4.8] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 

@@ -108,7 +108,7 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Naprawdę dociera wszystko:** przy „Wszystko” dziennik mógł stanąć po kilku tysiącach wierszy, bo jedna zgubiona odpowiedź kończyła całe wczytywanie. Przez internet mobilny, VPN lub twoją skrzynkę Cloudflare zdarza się to łatwo. Teraz aplikacja sama pyta ponownie i kontynuuje dokładnie od tego samego wiersza, bez luk i powtórzeń.
 - **Dopasowuje się do łącza:** porcje rosną przy szybkim połączeniu i maleją przy słabym. Gdy połączenia nie ma dłużej, wszystko, co już wczytano, zostaje, a wczytywanie samo rusza dalej, gdy tylko wróci, albo po dotknięciu „Wczytuj dalej”. Nowa musi być tylko aplikacja na telefonie.
 
-## Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon (5.4.2)
+## Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon (5.4.8)
 
 - **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
 - **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.

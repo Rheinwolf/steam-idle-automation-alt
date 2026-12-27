@@ -8,7 +8,7 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
-## [5.4.2] – 2026-12-27
+## [5.4.8] – 2026-12-27
 
 ### Novità – Di' al tuo PC cosa fare: comandi vocali nell'app del telefono
 - **Dirlo o scriverlo:** un pulsante con il microfono nella panoramica apre la pagina. «Avvia Portal 2», «Ferma tutto» e «12 giochi contemporaneamente» funzionano, e il PC trova il gioco anche se il nome è stato capito a metà.

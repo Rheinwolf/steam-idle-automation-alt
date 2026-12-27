@@ -108,7 +108,7 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Gerçekten her şey geliyor:** “Tümü” seçiliyken günlük birkaç bin satırdan sonra durabiliyordu, çünkü kaybolan tek bir yanıt bütün yüklemeyi bitiriyordu. Mobil veride, VPN üzerinden ya da Cloudflare posta kutunuzla bu kolayca olur. Artık uygulama kendiliğinden yeniden soruyor ve tam aynı satırdan, eksiksiz ve tekrarsız devam ediyor.
 - **Bağlantıya uyum sağlıyor:** parçalar hızlı bağlantıda büyür, kötü bağlantıda küçülür. Bağlantı daha uzun süre gelmezse yüklenen her şey kalır ve bağlantı döner dönmez ya da “Yüklemeye devam et” ile sürer. Bunun için yalnızca telefon uygulamasının yeni olması gerekir.
 
-## Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar (5.4.2)
+## Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar (5.4.8)
 
 - **Söyle veya yaz:** genel bakıştaki mikrofon düğmesi sayfayı açar. “Portal 2 başlat”, “Her şeyi durdur” ve “Aynı anda 12 oyun” çalışır; ad yarım anlaşılsa bile PC oyunu bulur.
 - **Önce göster, sonra uygula:** ne duyulduğunu ve PC'nin ne yapacağını görürsün, yalnızca senin dokunuşun uygular. İstersen 3 saniye sonra çalışır ya da yalnızca emin değilse sorar. Başarım açmak her zaman ayrı bir dokunuş ister.

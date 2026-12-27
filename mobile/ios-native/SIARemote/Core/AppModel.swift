@@ -593,7 +593,7 @@ final class AppModel {
         }
     }
 
-    // MARK: - voice commands (v5.4.2)
+    // MARK: - voice commands (v5.4.8)
 
     /// The PC understands sentences, and this phone may do more than look.
     var voiceOn: Bool { ping?.canVoice == true && can("game_toggle") }

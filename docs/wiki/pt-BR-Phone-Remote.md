@@ -108,7 +108,7 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Chega tudo mesmo:** com “Tudo”, o log podia parar depois de alguns milhares de linhas, porque uma única resposta perdida encerrava todo o carregamento. Com dados móveis, por uma VPN ou pela sua caixa de correio Cloudflare, isso acontece fácil. Agora o app pergunta de novo sozinho e continua exatamente na mesma linha, sem falhas nem repetições.
 - **Ele se adapta à conexão:** os pedaços crescem quando ela é rápida e encolhem quando é ruim. Se a conexão ficar fora por mais tempo, tudo o que já carregou permanece, e o log continua sozinho assim que ela volta, ou com “Continuar carregando”. Só o app de celular precisa ser novo.
 
-## Diga ao seu PC o que fazer: comandos de voz no app do celular (5.4.2)
+## Diga ao seu PC o que fazer: comandos de voz no app do celular (5.4.8)
 
 - **Falar ou digitar:** um botão de microfone na visão geral abre a página. “Inicie Portal 2”, “Pare tudo” e “12 jogos ao mesmo tempo” funcionam, e o PC encontra o jogo mesmo que o nome tenha sido entendido pela metade.
 - **Primeiro mostra, depois executa:** você vê o que foi ouvido e o que o PC faria, e só o seu toque executa. Se quiser, roda após 3 segundos ou só pergunta em caso de dúvida. Desbloquear conquistas sempre precisa de um toque próprio.

@@ -78,7 +78,7 @@ enum Remote {
         for part in [Part.playtime, .achievements, .free] where part.running(s) { try await turn(part, on: false) }
     }
 
-    /// What the PC makes of a sentence (v5.4.2); an older PC does not know the question.
+    /// What the PC makes of a sentence (v5.4.8); an older PC does not know the question.
     static func voice(_ text: String) async throws -> Heard {
         do { return try await api(pc()).voice(String(text.prefix(200)), Voice.language(Store.shared.loadPrefs())) } catch { throw plain(error) }
     }

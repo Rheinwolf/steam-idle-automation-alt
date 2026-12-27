@@ -239,7 +239,7 @@ final class API: @unchecked Sendable {
         _ = try await call("POST", "phones", body: more.merging(["do": what, "id": id]) { $1 })
     }
 
-    /// What the PC makes of a spoken sentence (v5.4.2). It only answers, nothing happens yet.
+    /// What the PC makes of a spoken sentence (v5.4.8). It only answers, nothing happens yet.
     func voice(_ text: String, _ lang: String) async throws -> Heard {
         Heard(try await call("GET", "voice?q=\(text.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")&lang=\(lang)"))
     }

@@ -108,7 +108,7 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Llega todo de verdad:** con «Todo», el registro podía pararse tras unos miles de líneas, porque una sola respuesta perdida terminaba toda la carga. Con datos móviles, a través de una VPN o de tu buzón de Cloudflare, eso pasa con facilidad. Ahora la app vuelve a preguntar sola y sigue exactamente en la misma línea, sin huecos ni repeticiones.
 - **Se adapta a la conexión:** los trozos crecen si es rápida y se encogen si es mala. Si la conexión falta más tiempo, todo lo cargado se queda, y la carga sigue sola en cuanto vuelve, o con «Seguir cargando». Solo la app del móvil tiene que ser nueva.
 
-## Dile a tu PC qué hacer: comandos de voz en la app del móvil (5.4.2)
+## Dile a tu PC qué hacer: comandos de voz en la app del móvil (5.4.8)
 
 - **Decirlo o escribirlo:** un botón de micrófono en el resumen abre la página. «Inicia Portal 2», «Detén todo» y «12 juegos a la vez» funcionan, y el PC encuentra el juego aunque el nombre se haya entendido a medias.
 - **Primero se muestra, luego se ejecuta:** ves lo que se ha oído y lo que haría el PC, y solo tu toque lo ejecuta. Si quieres, se ejecuta tras 3 segundos o solo pregunta si hay dudas. Desbloquear logros siempre necesita su propio toque.

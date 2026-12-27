@@ -4,7 +4,7 @@
 
 A version that is missing here contains no changes to this program.
 
-## [5.4.2] – 2026-12-27
+## [5.4.8] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 

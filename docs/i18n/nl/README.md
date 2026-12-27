@@ -475,7 +475,7 @@ steam-idle serve playtime
 | 5.3.6 | De instellingen van het programma op de telefoon | ✅ |
 | 5.3.7 | Telefoon-app: de demo loopt niet meer door je echte pc heen | ✅ |
 | 5.3.8 | Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc | ✅ |
-| 5.4.2 | Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app | ✅ |
+| 5.4.8 | Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app | ✅ |
 
 ## Community
 

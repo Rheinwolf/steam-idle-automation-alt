@@ -407,7 +407,7 @@ class AppModel(
     suspend fun game(appid: Int) = ask { it.game(appid) }
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 
-    // ---- voice commands (v5.4.2) ----
+    // ---- voice commands (v5.4.8) ----
     /** The PC understands sentences, and this phone may do more than look. */
     val voiceOn get() = has("voice") && can("game_toggle")
     var heard by mutableStateOf<Heard?>(null); private set

@@ -58,7 +58,7 @@ struct SetSlots: AppIntent {
     }
 }
 
-/// A sentence for the PC (v5.4.2): Siri asks for it, says what the PC understood and waits for a yes, like the page in the app.
+/// A sentence for the PC (v5.4.8): Siri asks for it, says what the PC understood and waits for a yes, like the page in the app.
 struct SayCommand: AppIntent {
     static let title = LocalizedStringResource("in_voice", defaultValue: "Voice command")
     static let description = IntentDescription(LocalizedStringResource("in_voice_text", defaultValue: "Say or type what the PC should do, for example “Start Portal 2”. It asks before it runs."))

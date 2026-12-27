@@ -1698,7 +1698,7 @@ class Engine(BoomMixin, RankMixin):
             return self.ladder_action()
         if action == "game_toggle":
             return self._toggle(body)
-        if action == "stop_all":                # v5.4.2; the window has more to stop
+        if action == "stop_all":                # v5.4.8; the window has more to stop
             for mode in (PLAYTIME, ACHIEVEMENTS):
                 self._stop_mode(mode)
             return {"ok": True, "message": t("stopall_btn")}
@@ -1716,7 +1716,7 @@ class Engine(BoomMixin, RankMixin):
             return {"ok": False, "error": "unknown game"}
         runner = self.runners.get(PLAYTIME)
         job = next((j for j in list(runner.jobs) if j.game.appid == appid), None) if runner else None
-        want = body.get("want")             # v5.4.2: "start" or "stop"; without it the game changes over
+        want = body.get("want")             # v5.4.8: "start" or "stop"; without it the game changes over
         if want in ("start", "stop") and (job is not None) == (want == "start"):
             return {"ok": True, "message": "", "already": True}
         if job is not None:

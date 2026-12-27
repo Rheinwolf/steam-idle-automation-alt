@@ -59,7 +59,7 @@ data class Prefs(
     val updateBack: String = "stay",
     /** what the PC calls this phone (v5.2.5): the `model` ([nameMaker]: with its maker), the name of the `system` or an `own` one */
     val nameFrom: String = "model", val nameOwn: String = "", val nameMaker: Boolean = false,
-    /** voice commands (v5.4.2): see [Voice.asks]; [voiceLang] is `app` or one of [Voice.languages]; [voiceLocal] keeps the voice on the phone if it can */
+    /** voice commands (v5.4.8): see [Voice.asks]; [voiceLang] is `app` or one of [Voice.languages]; [voiceLocal] keeps the voice on the phone if it can */
     val voiceButton: Boolean = true, val voiceAsk: String = "always", val voiceLang: String = "app", val voiceAuto: Boolean = true, val voiceLocal: Boolean = false,
 ) {
     fun json(): JSONObject = JSONObject()
@@ -174,7 +174,7 @@ data class Prefs(
         }
         /** What stands before the underscore, in the order of the settings. */
         val topics = linkedSetOf("note", "line", "road", "log", "ping", "net", "news", "update", "app", "voice")
-        /** Who shares everything also shares a topic that came with an update; before v5.4.2 nobody noted which ones there were. */
+        /** Who shares everything also shares a topic that came with an update; before v5.4.8 nobody noted which ones there were. */
         private fun more(j: JSONObject): Set<String> {
             val chosen = topics.intersect(j.strings("chatSyncMore").toSet())
             val known = if (j.has("chatSyncKnown")) j.strings("chatSyncKnown").toSet() else topics - "voice"
