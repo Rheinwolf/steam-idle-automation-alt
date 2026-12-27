@@ -1,5 +1,6 @@
 import CoreImage
 import CryptoKit
+import UIKit
 import XCTest
 @testable import SIARemote
 
@@ -387,14 +388,28 @@ final class CoreTests: XCTestCase {
         let details = try await api.details()
         XCTAssertEqual(details.stats?.buckets.reduce(0) { $0 + $1.count }, details.stats?.games)
         XCTAssertEqual(details.rank?.steps.count, 3)
+        let cost = try XCTUnwrap(details.cost)          // v5.4.6
+        XCTAssertEqual(cost.periods.map(\.id), PowerCost.keys); XCTAssertEqual(cost.first?.id, "month"); XCTAssertNil(cost.extraWatts); XCTAssertTrue(cost.typical)
+        XCTAssertNil(Details(["cost": NSNull()]).cost); XCTAssertNil(Details([:]).cost)
+        XCTAssertEqual(PowerCost(["main": "week", "periods": ["all": ["cost": 2.5] as JSON] as JSON]).first?.cost, 2.5)
         let first = try XCTUnwrap(status.active.first)
         let game = try await api.game(first.appid)
-        XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price)
+        XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price); XCTAssertEqual(game.rivals.map(\.cases.count), [3, 3])
         let ach = try await api.achievements(first.appid)
         XCTAssertEqual(ach.items.filter { $0.unlocked == true }.count, first.achUnlocked)
         let events = try await api.events(since: 0)
         XCTAssertTrue(events.events.isEmpty)
         _ = try await api.logPage()
+    }
+
+    func testPlayersToCatchUpWith() {
+        let cases: [JSON] = [["case": "still", "kind": "reached", "days": 669.5], ["case": "nonstop", "kind": "keeps", "days": NSNull()],
+                             ["case": "backwards", "kind": "passed"], ["case": "same", "kind": "someday"]]      // the last two: a newer PC
+        let g = GameDetails(["chase": ["pace": 24.0, "players": [["name": "Place 1", "hours": 17268.0, "cases": cases] as JSON]] as JSON])
+        XCTAssertEqual(g.pace, 24)
+        XCTAssertEqual(g.rivals, [.init(name: "Place 1", hours: 17268, cases: [.init(id: "still", kind: "reached", days: 669.5), .init(id: "nonstop", kind: "keeps")])])
+        XCTAssertTrue(GameDetails(["chase": NSNull()]).rivals.isEmpty)
+        XCTAssertTrue(GameDetails([:]).rivals.isEmpty)       // an older PC
     }
 
     /// v5.4.2: every open trading card in one sweep.
@@ -429,6 +444,75 @@ final class CoreTests: XCTestCase {
         s = try await api.status()
         XCTAssertEqual(s.active.count, 2)
         try await api.action("set_playtime_slots", ["value": 4])
+    }
+
+    // MARK: - voice commands (v5.4.8)
+
+    private func heard(_ kind: String, sure: Bool = true, _ more: JSON = [:]) -> Heard { Heard(["heard": "x", "kind": kind, "sure": sure].merging(more) { $1 }) }
+
+    func testTheDemoKnowsItsExamplesInEveryLanguage() async throws {
+        defer { L10n.setUp(preferred: ["en"]) }
+        let api = API(pc: Demo.pc())
+        for (lang, _) in Voice.languages {
+            L10n.setUp(preferred: [lang])
+            XCTAssertEqual(L10n.language, lang)
+            let hints = try await api.voiceHints()
+            XCTAssertEqual(hints.count, 12)
+            var kinds: [String] = []
+            for text in Voice.examples(hints) {
+                let got = try await api.voice(text, lang)
+                XCTAssertTrue(got.sure, "\(lang) \(text)")
+                XCTAssertEqual(got.text, text)
+                kinds.append(got.kind)
+            }
+            XCTAssertEqual(kinds, ["game_start", "game_stop", "stop_all", "start", "slots", "open", "status"], lang)
+        }
+        XCTAssertEqual(Set(Voice.languages.map(\.app)), Set(L10n.languages))
+    }
+
+    func testVoiceOrders() async throws {
+        L10n.setUp(preferred: ["de"]); defer { L10n.setUp(preferred: ["en"]) }
+        let s = try await API(pc: Demo.pc()).status()
+        let games: JSON = ["games": [["appid": 7, "name": "Hades", "state": ""], ["appid": 8, "name": "Hades II", "state": "running"], ["appid": 9, "name": "Hade", "state": "excluded"]]]
+        let start = heard("game_start", games), order = try XCTUnwrap(start.order(s))
+        XCTAssertEqual(order.title, "Hades starten"); XCTAssertEqual(order.action, "game_toggle"); XCTAssertEqual(order.note, "")
+        XCTAssertEqual(J.i(order.extra["appid"]), 7); XCTAssertEqual(J.s(order.extra["want"]), "start")
+        XCTAssertEqual(start.others.map(\.note), [t("vo_running"), t("vo_excluded")])
+        XCTAssertEqual(heard("game_stop", games).order(s)?.note, t("vo_idle"))
+        XCTAssertEqual(heard("slots", ["value": 12]).order(s)?.title, "Spiele gleichzeitig: 12")
+        XCTAssertEqual(heard("open", games).order(s)?.action, "")
+        for kind in ["status", "unknown", "something_new", ""] { XCTAssertNil(heard(kind).order(s)) }
+        // only a tap runs what the PC doubts and what cannot be undone
+        let stop = heard("stop_all"), doubt = heard("stop_all", sure: false), unlock = heard("start", ["part": "achievements"])
+        func wait(_ ask: String, _ h: Heard) throws -> Int? { var p = AppPrefs(); p.voiceAsk = ask; return Voice.wait(p, h, try XCTUnwrap(h.order(s))) }
+        XCTAssertEqual(try Voice.asks.map { try wait($0, stop) }, [nil, 3, 0])
+        for ask in Voice.asks { XCTAssertNil(try wait(ask, doubt)); XCTAssertNil(try wait(ask, unlock)) }
+        XCTAssertTrue(J.b(unlock.order(s)?.extra["confirm"]))
+        XCTAssertEqual(AppPrefs().voiceAsk, "always")
+    }
+
+    func testVoiceLanguagesAndSettings() throws {
+        L10n.setUp(preferred: ["de"]); defer { L10n.setUp(preferred: ["en"]) }
+        var p = AppPrefs()
+        XCTAssertEqual(Voice.spoken(p, phone: "de-AT"), "de-AT"); XCTAssertEqual(Voice.spoken(p, phone: "en-US"), "de-DE")
+        p.voiceLang = "zh-TW"; p.voiceAsk = "soon"; p.voiceButton = false; p.voiceAuto = false; p.voiceLocal = true
+        XCTAssertEqual(Voice.spoken(p, phone: "zh-Hans-CN"), "zh-TW")
+        XCTAssertEqual(p.shared["voice_lang"], "zh-tw")
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)), p)
+        var q = AppPrefs()
+        for (name, text) in p.shared { XCTAssertTrue(q.take(name, text), name) }
+        XCTAssertEqual(q, p)
+        // who shared everything before v5.4.8 also shares this topic, who chose does not
+        func old(_ topics: Set<String>) throws -> Set<String> {
+            var before = AppPrefs(); before.chatSyncMore = topics
+            var j = try JSONSerialization.jsonObject(with: JSONEncoder().encode(before)) as? JSON ?? [:]
+            j["chatSyncKnown"] = nil
+            return try JSONDecoder().decode(AppPrefs.self, from: JSONSerialization.data(withJSONObject: j)).chatSyncMore
+        }
+        let all = Set(AppPrefs.topics)
+        XCTAssertEqual(try old(all.subtracting(["voice"])), all)
+        XCTAssertFalse(try old(all.subtracting(["voice", "log"])).contains("voice"))
+        XCTAssertEqual(Route(url: URL(string: "steamidle://voice")!), .voice)
     }
 
     func testOnlyTheDemoAddressIsTheDemo() {
@@ -1002,6 +1086,37 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Details(["review": 2026]).review, 2026); XCTAssertEqual(Details(["review": NSNull()]).review, 0)
         let demo = try await API(pc: Demo.pc()).review(0)
         XCTAssertFalse(demo.days.isEmpty); XCTAssertEqual(demo.top.count, 10); XCTAssertEqual(demo.replay?.state, "ready")
+    }
+
+    // v5.4.4: the party at a goal
+    @MainActor func testPartyAtAGoal() async throws {
+        XCTAssertNil(Details([:]).party); XCTAssertNil(Details(["party": NSNull()]).party); XCTAssertNil(Details(["party": ["reached": [JSON]()] as JSON]).party)
+        let now = Int(Date().timeIntervalSince1970)
+        let rows: [JSON] = [["hours": 20000, "name": "", "at": now - 60, "games": 902, "view": "all"], ["hours": 15000, "at": now - 86_400 * 20], ["hours": 25000, "name": "Bob", "at": 0]]
+        let j: JSON = ["party": ["reached": rows, "animate": false, "picture": ["form": "story", "name": "Me", "games": false] as JSON] as JSON]
+        let details = Details(j), p = try XCTUnwrap(details.party), last = try XCTUnwrap(p.newest)
+        XCTAssertEqual(last.hours, 20000); XCTAssertEqual(p.form, .story); XCTAssertFalse(p.animate); XCTAssertTrue(p.humor && p.date && p.days); XCTAssertFalse(p.games)
+        XCTAssertEqual(last.days, t("pty_days", 833.3.formatted(.number.precision(.fractionLength(1)))))
+        XCTAssertEqual(Reached(["hours": 24]).days, t("pty_day"))
+        let words = p.words(last)
+        XCTAssertEqual(words.who, "Me"); XCTAssertFalse(words.facts.contains("902")); XCTAssertTrue(words.spoken.contains(last.number))
+        XCTAssertEqual(p.reached[2].line, t("pty_line_old", p.reached[2].title))
+        XCTAssertNil(p.fresh(seen: 0, now: Date().addingTimeInterval(15 * 86_400)))
+        // on the first page until the picture was looked at
+        let model = AppModel()
+        model.openId = "a"; model.details = details
+        XCTAssertEqual(model.freshGoal, last)
+        model.sawParty()
+        XCTAssertNil(model.freshGoal)
+        let kept = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(model.prefs))
+        XCTAssertEqual(kept.partySeen, ["a": now - 60])
+        for form in Party.Form.allCases {
+            let image = try XCTUnwrap(UIImage(data: PartyFile(words: words, size: form.size, dark: true, name: "x").png()))
+            XCTAssertEqual(image.size, form.size)
+        }
+        XCTAssertEqual(Route(url: Route.party.url), .party)
+        let demo = try await API(pc: Demo.pc()).details()
+        XCTAssertNotNil(demo.party)
     }
 
     // v4.8.9: the report about an outage lies over the app exactly once

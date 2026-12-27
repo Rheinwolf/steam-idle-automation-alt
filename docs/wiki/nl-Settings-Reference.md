@@ -143,6 +143,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Wat speel ik vandaag? – “Nooit echt gespeeld” tot … uur [0–100] / “Vergeten” na … dagen niet spelen [1–3650] / De laatste … voorstellen niet herhalen [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | aan / aan / aan | Wat speel ik vandaag? – Alleen echt spelen tellen: de idle-tijd van deze app aftrekken / Ook gratis games / Ook games van de Steam-familie |
 | `dice_other` / `dice_unknown` / `dice_animate` | uit / uit / aan | Wat speel ik vandaag? – Ook demo's, tools en soundtracks / Ook games waarvan gegevens ontbreken / Dobbelsteen laten rollen |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Inhaalcalculator – Mijn uren per dag (5.4.5): `nonstop` = de klok rond, `weeks` = zoals in de laatste twee weken, `own` = eigen getal [1–24] |
+| `chase_lead` | 1 | Inhaalcalculator – Zoveel uren voorsprong gelden als ingehaald |
+| `chase_still` / `chase_same` / `chase_nonstop` | aan / aan / aan | Inhaalcalculator – Deze gevallen tonen: Als hij stopt / Als hij zo doorgaat / Als hij 24/7 draait |
+| `chase_sort` | `hours` | Inhaalcalculator – Volgorde: `hours` = meeste uren eerst, `soon` = snelst ingehaald eerst |
+| `chase_refresh_hours` | 12 | Inhaalcalculator – Openbare profielen opnieuw lezen na … uur (0 = alleen met de knop) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Inhaalcalculator – Game zoeken (AppID) / Speler |
 | `dice_conds` / `dice_match` | `[]` / `all` | Wat speel ik vandaag? – Eigen voorwaarden / Een game past als die voldoet aan: `all` = alle voorwaarden, `any` = minstens één voorwaarde |
 | `dice_never` / `dice_last` | `[]` / `[]` | Wat speel ik vandaag? – Nooit voorstellen (AppIDs) / De laatste … voorstellen niet herhalen (AppIDs) |
 | `awake_on` | aan | Slaapstand pc – Pc wakker houden zolang er iets draait (5.1.7) |
@@ -155,6 +161,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `after_schedule` / `after_respect` / `after_repeat` | uit / aan / uit | Slaapstand pc – Het einde van de schema-uren telt als klaar / Wachten zolang een ander programma de pc wakker houdt (film, download) / Elke keer (anders één keer, daarna blijft hij weer aan) |
 | `after_window` / `after_from` / `after_to` | uit / 22 / 7 | Slaapstand pc – Alleen op bepaalde uren / Van (uur) / Tot (uur) |
 | `after_desktop` / `after_phone` | aan / aan | Slaapstand pc – Melding op deze pc / Melding op de telefoon |
+| `cost_on` | aan | Stroomkosten – Stroomkosten tonen (5.4.6) |
+| `cost_watts` | 60 | Stroomkosten – Verbruik van de pc tijdens het idlen (watt) [1–3000] (5.4.6) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Stroomkosten – Prijs per kWh [0–10000] / Valuta (5.4.6) |
+| `cost_anyway` | `never` | Stroomkosten – Zou de pc toch al aan staan?: `never` = Nee, hij draait alleen voor het idlen, `hours` = Ja, op bepaalde uren, `always` = Ja, altijd (5.4.6) |
+| `cost_from` / `cost_to` | 8 / 23 | Stroomkosten – Toch al aan vanaf (uur) / Toch al aan tot (uur) (5.4.6) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Stroomkosten – Op deze dagen: `0` = Ma, `1` = Di, `2` = Wo, `3` = Do, `4` = Vr, `5` = Za, `6` = Zo (5.4.6) |
+| `cost_extra_watts` | 5 | Stroomkosten – Extra verbruik door idlen als de pc toch al aan staat (watt) [0–1000] (5.4.6) |
+| `cost_parts` | `playtime, achievements` | Stroomkosten – Wat meetelt: `playtime` = Speeltijd, `achievements` = Prestaties (5.4.6) |
+| `cost_main` | `month` | Stroomkosten – Groot getal: `today` = Vandaag, `week` = Laatste 7 dagen, `month` = Deze maand, `year` = Dit jaar, `all` = Alles wat is vastgelegd (5.4.6) |
+| `cost_night` | uit | Stroomkosten – Tweede prijs op bepaalde uren (nachttarief) (5.4.6) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Stroomkosten – Tweede prijs per kWh [0–10000] / Tweede prijs vanaf (uur) / Tweede prijs tot (uur) (5.4.6) |
 | `net_watch` | aan | Internetstoring – Merken wanneer het internet weg is (aanbevolen) (4.8.9) |
 | `net_check_minutes` | 1 | Internetstoring – Elke … minuten controleren of er internet is (1–60, aanbevolen 1) (4.8.9) |
 | `net_compare` | aan | Internetstoring – Daarna met Steam vergelijken (aanbevolen) (4.8.9) |
@@ -310,6 +327,25 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_place_rows` | 5 | Zoveel volgende plaatsen tonen (5.3.0) |
 | `rank_place_step` | 0 | Stappen tussen de plaatsen. 1 = elke plaats. 0 = automatisch: ronde getallen die bij je plaats passen. (5.3.0) |
 | `rank_place_since` | `day` | Mijn plaats vergelijken met: `day` = de dag ervoor, `week` = een week geleden, `month` = een maand geleden, `start` = de allereerste keer (5.3.0) |
+| `party_on` | aan | Vieren wanneer de totale speeltijd een doel bereikt (5.4.4) |
+| `party_goals` | `20000` | Doelen om te vieren. Scheid ze met ; en geef ze een naam als je wilt: 20k; Halverwege = 50000 (5.4.4) |
+| `party_source` | `own` | Vieren: `own` = alleen deze doelen / `countdown` = de doelen van het aftellen / `both` = allebei (5.4.4) |
+| `party_view` | `all` | Het totaal dat telt: `all` = Alles / `paid` = Alleen betaalde games / `known` = Telt voor Steam (5.4.4) |
+| `party_late_days` | 7 | Een feestje tot … dagen later inhalen. Voor doelen die bereikt zijn voordat de app ze kon vieren. 0 = nooit. (5.4.4) |
+| `party_show` | `note` | Op de pc: `note` = een kleine melding met een knop / `open` = meteen de afbeelding, als het venster vooraan staat / `off` = niets, alleen een regel in de statistieken (5.4.4) |
+| `party_animate` | aan | Een beetje confetti laten vallen (5.4.4) |
+| `party_wait_play` | aan | Wachten zolang ik zelf speel (5.4.4) |
+| `party_quiet` | aan | Wachten tijdens de stille uren (5.4.4) |
+| `party_quiet_from` | 22 | Stil vanaf (uur) (5.4.4) |
+| `party_quiet_to` | 8 | Stil tot (uur) (5.4.4) |
+| `party_phone` | aan | Ook de telefoon-app laten weten (5.4.4) |
+| `party_humor` | aan | Eén droge zin onder het getal (5.4.4) |
+| `party_pic_form` | `wide` | Formaat: `wide` = breed (1920 × 1080) / `square` = vierkant (1080 × 1080) / `story` = staand (1080 × 1920) (5.4.4) |
+| `party_pic_look` | `auto` | Kleuren: `auto` = zoals het venster / `dark` = donker / `light` = licht (5.4.4) |
+| `party_pic_name` | – | Naam op de afbeelding. Laat leeg voor een afbeelding zonder naam. (5.4.4) |
+| `party_pic_date` | aan | Datum op de afbeelding (5.4.4) |
+| `party_pic_days` | aan | Dagen aan één stuk op de afbeelding (5.4.4) |
+| `party_pic_games` | aan | Aantal games op de afbeelding (5.4.4) |
 
 ## Prestaties
 | Sleutel | Standaard | Betekenis |
@@ -561,6 +597,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `swap_hours` | 12 | Kaarten ruilen – Kaarten van vrienden gelden zoveel uur als actueel (5.0.3) |
 | `swap_people` | [] | Kaarten ruilen – Persoon toevoegen (5.0.3) |
 | `swap_hidden` | [] | Kaarten ruilen – Deze persoon nooit vragen (5.0.3) |
+| `fc_by` | `total` | Vergelijken met vrienden – De plaatsen tellen: `total` = alle uren / `recent` = de laatste twee weken (5.4.9) |
+| `fc_view` | `friends` | Vergelijken met vrienden – Eerst tonen: `friends` = Vrienden / `together` = Eén vriend / `games` = Spel voor spel (5.4.9) |
+| `fc_open` | aan | Vergelijken met vrienden – Bij het openen van de pagina lezen wat te oud is (5.4.9) |
+| `fc_free` | aan | Vergelijken met vrienden – Gespeelde gratis spellen meetellen (5.4.9) |
+| `fc_private` | aan | Vergelijken met vrienden – Ook vrienden zonder zichtbare uren tonen (5.4.9) |
+| `fc_played` | uit | Vergelijken met vrienden – Alleen spellen die beiden hebben gespeeld (5.4.9) |
+| `fc_min_hours` | 0 | Vergelijken met vrienden – Spellen: pas vanaf zoveel uren (0 = alle) [0–10000] (5.4.9) |
+| `fc_skip_games` | – | Vergelijken met vrienden – Deze spellen overslaan (AppID's) (5.4.9) |
+| `fc_most` | 0 | Vergelijken met vrienden – Hoogstens zoveel vrienden per keer (0 = alle) [0–2000] (5.4.9) |
+| `fc_pause` | 1 | Vergelijken met vrienden – Pauze tussen twee vragen (seconden) [0–60] (5.4.9) |
+| `fc_hours` | 24 | Vergelijken met vrienden – Uren van vrienden gelden zoveel uur als actueel [1–720] (5.4.9) |
+| `fc_hidden` | [] | Vergelijken met vrienden – Deze persoon nooit vragen (5.4.9) |
 | `boom_timer_seconds` | 120 | Zelfvernietigingsmodus – Veiligheidstimer (seconden, minstens 120) (5.0.4) |
 | `boom_what` | `idle` | Zelfvernietigingsmodus – Soort zelfvernietiging. "Echt" betekent: Steam start de game alsof je op Spelen klikte. Programma's, tools, games die nog een update nodig hebben en alles wat de beveiligingen weren, doen niet mee. Games via een andere launcher moet je misschien zelf sluiten. `idle` = De hele bibliotheek in idle / `real` = Alle geïnstalleerde games, echt / `both` = Allebei: geïnstalleerde echt, de rest in idle (5.4.0) |
 | `boom_phone` | off | Zelfvernietigingsmodus – Telefoons mogen deze modus starten. Uit (aanbevolen): geen enkele telefoon kan hem starten, ook geen beheerderstelefoon. Stoppen werkt altijd. Alleen hier op de pc te wijzigen. (5.4.0) |

@@ -8,6 +8,53 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.4.9] – 2026-12-27
+
+### Nowość – Porównaj swój czas gry ze znajomymi ze Steam
+- Twój czas gry obok czasu znajomych ze Steam: wszystkie godziny, ostatnie dwa tygodnie i każda wspólna gra. Aplikacja widzi tylko to, co Steam pokazuje wszystkim; zamknięte profile są oznaczone jako prywatne. To, co odczyta, zostaje na tym PC.
+- **Trzy widoki:** „Znajomi” układa wszystkich według godzin, z twoim miejscem oraz osobami tuż przed tobą i za tobą. „Jeden znajomy” zestawia cię z jedną osobą, gra po grze. „Gra po grze” pokazuje twoje miejsce wśród wszystkich znajomych, którzy mają tę samą grę.
+- **Ta sama reguła dla wszystkich:** twoje godziny są pobierane tak samo jak godziny znajomych, więc nikt nie ma forów. Dopóki gry działają, twoje godziny na liście rosną.
+- **Gdzie to znaleźć:** przycisk „Porównaj ze znajomymi” na stronie *Statystyki*. Aplikacja pyta o znajomych po kolei, najwyżej raz dziennie, chyba że chcesz wcześniej. Pojedyncze osoby i gry można pominąć.
+
+## [5.4.8] – 2026-12-27
+
+### Nowość – Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon
+- **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
+- **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.
+- **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 17 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
+- **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
+
+## [5.4.7] – 2026-12-27
+
+### Nowość – Android: widżet na ekran główny
+- **Twój komputer na ekranie głównym:** widżet pokazuje postęp, pozostały czas i uruchomione gry z okładkami, które wypełniają się kolorem w miarę zbliżania się do celu. Dopasowuje się do rozmiaru, od wąskiego paska po całą listę. Dotknięcie otwiera właściwą stronę lub grę, jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje. Osiągnięcia widżet może tylko zatrzymać, bo aplikacja pyta przed ich odblokowaniem.
+- **Każdy widżet ma własne ustawienia:** który komputer, czas gry, osiągnięcia, darmowe pakiety lub wszystko naraz, jasny lub ciemny, przezroczystość, rozmiar tekstu, liczba i kolejność gier i wiele więcej. Dodasz go w ustawieniach aplikacji albo przytrzymując wolne miejsce na ekranie głównym; od Androida 12 zmienisz go, przytrzymując widżet.
+- **Oszczędza baterię, także poza domem:** pyta co 30 minut (można zmienić albo tylko po dotknięciu), robi przerwę przy słabej baterii i działa też przez twoją skrzynkę Cloudflare. Dopóki włączona jest aplikacja lub „Powiadamiaj od razu”, po prostu słucha. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną. W demo pokazuje tylko wymyślony komputer.
+- **Android: „Pokazuj okładki gier” można wyłączyć:** wtedy ani aplikacja, ani widżet nie pobierają obrazów ze Steam. Polityka prywatności już obiecywała ten przełącznik, ale dotąd miała go tylko aplikacja na iPhone'a.
+
+## [5.4.6] – 2026-12-27
+
+### Nowość – Ile prądu kosztuje idlowanie
+- **Zwykła kwota zamiast przeczucia:** strona statystyk na PC i strona czasu gry na telefonie pokazują, ile idlowanie kosztuje dziś, w 7 dni, w tym miesiącu, w tym roku i łącznie. Liczą się też godziny już zapisane. Wiele gier naraz to nadal jeden PC, więc jego prąd liczony jest tylko raz.
+- **Szacunek, i tak jest to opisane:** program nie może zmierzyć poboru mocy. Zaczyna od typowych wartości (60 W, 0,373 € za kWh) i mówi o tym, dopóki nie wpiszesz własnych. Po zmianie wartości przeszłość jest przeliczana.
+- **Gdy PC i tak jest włączony:** wtedy liczy się tylko kilka dodatkowych watów idlowania, zawsze albo w wybranych godzinach i dniach. Można też podać drugą cenę dla taryfy nocnej, a walut jest 30.
+
+## [5.4.5] – 2026-12-27
+
+### Nowość – Kalkulator doganiania w rankingu czasu gry jednej gry
+- **Kiedy kogo wyprzedzisz:** wpisz godziny innych graczy, także kilku naraz. Aplikacja pokazuje, jak długo to potrwa i którego dnia będziesz z przodu: jeśli ktoś przestanie, jeśli gra jak dotąd i jeśli gra całą dobę. Twoje własne godziny już tam są.
+- **Link zamiast pisania:** wklej link do publicznego profilu Steam, a PC pobierze godziny i tempo z ostatnich dwóch tygodni prosto ze Steam. Przy wpisanych godzinach aplikacja obliczy tempo, gdy wpiszesz je ponownie dzień później.
+- **Powie też „nigdy”:** gra liczy najwyżej 24 godziny na dobę, więc kogoś, kto gra bez przerwy, nie da się dogonić. Aplikacja ostrzega też, gdy twój docelowy czas gry zatrzymałby grę wcześniej.
+- **Gdzie to jest:** kliknij grę prawym przyciskiem na liście czasu gry → „Dogoń w rankingu …” albo przycisk „Kalkulator pościgu” na stronie statystyk. Telefon pokazuje wynik na stronie gry. Aplikacja nie odczytuje rankingów poszczególnych gier na steamladder.com; otwiera je link.
+
+## [5.4.4] – 2026-12-27
+
+### Nowość – Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie
+- **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
+- **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.
+- **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.
+- **Twoje cele:** 20 000 godzin to dopiero początek. W *Ustawienia → Łowca rankingów → Świętowanie celu* wpiszesz ich dowolnie wiele, także z nazwami, albo świętujesz etapy odliczania. Konfetti, ciszę nocną, kolory i zawartość obrazu też można ustawić.
+
 ## [5.4.2] – 2026-12-27
 
 ### Nowość – Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej

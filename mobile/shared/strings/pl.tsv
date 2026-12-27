@@ -688,6 +688,54 @@ pcset_range	Od %1$s do %2$s
 pcset_save	Zapisz
 pcset_sure	Zmień
 pcset_many	Jest więcej. Dodaj słowo do wyszukiwania.
+vo_title	Polecenie głosowe
+vo_say	Powiedz, co ma zrobić komputer
+vo_examples	Na przykład
+vo_ex_start	Uruchom %1$s
+vo_ex_stop	Zatrzymaj %1$s
+vo_ex_all	Zatrzymaj wszystko
+vo_ex_part	Uruchom czas gry
+vo_ex_slots	12 gier jednocześnie
+vo_ex_open	Pokaż %1$s
+vo_ex_status	Ile jeszcze?
+vo_speak	Mów
+vo_again	Powiedz jeszcze raz
+vo_type	Albo wpisz
+vo_heard	Usłyszano
+vo_listening	Słucham …
+vo_slots	Gry jednocześnie: %1$s
+vo_open	Pokaż %1$s
+vo_unknown	Nie rozumiem.
+vo_else	A może chodziło o
+vo_running	Już działa.
+vo_idle	Teraz nie działa.
+vo_excluded	Ta gra jest wykluczona. Uruchomi się dopiero, gdy znów na to pozwolisz na komputerze.
+vo_go	Wykonaj
+vo_in	Start za %1$s s
+vo_none	Ten telefon nie ma rozpoznawania mowy. Możesz wpisać polecenie.
+vo_nothing	Nic nie słychać. Spróbuj jeszcze raz.
+vo_denied	Aplikacja nie może używać mikrofonu lub rozpoznawania mowy. Możesz zezwolić na oba w ustawieniach iPhone'a albo wpisać polecenie.
+vo_button	Przycisk mikrofonu w przeglądzie
+vo_ask	Zanim polecenie się wykona
+vo_ask_always	Zawsze pytaj
+vo_ask_soon	Poczekaj 3 sekundy i wykonaj
+vo_ask_unsure	Pytaj tylko w razie wątpliwości
+vo_ask_hint	Przy odblokowywaniu osiągnięć zawsze pada pytanie, bo nie da się tego cofnąć.
+vo_auto	Słuchaj od razu po otwarciu
+vo_lang	Język, w którym mówisz
+vo_lang_app	Jak aplikacja
+vo_local	Rozpoznawaj w telefonie, jeśli się da
+vo_local_hint	Wtedy twój głos zostaje w telefonie. Może rozumieć trochę mniej, a język musi być tam pobrany.
+vo_privacy	Słucha rozpoznawanie mowy twojego telefonu. Ta aplikacja nie ma dostępu do mikrofonu: dostaje tylko tekst i wysyła go do twojego komputera.
+vo_privacy_ios	Rozpoznawanie mowy Apple zamienia twój głos w tekst, na iPhonie albo w Apple. Ta aplikacja nie zachowuje nagrań i wysyła do komputera tylko tekst.
+vo_mic	Aplikacja słucha, gdy mówisz polecenie dla komputera. Nie zachowuje nagrań.
+vo_speech	Wypowiedziane polecenie staje się tekstem, żeby komputer je zrozumiał.
+in_voice	Polecenie głosowe
+in_voice_text	Powiedz lub wpisz, co ma zrobić komputer, na przykład „Uruchom Portal 2”. Przed wykonaniem pada pytanie.
+in_voice_say	Polecenie
+in_voice_ask	Co ma zrobić komputer?
+in_voice_no	Nie rozumiem „%1$s”.
+say_voice	Polecenie dla %1$s
 fleet_role_read	Tylko podgląd
 fleet_role_control	Sterowanie
 fleet_role_admin	Admin
@@ -927,6 +975,82 @@ cards_none	Brak kart do zdobycia.
 cards_paused	Wstrzymane na czas zbierania kart
 cards_login	Komputer nie jest jeszcze zalogowany do Steam w sieci. Zrobisz to w Darmowych pakietach.
 cards_col_drops	Pozostałe karty
+pty_title	%1$s osiągnięte!
+pty_joke_0	Pracował komputer. Chwała należy się tobie.
+pty_joke_1	Nikt nie zapytał rachunku za prąd, co o tym sądzi.
+pty_joke_2	Gdzieś karta graficzna właśnie prosi o dzień wolny.
+pty_line	%1$s osiągnięte %2$s
+pty_line_old	%1$s osiągnięte
+pty_show	Pokaż obraz
+pty_window	Osiągnięte cele
+pty_hint	Każdy cel jest świętowany tylko raz. Obraz zostaje na tym urządzeniu, dopóki go nie zapiszesz lub nie udostępnisz.
+pty_share	Udostępnij obraz
+pty_none	Nie osiągnięto jeszcze żadnego celu. Pierwsze świętowanie dopiero nadejdzie.
+pty_pic_total	Łączny czas gry na Steam
+pty_pic_days	%1$s bez przerwy
+pty_pic_games	Zagrane gry: %1$s
+pty_form_wide	szeroki
+pty_form_square	kwadratowy
+pty_form_story	pionowy
+pty_day	1 dzień
+pty_days	%1$s dni
+d_chase	Kalkulator pościgu
+d_chase_pace	Moje godziny dziennie
+d_chase_still	Jeśli przestanie
+d_chase_same	Jeśli gra jak dotąd
+d_chase_nonstop	Jeśli gra całą dobę
+d_chase_passed	już wyprzedzony
+d_chase_keeps	nigdy, różnica zostaje
+d_chase_grows	nigdy, różnica rośnie
+d_chase_unknown	tempo nieznane
+d_cost	Koszty prądu
+d_cost_today	Dzisiaj
+d_cost_week	Ostatnie 7 dni
+d_cost_month	Ten miesiąc
+d_cost_year	Ten rok
+d_cost_all	Wszystko zapisane
+d_cost_estimate	Oszacowano dla %1$s W i %2$s za kWh.
+d_cost_typical	To typowe wartości, nie twoje. Wpisz własne w ustawieniach.
+d_cost_since	Zapisywane od %1$s.
+d_cost_none	Nie zapisano jeszcze czasu działania.
+d_cost_around	Dniem i nocą byłoby to około %1$s w 30 dni.
+d_cost_thousand	1000 godzin gier kosztuje około %1$s.
+d_cost_extra	Gdy PC i tak byłby włączony, liczy się tylko %1$s W.
+wg_title	Widżet na ekran główny
+wg_hint	Pokazuje na ekranie głównym, co robi twój komputer, bez otwierania aplikacji. Możesz też przytrzymać tam wolne miejsce, dotknąć Widżety i poszukać SIA Remote.
+wg_add	Dodaj widżet
+wg_one	Widżet %1$d
+wg_pc	Komputer
+wg_all	Wszystko na pierwszy rzut oka
+wg_main	Główny komputer
+wg_button	Przycisk uruchamiania i zatrzymywania
+wg_button_ach	Widżet może tylko zatrzymać osiągnięcia. Uruchamia się je w aplikacji, bo ona najpierw pyta.
+wg_clear	Przezroczystość
+wg_size	Rozmiar tekstu
+wg_games	Najwyżej tyle gier
+wg_order	Kolejność gier
+wg_order_soon	Najpierw prawie ukończone
+wg_order_far	Najpierw najmniej zaawansowane
+wg_order_pc	Jak na komputerze
+wg_value	Liczba obok każdej gry
+wg_value_share	Procent
+wg_value_hours	Godziny i cel
+wg_value_left	Pozostałe godziny
+wg_fill	Okładki wypełniają się wraz z postępem
+wg_name	Nazwa komputera
+wg_time	Godzina danych
+wg_refresh	Przycisk odświeżania
+wg_now	Odśwież teraz
+wg_tap	Dotknięcie otwiera
+wg_tap_page	Odpowiednią stronę
+wg_tap_home	Stronę startową
+wg_every	Pobieranie nowych danych
+wg_every_hint	Android czasem trochę to przesuwa, aby oszczędzać baterię. Gdy włączone są natychmiastowe powiadomienia, one także odświeżają widżet.
+wg_never	Tylko po dotknięciu
+wg_spare	Pauza przy słabej baterii
+wg_off	Komputer nieosiągalny
+wg_as_of	Stan: %1$s
+wg_loading	Ładowanie …
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

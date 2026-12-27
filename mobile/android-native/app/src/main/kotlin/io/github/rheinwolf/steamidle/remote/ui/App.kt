@@ -92,6 +92,7 @@ sealed interface Page {
     data object Free : Page
     data object Library : Page
     data object Rank : Page
+    data object Party : Page
     data class Review(val first: Sheet = Sheet.Cover) : Page
     data object Tripwire : Page
     data object Events : Page
@@ -100,6 +101,7 @@ sealed interface Page {
     data object Internet : Page
     data object Fleet : Page
     data object Options : Page
+    data object Voice : Page
     data class OptionGroup(val key: String, val title: String) : Page
     data class GameInfo(val appid: Int, val name: String) : Page
     data object Chats : Page
@@ -126,7 +128,7 @@ private val tabs = listOf(
     Tab(Page.PcSettings, "tab_settings", R.drawable.ic_tune_line, R.drawable.ic_tune),
 )
 private val alone = setOf(Page.Pcs, Page.Settings, Page.Same, Page.ChangeLog, Page.Pair, Page.Scan) // no tabs of a PC below
-private val fresh = setOf(Page.Home, Page.Playtime, Page.Achievements, Page.Free, Page.Library, Page.Rank, Page.Tripwire, Page.Events, Page.Cards) // pull down for new numbers
+private val fresh = setOf(Page.Home, Page.Playtime, Page.Achievements, Page.Free, Page.Library, Page.Rank, Page.Party, Page.Tripwire, Page.Events, Page.Cards) // pull down for new numbers
 
 @Composable
 fun App(m: AppModel, start: Page = Page.Home) {
@@ -208,7 +210,8 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Achievements -> AchievementsPage(m, pad, open)
                             Page.Free -> FreePage(m, pad)
                             Page.Library -> LibraryPage(m, pad, open)
-                            Page.Rank -> RankPage(m, pad)
+                            Page.Rank -> RankPage(m, pad, open)
+                            Page.Party -> PartyPage(m, pad)
                             is Page.Review -> ReviewPage(m, pad, page.first)
                             Page.Tripwire -> TripwirePage(m, pad)
                             Page.Events -> EventsPage(m, pad)
@@ -217,6 +220,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Internet -> InternetPage(m, pad)
                             Page.Fleet -> FleetPage(m, pad)
                             Page.Options -> OptionMenuPage(m, pad, open)
+                            Page.Voice -> VoicePage(m, pad, open)
                             is Page.OptionGroup -> OptionGroupPage(m, page.key, pad)
                             Page.Chats -> ChatsPage(m, pad, open)
                             is Page.Talk -> TalkPage(m, page.id, back) { Banner(m) }
@@ -282,8 +286,8 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Home -> m.current?.name ?: "…"
                 Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
-                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Cards -> t("cards_open"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
-                Page.Options -> t("pcset_title"); is Page.OptionGroup -> page.title
+                Page.Rank -> t("d_hours"); Page.Party -> t("pty_window"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Cards -> t("cards_open"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
+                Page.Options -> t("pcset_title"); Page.Voice -> t("vo_title"); is Page.OptionGroup -> page.title
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe"); Page.Same -> t("ch_sync")
                 is Page.Review -> t("rv_button"); is Page.GameInfo -> page.name; is Page.Talk -> ""
@@ -296,6 +300,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
         if (back != null) FilledTonalIconButton(back, modifier = Modifier.padding(horizontal = 8.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
     }
     val actions: @Composable () -> Unit = {
+        if (home && m.voiceOn && m.prefs.voiceButton) IconButton({ open(Page.Voice) }, shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_mic, label = t("vo_title")) }
         if (home && m.chatOn) IconButton({ open(Page.Chats) }, shapes = IconButtonDefaults.shapes()) {
             val unread = m.chat?.state?.collectAsState()?.value?.unread ?: 0
             BadgedBox({ if (unread > 0) Badge { Text("$unread") } }) { Sym(R.drawable.ic_chat, label = t("ch_title")) }

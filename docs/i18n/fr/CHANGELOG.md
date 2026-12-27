@@ -8,6 +8,53 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.4.9] – 2026-12-27
+
+### Nouveau – Comparer votre temps de jeu avec celui de vos amis Steam
+- Votre temps de jeu à côté de celui de vos amis Steam : toutes les heures, les deux dernières semaines et chaque jeu en commun. L'application ne voit que ce que Steam montre à tout le monde ; les profils fermés sont indiqués comme privés. Ce qu'elle lit reste sur ce PC.
+- **Trois vues :** « Amis » classe tout le monde par heures, avec votre place et les personnes juste devant et derrière vous. « Un ami » vous compare à une personne, jeu par jeu. « Jeu par jeu » montre votre place parmi tous les amis qui possèdent le même jeu.
+- **La même règle pour tous :** vos propres heures sont demandées de la même façon que celles de vos amis, personne n'a d'avance. Pendant que des jeux tournent, vos heures continuent d'augmenter dans la liste.
+- **Où le trouver :** le bouton « Comparer avec les amis » de la page *Statistiques*. L'application interroge un ami après l'autre, au plus une fois par jour sauf si vous le voulez plus tôt. Des personnes et des jeux peuvent être exclus.
+
+## [5.4.8] – 2026-12-27
+
+### Nouveau – Dites à votre PC quoi faire : commandes vocales dans l'app mobile
+- **Dire ou taper :** un bouton micro dans l'aperçu ouvre la page. « Lance Portal 2 », « Arrête tout » et « 12 jeux en même temps » fonctionnent, et le PC trouve le jeu même si le nom n'a été compris qu'à moitié.
+- **Montrer d'abord, exécuter ensuite :** vous voyez ce qui a été entendu et ce que le PC ferait, et seul votre appui l'exécute. Au choix, la commande part après 3 secondes ou ne demande qu'en cas de doute. Débloquer des succès exige toujours un appui à part.
+- **Aucun nouveau service, aucun coût :** la reconnaissance vocale du téléphone écoute, votre PC comprend la phrase, en 17 langues. L'app Android n'a pas accès au micro ; l'iPhone demande une fois.
+- **iPhone : aussi avec Siri et Raccourcis :** « Commande pour GAMING-PC » demande la phrase, répète ce qui a été compris, puis l'exécute.
+
+## [5.4.7] – 2026-12-27
+
+### Nouveau – Android : un widget pour l'écran d'accueil
+- **Votre PC sur l'écran d'accueil :** le widget montre la progression, le temps restant et les jeux en cours avec leur jaquette, qui se remplit de couleur à l'approche de l'objectif. Il s'adapte à sa taille, de la bande étroite à la liste entière. Un appui ouvre la page correspondante ou le jeu, un bouton redemande les chiffres, un autre démarre ou arrête. Le widget peut seulement arrêter les succès, car l'app demande confirmation avant d'en débloquer.
+- **Chaque widget a ses propres réglages :** quel PC, temps de jeu, succès, packs gratuits ou tout en un coup d'œil, clair ou sombre, transparence, taille du texte, nombre et ordre des jeux et bien plus. Ajoutez-le dans les réglages de l'app ou en maintenant le doigt sur un endroit libre de l'écran d'accueil ; à partir d'Android 12, maintenez le widget pour le modifier.
+- **Ménage la batterie, même en déplacement :** il demande toutes les 30 minutes (réglable, ou seulement à l'appui), fait une pause quand la batterie est faible et passe aussi par votre boîte aux lettres Cloudflare. Tant que l'app ou « Prévenir aussitôt » est active, il écoute simplement. Si le PC est injoignable, les derniers chiffres restent avec leur heure. Dans la démo, il ne montre que le PC inventé.
+- **Android : « Afficher les images des jeux » peut être désactivé :** ni l'app ni le widget ne chargent alors d'images de Steam. La politique de confidentialité promettait déjà ce réglage, mais seule l'app iPhone l'avait.
+
+## [5.4.6] – 2026-12-27
+
+### Nouveau – Ce que l'idle coûte en électricité
+- **Un montant simple au lieu d'une impression :** la page des statistiques sur le PC et la page du temps de jeu sur le téléphone montrent ce que coûte l'idle aujourd'hui, en 7 jours, ce mois-ci, cette année et au total. Les heures déjà enregistrées comptent aussi. Plusieurs jeux à la fois restent un seul PC, son courant n'est donc compté qu'une fois.
+- **Une estimation, et c'est écrit :** le programme ne peut pas mesurer la consommation. Il part de valeurs typiques (60 W, 0,373 € par kWh) et le dit tant que vous n'avez pas saisi les vôtres. Si vous changez une valeur, le passé est recalculé.
+- **Si le PC est allumé de toute façon :** seuls comptent alors les quelques watts en plus de l'idle, toujours ou aux heures et jours choisis. Un second prix pour les heures creuses est possible, ainsi que 30 devises.
+
+## [5.4.5] – 2026-12-27
+
+### Nouveau – Calculateur de rattrapage pour le classement du temps de jeu d'un jeu
+- **Quand dépassez-vous qui :** saisissez les heures d'autres joueurs, plusieurs à la fois si vous voulez. L'application montre combien de temps il faut et quel jour vous passez devant : si l'autre s'arrête, s'il continue ainsi et s'il tourne 24 h/24. Vos propres heures y sont déjà.
+- **Un lien au lieu de la saisie :** collez le lien d'un profil Steam public, et le PC récupère les heures et le rythme des deux dernières semaines directement chez Steam. Pour les heures saisies, l'application calcule le rythme dès que vous les saisissez à nouveau un jour plus tard.
+- **Elle dit aussi « jamais » :** un jeu compte au plus 24 heures par jour, celui qui tourne sans arrêt ne peut donc pas être rattrapé. L'application prévient aussi quand votre temps de jeu cible arrêterait le jeu avant.
+- **Où le trouver :** clic droit sur un jeu dans la liste du temps de jeu → « Rattraper au classement … », ou le bouton « Calculateur de rattrapage » sur la page des statistiques. Le téléphone affiche le résultat sur la page du jeu. L'application ne lit pas les classements par jeu sur steamladder.com ; un lien les ouvre.
+
+## [5.4.4] – 2026-12-27
+
+### Nouveau – Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone
+- **20 000 heures, cela n'arrive qu'une fois :** quand votre temps de jeu total atteint un objectif, le PC et l'application mobile vous le disent. Chaque objectif est fêté exactement une fois, même après un redémarrage. S'il a été dépassé jusqu'à 7 jours avant cette mise à jour, la fête est rattrapée.
+- **Elle ne dérange pas :** une petite note avec le bouton « Voir l'image », rien de plus. Elle attend tant que vous jouez vous-même, et la nuit jusqu'au matin.
+- **Une image à partager :** vos heures, les jours d'affilée, la date et le nombre de jeux, en large, carré ou vertical. Sur le PC vous l'enregistrez ou la copiez, sur le téléphone vous la partagez. Jusque-là, elle reste sur votre appareil. Tous les objectifs atteints se trouvent sous *Objectifs atteints*.
+- **Vos objectifs :** 20 000 heures, ce n'est qu'un début. Sous *Paramètres → Chasseur de classement → Fête pour un objectif*, vous en saisissez autant que vous voulez, même avec un nom, ou vous fêtez les étapes du compte à rebours. Confettis, heures calmes, couleurs et contenu de l'image sont aussi réglables.
+
 ## [5.4.2] – 2026-12-27
 
 ### Nouveau – Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive
