@@ -489,6 +489,7 @@ steam-idle serve playtime
 | 5.4.0 | Self-destruct mode: installed games for real, and no phone may start it | ✅ |
 | 5.4.1 | Free and paid games idle one after the other, and you choose the first list | ✅ |
 | 5.4.2 | Every open trading card in one sweep, with a message when a card has arrived | ✅ |
+| 5.4.3 | Lists of the same size in every mode, and only whole rows | ✅ |
 
 ## For developers
 
