@@ -4,6 +4,12 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [5.4.7] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`)
+
 ## [5.3.8] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

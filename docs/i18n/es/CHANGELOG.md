@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.4.7] – 2026-12-27
+
+### Nuevo – Android: un widget para la pantalla de inicio
+- **Tu PC en la pantalla de inicio:** el widget muestra el progreso, el tiempo restante y los juegos en marcha con su carátula, que se llena de color a medida que se acerca la meta. Se adapta a su tamaño, desde una tira estrecha hasta una lista entera. Un toque abre la página correspondiente o el juego, un botón vuelve a preguntar y otro inicia o detiene. El widget solo puede detener los logros, porque la app pregunta antes de desbloquearlos.
+- **Cada widget con sus propios ajustes:** qué PC, tiempo de juego, logros, paquetes gratis o todo de un vistazo, claro u oscuro, transparencia, tamaño del texto, número y orden de los juegos y mucho más. Añádelo en los ajustes de la app o manteniendo pulsado un hueco libre de la pantalla de inicio; desde Android 12, mantén pulsado el widget para cambiarlo.
+- **Cuida la batería, también fuera de casa:** pregunta cada 30 minutos (ajustable, o solo al tocar), hace una pausa con poca batería y funciona también a través de tu buzón de Cloudflare. Mientras la app o «Avisar al instante» esté activa, simplemente escucha. Si no se llega al PC, se quedan los últimos números con su hora. En la demo solo muestra el PC inventado.
+- **Android: «Mostrar portadas de juegos» se puede desactivar:** entonces ni la app ni el widget cargan imágenes de Steam. La política de privacidad ya prometía este interruptor, pero hasta ahora solo lo tenía la app del iPhone.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nuevo – Volver a consultar Steam Ladder con un toque, en el móvil y en el PC
