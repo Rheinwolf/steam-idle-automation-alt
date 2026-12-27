@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.4.5] – 2026-12-27
+
+### Nowość – Kalkulator doganiania w rankingu czasu gry jednej gry
+- **Kiedy kogo wyprzedzisz:** wpisz godziny innych graczy, także kilku naraz. Aplikacja pokazuje, jak długo to potrwa i którego dnia będziesz z przodu: jeśli ktoś przestanie, jeśli gra jak dotąd i jeśli gra całą dobę. Twoje własne godziny już tam są.
+- **Link zamiast pisania:** wklej link do publicznego profilu Steam, a PC pobierze godziny i tempo z ostatnich dwóch tygodni prosto ze Steam. Przy wpisanych godzinach aplikacja obliczy tempo, gdy wpiszesz je ponownie dzień później.
+- **Powie też „nigdy”:** gra liczy najwyżej 24 godziny na dobę, więc kogoś, kto gra bez przerwy, nie da się dogonić. Aplikacja ostrzega też, gdy twój docelowy czas gry zatrzymałby grę wcześniej.
+- **Gdzie to jest:** kliknij grę prawym przyciskiem na liście czasu gry → „Dogoń w rankingu …” albo przycisk „Kalkulator pościgu” na stronie statystyk. Telefon pokazuje wynik na stronie gry. Aplikacja nie odczytuje rankingów poszczególnych gier na steamladder.com; otwiera je link.
+
 ## [5.4.2] – 2026-12-27
 
 ### Nowość – Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej

@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.4.1 | Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin | ✅ |
 | 5.4.2 | Kalan tüm kartlar tek seferde, kart gelince de bildirim | ✅ |
 | 5.4.3 | Her modda aynı boyutta listeler ve yalnızca tam satırlar | ✅ |
+| 5.4.5 | Bir oyunun oynama süresi sıralaması için yetişme hesaplayıcısı | ✅ |
 
 ## Topluluk
 

@@ -4,6 +4,12 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [5.4.5] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
+
 ## [5.4.3] – 2026-12-27
 
 Sem mudanças próprias. Esta versão muda apenas o app de desktop.

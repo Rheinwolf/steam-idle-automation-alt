@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 5.4.1 | Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista | ✅ |
 | 5.4.2 | Todos los cromos pendientes de una tirada, con un aviso cuando llega uno | ✅ |
 | 5.4.3 | Listas del mismo tamaño en todos los modos, y solo filas completas | ✅ |
+| 5.4.5 | Calculadora para alcanzar a otros en la clasificación de horas de un juego | ✅ |
 
 ## Comunidad
 

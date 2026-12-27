@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [5.4.5] – 2026-12-27
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
 ## [5.4.3] – 2026-12-27
 
 ### Novità – Elenchi della stessa dimensione in ogni modalità, e solo righe intere
