@@ -538,6 +538,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `swap_hours` | 12 | Scambia carte – Le carte degli amici valgono come attuali per tante ore (5.0.3) |
 | `swap_people` | [] | Scambia carte – Aggiungi persona (5.0.3) |
 | `swap_hidden` | [] | Scambia carte – Non chiedere mai a questa persona (5.0.3) |
+| `fc_by` | `total` | Confronta con gli amici – I posti contano: `total` = tutte le ore / `recent` = le ultime due settimane (5.4.3) |
+| `fc_view` | `friends` | Confronta con gli amici – Mostra per primo: `friends` = Amici / `together` = Un amico / `games` = Gioco per gioco (5.4.3) |
+| `fc_open` | sì | Confronta con gli amici – All'apertura della pagina leggi ciò che è troppo vecchio (5.4.3) |
+| `fc_free` | sì | Confronta con gli amici – Conta i giochi gratuiti giocati (5.4.3) |
+| `fc_private` | sì | Confronta con gli amici – Mostra anche gli amici senza ore visibili (5.4.3) |
+| `fc_played` | no | Confronta con gli amici – Solo giochi giocati da entrambi (5.4.3) |
+| `fc_min_hours` | 0 | Confronta con gli amici – Giochi: solo da queste ore in su (0 = tutti) [0–10000] (5.4.3) |
+| `fc_skip_games` | – | Confronta con gli amici – Salta questi giochi (AppID) (5.4.3) |
+| `fc_most` | 0 | Confronta con gli amici – Al massimo questi amici alla volta (0 = tutti) [0–2000] (5.4.3) |
+| `fc_pause` | 1 | Confronta con gli amici – Pausa tra due domande (secondi) [0–60] (5.4.3) |
+| `fc_hours` | 24 | Confronta con gli amici – Le ore degli amici valgono come attuali per queste ore [1–720] (5.4.3) |
+| `fc_hidden` | [] | Confronta con gli amici – Non chiedere mai a questa persona (5.4.3) |
 | `boom_timer_seconds` | 120 | Modalità autodistruzione – Timer di sicurezza (secondi, almeno 120) (5.0.4) |
 | `boom_kinds` | game, free, app, extra, family | Modalità autodistruzione – Cosa parte (5.0.4) |
 | `boom_excluded` | off | Modalità autodistruzione – Avvia anche i giochi esclusi (5.0.4) |

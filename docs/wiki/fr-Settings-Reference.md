@@ -538,6 +538,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `swap_hours` | 12 | Échanger des cartes – Les cartes des amis restent à jour pendant tant d'heures (5.0.3) |
 | `swap_people` | [] | Échanger des cartes – Ajouter une personne (5.0.3) |
 | `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (5.0.3) |
+| `fc_by` | `total` | Comparer avec les amis – Les places comptent: `total` = toutes les heures / `recent` = les deux dernières semaines (5.4.3) |
+| `fc_view` | `friends` | Comparer avec les amis – Afficher d'abord: `friends` = Amis / `together` = Un ami / `games` = Jeu par jeu (5.4.3) |
+| `fc_open` | activé | Comparer avec les amis – Lire ce qui est trop ancien à l'ouverture de la page (5.4.3) |
+| `fc_free` | activé | Comparer avec les amis – Compter les jeux gratuits joués (5.4.3) |
+| `fc_private` | activé | Comparer avec les amis – Afficher aussi les amis sans heures visibles (5.4.3) |
+| `fc_played` | désactivé | Comparer avec les amis – Seulement les jeux joués par les deux (5.4.3) |
+| `fc_min_hours` | 0 | Comparer avec les amis – Jeux : seulement à partir de ce nombre d'heures (0 = tous) [0–10000] (5.4.3) |
+| `fc_skip_games` | – | Comparer avec les amis – Ignorer ces jeux (AppID) (5.4.3) |
+| `fc_most` | 0 | Comparer avec les amis – Au plus ce nombre d'amis à la fois (0 = tous) [0–2000] (5.4.3) |
+| `fc_pause` | 1 | Comparer avec les amis – Pause entre deux questions (secondes) [0–60] (5.4.3) |
+| `fc_hours` | 24 | Comparer avec les amis – Les heures des amis restent valables ce nombre d'heures [1–720] (5.4.3) |
+| `fc_hidden` | [] | Comparer avec les amis – Ne jamais demander à cette personne (5.4.3) |
 | `boom_timer_seconds` | 120 | Mode autodestruction – Minuteur de sécurité (secondes, au moins 120) (5.0.4) |
 | `boom_kinds` | game, free, app, extra, family | Mode autodestruction – Ce qui démarre (5.0.4) |
 | `boom_excluded` | off | Mode autodestruction – Lancer aussi les jeux exclus (5.0.4) |

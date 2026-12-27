@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 5.3.6 | Les réglages du programme sur le téléphone | ✅ |
 | 5.3.7 | App mobile : la démo ne se mélange plus avec votre vrai PC | ✅ |
 | 5.3.8 | Interroger à nouveau Steam Ladder d'un geste, sur le téléphone et le PC | ✅ |
+| 5.4.3 | Comparer votre temps de jeu avec celui de vos amis Steam | ✅ |
 
 ## Communauté
 

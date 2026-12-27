@@ -538,6 +538,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `swap_hours` | 12 | Kart takası – Arkadaş kartları bu kadar saat güncel sayılır (5.0.3) |
 | `swap_people` | [] | Kart takası – Kişi ekle (5.0.3) |
 | `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (5.0.3) |
+| `fc_by` | `total` | Arkadaşlarla karşılaştır – Sıralama ölçüsü: `total` = tüm saatler / `recent` = son iki hafta (5.4.3) |
+| `fc_view` | `friends` | Arkadaşlarla karşılaştır – İlk gösterilecek: `friends` = Arkadaşlar / `together` = Bir arkadaş / `games` = Oyun oyun (5.4.3) |
+| `fc_open` | açık | Arkadaşlarla karşılaştır – Sayfa açılınca eskimiş olanları oku (5.4.3) |
+| `fc_free` | açık | Arkadaşlarla karşılaştır – Oynanmış ücretsiz oyunları da say (5.4.3) |
+| `fc_private` | açık | Arkadaşlarla karşılaştır – Saatleri görünmeyen arkadaşları da göster (5.4.3) |
+| `fc_played` | kapalı | Arkadaşlarla karşılaştır – Yalnızca ikisinin de oynadığı oyunlar (5.4.3) |
+| `fc_min_hours` | 0 | Arkadaşlarla karşılaştır – Oyunlar: yalnızca şu saatten itibaren (0 = hepsi) [0–10000] (5.4.3) |
+| `fc_skip_games` | – | Arkadaşlarla karşılaştır – Bu oyunları atla (AppID) (5.4.3) |
+| `fc_most` | 0 | Arkadaşlarla karşılaştır – Bir seferde en fazla bu kadar arkadaş (0 = hepsi) [0–2000] (5.4.3) |
+| `fc_pause` | 1 | Arkadaşlarla karşılaştır – İki soru arasındaki ara (saniye) [0–60] (5.4.3) |
+| `fc_hours` | 24 | Arkadaşlarla karşılaştır – Arkadaşların saatleri şu kadar saat güncel sayılır [1–720] (5.4.3) |
+| `fc_hidden` | [] | Arkadaşlarla karşılaştır – Bu kişiye hiç sorma (5.4.3) |
 | `boom_timer_seconds` | 120 | Kendini imha modu – Güvenlik sayacı (saniye, en az 120) (5.0.4) |
 | `boom_kinds` | game, free, app, extra, family | Kendini imha modu – Neler başlar (5.0.4) |
 | `boom_excluded` | off | Kendini imha modu – Hariç tutulan oyunları da başlat (5.0.4) |

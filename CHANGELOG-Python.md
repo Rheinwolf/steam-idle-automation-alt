@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.4.3] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
+
 ## [5.3.8] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).
