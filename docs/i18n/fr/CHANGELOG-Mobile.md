@@ -8,6 +8,10 @@ L'app mobile partage le numéro de version des programmes PC et est reconstruite
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
+## [5.4.3] – 2026-12-27
+
+Aucun changement propre. Cette version ne modifie que l'application de bureau.
+
 ## [5.4.2] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

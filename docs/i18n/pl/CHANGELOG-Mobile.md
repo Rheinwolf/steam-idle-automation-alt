@@ -8,6 +8,10 @@ Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana o
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
+## [5.4.3] – 2026-12-27
+
+Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
+
 ## [5.4.2] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

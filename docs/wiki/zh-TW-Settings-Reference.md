@@ -71,6 +71,11 @@
 | `rgb_skip` | [] | 參與的裝置: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：清單和整個視窗的縮放百分比、帶名稱的選單 |
+| `qt_list_same` | `true` | 所有模式的清單高度相同（建議） (5.4.3) |
+| `qt_list_where` | `modes` | 哪些清單共用高度: `modes` = 遊戲時間、成就、免費套件 / `all` = 所有含大型清單的頁面 (5.4.3) |
+| `qt_list_rows` | `0` | 最多顯示的列數（0 = 能放多少放多少）, 0–200 (5.4.3) |
+| `qt_zoom_snap` | `true` | 縮放級距對齊整列（建議） (5.4.3) |
+| `qt_zoom_rows` | `1` | 每級縮放增減的列數（建議 1）, 1–5 (5.4.3) |
 | `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | 開 | 年度回顧: 計入僅解鎖成就的執行 (Python, 4.4.1) |
 | `review_names` | 開 | 年度回顧: 顯示遊戲名稱（儲存的圖片中也顯示） (Python, 4.4.1) |

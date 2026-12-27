@@ -8,6 +8,10 @@ L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogn
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
+## [5.4.3] – 2026-12-27
+
+Nessuna modifica propria. Questa versione cambia solo l'app desktop.
+
 ## [5.4.2] – 2026-12-27
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

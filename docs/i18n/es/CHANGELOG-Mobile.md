@@ -8,6 +8,10 @@ La app móvil comparte el número de versión de los programas del PC y se compi
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
+## [5.4.3] – 2026-12-27
+
+Sin cambios propios. Esta versión solo cambia la aplicación de escritorio.
+
 ## [5.4.2] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
