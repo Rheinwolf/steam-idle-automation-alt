@@ -1,7 +1,7 @@
 """Every language of the Discord server (packaging/discord_desk.py): names of the channels, topics and rules.
 
-The channel names are lower case without spaces, as Discord wants them. No language calls its change log
-"changelog": that is the name of the English one in the shared area.
+The channel names are lower case without spaces, as Discord wants them. The change log
+is called "changelog" wherever Latin letters are read.
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ ENGLISH = Language(
 LANGUAGES = (
     ENGLISH,
     Language(
-        "docs/i18n/de/", "🇩🇪", "Deutsch", "regeln", "neuigkeiten", "plaudern", "hilfe", "fehler", "ideen",
+        "docs/i18n/de/", "🇩🇪", "Deutsch", "regeln", "changelog", "plaudern", "hilfe", "fehler", "ideen",
         "Kurz und verbindlich.", "Jede Version, von selbst und ohne Ton.", "Alles rund um Steam und die App.",
         "Ein Beitrag pro Frage. Nie API-Keys, Tokens oder Passwörter posten.",
         "Ein Beitrag pro Fehler: Version, System, was du getan hast, was passiert ist.",
@@ -65,7 +65,7 @@ LANGUAGES = (
             "", "Steam Idle Automation ist ein Hobbyprojekt und hat keine Verbindung zu Valve oder Steam. Nutzung auf "
             "eigene Gefahr.")),
     Language(
-        "docs/i18n/fr/", "🇫🇷", "Français", "règles", "nouveautés", "discussion", "aide", "bogues", "idées",
+        "docs/i18n/fr/", "🇫🇷", "Français", "règles", "changelog", "discussion", "aide", "bogues", "idées",
         "Court et obligatoire.", "Chaque version, publiée automatiquement et sans son.", "Tout sur Steam et l'appli.",
         "Une publication par question. Ne publiez jamais de clé API, de jeton ni de mot de passe.",
         "Une publication par bogue : version, système, ce que vous avez fait, ce qui s'est passé.",
@@ -79,7 +79,7 @@ LANGUAGES = (
             "chacun.",
             "", "Steam Idle Automation est un projet de loisir sans lien avec Valve ni Steam. Utilisation à vos risques.")),
     Language(
-        "docs/i18n/es/", "🇪🇸", "Español", "reglas", "novedades", "charla", "ayuda", "errores", "ideas",
+        "docs/i18n/es/", "🇪🇸", "Español", "reglas", "changelog", "charla", "ayuda", "errores", "ideas",
         "Breves y obligatorias.", "Cada versión, publicada sola y sin sonido.", "Todo sobre Steam y la aplicación.",
         "Una publicación por pregunta. Nunca publiques claves API, tokens ni contraseñas.",
         "Una publicación por error: versión, sistema, qué hiciste y qué pasó.",
@@ -93,7 +93,7 @@ LANGUAGES = (
             "", "Steam Idle Automation es un proyecto de afición sin relación con Valve ni Steam. Úsalo bajo tu propia "
             "responsabilidad.")),
     Language(
-        "docs/i18n/it/", "🇮🇹", "Italiano", "regole", "novità", "chiacchiere", "aiuto", "errori", "idee",
+        "docs/i18n/it/", "🇮🇹", "Italiano", "regole", "changelog", "chiacchiere", "aiuto", "errori", "idee",
         "Brevi e vincolanti.", "Ogni versione, pubblicata da sola e senza suono.", "Tutto su Steam e sull'app.",
         "Un post per domanda. Non pubblicare mai chiavi API, token o password.",
         "Un post per errore: versione, sistema, cosa hai fatto, cosa è successo.",
@@ -107,7 +107,7 @@ LANGUAGES = (
             "", "Steam Idle Automation è un progetto amatoriale e non ha alcun legame con Valve o Steam. Uso a proprio "
             "rischio.")),
     Language(
-        "docs/i18n/pt-BR/", "🇧🇷", "Português (BR)", "regras", "novidades", "conversa", "ajuda", "erros", "ideias",
+        "docs/i18n/pt-BR/", "🇧🇷", "Português (BR)", "regras", "changelog", "conversa", "ajuda", "erros", "ideias",
         "Curtas e obrigatórias.", "Cada versão, publicada sozinha e sem som.", "Tudo sobre a Steam e o aplicativo.",
         "Uma publicação por pergunta. Nunca publique chaves de API, tokens ou senhas.",
         "Uma publicação por erro: versão, sistema, o que você fez, o que aconteceu.",
@@ -121,7 +121,7 @@ LANGUAGES = (
             "", "Steam Idle Automation é um projeto de hobby sem ligação com a Valve ou a Steam. Use por sua conta e "
             "risco.")),
     Language(
-        "docs/i18n/nl/", "🇳🇱", "Nederlands", "regels", "nieuws", "kletsen", "hulp", "fouten", "ideeën",
+        "docs/i18n/nl/", "🇳🇱", "Nederlands", "regels", "changelog", "kletsen", "hulp", "fouten", "ideeën",
         "Kort en bindend.", "Elke versie, vanzelf geplaatst en zonder geluid.", "Alles rond Steam en de app.",
         "Eén bericht per vraag. Plaats nooit API-sleutels, tokens of wachtwoorden.",
         "Eén bericht per fout: versie, systeem, wat je deed, wat er gebeurde.",
@@ -134,7 +134,7 @@ LANGUAGES = (
             "**5. De juiste plek:** vragen in {help}, fouten in {bugs}, wensen in {ideas}, elk één bericht.",
             "", "Steam Idle Automation is een hobbyproject en heeft geen band met Valve of Steam. Gebruik op eigen risico.")),
     Language(
-        "docs/i18n/pl/", "🇵🇱", "Polski", "zasady", "nowości", "rozmowy", "pomoc", "błędy", "pomysły",
+        "docs/i18n/pl/", "🇵🇱", "Polski", "zasady", "changelog", "rozmowy", "pomoc", "błędy", "pomysły",
         "Krótkie i wiążące.", "Każda wersja, publikowana sama i bez dźwięku.", "Wszystko o Steam i aplikacji.",
         "Jeden post na pytanie. Nigdy nie publikuj kluczy API, tokenów ani haseł.",
         "Jeden post na błąd: wersja, system, co zostało zrobione i co się stało.",
@@ -147,7 +147,7 @@ LANGUAGES = (
             "**5. Właściwe miejsce:** pytania w {help}, błędy w {bugs}, życzenia w {ideas}, po jednym poście.",
             "", "Steam Idle Automation to projekt hobbystyczny, niezwiązany z Valve ani Steam. Używasz na własne ryzyko.")),
     Language(
-        "docs/i18n/ru/", "🇷🇺", "Русский", "правила", "новости", "общение", "помощь", "ошибки", "идеи",
+        "docs/i18n/ru/", "🇷🇺", "Русский", "правила", "история-изменений", "общение", "помощь", "ошибки", "идеи",
         "Коротко и обязательно.", "Каждая версия, публикуется сама и без звука.", "Всё о Steam и приложении.",
         "Одна публикация на вопрос. Никогда не публикуйте ключи API, токены и пароли.",
         "Одна публикация на ошибку: версия, система, что вы делали и что произошло.",
@@ -160,7 +160,7 @@ LANGUAGES = (
             "**5. Правильное место:** вопросы в {help}, ошибки в {bugs}, пожелания в {ideas}, по одной публикации.",
             "", "Steam Idle Automation — любительский проект, не связанный с Valve и Steam. Используйте на свой риск.")),
     Language(
-        "docs/i18n/uk/", "🇺🇦", "Українська", "правила", "новини", "спілкування", "допомога", "помилки", "ідеї",
+        "docs/i18n/uk/", "🇺🇦", "Українська", "правила", "історія-змін", "спілкування", "допомога", "помилки", "ідеї",
         "Коротко й обов'язково.", "Кожна версія, публікується сама й без звуку.", "Усе про Steam і застосунок.",
         "Один допис на запитання. Ніколи не публікуйте ключі API, токени чи паролі.",
         "Один допис на помилку: версія, система, що ви робили і що сталося.",
@@ -174,7 +174,7 @@ LANGUAGES = (
             "", "Steam Idle Automation — аматорський проєкт, не пов'язаний із Valve чи Steam. Використовуйте на власний "
             "ризик.")),
     Language(
-        "docs/i18n/tr/", "🇹🇷", "Türkçe", "kurallar", "yenilikler", "sohbet", "yardım", "hatalar", "fikirler",
+        "docs/i18n/tr/", "🇹🇷", "Türkçe", "kurallar", "changelog", "sohbet", "yardım", "hatalar", "fikirler",
         "Kısa ve bağlayıcı.", "Her sürüm, kendiliğinden ve sessizce paylaşılır.", "Steam ve uygulama hakkında her şey.",
         "Her soru için bir gönderi. API anahtarı, token veya parola asla paylaşmayın.",
         "Her hata için bir gönderi: sürüm, sistem, ne yaptınız, ne oldu.",
@@ -188,7 +188,7 @@ LANGUAGES = (
             "", "Steam Idle Automation bir hobi projesidir, Valve veya Steam ile bağlantısı yoktur. Kullanım riski size "
             "aittir.")),
     Language(
-        "docs/i18n/ja/", "🇯🇵", "日本語", "ルール", "更新情報", "雑談", "ヘルプ", "不具合", "アイデア",
+        "docs/i18n/ja/", "🇯🇵", "日本語", "ルール", "更新履歴", "雑談", "ヘルプ", "不具合", "アイデア",
         "短く、必ず守ってください。", "すべてのバージョンを自動で、通知音なしで投稿します。", "Steamとアプリの話題なら何でも。",
         "質問1つにつき投稿1つ。APIキー、トークン、パスワードは絶対に投稿しないでください。",
         "不具合1つにつき投稿1つ：バージョン、システム、操作内容、起きたこと。",
@@ -201,7 +201,7 @@ LANGUAGES = (
             "**5. 正しい場所へ：** 質問は {help}、不具合は {bugs}、要望は {ideas}、それぞれ1投稿で。",
             "", "Steam Idle Automationは趣味のプロジェクトで、ValveやSteamとは関係ありません。自己責任でご利用ください。")),
     Language(
-        "docs/i18n/ko/", "🇰🇷", "한국어", "규칙", "새소식", "잡담", "도움말", "버그", "아이디어",
+        "docs/i18n/ko/", "🇰🇷", "한국어", "규칙", "업데이트-내역", "잡담", "도움말", "버그", "아이디어",
         "짧지만 꼭 지켜 주세요.", "모든 버전을 자동으로, 알림음 없이 올립니다.", "Steam과 앱에 관한 모든 이야기.",
         "질문 하나에 글 하나. API 키, 토큰, 비밀번호는 절대 올리지 마세요.",
         "버그 하나에 글 하나: 버전, 시스템, 한 일, 일어난 일.", "아이디어 하나에 글 하나, 투표는 👍로.", "완료",
@@ -236,7 +236,7 @@ LANGUAGES = (
             "**5. 發在正確的地方：** 問題發到 {help}，錯誤發到 {bugs}，願望發到 {ideas}，每件事一篇。",
             "", "Steam Idle Automation 是業餘專案，與 Valve 或 Steam 沒有任何關係。使用風險自負。")),
     Language(
-        "docs/i18n/ar/", "🇸🇦", "العربية", "القواعد", "الجديد", "دردشة", "مساعدة", "أخطاء", "أفكار",
+        "docs/i18n/ar/", "🇸🇦", "العربية", "القواعد", "سجل-التغييرات", "دردشة", "مساعدة", "أخطاء", "أفكار",
         "قصيرة وملزمة.", "كل إصدار، يُنشر تلقائيًا وبدون صوت.", "كل ما يخص Steam والتطبيق.",
         "منشور واحد لكل سؤال. لا تنشر أبدًا مفاتيح API أو الرموز أو كلمات المرور.",
         "منشور واحد لكل خطأ: الإصدار، النظام، ماذا فعلت، ماذا حدث.", "منشور واحد لكل فكرة، والتصويت بـ 👍.", "تم",
@@ -249,7 +249,7 @@ LANGUAGES = (
             "**5. المكان الصحيح:** الأسئلة في {help}، الأخطاء في {bugs}، الأمنيات في {ideas}، منشور لكل منها.",
             "", "Steam Idle Automation مشروع هواية ولا علاقة له بشركة Valve أو Steam. الاستخدام على مسؤوليتك.")),
     Language(
-        "docs/i18n/hi/", "🇮🇳", "हिन्दी", "नियम", "नया-क्या-है", "बातचीत", "मदद", "गड़बड़ियाँ", "सुझाव",
+        "docs/i18n/hi/", "🇮🇳", "हिन्दी", "नियम", "बदलाव-सूची", "बातचीत", "मदद", "गड़बड़ियाँ", "सुझाव",
         "छोटे और ज़रूरी।", "हर संस्करण, अपने आप और बिना आवाज़ के।", "Steam और ऐप से जुड़ी हर बात।",
         "हर सवाल के लिए एक पोस्ट। API कुंजी, टोकन या पासवर्ड कभी पोस्ट न करें।",
         "हर गड़बड़ी के लिए एक पोस्ट: संस्करण, सिस्टम, आपने क्या किया, क्या हुआ।",

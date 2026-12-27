@@ -161,7 +161,7 @@ class DiscordDeskTest(unittest.TestCase):
             for name, *_ in rooms:
                 self.server.room(category, name)
         names = [c["name"] for c in self.server.channels]
-        self.assertEqual(names.count("changelog"), 1)    # older versions of this file look for that name alone
+        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 18)    # 17 change logs, announcements
         for gone in ("allgemein", "Textkanäle", "Sprachkanäle"):
             self.assertNotIn(gone, names)
         self.assertIn("Allgemein", names)    # the voice channel stays
@@ -169,6 +169,7 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertIn(f"<#{self.server.room('🇮🇹 Italiano', 'errori')['id']}>",
                       self.server.posts[self.server.room("🇮🇹 Italiano", "regole")["id"]][0]["embeds"][0]["description"])
         rooms = {c["name"]: c for c in self.server.channels}
+        rooms["changelog"] = self.server.room("🇮🇹 Italiano", "changelog")
         self.assertTrue(int(rooms["changelog"]["permission_overwrites"][0]["deny"]) & desk.SEND)
         mine = rooms["changelog"]["permission_overwrites"][1]
         self.assertEqual((mine["id"], mine["type"], int(mine["allow"])), ("99", 1, desk.POSTMAN))
@@ -191,17 +192,34 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertEqual([o["title"] for o in languages["options"]], [language.name for language in LANGUAGES])
         german = next(o for o in languages["options"] if o["title"] == "Deutsch")
         names = {c["id"]: c["name"] for c in self.server.channels}
-        self.assertEqual([names[i] for i in german["channel_ids"]], ["regeln", "neuigkeiten", "plaudern", "hilfe", "fehler", "ideen"])
+        self.assertEqual([names[i] for i in german["channel_ids"]], ["regeln", "changelog", "plaudern", "hilfe", "fehler", "ideen"])
         self.assertEqual([names[i] for i in self.server.onboarding["default_channel_ids"]],
-                         ["rules", "screenshots", "testers", "announcements", "changelog"])
+                         ["rules", "screenshots", "testers", "announcements"])
         self.assertEqual(len(devices["options"]), 4)
+
+    def test_change_logs_move_into_their_groups(self):
+        """The first groups had the English change log in the shared area and other names for the rest."""
+        self.quiet(desk.furnish)
+        main = next(c["id"] for c in self.server.channels if c["name"] == desk.MAIN)
+        self.server.room("🇬🇧 English", "changelog")["parent_id"] = main
+        before = {}
+        for language in LANGUAGES[1:]:
+            channel = self.server.room(language.category, language.news)
+            channel["name"] = desk.OLD_PLACES.get((language.category, language.news), ("", language.news))[1]
+            before[language.category] = channel["id"]
+        count = len(self.server.channels)
+        self.quiet(desk.furnish)
+        self.assertEqual(len(self.server.channels), count)
+        for language in LANGUAGES[1:]:
+            self.assertEqual(self.server.room(language.category, language.news)["id"], before[language.category])
+        self.server.room("🇬🇧 English", "changelog")
 
     def test_check_shows_what_is_there(self):
         self.quiet(desk.furnish)
         out = io.StringIO()
         with redirect_stdout(out):
             desk.check(self.discord)
-        self.assertIn("🇩🇪 Deutsch: #regeln 📢neuigkeiten #plaudern 🗂hilfe 🗂fehler 🗂ideen", out.getvalue())
+        self.assertIn("🇩🇪 Deutsch: #regeln 📢changelog #plaudern 🗂hilfe 🗂fehler 🗂ideen", out.getvalue())
         self.assertIn("administrator: yes", out.getvalue())
         self.assertIn("missing: nothing", out.getvalue())
 
@@ -222,9 +240,9 @@ class DiscordDeskTest(unittest.TestCase):
         self.server.channels.append(self.server.new({"name": "Allgemein", "type": 2, "parent_id": talk}))
         self.quiet(desk.furnish)
         for name, category, now in (
-                ("rules", desk.MAIN, "rules"), ("changelog", desk.MAIN, "changelog"), ("testers", desk.MAIN, "testers"),
+                ("rules", desk.MAIN, "rules"), ("changelog", "🇬🇧 English", "changelog"), ("testers", desk.MAIN, "testers"),
                 ("chat", "🇬🇧 English", "chat"), ("help", "🇬🇧 English", "help"), ("ideas", "🇬🇧 English", "ideas"),
-                ("chat-deutsch", "🇩🇪 Deutsch", "plaudern"), ("changelog-deutsch", "🇩🇪 Deutsch", "neuigkeiten"),
+                ("chat-deutsch", "🇩🇪 Deutsch", "plaudern"), ("changelog-deutsch", "🇩🇪 Deutsch", "changelog"),
                 ("team", desk.TEAM, "team")):
             self.assertEqual(self.server.room(category, now)["id"], old[name], name)
         self.assertEqual([c["name"] for c in self.server.channels if c["type"] == 4 and c["name"] in desk.OLD_CATEGORIES], [])
@@ -243,22 +261,22 @@ class DiscordDeskTest(unittest.TestCase):
         self.quiet(desk.furnish)
         versions = ["5.3.8", "5.3.9", "5.4.0", "5.4.1", "5.4.2"]
         self.quiet(desk.post_logs, versions[:3], last=2)
-        self.assertEqual([t.split(" – ")[0] for t in self.server.titles("changelog")], ["v5.3.9", "v5.4.0"])
+        self.assertEqual([t.split(" – ")[0] for t in self.server.titles("changelog", "🇬🇧 English")], ["v5.3.9", "v5.4.0"])
         self.server.calls.clear()
         self.assertEqual(self.quiet(desk.post_logs, versions[:3], last=2), 0)
         self.assertEqual({c[0] for c in self.server.calls}, {"GET"})
         self.quiet(desk.post_logs, versions, last=2)
         for language in LANGUAGES:
-            titles = self.server.titles(language.news, desk.MAIN if language is ENGLISH else language.category)
+            titles = self.server.titles(language.news, language.category)
             self.assertEqual([t.split(" – ")[0] for t in titles], ["v5.3.9", "v5.4.0", "v5.4.1", "v5.4.2"])
-        self.assertIn("Sammelkarten", self.server.titles("neuigkeiten", "🇩🇪 Deutsch")[-1])
+        self.assertIn("Sammelkarten", self.server.titles("changelog", "🇩🇪 Deutsch")[-1])
         self.quiet(desk.post_logs, versions, redo=True)
-        self.assertEqual(len(self.server.titles("changelog")), 5)
+        self.assertEqual(len(self.server.titles("changelog", "🇬🇧 English")), 5)
 
     def test_posted_twice_by_two_runs(self):
         self.quiet(desk.furnish)
         self.quiet(desk.post_logs, ["5.4.0", "5.4.1"])
-        channel = next(c["id"] for c in self.server.channels if c["name"] == "changelog")
+        channel = self.server.room("🇬🇧 English", "changelog")["id"]
         first = [p["id"] for p in self.server.posts[channel]]
         self.server.posts[channel].append(self.server.new(
             {k: v for k, v in self.server.posts[channel][-1].items() if k != "id"}))

@@ -1,6 +1,6 @@
 """Looks after the project's Discord server: furnishes it once, then posts every change log.
 
-One shared area on top, below it one group per language of the app (packaging/discord_texts.py). Who joins picks a
+One shared area on top, below it one group per language, each with its own change log, of the app (packaging/discord_texts.py). Who joins picks a
 language and sees the shared area and that group.
 
     python3 packaging/discord_desk.py invite               links: bot as administrator for setup, then as a postman
@@ -60,11 +60,11 @@ SYSTEMS = ("Desktop", "Android", "iPhone")
 
 
 def group(language: Language) -> tuple:
-    """The rooms of a language; the English rules and change log are the ones of the shared area."""
-    own = () if language is ENGLISH else (
-        (language.rules, TEXT, "bot", language.rules_topic, ()), (language.news, NEWS, "bot", language.news_topic, ()))
+    """The rooms of a language; the English rules are the ones of the shared area."""
+    own = () if language is ENGLISH else ((language.rules, TEXT, "bot", language.rules_topic, ()),)
     done = ("Solved", "Fixed", "Done") if language is ENGLISH else (language.done,) * 3
-    return (*own, (language.chat, TEXT, "all", language.chat_topic, ()),
+    return (*own, (language.news, NEWS, "bot", language.news_topic, ()),
+            (language.chat, TEXT, "all", language.chat_topic, ()),
             (language.help, FORUM, "all", language.help_topic, (*SYSTEMS, done[0])),
             (language.bugs, FORUM, "all", language.bugs_topic, (*SYSTEMS, done[1])),
             (language.ideas, FORUM, "all", language.ideas_topic, (*SYSTEMS, done[2])))
@@ -75,7 +75,6 @@ ROOMS = (
     (MAIN, (
         (ENGLISH.rules, TEXT, "bot", ENGLISH.rules_topic, ()),
         ("announcements", NEWS, "bot", "Only the big news.", ()),
-        (ENGLISH.news, NEWS, "bot", ENGLISH.news_topic, ()),
         ("screenshots", TEXT, "all", "Show your hours, ranks and designs, in any language.", ()),
         ("testers", TEXT, "all", "Test versions of the phone app.", ()),
     )),
@@ -83,8 +82,14 @@ ROOMS = (
     (TEAM, (("team", TEXT, "team", "Notices from Discord and the spam protection.", ()),)),
 )
 GERMAN = next(language for language in LANGUAGES if language.name == "Deutsch")
-# how the server looked before it had groups: these categories, and channels that got another name
+# how the server looked before: categories that are gone, and channels that were elsewhere or had another name
 OLD_CATEGORIES = {"💬 Talk", "🛠️ Help", "🧪 Testing"}
+OLD_NEWS = {"de": "neuigkeiten", "fr": "nouveautés", "es": "novedades", "it": "novità", "pt-BR": "novidades", "nl": "nieuws",
+            "pl": "nowości", "tr": "yenilikler", "ru": "новости", "uk": "новини", "ja": "更新情報", "ko": "새소식",
+            "ar": "الجديد", "hi": "नया-क्या-है"}
+OLD_PLACES = {(language.category, language.news): (language.category, OLD_NEWS[language.folder.split("/")[-2]])
+              for language in LANGUAGES if language.folder and language.folder.split("/")[-2] in OLD_NEWS}
+OLD_PLACES[ENGLISH.category, ENGLISH.news] = (MAIN, "changelog")
 OLD_NAMES = {(GERMAN.category, GERMAN.chat): "chat-deutsch", (GERMAN.category, GERMAN.news): "changelog-deutsch"}
 # what a fresh server comes with, in English and German
 STOCK_TEXT = {"general", "allgemein"}
@@ -209,6 +214,10 @@ def furnish(discord: Discord, wait: int = 0) -> None:
         for channel in rooms:
             if channel.get("parent_id") == categories[category] and same(channel["name"]) == same(name):
                 return channel
+        before, was = OLD_PLACES.get((category, name), ("", ""))
+        for channel in rooms:
+            if before and channel.get("parent_id") == categories.get(before) and same(channel["name"]) == same(was):
+                return channel
         settled = {categories[c] for c, _ in ROOMS if c in categories}
         old = OLD_NAMES.get((category, name), name)
         return next((c for c in rooms if c["name"] == old and c.get("parent_id") not in settled), None) or next(
@@ -226,7 +235,7 @@ def furnish(discord: Discord, wait: int = 0) -> None:
             channels.append(channel)
             if channel["name"] != name:
                 print(f"::notice::Discord calls {name} {channel['name']}")
-        elif channel.get("parent_id") != categories[category]:
+        elif channel.get("parent_id") != categories[category] or same(channel["name"]) != same(name):
             channel.update(discord("PATCH", f"/channels/{channel['id']}",
                                    {"name": name, "topic": topic, "parent_id": categories[category]}))
         places[category, name] = channel["id"]
@@ -280,7 +289,7 @@ def furnish(discord: Discord, wait: int = 0) -> None:
     optional("welcome screen", lambda: discord("PATCH", f"/guilds/{gid}/welcome-screen", {
         "enabled": True, "description": "Steam Idle Automation: help, ideas and every new version, in 17 languages.",
         "welcome_channels": [{"channel_id": places[MAIN, name], "description": text, "emoji_name": emoji}
-                             for name, text, emoji in ((ENGLISH.rules, "Rules", "📜"), (ENGLISH.news, "What is new", "🚀"),
+                             for name, text, emoji in ((ENGLISH.rules, "Rules", "📜"), ("announcements", "Big news", "🚀"),
                                                        ("screenshots", "Show your hours", "📸"))]}))
     optional("choice of the language", lambda: welcome(discord, gid, places))
     if not guild.get("icon"):
@@ -451,8 +460,7 @@ def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool =
     news_rooms = {(categories.get(c.get("parent_id")), same(c["name"])): c["id"] for c in channels if c["type"] == NEWS}
 
     def run(language: Language) -> int:
-        category = MAIN if language is ENGLISH else language.category
-        channel = news_rooms.get((category, same(language.news)))
+        channel = news_rooms.get((language.category, same(language.news)))
         if channel is None:
             print(f"::notice::no channel {language.news} for {language.name}, run setup first")
             return 0
