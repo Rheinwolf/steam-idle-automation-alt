@@ -15,6 +15,22 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Bu bir tahmindir ve öyle de yazılır:** program tüketimi ölçemez. Tipik değerlerle başlar (60 W, kWh başına 0,373 €) ve siz kendi değerlerinizi girene kadar bunu belirtir. Bir değeri değiştirirseniz geçmiş yeniden hesaplanır.
 - **PC zaten açıksa:** o zaman yalnızca idle'ın birkaç ek wattı sayılır, her zaman ya da seçtiğiniz saat ve günlerde. Gece tarifesi için ikinci bir fiyat girilebilir ve 30 para birimi vardır.
 
+## [5.4.1] – 2026-12-27
+
+### Yeni – Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin
+- **Üst üste iki tablo:** “Ne çalışsın” altında artık “Önce ücretsiz, sonra ücretli oyunlar” ve “Önce ücretli, sonra ücretsiz oyunlar” var. Her türün kendi tablosu vardır, asla karışmazlar. Alttaki ancak üstteki bitince başlar. Seçtiğin sıra, örneğin hedefe en yakın olan önce, her tablonun içinde geçerlidir.
+- **Yalnızca tek tür:** “Yalnızca ücretsiz oyunlar” yeni, “Yalnızca ücretli oyunlar” seçeneğinin yanında.
+- **Her oyunu birkaç dakika oyna:** hiçbir oyun “hiç oynanmadı” olarak kalmaz. Her oyun 5 dakikaya ulaşana kadar çalışır, sonra sıradaki başlar. Dakikaları Ayarlar → Oynama süresi altında kendin belirlersin (1-600); yalnızca ücretsiz ya da ücretli oyunlar için veya türler art arda da çalışır.
+- **Hemen doğru liste:** Ayarlar → Genel → “Bir görünümün ilk listesi”, oynama süresine, başarımlara veya ücretsiz paketlere geçince hangi sekmenin seçili olduğunu belirler. Başlangıçta “Tümü”; “Açık” seçersen bir daha değiştirmen gerekmez. Her görünüm farklı olabilir, telefon uygulaması da uyar.
+- **Kendi kuralların:** fiyatı olmayan ve aileden ödünç alınan oyunların nereye ait olduğunu ve alttaki tablonun üsttekinin boş bıraktığı yerleri kullanıp kullanamayacağını seç. Tablolar arasındaki çizgi sürüklenebilir.
+
+## [5.4.0] – 2026-12-27
+
+### Yeni – Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz
+- **Artık gerçekten de:** “İmha türü” altında neyin başlayacağını seçersin: “Tüm kütüphane boşta çalışır” (eskisi gibi), “Yüklü tüm oyunlar, gerçekten” veya “İkisi de: yüklüler gerçekten, kalanı boşta”. Gerçek oyunlar pencere, grafik ve sesle açılır. Durdurunca kapatılırlar, gerekirse zorla: kaydedilmemiş ilerleme kaybolur.
+- **Hiçbir telefon başlatamaz, yönetici telefonu bile:** varsayılan böyledir. Telefon kırmızı uyarı yerine yeşil bir sayfa gösterir: “Oh be, şanslısın! Bu modu uzaktan başlatamazsınız. Bilgisayarınız yaşamaya devam ediyor.” Yalnızca PC izin verebilir, “Telefonlar bu modu başlatabilir” ile. Durdurmak her zaman çalışır.
+- **İzin verirsen ikisi de uyarır:** telefondaki kırmızı uyarı olduğu gibi kalır. PC de onu telefonun adı, sayaç ve “Etkisizleştir” düğmesiyle gösterir.
+
 ## [5.3.8] – 2026-12-27
 
 ### Yeni – Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de

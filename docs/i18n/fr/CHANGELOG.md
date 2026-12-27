@@ -15,6 +15,22 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Une estimation, et c'est écrit :** le programme ne peut pas mesurer la consommation. Il part de valeurs typiques (60 W, 0,373 € par kWh) et le dit tant que vous n'avez pas saisi les vôtres. Si vous changez une valeur, le passé est recalculé.
 - **Si le PC est allumé de toute façon :** seuls comptent alors les quelques watts en plus de l'idle, toujours ou aux heures et jours choisis. Un second prix pour les heures creuses est possible, ainsi que 30 devises.
 
+## [5.4.1] – 2026-12-27
+
+### Nouveau – Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste
+- **Deux tableaux superposés :** sous « Ce qui tourne », il y a maintenant « D'abord les jeux gratuits, puis les payants » et « D'abord les jeux payants, puis les gratuits ». Chaque type a son propre tableau, ils ne sont jamais mélangés. Celui du bas ne démarre que lorsque celui du haut est terminé. L'ordre choisi, par exemple le plus proche de l'objectif d'abord, vaut dans chaque tableau.
+- **Un seul type :** « Jeux gratuits uniquement » est nouveau, à côté de « Jeux payants uniquement ».
+- **Lancer chaque jeu quelques minutes:** aucun jeu ne reste « jamais joué ». Chacun tourne jusqu'à avoir 5 minutes, puis vient le suivant. Vous réglez les minutes (1 à 600) sous Paramètres → Temps de jeu, et cela marche aussi pour les jeux gratuits ou payants seuls, ou un type après l'autre.
+- **Tout de suite la bonne liste :** Paramètres → Général → « Première liste d'une vue » décide quel onglet est sélectionné quand vous passez au temps de jeu, aux succès ou aux packs gratuits. Au départ c'est « Tout », avec « En attente » vous n'avez plus à changer. Chaque vue peut différer, et l'application mobile suit.
+- **Vos propres règles :** choisissez où vont les jeux sans prix et ceux empruntés à la famille, et si le tableau du bas peut utiliser les places laissées libres par celui du haut. La ligne entre les tableaux se déplace.
+
+## [5.4.0] – 2026-12-27
+
+### Nouveau – Mode autodestruction : les jeux installés pour de vrai, et aucun téléphone ne peut le lancer
+- **Désormais aussi pour de vrai :** sous « Type d'autodestruction », vous choisissez ce qui démarre : « Toute la bibliothèque en idle » (comme avant), « Tous les jeux installés, pour de vrai » ou « Les deux : installés pour de vrai, le reste en idle ». Les vrais jeux s'ouvrent avec fenêtres, graphismes et son. L'arrêt les ferme, de force s'il le faut : la progression non enregistrée est perdue.
+- **Aucun téléphone ne peut le lancer, pas même un téléphone admin :** c'est le réglage d'origine. Au lieu de l'avertissement rouge, le téléphone affiche une page verte : « Ouf, quelle chance ! Vous ne pouvez pas lancer ce mode à distance. Votre PC reste en vie. » Seul le PC peut l'autoriser, avec « Les téléphones peuvent lancer ce mode ». L'arrêt marche toujours.
+- **Si vous l'autorisez, les deux avertissent :** l'avertissement rouge du téléphone reste tel quel. Le PC l'affiche aussi, avec le nom du téléphone, le minuteur et un bouton « Désamorcer ».
+
 ## [5.3.8] – 2026-12-27
 
 ### Nouveau – Interroger à nouveau Steam Ladder d'un geste, sur le téléphone et le PC

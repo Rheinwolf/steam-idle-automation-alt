@@ -15,6 +15,22 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Uma estimativa, e isso está escrito:** o programa não consegue medir o consumo. Ele começa com valores típicos (60 W, 0,373 € por kWh) e avisa até você informar os seus. Se você mudar um valor, o passado é recalculado.
 - **Se o PC fica ligado de qualquer jeito:** aí só contam os poucos watts a mais do idle, sempre ou nos horários e dias que você escolher. Também dá para usar um segundo preço para a tarifa noturna, e há 30 moedas.
 
+## [5.4.1] – 2026-12-27
+
+### Novo – Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista
+- **Duas tabelas, uma acima da outra:** em “O que roda” agora há “Primeiro os gratuitos, depois os pagos” e “Primeiro os pagos, depois os gratuitos”. Cada tipo tem a própria tabela e eles nunca se misturam. A de baixo só começa quando a de cima termina. A ordem escolhida, por exemplo o mais perto da meta primeiro, vale dentro de cada tabela.
+- **Só um tipo:** “Só jogos gratuitos” é novo, ao lado de “Só jogos pagos”.
+- **Rodar cada jogo por alguns minutos:** nenhum jogo fica como “nunca jogado”. Cada um roda até ter 5 minutos e então vem o próximo. Você define os minutos (1 a 600) em Configurações → Tempo de jogo, e também funciona só para gratuitos ou pagos, ou um tipo após o outro.
+- **A lista certa logo de cara:** Configurações → Geral → “Primeira lista de uma tela” decide qual aba fica selecionada ao trocar para tempo de jogo, conquistas ou pacotes grátis. De fábrica é “Todos”; com “Pendentes” você não precisa mais trocar. Cada tela pode ser diferente, e o app do celular acompanha.
+- **Suas próprias regras:** escolha para onde vão os jogos sem preço e os emprestados da família, e se a tabela de baixo pode usar as vagas que a de cima deixar livres. A linha entre as tabelas pode ser arrastada.
+
+## [5.4.0] – 2026-12-27
+
+### Novo – Modo autodestruição: os jogos instalados de verdade, e nenhum celular pode iniciá-lo
+- **Agora também de verdade:** em “Tipo de autodestruição” você escolhe o que inicia: “Toda a biblioteca em idle” (como antes), “Todos os jogos instalados, de verdade” ou “Ambos: instalados de verdade, o resto em idle”. Os jogos reais abrem com janelas, gráficos e som. Ao parar, são fechados, à força se preciso: o progresso não salvo se perde.
+- **Nenhum celular pode iniciá-lo, nem um celular admin:** é assim de fábrica. Em vez do aviso vermelho, o celular mostra uma página verde: “Ufa, que sorte! Você não pode iniciar este modo à distância. Seu PC continua vivo.” Só o PC pode permitir, com “Celulares podem iniciar este modo”. Parar sempre funciona.
+- **Se você permitir, os dois avisam:** o aviso vermelho no celular continua como era. O PC também o mostra, com o nome do celular, o timer e um botão “Desarmar”.
+
 ## [5.3.8] – 2026-12-27
 
 ### Novo – Consultar o Steam Ladder de novo com um toque, no celular e no PC

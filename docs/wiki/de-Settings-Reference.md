@@ -222,9 +222,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `slot_share_total` | 32 | Plätze für beide Modi zusammen (1–32) |
 | `slot_share_pick` | `most_left` | Welches Spiel Platz macht: `most_left` = Am weitesten vom Ziel entfernt / `least_left` = Am nächsten am Ziel / `newest` = Zuletzt gestartet / `longest_run` = Läuft am längsten |
 | `slot_share_same_game` | an | Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz |
-| `playlist_active` | `""` | Was läuft (4.5.1): `""` = Ganze Bibliothek / `@paid` = Nur bezahlte Spiele / `id` = Playlists |
+| `playlist_active` | `""` | Was läuft (4.5.1): `""` = Ganze Bibliothek / `@paid` = Nur bezahlte Spiele / `@free` = Nur kostenlose Spiele / `@free_first` = Erst kostenlose, dann bezahlte Spiele / `@paid_first` = Erst bezahlte, dann kostenlose Spiele / `@touch` = Jedes Spiel kurz anspielen (5.4.1) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (bis du stoppst) / `total` (bis jedes Spiel X h hat) / `each` (X h je Spiel, dann Schluss) / `app` (Ziel aus den Einstellungen), `hours`, `parallel` (Spiele gleichzeitig (0 = automatisch)), `order` = `list` (wie in dieser Liste) / `app` (wie über der Bibliothek gewählt), `excluded` (Auch Spiele von der Ausschlussliste laufen lassen) |
 | `playlist_paid` | `goal: app` | Nur bezahlte Spiele: `goal`, `hours`, `parallel`, `unsold` (Auch Spiele, die Steam nicht mehr verkauft (Preis unbekannt)) |
+| `playlist_split` | `goal: app` | Erst kostenlose, dann bezahlte Spiele / Erst bezahlte, dann kostenlose Spiele / Nur kostenlose Spiele: `goal`, `hours`, `parallel`, `fill` (Die untere Tabelle darf Plätze nutzen, die die obere frei lässt), `unknown` (Spiele ohne Preis), `family` (Aus der Familie geliehene Spiele) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Jedes Spiel kurz anspielen: Minuten je Spiel, 1–600 (5.4.1) |
+| `touch_games` | `all` | Welche Spiele: `all` = Alle Spiele gemischt / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Minuten extra, 0–30. Steam zählt in ganzen Minuten und etwas verspätet. Mit etwas Reserve ist das Ziel sicher erreicht. (5.4.1) |
+| `touch_parallel` | `0` | Jedes Spiel kurz anspielen: Spiele gleichzeitig (0 = automatisch), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | Welche Liste zuerst: `all` = Alle / `open` = Offen / `done` = Fertig / `skipped` = Übersprungen (5.4.1) |
+| `list_start_when` | `switch` | Wann sie ausgewählt wird: `switch` = Bei jedem Wechsel in eine Ansicht / `start` = Nur beim Programmstart, danach merkt sich jede Ansicht ihre Liste (5.4.1) |
+| `list_start_playtime` | `""` | Welche Liste zuerst – Spielzeit: `""` = Wie für alle Ansichten (5.4.1) |
+| `list_start_achievements` | `""` | Welche Liste zuerst – Achievements: `""` = Wie für alle Ansichten / `checked` = Geprüft (5.4.1) |
+| `list_start_free` | `""` | Welche Liste zuerst – Free Packages: `""` = Wie für alle Ansichten (5.4.1) |
 | `slot_share_resume` | `first` | Pausierte Spiele laufen weiter: `first` = als Erstes, vor allen anderen / `queue` = in der normalen Reihenfolge |
 | `slot_share_batch` | 1 | Platz machen, sobald so viele Spiele warten |
 | `slot_share_wait_minutes` | 60 | … oder nach so vielen Minuten Wartezeit (0 = nie) |
@@ -272,6 +282,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekunden zwischen zwei Prüfungen / Wartezeit nach Spielende in Minuten / Nach so vielen Minuten ohne Antwort weiterlaufen (0 = weiter warten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | an / an / aus / leer | Meine angemeldeten Steam-Geräte fragen (Steam-Login) / Steam-Profil fragen (Web-API-Key) / Auch Nicht-Steam-Spiele zählen (nur Geräteliste) / Geräte, die nicht zählen |
 | `rank_card` | an | Ranglisten-Jäger auf der Statistikseite zeigen (4.3.8) |
+| `rank_cards_first` | an | Zahlenkarten über dem Ranglisten-Jäger zeigen (5.3.9) |
 | `rank_view` | `all` | Countdown und Etappen für: `all` = Gesamt / `paid` = Nur bezahlte Spiele / `known` = Zählt für Steam (4.8.7) |
 | `rank_table` | an | Tabelle „Gesamt / nur bezahlte Spiele“ zeigen (4.8.7) |
 | `rank_goal_mode` | `list` | Etappen: `list` = aus einer Liste / `step` = alle paar Stunden eine |
@@ -279,6 +290,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_step_hours` | 2000 | Eine Etappe alle … Stunden |
 | `rank_step_rows` | 5 | So viele davon zeigen |
 | `rank_far_goal` | 100000 | Zweites Ziel daneben, in Stunden (0–100000000). Ein fernes Ziel mit eigenem Countdown, neben dem der nächsten Etappe. 0 schaltet es aus; ist es erreicht, verschwindet es. |
+| `rank_stripes` | `rows` | Liste der Plätze und Etappen abwechselnd einfärben: `rows` = jede zweite Zeile / `columns` = jede zweite Spalte / `both` = Zeilen und Spalten / `off` = gar nicht (5.3.9) |
 | `rank_clock` | `seconds` | Countdown: `seconds` = auf die Sekunde / `minutes` = auf die Minute / `days` = in Tagen |
 | `rank_titles` | an | Meinen Rang-Titel zeigen |
 | `rank_decimals` | 3 | Nachkommastellen der Gesamtspielzeit (0–20). Für die große Zahl auf der Statistikseite und in der Handy-App; kleine Kacheln bleiben kurz. Steam selbst zählt nur Minuten, alles Feinere zählt das Programm live hoch. Seine Uhr endet bei Nanosekunden: ps, fs und as darunter sind reine Show. |
@@ -550,6 +562,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `swap_people` | [] | Karten tauschen – Person hinzufügen (5.0.3) |
 | `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (5.0.3) |
 | `boom_timer_seconds` | 120 | Selbstzerstörungsmodus – Sicherheits-Timer (Sekunden, mindestens 120) (5.0.4) |
+| `boom_what` | `idle` | Selbstzerstörungsmodus – Art der Selbstzerstörung. „In echt“ heißt: Steam startet das Spiel, als hättest du auf Spielen geklickt. Programme, Werkzeuge und Spiele, die noch ein Update brauchen, bleiben draußen, ebenso alles, was die Schutzregeln aussperren. Spiele, die über einen anderen Launcher laufen, musst du eventuell selbst schließen. `idle` = Die ganze Bibliothek im Idle / `real` = Alle installierten Spiele in echt / `both` = Beides: Installierte in echt, der Rest im Idle (5.4.0) |
+| `boom_phone` | off | Selbstzerstörungsmodus – Handys dürfen diesen Modus starten. Aus (empfohlen): Kein Handy kann ihn starten, auch kein Admin-Handy. Stoppen geht immer. Diesen Schalter kann man nur hier am PC ändern. (5.4.0) |
+| `boom_real_pause` | 5.0 | Selbstzerstörungsmodus – Echte Spiele: Pause zwischen zwei (Sekunden) (5.4.0) |
+| `boom_real_max` | 0 | Selbstzerstörungsmodus – Echte Spiele: höchstens (0 = alle) (5.4.0) |
+| `boom_real_grace` | 10 | Selbstzerstörungsmodus – Echte Spiele: Zeit zum freiwilligen Schließen (Sekunden) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Selbstzerstörungsmodus – Was startet (5.0.4) |
 | `boom_excluded` | off | Selbstzerstörungsmodus – Auch ausgeschlossene Spiele starten (5.0.4) |
 | `boom_wave` | 10 | Selbstzerstörungsmodus – Spiele je Welle (5.0.4) |

@@ -14,6 +14,7 @@ import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
 import io.github.rheinwolf.steamidle.remote.core.Day
 import io.github.rheinwolf.steamidle.remote.core.EventPage
 import io.github.rheinwolf.steamidle.remote.core.Fleet
+import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Invitation
 import io.github.rheinwolf.steamidle.remote.core.Letter
 import io.github.rheinwolf.steamidle.remote.core.LogFetch
@@ -57,6 +58,7 @@ import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.ui.boomLine
+import io.github.rheinwolf.steamidle.remote.ui.boomWarning
 import io.github.rheinwolf.steamidle.remote.ui.crashFacts
 import io.github.rheinwolf.steamidle.remote.ui.lasted
 import io.github.rheinwolf.steamidle.remote.ui.netCard
@@ -467,6 +469,9 @@ class CoreTest {
 
     @Test fun selfDestruct() {
         assertNull(Status(JSONObject()).boom) // an older PC
+        assertEquals("all", Status(JSONObject()).startFilter(GameList.Playtime))
+        val s = Status(JSONObject("""{"lists":{"playtime":"open","free":"waiting","achievements":"unheard of"}}"""))
+        assertEquals(listOf("open", "all", "waiting"), GameList.entries.map { s.startFilter(it) })
         val key = Armed(JSONObject("""{"token": "k", "seconds": 5, "open": 600, "count": 900, "need_mb": 40500}"""), 1_000)
         assertEquals(120L, key.seconds) // whatever the PC says, never shorter
         assertEquals(listOf(120L, 120L, 1L, 0L, 0L), listOf(1_000L, 1_001L, 120_999L, 121_000L, 500_000L).map(key::left))
@@ -474,6 +479,11 @@ class CoreTest {
         val b = Boom(JSONObject("""{"phase": "running", "count": 900, "running": 417, "failed": 3, "ram_free_mb": 512,
             "before": {"crashed": true, "began": "25.12. 11:46", "seconds": 47, "peak": 417, "total": 900, "last": "Hades"}}"""))
         assertTrue(b.on)
+        assertTrue(b.phone) // a PC before v5.4.0 lets every phone that may control it
+        assertFalse(Boom(JSONObject("""{"phone": false}""")).phone)
+        assertTrue("GESAMTE BIBLIOTHEK" in boomWarning(key))
+        assertTrue(boomWarning(key.copy(what = "real")).let { "INSTALLIERTEN" in it && "900" in it })
+        assertTrue(boomWarning(key.copy(what = "both", real = 41)).let { "900" in it && "41" in it })
         assertEquals("417 von 900 laufen, 3 gescheitert, 0,5 GB Arbeitsspeicher frei", boomLine(b))
         assertTrue(crashFacts(b.before!!).let { "47 s" in it && "Hades" in it && "–" in it })
         assertEquals(listOf("2:00", "0:09"), listOf(120L, 9L).map(::timer))

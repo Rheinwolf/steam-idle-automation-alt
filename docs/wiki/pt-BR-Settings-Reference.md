@@ -222,9 +222,19 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `slot_share_total` | 32 | Vagas para os dois modos juntos (1–32) |
 | `slot_share_pick` | `most_left` | Qual jogo cede a vaga: `most_left` = O mais distante da meta / `least_left` = O mais próximo da meta / `newest` = Iniciado por último / `longest_run` = Em execução há mais tempo |
 | `slot_share_same_game` | sim | Se o jogo em espera já está em execução, ele usa a própria vaga |
-| `playlist_active` | `""` | O que roda (4.5.1): `""` = Biblioteca inteira / `@paid` = Só jogos pagos / `id` = Playlists |
+| `playlist_active` | `""` | O que roda (4.5.1): `""` = Biblioteca inteira / `@paid` = Só jogos pagos / `@free` = Só jogos gratuitos / `@free_first` = Primeiro os gratuitos, depois os pagos / `@paid_first` = Primeiro os pagos, depois os gratuitos / `@touch` = Rodar cada jogo por alguns minutos (5.4.1) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (até você parar) / `total` (até cada jogo ter X h) / `each` (X h por jogo e parar) / `app` (meta das configurações), `hours`, `parallel` (Jogos ao mesmo tempo (0 = automático)), `order` = `list` (como nesta lista) / `app` (como escolhido acima da biblioteca), `excluded` (Rodar também jogos da lista de exclusão) |
 | `playlist_paid` | `goal: app` | Só jogos pagos: `goal`, `hours`, `parallel`, `unsold` (Também jogos que a Steam não vende mais (preço desconhecido)) |
+| `playlist_split` | `goal: app` | Primeiro os gratuitos, depois os pagos / Primeiro os pagos, depois os gratuitos / Só jogos gratuitos: `goal`, `hours`, `parallel`, `fill` (A tabela de baixo pode usar as vagas que a de cima deixar livres), `unknown` (Jogos sem preço), `family` (Jogos emprestados da família) = `free` / `paid` / `skip` (5.4.1) |
+| `touch_minutes` | `5` | Rodar cada jogo por alguns minutos: Minutos por jogo, 1–600 (5.4.1) |
+| `touch_games` | `all` | Quais jogos: `all` = Todos os jogos juntos / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
+| `touch_extra_minutes` | `1` | Minutos extras, 0–30. O Steam conta minutos inteiros e com um pequeno atraso. Com uma pequena reserva a meta é atingida com certeza. (5.4.1) |
+| `touch_parallel` | `0` | Rodar cada jogo por alguns minutos: Jogos ao mesmo tempo (0 = automático), 0–32 (5.4.1) |
+| `list_start_tab` | `all` | Primeira lista de uma tela: `all` = Todos / `open` = Pendentes / `done` = Concluídos / `skipped` = Ignorados (5.4.1) |
+| `list_start_when` | `switch` | Quando selecionar: `switch` = Sempre que trocar de tela / `start` = Só ao iniciar o programa; depois cada tela lembra sua lista (5.4.1) |
+| `list_start_playtime` | `""` | Primeira lista de uma tela – Tempo de jogo: `""` = Como em todas as telas (5.4.1) |
+| `list_start_achievements` | `""` | Primeira lista de uma tela – Conquistas: `""` = Como em todas as telas / `checked` = Verificados (5.4.1) |
+| `list_start_free` | `""` | Primeira lista de uma tela – Pacotes grátis: `""` = Como em todas as telas (5.4.1) |
 | `slot_share_resume` | `first` | Jogos pausados continuam: `first` = primeiro, antes de todos os outros / `queue` = na ordem normal |
 | `slot_share_batch` | 1 | Ceder a vaga quando este número de jogos esperar |
 | `slot_share_wait_minutes` | 60 | … ou após tantos minutos de espera (0 = nunca) |
@@ -272,6 +282,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre duas verificações / Minutos de espera depois que o jogo termina / Continuar após estes minutos sem resposta (0 = continuar esperando) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sim / sim / não / vazio | Consultar meus dispositivos Steam conectados (login na Steam) / Consultar o perfil Steam (chave Web API) / Contar também jogos de fora da Steam (só lista de dispositivos) / Dispositivos que não contam |
 | `rank_card` | sim | Mostrar o caçador de ranking na página de estatísticas (4.3.8) |
+| `rank_cards_first` | sim | Mostrar os cartões de números acima do caçador de ranking (5.3.9) |
 | `rank_view` | `all` | Contagem regressiva e metas para: `all` = Tudo / `paid` = Só jogos pagos / `known` = Conta para a Steam (4.8.7) |
 | `rank_table` | sim | Mostrar a tabela “tudo / só jogos pagos” (4.8.7) |
 | `rank_goal_mode` | `list` | Metas: `list` = de uma lista / `step` = a cada tantas horas |
@@ -279,6 +290,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rank_step_hours` | 2000 | Uma meta a cada … horas |
 | `rank_step_rows` | 5 | Quantas mostrar |
 | `rank_far_goal` | 100000 | Segunda meta ao lado, em horas (0–100000000). Uma meta distante com contagem regressiva própria, ao lado da próxima etapa. 0 desliga; ao ser alcançada, ela some. |
+| `rank_stripes` | `rows` | Sombrear alternadamente a lista de posições e metas: `rows` = linha sim, linha não / `columns` = coluna sim, coluna não / `both` = linhas e colunas / `off` = nada (5.3.9) |
 | `rank_clock` | `seconds` | Contagem regressiva: `seconds` = até o segundo / `minutes` = até o minuto / `days` = em dias |
 | `rank_titles` | sim | Mostrar meu título |
 | `rank_decimals` | 3 | Casas decimais do tempo de jogo total (0–20). Para o número grande na página de estatísticas e no app do celular; os cartões pequenos continuam curtos. O Steam só conta minutos, e o programa conta ao vivo tudo o que é mais fino. O relógio dele termina nos nanossegundos: ps, fs e as são puro espetáculo. |
@@ -550,6 +562,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `swap_people` | [] | Trocar cartas – Adicionar pessoa (5.0.3) |
 | `swap_hidden` | [] | Trocar cartas – Nunca perguntar a esta pessoa (5.0.3) |
 | `boom_timer_seconds` | 120 | Modo autodestruição – Timer de segurança (segundos, no mínimo 120) (5.0.4) |
+| `boom_what` | `idle` | Modo autodestruição – Tipo de autodestruição. "De verdade" significa: a Steam inicia o jogo como se você tivesse clicado em Jogar. Ficam de fora programas, ferramentas, jogos que precisam de atualização e tudo o que as proteções excluem. Jogos que usam outro launcher talvez você precise fechar. `idle` = Toda a biblioteca em idle / `real` = Todos os jogos instalados, de verdade / `both` = Ambos: instalados de verdade, o resto em idle (5.4.0) |
+| `boom_phone` | off | Modo autodestruição – Celulares podem iniciar este modo. Desligado (recomendado): nenhum celular pode iniciar, nem um celular admin. Parar sempre funciona. Só pode ser alterado aqui no PC. (5.4.0) |
+| `boom_real_pause` | 5.0 | Modo autodestruição – Jogos reais: pausa entre dois (segundos) (5.4.0) |
+| `boom_real_max` | 0 | Modo autodestruição – Jogos reais: no máximo (0 = todos) (5.4.0) |
+| `boom_real_grace` | 10 | Modo autodestruição – Jogos reais: tempo para fechar sozinhos (segundos) (5.4.0) |
 | `boom_kinds` | game, free, app, extra, family | Modo autodestruição – O que inicia (5.0.4) |
 | `boom_excluded` | off | Modo autodestruição – Iniciar também jogos excluídos (5.0.4) |
 | `boom_wave` | 10 | Modo autodestruição – Jogos por onda (5.0.4) |

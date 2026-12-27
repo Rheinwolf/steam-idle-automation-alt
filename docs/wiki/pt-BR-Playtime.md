@@ -64,6 +64,14 @@ Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam 
   - meta das configurações
 - **Rodar também jogos da lista de exclusão:** Cuidado: essa lista contém jogos online com antitrapaça, como Counter-Strike 2. Eles ficam de fora, a menos que você queira diferente.
 
+## Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista (5.4.1)
+
+- **Duas tabelas, uma acima da outra:** em “O que roda” agora há “Primeiro os gratuitos, depois os pagos” e “Primeiro os pagos, depois os gratuitos”. Cada tipo tem a própria tabela e eles nunca se misturam. A de baixo só começa quando a de cima termina. A ordem escolhida, por exemplo o mais perto da meta primeiro, vale dentro de cada tabela.
+- **Só um tipo:** “Só jogos gratuitos” é novo, ao lado de “Só jogos pagos”.
+- **Rodar cada jogo por alguns minutos:** nenhum jogo fica como “nunca jogado”. Cada um roda até ter 5 minutos e então vem o próximo. Você define os minutos (1 a 600) em Configurações → Tempo de jogo, e também funciona só para gratuitos ou pagos, ou um tipo após o outro.
+- **A lista certa logo de cara:** Configurações → Geral → “Primeira lista de uma tela” decide qual aba fica selecionada ao trocar para tempo de jogo, conquistas ou pacotes grátis. De fábrica é “Todos”; com “Pendentes” você não precisa mais trocar. Cada tela pode ser diferente, e o app do celular acompanha.
+- **Suas próprias regras:** escolha para onde vão os jogos sem preço e os emprestados da família, e se a tabela de baixo pode usar as vagas que a de cima deixar livres. A linha entre as tabelas pode ser arrastada.
+
 ## O que eu jogo hoje? (5.1.8)
 
 O dado escolhe algo da sua própria biblioteca, para você jogar de vez em quando em vez de só acumular horas. Você decide o que pode sair.
@@ -79,6 +87,13 @@ O dado escolhe algo da sua própria biblioteca, para você jogar de vez em quand
 - **Um registro que sobrevive à queda:** cada linha vai direto para o disco: cada jogo iniciado e, a cada segundo, memória, processador e handles. Depois de uma queda, o app mostra quanto tempo o PC aguentou, quantos jogos rodavam e qual foi o último.
 - **A rede de segurança:** antes do início, o app copia configurações, listas e bancos de dados. “Parar tudo” sempre funciona, também pelo celular. O modo nunca inicia nem continua sozinho depois de uma queda, reinício ou atualização, e não desbloqueia conquistas.
 - Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar. Sabe-se que a Steam conta 32 jogos ao mesmo tempo. Não há prova de que conte mais. Jogos excluídos, emprestados ou ainda reembolsáveis ficam de fora.
+
+### Modo autodestruição: os jogos instalados de verdade, e nenhum celular pode iniciá-lo (5.4.0)
+
+- **Agora também de verdade:** em “Tipo de autodestruição” você escolhe o que inicia: “Toda a biblioteca em idle” (como antes), “Todos os jogos instalados, de verdade” ou “Ambos: instalados de verdade, o resto em idle”. Os jogos reais abrem com janelas, gráficos e som. Ao parar, são fechados, à força se preciso: o progresso não salvo se perde.
+- **Nenhum celular pode iniciá-lo, nem um celular admin:** é assim de fábrica. Em vez do aviso vermelho, o celular mostra uma página verde: “Ufa, que sorte! Você não pode iniciar este modo à distância. Seu PC continua vivo.” Só o PC pode permitir, com “Celulares podem iniciar este modo”. Parar sempre funciona.
+- **Se você permitir, os dois avisam:** o aviso vermelho no celular continua como era. O PC também o mostra, com o nome do celular, o timer e um botão “Desarmar”.
+- "De verdade" significa: a Steam inicia o jogo como se você tivesse clicado em Jogar. Ficam de fora programas, ferramentas, jogos que precisam de atualização e tudo o que as proteções excluem. Jogos que usam outro launcher talvez você precise fechar.
 
 ## Você mesmo inicia um 33º jogo (4.4.2)
 
@@ -171,6 +186,7 @@ O PC não dorme sozinho enquanto algo estiver rodando. Quando tudo terminar, ele
 - **Sua posição no Steam Ladder (4.5.5):** com a sua própria chave do Steam Ladder você também vê a sua posição no mundo, na região e no país, e quem vai ultrapassar em seguida e quando. Sem chave, todo o resto funciona do mesmo jeito. A chave vem da sua conta em steamladder.com, é salva criptografada e não vai para nenhum outro lugar. Sozinho, o programa pergunta a cada 10 minutos (ajustável, 5.3.8), mais vezes só com o botão, e ao lado dos números há um link para steamladder.com.
 - **Caçador de ranking: cada próxima posição, mesmo bem abaixo do top 100 (5.3.0):** Progresso todo dia: o app guarda sua posição no Steam Ladder a cada consulta. Ao lado de país, região e mundo você vê quantas posições ganhou desde o dia anterior (ou uma semana, um mês, a primeira consulta). As próximas posições: uma tabela mostra as posições logo acima da sua, quantas horas elas custam e quando você chega lá mais ou menos. Passos, número de linhas e comparação podem ser ajustados, até cada posição uma a uma. Números em vez de nomes: o Steam Ladder só informa ao app os nomes dos 100 melhores. As horas das posições abaixo são estimadas no início e seguem sua subida real depois de cerca de um dia. Para que sua posição realmente se mova, o app pede ao Steam Ladder que leia seu perfil de novo antes de consultar, no máximo a cada 4 horas; isso pode ser desligado.
 - **Consultar o Steam Ladder de novo com um toque, no celular e no PC (5.3.8):** Um botão bem ao lado dos números: “Perguntar de novo ao Steam Ladder” fica no celular em Horas totais e na janela do PC abaixo das suas posições. O celular passa o pedido ao PC, a chave fica lá. País, região e mundo de uma vez: a cada 10 minutos o PC carrega os três. Nas próximas posições você alterna entre eles sem uma nova consulta. Horas novas em horários fixos: às 0, 4, 8, 12, 16 e 20 h o app pede ao Steam Ladder que leia seu perfil de novo. Se ele recusar, o app tenta de novo a cada minuto. A primeira vez espera o próximo desses horários. Os dois intervalos podem ser ajustados. O limite à vista: embaixo você vê quantas das 1.000 consultas por hora este app usou e a partir de quando o Steam Ladder pode ler horas novas. O app conta as próprias consultas, porque o Steam Ladder não informa. Depois de “consultas demais” ele faz uma pausa de uma hora.
+- **Caçador de ranking: posições e horas em uma só lista, cartões de números no topo (5.3.9):** Uma lista em vez de duas: as próximas posições e as metas em horas ficam em uma lista ordenada por horas. Cada linha mostra a posição e as horas lado a lado. Em uma meta como 20.000 h você também vê a que posição ela leva (≈ = estimado). Mais fácil de ler até o fim: uma linha sim, outra não é sombreada, e a linha sob o mouse se destaca. Configurações → Caçador de ranking → Sombrear alternadamente a lista de posições e metas oferece linhas, colunas, ambas ou nada. Primeiro o resumo: os cartões com títulos, tempo total, valor da conta e conquistas agora ficam acima do caçador de ranking. Isso pode ser desligado (Mostrar os cartões de números acima do caçador de ranking). Estimativa melhor: uma subida rápida ou lenta não distorce mais as posições perto do top 100, e cada linha usa o ritmo mostrado acima da lista.
 
 ### Comparar só jogos pagos, horas ao vivo no iPhone (4.8.7)
 

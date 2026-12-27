@@ -16,7 +16,7 @@ from typing import Iterable, Optional
 from . import credstore, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
-from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS
+from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS, SPLIT_DEFAULTS as _SPLIT_DEFAULTS
 from .stop_all import PARTS as _STOP_PARTS
 
 _BOOM_KINDS = ("game", "free", "app", "extra", "family")      # self_destruct.KINDS, which must not be imported here
@@ -544,6 +544,8 @@ class Settings:
     rank_ladder_rows: int = 5
     rank_ladder_refresh: bool = True
     rank_ladder_refresh_hours: int = 4
+    rank_stripes: str = "rows"
+    rank_cards_first: bool = True
     rank_places: bool = True
     rank_place_step: int = 0
     rank_place_rows: int = 5
@@ -760,8 +762,20 @@ class Settings:
     stop_quit_server: bool = True         # also ends a server mode that runs on its own
     # v4.5.1: playlists and "paid games only" (playlists.py explains every key)
     playlists: list = field(default_factory=list)
-    playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid" or the id of a list
+    playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid", "@free", "@free_first", "@paid_first", "@touch" or the id of a list
     playlist_paid: dict = field(default_factory=lambda: dict(_PAID_DEFAULTS))
+    playlist_split: dict = field(default_factory=lambda: dict(_SPLIT_DEFAULTS))     # v5.4.1: free / paid one after the other
+    # v5.4.1: "every game for a few minutes" (playlists.TOUCH), so that none stays "never played"
+    touch_minutes: int = 5                # every game gets this much playtime, 1-600
+    touch_games: str = "all"              # all | free_first | paid_first | free | paid
+    touch_extra_minutes: int = 1          # runs this much longer, Steam counts whole minutes and a little late
+    touch_parallel: int = 0               # games at the same time, 0 = as many as the settings say
+    # v5.4.1: the list a view begins with (list_start.py explains the values)
+    list_start_tab: str = "all"           # all | open | done | skipped
+    list_start_when: str = "switch"       # switch (every time a view is opened) | start (only when the program starts)
+    list_start_playtime: str = ""         # "" = as above, or one of the four names
+    list_start_achievements: str = ""     # ... here also "checked"
+    list_start_free: str = ""
     # v5.1.8: the dice "What do I play today?" (game_dice.py explains the values)
     dice_state: str = "any"               # any | new (never really played) | started | forgotten
     dice_time: int = 0                    # playthrough at most … hours, 0-500 (0 = never mind)
@@ -798,6 +812,11 @@ class Settings:
     boom_backup: bool = True              # copies of settings, lists and databases before the start
     boom_beat_seconds: float = 1.0        # how often the crash log notes the state of the PC
     boom_keep_logs: int = 10
+    boom_what: str = "idle"               # idle = the whole library | real = the installed games, really started | both
+    boom_phone: bool = False              # may a phone start it? Off counts for admin phones too, stopping always works
+    boom_real_pause: float = 5.0          # seconds between two real games
+    boom_real_max: int = 0                # at most so many real games, 0 = all that are installed
+    boom_real_grace: int = 10             # seconds a real game has to close by itself, then it is ended by force
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
@@ -1643,6 +1662,7 @@ class Settings:
     qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
     qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
     qt_cheats_open: list[str] = field(default_factory=lambda: ["basic"])   # its unfolded parts
+    qt_run_split: int = 50                  # Playtime in two tables: percent of the height for the upper one, 15-85
     qt_demo_rows: int = 0                   # extra test rows for the scroll test (0 = off, max 200000)
 
     @property
@@ -1948,8 +1968,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, playlists, rank_hunter, self_destruct, stop_all
-    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, list_start, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

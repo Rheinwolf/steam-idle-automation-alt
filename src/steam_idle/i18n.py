@@ -3773,3 +3773,9 @@ from .i18n_power_cost import TEXTS as _POWER_COST_TEXTS  # noqa: E402
 
 for _lang, _texts in _POWER_COST_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v5.4.1: which list a view begins with
+from .i18n_list_start import TEXTS as _LIST_START_TEXTS  # noqa: E402
+
+for _lang, _texts in _LIST_START_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

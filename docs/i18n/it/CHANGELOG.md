@@ -15,6 +15,22 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Una stima, e c'è scritto:** il programma non può misurare il consumo. Parte da valori tipici (60 W, 0,373 € per kWh) e lo dice finché non inserisci i tuoi. Se cambi un valore, il passato viene ricalcolato.
 - **Se il PC è acceso comunque:** allora contano solo i pochi watt in più dell'idle, sempre o nelle ore e nei giorni che scegli. È possibile un secondo prezzo per la tariffa notturna, e ci sono 30 valute.
 
+## [5.4.1] – 2026-12-27
+
+### Novità – Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco
+- **Due tabelle, una sopra l'altra:** in «Cosa gira» ora ci sono «Prima i gratuiti, poi quelli a pagamento» e «Prima quelli a pagamento, poi i gratuiti». Ogni tipo ha la propria tabella e non si mescolano mai. Quella in basso parte solo quando quella in alto ha finito. L'ordine scelto, per esempio prima il più vicino all'obiettivo, vale in ogni tabella.
+- **Un solo tipo:** «Solo giochi gratuiti» è nuovo, accanto a «Solo giochi a pagamento».
+- **Avviare ogni gioco per pochi minuti:** nessun gioco resta «mai giocato». Ognuno gira finché ha 5 minuti, poi tocca al successivo. I minuti li imposti tu (da 1 a 600) in Impostazioni → Tempo di gioco, e funziona anche solo per i gratuiti o quelli a pagamento, o un tipo dopo l'altro.
+- **Subito l'elenco giusto:** Impostazioni → Generale → «Primo elenco di una vista» decide quale scheda è selezionata quando passi a tempo di gioco, achievement o pacchetti gratuiti. All'inizio è «Tutti», con «Aperti» non devi più cambiare. Ogni vista può essere diversa e l'app del telefono la segue.
+- **Le tue regole:** scegli dove vanno i giochi senza prezzo e quelli presi in prestito dalla famiglia, e se la tabella in basso può usare i posti lasciati liberi da quella in alto. La linea tra le tabelle si può trascinare.
+
+## [5.4.0] – 2026-12-27
+
+### Novità – Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla
+- **Ora anche davvero:** in «Tipo di autodistruzione» scegli cosa parte: «Tutta la libreria in idle» (come prima), «Tutti i giochi installati, davvero» o «Entrambi: installati davvero, il resto in idle». I giochi veri si aprono con finestre, grafica e audio. Fermando vengono chiusi, se serve con la forza: i progressi non salvati vanno persi.
+- **Nessun telefono può avviarla, nemmeno uno admin:** è così di fabbrica. Al posto dell'avviso rosso il telefono mostra una pagina verde: «Fiuu, che fortuna! Non puoi avviare questa modalità da lontano. Il tuo PC vive ancora.» Solo il PC può consentirlo, con «I telefoni possono avviare questa modalità». Fermare funziona sempre.
+- **Se lo consenti, avvisano entrambi:** l'avviso rosso sul telefono resta com'era. Anche il PC lo mostra, con il nome del telefono, il timer e un pulsante «Disinnesca».
+
 ## [5.3.8] – 2026-12-27
 
 ### Novità – Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC

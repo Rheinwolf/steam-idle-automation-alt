@@ -15,6 +15,22 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Szacunek, i tak jest to opisane:** program nie może zmierzyć poboru mocy. Zaczyna od typowych wartości (60 W, 0,373 € za kWh) i mówi o tym, dopóki nie wpiszesz własnych. Po zmianie wartości przeszłość jest przeliczana.
 - **Gdy PC i tak jest włączony:** wtedy liczy się tylko kilka dodatkowych watów idlowania, zawsze albo w wybranych godzinach i dniach. Można też podać drugą cenę dla taryfy nocnej, a walut jest 30.
 
+## [5.4.1] – 2026-12-27
+
+### Nowość – Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam
+- **Dwie tabele jedna nad drugą:** w „Co działa” są teraz „Najpierw darmowe, potem płatne gry” i „Najpierw płatne, potem darmowe gry”. Każdy rodzaj ma własną tabelę i nigdy się nie mieszają. Dolna rusza dopiero, gdy górna się skończy. Wybrana kolejność, na przykład najpierw najbliżej celu, obowiązuje w każdej tabeli.
+- **Tylko jeden rodzaj:** „Tylko darmowe gry” to nowość, obok „Tylko płatne gry”.
+- **Każda gra przez kilka minut:** żadna gra nie zostaje „nigdy nieuruchomiona”. Każda działa, aż będzie mieć 5 minut, potem rusza następna. Minuty ustawiasz sam (od 1 do 600) w Ustawienia → Czas gry; działa też tylko dla darmowych lub płatnych gier albo jeden rodzaj po drugim.
+- **Od razu właściwa lista:** Ustawienia → Ogólne → „Pierwsza lista widoku” określa, która karta jest wybrana po przejściu do czasu gry, osiągnięć lub darmowych pakietów. Domyślnie „Wszystkie”, a z „Otwarte” nie trzeba już przełączać. Każdy widok może mieć własną, a aplikacja na telefon robi to samo.
+- **Własne zasady:** wybierz, gdzie trafiają gry bez ceny i pożyczone od rodziny oraz czy dolna tabela może używać miejsc wolnych w górnej. Linię między tabelami można przesuwać.
+
+## [5.4.0] – 2026-12-27
+
+### Nowość – Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi
+- **Teraz także naprawdę:** w „Rodzaj samozniszczenia” wybierasz, co się uruchamia: „Cała biblioteka w idle” (jak dotąd), „Wszystkie zainstalowane gry, naprawdę” albo „Oba: zainstalowane naprawdę, reszta w idle”. Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
+- **Żaden telefon nie może go uruchomić, nawet telefon administratora:** tak jest domyślnie. Zamiast czerwonego ostrzeżenia telefon pokazuje zieloną stronę: „Uff, masz szczęście! Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.” Zezwolić może tylko komputer, opcją „Telefony mogą uruchamiać ten tryb”. Zatrzymanie działa zawsze.
+- **Jeśli zezwolisz, ostrzegają oba:** czerwone ostrzeżenie na telefonie zostaje bez zmian. Komputer też je pokazuje, z nazwą telefonu, licznikiem i przyciskiem „Rozbrój”.
+
 ## [5.3.8] – 2026-12-27
 
 ### Nowość – Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC

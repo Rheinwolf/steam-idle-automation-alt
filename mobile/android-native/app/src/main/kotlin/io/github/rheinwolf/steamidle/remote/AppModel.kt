@@ -192,7 +192,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         show(id)
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
         termJob?.cancel(); terminal.reset()
         chat = null; chatError = ""; drafts.clear()
@@ -424,8 +424,12 @@ class AppModel(
     /** The self-destruct mode while its timer runs: lives here, so turning the phone does not start the timer again. */
     var armed by mutableStateOf<Armed?>(null); private set
 
+    /** v5.4.0: the PC lets no phone start it. The green page lies over the app. */
+    var spared by mutableStateOf(false)
+
     fun arm() {
         val pc = current ?: return
+        if (status?.boom?.phone == false) { spared = true; return }
         viewModelScope.launch {
             try { api(pc).arm(SystemClock::elapsedRealtime).let { if (openId == pc.id) armed = it } } catch (e: ApiError) { sorry(e) }
         }
@@ -460,10 +464,18 @@ class AppModel(
     val games get() = if (rule) items.filter { ColumnFilter.matches(query, "${it.name} ${it.appid} ${gameLine(it)}") } else items
     val found get() = if (rule) games.size else total
 
-    fun show(l: GameList = list, f: String = if (l == list) filter else "all", q: String = if (l == list) query else "") {
+    private var placed = false // the first list of this PC got its filter
+
+    /** The page with the lists comes up. */
+    fun openLists() = show(f = if (placed) filter else startFilter(list))
+
+    private fun startFilter(l: GameList) = status?.startFilter(l) ?: "all"
+
+    fun show(l: GameList = list, f: String = if (l == list) filter else startFilter(l), q: String = if (l == list) query else "") {
         val typed = q != query && l == list
         if (l != list) { items = emptyList(); total = 0 }
         list = l; filter = f; query = q
+        placed = status != null
         load(0, if (typed) 350 else 0)
     }
 

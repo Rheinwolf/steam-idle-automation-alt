@@ -64,6 +64,14 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
   - cel z ustawień
 - **Uruchamiaj też gry z listy wykluczeń:** Uwaga: na tej liście są gry online z ochroną przed oszustwami, np. Counter-Strike 2. Pozostają wyłączone, chyba że zdecydujesz inaczej.
 
+## Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam (5.4.1)
+
+- **Dwie tabele jedna nad drugą:** w „Co działa” są teraz „Najpierw darmowe, potem płatne gry” i „Najpierw płatne, potem darmowe gry”. Każdy rodzaj ma własną tabelę i nigdy się nie mieszają. Dolna rusza dopiero, gdy górna się skończy. Wybrana kolejność, na przykład najpierw najbliżej celu, obowiązuje w każdej tabeli.
+- **Tylko jeden rodzaj:** „Tylko darmowe gry” to nowość, obok „Tylko płatne gry”.
+- **Każda gra przez kilka minut:** żadna gra nie zostaje „nigdy nieuruchomiona”. Każda działa, aż będzie mieć 5 minut, potem rusza następna. Minuty ustawiasz sam (od 1 do 600) w Ustawienia → Czas gry; działa też tylko dla darmowych lub płatnych gier albo jeden rodzaj po drugim.
+- **Od razu właściwa lista:** Ustawienia → Ogólne → „Pierwsza lista widoku” określa, która karta jest wybrana po przejściu do czasu gry, osiągnięć lub darmowych pakietów. Domyślnie „Wszystkie”, a z „Otwarte” nie trzeba już przełączać. Każdy widok może mieć własną, a aplikacja na telefon robi to samo.
+- **Własne zasady:** wybierz, gdzie trafiają gry bez ceny i pożyczone od rodziny oraz czy dolna tabela może używać miejsc wolnych w górnej. Linię między tabelami można przesuwać.
+
 ## W co dziś zagram? (5.1.8)
 
 Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast tylko nabijać godziny. Ty decydujesz, co może wypaść.
@@ -79,6 +87,13 @@ Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast ty
 - **Dziennik, który przeżyje awarię:** każdy wiersz trafia od razu na dysk: każda uruchomiona gra, a co sekundę pamięć, procesor i uchwyty. Po awarii aplikacja pokazuje, jak długo wytrzymał komputer, ile gier działało i która była ostatnia.
 - **Siatka bezpieczeństwa:** przed startem aplikacja kopiuje ustawienia, listy i bazy danych. „Zatrzymaj wszystko” działa zawsze, także z telefonu. Po awarii, restarcie lub aktualizacji tryb nigdy nie rusza ani nie wznawia się sam i nie odblokowuje osiągnięć.
 - To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz. Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
+
+### Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi (5.4.0)
+
+- **Teraz także naprawdę:** w „Rodzaj samozniszczenia” wybierasz, co się uruchamia: „Cała biblioteka w idle” (jak dotąd), „Wszystkie zainstalowane gry, naprawdę” albo „Oba: zainstalowane naprawdę, reszta w idle”. Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
+- **Żaden telefon nie może go uruchomić, nawet telefon administratora:** tak jest domyślnie. Zamiast czerwonego ostrzeżenia telefon pokazuje zieloną stronę: „Uff, masz szczęście! Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.” Zezwolić może tylko komputer, opcją „Telefony mogą uruchamiać ten tryb”. Zatrzymanie działa zawsze.
+- **Jeśli zezwolisz, ostrzegają oba:** czerwone ostrzeżenie na telefonie zostaje bez zmian. Komputer też je pokazuje, z nazwą telefonu, licznikiem i przyciskiem „Rozbrój”.
+- „Naprawdę” oznacza: Steam uruchamia grę, jakbyś kliknął Graj. Programy, narzędzia, gry wymagające aktualizacji i wszystko, co wykluczają zabezpieczenia, nie biorą udziału. Gry z innym launcherem być może trzeba zamknąć samemu.
 
 ## Sam uruchamiasz 33. grę (4.4.2)
 
@@ -171,6 +186,7 @@ Komputer nie zaśnie sam, dopóki coś działa. Gdy wszystko się skończy, moż
 - **Twoje miejsce w Steam Ladder (4.5.5):** z własnym kluczem Steam Ladder widzisz też swoje miejsce na świecie, w regionie i w kraju oraz kogo i kiedy wyprzedzisz jako następnego. Bez klucza cała reszta działa tak samo. Klucz pochodzi z twojego konta na steamladder.com, jest zapisywany w postaci zaszyfrowanej i nie trafia nigdzie indziej. Sam program pyta co 10 minut (można zmienić, 5.3.8), częściej tylko po naciśnięciu przycisku, a obok liczb jest link do steamladder.com.
 - **Łowca rankingów: każde następne miejsce, także daleko poza pierwszą setką (5.3.0):** Postęp każdego dnia: aplikacja zapamiętuje twoje miejsce w Steam Ladder przy każdym sprawdzeniu. Obok kraju, regionu i świata widzisz, ile miejsc zyskano od poprzedniego dnia (albo od tygodnia, miesiąca, pierwszego sprawdzenia). Następne miejsca: tabela pokazuje miejsca tuż nad twoim, ile godzin kosztują i kiedy mniej więcej tam dotrzesz. Odstępy, liczbę wierszy i porównanie można ustawić, aż do każdego pojedynczego miejsca. Numery zamiast nazw: Steam Ladder podaje aplikacji nazwy tylko 100 najlepszych. Godziny dla niższych miejsc są najpierw szacowane, a po mniej więcej jednym dniu wynikają z twojego prawdziwego awansu. Aby miejsce naprawdę się zmieniało, aplikacja prosi Steam Ladder o ponowne wczytanie profilu przed sprawdzeniem, najwyżej co 4 godziny; można to wyłączyć.
 - **Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC (5.3.8):** Przycisk tuż przy liczbach: „Zapytaj Steam Ladder ponownie” jest na telefonie w Łączne godziny i w oknie na PC pod twoimi miejscami. Telefon przekazuje polecenie do PC, klucz zostaje tam. Kraj, region i świat naraz: co 10 minut PC wczytuje wszystkie trzy. Przy następnych miejscach przełączasz się między nimi bez nowego zapytania. Nowe godziny o stałych porach: o 0, 4, 8, 12, 16 i 20 aplikacja prosi Steam Ladder o ponowne odczytanie twojego profilu. Gdy odmówi, próbuje ponownie co minutę. Pierwszy raz czeka na najbliższą z tych pór. Oba odstępy można ustawić. Limit na oku: na dole widać, ile z 1000 zapytań na godzinę zużyła ta aplikacja i od kiedy Steam Ladder może odczytać nowe godziny. Aplikacja liczy własne zapytania, bo Steam Ladder tego nie podaje. Po „zbyt wielu zapytaniach” robi godzinę przerwy.
+- **Łowca rankingów: miejsca i godziny na jednej liście, karty z liczbami na górze (5.3.9):** Jedna lista zamiast dwóch: następne miejsca i cele w godzinach są na jednej liście, posortowanej według godzin. Każdy wiersz pokazuje miejsce i godziny obok siebie. Przy celu takim jak 20 000 h widać też, na które miejsce prowadzi (≈ = szacunek). Łatwiej czytać do końca: co drugi wiersz jest cieniowany, a wiersz pod myszą się wyróżnia. Ustawienia → Łowca rankingów → Cieniowanie listy miejsc i celów na przemian oferuje wiersze, kolumny, oba lub nic. Najpierw przegląd: karty z tytułami, łącznym czasem gry, wartością konta i osiągnięciami są teraz nad łowcą rankingów. Można to wyłączyć (Pokazuj karty z liczbami nad łowcą rankingów). Lepszy szacunek: szybki lub wolny awans nie zniekształca już miejsc tuż pod top 100, a każdy wiersz liczy z tempem podanym nad listą.
 
 ### Porównanie samych płatnych gier, godziny na żywo na iPhonie (4.8.7)
 

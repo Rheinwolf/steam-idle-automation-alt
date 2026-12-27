@@ -15,6 +15,22 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Eine Schätzung, und so steht es auch da:** Das Programm kann den Verbrauch nicht messen. Es beginnt mit typischen Werten (60 W, 0,373 € pro kWh) und sagt das dazu, bis du deine eigenen einträgst. Änderst du einen Wert, wird die Vergangenheit neu gerechnet.
 - **Wenn der PC sowieso an ist:** Dann zählen nur die paar Watt, die das Idlen zusätzlich braucht, immer oder zu den Uhrzeiten und Tagen, die du auswählst. Ein zweiter Preis für Nachtstrom geht auch, dazu 30 Währungen.
 
+## [5.4.1] – 2026-12-27
+
+### Neu – Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste
+- **Zwei Tabellen übereinander:** Unter „Was läuft“ gibt es jetzt „Erst kostenlose, dann bezahlte Spiele“ und „Erst bezahlte, dann kostenlose Spiele“. Jede Sorte hat ihre eigene Tabelle, gemischt wird nie. Die untere startet erst, wenn die obere durch ist. Die gewählte Reihenfolge, zum Beispiel am nächsten am Ziel zuerst, gilt in jeder Tabelle.
+- **Nur eine Sorte:** „Nur kostenlose Spiele“ ist neu, neben „Nur bezahlte Spiele“.
+- **Jedes Spiel kurz anspielen:** Kein Spiel bleibt „nie gespielt“. Jedes läuft, bis es 5 Minuten hat, dann ist das nächste dran. Die Minuten stellst du selbst ein (1 bis 600) unter Einstellungen → Spielzeit, und es geht auch nur für kostenlose oder bezahlte Spiele oder eine Sorte nach der anderen.
+- **Gleich die richtige Liste:** Einstellungen → Allgemein → „Welche Liste zuerst“ legt fest, welcher Reiter beim Wechsel zu Spielzeit, Achievements oder Gratis-Paketen ausgewählt ist. Ab Werk ist es „Alle“, mit „Offen“ entfällt das ewige Umschalten. Jede Ansicht darf abweichen, und die Handy-App macht mit.
+- **Eigene Regeln:** Du bestimmst, wohin Spiele ohne Preis und aus der Familie geliehene Spiele gehören und ob die untere Tabelle Plätze nutzen darf, die die obere frei lässt. Die Linie zwischen den Tabellen lässt sich ziehen.
+
+## [5.4.0] – 2026-12-27
+
+### Neu – Selbstzerstörungsmodus: installierte Spiele in echt, und kein Handy darf ihn starten
+- **Jetzt auch in echt:** Unter „Art der Selbstzerstörung“ wählst du, was startet: „Die ganze Bibliothek im Idle“ (wie bisher), „Alle installierten Spiele in echt“ oder „Beides: Installierte in echt, der Rest im Idle“. Echte Spiele öffnen sich mit Fenster, Grafik und Ton. Beim Stoppen werden sie geschlossen, notfalls mit Gewalt: Nicht gespeicherter Fortschritt ist weg.
+- **Kein Handy darf ihn starten, auch kein Admin-Handy:** So ist es ab Werk. Statt der roten Warnung zeigt das Handy eine grüne Seite: „Puh, Glück gehabt! Du kannst diesen Modus nicht aus der Ferne starten. Dein PC lebt weiter.“ Erlauben kann es nur der PC, mit „Handys dürfen diesen Modus starten“. Stoppen geht immer.
+- **Wenn du es erlaubst, warnen beide:** Die rote Warnung am Handy bleibt, wie sie war. Auch der PC zeigt sie, mit dem Namen des Handys, dem Timer und dem Knopf „Entschärfen“.
+
 ## [5.3.8] – 2026-12-27
 
 ### Neu – Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC

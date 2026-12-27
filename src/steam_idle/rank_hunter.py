@@ -46,6 +46,7 @@ AREAS = ("country", "region", "world")
 GOAL_MODES = ("list", "step")
 CLOCKS = ("seconds", "minutes", "days")
 DAYS = ("total", "split", "off")
+STRIPES = ("rows", "columns", "both", "off")
 VIEWS = ("all", "paid", "known")       # known: without the games Steam "is learning about"
 # From how many hours each title counts.
 TITLES = (0, 1_000, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000)
@@ -78,13 +79,15 @@ DEFAULTS: dict = {
     "rank_ladder_rows": 5,
     "rank_ladder_refresh": True,    # let Steam Ladder read the profile again before a look
     "rank_ladder_refresh_hours": 4, # at fixed times of the day, counted from midnight; the button does it as soon as they allow it
+    "rank_stripes": "rows",         # how the list of places and goals is shaded
+    "rank_cards_first": True,       # the number cards of the statistics page above the rank hunter
     "rank_places": True,            # the next places, also below the named players
     "rank_place_step": 0,           # 1 = every single place, 0 = automatic
     "rank_place_rows": 5,
     "rank_place_since": "day",      # what the own place is compared with
 }
 CHOICES = {"rank_pace": PACES, "rank_ladder_area": AREAS, "rank_goal_mode": GOAL_MODES, "rank_clock": CLOCKS,
-           "rank_view": VIEWS, "rank_days": DAYS, "rank_place_since": tuple(rank_places.SINCE)}
+           "rank_view": VIEWS, "rank_days": DAYS, "rank_stripes": STRIPES, "rank_place_since": tuple(rank_places.SINCE)}
 LIMITS = {"rank_far_goal": (0, 100_000_000), "rank_decimals": (0, rank_digits.MOST), "rank_live_rate": (1, 30), "rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_window_days": (1, 90),
           "rank_min_hours": (1, 168), "rank_history_days": (0, 3650),
           "rank_ladder_minutes": (0, 43_200), "rank_ladder_refresh_hours": (4, 24), "rank_ladder_rows": (1, 100),
@@ -730,7 +733,7 @@ def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
             only: Optional[Container[int]] = None) -> tuple[Optional[float], list[float]]:
     """(how far the queue gets or None for endless, playtime of the games a target decides about).
     ``only``: the games this total is about, None = all."""
-    from .scheduler import SKIP_PLAYTIME, TARGET_BUFFER_HOURS, game_target, select_games
+    from .scheduler import SKIP_PLAYTIME, buffer_hours, game_target, select_games
     opts = options_from(settings)
     chosen = select_games(games, done, settings)
     left = 0.0
@@ -742,7 +745,7 @@ def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
         if only is not None and not mine(g):
             continue
         target = game_target(g.appid, settings)
-        hours = target - g.playtime_hours + TARGET_BUFFER_HOURS if target > 0 else float(settings.hours_per_game or 0)
+        hours = target - g.playtime_hours + buffer_hours(settings) if target > 0 else float(settings.hours_per_game or 0)
         if hours <= 0:
             return None, []
         if mine(g):
