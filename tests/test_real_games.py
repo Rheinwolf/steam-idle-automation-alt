@@ -1,6 +1,7 @@
 """v5.4.0: the installed games for real, with stand-ins: small programs in a made-up Steam folder. Steam is never asked."""
 from __future__ import annotations
 
+import ctypes
 import os
 import shutil
 import subprocess
@@ -63,7 +64,9 @@ class Steam(unittest.TestCase):
         path = folder / "bin" / ("game.exe" if WINDOWS else "game")
         path.parent.mkdir(exist_ok=True)
         if WINDOWS:
-            shutil.copy(Path(os.environ["SystemRoot"]) / "System32" / "PING.EXE", path)
+            system = ctypes.create_unicode_buffer(260)          # asked of Windows itself, not of a variable
+            self.assertTrue(ctypes.windll.kernel32.GetSystemDirectoryW(system, 260))
+            shutil.copy(Path(system.value) / "PING.EXE", path)
         else:
             subprocess.run([CC, "-x", "c", "-", "-o", str(path)], input=STUBBORN.encode(), check=True)
         return path
