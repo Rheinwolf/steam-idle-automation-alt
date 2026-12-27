@@ -16,6 +16,37 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 17 languages. The Android app gets no access to the microphone; the iPhone asks once.
 - **iPhone: also with Siri and Shortcuts:** “Command for GAMING-PC” asks for the sentence, repeats what it understood and then does it.
 
+## [5.4.7] – 2026-12-27
+
+### Added – Android: a widget for the home screen
+- **Your PC on the home screen:** the widget shows progress, remaining time and the running games with their covers, which fill with colour as they get closer to the goal. It adapts to its size, from a narrow strip to a whole list. A tap opens the matching page or the game, one button asks again, another starts or stops. The widget can only stop achievements, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** which PC, playtime, achievements, Free Packages or everything at a glance, light or dark, transparency, text size, number and order of the games and much more. Add it in the app settings or by holding a free spot on the home screen; from Android 12 on, hold the widget to change it.
+- **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
+- **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
+
+## [5.4.6] – 2026-12-27
+
+### Added – What idling costs in electricity
+- **A plain amount instead of a feeling:** the statistics page on the PC and the *Playtime* page on the phone show what idling costs today, in 7 days, this month, this year and in total. Hours that are already recorded count as well. Many games at once are still one PC, so its power is only counted once.
+- **An estimate, and marked as one:** the program cannot measure the power draw. It starts with typical values (60 W, 0.373 € per kWh) and says so until you enter your own. If you change a value, the past is recalculated.
+- **If the PC is on anyway:** then only the few extra watts of idling count, always or at the hours and days you choose. A second price for the night rate is possible, and 30 currencies.
+
+## [5.4.5] – 2026-12-27
+
+### Added – Catch-up calculator for the playtime ranking of a game
+- **When do you pass whom:** type in the hours of other players, several at once if you like. The app shows how long it takes and on which day you are in front: if they stop, if they go on as before, and if they run it 24/7. Your own hours are already there.
+- **A link instead of typing:** paste the link to a public Steam profile, then the PC gets the hours and the pace of the last two weeks from Steam itself. For typed hours the app works out the pace as soon as you type them in again a day later.
+- **It also says “never”:** a game counts at most 24 hours a day, so nobody who runs it around the clock can be caught. The app also warns you when your target playtime would stop the game before that.
+- **Where to find it:** right-click a game in the playtime list → “Catch up in the ranking …”, or the button “Catch-up calculator” on the statistics page. The phone shows the result on the page of the game. The app does not read the rankings of single games on steamladder.com; a link opens them.
+
+## [5.4.4] – 2026-12-27
+
+### Added – A small party when your total playtime reaches a goal, on the PC and on the phone
+- **20,000 hours happen only once:** when your total playtime reaches a goal, the PC and the phone app say so. Every goal is celebrated exactly once, also after a restart. If you passed it up to 7 days before this update, the party is made up for.
+- **It does not get in the way:** a small note with the button “Show picture”, nothing more. It waits while you are playing yourself, and at night until the morning.
+- **A picture to share:** your hours, the days without a break, the date and the number of games, wide, square or upright. On the PC you save or copy it, on the phone you share it. It stays on your device until you do. All reached goals are kept under *Reached goals*.
+- **Your goals:** 20,000 hours is only the start. Under *Settings → Rank hunter → Party at a goal* you enter as many as you like, also with names, or celebrate the goals of the countdown. Confetti, quiet hours, colours and what is on the picture can be set, too.
+
 ## [5.4.2] – 2026-12-27
 
 ### Added – Every open trading card in one sweep, with a message when a card has arrived

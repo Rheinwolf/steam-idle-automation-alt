@@ -10,6 +10,24 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +21 (`tests`)
 
+## [5.4.6] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_power_cost.py`)
+
+## [5.4.5] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
+## [5.4.4] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +45 (`tests`)
+
 ## [5.4.3] – 2026-12-27
 
 ### Nouveau – Des listes de même taille dans chaque mode, et seulement des lignes entières

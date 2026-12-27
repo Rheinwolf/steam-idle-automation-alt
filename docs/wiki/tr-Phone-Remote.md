@@ -161,6 +161,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
 - **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
 
+## Android: ana ekran için widget (5.4.7)
+
+- **Bilgisayarın ana ekranda:** widget ilerlemeyi, kalan süreyi ve çalışan oyunları kapaklarıyla gösterir; kapaklar hedefe yaklaştıkça renkle dolar. İnce bir şeritten tam bir listeye kadar boyutuna uyum sağlar. Dokununca ilgili sayfa ya da oyun açılır, bir düğme yeniden sorar, bir diğeri başlatır veya durdurur. Widget başarımları yalnızca durdurabilir, çünkü uygulama açmadan önce onay ister.
+- **Her widget'ın kendi ayarları var:** hangi bilgisayar, oyun süresi, başarımlar, ücretsiz paketler ya da hepsi bir arada, açık veya koyu, saydamlık, yazı boyutu, oyunların sayısı ve sırası ve çok daha fazlası. Uygulama ayarlarından ya da ana ekranda boş bir yere basılı tutarak ekleyebilirsin; Android 12'den itibaren değiştirmek için widget'a basılı tut.
+- **Pili korur, dışarıdayken de:** 30 dakikada bir sorar (ayarlanabilir ya da yalnızca dokununca), pil azaldığında ara verir ve Cloudflare posta kutun üzerinden de çalışır. Uygulama ya da “Hemen haber ver” açıkken yalnızca dinler. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır. Demoda yalnızca uydurma bilgisayarı gösterir.
+- **Android: “Oyun kapaklarını göster” kapatılabilir:** o zaman ne uygulama ne de widget Steam'den resim yükler. Gizlilik politikası bu anahtarı zaten vaat ediyordu, ama şimdiye kadar yalnızca iPhone uygulamasında vardı.
+
 ## Android uygulaması: PC olmadan deneyin (5.2.8)
 
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.
@@ -351,3 +358,9 @@ PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretl
 **Proton VPN ve benzerleri burada işe yaramaz:** telefonu kendi cihazlarınıza değil internete götürürler ve Android aynı anda yalnızca bir VPN çalıştırır. Tailscale (kişisel kullanım için ücretsiz) kendi cihazlarınızı doğrudan ve şifreli bağlar.
 
 Geliştiriciler: API [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md) içinde açıklanmıştır.
+
+## Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda (5.4.4)
+
+- **20.000 saat yalnızca bir kez olur:** toplam oyun süren bir hedefe ulaşınca PC ve telefon uygulaması haber verir. Her hedef, yeniden başlatmadan sonra bile tam bir kez kutlanır. Hedefi bu güncellemeden en fazla 7 gün önce geçtiysen kutlama sonradan yapılır.
+- **Rahatsız etmez:** “Resmi göster” düğmesi olan küçük bir bildirim, o kadar. Sen oynarken bekler, geceleri de sabaha kadar bekler.
+- **Paylaşılacak bir resim:** saatlerin, aralıksız gün sayısı, tarih ve oyun sayısı; geniş, kare veya dikey. PC'de kaydeder ya da kopyalarsın, telefonda paylaşırsın. O zamana kadar cihazında kalır. Ulaşılan tüm hedefler *Ulaşılan hedefler* altında durur.

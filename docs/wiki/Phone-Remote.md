@@ -161,6 +161,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
 - **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
 
+## Android: a widget for the home screen (5.4.7)
+
+- **Your PC on the home screen:** the widget shows progress, remaining time and the running games with their covers, which fill with colour as they get closer to the goal. It adapts to its size, from a narrow strip to a whole list. A tap opens the matching page or the game, one button asks again, another starts or stops. The widget can only stop achievements, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** which PC, playtime, achievements, Free Packages or everything at a glance, light or dark, transparency, text size, number and order of the games and much more. Add it in the app settings or by holding a free spot on the home screen; from Android 12 on, hold the widget to change it.
+- **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
+- **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
+
 ## Android app: try it without a PC (5.2.8)
 
 - **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.
@@ -351,3 +358,9 @@ Install [Tailscale](https://tailscale.com/) on PC and phone and use the address 
 **Proton VPN & co. don't help here:** they lead your phone to the internet, not to your own devices, and Android runs only one VPN at a time. Tailscale (free for private use) connects your own devices directly and encrypted.
 
 Developers: the API is described in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## A small party when your total playtime reaches a goal, on the PC and on the phone (5.4.4)
+
+- **20,000 hours happen only once:** when your total playtime reaches a goal, the PC and the phone app say so. Every goal is celebrated exactly once, also after a restart. If you passed it up to 7 days before this update, the party is made up for.
+- **It does not get in the way:** a small note with the button “Show picture”, nothing more. It waits while you are playing yourself, and at night until the morning.
+- **A picture to share:** your hours, the days without a break, the date and the number of games, wide, square or upright. On the PC you save or copy it, on the phone you share it. It stays on your device until you do. All reached goals are kept under *Reached goals*.

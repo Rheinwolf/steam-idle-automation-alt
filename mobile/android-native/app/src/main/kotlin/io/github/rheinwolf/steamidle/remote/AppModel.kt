@@ -29,6 +29,7 @@ import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
+import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Heard
 import io.github.rheinwolf.steamidle.remote.core.Order
@@ -41,6 +42,7 @@ import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.Reached
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadError
@@ -66,6 +68,7 @@ import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
+import io.github.rheinwolf.steamidle.remote.ui.Pictures
 import io.github.rheinwolf.steamidle.remote.watch.Letter
 import io.github.rheinwolf.steamidle.remote.watch.News
 import kotlinx.coroutines.CoroutineDispatcher
@@ -92,6 +95,8 @@ interface Phone {
     /** A VPN is on. */
     val vpn: Boolean get() = false
     suspend fun check() {}
+    /** Fresh numbers of a PC, for the widgets. */
+    suspend fun seen(pc: String, status: Status) {}
     /** The user reads this chat: its notification can go. */
     fun readChat(pc: String, chat: String) {}
     object None : Phone
@@ -170,7 +175,7 @@ class AppModel(
         val old = prefs
         if (p.road != old.road) Api.forgetWays()
         Api.use(p)
-        prefs = p
+        prefs = p; Pictures.on = p.covers
         val chats = p.shared() != old.shared() || p.kept() != old.kept() || p.chatSyncWhat != old.chatSyncWhat
         viewModelScope.launch { withContext(disk) { store.save(p, old); if (sync) phone.sync() }; if (chats) syncChat() }
     }
@@ -236,7 +241,7 @@ class AppModel(
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
             withContext(disk) { store.save(id, null); store.forgetChat(id) }
-            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, netRead = prefs.netRead - id))
+            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, partySeen = prefs.partySeen - id, netRead = prefs.netRead - id))
             withContext(disk) { phone.sync() }
             show(null)
             if (!prefs.overview) startPc?.let(::open)
@@ -256,6 +261,7 @@ class AppModel(
             val s = api(pc).status()
             if (openId != pc.id) return
             status = s; conn = Conn.Online; roadError = ""; fails = 0
+            viewModelScope.launch(disk) { phone.seen(pc.id, s) }
             if (s.host.isNotEmpty() && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os))
                 edit(pc.id) { it.copy(name = s.host, version = s.version, app = s.app, os = s.os) }
             val fresh = ping?.version != s.version // first contact, or the PC program was updated
@@ -378,6 +384,16 @@ class AppModel(
         } finally {
             if (openId == pc.id && setting[key] === value) setting -= key
         }
+    }
+
+    /** The goals of the total playtime that are behind, and how their picture looks (PC v5.4.4+). */
+    val party: Party? get() = details?.optJSONObject("party")?.let(::Party)?.takeIf { it.reached.isNotEmpty() }
+    /** A goal of the last two weeks whose picture was not looked at yet. */
+    val freshGoal: Reached? get() = party?.fresh(prefs.partySeen[openId] ?: 0)
+
+    fun sawParty() {
+        val id = openId ?: return; val goal = party?.newest ?: return
+        if (goal.at > (prefs.partySeen[id] ?: 0)) set(prefs.copy(partySeen = prefs.partySeen + (id to goal.at)), sync = false)
     }
 
     suspend fun loadDetails() { 
@@ -725,6 +741,16 @@ class AppModel(
         }
     }
 
+    /** A tap on a widget: its PC and the page it shows, null = the first page of the PC. */
+    fun goTo(pc: String, page: Page?) {
+        viewModelScope.launch {
+            snapshotFlow { loaded }.first { it }
+            if (pcs.none { it.id == pc }) return@launch
+            if (openId != pc) open(pc)
+            jump = page
+        }
+    }
+
     /** Changes something in the messenger, then the letters go out. */
     fun talk(work: (ChatClient) -> Unit) {
         val c = chat ?: return
@@ -879,7 +905,7 @@ class AppModel(
     // Stays at the very end: a quick phone runs this at once, and everything it touches must exist by then.
     init {
         viewModelScope.launch {
-            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; oldApp = old }
+            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; Pictures.on = p.covers; oldApp = old }
             Api.use(prefs)
             loaded = true
             startPc?.let { open(it) }

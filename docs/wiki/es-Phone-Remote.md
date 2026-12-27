@@ -161,6 +161,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Actualizaciones automáticas después:** de forma predeterminada la app solo avisa de versiones nuevas y no vuelve a subir sola. Se elige en los ajustes avanzados de actualizaciones de la app.
 - **Nombre nuevo:** la app del móvil se llama ahora *SIA: Remote Control* en Android y iPhone, abreviado *SIA Remote* bajo el icono. SIA significa Steam Idle Automation. Tus PC vinculados se conservan. En el iPhone no se puede volver atrás porque Apple no lo permite.
 
+## Android: un widget para la pantalla de inicio (5.4.7)
+
+- **Tu PC en la pantalla de inicio:** el widget muestra el progreso, el tiempo restante y los juegos en marcha con su carátula, que se llena de color a medida que se acerca la meta. Se adapta a su tamaño, desde una tira estrecha hasta una lista entera. Un toque abre la página correspondiente o el juego, un botón vuelve a preguntar y otro inicia o detiene. El widget solo puede detener los logros, porque la app pregunta antes de desbloquearlos.
+- **Cada widget con sus propios ajustes:** qué PC, tiempo de juego, logros, paquetes gratis o todo de un vistazo, claro u oscuro, transparencia, tamaño del texto, número y orden de los juegos y mucho más. Añádelo en los ajustes de la app o manteniendo pulsado un hueco libre de la pantalla de inicio; desde Android 12, mantén pulsado el widget para cambiarlo.
+- **Cuida la batería, también fuera de casa:** pregunta cada 30 minutos (ajustable, o solo al tocar), hace una pausa con poca batería y funciona también a través de tu buzón de Cloudflare. Mientras la app o «Avisar al instante» esté activa, simplemente escucha. Si no se llega al PC, se quedan los últimos números con su hora. En la demo solo muestra el PC inventado.
+- **Android: «Mostrar portadas de juegos» se puede desactivar:** entonces ni la app ni el widget cargan imágenes de Steam. La política de privacidad ya prometía este interruptor, pero hasta ahora solo lo tenía la app del iPhone.
+
 ## App para Android: probarla sin PC (5.2.8)
 
 - **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.
@@ -351,3 +358,9 @@ Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la direcc
 **Proton VPN y similares no sirven aquí:** llevan el teléfono a internet, no a tus propios dispositivos, y Android solo permite una VPN a la vez. Tailscale (gratis para uso privado) conecta tus dispositivos directamente y cifrado.
 
 Desarrolladores: la API está descrita en [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil (5.4.4)
+
+- **20.000 horas solo se cumplen una vez:** cuando tu tiempo total de juego llega a una meta, el PC y la aplicación móvil te avisan. Cada meta se celebra exactamente una vez, también tras un reinicio. Si la superaste hasta 7 días antes de esta actualización, la fiesta se recupera.
+- **No molesta:** un pequeño aviso con el botón «Ver imagen», nada más. Espera mientras juegas tú mismo, y por la noche hasta la mañana.
+- **Una imagen para compartir:** tus horas, los días seguidos, la fecha y el número de juegos, en formato ancho, cuadrado o vertical. En el PC la guardas o la copias, en el móvil la compartes. Hasta entonces se queda en tu dispositivo. Todas las metas alcanzadas están en *Metas alcanzadas*.

@@ -480,6 +480,10 @@ steam-idle serve playtime
 | 5.4.1 | Gratis en betaalde games na elkaar, en jij kiest de eerste lijst | ✅ |
 | 5.4.2 | Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is | ✅ |
 | 5.4.3 | Lijsten in elke modus even groot, en alleen hele rijen | ✅ |
+| 5.4.4 | Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon | ✅ |
+| 5.4.5 | Inhaalcalculator voor de speeltijdranglijst van een game | ✅ |
+| 5.4.6 | Wat idlen aan stroom kost | ✅ |
+| 5.4.7 | Android: een widget voor het startscherm | ✅ |
 | 5.4.8 | Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app | ✅ |
 
 ## Community
