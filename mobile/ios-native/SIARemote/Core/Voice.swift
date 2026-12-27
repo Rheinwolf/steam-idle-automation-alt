@@ -8,7 +8,7 @@ struct VoiceGame: Equatable {
 
 /// Something that can be done with a tap: a command for the PC (`action`) or the page of a `game` (no action).
 struct VoiceOrder {
-    var title: String, action: String, extra: JSON = [:], game: VoiceGame?, note = ""
+    var title: String, action: String, extra: JSON = [:], game: VoiceGame? = nil, note = ""
     /// Unlocking cannot be undone, so it never runs without a tap on its own button.
     var careful: Bool { action == "achievements_start" }
 }
