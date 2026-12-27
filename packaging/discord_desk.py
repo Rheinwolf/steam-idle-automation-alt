@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from discord_texts import ENGLISH, LANGUAGES, MAIN, Language  # noqa: E402
+from discord_texts import BIG, ENGLISH, LANGUAGES, MAIN, Language  # noqa: E402
 from release_notes import section  # noqa: E402
 
 REPO = "Rheinwolf/steam-idle-automation"     # fixed: nothing from outside ends up in an address
@@ -371,17 +371,19 @@ def number(version: str) -> tuple[int, ...]:
 
 
 def finished_versions(repo: str, token: str = "", send=http) -> list[str]:
-    """Versions whose release is finished (no pre-release), ascending."""
+    """Versions whose release is finished, ascending. A pre-release is still being built, unless a newer one is
+    finished: then it stays one because some file could not be built for it."""
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "discord-desk"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     found, page = [], 1
     while True:
         releases = send("GET", f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}", headers)
-        found += [r["tag_name"][1:] for r in releases
-                  if not r["draft"] and not r["prerelease"] and re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
+        found += [(number(r["tag_name"][1:]), r["prerelease"]) for r in releases
+                  if not r["draft"] and re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
         if len(releases) < 100:
-            return sorted(found, key=number)
+            newest = max((version for version, building in found if not building), default=())
+            return [".".join(map(str, version)) for version, _ in sorted(found) if version <= newest]
         page += 1
 
 
@@ -442,8 +444,16 @@ def embeds(version: str, folder: str, repo: str, root: Path = ROOT) -> list[dict
              "color": BLUE} for i, part in enumerate(parts)]
 
 
+def announcement(version: str, folder: str, repo: str, root: Path = ROOT) -> list[dict]:
+    """The headline and the first three points of a big version."""
+    headline, text = news(version, folder, repo, root)
+    points = re.findall(r"^- .*(?:\n  .*)*", text, re.M)[:3]
+    return [{"title": f"{BIG[version]} {headline}"[:256], "url": f"https://github.com/{repo}/releases/tag/v{version}",
+             "description": pieces("\n\n".join(points) or headline)[0], "footer": {"text": f"v{version}"}, "color": BLUE}]
+
+
 def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool = False, root: Path = ROOT) -> int:
-    """How many change logs were posted, in all languages. An empty channel gets the newest ``last`` (0 = all); after
+    """The change logs, and announcements for the big versions. Returns how many change logs were posted, in all languages. An empty channel gets the newest ``last`` (0 = all); after
     that whatever is newer than the oldest one there. Discord limits every channel by itself, so they run side by side."""
     gid, me = discord.guild()["id"], discord("GET", "/users/@me")["id"]
     channels = discord("GET", f"/guilds/{gid}/channels")
@@ -455,14 +465,18 @@ def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool =
         if channel is None:
             print(f"::notice::no channel {language.news} for {language.name}, run setup first")
             return 0
-        return post_log(discord, language, channel, me, versions, last, redo, root)
+        count = post_log(discord, language, channel, me, versions, last, redo, root)
+        channel = news_rooms.get((language.category, same(language.announcements)))
+        if channel:
+            post_log(discord, language, channel, me, [v for v in versions if v in BIG], 0, redo, root, announcement)
+        return count
 
     with ThreadPoolExecutor(6) as pool:
         return sum(pool.map(run, LANGUAGES))
 
 
 def post_log(discord: Discord, language: Language, channel: str, me: str, versions: list[str], last: int, redo: bool,
-             root: Path) -> int:
+             root: Path, make=embeds) -> int:
     there, seen, total, folder = set(), {}, 0, language.folder
     for message in discord.messages(channel):
         match = message["author"]["id"] == me and message["embeds"] and re.search(
@@ -487,7 +501,7 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
         if f"## [{version}]" not in known:
             print(f"::notice::{language.name}: no change log for v{version}")
             continue
-        for embed in embeds(version, folder, discord.repo, root):
+        for embed in make(version, folder, discord.repo, root):
             discord("POST", f"/channels/{channel}/messages",
                     {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
         total += 1

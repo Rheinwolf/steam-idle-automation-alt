@@ -496,6 +496,7 @@ steam-idle serve playtime
 | 3.0.5 | Lijsten in elke modus even groot, en alleen hele rijen | ✅ |
 | 3.0.6 | Eén nummer voor elke wijziging en een pagina voor hulp en contact | ✅ |
 | 3.0.7 | Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon | ✅ |
+| 3.0.8 | Inhaalcalculator voor de speeltijdranglijst van een game | ✅ |
 
 ## Community
 
