@@ -164,7 +164,8 @@ class Card(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         old = cfg.DATA_DIR
-        cfg.set_data_dir(Path(tmp.name))
+        self.folder = Path(tmp.name)
+        cfg.set_data_dir(self.folder)
         self.addCleanup(cfg.set_data_dir, old)
         patch = mock.patch.object(cost_view, "in_background", lambda _o, work, done: done(work()))
         patch.start()
@@ -175,7 +176,7 @@ class Card(unittest.TestCase):
 
     def run_for(self, hours):
         end = int(time.time())
-        (cfg.DATA_DIR / f"play_history_{dt.date.today().year}.json").write_text(json.dumps(
+        (self.folder / f"play_history_{dt.date.today().year}.json").write_text(json.dumps(
             {"version": 1, "accounts": {"1": {pc.KIND_OF["playtime"]: {f"{end - hours * 3600}-10": end}}}}), encoding="utf-8")
 
     def test_nothing_recorded(self):
