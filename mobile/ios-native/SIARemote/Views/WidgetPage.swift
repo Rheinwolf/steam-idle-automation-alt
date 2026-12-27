@@ -41,6 +41,6 @@ struct WidgetPage: View {
             .background(LinearGradient(colors: ink.ground, startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(.primary.opacity(0.08)))
-            .frame(maxWidth: width == 158 ? nil : .infinity)
+            .frame(maxWidth: width == 158 ? nil : .infinity, alignment: .leading)
     }
 }
