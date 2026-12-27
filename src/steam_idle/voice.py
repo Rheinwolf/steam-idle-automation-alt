@@ -232,6 +232,15 @@ def understand(heard: str, lang: str, snap: Any) -> dict:
         if found and not _without(_without(left, words["around"])[0], words["fill"])[0]:
             return answer("slots", 1 <= number <= SLOTS, value=max(1, min(SLOTS, number)))
 
+    for phrase in words["unlock"]:              # a verb that only fits one part: "Erfolge freischalten"
+        left, hits = text, []
+        for piece in phrase.split():
+            left, hit = _without(left, (piece,))
+            hits.append(hit)
+        if all(hits) and _about(left, table) == "achievements":
+            exact = [x for x in find((text,), snap, table) if x[0] >= 1.0]
+            return answer("start", not exact, exact, part="achievements")
+
     verbs = list(dict.fromkeys(_verbs(whole, table) + _verbs(text, table)))
     for verb, rest in verbs:                # first what the program itself can do: it leaves no word over
         about = _about(rest, table)

@@ -40,6 +40,15 @@ class German(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(said(text, **more), (kind, what, sure))
 
+    def test_unlocking_is_a_start(self):
+        self.check(*((t, "start", "achievements", True) for t in ("Erfolge freischalten", "Schalte die Erfolge frei", "Bitte Erfolge freischalten")))
+        for lang, text in {"en": "unlock achievements", "fr": "débloque les succès", "es": "desbloquea los logros", "it": "sblocca gli obiettivi", "pt-BR": "desbloqueie as conquistas",
+                           "nl": "ontgrendel prestaties", "pl": "odblokuj osiągnięcia", "ru": "открой достижения", "uk": "відкрий досягнення", "tr": "başarımları aç",
+                           "ja": "実績を解除して", "zh-CN": "解锁成就", "zh-TW": "解鎖成就", "ko": "도전 과제 해제해 줘", "ar": "افتح الإنجازات", "hi": "उपलब्धियाँ अनलॉक करो"}.items():
+            with self.subTest(text):
+                self.assertEqual(said(text, lang), ("start", "achievements", True))
+        self.assertNotEqual(said("Erfolge")[0], "start")
+
     def test_games(self):
         self.check(("Starte Buckshot Roulette", "game_start", "Buckshot Roulette", True),
                    ("Starte bitte das Spiel Portal 2", "game_start", "Portal 2", True),

@@ -129,6 +129,8 @@ struct Ping {
     var canPhones: Bool { capabilities.contains("phones") }
     /// The settings of the program (PC v5.3.6+).
     var canSettings: Bool { capabilities.contains("settings") }
+    /// The PC understands sentences (v5.4.2+).
+    var canVoice: Bool { capabilities.contains("voice") }
     /// The messenger is switched on there (v4.9.6+).
     var canChat: Bool { capabilities.contains("chat") }
     /// The PC can be reached on the road (v4.5.9+).

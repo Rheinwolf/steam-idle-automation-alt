@@ -2,6 +2,7 @@
 
 Per language one block, per line one meaning and its phrases, separated by commas. Case, accents and punctuation do not matter.
 ``on`` and ``off`` are verbs that stand around the name ("mach … an"); ``fill`` is what may be left out at both ends;
+``unlock`` starts the achievements and nothing else.
 ``not`` only makes the program ask again. English is understood everywhere.
 """
 from __future__ import annotations
@@ -16,6 +17,7 @@ off: turn|off, switch|off, shut|down
 all: everything, all, all games, every game, the lot, all of them
 playtime: playtime, play time, playtimes, hours, idling, collecting hours, farming hours, hour boosting
 achievements: achievements, achievement, trophies, unlocking, unlocking achievements
+unlock: unlock, unlocking
 free: free packages, free games, free package, free stuff, freebies, free licenses, claiming
 slots: at once, at the same time, in parallel, parallel, simultaneously, slots, places
 around: games, game, set, to, change, use, run, start, make it, play, number of, idle
@@ -34,6 +36,7 @@ off: mach|aus, mache|aus, schalte|aus, schalt|aus, schalte|ab, halte|an, halt|an
 all: alles, alle, alle spiele, sämtliche spiele, jedes spiel, das ganze, komplett alles
 playtime: spielzeit, spielzeiten, stunden, stunden sammeln, idlen, idling, das idlen, zeit sammeln, spielstunden, spielzeit sammeln
 achievements: erfolge, erfolg, achievements, achievement, errungenschaften, trophäen, erfolge freischalten, freischalten
+unlock: freischalten, schalte|frei, schalt|frei, freischaltung
 free: gratis pakete, gratispakete, gratis spiele, gratisspiele, kostenlose pakete, kostenlose spiele, gratis lizenzen, gratis sachen, freie pakete, gratis
 slots: gleichzeitig, parallel, auf einmal, zugleich, plätze, slots, parallele, gleichzeitige
 around: spiele, spiel, spielen, setze, setz, stelle, stell, auf, lass, laufen, nimm, mach, starte, anzahl, zahl, die, der, idle
@@ -52,6 +55,7 @@ off: mets|en pause, mets|à l'arrêt
 all: tout, tous, tous les jeux, toutes, chaque jeu, l'ensemble
 playtime: temps de jeu, heures, heures de jeu, le temps, idle, collecte d'heures
 achievements: succès, les succès, trophées, déblocage, déblocage des succès
+unlock: débloque, débloquer, débloquez
 free: paquets gratuits, jeux gratuits, packs gratuits, licences gratuites, gratuits
 slots: en même temps, à la fois, en parallèle, simultanément, simultanés, emplacements, places
 around: jeux, jeu, mets, mettre, règle, à, sur, passe, lance, fais tourner, joue, nombre de, les, de
@@ -70,6 +74,7 @@ off: pon|en pausa
 all: todo, todos, todos los juegos, todas, cada juego
 playtime: tiempo de juego, horas, horas de juego, acumular horas, idle
 achievements: logros, los logros, trofeos, desbloqueo de logros, desbloquear logros
+unlock: desbloquea, desbloquear
 free: paquetes gratis, paquetes gratuitos, juegos gratis, juegos gratuitos, licencias gratuitas, gratis
 slots: a la vez, al mismo tiempo, en paralelo, simultáneamente, simultáneos, plazas, ranuras
 around: juegos, juego, pon, poner, ajusta, a, en, cambia, usa, inicia, juega, número de, los, de
@@ -88,6 +93,7 @@ off: metti|in pausa
 all: tutto, tutti, tutti i giochi, tutte, ogni gioco
 playtime: tempo di gioco, ore, ore di gioco, accumulare ore, idle
 achievements: obiettivi, gli obiettivi, trofei, achievement, sblocco obiettivi, sbloccare obiettivi
+unlock: sblocca, sbloccare
 free: pacchetti gratuiti, pacchetti gratis, giochi gratuiti, giochi gratis, licenze gratuite, gratis
 slots: insieme, contemporaneamente, alla volta, in parallelo, paralleli, simultaneamente, posti
 around: giochi, gioco, imposta, metti, a, su, usa, avvia, gioca, numero di, i, di
@@ -106,6 +112,7 @@ off: coloque|em pausa
 all: tudo, todos, todos os jogos, todas, cada jogo
 playtime: tempo de jogo, horas, horas de jogo, acumular horas, idle
 achievements: conquistas, as conquistas, troféus, desbloqueio de conquistas, desbloquear conquistas
+unlock: desbloqueie, desbloqueia, desbloquear
 free: pacotes grátis, pacotes gratuitos, jogos grátis, jogos gratuitos, licenças gratuitas, grátis
 slots: ao mesmo tempo, de uma vez, em paralelo, paralelos, simultaneamente, simultâneos, vagas
 around: jogos, jogo, defina, coloque, ajuste, para, em, use, rode, inicie, jogue, número de, os, de
@@ -124,6 +131,7 @@ off: zet|uit, schakel|uit, doe|uit, zet|stop, laat|stoppen
 all: alles, alle, alle spellen, alle games, elk spel, allemaal
 playtime: speeltijd, uren, uren verzamelen, speeluren, idlen
 achievements: prestaties, prestatie, achievements, trofeeën, prestaties ontgrendelen
+unlock: ontgrendel, ontgrendelen
 free: gratis pakketten, gratis spellen, gratis games, gratis licenties, gratis
 slots: tegelijk, tegelijkertijd, parallel, gelijktijdig, plaatsen, slots
 around: spellen, spel, games, game, zet, stel, op, in, gebruik, start, speel, aantal, laat, draaien
@@ -140,6 +148,7 @@ open: otwórz, otworzyć, pokaż, pokaż mi, jak daleko jest, szczegóły
 all: wszystko, wszystkie, wszystkie gry, wszystkich, każdą grę, całość
 playtime: czas gry, czas w grze, godziny, nabijanie godzin, zbieranie godzin, idle
 achievements: osiągnięcia, osiągnięć, osiągnięcie, trofea, odblokowywanie osiągnięć
+unlock: odblokuj, odblokować
 free: darmowe pakiety, darmowe gry, darmowych pakietów, bezpłatne pakiety, bezpłatne gry, darmowe licencje, darmowe
 slots: naraz, jednocześnie, równocześnie, równolegle, miejsc, miejsca, sloty, slotów
 around: gier, gry, gra, ustaw, na, zmień, użyj, uruchom, włącz, graj w, liczbę, liczba
@@ -158,6 +167,7 @@ off: поставь|на паузу
 all: всё, все, все игры, всех, каждую игру, всё сразу, вообще всё
 playtime: игровое время, время в игре, время игры, часы, накрутку часов, набор часов, сбор часов
 achievements: достижения, достижений, ачивки, трофеи, открытие достижений
+unlock: открой, открыть, разблокируй, разблокировать
 free: бесплатные пакеты, бесплатные игры, бесплатных пакетов, бесплатные лицензии, бесплатные, халяву
 slots: одновременно, сразу, параллельно, за раз, мест, слотов, слоты
 around: игр, игры, игру, поставь, установи, на, сделай, запусти, включи, количество, число
@@ -175,6 +185,7 @@ off: постав|на паузу
 all: все, усе, всі, усі, всі ігри, усі ігри, кожну гру, все одразу
 playtime: ігровий час, час у грі, час гри, години, набір годин, збір годин
 achievements: досягнення, досягнень, ачівки, трофеї, відкриття досягнень
+unlock: відкрий, відкрити, розблокуй, розблокувати
 free: безкоштовні пакети, безкоштовні ігри, безкоштовних пакетів, безкоштовні ліцензії, безкоштовні
 slots: одночасно, одразу, відразу, паралельно, за раз, місць, слотів, слоти
 around: ігор, ігри, гру, постав, встанови, на, зроби, запусти, увімкни, кількість, число
@@ -191,6 +202,7 @@ open: aç, göster, bana göster, ne durumda, ayrıntıları
 all: hepsini, her şeyi, tümünü, bütün oyunları, tüm oyunları, her şey, hepsi, tamamını
 playtime: oyun süresi, oyun süresini, oyun zamanı, saatleri, saat, saat kasmayı, saat toplamayı, saat kasma
 achievements: başarımlar, başarımları, başarım, kupaları, başarım açmayı
+unlock: aç, kilidini aç
 free: ücretsiz paketler, ücretsiz paketleri, ücretsiz oyunlar, ücretsiz oyunları, bedava oyunları, bedava paketleri, ücretsiz
 slots: aynı anda, birden, paralel, eş zamanlı, yuva
 around: oyun, oyunu, ayarla, yap, olsun, kullan, çalıştır, başlat, oyna, sayısını, sayısı
@@ -207,6 +219,7 @@ open: 開いて, 開く, 見せて, 表示, 表示して, の詳細
 all: 全部, すべて, 全て, 全ゲーム, すべてのゲーム, 全てのゲーム, 全部のゲーム, みんな
 playtime: プレイ時間, 時間稼ぎ, 時間, プレイタイム, アイドル
 achievements: 実績, 実績解除, トロフィー, 実績の解除
+unlock: 解除, 解除して, 解除する
 free: 無料パッケージ, 無料ゲーム, 無料のゲーム, 無料のパッケージ, 無料
 slots: 同時に, 同時, 並行して, 並行, 一度に
 around: 本, 個, つ, ゲーム, に, を, で, して, 設定, 設定して, 変更, 変更して, 起動, 起動して, プレイ, 実行, 数, の
@@ -225,6 +238,7 @@ off: 把|关掉, 把|关闭, 把|停掉, 把|停止
 all: 全部, 所有, 所有游戏, 全部游戏, 一切, 所有的游戏, 全都, 都
 playtime: 游戏时间, 时长, 游戏时长, 挂时长, 刷时长, 时间
 achievements: 成就, 解锁成就, 奖杯, 成就解锁
+unlock: 解锁
 free: 免费包, 免费游戏, 免费礼包, 免费游戏包, 免费许可, 免费
 slots: 同时, 并行, 一起, 一次, 位置
 around: 个, 款, 游戏, 设为, 设置, 设置为, 设成, 改成, 改为, 运行, 启动, 开始, 玩, 挂, 数量, 到, 的, 把
@@ -243,6 +257,7 @@ off: 把|關掉, 把|關閉, 把|停掉, 把|停止
 all: 全部, 所有, 所有遊戲, 全部遊戲, 一切, 所有的遊戲, 全都, 都
 playtime: 遊戲時間, 時數, 遊戲時數, 掛時數, 刷時數, 時間, 遊玩時間
 achievements: 成就, 解鎖成就, 獎盃, 成就解鎖
+unlock: 解鎖
 free: 免費包, 免費遊戲, 免費套件, 免費禮包, 免費授權, 免費
 slots: 同時, 並行, 一起, 一次, 位置
 around: 個, 款, 遊戲, 設為, 設定, 設定為, 設成, 改成, 改為, 執行, 啟動, 開始, 玩, 掛, 數量, 到, 的, 把
@@ -259,6 +274,7 @@ open: 열어, 열어 줘, 열어줘, 보여 줘, 보여줘, 표시해 줘, 표�
 all: 모두, 전부, 다, 모든 게임, 모든 것, 모든 걸, 전체, 전부 다
 playtime: 플레이 시간, 플레이시간, 플레이타임, 게임 시간, 시간 쌓기, 시간
 achievements: 도전 과제, 도전과제, 업적, 트로피, 도전 과제 해제
+unlock: 해제, 해제해 줘, 해제해줘, 달성해 줘
 free: 무료 패키지, 무료 게임, 무료 라이선스, 무료
 slots: 동시에, 동시, 한꺼번에, 한 번에, 병렬로, 병렬, 자리
 around: 개, 게임, 를, 을, 로, 으로, 의, 씩, 설정, 설정해 줘, 설정해줘, 바꿔 줘, 바꿔줘, 실행, 실행해 줘, 실행해줘, 돌려 줘, 돌려줘, 해 줘, 해줘, 플레이, 수
@@ -275,6 +291,7 @@ open: افتح, اعرض, أظهر, أرني, عرض, تفاصيل
 all: كل شيء, كل شي, الكل, جميع الألعاب, كل الألعاب, كلها, جميعها
 playtime: وقت اللعب, الساعات, ساعات اللعب, جمع الساعات, الوقت
 achievements: الإنجازات, إنجازات, الجوائز, فتح الإنجازات, الانجازات
+unlock: افتح, فتح
 free: الحزم المجانية, الألعاب المجانية, حزم مجانية, ألعاب مجانية, التراخيص المجانية, المجانية
 slots: في وقت واحد, في نفس الوقت, معا, معًا, بالتوازي, دفعة واحدة, خانات
 around: ألعاب, لعبة, الألعاب, اضبط, اجعل, على, إلى, شغل, استخدم, عدد
@@ -291,6 +308,7 @@ open: खोलो, खोलें, दिखाओ, दिखाएँ, दि
 all: सब कुछ, सब, सभी, सभी गेम, सारे गेम, सब गेम, सारा, पूरा
 playtime: खेल का समय, खेलने का समय, प्लेटाइम, प्ले टाइम, घंटे, समय, घंटे जमा करना
 achievements: उपलब्धियाँ, उपलब्धियां, उपलब्धि, अचीवमेंट, अचीवमेंट्स, ट्रॉफी
+unlock: अनलॉक करो, अनलॉक करें, अनलॉक
 free: मुफ़्त पैकेज, मुफ्त पैकेज, फ्री पैकेज, मुफ़्त गेम, मुफ्त गेम, फ्री गेम, मुफ़्त, मुफ्त
 slots: एक साथ, साथ में, साथ साथ, समानांतर, स्लॉट
 around: गेम, खेल, को, पर, सेट करो, सेट करें, रखो, करो, करें, चलाओ, चलाएँ, चलाएं, की संख्या
