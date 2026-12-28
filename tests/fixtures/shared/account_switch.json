@@ -138,7 +138,9 @@
    "touch_minutes",
    "touch_games",
    "touch_extra_minutes",
-   "touch_parallel"
+   "touch_parallel",
+   "plans",
+   "plan_active"
   ],
   "library": [
    "excluded",
