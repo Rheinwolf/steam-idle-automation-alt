@@ -10,6 +10,7 @@ import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.ChatPost
 import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.GameList
+import io.github.rheinwolf.steamidle.remote.core.NewsAsk
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.Option

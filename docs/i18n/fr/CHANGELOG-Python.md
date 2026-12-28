@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.4] – 2026-12-29
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +25 (`tests/test_game_news.py`, `tests/test_game_news_desk.py`, `tests/test_qt_news.py`)
+
 ## [3.1.2] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

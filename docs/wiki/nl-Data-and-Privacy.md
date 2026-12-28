@@ -28,6 +28,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `market_history.db` (2.4.4) | Prijsverlopen van de markt: Wat elk voorwerp op de Steam-markt vroeger kostte, in een eigen bestand (market_history.db). Vernieuwen laadt verder wat nog ontbreekt. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Je vriendenlijst en de ruilkaarten van de mensen met wie je hebt vergeleken. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Je vriendenlijst en de uren van je vrienden in hun spellen, zoals Steam ze aan iedereen toont. |
+| `game_news` / `steam_cache.db` (3.2.4) | titels en eerste woorden van de nieuwste berichten over je games. Als hij leeg is, vult hij zichzelf weer; leesmarkeringen en sterren blijven. |
 | `market_watch.json` (2.6.1) | Volglijst / Prijsalarm |
 | `own_games.json` (1.7.2) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
@@ -38,6 +39,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `rank_hunter.json` (1.9.5) | gemeten totale speeltijd en het laatste antwoord van Steam Ladder; je plaats bij elke blik (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
 | `release_calendar.json` (2.8.1) | datums van de releasekalender, wat al gemeld is, gedempte games |
+| `news_marks.json` (3.2.4) | Nieuws over je games: welke berichten je gelezen hebt, games met een ster en verborgen games |
 | `free_live.json` (1.8.4) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
 | `phone_push.json` (1.8.8) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
 | `morning_report.json` (1.9.6) | Foto van je bibliotheek voor het goedemorgenrapport, en het laatste rapport |

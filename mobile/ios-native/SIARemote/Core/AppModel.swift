@@ -729,7 +729,8 @@ final class AppModel {
     private(set) var newsAsk = NewsAsk()
     /// nil = nothing came yet.
     private(set) var news: NewsPage?
-    private(set) var newsBusy = false, newsFailed = false
+    private(set) var newsBusy = false
+    private(set) var newsFailed = false
     @ObservationIgnored private var newsTask: Task<Void, Never>?
 
     /// The page comes up: another game or another filter starts anew, otherwise what is there stays until the answer comes.

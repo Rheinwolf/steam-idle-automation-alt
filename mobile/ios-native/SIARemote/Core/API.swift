@@ -179,7 +179,7 @@ final class API: @unchecked Sendable {
         c.queryItems = [.init(name: "appid", value: "\(appid)"), .init(name: "id", value: id)]
         return NewsText(try await call("GET", "news?" + (c.percentEncodedQuery ?? "")))
     }
-    func markNews(_ what: String, _ more: JSON = [:]) async throws { _ = try await call("POST", "news", more.merging(["do": what]) { $1 }) }
+    func markNews(_ what: String, _ more: JSON = [:]) async throws { _ = try await call("POST", "news", body: more.merging(["do": what]) { $1 }) }
 
     /// The year in review; `year` 0 = the one the PC looks back on.
     func review(_ year: Int) async throws -> YearReview { YearReview(try await call("GET", year > 0 ? "review?year=\(year)" : "review")) }

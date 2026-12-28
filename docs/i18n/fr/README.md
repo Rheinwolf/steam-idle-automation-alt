@@ -509,6 +509,7 @@ steam-idle serve playtime
 | 3.1.5 | Réglages du téléphone réorganisés, identiques partout dès le départ | ✅ |
 | 3.1.6 | Un bouton Enregistrer au lieu de tout changer aussitôt | ✅ |
 | 3.1.7 | Le temps de jeu se compose de blocs, sur sa propre page | ✅ |
+| 3.2.4 | Actualités et notes de patch de vos propres jeux | ✅ |
 
 ## Communauté
 

@@ -509,6 +509,7 @@ steam-idle serve playtime
 | 3.1.5 | Telefooninstellingen opnieuw geordend, vanaf het begin overal gelijk | ✅ |
 | 3.1.6 | Een knop Opslaan in plaats van alles meteen te wijzigen | ✅ |
 | 3.1.7 | Speeltijd bestaat uit blokken, op een eigen pagina | ✅ |
+| 3.2.4 | Nieuws en patchnotes van je eigen games | ✅ |
 
 ## Community
 

@@ -28,6 +28,7 @@
 | `market_history.db` (2.4.4) | 시장의 가격 기록: Steam 시장의 모든 아이템이 예전에 얼마였는지, 별도 파일(market_history.db)에 보관합니다. 새로 고치면 없는 것을 이어서 불러옵니다. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | 내 친구 목록과 비교한 사람들의 트레이딩 카드. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | 친구 목록과 친구들의 게임별 시간입니다. Steam이 모두에게 공개하는 내용만 담깁니다. |
+| `game_news` / `steam_cache.db` (3.2.4) | 내 게임 최신 글의 제목과 첫 부분. 비워도 저절로 다시 채워지며, 읽음 표시와 별표는 남습니다. |
 | `market_watch.json` (2.6.1) | 관심 목록 / 가격 알림 |
 | `own_games.json` (1.7.2) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
@@ -38,6 +39,7 @@
 | `rank_hunter.json` (1.9.5) | 측정한 총 플레이 시간과 Steam Ladder의 마지막 응답; 확인할 때마다의 순위 (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
 | `release_calendar.json` (2.8.1) | 출시 달력의 날짜, 이미 알린 내용, 알림을 끈 게임 |
+| `news_marks.json` (3.2.4) | 내 게임 소식: 읽은 글, 별표한 게임, 숨긴 게임 |
 | `free_live.json` (1.8.4) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |
 | `phone_push.json` (1.8.8) | 대기 중인 푸시 메시지, 오늘 개수, 오프라인 알람 시각 |
 | `morning_report.json` (1.9.6) | 아침 인사 보고서용 라이브러리 기록과 마지막 보고서 |
