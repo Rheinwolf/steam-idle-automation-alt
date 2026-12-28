@@ -31,12 +31,13 @@ import unicodedata
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from discord_texts import BIG, ENGLISH, FIRST, LANGUAGES, MAIN, Language  # noqa: E402
+from discord_texts import BIG, ENGLISH, FIRST, LANGUAGES, MAIN, MORE, Language  # noqa: E402
 from release_notes import section  # noqa: E402
 
 REPO = "Rheinwolf/steam-idle-automation"     # fixed: nothing from outside ends up in an address
@@ -54,7 +55,10 @@ LOGS = (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHAN
         ("CHANGELOG-Mobile.md", "📱 Android + iPhone"))
 NO_LOG = {"0.0.1", "0.8.7", "0.8.8"}     # the very first state; a wiki that came too early and was taken back
 BLUE = 0x3B82F6
-ROOM = 3900                 # an embed takes 4096 characters
+KIND = re.compile(r"(added|new|fixed|changed|improved|security|docs)(?: & \w+)?(?= – |$)", re.I)
+ICONS = {"added": "✨", "new": "✨", "fixed": "🔧", "changed": "🔄", "improved": "⚡", "security": "🔒", "docs": "📖"}
+COLORS = {"✨": 0x22C55E, "🔒": 0xEF4444, "🔧": 0xF59E0B}    # the first of these that a version has; else blue
+ROOM = 3700                 # an embed takes 4096 characters
 
 # name, colour, shown separately
 ROLES = (("Tester", 0x22C55E, True), ("Desktop", 0x3B82F6, False), ("Android", 0x84CC16, False), ("iPhone", 0x94A3B8, False))
@@ -404,27 +408,83 @@ def unwanted(line: str) -> bool:
     return line.startswith("- **Tests:**") or "cheat" in line.lower()
 
 
+def heading(line: str, original: str) -> tuple[str, str, str]:
+    """"### Neu – Messenger" -> icon, "Neu", "Messenger"."""
+    kind, dash, rest = line[4:].partition(" – ")
+    if not dash and not KIND.match(original[4:]) or len(kind) > 25:
+        return "🔹", "", line[4:]
+    found = KIND.match(original[4:])
+    return ICONS[found.group(1).lower()] if found else "🔹", kind.strip(), rest.strip()
+
+
 def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, str]:
     """(headline, text) of a version. A translation leaves out the lines that the English one leaves out."""
-    parts = []
+    headline, parts = "", []
     for name, label in LOGS:
         lines, english = told(root / folder / name, version), told(root / name, version)
         if [line[:2] for line in lines] != [line[:2] for line in english]:   # a shorter translation (up to v1.1.0)
-            english = lines
-        lines = [line for line, original in zip(lines, english) if not unwanted(original) and not unwanted(line)]
-        if any(not line.startswith("### ") for line in lines):
-            parts.append((label, lines))
-    headline = ""
-    if parts and parts[0][1][0].startswith("### "):
-        headline = re.sub(r"^### (?:[^–]{1,20} – )?", "", parts[0][1].pop(0))
-        original = next(line for name, _ in LOGS for line in told(root / name, version))
-        if re.fullmatch(r"### (Added|Fixed|Changed|Improved)( & (Fixed|Improved))?", original):    # not a headline
-            parts[0][1].insert(0, f"**{headline}**")
-            headline = ""
-    text = "\n\n".join("\n".join(([f"**{label}**"] if label else []) + lines) for label, lines in parts)
+            heads = [line for line in english if line.startswith("### ")]
+            mine = sum(line.startswith("### ") for line in lines)
+            heads = iter(heads if len(heads) == mine else [""] * mine)
+            english = [next(heads) if line.startswith("### ") else line for line in lines]
+        pairs = [(line, original) for line, original in zip(lines, english) if not unwanted(original) and not unwanted(line)]
+        if not any(not line.startswith("### ") for line, _ in pairs):
+            continue
+        found = [f"__{label}__"] if label else []
+        for line, original in pairs:
+            if line.startswith("### "):
+                icon, kind, rest = heading(line, original)
+                if not parts and not headline and rest and line == pairs[0][0]:
+                    headline, rest = rest, ""
+                line = f"{icon} " + " – ".join(f"**{word}**" for word in (kind, rest) if word) if kind or rest else ""
+            if line:
+                found.append(line)
+        parts.append("\n".join(found))
     # links inside the repository
     base = f"https://github.com/{repo}/blob/main/{folder}"
-    return headline, re.sub(r"\]\((?!https?://)([^)]+)\)", lambda m: f"]({base}{m.group(1)})", text)
+    return headline, re.sub(r"\]\((?!https?://)([^)]+)\)", lambda m: f"]({base}{m.group(1)})", "\n".join(parts))
+
+
+def short(text: str, room: int = 170) -> str:
+    """The first sentence, without the names of files, cut at a word if it is still too long."""
+    text = re.sub(r"\s*[(（][^()（）]*`[^()（）]*[)）]", "", text).strip()
+    for end in re.finditer(r"(?<=[^\s.]{3})[.!?](?=\s)|[。！？।]", text):
+        if end.end() >= 30 and whole(text[:end.end()]):
+            text = text[:end.end()]
+            break
+    if len(text) <= room:
+        return text
+    cut = text[:room]
+    cut = cut[:cut.rfind(" ")] if " " in cut[room // 2:] else cut
+    while cut and not whole(cut):    # not in the middle of bold text, code or a link
+        cut = cut[:max(cut.rfind(mark) for mark in "*`[")].rstrip("*`[ ")
+    return cut.rstrip(" ,;:–-(") + " …"
+
+
+def whole(text: str) -> bool:
+    return not (text.count("**") % 2 or text.replace("**", "").count("*") % 2 or text.count("`") % 2
+                or text.count("[") != text.count("]") or text.count("(") != text.count(")"))
+
+
+def airy(text: str, most: int = 0) -> str:
+    """Short points with room between them. After the first six only what they are about; ``most`` leaves out the rest."""
+    found, points = [], 0
+    for line in text.split("\n"):
+        if line.startswith("- "):
+            points += 1
+            if most and points > most:
+                break
+            lead = re.match(r"- \*\*(.+?)\*\*[:：]?\s*(.*)", line)
+            if not lead:
+                found.append(("\n" if points <= 6 else "") + "• " + short(line[2:]))
+                continue
+            name = re.sub(r"\s*[(（][^()（）]*`[^()（）]*[)）]", "", lead.group(1)).rstrip(":： ")
+            rest = short(lead.group(2).lstrip(":： "))
+            found.append(f"\n**{name}**\n{rest}" if points <= 6 and rest else ("\n" if points == 7 else "") + f"• {name}")
+        elif not line.startswith("  "):    # the details of a point are in the whole text
+            if not most:
+                found.append("\n" + line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(found)).strip("\n")
 
 
 def pieces(text: str, room: int = ROOM) -> list[str]:
@@ -440,24 +500,52 @@ def pieces(text: str, room: int = ROOM) -> list[str]:
     return [piece.strip("\n") for piece in found if piece.strip()]
 
 
-def embeds(version: str, folder: str, repo: str, root: Path = ROOT) -> list[dict]:
+def embeds(version: str, folder: str, repo: str, root: Path = ROOT, big: bool = False) -> list[dict]:
+    """A card: headline, day, short points, and a link to the whole text in the same language."""
     headline, text = news(version, folder, repo, root)
+    language = next(language for language in LANGUAGES if language.folder == folder)
     url = f"https://github.com/{repo}/releases/tag/v{version}"
-    title = f"v{version}" + (f" – {headline}" if headline else "")
+    title = f"{BIG[version]} {headline or 'v' + version}" if big else f"v{version}" + (f" – {headline}" if headline else "")
     if len(title) > 256:
         title = title[:255] + "…"
-    language = next(language for language in LANGUAGES if language.folder == folder)
-    parts = pieces(text) or [FIRST[folder[10:-1]] if version == "0.0.1" else language.small]
-    return [{"title": title if i == 0 else f"v{version} ({i + 1}/{len(parts)})", "url": url, "description": part,
-             "color": BLUE} for i, part in enumerate(parts)]
+    body = airy(text, 3 if big else 0) or (FIRST[folder[10:-1]] if version == "0.0.1" else language.small)
+    top = bottom = ""
+    for name, _ in LOGS:
+        found = re.search(rf"^## \[{re.escape(version)}\] – ((\d{{4}})-(\d\d)-(\d\d))", read(root / folder / name), re.M)
+        if found:    # Discord writes the day in the reader's own language
+            top = f"<t:{int(datetime(*map(int, found.groups()[1:]), 12, tzinfo=timezone.utc).timestamp())}:D>"
+        if found and told(root / folder / name, version):
+            anchor = f"{version.replace('.', '')}--{found.group(1)}"
+            bottom = f"[{MORE[folder[10:-1]]}](https://github.com/{repo}/blob/main/{folder}{name}#{anchor})"
+            break
+    parts = pieces(body)
+    color = next((color for icon, color in COLORS.items() if icon in text), BLUE)
+    cards = [{"title": title if i == 0 else f"v{version} ({i + 1}/{len(parts)})", "url": url, "description": part,
+              "color": color} for i, part in enumerate(parts)]
+    if top:
+        cards[0]["description"] = f"{top}\n\n{cards[0]['description']}"
+    if bottom:
+        cards[-1]["description"] += f"\n\n{bottom}"
+    if big:
+        cards = cards[:1]
+        cards[0]["footer"] = {"text": f"v{version}"}
+    return cards
 
 
 def announcement(version: str, folder: str, repo: str, root: Path = ROOT) -> list[dict]:
     """The headline and the first three points of a big version."""
-    headline, text = news(version, folder, repo, root)
-    points = re.findall(r"^- .*(?:\n  .*)*", text, re.M)[:3]
-    return [{"title": f"{BIG[version]} {headline}"[:256], "url": f"https://github.com/{repo}/releases/tag/v{version}",
-             "description": pieces("\n\n".join(points) or headline)[0], "footer": {"text": f"v{version}"}, "color": BLUE}]
+    return embeds(version, folder, repo, root, True)
+
+
+def sample(discord: Discord, versions: list[str], root: Path = ROOT) -> None:
+    """Shows in the hidden team channel what versions look like, in German."""
+    channels = discord("GET", f"/guilds/{discord.guild()['id']}/channels")
+    hidden = {c["id"] for c in channels if c["type"] == CATEGORY and c["name"] == TEAM}
+    room = next(c["id"] for c in channels if c["name"] == "team" and c.get("parent_id") in hidden)
+    for version in versions:
+        for embed in embeds(version, GERMAN.folder, discord.repo, root):
+            discord("POST", f"/channels/{room}/messages",
+                    {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
 
 
 def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool = False, root: Path = ROOT) -> int:
@@ -557,7 +645,8 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Looks after the project's Discord server.")
-    parser.add_argument("job", choices=("invite", "setup", "check", "changelog"))
+    parser.add_argument("job", choices=("invite", "setup", "check", "changelog", "sample"))
+    parser.add_argument("versions", nargs="*", help="sample: which versions")
     parser.add_argument("--last", type=int, default=0, help="only the newest N versions if the channel is empty")
     parser.add_argument("--wait", type=int, default=0, help="setup: minutes to wait until the bot is on the server")
     parser.add_argument("--redo", action="store_true", help="delete the bot's change logs and post them again")
@@ -573,6 +662,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.job == "check":
         check(discord)
         count(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")))
+    elif args.job == "sample":
+        sample(discord, args.versions)
     elif args.job == "setup":
         furnish(discord, max(0, args.wait))
     else:

@@ -34,6 +34,25 @@ FIRST = {
     "ar": "من هنا بدأ كل شيء: أول حالة للمشروع.",
     "hi": "यहीं से सब शुरू हुआ: प्रोजेक्ट की सबसे पहली स्थिति।",
 }
+MORE = {
+    "": "Read everything",
+    "de": "Alles lesen",
+    "fr": "Tout lire",
+    "es": "Leer todo",
+    "it": "Leggi tutto",
+    "pt-BR": "Ler tudo",
+    "nl": "Alles lezen",
+    "pl": "Czytaj całość",
+    "ru": "Читать полностью",
+    "uk": "Читати повністю",
+    "tr": "Tamamını oku",
+    "ja": "全文を読む",
+    "ko": "전체 읽기",
+    "zh-CN": "阅读全文",
+    "zh-TW": "閱讀全文",
+    "ar": "اقرأ الكل",
+    "hi": "पूरा पढ़ें",
+}
 MAIN = "📌 Start"
 
 

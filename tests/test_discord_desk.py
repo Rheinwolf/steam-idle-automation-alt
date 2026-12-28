@@ -347,7 +347,16 @@ class DiscordDeskTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "CHANGELOG.md").write_text("## [1.2.3] – x\n\n### Added – Thing\n- **A:** [b](docs/b.md)\n", "utf-8")
             self.assertEqual(desk.news("1.2.3", "", "o/r", Path(tmp)),
-                             ("Thing", "- **A:** [b](https://github.com/o/r/blob/main/docs/b.md)"))
+                             ("Thing", "✨ **Added**\n- **A:** [b](https://github.com/o/r/blob/main/docs/b.md)"))
+
+    def test_points_are_short_and_whole(self):
+        self.assertEqual(desk.short("One sentence that is long enough. Another one."), "One sentence that is long enough.")
+        self.assertEqual(desk.short("Taste ... z. B. hier, und erst dort ist Schluss. Mehr."), "Taste ... z. B. hier, und erst dort ist Schluss.")
+        self.assertEqual(desk.short("Dark title bar (`src/app.py`)"), "Dark title bar")
+        self.assertTrue(desk.whole(desk.short("word **bold " + "b " * 100 + "**")))
+        text = desk.airy("\n".join(["✨ **New**"] + [f"- **P{i}:** Text {i}" for i in range(8)]))
+        self.assertIn("**P0**\nText 0\n\n**P1**", text)
+        self.assertTrue(text.endswith("Text 5\n\n• P6\n• P7"))    # nothing is missing
 
     def test_waits_when_discord_says_so(self):
         waits, answers = [], [urllib.error.HTTPError("u", 429, "", {}, io.BytesIO(b'{"retry_after": 3}')), {"ok": 1}]
