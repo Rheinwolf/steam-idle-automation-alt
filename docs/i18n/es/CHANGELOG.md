@@ -14,7 +14,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Una lista para todos tus juegos:** el botón «Novedades de tus juegos» de la página *Estadísticas* muestra las notas del parche y los anuncios de los juegos que tienes, lo más nuevo primero. Solo notas del parche, solo lo no leído, solo juegos con estrella o con búsqueda. El texto se lee directamente en la aplicación, en tu idioma si los creadores lo han traducido. Un clic derecho en un juego en marcha abre sus propias novedades.
 - **Te avisa si quieres:** pon una estrella a tus juegos favoritos y recibirás un mensaje cuando haya algo nuevo, en el PC, en el móvil y, si quieres, en Discord y similares. Varias publicaciones se reúnen en un solo mensaje.
 - **Con cuidado hacia Steam:** sin iniciar sesión y sin clave. La aplicación pregunta juego por juego, como mucho 240 veces por hora: a menudo por lo que juegas, rara vez por el resto. Con una biblioteca grande tarda uno o dos días en preguntar una vez por cada juego. Se puede ajustar con qué frecuencia y para qué juegos.
-- **Android y iPhone:** la misma lista se abre desde la página de estadísticas de la aplicación, y cada página de juego lleva a sus propias novedades. Lo que lees en un dispositivo queda leído en todos.
+- **Android y iPhone:** la misma lista se abre desde la página *Biblioteca* de la aplicación, y cada página de juego lleva a sus propias novedades. Lo que lees en un dispositivo queda leído en todos.
 
 ## [3.1.7] – 2026-12-28
 

@@ -14,7 +14,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Tüm oyunların için tek liste:** *İstatistikler* sayfasındaki “Oyunlarının haberleri” düğmesi, sahip olduğun oyunların yama notlarını ve duyurularını en yenisi başta olacak şekilde gösterir. Yalnızca yama notları, yalnızca okunmamışlar, yalnızca yıldızlı oyunlar ya da arama. Metni doğrudan uygulamada okursun, yapımcılar çevirdiyse kendi dilinde. Çalışan bir oyuna sağ tıklamak onun kendi haberlerini açar.
 - **İstersen haber verir:** Sevdiğin oyunlara yıldız ver, yeni bir şey çıkınca mesaj al: PC'de, telefonda ve istersen Discord gibi yerlerde. Birden çok yazı tek mesajda toplanır.
 - **Steam'i yormaz:** Oturum açmadan ve anahtarsız. Uygulama oyunları tek tek sorar, saatte en çok 240 kez: oynadıkların için sık, geri kalanı için seyrek. Büyük bir kütüphanede her oyunun bir kez sorulması bir iki gün sürer. Ne sıklıkta ve hangi oyunlar için sorulacağı ayarlanabilir.
-- **Android ve iPhone:** Aynı liste uygulamanın istatistik sayfasından açılır, her oyun sayfası da kendi haberlerine götürür. Bir cihazda okuduğun, hepsinde okunmuş sayılır.
+- **Android ve iPhone:** Aynı liste uygulamanın *Kütüphane* sayfasından açılır, her oyun sayfası da kendi haberlerine götürür. Bir cihazda okuduğun, hepsinde okunmuş sayılır.
 
 ## [3.1.7] – 2026-12-28
 

@@ -77,7 +77,7 @@ Patch notes and news from the makers of your games, as Steam publishes them. No 
 - **One list for all your games:** the button “News of your games” on the page *Statistics* shows patch notes and announcements of the games you own, newest first. Only patch notes, only unread, only games with a star, or a search. You read the text right in the app, in your language where the makers translated it. A right-click on a running game opens its own news.
 - **Tells you when you want it:** give your favourite games a star and you get a message when something new appears, on the PC, on the phone and, if you like, on Discord and the like. Several posts are collected into one message.
 - **Easy on Steam:** no sign-in and no key. The app asks game by game, at most 240 times an hour: often for what you play, rarely for the rest. With a large library it takes a day or two until every game was asked once. How often and for which games can be set.
-- **Android and iPhone:** the same list opens from the statistics page of the app, and every game page leads to its own news. What you read on one device is read on all of them.
+- **Android and iPhone:** the same list opens from the page *Library* of the app, and every game page leads to its own news. What you read on one device is read on all of them.
 
 ## 🔑 Redeem keys (0.7.4)
 Paste many Steam keys at once; the program redeems them one by one and respects Steam's limit. The result list (`keys_redeemed.json`) stores keys only **masked**.

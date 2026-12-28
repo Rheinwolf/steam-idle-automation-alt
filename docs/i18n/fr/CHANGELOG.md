@@ -14,7 +14,7 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Une seule liste pour tous vos jeux :** le bouton « Actualités de vos jeux » de la page *Statistiques* affiche les notes de patch et les annonces des jeux que vous possédez, les plus récentes d'abord. Seulement les notes de patch, seulement les non lus, seulement les jeux avec une étoile, ou une recherche. Le texte se lit directement dans l'app, dans votre langue quand les développeurs l'ont traduit. Un clic droit sur un jeu en cours ouvre ses propres actualités.
 - **Vous prévient si vous le souhaitez :** donnez une étoile à vos jeux préférés et vous recevez un message dès qu'il y a du nouveau, sur le PC, sur le téléphone et, si vous voulez, sur Discord et autres. Plusieurs articles sont réunis en un seul message.
 - **Ménage Steam :** sans connexion et sans clé. L'app interroge jeu par jeu, au plus 240 fois par heure : souvent pour ce à quoi vous jouez, rarement pour le reste. Avec une grande bibliothèque, il faut un à deux jours pour que chaque jeu soit passé une fois. La fréquence et les jeux concernés se règlent.
-- **Android et iPhone :** la même liste s'ouvre depuis la page des statistiques de l'app, et chaque page de jeu mène à ses propres actualités. Ce que vous lisez sur un appareil est lu sur tous.
+- **Android et iPhone :** la même liste s'ouvre depuis la page *Bibliothèque* de l'app, et chaque page de jeu mène à ses propres actualités. Ce que vous lisez sur un appareil est lu sur tous.
 
 ## [3.1.7] – 2026-12-28
 
