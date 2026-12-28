@@ -1,4 +1,4 @@
-"""Texts of the tripwire that explain and repair (v5.2.4), one row per text, languages in the order of ``i18n_tripwire.LANGS``."""
+"""Texts of the tripwire that explain and repair (v2.8.6), one row per text, languages in the order of ``i18n_tripwire.LANGS``."""
 from __future__ import annotations
 
 ROWS = {

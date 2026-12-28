@@ -1,4 +1,4 @@
-"""Write the texts of the year in review into the phone apps (v5.1.5).
+"""Write the texts of the year in review into the phone apps (v2.7.7).
 
     python packaging/review_l10n.py && python packaging/gen_mobile_strings.py
 

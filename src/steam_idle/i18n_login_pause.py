@@ -1,4 +1,4 @@
-"""Texts for "the Steam sign-in ran out, only Free Packages waits" (v4.4.3) in all 17 languages.
+"""Texts for "the Steam sign-in ran out, only Free Packages waits" (v2.0.0) in all 17 languages.
 
 Merged into :data:`i18n.TEXTS`. One row per text, languages in the order of ``LANGS``.
 """

@@ -12,7 +12,7 @@ data class Reached(val hours: Double, val name: String, val at: Long, val total:
     val joke get() = (hours / 5000).toInt() % 3
 }
 
-/** The party at a goal (PC v5.4.4+): the PC decides when, the phone only shows it. */
+/** The party at a goal (PC v3.0.7+): the PC decides when, the phone only shows it. */
 data class Party(val reached: List<Reached>, val animate: Boolean, val humor: Boolean, val form: Form, val look: String, val name: String, val date: Boolean, val days: Boolean, val games: Boolean) {
     enum class Form(val wide: Int, val high: Int) { Wide(1920, 1080), Square(1080, 1080), Story(1080, 1920) }
 

@@ -1,4 +1,4 @@
-"""The local control line between the command line and the running program (v3.9.8).
+"""The local control line between the command line and the running program (v1.5.5).
 
 The window and the server mode (``steam-idle serve``) both open a tiny HTTP
 server on ``127.0.0.1`` at a random free port. Its address and a random key that
@@ -151,7 +151,7 @@ class ControlServer:
                 except PhoneError as exc:
                     return {"ok": False, "error": exc.code}
             return {"ok": True, "phones": self.phones.rows(), "shared": self.phones.shared_row()}
-        if cmd == "relay_pair" and self.relay is not None:      # v5.1.0
+        if cmd == "relay_pair" and self.relay is not None:      # v2.7.2
             try:
                 link = self.relay.invite()
             except RelayError as exc:

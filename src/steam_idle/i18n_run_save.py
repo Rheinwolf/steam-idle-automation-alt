@@ -1,4 +1,4 @@
-"""Texts of the Save button for settings that build the list of a run anew (v5.5.3), in all 17 languages.
+"""Texts of the Save button for settings that build the list of a run anew (v3.1.6), in all 17 languages.
 
 One row per key, in the order of ``LANGS``, merged into :data:`i18n.TEXTS`. What the phone apps say is in ``i18n_remote_settings``.
 """

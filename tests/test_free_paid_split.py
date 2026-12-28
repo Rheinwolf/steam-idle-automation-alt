@@ -1,4 +1,4 @@
-"""v5.4.1: free and paid games in two tables, one after the other, and free games only."""
+"""v3.0.3: free and paid games in two tables, one after the other, and free games only."""
 from __future__ import annotations
 
 import sys

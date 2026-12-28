@@ -9,7 +9,7 @@
 | `tests/` | Python-Tests (`unittest`), Fake-Steam-Bibliotheken in C |
 | `packaging/` | PyInstaller-/Inno-Setup-Skripte, Bau-Helfer |
 | `docs/` | `REMOTE_API.md`, Übersetzungen in `docs/i18n/<lang>/`, **dieses Wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Starten und testen
 
@@ -37,15 +37,15 @@ Jeder Push auf `main` baut ein Release `v<VERSION>`: Windows-Setup/Portable, mac
 
 Ein Release wird erst gebaut, wenn der Job `verify` (`python -m unittest`) bestanden ist.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 Das Programm nutzt die in `third_party/sqlite` festgelegte SQLite (`VERSION.json` enthält die Version und die SHA3-256-Prüfsumme jeder Datei von sqlite.org). Der Windows-Build der Python-App nimmt die offizielle `sqlite3.dll` dieser Version. Der CI-Job *SQLite is the newest release* wird rot, sobald sqlite.org eine neuere hat: `python packaging/sqlite_latest.py --update` ausführen und `third_party/sqlite` committen.
 
-## Free-Packages-Cache pro Art (3.7.7)
+## Free-Packages-Cache pro Art (1.3.4)
 
 Die Store-Suche läuft einmal pro Inhaltsart (`stream_all_kinds` / `FreeScanOptions.onlyKind`), angezeigte Arten zuerst; gefiltert wird beim Anzeigen (`cached_kinds_view` / `filterAndSort`). `cache_store` macht nach jedem Speichern einen passiven `wal_checkpoint` und beim Schließen `TRUNCATE`; `info()` zählt den Teil `items` als Einträge und jede Zeile als Größe.
 
-## Vorab-Setup pro Pull Request (3.7.8)
+## Vorab-Setup pro Pull Request (1.3.5)
 
 `.github/workflows/preview-setup.yml` baut das x64-Setup, danach mit `installer_combo.iss` das gemeinsame `…-Windows-Setup.exe` (die ARM64-Programme fehlen, das Skript nimmt sie nur auf, wenn sie da sind), führt den Selbsttest des Setup-Fensters aus und lädt es als Artefakt `preview-windows-setup` hoch (7 Tage aufbewahrt). Ein neuerer Push auf denselben Pull Request bricht den älteren Bau ab.
 

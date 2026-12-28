@@ -59,7 +59,7 @@ class EtaEstimate:
     confidence: str = CONF_ROUGH
     endless: bool = False
     done: bool = False
-    # v3.2.5 multi-stage details (all optional, older callers ignore them)
+    # v0.8.1 multi-stage details (all optional, older callers ignore them)
     work_seconds: Optional[float] = None    # pure running time if the app ran non-stop
     low_seconds: Optional[float] = None     # optimistic end of the range (wall clock)
     high_seconds: Optional[float] = None    # pessimistic end of the range (wall clock)
@@ -440,14 +440,14 @@ def estimate_playtime_eta(
                 return _finish(now, work, rhythm, True, confidence=CONF_LEARNING,
                                inflow_seconds=calendar_seconds(work, now, rhythm, True))
             return EtaEstimate(done=True, confidence=CONF_EXACT)
-        later = snapshot.later      # v5.4.1: the second table waits for the first one
+        later = snapshot.later      # v3.0.3: the second table waits for the first one
         rem = estimate_remaining(running_rem, pending_dur, slots) if not later else estimate_two_tables(
             [j.remaining for j in snapshot.running if j.appid not in later],
             [d for g, d in zip(snapshot.pending, pending_dur) if g.appid not in later],
             [j.remaining for j in snapshot.running if j.appid in later],
             [d for g, d in zip(snapshot.pending, pending_dur) if g.appid in later], slots)
         total_work = sum(running_rem) + sum(pending_dur)
-        if plan is not None:        # v5.5.4: block after block, with what the games still do in later ones
+        if plan is not None:        # v3.1.7: block after block, with what the games still do in later ones
             rem, first, behind = plan_outlook(plan, [(j.appid, j.start_hours, j.remaining) for j in snapshot.running],
                                               snapshot.pending, slots, ratio)
             total_work = sum(running_rem) + sum(first) + sum(behind)
@@ -488,7 +488,7 @@ def estimate_achievement_game_seconds(
 ) -> float:
     """Estimated seconds for one game in Achievements mode.
 
-    ``pace``: the unlock pace, read once by whoever asks for a whole library (v4.6.1)."""
+    ``pace``: the unlock pace, read once by whoever asks for a whole library (v2.1.8)."""
     breathe()
     if game.achievements_total is not None and game.achievements_total > 0:
         open_ach = max(0, game.achievements_total - game.achievements_unlocked)
@@ -510,7 +510,7 @@ def estimate_achievement_game_seconds(
 
 def _at_start(game: Game, job) -> Game:
     """The game as it was when its run began. The run time is subtracted from the whole estimate,
-    so what a newer library already shows as unlocked must not be subtracted as well (v4.6.1)."""
+    so what a newer library already shows as unlocked must not be subtracted as well (v2.1.8)."""
     start = getattr(job, "start_unlocked", -1)
     return game if start < 0 else replace(game, achievements_unlocked=start)
 
@@ -747,7 +747,7 @@ def estimate_free_eta(
     )
 
 
-# -- total ETA: all three modes together (v3.5.0) ------------------------------
+# -- total ETA: all three modes together (v1.0.7) ------------------------------
 
 # Steam runs at most this many games at once; Playtime and Achievements share it.
 TOTAL_POOL_DEFAULT = 32
@@ -766,7 +766,7 @@ class ModeLoad:
     per_new: float = 0.0                                 # seconds for one game Free Packages adds
     share: float = 1.0                                   # share of claimed packages that become a job here
     endless: bool = False                                # Playtime without any limit: never finishes
-    later: list[float] = field(default_factory=list)     # v5.4.1: begins when everything above is through
+    later: list[float] = field(default_factory=list)     # v3.0.3: begins when everything above is through
 
     @property
     def games(self) -> int:
@@ -998,7 +998,7 @@ def playtime_load(games: Optional[Iterable[Game]], done: set[int], settings: Set
     per_new = (run_seconds(Game(0, "", 0), settings) if plan is None else plan.usual_seconds(TARGET_BUFFER_HOURS)) * ratio
     running: list[float] = []
     waiting: list[Game] = []
-    second: Callable[[int], object] = lambda _appid: False      # v5.4.1: free and paid games one after the other
+    second: Callable[[int], object] = lambda _appid: False      # v3.0.3: free and paid games one after the other
     if active and snapshot is not None:
         running = [max(0.0, j.remaining) for j in snapshot.running]
         waiting, second = list(snapshot.pending), snapshot.later.__contains__

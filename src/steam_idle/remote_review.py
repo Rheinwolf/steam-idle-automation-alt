@@ -1,4 +1,4 @@
-"""The year in review for the phone (v5.1.5): the numbers of the personnel file, without any words.
+"""The year in review for the phone (v2.7.7): the numbers of the personnel file, without any words.
 
 The window's thread only takes a :class:`remote_details.Snapshot`; the files are read on the thread of the
 phone server. Steam's Replay may take longer than a phone in the mailbox waits, so it is asked for on a

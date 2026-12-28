@@ -13,10 +13,10 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.IOException
 
-/** A numbered piece of the PC's log, oldest line first. [run] changes when the PC program starts again; '' = a PC before v4.8.6. */
+/** A numbered piece of the PC's log, oldest line first. [run] changes when the PC program starts again; '' = a PC before v2.4.8. */
 class LogPage(
     val lines: List<String>, val to: Int = 0, val start: Int = 0, val end: Int = 0, val run: String = "",
-    /** `file` or `app` = where the lines come from, '' = a PC before v5.1.2; [size] in bytes and [level] belong to the file */
+    /** `file` or `app` = where the lines come from, '' = a PC before v2.7.4; [size] in bytes and [level] belong to the file */
     val src: String = "", val size: Long = 0, val level: String = "",
 ) {
     constructor(j: JSONObject) : this(
@@ -257,7 +257,7 @@ class LogTerminal(private val clock: () -> Long = System::currentTimeMillis, pri
         const val KEEP = 2000
         /** Lines on the screen when everything is wanted; the log of the PC is split long before. */
         const val KEEP_ALL = 150_000
-        /** What a PC before v5.1.2 gives at once. */
+        /** What a PC before v2.7.4 gives at once. */
         const val OLD = 1000
         private const val SHOW = 12
         private const val TICK = 33L

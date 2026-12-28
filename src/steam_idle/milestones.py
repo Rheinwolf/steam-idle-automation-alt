@@ -1,4 +1,4 @@
-"""A small party when the total playtime reaches a goal (v5.4.4): the rules and the file, no window code.
+"""A small party when the total playtime reaches a goal (v3.0.7): the rules and the file, no window code.
 
 * **Total** – the one of the rank hunter (:mod:`rank_hunter`); nothing is counted a second time.
 * **Goals** – a line of their own (``party_goals``), those of the countdown, or both.

@@ -1,4 +1,4 @@
-"""The Market window without a window (v4.0.4, exchange bot v4.3.4): what is loaded, what runs, what may be sent.
+"""The Market window without a window (v1.6.1, exchange bot v1.9.1): what is loaded, what runs, what may be sent.
 
 The Python window shows a :class:`MarketDesk`. Slow work runs on one
 background thread at a time and can be stopped; ``changed`` is called from that thread after every
@@ -20,7 +20,7 @@ from .debug_log import dlog_info, dlog_warn
 SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
 SELL_ORDER_HOURS = 0.1      # buy orders move faster
 SKIP_PROTECTED = "protected"
-SAVE_EVERY = 25             # prices of a long run are written down in between (v4.7.6)
+SAVE_EVERY = 25             # prices of a long run are written down in between (v2.3.8)
 
 
 # the options page: key and kind of control; the rest is folded away under "Advanced"
@@ -38,7 +38,7 @@ MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("
                 ("market_booster_untradable", "check"),
                 ("market_trade_max_missing", "int"), ("market_trade_max_credits", "int"), ("market_trade_auto", "check"),
                 ("market_trade_details", "check"))
-CACHE_OPTIONS = (("market_price_hours", "int"), ("market_trade_hours", "int"))      # v4.8.1: in the cache settings
+CACHE_OPTIONS = (("market_price_hours", "int"), ("market_trade_hours", "int"))      # v2.4.3: in the cache settings
 # choices of one word: values and the beginning of their texts
 CHOICES = {"choice": (mk.STRATEGIES, "mk_strategy_"), "trade_filter": (mk.TRADE_FILTERS, "mk_trade_filter_")}
 
@@ -92,7 +92,7 @@ class MarketDesk:
         self._start = threading.Lock()
         self._sleep = sleep or self._stop.wait
         self._thread: Optional[threading.Thread] = None
-        self.shelf = kept.Shelf(getattr(client, "steamid", ""), prices.parent)     # v4.5.7: the lists of the last time
+        self.shelf = kept.Shelf(getattr(client, "steamid", ""), prices.parent)     # v2.1.4: the lists of the last time
         self.old: dict[str, float] = {}     # lists that come from the cache -> when Steam said so
         self._recall()
 
@@ -143,7 +143,7 @@ class MarketDesk:
 
     @property
     def protected(self) -> set[str]:
-        """Items (``market_key``) the person never wants to lose, whatever else is allowed (v4.3.6)."""
+        """Items (``market_key``) the person never wants to lose, whatever else is allowed (v1.9.3)."""
         source = self._options()
         keys = source.get("inventory_protect") if isinstance(source, dict) else getattr(source, "inventory_protect", ())
         return {str(k) for k in keys or ()}
@@ -369,7 +369,7 @@ class MarketDesk:
         self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
         self._keep("badges")
 
-    # -- the exchange bot (v4.3.4): only looked at -----------------------------------------------
+    # -- the exchange bot (v1.9.1): only looked at -----------------------------------------------
     def load_trade(self) -> bool:
         """Which missing cards the bot of SteamCardExchange has. One request for all games."""
         def work() -> str:
@@ -603,7 +603,7 @@ class MarketDesk:
     def plan(self, items: Iterable[mk.Item], to_orders: bool = False) -> mk.Plan:
         sold, value = self.log.today(self.client.steamid)
         chosen = list(items)
-        # what is only shown because nothing newer is known must not become an offer (v4.7.6)
+        # what is only shown because nothing newer is known must not become an offer (v2.3.8)
         hours = max(self.fresh_hours, self.options["market_price_hours"])
         prices = {i.market_key: p for i in chosen
                   if (p := self.book.get(i.market_key, self.currency, hours)) is not None}

@@ -1,6 +1,6 @@
 import Foundation
 
-// The party at a goal of the total playtime (PC v5.4.4+). The PC decides when, the phone only shows it.
+// The party at a goal of the total playtime (PC v3.0.7+). The PC decides when, the phone only shows it.
 
 /// A goal that is behind. `at`: Unix seconds, 0 = nobody knows. `view`: all, paid or known games.
 struct Reached: Identifiable, Equatable {

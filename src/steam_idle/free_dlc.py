@@ -1,4 +1,4 @@
-"""Free DLCs of the games in the account (v4.8.4).
+"""Free DLCs of the games in the account (v2.4.6).
 
 A free DLC used to turn up in Free Packages only when the Store search happened to list it, often long before its
 game was there ("needs the base game"). Now it is the other way round, like a side dish that comes with the plate:

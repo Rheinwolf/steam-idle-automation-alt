@@ -1,4 +1,4 @@
-"""The comparison with friends in the window and in the settings (v5.4.9), without asking Steam."""
+"""The comparison with friends in the window and in the settings (v3.1.2), without asking Steam."""
 from __future__ import annotations
 
 import importlib.util
@@ -43,7 +43,7 @@ class FriendsWindowTests(unittest.TestCase):
         settings = cfg.Settings(language="en", steam_id=ME, api_key="key", fc_pause=0, pic_store_lists=False, pic_library=False)
         self.win = window.MainWindow(settings, Translator("en"))
         self.addCleanup(self.win.deleteLater)
-        self.desk = self.win.friend_desk = fh.Desk(cfg.CACHE_DIR / fh.DOC_FILE, ME, lambda: self.win.settings, client=self.steam)
+        self.desk = self.win.live.engine.friends.desk = fh.Desk(cfg.CACHE_DIR / fh.DOC_FILE, ME, lambda: self.win.settings, client=self.steam)
         self.addCleanup(self.desk.stop)
 
     def open(self):

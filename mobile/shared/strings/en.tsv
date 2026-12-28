@@ -365,7 +365,7 @@ say_stop	Stop playtime with %1$s
 say_stop_all	Stop everything with %1$s
 say_stop_all2	Stop %1$s
 say_game	Open a game in %1$s
-# v4.6.8
+# v2.2.6
 ping_title	Ping to the PC
 ping_go	Ping!
 ping_hint	Press it, wait, and see how many milliseconds your PC needs to answer.
@@ -401,7 +401,7 @@ cl_preview	Preview
 cl_loading	Loading the change log…
 cl_english	Part of it is not available in your language right now and is shown in English.
 cl_empty	Nothing found.
-# v4.7.2
+# v2.3.3
 ping_up	Phone to PC
 ping_down	PC to phone
 ping_dir	Direction
@@ -487,7 +487,7 @@ term_file	Log file: %1$s MB
 term_important	The PC writes only important lines into it
 term_no_file	The PC writes no log file, these are the lines in its window
 term_copied	Lines copied: %1$s
-# v4.8.8
+# v2.5.0
 back	Back
 allow	Allow
 pair_again	This app was rebuilt from the ground up. Please pair your PC once more: on the PC open Settings → Phone remote and scan the QR code. Everything on the PC stays as it is.
@@ -733,7 +733,7 @@ pcset_unset	Empty
 pcset_default	Recommended: %1$s
 pcset_back	Use recommendation
 pcset_more	Advanced
-pcset_old	The PC needs version 5.3.6 or newer for this.
+pcset_old	The PC needs version 2.9.8 or newer for this.
 pcset_range	From %1$s to %2$s
 pcset_save	Save
 pcset_open	Not saved yet: %1$s
@@ -743,6 +743,46 @@ pcset_sure	Change it
 pcset_many	There is more. Add a word to the search.
 play_plan	What to play, and how long
 play_plan_sub	Which games, for how many hours and in which order
+fc_title	Compare with friends
+fc_view_friends	Friends
+fc_view_games	Game by game
+fc_load	Read again
+fc_col_total	Total hours
+fc_col_recent	Last 2 weeks
+fc_col_games	Games
+fc_col_shared	In common
+fc_col_ahead	Compared with you
+fc_col_best	Most hours
+fc_me	You
+fc_state_private	private
+fc_state_no_hours	hides the hours
+fc_line_place	You are in place %1$s of %2$s.
+fc_line_above	%1$s is %2$s ahead of you.
+fc_line_below	%1$s is %2$s behind you.
+fc_line_two	Games in common: %1$s. You have more hours in %2$s, %3$s in %4$s.
+fc_reading	Reading %1$s of %2$s …
+fc_done	Friends with hours: %1$s. Without: %2$s.
+fc_never	Nothing has been read yet. "Read again" starts it.
+fc_err_key	This needs your Steam Web API key (Settings → Account).
+fc_err_closed	Steam does not hand out your friend list. Is it public, and is the Web API key right?
+fc_why_private	%1$s does not show games and hours to everybody. Only %1$s can change that, in the Steam privacy settings.
+fc_why_no_hours	%s shows the games but hides the hours.
+fc_by_total	all hours
+fc_by_recent	the last two weeks
+fc_played	Only games both have played
+fc_search	Search by name
+fc_show_ahead	You have more
+fc_show_behind	The friend has more
+fc_phone_note	The PC reads this from Steam, and Steam shows it to everybody. This phone only displays it and stores none of it.
+fc_state_new	not read yet
+fc_state_error	could not be read
+fc_err_limit	Steam says: too many requests. Please try again later.
+fc_err_offline	No connection to Steam.
+fc_err_unknown	Steam did not give a usable answer.
+fc_loading	Loading friend list …
+fc_checked	Last looked: %s
+fc_profile	Open Steam profile
+fc_again	Read again
 fleet_role_read	Look only
 fleet_role_control	Control
 fleet_role_admin	Admin
@@ -973,7 +1013,7 @@ ch_safe_3	Letter keys are replaced regularly and thrown away. What somebody reco
 ch_safe_4	Not protected: an unlocked or infected device, screenshots, somebody looking over your shoulder. Until you compare the safety number, the first key is taken on trust. Future quantum computers could open recorded letters.
 ch_safe_5	No outside expert has checked this messenger. For real launch codes please keep using the red telephone.
 ch_off_pc	The messenger is switched off on the PC.
-ch_missing	The PC does not offer the messenger. It needs version 4.9.6 or newer, an encrypted connection, and the messenger switched on in its settings.
+ch_missing	The PC does not offer the messenger. It needs version 2.5.8 or newer, an encrypted connection, and the messenger switched on in its settings.
 ch_note_one	New message
 ch_note_from	New message from %1$s
 ch_note_many	New messages: %1$s
@@ -991,7 +1031,7 @@ chat_burn	New messages destroy themselves after reading
 chat_key_days	New letter key after
 chat_keep_days	Delete messages on this device after
 ch_sync	Same settings on all devices
-ch_sync_hint	Change a setting here and it changes on the others too, in the messenger and in everything you pick below. Design, colours, sign-ins and folders always stay with each device. Between your PC and its phones this is on from the start (recommended); every other device asks you once. To begin with, the settings of the device where you switch this on apply. Needs version 5.3.5 everywhere.
+ch_sync_hint	Change a setting here and it changes on the others too, in the messenger and in everything you pick below. Design, colours, sign-ins and folders always stay with each device. Between your PC and its phones this is on from the start (recommended); every other device asks you once. To begin with, the settings of the device where you switch this on apply. Needs version 2.9.7 everywhere.
 ch_sync_ask	“%1$s” wants the same settings on all devices. Join in with this device? The settings here may change, but not the design.
 ch_sync_new	This phone now has the same settings as your PC. Design and colours stay as they are here.
 ch_sync_ok	Good, keep it
@@ -1070,7 +1110,7 @@ net_ip_none	not found
 net_ip_copied	Address copied
 net_ip_ask	Look up the address on the internet (asks Cloudflare)
 net_ip_share	Show the addresses of this phone on the PC
-net_old_pc	The PC program needs v5.2.3 or newer for this.
+net_old_pc	The PC program needs v2.8.5 or newer for this.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

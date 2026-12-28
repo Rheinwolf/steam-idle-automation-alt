@@ -1,4 +1,4 @@
-"""v3.9.5: idling pauses while the account plays on another device."""
+"""v1.5.2: idling pauses while the account plays on another device."""
 
 from __future__ import annotations
 

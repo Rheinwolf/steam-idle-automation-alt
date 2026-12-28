@@ -1,4 +1,4 @@
-"""Pause while you play on another device (v3.9.5, idea 5 of the checklist).
+"""Pause while you play on another device (v1.5.2, idea 5 of the checklist).
 
 :mod:`play_detect` sees games on this PC only. This module asks Steam what the
 account plays elsewhere (Steam Deck, laptop, second PC), from two sources:
@@ -215,7 +215,7 @@ def host_name() -> str:
 class OwnMemory:
     """AppIDs this tool or this PC ran within the last ``OWN_GRACE_SECONDS``.
 
-    With ``path`` the list survives a restart (v4.1.5): right after an update or a change of the window
+    With ``path`` the list survives a restart (v1.7.2): right after an update or a change of the window
     the Steam profile still shows a game the previous program ran. Without this note the new program
     took it for a game on another device and stopped everything.
     """

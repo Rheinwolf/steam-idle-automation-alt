@@ -2,7 +2,7 @@ import CoreTransferable
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The goals that are behind, and a picture of each to share (v5.4.4).
+/// The goals that are behind, and a picture of each to share (v3.0.7).
 struct PartyPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d

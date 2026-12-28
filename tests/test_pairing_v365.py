@@ -1,4 +1,4 @@
-"""v3.6.5/v3.7.9: sealed secrets (sia1: AES-256-GCM, old dpapi1:), one-time codes and finding a moved PC."""
+"""v1.2.2/v1.3.6: sealed secrets (sia1: AES-256-GCM, old dpapi1:), one-time codes and finding a moved PC."""
 
 import base64
 import json
@@ -40,12 +40,12 @@ class FakeVault:
 
 
 def legacy(vault, plain):
-    """A dpapi1: value as v3.6.5–v3.7.8 wrote it."""
+    """A dpapi1: value as v1.2.2–v1.3.5 wrote it."""
     return "dpapi1:" + base64.b64encode(vault.protect(plain.encode("utf-8"))).decode("ascii")
 
 
 class SecretBoxTests(unittest.TestCase):
-    """v3.7.9: sia1: AES-256-GCM; dpapi1: of older versions still opens and is sealed again."""
+    """v1.3.6: sia1: AES-256-GCM; dpapi1: of older versions still opens and is sealed again."""
 
     def setUp(self):
         self.vault = FakeVault()
@@ -232,7 +232,7 @@ class _Bridge:
 class ServerOtpAndDiscoveryTests(unittest.TestCase):
     def setUp(self):
         self.secret = remote_tls.new_pair_secret()
-        self.server = rs.RemoteServer(_Bridge(), version="3.6.5", max_failures=3)
+        self.server = rs.RemoteServer(_Bridge(), version="1.2.2", max_failures=3)
         self.port = _free_port()
         self.server.start(self.port, "ABCD2345", host="127.0.0.1", pair_secret=self.secret)
 

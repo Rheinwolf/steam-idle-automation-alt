@@ -1,4 +1,4 @@
-"""Connect a folder the program used before and put both sides together (v4.5.8).
+"""Connect a folder the program used before and put both sides together (v2.1.5).
 
 After Windows was installed again the old folder still lies on another drive, and the fresh program
 has made a few files of its own. :func:`connect_plan` finds the old folder, wherever in it the person
@@ -293,7 +293,7 @@ def _named(row: Any) -> str:
 
 
 def _room(side: dict) -> dict:
-    """v4.6.0: settings of an older version say "tell" whether it was chosen or not, see limit_watch.room_by_default.
+    """v2.1.7: settings of an older version say "tell" whether it was chosen or not, see limit_watch.room_by_default.
     Without this the "tell" of an old folder would win and count as chosen, as our side has already moved on."""
     old = "limit_watch_action" in side and limit_watch.room_by_default(side)
     return {**side, "limit_watch_action": "room"} if old else side
@@ -430,7 +430,7 @@ def _merge_doc(con: sqlite3.Connection, doc: str, account: str) -> None:
     else:
         ours_leads = newer
     how = "REPLACE" if newer else "INSERT OR IGNORE"
-    if doc == inventory_log.DOC:                # v4.7.8: the lines of both logbooks, not only the newer one
+    if doc == inventory_log.DOC:                # v2.4.0: the lines of both logbooks, not only the newer one
         _merge_log(con, doc, theirs, ours)
         return
     for key in marks:                           # one side is still small enough for a single row
@@ -502,7 +502,7 @@ def merge_pictures(dst: Path, src: Path, tick: Callable[[], None] = lambda: None
             except BaseException:
                 con.execute("ROLLBACK")
                 raise
-        if "notes" in _tables(con, "new"):                          # v4.5.7: where a picture came from
+        if "notes" in _tables(con, "new"):                          # v2.1.4: where a picture came from
             con.execute("CREATE TABLE IF NOT EXISTS main.notes(appid INTEGER PRIMARY KEY, src TEXT NOT NULL, "
                         "t INTEGER NOT NULL, places TEXT NOT NULL, author TEXT NOT NULL)")
             con.execute("REPLACE INTO main.notes(appid, src, t, places, author) SELECT n.appid, n.src, n.t, n.places, "
@@ -514,7 +514,7 @@ def merge_pictures(dst: Path, src: Path, tick: Callable[[], None] = lambda: None
 
 
 def merge_histories(dst: Path, src: Path, tick: Callable[[], None] = lambda: None, batch: int = 500) -> None:
-    """The price history of the whole market (v4.8.2): the one Steam was asked for last counts."""
+    """The price history of the whole market (v2.4.4): the one Steam was asked for last counts."""
     con = _attach(dst, src)
     try:
         need = {"things", "days"}
@@ -685,7 +685,7 @@ def _login(rel: str) -> str:
 
 
 def _old_caches(folder: Path) -> list[Path]:
-    """Caches from before v3.7.4, one JSON file each."""
+    """Caches from before v1.3.1, one JSON file each."""
     names = [n for n in cfg.CACHE_FILES if n.endswith(".json")]
     return [Path(folder) / n for n in names if os.path.isfile(Path(folder) / n)]
 
@@ -902,7 +902,7 @@ class Merger:
         account = str(_dict(read(cfg.CONFIG_FILE)).get("steam_id") or "")
         old = _old_caches(dst.parent) if dst.name == CACHE_DB else []
         try:
-            for path in old:                                        # before v3.7.4 every cache was a file
+            for path in old:                                        # before v1.3.1 every cache was a file
                 cache_store.load(path)
             cache_store.close_all()
             if dst.name == CACHE_DB:

@@ -143,7 +143,7 @@ class FreePageTest(unittest.TestCase):
             tell.assert_called_once()
 
     def test_login_is_not_restored_twice(self):
-        """v4.2.4: Free Packages went on after an update and gets the login itself."""
+        """v1.8.1: Free Packages went on after an update and gets the login itself."""
         self.s.free_sessionid = self.s.free_steam_login_secure = ""
         with mock.patch("steam_idle.qt_ui.steam_login.in_background") as go, \
                 mock.patch.object(self.engine, "saved_login", lambda: True):

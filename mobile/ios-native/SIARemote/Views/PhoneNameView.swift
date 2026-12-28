@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The maker before the model, also in the app settings (v5.3.1). It says when it changes nothing because a name is shown.
+/// The maker before the model, also in the app settings (v2.9.3). It says when it changes nothing because a name is shown.
 struct MakerToggle: View {
     @Environment(AppModel.self) private var model
 
@@ -13,7 +13,7 @@ struct MakerToggle: View {
     }
 }
 
-/// What the PC calls this phone (v5.1.1): the name from Settings, the exact model or a name of one's own.
+/// What the PC calls this phone (v2.7.3): the name from Settings, the exact model or a name of one's own.
 struct PhoneNameView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL

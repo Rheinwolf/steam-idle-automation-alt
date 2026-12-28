@@ -14,7 +14,7 @@ data class Order(val title: String, val action: String, val extra: Map<String, A
     val careful get() = action == "achievements_start"
 }
 
-/** What the PC understood (v5.4.8): the phone shows it before anything happens. */
+/** What the PC understood (v3.1.1): the phone shows it before anything happens. */
 class Heard(j: JSONObject) {
     val text = j.text("heard")
     val kind = j.text("kind")

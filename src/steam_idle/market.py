@@ -1,4 +1,4 @@
-"""Trading cards, inventory and Community Market (v4.0.4) – rules and requests, no window.
+"""Trading cards, inventory and Community Market (v1.6.1) – rules and requests, no window.
 
 Reading comes first: the own inventory, market prices, gem values and badge progress. Selling is
 switched off until the person turns it on, and even then nothing leaves the inventory without a
@@ -10,7 +10,7 @@ switched off until the person turns it on, and even then nothing leaves the inve
 * one request after the other with pauses; "too many requests" means waiting for minutes,
 * a sale whose answer got lost is **never** repeated: the queue stops instead.
 
-Since v4.3.2 also the buy orders (the highest one, and selling straight to it), changing the price of
+Since v1.8.9 also the buy orders (the highest one, and selling straight to it), changing the price of
 an own listing without taking it back, opening booster packs and making them from gems. Steam rebuilt
 the market in November 2026: listings and buy orders come from its new data address (``_ask``), a
 sale still goes the old way.
@@ -88,21 +88,21 @@ DEFAULTS: dict[str, Any] = {
     "market_price_hours": 12,           # a price counts this long
     "market_currency": 3,               # only used while the wallet is unknown
     "market_destroy_enabled": False,    # gems, badges and boosters: cannot be undone
-    # v4.3.2: buy orders
+    # v1.8.9: buy orders
     "market_orders_with_prices": False,  # "get prices" also asks for the highest buy order
     "market_order_min_percent": 70,     # sell to a buy order only from this share of the cheapest offer, 0 = always
     "market_order_levels": 1,           # how many price steps of buy orders are used, from the highest down
-    # v4.3.2: new prices for own listings
+    # v1.8.9: new prices for own listings
     "market_reprice_raise": True,       # a price may also go up
     "market_reprice_max_drop": 50,      # never lower a price by more than this (percent)
     "market_reprice_min_change": 1,     # smaller changes (hundredths) are left alone
     "market_reprice_min_days": 0,       # only listings that are at least this old
-    # v4.3.2: booster packs
+    # v1.8.9: booster packs
     "market_booster_keep": 0,           # of every booster pack stay closed
     "market_booster_gems_keep": 0,      # gems that stay
     "market_booster_untradable": False,  # also use gems that make an untradable pack
     "market_booster_max": 10,           # packs made in one go, 0 = no limit
-    # v4.3.4 missing cards at the exchange bot (trade_stock.py); only shown, nothing is offered
+    # v1.9.1 missing cards at the exchange bot (trade_stock.py); only shown, nothing is offered
     "market_trade_bot": True,           # show the column and the buttons
     "market_trade_auto": False,         # ask for the list together with the badges
     "market_trade_details": True,       # opening a set also reads the bot's page of that game
@@ -163,7 +163,7 @@ def options_from(source: Any) -> dict[str, Any]:
 
 
 class Cleaned:
-    """:func:`options_from` for lists that need the rules once per line (v4.8.0): cleaned again only when a value changed.
+    """:func:`options_from` for lists that need the rules once per line (v2.4.2): cleaned again only when a value changed.
 
     The answer is shared, so nobody may change it.
     """

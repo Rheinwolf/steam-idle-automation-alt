@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Voice commands (v5.4.8): the iPhone listens, the PC says what the sentence means, and this page shows it before anything happens.
+/// Voice commands (v3.1.1): the iPhone listens, the PC says what the sentence means, and this page shows it before anything happens.
 struct VoiceView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d

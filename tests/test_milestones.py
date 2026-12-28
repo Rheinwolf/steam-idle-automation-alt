@@ -1,4 +1,4 @@
-"""The party at a goal (v5.4.4): once per goal, never twice, never for a total that only looks bigger."""
+"""The party at a goal (v3.0.7): once per goal, never twice, never for a total that only looks bigger."""
 from __future__ import annotations
 
 import datetime as dt

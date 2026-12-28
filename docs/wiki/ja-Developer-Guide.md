@@ -9,7 +9,7 @@
 | `tests/` | Python テスト（`unittest`）、C で書いた偽の Steam ライブラリ |
 | `packaging/` | PyInstaller/Inno Setup スクリプト、ビルド補助 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` の翻訳、**この Wiki は `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
+| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`audit.yml`、`wiki.yml` |
 
 ## 実行とテスト
 
@@ -37,15 +37,15 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 リリースは、ジョブ `verify`(`python -m unittest`)が成功した後にのみビルドされます。
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 プログラムは `third_party/sqlite` に固定された SQLite を使います(`VERSION.json` にバージョンと sqlite.org の各ファイルの SHA3-256 があります)。Python アプリの Windows ビルドはそのバージョンの公式 `sqlite3.dll` を使います。sqlite.org に新しい版が出ると CI ジョブ *SQLite is the newest release* が赤くなります。`python packaging/sqlite_latest.py --update` を実行して `third_party/sqlite` をコミットしてください。
 
-## 種類別の Free Packages キャッシュ (3.7.7)
+## 種類別の Free Packages キャッシュ (1.3.4)
 
 ストア検索はコンテンツの種類ごとに 1 回実行され（`stream_all_kinds` / `FreeScanOptions.onlyKind`）、表示中の種類が先です。フィルターは表示時に適用されます（`cached_kinds_view` / `filterAndSort`）。`cache_store` は保存のたびにパッシブな `wal_checkpoint`、終了時に `TRUNCATE` を実行し、`info()` は `items` 部分を件数、全行をサイズとして数えます。
 
-## プルリクエストごとのプレビュー用セットアップ (3.7.8)
+## プルリクエストごとのプレビュー用セットアップ (1.3.5)
 
 `.github/workflows/preview-setup.yml` は x64 セットアップをビルドし、続いて `installer_combo.iss` で統合 `…-Windows-Setup.exe` を作ります（ARM64 プログラムは含みません。スクリプトは存在するときだけ追加します）。セットアップ画面のセルフテストを実行し、成果物 `preview-windows-setup`（7 日間保存）としてアップロードします。同じプルリクエストへの新しいプッシュは古いビルドを取り消します。
 

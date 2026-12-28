@@ -1,4 +1,4 @@
-"""Playthrough times as the idle target (v4.0.7): choice of the time, own times, IGDB, cache, scheduler."""
+"""Playthrough times as the idle target (v1.6.4): choice of the time, own times, IGDB, cache, scheduler."""
 import io
 import json
 import sys

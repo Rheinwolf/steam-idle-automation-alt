@@ -4,7 +4,7 @@
 
 Уявіть вікно як приладову панель автомобіля. Командний рядок – це брелок, а режим сервера – той самий двигун без панелі.
 
-> Лише програма на Python (з 3.9.8), Windows, macOS і Linux. Налаштування та поступ ті самі, що й у вікні.
+> Лише програма на Python (з 1.5.5), Windows, macOS і Linux. Налаштування та поступ ті самі, що й у вікні.
 
 ## Де ця команда?
 
@@ -33,7 +33,7 @@
 | `steam-idle log` | показує останні рядки журналу |
 | `steam-idle remote on` | вмикає пульт на телефоні, показує адресу, код і QR-код |
 | `steam-idle relay show` | пульт поза домом: також `setup`, `test`, `on`, `off`, `remove` |
-| `steam-idle relay pair` (5.1.0) | QR-код, який під'єднує телефон звідки завгодно (`--no-qr`: лише посилання) |
+| `steam-idle relay pair` (2.7.2) | QR-код, який під'єднує телефон звідки завгодно (`--no-qr`: лише посилання) |
 | `steam-idle notify-test` | перевірочне повідомлення в Discord, Telegram, Home Assistant або на власну адресу (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | показує спарені телефони; для одного також `role`, `rename` і `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | показує налаштування або змінює одне |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 Усе інше береться з налаштувань; `steam-idle serve --help` показує параметри для одного запуску. Якщо Steam закриється або вийде з облікового запису, сервер стане на паузу, а потім продовжить сам. *Ctrl+C* або `steam-idle quit` акуратно завершує його.
 
-`steam-idle serve playtime --playlist "Name"` запускає плейлист за назвою. `paid` бере лише платні ігри, `library` усю бібліотеку. (4.5.1) `free` бере лише безкоштовні ігри, `free-first` і `paid-first` — один вид за іншим. `touch` запускає кожну гру на кілька хвилин. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` запускає плейлист за назвою. `paid` бере лише платні ігри, `library` усю бібліотеку. (2.0.8) `free` бере лише безкоштовні ігри, `free-first` і `paid-first` — один вид за іншим. `touch` запускає кожну гру на кілька хвилин. (3.0.3)
 
 Автозапуск у Linux: збережіть це як `~/.config/systemd/user/steam-idle.service` і виконайте `systemctl --user enable --now steam-idle`.
 

@@ -9,7 +9,7 @@
 | `tests/` | Python 測試（`unittest`），用 C 寫的假 Steam 函式庫 |
 | `packaging/` | PyInstaller/Inno Setup 指令碼、構建輔助工具 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` 中的翻譯、**本 Wiki 位於 `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
+| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`audit.yml`、`wiki.yml` |
 
 ## 執行與測試
 
@@ -37,15 +37,15 @@ worker 會輸出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 只有在 `verify` 工作(`python -m unittest`)通過後才會建置發行版本。
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 程式使用固定在 `third_party/sqlite` 中的 SQLite(`VERSION.json` 記錄版本以及來自 sqlite.org 的每個檔案的 SHA3-256)。Python 應用程式的 Windows 建置使用該版本的官方 `sqlite3.dll`。當 sqlite.org 有較新版本時,CI 工作 *SQLite is the newest release* 會變紅:執行 `python packaging/sqlite_latest.py --update` 並提交 `third_party/sqlite`。
 
-## 依類型的 Free Packages 快取 (3.7.7)
+## 依類型的 Free Packages 快取 (1.3.4)
 
 商店搜尋依內容類型各執行一次（`stream_all_kinds` / `FreeScanOptions.onlyKind`），先執行顯示中的類型；篩選在顯示時套用（`cached_kinds_view` / `filterAndSort`）。`cache_store` 每次儲存後執行被動 `wal_checkpoint`，關閉時執行 `TRUNCATE`；`info()` 將 `items` 部分計為項目，將所有列計為大小。
 
-## 依拉取請求的預覽安裝程式 (3.7.8)
+## 依拉取請求的預覽安裝程式 (1.3.5)
 
 `.github/workflows/preview-setup.yml` 建置 x64 安裝程式，再以 `installer_combo.iss` 產生合併的 `…-Windows-Setup.exe`（不含 ARM64 程式；腳本只在其存在時加入），執行安裝視窗自我測試，並以成品 `preview-windows-setup` 上傳（保留 7 天）。同一拉取請求的新推送會取消舊的建置。
 

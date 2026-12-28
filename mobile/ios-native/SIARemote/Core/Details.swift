@@ -1,6 +1,6 @@
 import Foundation
 
-// What the detail views show (PC v4.4.8+): `GET /details`, `GET /game`, `GET /achievements`.
+// What the detail views show (PC v2.0.5+): `GET /details`, `GET /game`, `GET /achievements`.
 // Same rules as Models.swift: every field has a default, unknown fields are ignored.
 
 /// A game in one of the short lists of the statistics.
@@ -66,11 +66,11 @@ struct RankInfo: Equatable {
         }
     }
     var total = 0.0, perDay = 0.0, reached = 0.0
-    /// So many games add an hour per hour to `total` (PC v4.8.7+).
+    /// So many games add an hour per hour to `total` (PC v2.4.9+).
     var running = 0
-    /// How many decimals the PC program shows (v5.1.1, up to 20 since v5.1.4).
+    /// How many decimals the PC program shows (v2.7.3, up to 20 since v2.7.6).
     var decimals = 2
-    /// From the fourth decimal on: hours, minutes, seconds, milliseconds ... `rate` times a second (PC v5.1.4+).
+    /// From the fourth decimal on: hours, minutes, seconds, milliseconds ... `rate` times a second (PC v2.7.6+).
     var split = false, rate = 1
     var steps: [Step] = []
 
@@ -110,7 +110,7 @@ struct RankInfo: Equatable {
 /// Does Steam really count? (the tripwire of the PC program)
 struct Tripwire: Equatable {
     var state = "", checked = 0, games = 0, learned = 0
-    // PC v5.2.4+: minutes unless it says otherwise
+    // PC v2.8.6+: minutes unless it says otherwise
     var wait = 0, missing = 0, cases: [TripwireCase] = [], fixed: [TripwireRepair] = [], unknown: [String] = [], actions: [String] = [], auto = false
     init() {}
     init(_ j: JSON) {
@@ -124,7 +124,7 @@ struct Tripwire: Equatable {
     var alarm: Bool { state == "bad" }
 }
 
-/// One game whose hours at Steam are wrong (v5.2.4).
+/// One game whose hours at Steam are wrong (v2.8.6).
 struct TripwireCase: Identifiable, Equatable {
     var id = 0, name = "", running = false, app = 0, steam = 0, missing = 0, stopped = 0, why = "", from = 0, to = 0, tries = 0, canFix = false, next = ""
     init(_ j: JSON) {
@@ -147,7 +147,7 @@ struct TripwireRepair: Equatable {
     init(_ j: JSON) { name = J.s(j["name"]); minutes = J.i(j["minutes"]); at = J.i(j["at"]); restart = J.b(j["restart"]); ok = J.b(j["ok"]) }
 }
 
-/// "cards" in the details of the PC (v5.4.2): every open trading card in one sweep.
+/// "cards" in the details of the PC (v3.0.4): every open trading card in one sweep.
 struct TradingCards: Equatable {
     /// state: running, warming or waiting; warm and next in minutes, nil = the PC does not know.
     struct Entry: Identifiable, Equatable {
@@ -203,7 +203,7 @@ struct ScheduleInfo: Equatable {
     }
 }
 
-/// The own places on Steam Ladder and the next ones, also far below the named players (PC v5.3.0+).
+/// The own places on Steam Ladder and the next ones, also far below the named players (PC v2.9.2+).
 struct LadderPlaces: Equatable {
     struct Own: Identifiable, Equatable {
         var id = "", place = 0, since = 0
@@ -218,7 +218,7 @@ struct LadderPlaces: Equatable {
     }
     var area = "", measured = 0
     var own: [Own] = [], next: [Next] = []
-    /// The next places of every area (PC v5.3.8+): all of them are here already, nobody has to be asked.
+    /// The next places of every area (PC v3.0.0+): all of them are here already, nobody has to be asked.
     var areas: [String: LadderPlaces] = [:]
     static let order = ["country", "region", "world"]
     init() {}
@@ -234,7 +234,7 @@ struct LadderPlaces: Equatable {
     }
 }
 
-/// The button of Steam Ladder (PC v5.3.8+). The PC asks, the phone only shows it.
+/// The button of Steam Ladder (PC v3.0.0+). The PC asks, the phone only shows it.
 struct LadderAsk: Equatable {
     /// `wait`: seconds until it works again, `freshAt`: when Steam Ladder reads the hours again (0 = right away), `error`: how the last look went, `requests` of `most` were sent in the last hour.
     var busy = false, error = "", wait = 0, freshAt = 0, requests = 0, most = 0
@@ -244,7 +244,7 @@ struct LadderAsk: Equatable {
     func free(since read: Date, now: Date = .now) -> Bool { now.timeIntervalSince(read) >= Double(wait) }
 }
 
-/// What idling costs in electricity (PC v5.4.6+). The PC estimates it, the phone only shows it.
+/// What idling costs in electricity (PC v3.0.9+). The PC estimates it, the phone only shows it.
 struct PowerCost: Equatable {
     struct Period: Identifiable, Equatable { var id = "", cost = 0.0, kwh = 0.0 }
     static let keys = ["today", "week", "month", "year", "all"]
@@ -266,13 +266,13 @@ struct PowerCost: Equatable {
 }
 
 struct Details: Equatable {
-    /// What idling costs in electricity; nil = switched off on the PC, or a PC older than v5.4.6.
+    /// What idling costs in electricity; nil = switched off on the PC, or a PC older than v3.0.9.
     var cost: PowerCost?
     var stats: LibraryStats?
     var rank: RankInfo?
-    /// The same for the games that cost money; nil = the PC has no prices or is older than v4.8.7.
+    /// The same for the games that cost money; nil = the PC has no prices or is older than v2.4.9.
     var paidRank: RankInfo?
-    /// The same without the games Steam "is learning about"; nil = nothing checked yet or a PC older than v5.1.1.
+    /// The same without the games Steam "is learning about"; nil = nothing checked yet or a PC older than v2.7.3.
     var knownRank: RankInfo?
     /// How many games `knownRank` leaves out.
     var learning = 0
@@ -280,16 +280,16 @@ struct Details: Equatable {
     var ladderHours: Double?
     /// When the PC asked it, in Unix seconds.
     var ladderAt = 0
-    /// nil = switched off on the PC, or a PC older than v5.3.8.
+    /// nil = switched off on the PC, or a PC older than v3.0.0.
     var ladderAsk: LadderAsk?
     var places = LadderPlaces()
     var read = Date.now
     var schedule = ScheduleInfo()
-    /// nil = a PC older than v5.4.2.
+    /// nil = a PC older than v3.0.4.
     var cards: TradingCards?
-    /// The year the PC looks back on, only around New Year (v5.1.5); else 0.
+    /// The year the PC looks back on, only around New Year (v2.7.7); else 0.
     var review = 0
-    /// The goals that are behind (PC v5.4.4+), nil = none yet.
+    /// The goals that are behind (PC v3.0.7+), nil = none yet.
     var party: Party?
     init() {}
     init(_ j: JSON) {
@@ -318,7 +318,7 @@ struct GameDetails: Equatable {
         var regular: Double?, current: Double?, lowest: Double?, own: Double?, chosen: Double?, perHour: Double?, targetHours: Double?
     }
     struct Beat: Equatable { var main: Double?, extra: Double?, full: Double?, own: Double? }
-    /// One player of the catch-up calculator (v5.4.5), and when they are passed in each case the PC sends.
+    /// One player of the catch-up calculator (v3.0.8), and when they are passed in each case the PC sends.
     struct Rival: Equatable {
         struct Case: Equatable { var id = "", kind = "", days: Double? }
         var name = "", hours = 0.0, cases: [Case] = []
@@ -387,12 +387,14 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 enum Route: Hashable {
     case playtime, achievements, free, library, rank, party, tripwire, events, cards, ping, internet, changelog, voice
     case game(appid: Int, name: String)
-    /// The messenger (v4.9.6): all chats, and one of them.
+    /// The messenger (v2.5.8): all chats, and one of them.
     case chats, talk(id: String)
-    /// The year in review (v5.1.5), open at one of its sheets.
+    /// The year in review (v2.7.7), open at one of its sheets.
     case review(ReviewSheet)
-    /// What the widgets can do and why one may be empty (v5.5.0).
+    /// What the widgets can do and why one may be empty (v3.1.3).
     case widget
+    /// The comparison with friends (v3.2.1), and one of them.
+    case friends, friend(FriendRow)
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
     init?(url: URL) {
@@ -413,6 +415,7 @@ enum Route: Hashable {
         case "voice": self = .voice
         case "chats": self = .chats
         case "widget": self = .widget
+        case "friends": self = .friends
         case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)
         case "talk":
             let id = url.lastPathComponent
@@ -430,6 +433,7 @@ enum Route: Hashable {
         case .game(let id, _): return URL(string: "steamidle://game/\(id)")!
         case .review(let sheet): return URL(string: "steamidle://review/\(sheet.rawValue)")!
         case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
+        case .friend: return URL(string: "steamidle://friends")! // names of other people stay out of links
         default: return URL(string: "steamidle://\(self)")!
         }
     }

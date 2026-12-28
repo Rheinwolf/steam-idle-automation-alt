@@ -1,4 +1,4 @@
-"""Everything there is on the Steam market in ``steam_cache.db`` (v4.7.6), about 460,000 things of 250 games.
+"""Everything there is on the Steam market in ``steam_cache.db`` (v2.3.8), about 460,000 things of 250 games.
 
 Asked for without any login, one page of 100 things after the other, sorted by name: whatever Steam thinks
 of so many questions, it has no account to hold it against. The place is written down after every page, so
@@ -377,7 +377,7 @@ class MarketCatalog:
                     dlog_info("market", "catalog: waits for the inventory")
                     self._show(state=RUNNING, waits=True, error="", until=0.0)
                 self._pause(2.0)
-            if self.status.waits or self.status.state == RESTING:       # v4.8.0: say that it goes on
+            if self.status.waits or self.status.state == RESTING:       # v2.4.2: say that it goes on
                 dlog_info("market", "catalog: goes on")
                 self._show(state=RUNNING, waits=False, error="", until=0.0)
             give_way.breathe()
@@ -408,7 +408,7 @@ class MarketCatalog:
             self._write({GAMES: {}}, {"began": began, "app": 0, "pos": 0}, gen)
         self._speed = []
         self._show(state=RUNNING, error="", done=0, total=GUESS_THINGS, seconds=0.0, game="", waits=False)
-        # v4.8.0: a walk that goes on knows its games already and continues where it was
+        # v2.4.2: a walk that goes on knows its games already and continues where it was
         if not (self._stamp("app") or any(at >= began for _name, _n, at in self._games.values())) and not self._list(gen):
             return
         while not self._stop.is_set() and gen == self._gen:

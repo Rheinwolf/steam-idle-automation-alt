@@ -1,4 +1,4 @@
-"""Starts the Mac work for finished releases (v3.9.4), used by .github/workflows/retry-macs.yml.
+"""Starts the Mac work for finished releases (v1.5.1), used by .github/workflows/retry-macs.yml.
 
 No pull request and no release uses a Mac, because GitHub has too few of them. Everything
 that needs one is in mac-files.yml. This script

@@ -1,4 +1,4 @@
-"""v4.5.1: playlists and "paid games only" in the Qt window, with real worker processes."""
+"""v2.0.8: playlists and "paid games only" in the Qt window, with real worker processes."""
 from __future__ import annotations
 
 import sys
@@ -156,7 +156,7 @@ class QtPlaylistTests(unittest.TestCase):
         self.assertTrue(page.start_btn.isEnabled() and page.both.isHidden() and not page.fill.isHidden())
         page.fill.box.setChecked(True)
         page.unknown.setCurrentIndex(pl.GROUPS.index("skip"))
-        self.assertFalse(self.s.playlist_split["fill"])         # v5.5.3: waits for "Save"
+        self.assertFalse(self.s.playlist_split["fill"])         # v3.1.6: waits for "Save"
         page.save_btn.click()
         self.assertEqual((self.s.playlist_split["fill"], self.s.playlist_split["unknown"]), (True, "skip"))
         page.shown = pl.FREE
@@ -186,7 +186,7 @@ class QtPlaylistTests(unittest.TestCase):
         self.assertEqual(rows.progress_text(row, achievements=False), "2 / 5 min")
 
     def test_a_click_counts_nothing_and_saving_begins_anew(self) -> None:
-        """v5.5.3: with 5,000 games every click on the minutes froze the window, and so did all news of the engine."""
+        """v3.1.6: with 5,000 games every click on the minutes froze the window, and so did all news of the engine."""
         from steam_idle.qt_ui import playlists_dialog as pd
         self.s.excluded, self.s.touch_minutes = [], 600
         self.choose(pl.TOUCH)

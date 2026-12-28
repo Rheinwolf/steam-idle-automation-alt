@@ -58,7 +58,7 @@ import java.text.NumberFormat
 
 private val gap = Arrangement.spacedBy(16.dp)
 
-/** The menu of the program's settings (v5.3.6): the same pages as in its window, with a search over all of them. */
+/** The menu of the program's settings (v2.9.8): the same pages as in its window, with a search over all of them. */
 @Composable
 fun OptionMenuPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     var words by rememberSaveable { mutableStateOf("") }
@@ -86,7 +86,7 @@ fun OptionMenuPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     } }
 }
 
-/** v5.5.3: below the page, as long as something is changed but not saved. */
+/** v3.1.6: below the page, as long as something is changed but not saved. */
 @Composable
 private fun WithSave(m: AppModel, group: String, padding: PaddingValues, page: @Composable (PaddingValues) -> Unit) {
     val scope = rememberCoroutineScope()
@@ -209,7 +209,7 @@ private fun words(o: Option, v: Any?): String = loose(when (o.kind) {
 
 private val signs = mapOf("up" to R.drawable.ic_expand_less, "down" to R.drawable.ic_expand_more, "add" to R.drawable.ic_add)
 
-/** The settings of a section; the buttons that move or remove a block stand side by side (v5.5.4). */
+/** The settings of a section; the buttons that move or remove a block stand side by side (v3.1.7). */
 private fun RowsScope.options(m: AppModel, all: List<Option>, change: Change) {
     var i = 0
     while (i < all.size) {

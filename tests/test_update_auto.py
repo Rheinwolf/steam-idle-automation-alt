@@ -1,4 +1,4 @@
-"""Automatic updates (v4.2.0): when to look, the good moment, and the one permission for Program Files."""
+"""Automatic updates (v1.7.7): when to look, the good moment, and the one permission for Program Files."""
 import io
 import json
 import subprocess
@@ -180,7 +180,7 @@ class WatchTest(Folder):
 
 
 class PushTest(Folder):
-    """A free service rings when a version is out; the program then looks at GitHub as always (v4.2.8)."""
+    """A free service rings when a version is out; the program then looks at GitHub as always (v1.8.5)."""
 
     def setUp(self):
         super().setUp()
@@ -270,7 +270,7 @@ class PushTest(Folder):
         def opener(req, timeout):
             asked.append(req.full_url)
             if len(asked) == 1:
-                return Answer(b'{"event":"open","time":50}\n{"event":"message","time":60,"message":"4.9.9"}\n')
+                return Answer(b'{"event":"open","time":50}\n{"event":"message","time":60,"message":"2.6.1"}\n')
             if len(asked) == 2:
                 raise OSError("no internet")
             done.set()
@@ -280,7 +280,7 @@ class PushTest(Folder):
         line = update_push.Line(opener=opener, sleep=lambda s: (waits.append(s), time.sleep(0.001)))
         line.want(True)
         self.assertTrue(done.wait(10))
-        self.assertEqual(line.take(), "4.9.9")
+        self.assertEqual(line.take(), "2.6.1")
         line.want(False)
         self.assertEqual(asked[:3], [update_push.URL] + [update_push.URL + "?since=60"] * 2)
         self.assertTrue(all(5 <= w <= update_push.WAIT_MOST for w in waits))
@@ -300,7 +300,7 @@ class SignTest(unittest.TestCase):
             return opener
 
         base = "https://github.com/x/y/releases/"
-        self.assertEqual(updater.newest_number(opener=moved(base + "tag/v4.2.1")), "4.2.1")
+        self.assertEqual(updater.newest_number(opener=moved(base + "tag/v1.7.8")), "1.7.8")
         self.assertEqual(updater.newest_number(opener=moved(base)), "")
         with self.assertRaises(urllib.error.HTTPError):
             updater.newest_number(opener=moved("", 429))
@@ -324,7 +324,7 @@ class AutoTest(Folder):
         return ua.Auto(self.dir, clock=lambda: self.now)
 
     def tick(self, o, front=False, **facts):
-        return self.a.tick(o, self.a.facts("5.0.0", front=front, **facts))
+        return self.a.tick(o, self.a.facts("2.6.2", front=front, **facts))
 
     def test_countdown_later_and_only_once(self):
         o = opts()
@@ -343,11 +343,11 @@ class AutoTest(Folder):
         self.assertEqual(self.tick(o), "count")
         self.now += 30
         self.assertEqual(self.tick(o), "go")
-        self.a.remember("5.0.0")
+        self.a.remember("2.6.2")
         self.a = self.auto()                # also after a restart: the same version never by itself again
         self.now += 9999
         self.assertEqual((self.tick(o), self.a.reason), ("wait", "tried"))
-        self.assertEqual(self.a.tick(opts(update_min_gap_hours=5), self.a.facts("5.0.1", front=False)), "wait")
+        self.assertEqual(self.a.tick(opts(update_min_gap_hours=5), self.a.facts("2.6.3", front=False)), "wait")
         self.assertEqual(self.a.reason, "gap")
 
     def test_without_notice(self):

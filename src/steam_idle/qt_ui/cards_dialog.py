@@ -1,4 +1,4 @@
-"""All open trading cards in one sweep (v5.4.2): the options on the left, games and arrived cards on the right.
+"""All open trading cards in one sweep (v3.0.4): the options on the left, games and arrived cards on the right.
 
 The work itself is in :mod:`steam_idle.card_farming` and :mod:`steam_idle.engine_extras`.
 """

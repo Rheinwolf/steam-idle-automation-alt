@@ -2,68 +2,68 @@
 
 Besides idling, the program brings a small toolbox. Most of it is in **⚙ Settings** or on the **🎁 Free Packages** tab.
 
-## 🃏 Trading cards (3.1.5)
+## 🃏 Trading cards (0.7.1)
 Idles games that still have card drops and checks your badges page every 20 minutes (`cards_check_minutes`). 4 games at once by default (`cards_parallel`). Needs the Free Packages login.
 
-4.0.4: **Farm cards in your order:** seven orders (fewest drops, least played, random …) and an optional warm-up that first runs many games side by side until their cards can drop.
+1.6.1: **Farm cards in your order:** seven orders (fewest drops, least played, random …) and an optional warm-up that first runs many games side by side until their cards can drop.
 
-### Every open trading card in one sweep, with a message when a card has arrived (5.4.2)
+### Every open trading card in one sweep, with a message when a card has arrived (3.0.4)
 
 - **One after the other:** the “Trading cards” button beside the playtime list works through all games that still have cards. Games under 3 hours warm up together first, then each runs alone until its last card, is closed, and the next one starts. With several games at once Steam hardly gives any cards.
 - **You see when a card is there:** every game shows how many cards are left and roughly when the next one comes. A list keeps what has arrived, with name and time, and your phone gets a message: for every card, for every finished game, only at the end, or never. The phone app has a page for it that also starts and stops the sweep.
 - **Playtime and achievements wait meanwhile** and then go on by themselves, so they collect no hours in that time. If you do not want that, switch off “Pause Playtime and Achievements meanwhile”; the cards then come more slowly.
 - **Your own numbers stay:** if you had changed the number of games or the warm-up before, “My own numbers” is selected. Everyone else gets “In one sweep (recommended)” instead of four games at once.
 
-## 🛒 Inventory & market (4.0.4)
+## 🛒 Inventory & market (1.6.1)
 - **Inventory & market** (next to the trading cards): all your Steam items with the cheapest offer, what you get after Steam's fees, their gem value and whether selling or gems bring more. Badges show which cards are missing and what they cost. Your own listings are compared with the cheapest offer.
-- **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer. one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`). (4.3.4)
+- **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer. one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`). (1.9.1)
 - **Selling only after your yes:** it is switched off until you allow it. Then you see the exact list with prices and confirm it, and Steam asks once more in its own phone app. One copy of every item and all foil cards stay, expensive items are only offered one at a time, there is a daily limit, and a sale whose answer got lost is never repeated.
 - **Adjustable:** price rule, lowest price, pauses, limits and more (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Tested with sample data, not yet with a real sale on Steam.
 
-### More for cards and market (4.3.2)
+### More for cards and market (1.8.9)
 - **Highest buy order:** the inventory shows what someone would pay for an item right now. *Sell to buy orders* sells at once at that price, but only from a share of the cheapest offer that you set (default 70 %).
 - **New prices for your own listings:** the program works out new prices by your price rule and shows old and new side by side. Only what you confirm is changed. You set how far a price may fall, from which age and from which difference it is touched.
 - **Booster packs:** a new tab shows for which games you can make packs, how many gems they cost and whether that pays off. Make and open packs right there, after a preview and your yes. Because neither can be undone, both are off until you allow them.
 - **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
 - **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
 
-### Inventory as a page of its own (4.3.6)
+### Inventory as a page of its own (1.9.3)
 - **Everything in one list:** the new *Inventory* page in the main window shows all your Steam inventories together: cards, backgrounds, emoticons, booster packs and the items of your games. Each with its value after Steam's fees, as a list or summed up by game, with filters for game, kind, state and price.
 - **Clear it all out:** *Sell everything shown* offers whatever your filter leaves. Before that you see every item, the number of pieces and what you get after the fees; without your yes nothing is sold. Depending on the account Steam then wants each listing confirmed in its phone app. The program tells you so, but cannot do it for you.
 - **Favourites stay safe:** *Protect / unprotect* keeps an item from being sold, turned into gems or opened. *Never sell items of this game* leaves out a whole game. Items above a price you set (default 2) are only offered one at a time.
 - **Rules of its own:** lowest price, copies that stay, kinds, daily limits, pauses, columns and double-click are set right on the page. The market window keeps its own, more careful rules. The list can be saved as a CSV file.
 - **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
 
-### The price history of the whole market (4.8.2)
+### The price history of the whole market (2.4.4)
 - **“Price history of the whole market” (off by default):** Loads what each of about 460,000 items has cost since it exists: your own items first, slowly and without your login. That takes roughly six to seven weeks of running time and about half a gigabyte; the program works both out before it starts. It goes on after every restart, can be paused, and waits while your inventory or the market list is loading. Scope, order, time span, pace and size are options.
 - **“How often to update”:** Your own items (daily) and the whole market (every 7 days, was 30) now have an interval each, from daily to yearly or only by hand. Before the whole market is loaded every day, the program warns you with numbers: about 14 GB of download a month.
 - **Loaded once, continued for free:** After that, every update of the market list adds the new price. The market view has a 30-day column, and a chart opens without asking Steam again.
 
-### Swap spare trading cards with friends (5.0.3)
+### Swap spare trading cards with friends (2.6.5)
 - **“Card swaps” in the inventory:** The app compares your spare cards with the public inventories of your friends and lists swaps one for one, always the same game and the same kind. You can add other people with their trade link.
 - **It only looks:** The app never sends, accepts or confirms an offer. It shows the exact list and opens Steam's trade page in your browser; you put the offer together, send it and confirm it yourself. A message for the chat is ready to copy.
 - **“Swap cards” in the settings:** What each of you may get, how many copies stay, foil cards, finished badges, price limit, skipped games and the pause between two inventories. In a narrow window the inventory now shows a list instead of cut-off tabs.
 
-### A watch list with a price alarm for the Steam market (4.9.9)
+### A watch list with a price alarm for the Steam market (2.6.1)
 - **“Watch list” in the inventory:** Put items on it with a right-click, from your inventory or the whole market, or by the link of a market page. For each one you choose a lowest and a highest wish price, a rise or fall in percent, the time span and its own interval.
 - **It only tells you:** The alarm never buys or sells anything and asks Steam without your login. It rings once, is ready again when the price has gone back, and comes to the PC and the phone. In the quiet hours it waits until they are over.
 - **“Price alarm” in the settings:** How often it checks, which price counts, how many checks in a row it takes, reminders, quiet hours and the pause between two questions. Under heavy load it slows down by itself.
 
-### The inventory remembers everything (4.7.6)
+### The inventory remembers everything (2.3.8)
 - **Contents and prices stay:** The Inventory page opens at once with what it knew last, even offline or without a sign-in. Old prices turn grey instead of disappearing. Nothing is ever sold by an old price; Steam is asked again first.
 - **“Price history”:** Right-click an item for its chart with pieces sold, a 30-day trend column, and export as CSV. “Worth over time” shows what your inventory was worth day by day.
 - **“Whole market” (off by default):** Puts about 460,000 items with price and offers into the cache and makes them searchable. It asks slowly and without your login, remembers its place, and can be paused. All limits are options.
 
-### A logbook for the inventory (4.7.8)
+### A logbook for the inventory (2.4.0)
 - **Every item has a history (off by default):** Once switched on, each reading of the inventory notes with date and time what is new, gone, more, fewer, dearer or cheaper. A game whose inventory Steam does not hand out does not count as gone. The time before it is switched on cannot be made up for.
 - **“History”:** A new view lists all changes; “What was there on a day” shows what you owned on any day and what it was worth then. Right-click an item and choose “Number and price over time” for its chart, list and CSV export.
 - **You choose how long:** 3, 7, 14 or 30 days, 3 or 6 months, 1 year, everything, or your own number of days; for all items or for a single one. A shorter time asks before older entries are deleted. The inventory can be read by itself every 24 hours, so no day is missed.
 - **Charts** of prices and worth now also offer 3, 7 and 14 days and 6 months.
 
-## 💖 Wishlist and deal alarm (3.1.9)
+## 💖 Wishlist and deal alarm (0.7.5)
 *Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
 
-## 📅 Release calendar (5.1.9)
+## 📅 Release calendar (2.8.1)
 Shows when the games on your Steam wishlist come out and tells you before it happens. Steam names an exact day for some games and only a month, a quarter or a year for others; those stand below the month, because the calendar never invents a day. No sign-in is needed, but the wishlist must be public or a Web API key entered.
 
 - **Your wishlist as a calendar:** *Free Packages → Release calendar* shows every game on the day it comes out, with its picture, month by month or as a list with a countdown. One click opens the store page.
@@ -71,111 +71,111 @@ Shows when the games on your Steam wishlist come out and tells you before it hap
 - **Never invents a day:** if Steam only names a month, a quarter or a year, the game stands below the month instead of on a made-up day.
 - **Take it along:** all exact days can be saved as a calendar file for Google Calendar, Outlook or the phone. No sign-in is needed, but the wishlist must be public or a Web API key entered.
 
-## 🔑 Redeem keys (3.1.8)
+## 🔑 Redeem keys (0.7.4)
 Paste many Steam keys at once; the program redeems them one by one and respects Steam's limit. The result list (`keys_redeemed.json`) stores keys only **masked**.
 
-## 💾 Savegames (3.2.2)
+## 💾 Savegames (0.7.8)
 Lists every game with Steam Cloud saves on this PC. Back up selected or all games as ZIP, keep the newest N per game (`savegame_keep`), restore any backup. Before every restore the current files are backed up first. To move saves to another PC: copy the backup folder, choose it there, restore.
 
-**Save places beyond Steam Cloud (3.8.2):** with the Ludusavi database (open manifest, downloaded on demand, cached, updated weekly by ETag) the window also finds saves in AppData, Documents, the game folder and the registry. Each place is stored portably (`<winAppData>/…`), so a restore works on another PC. Options: which games, save/config places, other systems, Proton, registry, safety brakes, more game folders – basic view plus "Advanced". Licence: Ludusavi Manifest MIT, data PCGamingWiki CC BY-NC-SA 3.0.
+**Save places beyond Steam Cloud (1.3.9):** with the Ludusavi database (open manifest, downloaded on demand, cached, updated weekly by ETag) the window also finds saves in AppData, Documents, the game folder and the registry. Each place is stored portably (`<winAppData>/…`), so a restore works on another PC. Options: which games, save/config places, other systems, Proton, registry, safety brakes, more game folders – basic view plus "Advanced". Licence: Ludusavi Manifest MIT, data PCGamingWiki CC BY-NC-SA 3.0.
 
-**Savegame editor (3.8.4):** *✏ Edit save…* opens the selected game's save files and changes single values: JSON, INI/CFG, XML, plist, SQLite, Unity PlayerPrefs in the registry and gzip/zlib-packed saves in their own format, everything else as hex (search for numbers and text, patch bytes). Only changed values are written, the rest stays byte for byte. Before every save the file is copied to `savegames/editor/<AppID>/` (*Undo* brings it back); if the game changed the file meanwhile nothing is written. Close the game first. 22 options (`save_editor_*`).
+**Savegame editor (1.4.1):** *✏ Edit save…* opens the selected game's save files and changes single values: JSON, INI/CFG, XML, plist, SQLite, Unity PlayerPrefs in the registry and gzip/zlib-packed saves in their own format, everything else as hex (search for numbers and text, patch bytes). Only changed values are written, the rest stays byte for byte. Before every save the file is copied to `savegames/editor/<AppID>/` (*Undo* brings it back); if the game changed the file meanwhile nothing is written. Close the game first. 22 options (`save_editor_*`).
 
-**New main tab *💾 Savegames* (3.9.0):** every game of your library in one list, with the saves found on this PC next to it (Steam Cloud folders and the Ludusavi places): source, files, size, last change and the backups made so far. Search by name or AppID, show all games, only those with saves or only those without, and sort by name, last change, size or AppID – no matter what is idling. *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*. *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected. search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up). Stored in `config.json` (`savetab_*`).
+**New main tab *💾 Savegames* (1.4.7):** every game of your library in one list, with the saves found on this PC next to it (Steam Cloud folders and the Ludusavi places): source, files, size, last change and the backups made so far. Search by name or AppID, show all games, only those with saves or only those without, and sort by name, last change, size or AppID – no matter what is idling. *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*. *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected. search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up). Stored in `config.json` (`savetab_*`).
 
-**Savegames in plain words, cheat menu and mods (4.0.0):**
+**Savegames in plain words, cheat menu and mods (1.5.7):**
 - **Money instead of gibberish:** money, experience, cookies or orbs are shown as plain values with quick buttons (+1,000,000, ×10, Max) and ready-made cheats such as “repair everything” or “all skills”. First games: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
 - **🎮 Cheats & plain text:** this new button in the Savegames tab also lists the codes, console commands and launch options the games have themselves (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 games in all) and puts a finished save in place (Tomb Raider 2013, Just Cause 2).
 - **Mods from their own GitHub repository:** installed, updated and removed with one click, first the Buckshot Mod Menu. A setup is only started when its checksum matches the one GitHub reports.
 - **Offline only:** online games and games with anti-cheat stay locked. Every save is backed up before a change and read again afterwards. The truck values were checked with real saves, but not yet inside the running game. Options: `cheats_*` in `config.json`, own game descriptions included.
 
-**Savegames of games that are not from Steam, safer registry saves (4.9.3):**
+**Savegames of games that are not from Steam, safer registry saves (2.5.5):**
 - **Games not from Steam:** The *Savegames* tab now also finds saves of games you added to Steam yourself and of games in folders you name. It looks them up in the Ludusavi database (about 2,700 games that are not on Steam, plus those that also exist elsewhere).
 - **Own games:** For everything no list knows, enter a name and pick the folders or files. Backing up and restoring work as for every other game. Whole drives and folders such as Documents are refused.
 - **Registry saves restored safely:** Before a restore, the present registry keys are now backed up too, and the question lists the keys. Only keys the database assigns to this game are written; everything else in a backup stays out. If one part of a backup is broken, nothing is changed at all.
 - **No more half values:** Unity games store some numbers in an unusual form that backups used to cut in half. They are now kept byte for byte. New options: also keys for all users, keep newer values or restore exactly, size limit. Registry saves of games running through Proton on Linux are not covered yet.
 
-## 💽 Disk space & installs (3.2.0)
+## 💽 Disk space & installs (0.7.6)
 Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
 
-## 🗂 Tidy collections (3.2.4, optional)
+## 🗂 Tidy collections (0.8.0, optional)
 Builds extra Steam collections by rules you tick: genre, playtime groups, installed, free licenses, 100 % achievements. **Nothing happens by default.** Your own collections are never touched – the program only writes collections with its own name prefix (`SIA · `). Steam must be closed; a backup is made first, *Restore backup* undoes it.
 
-### Collections that fill themselves by rules (3.9.6)
+### Collections that fill themselves by rules (1.5.3)
 - **“All demos”, “all with 100 % achievements”, “everything rated 90 % or better”:** in *🏷 Tidy collections* each rule keeps one Steam collection filled – or one per genre, main tag, rating, type, release year or developer.
 - **Templates and rule editor:** 16 ready-made rules under *From template*, or your own from 28 conditions (type, genre, tags, rating, achievements, playtime, price, Steam Deck, own collections …), combined with “all” or “at least one”. Smallest size, “only the best 20” and exceptions are under *Advanced*; the number of matching games is shown live.
 - **Nothing without preview and backup:** the preview names every game that comes in (＋) or goes out (−), only changed collections are written, and the backup is compared with the original first. While store data is missing, writing is locked. Your own collections are never touched.
-- **In the collection rules (4.3.3):** playthrough time, share of it you have played, days since you last played and ProtonDB are new conditions, so “Steam Deck verified and under 10 hours” is one rule. New templates include *Mastered* (100 % achievements and longer played than a playthrough takes) and *Abandoned* (started, not finished and untouched for months). ProtonDB is asked for one game at a time and only for games that pass every other condition. Answers are kept. While a rating is missing, writing collections stays locked, so no game drops out by mistake. Playthrough times come from IGDB with your own free key or from times you typed in.
+- **In the collection rules (1.9.0):** playthrough time, share of it you have played, days since you last played and ProtonDB are new conditions, so “Steam Deck verified and under 10 hours” is one rule. New templates include *Mastered* (100 % achievements and longer played than a playthrough takes) and *Abandoned* (started, not finished and untouched for months). ProtonDB is asked for one game at a time and only for games that pass every other condition. Answers are kept. While a rating is missing, writing collections stays locked, so no game drops out by mistake. Playthrough times come from IGDB with your own free key or from times you typed in.
 
 ## 🧹 Steam leftovers
 Removes empty `shadercache` folders and orphaned registry keys of uninstalled games (on by default, `cleanup_steam_leftovers`). Buttons *Clean Steam leftovers now* and *Restart Steam*.
 
-## 👥 Steam accounts (4.0.2)
+## 👥 Steam accounts (1.5.9)
 - **One click instead of signing in:** *Settings → Steam accounts* lists the accounts Steam on this PC already remembers. The program stops what is running, closes Steam, sets the other account and starts Steam again. Passwords are never read, asked for or stored.
 - **Every account keeps its own things:** finished games, Free Packages history, playtime and achievement settings, exclusions, Web API key and store login belong to one account and come back when you return. You choose what is kept apart. If one program switches, the other one follows.
 - **Nothing gets lost:** the two Steam settings are backed up before every switch and put back if something fails, a switch interrupted by a crash is finished on the next start, and afterwards the program checks who really signed in.
 - **After the switch** nothing starts by default; if you like, what was running before or what ran last on that account. Under *Advanced*: waiting times, number of backups, offline mode, start Steam minimized, show login names (`account_*` in `config.json`).
 - Add an account: in Steam choose “Change account” (not “Sign out”), sign in once and tick “Remember me”.
 
-## 🎪 Steam events (4.0.5)
+## 🎪 Steam events (1.6.2)
 - **What is on and what is still open:** *Settings → Steam events* shows the current Steam sale, how many of its free items you already have, what was done today and the dates of the coming sales, festivals and Next Fest.
 - **A reminder first:** by default the program only tells you, on this PC and on the phone, and every message comes once. If you allow it, it goes through your discovery queue every day, but only while the sale gives something for it and with a pause after every game. It also takes the free sticker of the day if the sale has one.
 - **Never money, points or votes:** nothing is bought, no points are spent, and the vote in the Steam Awards stays yours. Games from the queue count as viewed afterwards. If Steam changes something, the program says so and stops instead of guessing.
 - **Many options** under *Advanced*: which queue, how many per day, pause, time of day, which messages, how many days before (`event_*` in `config.json`). Both programs share the progress, so nothing is done twice. Checked with a simulated Steam; the steps that need a login have not run on a real account yet.
-- The phone needs app version 4.0.5 and shows the message in the language of the PC program. The helper runs in the windows of both programs, not in server mode.
+- The phone needs app version 1.6.2 and shows the message in the language of the PC program. The helper runs in the windows of both programs, not in server mode.
 
-## 📸 Screenshots and Workshop files in one window (4.0.6)
+## 📸 Screenshots and Workshop files in one window (1.6.3)
 - **Every screenshot on this PC:** sorted by game, with preview, search, filters and size. The game names come from your PC, so this works offline too.
 - **Deleting with a safety net:** Steam has to be closed, the program asks first, and every picture goes into a backup ZIP. One click brings it all back, including the entry in Steam's list.
 - **Export and add:** save pictures as a ZIP or folder with readable names, or put your own PNG and JPG pictures into Steam's screenshot list. Nothing is uploaded or published by the program, you do that yourself in Steam.
 - **Workshop:** every downloaded item with name, size and state: up to date, newer version waiting, missing, removed from the Workshop. Leftovers of games that are no longer installed go to the recycle bin after a question.
 - **Options:** `shots_*` and `workshop_*` in `config.json`. So far tested with made-up Steam folders only, not with a real one.
 
-## 🖼️ Pictures of the whole Steam store in advance (4.1.7)
+## 🖼️ Pictures of the whole Steam store in advance (1.7.4)
 - **The whole store on your disk:** an option in Settings loads the pictures of all Steam store pages into one file. The Store search and Free Packages then show their pictures at once, even without internet. Off by default.
 - **You know the size before you start:** the program loads a few real pictures and tells you how much room and time the rest needs. Measured in December 2026 for the whole store: about 12 GB in normal size, 3 GB small, 25 GB large, several hours in the background.
 - **Your choice:** whole store, only your library or only your wishlist; games, DLCs, demos and more; picture size, folder, limit in GB, speed and time of day (`spic_*`). It pauses while you play yourself.
 - **Stop and go on:** pause at any time, after a restart it continues where it stopped. Both programs share the file and never load the same picture twice. Deleting always asks first.
 - **More memory for pictures:** 256 MB instead of 64, up to 8 GB (`qt_pic_memory_mb`).
 
-## 🗃️ Year in review (4.4.1)
+## 🗃️ Year in review (1.9.8)
 - **Your PC's personnel file:** the *Year in review* button on the statistics page opens a file with five pages: Time card, Shifts, Duties, Awards, Reference. Every page can be saved as a picture.
 - **Only what is proven:** it counts recorded runs and the unlock times from Steam, estimates nothing and says from which day on there are data. On the first start it reads older runs from the program's own log. With several Steam accounts it leaves that out, because the log does not say whose run it was.
 - **Both programs write it down:** which game ran when, and when a free package was claimed, is now kept for good in one small file per year in the data folder (`play_history_2026.json`). It stays on your computer.
 - **Six options:** for example the number of games on the list, hiding game names, or plain sentences instead of the wink.
 
-**Steam Replay (5.0.6)**
+**Steam Replay (2.6.8)**
 
 - **A sixth page, “Steam Replay”:** The year in review now also shows what Steam itself counted: hours, games, achievements, days in a row, hours per month and the most played games, next to what the app recorded.
 - **Nothing estimated:** Steam counts from 1 January to 14 December on all your devices, the app only what it started on this PC. The page says so. If Steam gives no numbers, it tells you why, and a button opens the Replay on Steam's own page.
 - **Honest note:** Reading was tested with real public Replays. A private Replay needs your Steam sign-in or your Web API key; that has only been tested with a simulated Steam so far.
 
-## 👥 Compare with friends (5.4.9)
+## 👥 Compare with friends (3.1.2)
 Your playtime next to that of your Steam friends: all hours, the last two weeks and every game you have in common. The app only sees what Steam shows to everybody; closed profiles are listed as private. What it reads stays on this PC.
 
 - **Three views:** “Friends” lists everybody by hours, with your place and who is right ahead of and behind you. “One friend” puts you next to one person, game by game. “Game by game” shows your place among all friends who own the same game.
 - **The same rule for everybody:** your own hours are asked the same way as those of your friends, so nobody gets a head start. While games run, your hours keep growing in the list.
 - **Where to find it:** the button “Compare with friends” on the page *Statistics*. The app asks for one friend after the other, once a day at most unless you want it sooner. Single people can be left out, single games as well.
 
-## 🔎 Store search (3.9.2)
+## 🔎 Store search (1.4.9)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
 
-**In the store search (4.3.3):** two new columns, *Playthrough time* and *ProtonDB* (how well a game runs on Linux and the Steam Deck). Both can be sorted, filtered in the form and typed into the search line, for example `deck:verified beat<=10` or `proton:gold`. The button *Load playthrough times and ProtonDB* asks for the games of the current search.
+**In the store search (1.9.0):** two new columns, *Playthrough time* and *ProtonDB* (how well a game runs on Linux and the Steam Deck). Both can be sorted, filtered in the form and typed into the search line, for example `deck:verified beat<=10` or `proton:gold`. The button *Load playthrough times and ProtonDB* asks for the games of the current search.
 
-- **Packs next to Games in the store search:** every bundle and package on Steam (about 49,500) with its number of games, how many of them are new for you, and the price per new game. Ready-made searches such as *Cheapest per game* or *Everything up to 1 €*, filters and sorting included. The first load takes about ten minutes, after that the list is there at once. (4.5.4)
+- **Packs next to Games in the store search:** every bundle and package on Steam (about 49,500) with its number of games, how many of them are new for you, and the price per new game. Ready-made searches such as *Cheapest per game* or *Everything up to 1 €*, filters and sorting included. The first load takes about ten minutes, after that the list is there at once. (2.1.1)
 - **Mark and collect:** tick games and packs in both lists, for example all the 49-cent ones, and *Put into the cart* puts them into your Steam cart together. Before that you see the list with today's prices. What you own, what is already in the cart or in a marked pack is left out.
 - **The program never pays:** it only fills the cart. You complete the purchase yourself on Steam's page.
 - **Honest note:** loading packs and prices was tested with the real Steam. Filling the cart of a signed-in account has so far only been tested with a simulated Steam.
 
-- **Package catalog:** the cache options have a new block below the Steam catalog. *Cache the whole package catalog* asks Steam about every package number there is and keeps the answers in `steam_cache.db`: name, price, contents and discount of everything in the store, plus what Steam reveals about packages outside the store. About many of those Steam only says that they exist. (4.6.2)
+- **Package catalog:** the cache options have a new block below the Steam catalog. *Cache the whole package catalog* asks Steam about every package number there is and keeps the answers in `steam_cache.db`: name, price, contents and discount of everything in the store, plus what Steam reveals about packages outside the store. About many of those Steam only says that they exist. (2.1.9)
 - **At your pace:** you start, pause and refresh it separately from everything else. The first pass takes about five to six hours; after a pause or a restart it goes on at the same place. It is off until you switch it on, and you choose how much is loaded.
 - **Stays fresh by itself:** packages that Steam's list of changes names are asked for again within minutes. On top of that there are short passes by the rule in the cache table and a complete one every 30 days. Refreshing never deletes anything.
 - **Pack search included:** while the catalog is on, the pack search uses its list and no longer loads its own.
 
-## 🔎 Search in every column (3.0.2)
+## 🔎 Search in every column (0.5.9)
 Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).
 
-## News to Discord, Telegram and more (4.9.8)
+## News to Discord, Telegram and more (2.6.0)
 
 Everything is off until you switch it on, and you use accounts of your own; there is no shared service in between. Discord and Telegram can read what is sent there. Addresses and tokens are stored encrypted and never appear in the log.
 
@@ -206,7 +206,7 @@ As an event (steam_idle_message) or webhook, your automations can react to kind,
 
 For everything else that takes a webhook, such as n8n, Node-RED, Slack, Mattermost or a script of your own. Outside your home network the address has to start with https.
 
-## 🌐 A browser extension that shows on Steam's pages how far a game is here (5.1.6)
+## 🌐 A browser extension that shows on Steam's pages how far a game is here (2.7.8)
 
 - **A box on the game's page:** in the store, in the community and with the trading cards you see hours, target, achievements and whether the game is running. One click starts or stops it. If it is on your free list, the box says so.
 - **Small signs on pictures:** in the search, in lists and on the start page every game of your library carries its hours. ▶ = running, ✓ = target reached.

@@ -1,4 +1,4 @@
-"""Texts of the savegame editor (v3.8.4), merged into :data:`i18n.TEXTS` at import.
+"""Texts of the savegame editor (v1.4.1), merged into :data:`i18n.TEXTS` at import.
 
 Kept in their own file so the editor can grow without touching the big text table.
 """

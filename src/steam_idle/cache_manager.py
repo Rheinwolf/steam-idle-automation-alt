@@ -1,4 +1,4 @@
-"""v3.7.4: the cache overview in the settings – one list for every cache in ``steam_cache.db``.
+"""v1.3.1: the cache overview in the settings – one list for every cache in ``steam_cache.db``.
 
 Every cache gets the same buttons (refresh, delete, export as JSON) and its own refresh rule:
 
@@ -10,7 +10,7 @@ Every cache gets the same buttons (refresh, delete, export as JSON) and its own 
 
 What "refresh" means depends on the cache (:data:`ACTION`): the catalog runs an update, the
 profile check starts again softly, the Free Packages search runs again, the Ludusavi
-savegame manifest (v3.8.2) is downloaded again when GitHub has a newer one, and the caches that
+savegame manifest (v1.3.9) is downloaded again when GitHub has a newer one, and the caches that
 fill themselves on demand (App details, prices, tags, license kinds) are emptied – their next
 use asks Steam again.
 
@@ -29,10 +29,10 @@ CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cach
                            "steam_packages", "store_bundles", "steam_tags", "workshop_details", "ach_extras_cache", "changelog_cache",
                            "library_cache", "family", "wishlist_cache", "inventory_cache", "market_prices",
                            "trade_stock", "card_swaps", "friend_hours", "mod_releases", "ping_history", "net_history", "price_history", "inventory_log", "market_catalog")
-PACKAGES = "steam_packages"      # v4.6.2: every package; asks with a question of its own before it is deleted
-MARKET = "market_catalog"        # v4.7.6: everything on the Steam market, asks for itself as well
-PICTURES = "store_pictures"      # v4.5.7: a database of its own, shown and managed in the same table
-HISTORY = "market_history"       # v4.8.2: the price history of the whole market, a database of its own as well
+PACKAGES = "steam_packages"      # v2.1.9: every package; asks with a question of its own before it is deleted
+MARKET = "market_catalog"        # v2.3.8: everything on the Steam market, asks for itself as well
+PICTURES = "store_pictures"      # v2.1.4: a database of its own, shown and managed in the same table
+HISTORY = "market_history"       # v2.4.4: the price history of the whole market, a database of its own as well
 OWN_FILES: tuple[str, ...] = (HISTORY, PICTURES)
 TABLE: tuple[str, ...] = CACHES + OWN_FILES
 
@@ -40,14 +40,14 @@ ACTION_CATALOG = "catalog"       # run a catalog update
 ACTION_PROFILE = "profile"       # restart the profile check softly
 ACTION_FREE = "free"             # search the store for free packages again
 ACTION_EMPTY = "empty"           # empty it, the next use fills it again
-ACTION_LUDUSAVI = "ludusavi"     # v3.8.2: look for a new Ludusavi manifest (ETag, mostly "unchanged")
-ACTION_LIBRARY = "library"       # v4.5.7: read the library from Steam again
-ACTION_WISHLIST = "wishlist"     # v4.5.7: look at the wishlist and its prices again
-ACTION_PICTURES = "pictures"     # v4.5.7: look for the pictures Steam did not have
-ACTION_PACKAGES = "packages"     # v4.6.2: a short walk through every package of Steam
-ACTION_MARKET = "market"         # v4.7.6: a new walk through the Steam market
-ACTION_HISTORY = "history"       # v4.8.2: go on loading the price histories of the market
-ACTION_NONE = "none"             # v4.7.2: written here only, nobody to ask again
+ACTION_LUDUSAVI = "ludusavi"     # v1.3.9: look for a new Ludusavi manifest (ETag, mostly "unchanged")
+ACTION_LIBRARY = "library"       # v2.1.4: read the library from Steam again
+ACTION_WISHLIST = "wishlist"     # v2.1.4: look at the wishlist and its prices again
+ACTION_PICTURES = "pictures"     # v2.1.4: look for the pictures Steam did not have
+ACTION_PACKAGES = "packages"     # v2.1.9: a short walk through every package of Steam
+ACTION_MARKET = "market"         # v2.3.8: a new walk through the Steam market
+ACTION_HISTORY = "history"       # v2.4.4: go on loading the price histories of the market
+ACTION_NONE = "none"             # v2.3.3: written here only, nobody to ask again
 ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROFILE, "free_cache": ACTION_FREE,
           "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "beat_times": ACTION_EMPTY, "protondb_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
           "license_kinds_cache": ACTION_EMPTY, "ludusavi_manifest": ACTION_LUDUSAVI,
@@ -66,11 +66,11 @@ EVERY_MAX = 999
 # the shortest interval per cache: Steam answers politely only when it is asked politely
 FLOOR_MINUTES = {"steam_catalog": 60, "profile_features_cache": 7 * 24 * 60, "free_cache": 60,
                  "ludusavi_manifest": 60, "wishlist_cache": 60, "steam_packages": 6 * 60, MARKET: 24 * 60}
-# v3.8.9: the profile check reads one store page per game (~70,000 with the catalog = about two
+# v1.4.6: the profile check reads one store page per game (~70,000 with the catalog = about two
 # days). With "every 6 hours" every answer was old again before the run was through, so the check
 # started over at the own library again and again and never reached the rest of Steam. Its answers
 # now count as fresh for at least a week, whatever the rule says.
-# v3.8.9: caches that only fill when something needs them (no background scan of their own)
+# v1.4.6: caches that only fill when something needs them (no background scan of their own)
 ON_DEMAND: frozenset = frozenset({"appdetails_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "workshop_details",
                                   "ach_extras_cache", "store_bundles", "family", "inventory_cache", "market_prices",
                                   "trade_stock", "card_swaps", "friend_hours", "mod_releases", "changelog_cache", "ping_history", "net_history", "price_history", "inventory_log"})
@@ -143,7 +143,7 @@ def interval_seconds(doc: str, rule: Rule) -> Optional[int]:
 def max_age_for(rule: Rule, doc: str = "") -> Optional[float]:
     """An answer's age limit by the rule: ``None`` = the cache's own timer, ``inf`` = never too old.
 
-    With ``doc`` the cache's floor applies too (v3.8.9: the profile check keeps answers a week).
+    With ``doc`` the cache's floor applies too (v1.4.6: the profile check keeps answers a week).
     """
     if rule.unit == UNIT_NEVER:
         return math.inf
@@ -218,7 +218,7 @@ def due_caches(rules: Mapping[str, Any], refreshed: Mapping[str, float], *, comp
     return out
 
 
-# -- v3.7.4: prices for the whole catalog (optional, off by default) ------------------------
+# -- v1.3.1: prices for the whole catalog (optional, off by default) ------------------------
 
 CATALOG_PRICE_CHUNK = 200                 # IsThereAnyDeal takes 200 ids per request
 CATALOG_PRICE_PAUSE_SECONDS = 2.0         # between two chunks: ~100 apps a second at most

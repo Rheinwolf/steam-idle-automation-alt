@@ -1,4 +1,4 @@
-"""Cheap game packs (v4.5.4): every bundle and package of the Steam store with its price per game.
+"""Cheap game packs (v2.1.1): every bundle and package of the Steam store with its price per game.
 
 Steam's own search finds bundles by name only. Its store service answers for 200 bundle numbers at
 once, without a login, so this module walks through all of them (about 600 questions, ten minutes),
@@ -185,7 +185,7 @@ class Shelf:
     pending: int = 0            # an interrupted walk goes on at this step
     walk: str = ""              # "full" | "quick" while one is unfinished
     born: int = field(default_factory=lambda: _wiped[0], compare=False)
-    kept: bool = False          # v4.6.2: comes from the package catalog, which looks after its age itself
+    kept: bool = False          # v2.1.9: comes from the package catalog, which looks after its age itself
 
     @property
     def current(self) -> bool:

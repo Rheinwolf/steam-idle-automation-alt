@@ -4,8 +4,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The same settings on every device (v5.3.3 the messenger, v5.3.5 the rest). One device starts, every other one is asked once, and from then
- * on a change on one of them reaches all of them. Between a PC and its own phones it is on from the start (v5.5.2, [trustSync]). The same rules as `chat_sync.py` on the PC, described in
+ * The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest). One device starts, every other one is asked once, and from then
+ * on a change on one of them reaches all of them. Between a PC and its own phones it is on from the start (v3.1.5, [trustSync]). The same rules as `chat_sync.py` on the PC, described in
  * `docs/REMOTE_API.md`, "The same settings everywhere". Values are texts ("1", "60", "name"), because three languages
  * have to compare them in the same way; one that nobody here knows is kept and passed on.
  * Names with an underscore ("log_lines") are the settings beyond the messenger, see [Circle.wide].
@@ -46,7 +46,7 @@ data class Offer(val since: Long, val values: Map<String, Shared>, val members: 
 }
 
 /** [asks]: offers that wait for the user, with the key their device had. [mine]: what was set here the last time. [off]: when the user last said no. [skip]: these stay this phone's own.
- * [wide]: whether the settings beyond the messenger take part. Who said yes when there was only the messenger (v5.3.3) is asked once more.
+ * [wide]: whether the settings beyond the messenger take part. Who said yes when there was only the messenger (v2.9.5) is asked once more.
  * [was]: what had been set here before [trustSync] agreed, until the user has seen it. */
 data class Circle(
     val on: Boolean = false, val off: Long = 0, val since: Long = 0, val last: Long = 0, val pals: Map<String, Pal> = emptyMap(), val asks: Map<String, Pair<String, Offer>> = emptyMap(),

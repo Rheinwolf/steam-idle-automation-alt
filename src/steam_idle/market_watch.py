@@ -1,4 +1,4 @@
-"""The watch list of the Steam market with a price alarm (v4.9.9).
+"""The watch list of the Steam market with a price alarm (v2.6.1).
 
 A thing on the list has a wish price (from below or from above), a change in percent, or both. Every so often
 Steam is asked for its price, and when a wish comes true somebody is told. That is all it does: nothing in here

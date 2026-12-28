@@ -197,7 +197,7 @@ class AchievementsPage(GamePage):
         webbrowser.open(ach_extras.guide_url(d.appid, d.name, picked.display, ach_extras.options_from(d.s)))
 
     def pace(self) -> None:
-        """How the app would unlock this game after a public profile (v4.9.2)."""
+        """How the app would unlock this game after a public profile (v2.5.4)."""
         if not self.rows:
             tell(self.win, self.t("achv_none", name=self.dialog.name), error=True)
             return
@@ -230,7 +230,7 @@ class AchievementsPage(GamePage):
             closed = sum(1 for r in self.rows if r.closed and not r.achieved)
             self.head.setText(text + (" · " + self.t("achs_closed_count", n=closed) if closed else ""))
 
-    # -- sets (v4.9.7) -------------------------------------------------------------------------
+    # -- sets (v2.5.9) -------------------------------------------------------------------------
     def set_name(self, number: int) -> str:
         group = self.groups.get(number)
         return group.name if group is not None and group.name else self.t("achs_base") if not number else f"#{number}"
@@ -269,7 +269,7 @@ class AchievementsPage(GamePage):
         self.run(self.t("achv_loading", name=d.name), work, self.counted)
 
     def counted(self, result: Any) -> None:
-        """The list is here: its count is also the right one for the overview (v4.6.1)."""
+        """The list is here: its count is also the right one for the overview (v2.1.8)."""
         if not isinstance(result, Exception) and not self.dialog.closed:
             self.take_sets(result)
         self.arrived(result, "achv_none")
@@ -315,7 +315,7 @@ class AchievementsPage(GamePage):
 
 
 class SetsPage(GamePage):
-    """v4.9.7: every achievement set of the game with a bar and a goal of its own (rules: ach_sets.py)."""
+    """v2.5.9: every achievement set of the game with a bar and a goal of its own (rules: ach_sets.py)."""
     SHOW, SHOW_TEXT = ach_sets.SHOWS, "achs_show_"
 
     def __init__(self, dialog: "AchievementsDialog") -> None:

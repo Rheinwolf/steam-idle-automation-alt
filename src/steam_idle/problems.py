@@ -1,4 +1,4 @@
-"""What went wrong since the last look (v4.3.9): a small basket that any thread may drop into.
+"""What went wrong since the last look (v1.9.6): a small basket that any thread may drop into.
 
 The place where a mistake happens only says ``problems.note(GAME, "Portal")``. Whoever writes a
 report empties the basket with :func:`take`. Nothing is translated or saved in here.

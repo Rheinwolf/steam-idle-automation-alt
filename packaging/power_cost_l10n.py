@@ -1,4 +1,4 @@
-"""Copies the texts of the electricity costs from the desktop app into the tables of the phone apps (v5.4.6).
+"""Copies the texts of the electricity costs from the desktop app into the tables of the phone apps (v3.0.9).
 
 Run:  PYTHONPATH=src python packaging/power_cost_l10n.py   (then packaging/relay_l10n.py and packaging/gen_mobile_strings.py)
 """

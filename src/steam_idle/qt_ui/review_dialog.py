@@ -1,4 +1,4 @@
-"""The year in review as a personnel file: turn the pages, choose the year, save pictures (v4.4.1)."""
+"""The year in review as a personnel file: turn the pages, choose the year, save pictures (v1.9.8)."""
 from __future__ import annotations
 
 import contextlib

@@ -1,4 +1,4 @@
-"""v4.6.1: the classic window redraws without being held up, and its status line belongs to the open view."""
+"""v2.1.8: the classic window redraws without being held up, and its status line belongs to the open view."""
 
 import os
 import sys

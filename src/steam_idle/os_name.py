@@ -1,4 +1,4 @@
-"""The operating system in plain words, for the phone app: "Windows 11", "Ubuntu 24.04", "macOS 15.2" (v4.7.9)."""
+"""The operating system in plain words, for the phone app: "Windows 11", "Ubuntu 24.04", "macOS 15.2" (v2.4.1)."""
 from __future__ import annotations
 
 import functools

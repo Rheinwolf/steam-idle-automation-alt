@@ -1,4 +1,4 @@
-"""Changing the target while Playtime runs (v3.5.1): queue rebuilt, running games restarted."""
+"""Changing the target while Playtime runs (v1.0.8): queue rebuilt, running games restarted."""
 
 import tempfile
 import time
@@ -77,7 +77,7 @@ class LiveRetargetTests(unittest.TestCase):
         self.assertFalse(job.stopped)
 
     def test_saving_stops_everything_and_begins_again(self):
-        """v5.5.3: with the Save button all games stop, and nothing starts before the last one has ended."""
+        """v3.1.6: with the Save button all games stop, and nothing starts before the last one has ended."""
         s = Settings()
         s.skip_above_hours, s.hours_per_game, s.playtime_order, s.max_parallel = 10.0, 0, "name_asc", 3
         games = [_game(i, i) for i in range(1, 6)]

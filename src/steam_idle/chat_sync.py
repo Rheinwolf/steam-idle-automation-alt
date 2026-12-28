@@ -1,10 +1,10 @@
-"""The same settings on every device (v5.3.3 the messenger, v5.3.5 the rest, v5.5.2 from the start). Part of :mod:`chat_client`, no window, no network, no files.
+"""The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest, v3.1.5 from the start). Part of :mod:`chat_client`, no window, no network, no files.
 
 One device starts, every other one is asked once, and from then on a change on one of them reaches all of them.
 The devices that agreed are a circle. They tell each other in sealed letters, so the post office does not even
 know what is set where. Rules for all three programs: ``docs/REMOTE_API.md``, "The same settings everywhere".
 
-* Nobody gets in without a yes on the device itself, and nobody's settings are taken before that. Since v5.5.2 the yes is
+* Nobody gets in without a yes on the device itself, and nobody's settings are taken before that. Since v3.1.5 the yes is
   the setting from the start between this PC and its own phones: the PC asks the phones that may change settings
   (:meth:`Circle.include`), and a phone where nobody ever said no agrees by itself, but only to its PC (:meth:`Circle.trust`).
   It says so once, and one tap brings back what was set there before. A no counts for good, on both sides.
@@ -14,7 +14,7 @@ know what is set where. Rules for all three programs: ``docs/REMOTE_API.md``, "T
 * Who joins takes over what the circle has: the older circle wins, not the later clock.
 * A value nobody here knows is kept and passed on. That way two devices of a kind also agree through others.
 * Names with an underscore ("log_lines") are the settings beyond the messenger. A device that said yes when there was
-  only the messenger is asked once more for them; until then it only passes them on. v5.3.3 leaves them out by itself.
+  only the messenger is asked once more for them; until then it only passes them on. v2.9.5 leaves them out by itself.
 
 Values are texts ("1", "60", "name"), because three languages have to compare them in the same way.
 """
@@ -74,7 +74,7 @@ class Circle:
 
     @property
     def wide(self) -> int:
-        return self.s.get("wide", OPEN)             # v5.3.3 did not have it
+        return self.s.get("wide", OPEN)             # v2.9.5 did not have it
 
     @property
     def offers_more(self) -> bool:
@@ -154,7 +154,7 @@ class Circle:
         self._due()
 
     def trust(self, who: str) -> None:
-        """The yes to the own PC that nobody has to give (v5.5.2). Not after a no, and it is kept what was set here."""
+        """The yes to the own PC that nobody has to give (v3.1.5). Not after a no, and it is kept what was set here."""
         if not self.on and not self.s["off"] and who in self.asking():
             was = dict(self.s["mine"])
             self.join(who)
@@ -165,7 +165,7 @@ class Circle:
         self.s["was"] = None
 
     def include(self, may: Iterable[str]) -> None:
-        """This PC shares its settings with those of its phones that ``may`` change them, new ones as well (v5.5.2).
+        """This PC shares its settings with those of its phones that ``may`` change them, new ones as well (v3.1.5).
         Who left or has been asked already is not asked again."""
         ready = [who for who in may if self._c.can_write(who)]
         if not self.on:

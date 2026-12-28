@@ -66,7 +66,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual([i.role, "\(i.until)", "\(i.left)", "\(i.minutes)", "\(i.count)"], ["read", "5", "2", "30", "2"])
         XCTAssertTrue(i.waiting)
         XCTAssertFalse(Invitation(["link": link, "left": 0]).waiting)
-        XCTAssertNil(Fleet([:]).invite) // a PC before v5.2.6
+        XCTAssertNil(Fleet([:]).invite) // a PC before v2.8.8
         // the picture says what the other phone has to read
         let picture = CIImage(cgImage: try XCTUnwrap(QRCodeView.picture(link))).transformed(by: CGAffineTransform(scaleX: 8, y: 8), highQualityDownsample: false)
         let framed = picture.composited(over: CIImage(color: .white).cropped(to: picture.extent.insetBy(dx: -40, dy: -40)))
@@ -109,7 +109,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Status([:]).free.login, "")
     }
 
-    // v4.5.9: the same sealed letters as in the PC program and the Android app
+    // v2.1.6: the same sealed letters as in the PC program and the Android app
     func testRelayLetters() throws {
         let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "relay_vectors", withExtension: "json"))
         let v = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
@@ -163,7 +163,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(PC.self, from: JSONEncoder().encode(pc)), pc)
     }
 
-    // v5.3.7
+    // v2.9.9
     func testTheDemoAndTheRealPCsStayApart() {
         var real = PC(id: "a", host: "h", port: 1, token: "CODE"), demo = Demo.pc()
         XCTAssertEqual(Store.inView([real, demo], demo: true).map(\.id), [Demo.id])
@@ -185,7 +185,7 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(reader.may("playtime_start"))
         XCTAssertEqual([hand.may("playtime_start"), hand.may("steam_login_start"), hand.admin, admin.may("steam_login_start"), admin.admin], [true, false, false, true, true])
         XCTAssertEqual([reader.road, admin.road], ["-", "r"])
-        XCTAssertEqual(Paired(["name": "iPhone", "model": "iPhone", "os": "iOS 26.1", "app": "4.9.5"]).facts, "iOS 26.1 · v4.9.5")
+        XCTAssertEqual(Paired(["name": "iPhone", "model": "iPhone", "os": "iOS 26.1", "app": "2.5.7"]).facts, "iOS 26.1 · v2.5.7")
     }
 
     func testPhonesOfTheDemo() async throws {
@@ -212,7 +212,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual([720.0, 721].map { key.over(at + .seconds($0)) }, [false, true])
         let b = Boom(["phase": "running", "count": 900, "running": 417, "before": ["crashed": true, "seconds": 47, "peak": 417, "last": "Hades"] as JSON])
         XCTAssertTrue(b.on)
-        XCTAssertTrue(b.phone) // a PC before v5.4.0 lets every phone that may control it
+        XCTAssertTrue(b.phone) // a PC before v3.0.2 lets every phone that may control it
         XCTAssertFalse(Boom(["phone": false]).phone)
         XCTAssertEqual(key.warning, t("boom_warning", 900.formatted()))
         XCTAssertEqual(Armed(["count": 41, "what": "real", "real": 41]).warning, t("boom_warning_real", "41"))
@@ -286,9 +286,9 @@ final class CoreTests: XCTestCase {
 
     func testTitlesOfTheChangeLog() {
         let desktop = t("app_desktop"), phone = t("app_phone")
-        XCTAssertEqual(ChangeLog.title("shared", "4.7.9"), "✨ \(desktop) + \(phone)")
-        XCTAssertEqual(ChangeLog.title("shared", "4.7.0"), "")
-        XCTAssertEqual([ChangeLog.title("python", "4.7.9"), ChangeLog.title("mobile", "4.7.9")], ["🖥️ \(desktop)", "📱 \(phone)"])
+        XCTAssertEqual(ChangeLog.title("shared", "2.4.1"), "✨ \(desktop) + \(phone)")
+        XCTAssertEqual(ChangeLog.title("shared", "2.2.8"), "")
+        XCTAssertEqual([ChangeLog.title("python", "2.4.1"), ChangeLog.title("mobile", "2.4.1")], ["🖥️ \(desktop)", "📱 \(phone)"])
     }
 
     func testPrefsDefaultsAndStartScreen() throws {
@@ -357,7 +357,7 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(Background.text(RemoteEvent(["kind": "notice"])))
     }
 
-    // v4.7.5: what the letter box and Apple get to see for a push
+    // v2.3.7: what the letter box and Apple get to see for a push
     func testPushWordsFollowTheSwitches() {
         L10n.setUp(preferred: ["en"])
         var p = AppPrefs()
@@ -370,7 +370,7 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(ApplePush.words(p).keys.allSatisfy { $0.range(of: "^[a-z_]{1,40}$", options: .regularExpression) != nil })
     }
 
-    // v4.4.9: the demo answers every request of the app, without a network
+    // v2.0.6: the demo answers every request of the app, without a network
     func testDemoAnswersEveryPage() async throws {
         let api = API(pc: Demo.pc())
         let ping = try await api.ping()
@@ -388,7 +388,7 @@ final class CoreTests: XCTestCase {
         let details = try await api.details()
         XCTAssertEqual(details.stats?.buckets.reduce(0) { $0 + $1.count }, details.stats?.games)
         XCTAssertEqual(details.rank?.steps.count, 3)
-        let cost = try XCTUnwrap(details.cost)          // v5.4.6
+        let cost = try XCTUnwrap(details.cost)          // v3.0.9
         XCTAssertEqual(cost.periods.map(\.id), PowerCost.keys); XCTAssertEqual(cost.first?.id, "month"); XCTAssertNil(cost.extraWatts); XCTAssertTrue(cost.typical)
         XCTAssertNil(Details(["cost": NSNull()]).cost); XCTAssertNil(Details([:]).cost)
         XCTAssertEqual(PowerCost(["main": "week", "periods": ["all": ["cost": 2.5] as JSON] as JSON]).first?.cost, 2.5)
@@ -412,7 +412,7 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(GameDetails([:]).rivals.isEmpty)       // an older PC
     }
 
-    /// v5.4.2: every open trading card in one sweep.
+    /// v3.0.4: every open trading card in one sweep.
     func testTradingCards() async throws {
         let c = TradingCards(["on": true, "ready": true, "hold": true, "loaded": true, "count": 3, "drops": 6, "minutes": 95, "arrived": 1,
                               "games": [["appid": 1, "name": "A", "drops": 2, "state": "waiting", "warm": NSNull(), "next": NSNull()], ["appid": 2, "name": "B", "drops": 1, "state": "running", "next": 12],
@@ -420,7 +420,7 @@ final class CoreTests: XCTestCase {
                               "came": [["at": 5, "appid": 2, "name": "B", "card": "Bee", "left": 1]] as [JSON]])
         XCTAssertEqual(c.now?.name, "B"); XCTAssertEqual(c.now?.next, 12); XCTAssertEqual(c.games[2].warm, 40); XCTAssertNil(c.games[0].next); XCTAssertEqual(c.came.first?.card, "Bee")
         XCTAssertEqual(cardLine(c), "B: " + t("cards_state_next", fmtHM(12)))
-        XCTAssertNil(Details(["stats": NSNull()]).cards) // a PC before v5.4.2
+        XCTAssertNil(Details(["stats": NSNull()]).cards) // a PC before v3.0.4
         let api = API(pc: Demo.pc()), ping = try await api.ping()
         XCTAssertTrue(ping.can("cards_start"))
         let before = try await api.details().cards
@@ -446,7 +446,7 @@ final class CoreTests: XCTestCase {
         try await api.action("set_playtime_slots", ["value": 4])
     }
 
-    // MARK: - voice commands (v5.4.8)
+    // MARK: - voice commands (v3.1.1)
 
     private func heard(_ kind: String, sure: Bool = true, _ more: JSON = [:]) -> Heard { Heard(["heard": "x", "kind": kind, "sure": sure].merging(more) { $1 }) }
 
@@ -502,7 +502,7 @@ final class CoreTests: XCTestCase {
         var q = AppPrefs()
         for (name, text) in p.shared { XCTAssertTrue(q.take(name, text), name) }
         XCTAssertEqual(q, p)
-        // who shared everything before v5.4.8 also shares this topic, who chose does not
+        // who shared everything before v3.1.1 also shares this topic, who chose does not
         func old(_ topics: Set<String>) throws -> Set<String> {
             var before = AppPrefs(); before.chatSyncMore = topics
             var j = try JSONSerialization.jsonObject(with: JSONEncoder().encode(before)) as? JSON ?? [:]
@@ -531,7 +531,7 @@ final class CoreTests: XCTestCase {
         L10n.setUp(preferred: ["en"])
     }
 
-    // MARK: - v4.8.7
+    // MARK: - v2.4.9
 
     func testHoursCountOnBetweenTwoAnswers() {
         let d = Details(["rank": ["total_hours": 16756.86, "running": 32, "reached": 10000, "steps": [["hours": 20000]],
@@ -546,7 +546,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(d.knownRank?.total, 12000.5)
         XCTAssertEqual(d.learning, 40)
         XCTAssertEqual(d.ladderHours, 12185.92)
-        XCTAssertEqual(d.places, LadderPlaces()) // a PC before v5.3.0
+        XCTAssertEqual(d.places, LadderPlaces()) // a PC before v2.9.2
         XCTAssertEqual(rank.decimals, 2) // an older PC says nothing about them
         XCTAssertEqual([5, 0, 99, -1].map { RankInfo(["decimals": $0]).decimals }, [5, 0, 20, 0])
         L10n.setUp(preferred: ["en"])
@@ -555,7 +555,7 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).knownRank)
     }
 
-    /// v5.3.0: the own places and the next ones, also below the named players.
+    /// v2.9.2: the own places and the next ones, also below the named players.
     func testPlacesOnTheLadder() {
         let own: [JSON] = [["area": "country", "place": 8685, "gain": 132, "since": 1798000000], ["area": "world", "place": 202410, "gain": NSNull(), "since": 0]]
         let next: [JSON] = [["place": 8650, "ahead": 35, "hours": 28.5, "days": 0.04], ["place": 8600, "ahead": 85, "days": NSNull()]]
@@ -567,7 +567,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual([p.area, String(p.measured)], ["country", "5"])
     }
 
-    /// v5.3.8: country, region and world are all there, to switch without a question.
+    /// v3.0.0: country, region and world are all there, to switch without a question.
     func testPlacesOfEveryArea() {
         let near: JSON = ["measured": 5, "next": [["place": 8650] as JSON]], far: JSON = ["measured": 7, "next": [["place": 199000] as JSON]]
         let p = Details(["rank": ["ladder": ["area": "country", "measured": 5, "next": [["place": 8650] as JSON], "areas": ["country": near, "world": far] as JSON] as JSON] as JSON]).places
@@ -576,7 +576,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(p.of("world").measured, 7)
     }
 
-    /// v5.3.8: Steam Ladder can be asked again from the phone, with the limit below.
+    /// v3.0.0: Steam Ladder can be asked again from the phone, with the limit below.
     func testAskingTheLadder() throws {
         let known: JSON = ["at": 1798000000, "hours": 13160.62]
         let button: JSON = ["busy": false, "error": "", "wait": 12, "fresh_at": 1798014460, "requests": 14, "most": 1000]
@@ -590,7 +590,7 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(Details(["rank": ["ladder": known] as JSON]).ladderAsk)     // an older PC, or switched off there
     }
 
-    /// v5.1.4: up to 20 decimals, split into units, the same as on the PC.
+    /// v2.7.6: up to 20 decimals, split into units, the same as on the PC.
     func testZeroAndOneAreNumbers() throws {
         let j = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(#"{"zero":0,"one":1,"yes":true,"no":false}"#.utf8)) as? JSON)
         XCTAssertEqual([J.i(j["zero"], 9), J.i(j["one"], 9), J.i(j["yes"], 9), J.i(j["no"], 9)], [0, 1, 9, 9])
@@ -615,10 +615,10 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(rank.exact(since: .now).fine, "000 ms · 000 µs · 000 ns · 000 ps · 000 fs · 000 as")
         XCTAssertEqual(rank.beat, 1)        // nothing runs, nothing to hurry for
         XCTAssertEqual(RankInfo(["running": 3, "decimals": 4, "split": true, "rate": 10]).beat, 0.1)
-        XCTAssertEqual(RankInfo(["total_hours": 5, "decimals": 5]).exact(since: .now).fine, "")     // PC v5.1.1
+        XCTAssertEqual(RankInfo(["total_hours": 5, "decimals": 5]).exact(since: .now).fine, "")     // PC v2.7.3
     }
 
-    // MARK: - messenger (v4.9.6)
+    // MARK: - messenger (v2.5.8)
 
     @MainActor func testNotesOfTheMessenger() {
         L10n.setUp(preferred: ["en"])
@@ -676,7 +676,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(chat.state.chats["pc"]?.msgs.first?.read, ["pc"])
     }
 
-    // MARK: - v4.4.8
+    // MARK: - v2.0.5
 
     func testRoutes() {
         for route in [Route.chats, .widget, .talk(id: "pc"), .talk(id: "g:0123456789abcdef")] { XCTAssertEqual(Route(url: route.url), route) }
@@ -742,7 +742,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(SharedBox.groups(inProfile: Data("nothing".utf8)), [])
     }
 
-    // MARK: - v5.5.0: the widget
+    // MARK: - v3.1.3: the widget
 
     private func busy(_ now: Date = Date()) -> WidgetNews {
         func game(_ id: Int, _ mode: String, _ progress: Double) -> JSON {
@@ -856,7 +856,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(look.link(nil).absoluteString, "steamidle://home")
     }
 
-    // MARK: - v4.6.8: ping and change log
+    // MARK: - v2.2.6: ping and change log
 
     func testPingLog() {
         var log = PingLog()
@@ -888,7 +888,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(old.pingCount, 1); XCTAssertTrue(old.pingJokes); XCTAssertFalse(old.logOthers)
     }
 
-    // MARK: - v4.7.2: the history on the PC
+    // MARK: - v2.3.3: the history on the PC
 
     func testReadsWhatThePCWroteDown() {
         let rows: [Any] = [["t": 1_800_000_000_000, "dir": "up", "ms": 10, "way": "cloudflare", "name": "iPhone"],
@@ -902,7 +902,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(["day", "week", "all"].map { PingHistory.since($0, now: now) }, [1_799_913_600_000, 1_799_395_200_000, 0])
     }
 
-    // MARK: - v5.1.1: what this phone is called
+    // MARK: - v2.7.3: what this phone is called
 
     func testNameOfThisPhone() throws {
         var p = AppPrefs()
@@ -971,7 +971,7 @@ final class CoreTests: XCTestCase {
         })
         let e = LogEntry(version: "1.0.1", parts: [.init(kind: "shared", text: "- vier versteckt")])
         XCTAssertTrue(ChangeLog.matches(e, "versteckt VIER")); XCTAssertFalse(ChangeLog.matches(e, "fünf"))
-        XCTAssertTrue(ChangeLog.isNewer("4.10.0", "4.9.9")); XCTAssertFalse(ChangeLog.isNewer("4.6.8", "4.6.8"))
+        XCTAssertTrue(ChangeLog.isNewer("4.10.0", "2.6.1")); XCTAssertFalse(ChangeLog.isNewer("2.2.6", "2.2.6"))
     }
 
     func testChangeLogIsKeptOnThePhone() async {
@@ -1003,14 +1003,14 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(got.offline); XCTAssertEqual(got.cache, first); XCTAssertEqual(loader.stored(), first)
     }
 
-    /// v4.9.0: iOS lets no app from a computer replace itself, so the app points at the file.
+    /// v2.5.2: iOS lets no app from a computer replace itself, so the app points at the file.
     func testNewestVersionForTheIPhone() async throws {
         func release(_ v: String, _ rest: JSON = [:], file: String? = nil) -> JSON {
             let name = "SteamIdleAutomation-v\(v)-iOS-unsigned.ipa"
             return ["tag_name": "v\(v)", "assets": [["name": file ?? name, "browser_download_url": "https://github.com/x/y/releases/download/v\(v)/\(name)"]]].merging(rest) { $1 }
         }
         let list = [release("99.0.3", ["prerelease": true]), release("99.0.2", file: "other.ipa"), release("99.0.0"), release("99.0.1"), release("0.0.1")]
-        XCTAssertEqual(PhoneRelease.newest(list, own: "4.9.0")?.version, "99.0.1")
+        XCTAssertEqual(PhoneRelease.newest(list, own: "2.5.2")?.version, "99.0.1")
         XCTAssertNil(PhoneRelease.newest(list, own: "99.0.1"))
 
         final class Web { var asked = 0 }
@@ -1030,9 +1030,9 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Route(url: Route.changelog.url), .changelog)
     }
 
-    // MARK: - v4.8.6: the log as a terminal
+    // MARK: - v2.4.8: the log as a terminal
 
-    /// A PC with numbered lines; `run` "" = one before v4.8.6.
+    /// A PC with numbered lines; `run` "" = one before v2.4.8.
     @MainActor private final class LogPC {
         var lines = (0..<250).map { "l\($0)" }
         var run = "a"
@@ -1072,7 +1072,7 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(got)
     }
 
-    // v5.1.2: the whole file, and every line in the moment it is written
+    // v2.7.4: the whole file, and every line in the moment it is written
     @MainActor func testTheWholeLogIsLoaded() async {
         let pc = LogPC(), term = Terminal(), clock = ContinuousClock()
         pc.lines = (0..<30_000).map { "l\($0)" } // the PC gives 700 lines at most per answer
@@ -1091,7 +1091,7 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue((2000...2200).contains(term.rows.count), "\(term.rows.count)"); XCTAssertEqual(term.known.last, "m299") // old lines go
     }
 
-    // v5.2.1: a line over mobile data, a VPN and the mailbox breaks now and then
+    // v2.8.3: a line over mobile data, a VPN and the mailbox breaks now and then
     @MainActor func testTheLogGoesOnAfterABreak() async {
         let pc = LogPC(), term = Terminal(pauses: [0.001, 0.001, 0.001])
         pc.lines = (0..<30_000).map { "l\($0)" }
@@ -1174,7 +1174,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(p.termSpeed, 150); XCTAssertEqual(p.termColor, "green"); XCTAssertEqual(p.termReplay, "always"); XCTAssertTrue(p.termWrap)
     }
 
-    // v5.1.5: the personnel file of the PC
+    // v2.7.7: the personnel file of the PC
     func testYearInReview() async throws {
         L10n.setUp(preferred: ["en"])
         let j: JSON = ["year": 2026, "years": [2026, 2025], "options": ["steam": true, "humor": true, "animate": false, "compare": false] as JSON,
@@ -1202,7 +1202,46 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(demo.days.isEmpty); XCTAssertEqual(demo.top.count, 10); XCTAssertEqual(demo.replay?.state, "ready")
     }
 
-    // v5.4.4: the party at a goal
+    // v3.2.1: what the page asks for, and what a PC may send
+    func testFriendsAndTheirHours() {
+        XCTAssertEqual(FriendAsk().query(offset: 0, limit: 50, opened: true), "offset=0&limit=50&open=1")
+        XCTAssertEqual(FriendAsk(view: "together", by: "recent", played: false, with: "7", show: "ahead", words: " a&b ").query(offset: 50, limit: 50, opened: false),
+                       "view=together&by=recent&played=0&with=7&show=ahead&q=a%26b&offset=50&limit=50")
+        let rows: [JSON] = [["id": "76561190000000001", "name": "A", "state": "ok", "place": 1, "minutes": 90, "ahead": -30], ["id": "x/../y", "name": "B", "state": "odd"]]
+        let p = FriendPage(["view": "friends", "reading": ["error": "boom", "at": 5, "open": 1, "closed": 1] as JSON, "total": 2, "me": NSNull(), "items": rows])
+        XCTAssertEqual(p.reading.error, "unknown"); XCTAssertNil(p.me); XCTAssertNil(p.friend); XCTAssertEqual(p.people.map(\.state), ["ok", "error"])
+        XCTAssertEqual(p.people.map(\.profile), [URL(string: "https://steamcommunity.com/profiles/76561190000000001"), nil])
+        let none = FriendPage([:]); XCTAssertTrue(none.people.isEmpty && none.games.isEmpty && !none.reading.running)
+        func ids(_ old: [Int], _ got: [Int], _ at: Int, _ total: Int = 99) -> [Int] {
+            func games(_ all: [Int]) -> [FriendGame] { all.map { FriendGame(["appid": $0]) } }
+            return joined(games(old), games(got), offset: at, total: total).map(\.appid)
+        }
+        XCTAssertEqual(ids([1, 2], [3, 4], 2), [1, 2, 3, 4]); XCTAssertEqual(ids([1, 2, 3], [2, 1], 0), [2, 1, 3])
+        XCTAssertEqual(ids([1, 2], [2, 3], 2), [1, 2, 3]); XCTAssertEqual(ids([1, 2, 3], [5], 0, 1), [5])
+        XCTAssertEqual(Route(url: Route.friends.url), .friends); XCTAssertEqual(Route.friend(p.people[0]).url, Route.friends.url)
+        XCTAssertFalse(Me(["id": "a", "role": "admin"]).friends)
+    }
+
+    func testFriendsOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.friends, true); XCTAssertTrue(ping.canFriends && ping.can("friends_load"))
+        let p = try await api.friends(FriendAsk())
+        XCTAssertEqual([p.total, p.people.count, p.counted], [6, 6, 4]); XCTAssertEqual(p.people.map(\.place), [1, 2, 3, 4, 0, 0])
+        XCTAssertGreaterThan(p.above?.ahead ?? 0, 0); XCTAssertLessThan(p.below?.ahead ?? 0, 0); XCTAssertNil(p.people[0].profile)
+        let games = try await api.friends(FriendAsk(view: FriendAsk.games, by: "recent", played: true))
+        XCTAssertFalse(games.games.isEmpty); XCTAssertTrue(games.games.allSatisfy { $0.mine > 0 && $0.bestMinutes > 0 && (1...$0.owners).contains($0.place) })
+        var one = FriendAsk(view: FriendAsk.together, with: "toast")
+        let all = try await api.friends(one)
+        XCTAssertEqual(all.friend?.state, "ok"); XCTAssertEqual(all.common, all.games.count)
+        one.show = "ahead"; let more = try await api.friends(one); XCTAssertEqual(more.total, all.more)
+        one.show = "all"; one.words = " goat "; let goat = try await api.friends(one); XCTAssertEqual(goat.games.map(\.name), ["Goat Accountant"])
+        let hidden = try await api.friends(FriendAsk(view: FriendAsk.together, with: "ghost")), nobody = try await api.friends(FriendAsk(view: FriendAsk.together, with: "x"))
+        XCTAssertEqual(hidden.friend?.state, "private"); XCTAssertNil(nobody.friend)
+        try await api.action("friends_load"); let busy = try await api.friends(FriendAsk()); XCTAssertTrue(busy.reading.running)
+        try await api.action("friends_stop"); let still = try await api.friends(FriendAsk()); XCTAssertFalse(still.reading.running)
+    }
+
+    // v3.0.7: the party at a goal
     @MainActor func testPartyAtAGoal() async throws {
         XCTAssertNil(Details([:]).party); XCTAssertNil(Details(["party": NSNull()]).party); XCTAssertNil(Details(["party": ["reached": [JSON]()] as JSON]).party)
         let now = Int(Date().timeIntervalSince1970)
@@ -1233,7 +1272,7 @@ final class CoreTests: XCTestCase {
         XCTAssertNotNil(demo.party)
     }
 
-    // v4.8.9: the report about an outage lies over the app exactly once
+    // v2.5.1: the report about an outage lies over the app exactly once
     @MainActor func testReportAboutAnOutage() throws {
         XCTAssertNil(Status([:]).net) // an older PC
         let j: JSON = ["net": ["state": "online", "board": true, "report": ["id": 7, "start": 1000, "end": 1821, "seconds": 821, "state": "done",
@@ -1251,7 +1290,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(model.board?.id, 7) // by hand it opens again
         let p = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(model.prefs))
         XCTAssertEqual(p.netSeen, ["a": 7])
-        // v5.2.3: marked as read, so it is gone; a new outage is not
+        // v2.8.5: marked as read, so it is gone; a new outage is not
         model.pcs = [PC(id: "a", host: "192.168.1.5", port: 1, token: "", name: "PC")]
         model.markRead(r)
         XCTAssertNil(model.board); XCTAssertTrue(model.isRead(r)); XCTAssertEqual(model.prefs.netRead, ["a": 7])
@@ -1260,7 +1299,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(design.netRead, ["a": 7]); XCTAssertFalse(design.netIpShare); XCTAssertTrue(design.netIpAsk)
     }
 
-    // v5.2.3: the same rules as in `own_addresses.py` and `Addresses.kt`
+    // v2.8.5: the same rules as in `own_addresses.py` and `Addresses.kt`
     func testAddressesOfThisPhone() async throws {
         for (name, kind) in [("en0", "wifi"), ("en2", "lan"), ("pdp_ip0", "mobile"), ("utun4", "vpn"), ("ipsec0", "vpn"), ("bridge100", "other")] {
             XCTAssertEqual(Addresses.kind(name, "10.2.0.2"), kind, name)
@@ -1281,7 +1320,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Route(url: Route.internet.url), .internet)
     }
 
-    // v5.2.3: a doubt about the next call must not turn "Cloudflare" into "home network"
+    // v2.8.5: a doubt about the next call must not turn "Cloudflare" into "home network"
     func testWayOfTheLastAnswer() throws {
         let roads = Roads.shared, before = roads.mode
         defer { roads.mode = before; roads.forgetAnswers() }
@@ -1299,9 +1338,9 @@ final class CoreTests: XCTestCase {
         roads.mode = "home"; XCTAssertEqual(roads.last(pc), false)
     }
 
-    // v5.2.4: the tripwire says which game, how much is missing and what helps
+    // v2.8.6: the tripwire says which game, how much is missing and what helps
     func testTripwireCases() throws {
-        var w = Tripwire(["state": "bad", "checked": 5, "games": 32])      // a PC before v5.2.4
+        var w = Tripwire(["state": "bad", "checked": 5, "games": 32])      // a PC before v2.8.6
         XCTAssertTrue(w.alarm); XCTAssertTrue(w.cases.isEmpty && w.actions.isEmpty && !w.auto)
         let text = #"""
         {"state": "bad", "missing": 211, "wait_minutes": 136, "auto": {"restart": true, "catch_up": true}, "unknown": ["Tool"], "actions": ["tripwire_fix"],
@@ -1319,7 +1358,7 @@ final class CoreTests: XCTestCase {
         L10n.setUp(preferred: ["en"])
     }
 
-    // v5.3.6: the PC describes its settings, the phone draws them and sends back what fits
+    // v2.9.8: the PC describes its settings, the phone draws them and sends back what fits
     func testSettingsOfTheProgram() throws {
         let text = #"""
         {"key": "run", "title": "Playtime", "hint": "", "change": true, "rest": true, "sections": [
@@ -1348,17 +1387,17 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(all[3].name, "Mind the gap"); XCTAssertTrue(all[3].warn); XCTAssertFalse(all[3].open)
         XCTAssertEqual(days.words(days.value), "Mo, Tu")
         XCTAssertFalse(all[5].open || price.open); XCTAssertEqual(all[5].words(all[5].value), "Stored")
-        XCTAssertTrue(all[7].button && !all[7].open); XCTAssertEqual([all[8].name, all[8].hint], ["Only on the PC", "Sign in · Export"]) // v5.5.2
+        XCTAssertTrue(all[7].button && !all[7].open); XCTAssertEqual([all[8].name, all[8].hint], ["Only on the PC", "Sign in · Export"]) // v3.1.5
         let back = String(decoding: try JSONSerialization.data(withJSONObject: ["n": OptionValue.number(7).json, "b": OptionValue.flag(true).json, "m": days.value.json], options: .sortedKeys), as: UTF8.self)
         XCTAssertEqual(back, #"{"b":true,"m":[1,2],"n":7}"#)
 
-        XCTAssertFalse(slots.save); XCTAssertTrue(PcOption(["key": "touch_minutes", "kind": "number", "save": true]).save) // v5.5.3
+        XCTAssertFalse(slots.save); XCTAssertTrue(PcOption(["key": "touch_minutes", "kind": "number", "save": true]).save) // v3.1.6
         XCTAssertEqual([slots.with(nil).value, slots.with(.number(4)).value], [.number(1), .number(4)])
         // changed again while the first change was on its way: only that one still waits, besides what the PC calls open
         XCTAssertEqual(AppModel.still(["a": .number(3), "b": .flag(true), "c": .number(1)], sent: ["a": .number(2), "b": .flag(true), "c": .number(1)], open: ["c"]),
                        ["a": .number(3), "c": .number(1)])
 
-        // v5.5.4: the buttons of a block stand in one row, each of them carries what it would make of the blocks
+        // v3.1.7: the buttons of a block stand in one row, each of them carries what it would make of the blocks
         let sent: [JSON] = [["key": "plan.a.b1.games", "kind": "choice"], ["key": "plan.a.blocks", "kind": "action", "step": "down", "value": "b2,b1", "save": true],
                      ["key": "plan.a.blocks", "kind": "action", "step": "drop", "value": "b2", "save": true], ["key": "x", "kind": "number", "step": 1]]
         let steps = sent.map { PcOption($0) }

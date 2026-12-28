@@ -1,4 +1,4 @@
-"""When to look for a new version: every few minutes up to months, or when the bell rings (v4.2.0).
+"""When to look for a new version: every few minutes up to months, or when the bell rings (v1.7.7).
 
 Analogy: a letter box. Some look every minute, some once a month. The moment of the last look is
 kept in a file, so "every four weeks" also works for a program that is started every day.
@@ -7,8 +7,8 @@ GitHub answers only 60 questions an hour for one internet connection. A short in
 first reads the door sign (:func:`updater.newest_number`: which number does "latest" point at?),
 which is not counted, and only rings when the number there is new (:meth:`Watch.sign_is_enough`).
 
-v4.2.8: instead of an interval the program can be told (:mod:`update_push`). It then looks shortly
-after the message, and once a day anyway. The fixed time of day of v4.2.0 is gone: nobody could tell
+v1.8.5: instead of an interval the program can be told (:mod:`update_push`). It then looks shortly
+after the message, and once a day anyway. The fixed time of day of v1.7.7 is gone: nobody could tell
 that "every 5 minutes" next to it did not count. Who had chosen it gets the interval. It is checked
 with ``tests/fixtures/shared/update_auto.json``.
 """

@@ -50,7 +50,7 @@ object ChangeLogs {
         "python" -> "🖥️ ${t("app_desktop")}"
         "flutter" -> "🎯 ${t("app_desktop")} (Flutter)"
         "mobile" -> "📱 ${t("app_phone")}"
-        else -> if (Versions.isNewer(version, "4.7.0")) "✨ ${t("app_desktop")} + ${t("app_phone")}" else ""
+        else -> if (Versions.isNewer(version, "2.2.8")) "✨ ${t("app_desktop")} + ${t("app_phone")}" else ""
     }
 
     /** version -> (date, text) of one change log */

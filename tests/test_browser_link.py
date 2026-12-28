@@ -1,4 +1,4 @@
-"""The browser extension's door into the program and the folder with its files (v5.1.6)."""
+"""The browser extension's door into the program and the folder with its files (v2.7.8)."""
 from __future__ import annotations
 
 import http.client
@@ -51,14 +51,14 @@ class Bridge:
 class DoorTest(unittest.TestCase):
     def setUp(self):
         self.bridge, self.control = Bridge(), True
-        self.server = bl.BrowserServer(self.bridge, version="5.1.6", control_allowed=lambda: self.control)
+        self.server = bl.BrowserServer(self.bridge, version="2.7.8", control_allowed=lambda: self.control)
         self.server.start(0, KEY)
         self.addCleanup(self.server.stop)
 
     def ask(self, what, body=None, *, key=KEY, method="POST", **headers):
         con = http.client.HTTPConnection("127.0.0.1", self.server.port, timeout=10)
         self.addCleanup(con.close)
-        head = {"Authorization": f"Bearer {key}", "Origin": EXTENSION, "X-Sia-Client": "chrome/5.1.6"}
+        head = {"Authorization": f"Bearer {key}", "Origin": EXTENSION, "X-Sia-Client": "chrome/2.7.8"}
         head.update({k.replace("_", "-"): v for k, v in headers.items()})
         raw = body if isinstance(body, bytes) else json.dumps(body or {})
         con.request(method, f"/browser/{what}", raw, {k: v for k, v in head.items() if v is not None})
@@ -69,11 +69,11 @@ class DoorTest(unittest.TestCase):
 
     def test_hello_and_who_was_here(self):
         self.assertEqual(self.server.last_seen, 0.0)
-        self.assertEqual(self.ask("hello"), (200, {"ok": True, "name": "steam-idle-automation", "version": "5.1.6",
+        self.assertEqual(self.ask("hello"), (200, {"ok": True, "name": "steam-idle-automation", "version": "2.7.8",
                                                    "control": True, "language": "en"}))
-        self.assertEqual(self.server.last_client, "chrome/5.1.6")
+        self.assertEqual(self.server.last_client, "chrome/2.7.8")
         self.ask("hello", X_Sia_Client="<b>evil</b>")
-        self.assertEqual(self.server.last_client, "chrome/5.1.6")
+        self.assertEqual(self.server.last_client, "chrome/2.7.8")
         self.assertLess(time.time() - self.server.last_seen, 5)
 
     def test_web_pages_stay_outside(self):
@@ -168,19 +168,19 @@ class FolderTest(unittest.TestCase):
         self.addCleanup(p.stop)
 
     def test_written_kept_and_tidied(self):
-        bl.refresh_folders("5.1.6")
+        bl.refresh_folders("2.7.8")
         self.assertFalse(bl.folder("chrome").exists(), "only who sets it up gets a folder")
-        target = bl.write_folder("chrome", "5.1.6")
-        wanted = bl.files("chrome", "5.1.6")
+        target = bl.write_folder("chrome", "2.7.8")
+        wanted = bl.files("chrome", "2.7.8")
         self.assertEqual({p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()}, set(wanted))
         self.assertNotIn("README.md", wanted)
         (target / "old.js").write_text("old")
         before = (target / "background.js").stat().st_mtime_ns
-        bl.refresh_folders("5.1.6")
+        bl.refresh_folders("2.7.8")
         self.assertTrue((target / "old.js").exists(), "nothing to do")
-        bl.refresh_folders("5.1.7")
+        bl.refresh_folders("2.7.9")
         self.assertFalse((target / "old.js").exists())
-        self.assertEqual(json.loads((target / "manifest.json").read_text(encoding="utf-8"))["version"], "5.1.7")
+        self.assertEqual(json.loads((target / "manifest.json").read_text(encoding="utf-8"))["version"], "2.7.9")
         self.assertEqual((target / "background.js").stat().st_mtime_ns, before, "same content, not written again")
         self.assertFalse(bl.folder("firefox").exists())
 

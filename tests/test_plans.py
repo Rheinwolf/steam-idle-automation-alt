@@ -1,4 +1,4 @@
-"""The Playtime plan (v5.5.4): blocks that build on each other."""
+"""The Playtime plan (v3.1.7): blocks that build on each other."""
 from __future__ import annotations
 
 import tempfile

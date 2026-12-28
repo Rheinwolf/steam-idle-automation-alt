@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 
-/// The way to a PC on the road (v4.5.9), as `GET /api/v1/relay` tells it at home: the user's own letter box
+/// The way to a PC on the road (v2.1.6), as `GET /api/v1/relay` tells it at home: the user's own letter box
 /// at Cloudflare. The letters are sealed; the format is the one of `remote_relay.py` and `Relay.kt`.
 struct RelayWay: Codable, Equatable {
     var url: String
@@ -68,7 +68,7 @@ final class Roads: @unchecked Sendable {
     static let good: TimeInterval = 60
     private let lock = NSLock()
     private var ways: [String: (far: Bool, until: Date)] = [:]
-    /// The way the last answer really took (v5.2.3). A doubt about the next one does not change it.
+    /// The way the last answer really took (v2.8.5). A doubt about the next one does not change it.
     private var came: [String: Bool] = [:]
     private var looking: Set<String> = []
     private var chosen: String?
@@ -135,7 +135,7 @@ extension RelayWay {
         throw ApiError.road("key")
     }
 
-    /// Can this box ring at an iPhone? (v4.7.5; an older one does not say)
+    /// Can this box ring at an iPhone? (v2.3.7; an older one does not say)
     func canPush() async -> Bool {
         guard let target = URL(string: url + "/health"), let raw = try? await post(target, nil) else { return false }
         return J.b(((try? JSONSerialization.jsonObject(with: raw)) as? JSON)?["push"])

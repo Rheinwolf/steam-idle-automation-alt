@@ -94,7 +94,7 @@ class VoiceTest {
         assertEquals(p, Prefs.of(p.json())); assertEquals(p, Prefs().sharing(p)); assertEquals("zh-tw", p.shared()["voice_lang"])
     }
 
-    /** Who shared everything before v5.4.8 also shares this topic, who chose does not. */
+    /** Who shared everything before v3.1.1 also shares this topic, who chose does not. */
     @Test fun theNewTopicOfTheSettings() {
         fun old(p: Prefs) = p.json().apply { remove("chatSyncKnown") }
         assertEquals(Prefs.topics, Prefs.of(old(Prefs(chatSyncMore = Prefs.topics - "voice"))).chatSyncMore)

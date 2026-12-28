@@ -1,4 +1,4 @@
-"""The good-morning report (v4.3.9): what happened since the last one, as numbers and as text.
+"""The good-morning report (v1.9.6): what happened since the last one, as numbers and as text.
 
 Analogy: a newspaper with exactly one reader. :class:`Diary` is the reporter: at every report it
 photographs the library (hours and achievements per game) and the list of claimed free packages, and

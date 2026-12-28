@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import idle_review, note_bundle, plans, play_history, remote_details, remote_review, steam_replay, voice  # noqa: E402
+from steam_idle import friend_hours, idle_review, note_bundle, plans, play_history, remote_details, remote_friends, remote_review, steam_replay, voice  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
@@ -39,6 +39,26 @@ GAMES = [
 ]
 
 
+ME = "76561190000000000"        # no real account has such a number
+
+
+class FakeSteam:
+    """v3.2.1: invented friends for the real comparison; their hours are thrown once and stay the same."""
+    PEOPLE = {"Captain Toast": 9, "Aunt Gertrude": 4, "Night Owl": 2, "Bob from Accounting": 0, "Sir Hides-a-Lot": None}
+    IDS = {ME: 5, **{f"7656119{i:010d}": factor for i, factor in enumerate(PEOPLE.values(), 1)}}
+
+    def everyone(self, steam_id: str) -> list:
+        return [friend_hours.Friend(i, name) for i, name in zip(list(self.IDS)[1:], self.PEOPLE)]
+
+    def games(self, steam_id: str, free: bool, names: bool):
+        factor = self.IDS[steam_id]
+        if factor is None:
+            return None
+        lot = int(steam_id[-3:])
+        return ({appid: friend_hours.Played(minutes := factor * ((i * 37 + lot * 53) % 90) * 60, min(minutes, 45 * factor))
+                 for i, (appid, _) in enumerate(GAMES) if (i + lot) % 5 or steam_id == ME}, dict(GAMES) if names else {})
+
+
 class FakeBridge:
     def __init__(self) -> None:
         self.playtime = True
@@ -53,8 +73,8 @@ class FakeBridge:
         self.when = note_bundle.Bundle(lambda: self.nb, lambda: Path(tempfile.gettempdir()) / "sia-fake-pc-nowhere")
         self.login = "idle"
         self.road = None
-        self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v5.0.4: the real timer in front of a pretend bang
-        self.boom_phone = "yes"                                   # v5.4.0: yes, no, or once = no more after it was cancelled
+        self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v2.6.6: the real timer in front of a pretend bang
+        self.boom_phone = "yes"                                   # v3.0.2: yes, no, or once = no more after it was cancelled
         self.outage, self.asked = "none", 0.0
         self.silent, self.mended, self.repairs = set(), set(), True     # tripwire
         self.replay_asked = False
@@ -63,7 +83,9 @@ class FakeBridge:
         self.net_history = self._net_history()
         self.feed = LogFeed()
         self.settings = Settings(language="en")
-        plans.adopt(self.settings)                                # v5.5.4: what is played, as blocks
+        account = Settings(steam_id=ME, api_key="made-up", fc_pause=0)
+        self.friends = friend_hours.Desk(Path(self.folder.name) / friend_hours.DOC_FILE, ME, lambda: account, client=lambda key: FakeSteam())
+        plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         for i in range(236):
             stamp = time.strftime("%H:%M:%S", time.localtime(self.start - (240 - i) * 45))
             name = GAMES[i % len(GAMES)][1]
@@ -84,7 +106,7 @@ class FakeBridge:
         return [self._row(i, a, n) for i, (a, n) in enumerate(GAMES)]
 
     def remote_voice(self, heard: str, lang: str) -> dict:
-        """v5.4.8: the real understanding, with the made-up library."""
+        """v3.1.1: the real understanding, with the made-up library."""
         rows = self.rows()
         games = [Game(r["appid"], r["name"], playtime_minutes=int(r["hours"] * 60)) for r in rows]
         return voice.answer(remote_details.snapshot(self.settings, "en", games, {r["appid"] for r in rows if r["state"] == "done"},
@@ -94,7 +116,7 @@ class FakeBridge:
         return self.history
 
     def _net_history(self) -> NetHistory:
-        """v5.2.3: some outages of the last weeks, and made-up addresses; a report that is marked as read goes."""
+        """v2.8.5: some outages of the last weeks, and made-up addresses; a report that is marked as read goes."""
         book = NetHistory(dict, lambda: Path(self.folder.name), read=lambda _id: setattr(self, "outage", "none"),
                           local=lambda: [Address("192.168.178.20", "lan", "Ethernet"), Address("10.2.0.2", "vpn", "ProtonVPN")],
                           public=lambda: {"ip": "203.0.113.20", "country": "DE"})
@@ -138,7 +160,7 @@ class FakeBridge:
             rows = [r for r in rows if query.lower() in r["name"].lower() or query == str(r["appid"])]
         return {"total": len(rows), "offset": offset, "items": rows[offset:offset + limit]}
 
-    # -- what the detail pages show (v4.4.8) ------------------------------------------------------
+    # -- what the detail pages show (v2.0.5) ------------------------------------------------------
     def remote_details(self) -> dict:
         now = int(time.time())
         top = sorted(self.rows(), key=lambda r: -r["hours"])
@@ -183,12 +205,12 @@ class FakeBridge:
         }
 
     def _ladder_ask(self) -> dict:
-        """v5.3.8: a look takes three seconds here, and new hours are possible in two."""
+        """v3.0.0: a look takes three seconds here, and new hours are possible in two."""
         left = self.asked + 15 - time.time()
         return {"busy": left > 12, "error": "", "wait": max(0, round(left)), "fresh_at": int(self.start) + 7200, "requests": 14 + 2 * (self.asked > 0), "most": 1000}
 
     def remote_review(self, year: int) -> dict:
-        """v5.1.5: 32 games since the summer, with a break; the real program turns them into the numbers."""
+        """v2.7.7: 32 games since the summer, with a break; the real program turns them into the numbers."""
         now, this = time.time(), time.localtime().tm_year
         years = [this, this - 1]
         year = year if year in years else this
@@ -223,7 +245,7 @@ class FakeBridge:
                 "steps": [{"hours": h, "name": "", "place": 0, "missing": m, "days": d, "beyond": False} for h, m, d in steps]}
 
     def _tripwire(self) -> dict:
-        """v5.2.4: with ``--tripwire bad`` Steam lost one game in an outage and is silent about a second one."""
+        """v2.8.6: with ``--tripwire bad`` Steam lost one game in an outage and is silent about a second one."""
         now, start = int(time.time()), int(self.start)
         moon = {"appid": 1492610, "name": "Moonshot - The Great Espionage", "kind": "diff", "running": False, "app": 1566, "steam": 1355, "missing": 211,
                 "stopped": start - 13500, "why": "outage", "outage": [start - 13560, start - 13409], "tries": 0, "can_fix": True, "next": "you"}
@@ -239,7 +261,7 @@ class FakeBridge:
                 "actions": ["tripwire_fix", "tripwire_check", "tripwire_auto", "tripwire_ignore"]}
 
     def _boom(self) -> dict:
-        """v5.0.4: a library of 1284 games that starts on paper, and the note of a PC that did not survive."""
+        """v2.6.6: a library of 1284 games that starts on paper, and the note of a PC that did not survive."""
         out = {"phase": "running" if self.boom else "", "count": 1284, "ready": True, "timer": 120, "need_mb": 1284 * 45,
                "ram_free_mb": 9216, "ram_total_mb": 16384, "cpu": 12, "what": "idle", "real": 0, "phone": self.boom_phone != "no"}
         if self.boom:
@@ -251,7 +273,7 @@ class FakeBridge:
         return out
 
     def _net(self) -> dict:
-        """v4.8.9: the PC was offline for a while, and Steam has nearly everything."""
+        """v2.5.1: the PC was offline for a while, and Steam has nearly everything."""
         if self.outage == "none":
             return {"state": "online", "seconds": 0, "checked": int(time.time()) - 20, "check_minutes": 1, "board": True, "report": None}
         end = int(self.start) - 900
@@ -310,7 +332,7 @@ class FakeBridge:
             for i, (n, d, days, p) in enumerate(rows)]}
 
     def remote_settings(self, language: str) -> Desk:
-        """v5.3.6: the real list of settings with values of its own; while the pretend run is on, a new target asks first."""
+        """v2.9.8: the real list of settings with values of its own; while the pretend run is on, a new target asks first."""
         return Desk(self.settings, language, store=lambda key, value: setattr(self.settings, key, value), playing=lambda: self.playtime,
                     presses={"net:net_check": lambda: self.feed.append("net_check"), "plan_dice:plan_roll": lambda: self.feed.append("plan_roll")},
                     log=lambda line: self.feed.append(f"{time.strftime('%H:%M:%S')}  {line}"))
@@ -348,8 +370,13 @@ class FakeBridge:
                 "url": "https://s.team/q/1/1234567890" if busy and encrypted else "",  # leads nowhere
                 "device": "Steam Idle Automation (FAKE-PC)", "seconds_left": 300 if busy else 0, "text": ""}
 
+    def remote_friends(self, ask: dict) -> dict:
+        return remote_friends.answer(self.friends, ask)
+
     def remote_action(self, action: str, body: dict) -> dict:
         self.feed.append(f"{time.strftime('%H:%M:%S')}  remote: {action}")
+        if action.startswith("friends_"):
+            return remote_friends.action(self.friends, action, body, True, lambda key, /, **_: key)
         if action == "achievements_start" and body.get("confirm") is not True:
             return {"ok": False, "error": "confirm required"}
         if action in ("boom_arm", "boom_start") and self.boom_phone == "no":
@@ -420,7 +447,7 @@ class FakeBridge:
 
 
 class FakeChat:
-    """v4.9.6: the REAL messenger of the PC, with somebody at the keyboard who repeats everything. Made-up phones say hello."""
+    """v2.5.8: the REAL messenger of the PC, with somebody at the keyboard who repeats everything. Made-up phones say hello."""
 
     def __init__(self, bridge: FakeBridge, options, phones, made_up: list[str]) -> None:
         import os

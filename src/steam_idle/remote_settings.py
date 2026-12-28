@@ -1,4 +1,4 @@
-"""The settings of this program for the phone app (v5.3.6).
+"""The settings of this program for the phone app (v2.9.8).
 
 ``qt_ui/settings_fields.py`` describes every option as plain data for the window. This module turns the same
 description into JSON, so a new option appears in the phone apps without a line of code there: the PC sends names,
@@ -10,13 +10,13 @@ What a phone sends back is checked here as strictly as the window's own controls
 * What would cut the phone off (port, encryption, the remote itself) and what needs a window (:data:`PC_ONLY`)
   can only be looked at.
 * Pages about access, sign-ins and other services are for admin phones (:data:`ADMIN_GROUPS`, :data:`ADMIN_KEYS`).
-* Buttons (v5.5.2) come from :data:`BUTTONS`, and only if this program knows how to press them (``presses``). They start
+* Buttons (v3.1.5) come from :data:`BUTTONS`, and only if this program knows how to press them (``presses``). They start
   or test something, none of them deletes, signs in, shows a key or costs anything. What is left on a page is named, so
   that nobody looks for it in vain (:data:`HERE_ONLY`).
 * Where the window asks first, the phone gets the same question and has to say yes (``sure``).
-* What builds the list of a run anew (``settings_fields.SAVE_KEYS``, v5.5.3) waits for the Save button of the app. Until then
+* What builds the list of a run anew (``settings_fields.SAVE_KEYS``, v3.1.6) waits for the Save button of the app. Until then
   ``try`` shows the page as it would be, and nothing is stored; ``values`` stores all of it at once, or nothing if one is wrong.
-* The Playtime page (``run``, v5.5.4) is made from the plan: its keys look like ``plan.plan1.b2.goal`` (:mod:`plans`), and which
+* The Playtime page (``run``, v3.1.7) is made from the plan: its keys look like ``plan.plan1.b2.goal`` (:mod:`plans`), and which
   there are depends on what else the phone has changed, so what the page no longer has is left out without a word.
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ ADMIN_KEYS = frozenset({"chat_on", "chat_read_only", "chat_road", "steam_path", 
 # Would cut the phone off, or asks in the window about data that would be lost.
 PC_ONLY = frozenset({"remote_enabled", "remote_port", "remote_tls", "remote_relay_url", "cli_enabled",
                      "inventory_log_keep", "inventory_log_own_days",
-                     "boom_phone"})     # v5.4.0: or an admin phone would give itself the permission
+                     "boom_phone"})     # v3.0.2: or an admin phone would give itself the permission
 HIDDEN = frozenset({"push_topic"})      # stored as text, but whoever knows it reads the messages
 ROAD_KEYS = frozenset({"remote_relay_actions", "remote_relay_admin"})
 # Part of a page -> its buttons a phone may press. "part:button" is what goes over the line.
@@ -82,9 +82,9 @@ class Asker(NamedTuple):
     role: str
     may: bool = True            # may it change settings at all?
     name: str = ""
-    parts: bool = False         # does its app know "action" and "pc" (v5.5.2)? An older one would show an empty line
-    saves: bool = False         # does its app have a Save button (v5.5.3)? An older one changes everything at once
-    steps: bool = False         # does its app know buttons with a value (v5.5.4)? Then the Playtime page has the blocks to move
+    parts: bool = False         # does its app know "action" and "pc" (v3.1.5)? An older one would show an empty line
+    saves: bool = False         # does its app have a Save button (v3.1.6)? An older one changes everything at once
+    steps: bool = False         # does its app know buttons with a value (v3.1.7)? Then the Playtime page has the blocks to move
 
 
 def _fields() -> Any:

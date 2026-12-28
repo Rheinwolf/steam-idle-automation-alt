@@ -1,4 +1,4 @@
-"""Settings group "Folders" (v4.2.6): every folder in one table, moved after one question. See :mod:`folder_desk`."""
+"""Settings group "Folders" (v1.8.3): every folder in one table, moved after one question. See :mod:`folder_desk`."""
 from __future__ import annotations
 
 import contextlib

@@ -1,4 +1,4 @@
-"""The party at a goal in the window: note, picture, line on the statistics page and settings (v5.4.4)."""
+"""The party at a goal in the window: note, picture, line on the statistics page and settings (v3.0.7)."""
 import datetime as dt
 import importlib.util
 import os

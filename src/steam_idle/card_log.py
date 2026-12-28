@@ -1,4 +1,4 @@
-"""Which trading cards have arrived, and when (v5.4.2).
+"""Which trading cards have arrived, and when (v3.0.4).
 
 ``card_drops.json`` in the data folder: ``{"version": 1, "cards": [{"at", "account", "appid", "name", "card", "left",
 "minutes"}, …]}``, oldest first. ``minutes`` is how long the game ran for this card, 0 = not measured (several games

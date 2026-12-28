@@ -1,4 +1,4 @@
-"""Texts of the Steam family view (v4.1.2) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the Steam family view (v1.6.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

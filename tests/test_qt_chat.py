@@ -138,7 +138,7 @@ class ChatPageTest(unittest.TestCase):
         self.assertTrue(page.ask.isHidden())
         self.assertTrue(desk.client.circle.on)
         self.assertTrue(page.more.isHidden())                   # that yes counts for everything
-        desk.client.circle.s["wide"] = 0                        # it was given to v5.3.3, which knew only the messenger
+        desk.client.circle.s["wide"] = 0                        # it was given to v2.9.5, which knew only the messenger
         page.refresh()
         self.assertFalse(page.more.isHidden())
         self.shot("sync-more")

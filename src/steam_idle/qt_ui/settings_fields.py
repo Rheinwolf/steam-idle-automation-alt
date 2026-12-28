@@ -209,7 +209,7 @@ TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal"
                "price_max_hours", "price_country",
                *(k for k in bt.DEFAULTS if k not in ("beat_column", "beat_cache_days")))
 
-# v5.5.3: every one of these builds the list of a run anew. They wait for the Save button, all of them together, and the
+# v3.1.6: every one of these builds the list of a run anew. They wait for the Save button, all of them together, and the
 # run then stops and begins again. Nothing else on the pages has to be saved.
 SAVE_KEYS = frozenset({*plans.KEYS, *TARGET_KEYS, *playlists.TOUCH_DEFAULTS, "playtime_order", "excluded", "extra_appids", "family_enabled",
                        "include_family", "family_show_all", "family_idle", "family_achievements", "family_quiet_days", "family_max_parallel",
@@ -347,7 +347,7 @@ def _outlet_on(s: Settings) -> bool:
 
 
 def _outlet(target: str, access: tuple, more: tuple = ()) -> Section:
-    """One place that gets the news: its access, a test, what it is told and how (v4.9.8)."""
+    """One place that gets the news: its access, a test, what it is told and how (v2.6.0)."""
     key, wanted = "out_" + target, on(f"out_{target}_on")
     return Section(key, items=(
         *access,
@@ -702,7 +702,7 @@ GROUPS: tuple[Group, ...] = (
             switch("morning_desktop", "mr_desktop"),
         ), advanced=True),
     )),
-    # v5.5.4: only on the Playtime page. The blocks of the plan stand above these, see run_group()
+    # v3.1.7: only on the Playtime page. The blocks of the plan stand above these, see run_group()
     Group("run", "view_playtime", "PLAY", (
         Section("plan_whole", (
             number("max_parallel", 1, STEAM_PARALLEL_LIMIT, when=lambda s: not s.slot_share),
@@ -1225,6 +1225,7 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_control_login", "ph_control_login"),
             switch("remote_control_settings", "ph_control_settings", "ph_control_settings_hint"),
             switch("remote_read_log", "ph_read_log"),
+            choice("remote_friends", _pairs("ph_friends_", phones.FRIENDS), "ph_friends", "ph_friends_hint"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
             switch("remote_patch_show", "ph_patch_show"),
@@ -1685,7 +1686,7 @@ def _own_glow(s: Settings) -> bool:
     return s.qt_glow_colors == "custom"
 
 
-# v5.5.2: the page for designs and zoom as data, for the phone. The window draws it itself (``LookSettingsPage``).
+# v3.1.5: the page for designs and zoom as data, for the phone. The window draws it itself (``LookSettingsPage``).
 LOOK = Group("look", "qt_settings_title", "PALETTE", (
     Section("qt_zoom", items=(
         number("qt_list_zoom", *designs.LIST_ZOOM[:2], 5, hint="qt_list_zoom_hint"),

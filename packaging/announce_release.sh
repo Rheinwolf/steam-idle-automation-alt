@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts a version on the release page as a "pre-release", before its files are built (v4.6.0). Its text says on
+# Puts a version on the release page as a "pre-release", before its files are built (v2.1.7). Its text says on
 # top that the files are still being built (packaging/release_notes.py --building). release.yml runs this
 # first and again after the tests, so it may run as often as you like: a release that exists keeps its text
 # and its files. Job "publish" takes the note away and makes it a finished release once every Windows file is
@@ -27,6 +27,6 @@ fi
 notes="$(mktemp)"
 python3 packaging/release_notes.py --building "$version" "$repo" > "$notes"
 cat "$notes"
-# The programs only ask for the latest finished release (v4.1.4), so nobody is offered an update without a file.
+# The programs only ask for the latest finished release (v1.7.1), so nobody is offered an update without a file.
 gh release create "$tag" --prerelease --title "Steam Idle Automation $tag" \
   --notes-file "$notes" --target "$sha"

@@ -47,7 +47,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 import java.util.Locale
 
-/** A long value must not press the words before it into one letter per line (v5.3.1). On a narrow phone with large writing. */
+/** A long value must not press the words before it into one letter per line (v2.9.3). On a narrow phone with large writing. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w360dp-h9000dp-420dpi")
 class RowsTest {

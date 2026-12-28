@@ -1,4 +1,4 @@
-"""Runs the event helper behind a window (v4.0.5) – no window in here.
+"""Runs the event helper behind a window (v1.6.2) – no window in here.
 
 Both Python windows own one :class:`EventDesk`: it knows when it is time, works on a thread of its
 own and hands the news back to the window's thread, the log, the PC message and the phone.

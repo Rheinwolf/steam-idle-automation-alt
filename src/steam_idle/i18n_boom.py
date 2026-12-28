@@ -1,4 +1,4 @@
-"""Texts of the self-destruct mode (v5.0.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the self-destruct mode (v2.6.6) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``. The phone apps get the rows in ``PHONE`` from here
 (``packaging/boom_l10n.py``), so the warning reads the same everywhere.
@@ -356,7 +356,7 @@ _ROWS = {
     "boom_keep_logs": (
         "Crash logs to keep", "So viele Crash-Protokolle behalten", "Journaux à conserver", "Registros que conservar", "Registri da conservare", "Registros a manter", "Crashlogs bewaren", "Ile dzienników zachować", "Сколько журналов хранить", "Скільки журналів зберігати",
         "Saklanacak kayıt sayısı", "保存するログの数", "保留的日志数量", "保留的記錄數量", "보관할 로그 수", "عدد السجلات المحفوظة", "कितने लॉग रखें"),
-    # -- v5.4.0: real games, and phones that may not press the button
+    # -- v3.0.2: real games, and phones that may not press the button
     "boom_warning_real": (
         "WARNING! This mode REALLY STARTS ALL INSTALLED GAMES, ALL AT ONCE!! (For you: {count} games)",
         "ACHTUNG! Dieser Modus startet ALLE INSTALLIERTEN SPIELE IN ECHT, ALLE GLEICHZEITIG!! (Bei dir: {count} Spiele)",

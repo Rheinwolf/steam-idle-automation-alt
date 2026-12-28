@@ -1,4 +1,4 @@
-"""Texts of "Pictures of the whole Steam store" (v4.1.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "Pictures of the whole Steam store" (v1.7.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

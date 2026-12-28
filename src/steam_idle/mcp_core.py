@@ -29,7 +29,7 @@ from typing import Any, Callable, Iterable, Optional, Protocol
 SERVER_NAME = "steam-idle-automation"
 # Newest first. The answer to ``initialize`` repeats the client's version when we know it.
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
-# v3.9.9: since 2026-07-28 there is no ``initialize`` any more; every request names its version in ``_meta``.
+# v1.5.6: since 2026-07-28 there is no ``initialize`` any more; every request names its version in ``_meta``.
 MODERN_VERSIONS = ("2026-07-28",)
 META_VERSION = "io.modelcontextprotocol/protocolVersion"
 META_CLIENT = "io.modelcontextprotocol/clientInfo"

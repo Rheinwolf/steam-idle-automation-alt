@@ -9,7 +9,7 @@
 
 Pencereyi istediğiniz zaman kapatabilirsiniz. Çalışan oyunlar düzgünce durur ve bir sonraki başlatma kaldığı yerden devam eder.
 
-## Kurulum asistanı: en önemli ayarlar adım adım (5.2.9)
+## Kurulum asistanı: en önemli ayarlar adım adım (2.9.1)
 
 - **İlk başlatmada** dokuz kısa adımda birer soru sorar: dil, Steam hesabı, oynama süresi, görünüm, telefon, yapay zekâ, resimler ve pencere kapanınca ne olacağı. İyi öneriler zaten seçilidir ya da “önerilen” diye işaretlidir.
 - **Hiçbiri zorunlu değil:** “Atla” onu istediğin an kapatır ve her şey daha sonra ayarlardan değiştirilebilir. Programı zaten kullananlar rahatsız edilmez. Onu istediğin zaman ayarlarda “Genel” altında yeniden bulursun.
@@ -45,7 +45,7 @@ Pencereyi istediğiniz zaman kapatabilirsiniz. Çalışan oyunlar düzgünce dur
 
 Her alanın ayrıntıları: [Ayarlar başvurusu](tr-Settings-Reference).
 
-## Yeni pencere akıcı çalışıyor (4.5.0)
+## Yeni pencere akıcı çalışıyor (2.0.7)
 
 - **Temalar ve sayfalar:** Yeni bir tema artık pencereyi dondurmuyor. Gördüğünüz kısım anında değişir, gerisi ardından gelir. Sayfalar ve menüler yavaş animasyon olmadan açılır, büyük ayar grupları parça parça oluşur.
 - **Dönen ışık:** Yavaş bir kuyruklu yıldız artık sarsılarak değil, düzgün biçimde süzülüyor.

@@ -1,4 +1,4 @@
-"""v4.5.1: playlists of up to 32 favourites and "paid games only"."""
+"""v2.0.8: playlists of up to 32 favourites and "paid games only"."""
 from __future__ import annotations
 
 import json
@@ -164,7 +164,7 @@ class SelectionTests(unittest.TestCase):
 
 
 class StillTests(unittest.TestCase):
-    """v5.5.3: a list is built with settings that stand still, so that 5,000 games do not read them 60,000 times."""
+    """v3.1.6: a list is built with settings that stand still, so that 5,000 games do not read them 60,000 times."""
 
     def test_the_same_list_as_before(self) -> None:
         library = [_game(i) for i in range(1, 40)]

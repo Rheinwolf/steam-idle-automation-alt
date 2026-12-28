@@ -405,7 +405,7 @@ class ExtrasMixin:
             self.check_wishlist()
 
     def kept_wishlist(self) -> Optional[WishResult]:
-        """The wishlist as it was last time (v4.5.7), to be shown before Steam is asked. Not for the window's thread."""
+        """The wishlist as it was last time (v2.1.4), to be shown before Steam is asked. Not for the window's thread."""
         s = self.settings
         found = kept.load_wishlist(kept.owner(s))
         return WishResult(wishlist.sort_items(found.items), fetched=found.fetched) if found.items else None

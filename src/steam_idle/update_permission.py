@@ -1,4 +1,4 @@
-"""One question instead of one per update: the all-users installation updates itself (v4.2.0).
+"""One question instead of one per update: the all-users installation updates itself (v1.7.7).
 
 Program Files is locked, so every update there needs a "Yes" to Windows. That is fine for a click
 on "Update now" and useless for an update at night. With the owner's permission (one Windows
@@ -14,7 +14,7 @@ What keeps that key safe:
   file the task starts, and it only changes the folder that file is in.
 * Signed-in people may start and read the task, only administrators may change it.
 
-If old names still hang in the Start menu (v5.0.8), a run of the task changes those and nothing else, so
+If old names still hang in the Start menu (v2.7.0), a run of the task changes those and nothing else, so
 the window can ask for it without setting off an update.
 
 The window starts the task, waits for the small result file in the program folder and restarts
@@ -42,7 +42,7 @@ TASK_FLAG = "--update-task"         # what the task runs
 RESULT_NAME = ".sia-update-result.json"
 TASK_XML_NAME = ".sia-update-task.xml"
 NOTHING_NEW = 30
-NAMES_DONE = 31         # v5.0.8: old shortcut names were changed, nothing else was done
+NAMES_DONE = 31         # v2.7.0: old shortcut names were changed, nothing else was done
 WAIT_SECONDS = 20 * 60
 # Administrators and Windows itself: everything. Signed-in people: read and start.
 SECURITY = "D:P(A;;FA;;;BA)(A;;FA;;;SY)(A;;GRGX;;;IU)"

@@ -1,4 +1,4 @@
-"""How many achievements are possible: library, plus every free package, on all of Steam (v4.6.4).
+"""How many achievements are possible: library, plus every free package, on all of Steam (v2.2.1).
 
 Three rows, each one contains the row above it, and next to each number what the Steam profile counts of it
 ("Steam is learning about this game" is left out there, see :mod:`profile_features`):

@@ -47,7 +47,7 @@ else:
 EXIT_OK = 0
 EXIT_DLL = 2
 EXIT_INIT = 3
-EXIT_NO_LICENCE = 6  # v4.1.8: Steam runs and is online, but refuses this game
+EXIT_NO_LICENCE = 6  # v1.7.5: Steam runs and is online, but refuses this game
 
 # In achievements-only mode the worker keeps Steam's callbacks running this long after
 # StoreStats, so the client has time to send the unlocks to the Steam servers.
@@ -57,7 +57,7 @@ REFUSED_RETRY_SECONDS = 2.0
 
 _stop_requested = False
 
-# v3.6.8: set from --stop-file. Once the window hands this worker over to the
+# v1.2.5: set from --stop-file. Once the window hands this worker over to the
 # next program version, "<stop file>.handoff" exists and every line is also
 # appended to "<stop file>.out" (the pipe to the old window is gone then).
 _handoff_file: Optional[str] = None
@@ -333,10 +333,10 @@ def _protected_names(appid: int, steam_path: str = "") -> set[str]:
 
 def _closed_sets(steam: Steamworks, appid: int, mode: str, language: str = "english",
                  always: bool = False) -> tuple[dict, dict, Optional[dict]]:
-    """v4.8.3: achievement -> the DLC this account lacks, the sets as Steam lists them, and Steam's whole answer.
+    """v2.4.5: achievement -> the DLC this account lacks, the sets as Steam lists them, and Steam's whole answer.
 
     All empty when a question stays unanswered: then nothing is left out. ``always``: the answer is wanted
-    without a mode as well (goals of the sets, v4.9.7)."""
+    without a mode as well (goals of the sets, v2.5.9)."""
     if not mode and not always:
         return {}, {}, None
     dlc_sets, answer = _set_modules()[1], None
@@ -352,7 +352,7 @@ def _closed_sets(steam: Steamworks, appid: int, mode: str, language: str = "engl
 
 
 def _beyond_goals(steam: Steamworks, goals, answer: Optional[dict], closed: set) -> list[str]:
-    """v4.9.7: locked achievements past the goal of their set. Without Steam's list nothing is unlocked at all."""
+    """v2.5.9: locked achievements past the goal of their set. Without Steam's list nothing is unlocked at all."""
     if goals is None:
         return []
     if answer is None:
@@ -375,7 +375,7 @@ def _global_rates(appid: int) -> dict[str, float]:
 
 
 def probe(args: argparse.Namespace) -> int:
-    """v3.9.8: is Steam running and logged in? Connects without an AppID, so no game shows up.
+    """v1.5.5: is Steam running and logged in? Connects without an AppID, so no game shows up.
 
     Second opinion (``SteamAppId`` set by the caller): the connection a real worker makes,
     which also works while Steam is in offline mode."""
@@ -445,7 +445,7 @@ def _pacing_planner(args: argparse.Namespace):
 
 
 def _refused(exc: SteamworksError, dll: Path, steam_path: str = "", appid: int = 0) -> bool:
-    """Is it this game Steam turns away, and not every program (v4.1.8)?
+    """Is it this game Steam turns away, and not every program (v1.7.5)?
 
     ``ConnectToGlobalUser`` fails for both. A second process without an AppID gets through when Steam is
     online and somebody is signed in. Offline mode stays an ordinary error: Steam knows too little then.
@@ -457,7 +457,7 @@ def _refused(exc: SteamworksError, dll: Path, steam_path: str = "", appid: int =
     else:
         from . import steam_state
     answer = steam_state.second_opinion(steam_path, library=Path(dll) if is_steamclient(dll) else None)
-    if answer != steam_state.OK:        # the program itself asks once more (headless.py, v4.7.4)
+    if answer != steam_state.OK:        # the program itself asks once more (headless.py, v2.3.6)
         say(appid, f"Second opinion: {steam_state.TEXTS[answer]}")
     return answer == steam_state.OK
 
@@ -549,7 +549,7 @@ def run(args: argparse.Namespace) -> int:
                 beyond = _beyond_goals(steam, goals, answer, protected | set(shut))
 
                 def on_start(done: int, count: int) -> None:
-                    # always, not only with --debug: the window counts from this number (v4.6.1)
+                    # always, not only with --debug: the window counts from this number (v2.1.8)
                     say(appid, f"DEBUG Achievements at start: {done}/{count}")
                     if not getattr(args, "dlc_sets", "") and goals is None:
                         return

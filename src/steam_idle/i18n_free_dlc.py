@@ -1,4 +1,4 @@
-"""Texts for the free DLCs of your games (v4.8.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts for the free DLCs of your games (v2.4.6) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

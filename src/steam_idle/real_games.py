@@ -1,4 +1,4 @@
-"""The installed games for real (v5.4.0): the second kind of self-destruct, see :mod:`self_destruct`.
+"""The installed games for real (v3.0.2): the second kind of self-destruct, see :mod:`self_destruct`.
 
 Nothing here idles. Steam itself is asked to start each game, as if somebody clicked "Play", so windows, graphics
 and sound are real. The other half of the work is the way back: every process that runs from the folder of one of

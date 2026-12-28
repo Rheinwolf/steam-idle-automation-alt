@@ -89,7 +89,7 @@ def own_targets(settings: Settings) -> bool:
 def game_target(appid: int, settings: Settings, hours: Optional[float] = None) -> float:
     """Target playtime of one game in hours; ``0`` = no target.
 
-    A plan (v5.5.4) has a target per block: with ``hours`` (what the game has) it is the one of the block the game is in
+    A plan (v3.1.7) has a target per block: with ``hours`` (what the game has) it is the one of the block the game is in
     now, without them the highest it works towards.
 
     In price mode the target is computed per game from its price; a game without
@@ -193,7 +193,7 @@ def run_seconds(game: Game, settings: Settings) -> float:
 def start_minutes(rec: "handoff.HandoffJob", settings: Settings) -> int:
     """Playtime a worker taken over from another window had when its run started.
 
-    Up to v4.2.4 a window that had itself taken the worker over wrote a playtime that
+    Up to v1.8.1 a window that had itself taken the worker over wrote a playtime that
     already contained part of the run. The planned run time shows the real start:
     it was "target - start + buffer".
     """
@@ -210,7 +210,7 @@ def start_minutes(rec: "handoff.HandoffJob", settings: Settings) -> int:
 
 def note_hours(into: dict[int, float], reached: Mapping[int, float]) -> None:
     """Remember the hours ended runs reached; the highest number per game counts.
-    The same for achievement counts (v4.6.1)."""
+    The same for achievement counts (v2.1.8)."""
     for appid, hours in reached.items():
         into[appid] = max(into.get(appid, 0), hours)
 
@@ -242,11 +242,11 @@ class SteamSlotPool:
         self.max_slots = max(1, int(max_slots))
         self._lock = threading.Lock()
         self._active: dict[int, str] = {}  # appid -> owner tag ("idle" | "achievements" | "test")
-        # v4.0.9 (slot_share): what Achievements asks Playtime for; written by its runner only
+        # v1.6.6 (slot_share): what Achievements asks Playtime for; written by its runner only
         self.borrowed = 0
         self.wanted: frozenset[int] = frozenset()  # the games that start next
-        self._asked: dict[int, str] = {}  # v4.1.3: games of trading cards that wait for a place
-        self._watched: dict[int, Callable[[], bool]] = {}  # v4.6.0: held games no runner follows yet -> alive?
+        self._asked: dict[int, str] = {}  # v1.7.0: games of trading cards that wait for a place
+        self._watched: dict[int, Callable[[], bool]] = {}  # v2.1.7: held games no runner follows yet -> alive?
 
     def ask(self, borrowed: int, wanted: Iterable[int] = ()) -> None:
         self.borrowed, self.wanted = max(0, int(borrowed)), frozenset(wanted)
@@ -270,7 +270,7 @@ class SteamSlotPool:
             return True
 
     def hold(self, appid: int, owner: str, alive: Optional[Callable[[], bool]] = None) -> None:
-        """v4.6.0: this game runs already (left by the previous version), so it has its place even in
+        """v2.1.7: this game runs already (left by the previous version), so it has its place even in
         a full pool. While no runner follows it, ``alive`` tells :meth:`sweep` whether it still runs."""
         with self._lock:
             self._active.setdefault(appid, owner)
@@ -300,7 +300,7 @@ class SteamSlotPool:
 
     def wait_acquire(self, appid: int, owner: str, seconds: float,
                      cancelled: Callable[[], bool] = lambda: False) -> bool:
-        """v4.1.3: like :meth:`try_acquire`, but with shared places a full pool is no final answer.
+        """v1.7.0: like :meth:`try_acquire`, but with shared places a full pool is no final answer.
 
         Playtime fills every place then. It sees that somebody asks, pauses one game and the
         place it leaves goes to this ``owner``."""
@@ -378,7 +378,7 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
     selection.todo.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, settings,
                                                         random_seed=random_seed, ranks=ranks))
     phase = playlists.phase(settings)
-    if phase is not None:           # v5.4.1: free and paid games one after the other, each in the order above
+    if phase is not None:           # v3.0.3: free and paid games one after the other, each in the order above
         selection.todo.sort(key=lambda g: phase(g.appid))
     return selection
 
@@ -613,7 +613,7 @@ class JobView:
     # the game runs and Steam's number already contains part of this run.
     start_hours: float = -1.0
     # Achievements the game had when this run started (-1 = unknown), for the same reason:
-    # shown is start + unlocked_now, never "library + unlocked_now" (v4.6.1).
+    # shown is start + unlocked_now, never "library + unlocked_now" (v2.1.8).
     start_unlocked: int = -1
 
     @property
@@ -631,13 +631,13 @@ class Snapshot:
     total: int
     remaining_seconds: float
     # appid -> hours the game had when its run ended (start + run time). Never "add this on top":
-    # the library may be newer than the start of the run and contain part of it (v4.2.5).
+    # the library may be newer than the start of the run and contain part of it (v1.8.2).
     completed: dict[int, float] = field(default_factory=dict)
     completed_unlocked: dict[int, int] = field(default_factory=dict)  # appid -> count reached by ended jobs
     known_totals: dict[int, int] = field(default_factory=dict)  # appid -> total achievements reported by worker
     endless: bool = False
     waiting_for_games: bool = False
-    later: frozenset[int] = frozenset()     # v5.4.1: games of the second table that wait until the first is through
+    later: frozenset[int] = frozenset()     # v3.0.3: games of the second table that wait until the first is through
 
     @property
     def fraction(self) -> float:
@@ -667,7 +667,7 @@ def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[flo
 
 def estimate_two_tables(first: Iterable[float], first_pending: Iterable[float], second: Iterable[float],
                         second_pending: Iterable[float], slots: int) -> float:
-    """Like :func:`estimate_remaining`, but the second table only begins when the first is through (v5.4.1)."""
+    """Like :func:`estimate_remaining`, but the second table only begins when the first is through (v3.0.3)."""
     end = estimate_remaining(first, first_pending, slots)
     rest = [r - end for r in second if r > end]
     return end + estimate_remaining(rest, second_pending, slots)
@@ -723,7 +723,7 @@ START_ACHIEVEMENT_LINE = re.compile(r"Achievements at start: (\d+)/(\d+)")
 class Job:
     """One running worker process."""
 
-    turned_away = False             # v4.7.4: Steam did not let this game connect
+    turned_away = False             # v2.3.6: Steam did not let this game connect
     remembered = True               # its hours go into the history of this program
     flags = 0                       # more creation flags for Windows, see self_destruct.py
 
@@ -820,7 +820,7 @@ class Job:
         on_line(self, line)
 
     def handoff_record(self, mode: str) -> "handoff.HandoffJob":
-        """What the next program version needs to take this worker over (v3.6.8)."""
+        """What the next program version needs to take this worker over (v1.2.5)."""
         pid = int(self.process.pid)
         return handoff.HandoffJob(
             mode=mode, appid=self.game.appid, name=self.game.name, pid=pid,
@@ -856,7 +856,7 @@ class Job:
 
 
 class AdoptedProcess:
-    """Stands in for ``subprocess.Popen`` for a worker another window started (v3.6.8)."""
+    """Stands in for ``subprocess.Popen`` for a worker another window started (v1.2.5)."""
 
     def __init__(self, pid: int, created: str) -> None:
         self.pid = pid
@@ -959,7 +959,7 @@ class Scheduler:
         self._standby_cleanup_flushed = False
         self.jobs: list[Job] = []
         self.history: list[tuple[str, str, str]] = []
-        self._noted = False               # v5.5.4: the game that just ended belongs into done.json, see _next_block()
+        self._noted = False               # v3.1.7: the game that just ended belongs into done.json, see _next_block()
         self.unlocked = 0  # achievements unlocked in this run
         self.completed: dict[int, float] = {}
         self.completed_unlocked: dict[int, int] = {}
@@ -970,12 +970,12 @@ class Scheduler:
         self._wake = threading.Event()
         self._paused = threading.Event()  # #16: you play yourself -> no workers
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
-        self._owed: set[int] = set()      # v4.8.9: ran without counting, so its time is not over when the worker ends
-        self._begun = 0                   # v5.4.1: the last table (free / paid) or block of the plan that has begun
-        self._anew: set[int] = set()      # v5.5.3: stopped by a saved setting; nothing starts before all of them are back
-        self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v4.1.2)
-        self._lent: set[int] = set()      # ... stopped to make room for Achievements (v4.0.9)
-        self._swapped: dict[int, int] = {}  # v4.6.9: stopped game -> the one closer to its target that starts instead
+        self._owed: set[int] = set()      # v2.5.1: ran without counting, so its time is not over when the worker ends
+        self._begun = 0                   # v3.0.3: the last table (free / paid) or block of the plan that has begun
+        self._anew: set[int] = set()      # v3.1.6: stopped by a saved setting; nothing starts before all of them are back
+        self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v1.6.9)
+        self._lent: set[int] = set()      # ... stopped to make room for Achievements (v1.6.6)
+        self._swapped: dict[int, int] = {}  # v2.2.7: stopped game -> the one closer to its target that starts instead
         self._swapped_in: set[int] = set()  # each game gets a place this way once per run
         self._was_shared = False          # Playtime runs (or ran a moment ago) with shared places
         self._loan = slot_share.Loan()
@@ -1027,7 +1027,7 @@ class Scheduler:
         self._flush_cleanup(force=True)
         self._notify()
 
-    # -- v3.6.8: hand running workers over to the next program version ------------
+    # -- v1.2.5: hand running workers over to the next program version ------------
     def detach_for_handoff(self, grace: float = handoff.WORKER_GRACE_SECONDS) -> list["handoff.HandoffJob"]:
         """Stop managing the run WITHOUT stopping the running games.
 
@@ -1086,7 +1086,7 @@ class Scheduler:
                     # The library read just now already contains the run so far. The run time is
                     # counted from its start, so the playtime has to be the one from back then.
                     game = replace(game, playtime_minutes=start_minutes(rec, self.settings))
-                # The same for achievements (v4.6.1). Never more than Steam has now: v4.6.0 and
+                # The same for achievements (v2.1.8). Never more than Steam has now: v2.1.7 and
                 # older could hand over a number that was counted twice.
                 start = rec.achievements_unlocked
                 if game.achievements_total is not None:
@@ -1154,7 +1154,7 @@ class Scheduler:
                 base = max(1, self._playtime_places(share))
         return max(1, min(base, cap)) if cap and cap > 0 else base
 
-    # -- shared places (v4.0.9, slot_share.py) -------------------------------
+    # -- shared places (v1.6.6, slot_share.py) -------------------------------
     def _share(self) -> Optional[dict]:
         """The options while Playtime and Achievements share their places, else None."""
         if self.slot_pool is None or self.fixed_seconds is not None or not getattr(self.settings, "slot_share", False):
@@ -1233,7 +1233,7 @@ class Scheduler:
             return
         share = self._share()
         if share is None:
-            if self._was_shared:  # v4.1.3: switched off while more games run than Playtime may have on its own
+            if self._was_shared:  # v1.7.0: switched off while more games run than Playtime may have on its own
                 self._was_shared = False
                 self._stop_surplus()
             return
@@ -1262,13 +1262,13 @@ class Scheduler:
             self.log(text)
 
     def _share_swap(self, active: list[Job], share: dict) -> Optional[tuple[int, int]]:
-        """v4.6.9: while a place is lent, the game furthest from its target waits, not one that is nearly
+        """v2.2.7: while a place is lent, the game furthest from its target waits, not one that is nearly
         done. Returns (game that stops, game that starts), one pair at a time (caller holds the lock)."""
         if (self.slot_pool.borrowed <= 0 or len(active) != len(self.jobs) or self.fixed_seconds is not None
                 or not self._least_left_first()):
             return None
         full = family.is_full(self.slot_pool.active_appids(), self.settings)
-        phase = self._phase()       # v5.4.1: a game of the second table never takes the place of one of the first
+        phase = self._phase()       # v3.0.3: a game of the second table never takes the place of one of the first
         first = min((phase(j.game) for j in active), default=0) if phase is not None else 0
         # the queue is in order, so the closest ones are at its front (behind games that were paused)
         waiting = [(g.appid, self.seconds_for(g)) for g in self.pending[:2 * slot_share.STEAM_LIMIT]
@@ -1287,7 +1287,7 @@ class Scheduler:
                 and playlists.ranks(self.settings) is None)
 
     def set_schedule_cap(self, cap: int) -> None:
-        """v3.8.1: an idle schedule may lower the number of games at the same time (0 = no cap).
+        """v1.3.8: an idle schedule may lower the number of games at the same time (0 = no cap).
 
         Games above the new limit are stopped and go back to the front of the queue."""
         cap = max(0, int(cap or 0))
@@ -1313,7 +1313,7 @@ class Scheduler:
         return len(extra)
 
     def make_room(self, pick: str) -> int:
-        """v4.4.2 (limit_watch): the pool has fewer places than games because the person plays a game
+        """v1.9.9 (limit_watch): the pool has fewer places than games because the person plays a game
         of their own. The surplus goes back to the front of the queue. Returns how many."""
         if self.slot_pool is None or self._paused.is_set() or self._stop.is_set():
             return 0
@@ -1339,7 +1339,7 @@ class Scheduler:
         return len(jobs)
 
     def restart_games(self, appids: Iterable[int]) -> int:
-        """Stop these running games and start them again, with the time they already ran (v4.3.7)."""
+        """Stop these running games and start them again, with the time they already ran (v1.9.4)."""
         wanted = set(appids)
         with self._lock:
             jobs = [j for j in self.jobs if j.game.appid in wanted and j.game.appid not in self._requeue]
@@ -1350,7 +1350,7 @@ class Scheduler:
         return len(jobs)
 
     def take_back(self, minutes: Mapping[int, int]) -> None:
-        """Steam never got these minutes (v4.8.9): the games count from where Steam sees them and run on."""
+        """Steam never got these minutes (v2.5.1): the games count from where Steam sees them and run on."""
         def less(game: Game) -> Game:
             gone = minutes.get(game.appid, 0)
             return replace(game, playtime_minutes=max(0, game.playtime_minutes - gone)) if gone > 0 else game
@@ -1369,7 +1369,7 @@ class Scheduler:
         self._notify()
 
     def correct(self, minutes: Mapping[int, int]) -> None:
-        """These games have so many minutes, says Steam (v5.2.4): count from there and run on until the target."""
+        """These games have so many minutes, says Steam (v2.8.6): count from there and run on until the target."""
         plans.recall(minutes)
         with self._lock:
             self.pending = [replace(g, playtime_minutes=minutes[g.appid]) if g.appid in minutes else g for g in self.pending]
@@ -1479,7 +1479,7 @@ class Scheduler:
                                                           random_seed=self.playtime_seed, ranks=ranks))
         self._sort_tables()
 
-    # -- one table or block after the other (v5.4.1, v5.5.4; the caller holds the lock) ------------------------
+    # -- one table or block after the other (v3.0.3, v3.1.7; the caller holds the lock) ------------------------
     def _phase(self) -> Optional[Callable[[Game], int]]:
         """Game -> the number of its table or block, None = the run knows only one."""
         found = playlists.phases(self.settings) if self.mode == MODE_IDLE and self.fixed_seconds is None else None
@@ -1558,7 +1558,7 @@ class Scheduler:
         target. Running games that a playlist chosen meanwhile does not contain just leave
         the run, unless they were started by hand. Returns ``(restarted, waiting)``.
 
-        ``fresh`` (v5.5.3, the Save button): every running game stops, with its time credited, and once
+        ``fresh`` (v3.1.6, the Save button): every running game stops, with its time credited, and once
         all of them have ended the run begins again from the top of the new list.
         """
         if self.mode != MODE_IDLE or self.fixed_seconds is not None or playlists.waits_for_prices(self.settings):
@@ -1616,10 +1616,10 @@ class Scheduler:
         return len(restart), len(self.pending)
 
     def drop_held(self) -> int:
-        """Let go of games the family rules hold back by now (v4.1.2), waiting or running.
+        """Let go of games the family rules hold back by now (v1.6.9), waiting or running.
 
         They leave the run and may come back once the rules allow them. Games started by hand stay.
-        Games without a licence go as well (v4.1.8); the result counts the borrowed ones only.
+        Games without a licence go as well (v1.7.5); the result counts the borrowed ones only.
         """
         if self.fixed_seconds is not None:
             return 0
@@ -1880,7 +1880,7 @@ class Scheduler:
                     elif self.mode == MODE_ACHIEVEMENTS:
                         complete = job.achievements_remaining in (None, 0)
                         if complete and dlc_sets.finish(job.game.appid):
-                            # v4.8.3: not done, it waits for a DLC. dlc_sets.py says when it may come back.
+                            # v2.4.5: not done, it waits for a DLC. dlc_sets.py says when it may come back.
                             complete = False
                             self._seen_appids.discard(job.game.appid)
                             self.log(dlc_sets.log_line(Translator(self.settings.language), job.game.appid, job.game.name))
@@ -1901,7 +1901,7 @@ class Scheduler:
                                      "it is kept in memory and saved again with the next finished game.")
                 elif job.final_status == licence.NO_LICENCE and self.fixed_seconds is None \
                         and licence.note_refused(job.game):
-                    # v4.1.8: Steam answers but refuses this game. No error of the run, and no reason to
+                    # v1.7.5: Steam answers but refuses this game. No error of the run, and no reason to
                     # try it again at once; it may come back later (licence.py says when).
                     self.finished += 1
                     self._seen_appids.discard(job.game.appid)
@@ -1924,7 +1924,7 @@ class Scheduler:
         if changed:
             self._notify()
 
-    # -- what a finished game does next (v5.5.4; the caller holds the lock) ----------------------------------
+    # -- what a finished game does next (v3.1.7; the caller holds the lock) ----------------------------------
     def _same_aim(self, before: Game, now: Game) -> bool:
         """Is this game still in the block (or on the way to the target) its run was for?"""
         plan = playlists.plan(self.settings)
@@ -1989,7 +1989,7 @@ class Scheduler:
             if self._anew:
                 self._anew &= {j.game.appid for j in self.jobs}
                 if self._anew:
-                    return      # stop first, then begin again (v5.5.3)
+                    return      # stop first, then begin again (v3.1.6)
                 self._sort_playtime_pending()
                 self.pending.sort(key=lambda g: g.appid not in self._by_hand)
             started = False

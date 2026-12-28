@@ -1,4 +1,4 @@
-"""Texts of "Folders" (v4.2.6: move every folder in one place) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "Folders" (v1.8.3: move every folder in one place) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """
@@ -372,7 +372,7 @@ _ROWS = {
         "The move was cancelled.", "Der Umzug wurde abgebrochen.", "Le déplacement a été annulé.", "La mudanza se canceló.", "Lo spostamento è stato annullato.",
         "A mudança foi cancelada.", "De verhuizing is afgebroken.", "Przenoszenie przerwano.", "Перенос отменён.", "Перенесення скасовано.", "Taşıma iptal edildi.",
         "移動を中止しました。", "移动已取消。", "移動已取消。", "이동을 취소했습니다.", "أُلغي النقل.", "स्थानांतरण रद्द किया गया।"),
-    # v4.5.8: connect a folder the program used before
+    # v2.1.5: connect a folder the program used before
     "fold_connect": (
         "Connect an existing folder…",
         "Vorhandenen Ordner verbinden…",

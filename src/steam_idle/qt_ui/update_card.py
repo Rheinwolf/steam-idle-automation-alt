@@ -1,4 +1,4 @@
-"""A small card while the window is away for an update (v4.7.3).
+"""A small card while the window is away for an update (v2.3.5).
 
 The program ends and starts again, for a few seconds there was simply nothing: it looked like a crash.
 Now the old program puts a card in the place of its window, the new one lays its own exactly on top as the
@@ -22,7 +22,7 @@ from ..debug_log import dlog_info
 
 MARK = "SIA_UPDATE_CARD"
 SIGN = "update_card.up"
-FIRST = "4.7.3"             # older versions do not lay a card of their own
+FIRST = "2.3.5"             # older versions do not lay a card of their own
 WAIT = 45.0                 # seconds at most for the card of the new one; a virus scanner may look at it first
 SIZE = (480, 176)
 STEPS = 3

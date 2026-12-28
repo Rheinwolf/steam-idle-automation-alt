@@ -297,7 +297,7 @@ def claude_desktop_connected(files: Optional[list[Path]] = None) -> bool:
     return False
 
 
-# -- the Claude plugin / Claude Desktop extension (v3.9.9) ----------------------------------------
+# -- the Claude plugin / Claude Desktop extension (v1.5.6) ----------------------------------------
 # Both are the same small Node script (integrations/claude-plugin/server/index.js). It runs inside
 # Claude, never starts this program and finds port and key in ``ai-connection.json``.
 EXTENSION_NAME = "steam-idle.mcpb"

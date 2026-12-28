@@ -9,7 +9,7 @@
 
 Du kannst das Fenster jederzeit schließen. Laufende Spiele werden sauber beendet, und der nächste Start macht dort weiter, wo du aufgehört hast.
 
-## Einrichtungsassistent: Schritt für Schritt durch die wichtigsten Einstellungen (5.2.9)
+## Einrichtungsassistent: Schritt für Schritt durch die wichtigsten Einstellungen (2.9.1)
 
 - **Beim ersten Start** stellt er in neun kurzen Schritten eine Frage nach der anderen: Sprache, Steam-Konto, Spielzeit, Aussehen, Handy, KI, Bilder und was beim Schließen des Fensters passiert. Gute Vorschläge sind schon ausgewählt oder mit „empfohlen“ markiert.
 - **Nichts ist Pflicht:** „Überspringen“ schließt ihn jederzeit, und alles lässt sich später in den Einstellungen ändern. Wer das Programm schon benutzt, wird nicht gestört. In den Einstellungen unter „Allgemein“ findest du ihn jederzeit wieder.
@@ -45,7 +45,7 @@ Du kannst das Fenster jederzeit schließen. Laufende Spiele werden sauber beende
 
 Details zu jedem Feld: [Einstellungen](de-Settings-Reference).
 
-## Das neue Fenster läuft flüssig (4.5.0)
+## Das neue Fenster läuft flüssig (2.0.7)
 
 - **Designs und Seiten:** Ein neues Design friert das Fenster nicht mehr ein. Was du siehst, ändert sich sofort, der Rest folgt. Seiten und Menüs öffnen ohne langsame Animation, und große Gruppen von Einstellungen bauen sich nach und nach auf.
 - **Umlauf-Licht:** Ein langsamer Komet gleitet jetzt gleichmäßig, statt zu ruckeln.

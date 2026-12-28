@@ -1,4 +1,4 @@
-"""The news of this program on Discord, Telegram, Home Assistant or an address of the user's own (v4.9.8).
+"""The news of this program on Discord, Telegram, Home Assistant or an address of the user's own (v2.6.0).
 
 * Everybody enters an account of their own; there is no shared service in between and all four are off at first.
 * Every target picks its own kinds of news and works on a thread of its own: when one hangs, the others go on.

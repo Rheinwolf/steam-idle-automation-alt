@@ -1,4 +1,4 @@
-"""v4.4.7: the new window also loads sign-in, catalog and profile check after the overview."""
+"""v2.0.4: the new window also loads sign-in, catalog and profile check after the overview."""
 import importlib.util
 import unittest
 from unittest import mock

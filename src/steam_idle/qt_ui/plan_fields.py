@@ -1,4 +1,4 @@
-"""The blocks of the Playtime plan (v5.5.4) as plain data, for the Playtime page of the window and for the phones.
+"""The blocks of the Playtime plan (v3.1.7) as plain data, for the Playtime page of the window and for the phones.
 
 :mod:`steam_idle.plans` says what a block means. Here every block becomes a few :class:`settings_fields.Field` with keys like
 ``plan.plan1.b2.goal``. Nothing but what the chosen goal needs is in the list, so the page stays short: another goal gives other

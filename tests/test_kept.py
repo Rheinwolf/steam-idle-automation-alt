@@ -1,4 +1,4 @@
-"""v4.5.7: library, wishlist, inventory and mod versions are kept in steam_cache.db for the next start."""
+"""v2.1.4: library, wishlist, inventory and mod versions are kept in steam_cache.db for the next start."""
 from __future__ import annotations
 
 import json
@@ -212,7 +212,7 @@ class OverviewTest(Folder):
 
 
 class SharedTest(Folder):
-    """What the documents look like on disk; an installed Flutter program (until v4.7.0) reads them too."""
+    """What the documents look like on disk; an installed Flutter program (until v2.2.8) reads them too."""
 
     def test_same_documents(self):
         want = json.loads(SHARED.read_text("utf-8"))

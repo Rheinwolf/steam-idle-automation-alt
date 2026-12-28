@@ -9,7 +9,7 @@
 | `tests/` | Python tests (`unittest`), fake Steam libraries in C |
 | `packaging/` | PyInstaller/Inno Setup scripts, build helpers |
 | `docs/` | `REMOTE_API.md`, translations in `docs/i18n/<lang>/`, **this wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Run and test
 
@@ -37,15 +37,15 @@ Every push to `main` builds one release `v<VERSION>`: Windows Setup/Portable, ma
 
 A release is built only after the job `verify` (`python -m unittest`) has passed.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 The program uses the SQLite pinned in `third_party/sqlite` (`VERSION.json` holds the version and the SHA3-256 of every file from sqlite.org). The Windows build of the Python app takes the official `sqlite3.dll` of that version. The CI job *SQLite is the newest release* turns red when sqlite.org has a newer one: run `python packaging/sqlite_latest.py --update` and commit `third_party/sqlite`.
 
-## Free Packages cache per kind (3.7.7)
+## Free Packages cache per kind (1.3.4)
 
 The Store search runs once per content kind (`stream_all_kinds` / `FreeScanOptions.onlyKind`), shown kinds first; the filter is applied when showing (`cached_kinds_view` / `filterAndSort`). `cache_store` runs a passive `wal_checkpoint` after each save and `TRUNCATE` on close; `info()` counts the `items` part as entries and every row as size.
 
-## Preview Setup per pull request (3.7.8)
+## Preview Setup per pull request (1.3.5)
 
 `.github/workflows/preview-setup.yml` builds the x64 Setup, then the combined `…-Windows-Setup.exe` with `installer_combo.iss` (the ARM64 programs are left out, the script only adds them when present), runs the Setup window self-test and uploads it as the artifact `preview-windows-setup` (kept 7 days). A newer push to the same pull request cancels the older build.
 

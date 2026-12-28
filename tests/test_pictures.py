@@ -1,4 +1,4 @@
-"""Game pictures: Steam's fixed address, its store details, then SteamGridDB (v4.1.1). No network."""
+"""Game pictures: Steam's fixed address, its store details, then SteamGridDB (v1.6.8). No network."""
 import io
 import json
 import sqlite3

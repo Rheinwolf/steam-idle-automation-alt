@@ -1,4 +1,4 @@
-"""The catch-up calculator (v5.4.5): when do I pass somebody in the playtime ranking of one game?
+"""The catch-up calculator (v3.0.8): when do I pass somebody in the playtime ranking of one game?
 
 Three cases stand next to each other, because nobody knows what the other player will do:
 

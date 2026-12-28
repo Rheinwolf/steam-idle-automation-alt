@@ -1,4 +1,4 @@
-""""Stop everything" (v4.4.0) for the engine behind a window; the rules live in :mod:`stop_all`.
+""""Stop everything" (v1.9.7) for the engine behind a window; the rules live in :mod:`stop_all`.
 
 Mixin for :class:`steam_idle.qt_ui.live.QtEngine`. Everything runs on the engine's thread except
 :meth:`stop_counts`, :meth:`begin_quit` and :meth:`kill_left`, which the window calls directly.

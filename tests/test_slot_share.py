@@ -1,4 +1,4 @@
-"""v4.0.9: Playtime fills every place and lends some to Achievements (slot_share.py + scheduler)."""
+"""v1.6.6: Playtime fills every place and lends some to Achievements (slot_share.py + scheduler)."""
 
 from __future__ import annotations
 
@@ -245,7 +245,7 @@ class TogetherTests(PlacesCase):
         self.assertEqual((len(pt.jobs), pt.parallel_limit), (3, 3))
 
     def test_cards_get_a_place_while_playtime_fills_all_of_them(self) -> None:
-        """v4.1.3: with 32 of 32 places in use trading cards never got a turn."""
+        """v1.7.0: with 32 of 32 places in use trading cards never got a turn."""
         self.pool, self.s.slot_share_total = SteamSlotPool(4), 4
         pt = self.runner(MODE_IDLE, [idle_game(i, 10) for i in range(1, 9)])
         self.assertTrue(pt.settings.slot_share)
@@ -268,7 +268,7 @@ class TogetherTests(PlacesCase):
         self.assertEqual(len(pt.jobs), 4)
 
     def test_switching_it_off_stops_the_surplus(self) -> None:
-        """v4.1.3: otherwise Achievements waited until the extra playtime games were done."""
+        """v1.7.0: otherwise Achievements waited until the extra playtime games were done."""
         pt = self.runner(MODE_IDLE, [idle_game(i, 90 - i) for i in range(1, 7)])
         self.step(pt)
         self.assertEqual(len(pt.jobs), 4)
@@ -299,7 +299,7 @@ class TogetherTests(PlacesCase):
         return pt, ach
 
     def test_nearly_done_game_takes_the_place_of_the_furthest(self) -> None:
-        """v4.6.9: Alien: Isolation waited 6 minutes before its target while a game with 12 hours left ran."""
+        """v2.2.7: Alien: Isolation waited 6 minutes before its target while a game with 12 hours left ran."""
         for resume in ("first", "queue"):
             with self.subTest(resume=resume):
                 self.setUp()

@@ -1,4 +1,4 @@
-"""Internet watch behind a window or the server (v4.8.9): notices an outage, and compares with Steam afterwards.
+"""Internet watch behind a window or the server (v2.5.1): notices an outage, and compares with Steam afterwards.
 
 The rules are in :mod:`net_watch`. Only the engine's thread changes anything here; looking for the line and
 asking Steam happens on threads of their own.
@@ -362,7 +362,7 @@ class NetDesk:
         if self.report.state != nw.DONE:
             self.meter.load(data.get("meter"))
         if self.history is not None and self.report.state != nw.OFFLINE and not self.report.parts and self.report.end:
-            r = self.report                 # from before v5.2.3: the history starts with it
+            r = self.report                 # from before v2.8.5: the history starts with it
             if self.history.add(r.start, r.end, seconds=r.seconds, games=len(r.games)):
                 r.parts = [int(r.start)]
                 if r.state == nw.DONE:

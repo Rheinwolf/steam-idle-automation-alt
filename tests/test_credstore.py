@@ -1,4 +1,4 @@
-"""Steam login cookies: v3.0.7 Windows Credential Manager, v3.7.9 sealed as sia1: in config.json."""
+"""Steam login cookies: v0.6.4 Windows Credential Manager, v1.3.6 sealed as sia1: in config.json."""
 import json
 import sys
 import tempfile
@@ -43,7 +43,7 @@ class CredStoreTests(unittest.TestCase):
         return json.loads(self.path.read_text(encoding="utf-8"))
 
     def test_save_seals_cookies_in_file(self):
-        # v3.7.9: the cookies are sia1: values in config.json, the Credential Manager is not used.
+        # v1.3.6: the cookies are sia1: values in config.json, the Credential Manager is not used.
         s = cfg.Settings(free_save_cookies=True, free_sessionid="sid1", free_steam_login_secure="sec1")
         cfg.save_settings(s, self.path)
         raw = self._raw()

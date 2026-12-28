@@ -1,4 +1,4 @@
-"""What idling costs in electricity, on the statistics page (v5.4.6). Rules: :mod:`steam_idle.power_cost`."""
+"""What idling costs in electricity, on the statistics page (v3.0.9). Rules: :mod:`steam_idle.power_cost`."""
 from __future__ import annotations
 
 import contextlib

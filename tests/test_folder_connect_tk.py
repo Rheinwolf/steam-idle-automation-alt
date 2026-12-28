@@ -1,4 +1,4 @@
-"""v4.5.8: "Connect an existing folder" in the classic window, and its words in every language."""
+"""v2.1.5: "Connect an existing folder" in the classic window, and its words in every language."""
 import re
 import sys
 import time

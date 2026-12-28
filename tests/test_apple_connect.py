@@ -1,4 +1,4 @@
-"""v4.4.9: the way to TestFlight and AltStore PAL, against a pretend Apple (nothing leaves the computer)."""
+"""v2.0.6: the way to TestFlight and AltStore PAL, against a pretend Apple (nothing leaves the computer)."""
 
 import base64
 import io
@@ -84,8 +84,8 @@ def connect(apple):
 
 class SubmitTest(unittest.TestCase):
     def test_new_version_goes_to_notarization_never_to_the_app_store(self) -> None:
-        apple = FakeApple(builds=["PROCESSING", "VALID"], versions=[("4.4.8", "READY_FOR_DISTRIBUTION")])
-        connect(apple).submit("4.4.9", "news")
+        apple = FakeApple(builds=["PROCESSING", "VALID"], versions=[("2.0.5", "READY_FOR_DISTRIBUTION")])
+        connect(apple).submit("2.0.6", "news")
         created = next(d for m, p, d in apple.changes if p == "/v1/appStoreVersions")
         self.assertEqual(created["attributes"]["reviewType"], "NOTARIZATION")
         self.assertEqual(created["relationships"]["app"]["data"]["id"], "42")
@@ -96,23 +96,23 @@ class SubmitTest(unittest.TestCase):
         self.assertIn("Not an official product", texts["L2"])
 
     def test_a_refused_version_is_used_again(self) -> None:
-        apple = FakeApple(versions=[("4.4.8", "REJECTED")])
-        self.assertEqual(connect(apple).submit("4.4.9", "news"), "V0")
+        apple = FakeApple(versions=[("2.0.5", "REJECTED")])
+        self.assertEqual(connect(apple).submit("2.0.6", "news"), "V0")
         change = next(d for m, p, d in apple.changes if p == "/v1/appStoreVersions/V0")
-        self.assertEqual(change["attributes"], {"versionString": "4.4.9", "reviewType": "NOTARIZATION", "releaseType": "AFTER_APPROVAL"})
+        self.assertEqual(change["attributes"], {"versionString": "2.0.6", "reviewType": "NOTARIZATION", "releaseType": "AFTER_APPROVAL"})
 
     def test_first_version_has_no_news(self) -> None:
         apple = FakeApple(first=True)
-        connect(apple).submit("4.4.9", "news")
+        connect(apple).submit("2.0.6", "news")
         self.assertEqual(len(apple.sent()), 1)
 
     def test_nothing_is_submitted_when_something_is_missing(self) -> None:
         for case, words in ((FakeApple(contact=""), "contact details"), (FakeApple(builds=[]), "No upload"),
                             (FakeApple(builds=["INVALID"]), "refused"), (FakeApple(builds=["PROCESSING"]), "still checking"),
                             (FakeApple(submissions=["IN_REVIEW"]), "still looking"),
-                            (FakeApple(versions=[("4.4.9", "WAITING_FOR_REVIEW")]), "already with Apple")):
+                            (FakeApple(versions=[("2.0.6", "WAITING_FOR_REVIEW")]), "already with Apple")):
             with self.subTest(words), self.assertRaisesRegex(ac.AppleError, words):
-                connect(case).submit("4.4.9", "news")
+                connect(case).submit("2.0.6", "news")
             self.assertEqual(case.sent(), [])
 
     def test_reviewers_are_told_the_truth(self) -> None:
@@ -149,15 +149,15 @@ class PackageTest(unittest.TestCase):
             z.writestr("pkg/manifest.json", manifest)
             z.writestr("pkg/variant/a", b"x" * 10)
             z.writestr("pkg/variant/b", b"x" * 30)
-        apple = FakeApple(versions=[("4.4.9", "READY_FOR_DISTRIBUTION")], waits=2, package=out.getvalue())
+        apple = FakeApple(versions=[("2.0.6", "READY_FOR_DISTRIBUTION")], waits=2, package=out.getvalue())
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp) / "site"
-            ac.site(connect(apple), "4.4.9", site, "Dev")
+            ac.site(connect(apple), "2.0.6", site, "Dev")
             data = json.loads((site / "altstore.json").read_text(encoding="utf-8"))
             app = data["apps"][0]
-            self.assertEqual((site / "adp/4.4.9/pkg/manifest.json").read_bytes(), manifest)
-            self.assertEqual(app["versions"][0]["downloadURL"], ac.SITE + "/adp/4.4.9/pkg/manifest.json")
-            self.assertEqual((app["versions"][0]["size"], app["versions"][0]["buildVersion"]), (30, "40409"))
+            self.assertEqual((site / "adp/2.0.6/pkg/manifest.json").read_bytes(), manifest)
+            self.assertEqual(app["versions"][0]["downloadURL"], ac.SITE + "/adp/2.0.6/pkg/manifest.json")
+            self.assertEqual((app["versions"][0]["size"], app["versions"][0]["buildVersion"]), (30, "20006"))
             self.assertEqual((app["marketplaceID"], app["bundleIdentifier"]), ("42", ac.BUNDLE))
             self.assertIn("NSCameraUsageDescription", app["appPermissions"]["privacy"])
             self.assertTrue((site / "icon.png").is_file())
@@ -181,7 +181,7 @@ class PackageTest(unittest.TestCase):
 
     def test_download_without_encryption_is_refused(self) -> None:
         with self.assertRaisesRegex(ac.AppleError, "encryption"):
-            connect(FakeApple(versions=[("4.4.9", "READY_FOR_DISTRIBUTION")], url="http://cdn.example/a")).package("4.4.9")
+            connect(FakeApple(versions=[("2.0.6", "READY_FOR_DISTRIBUTION")], url="http://cdn.example/a")).package("2.0.6")
 
     def test_news_come_from_the_change_log(self) -> None:
         log = "# x\n\n## [1.2.3] – 2026\n\n### Added – Y\n- **Bold:** text [link](a.md)\n\n## [1.2.2] – 2026\n- old\n"
@@ -242,15 +242,15 @@ class SetupTest(unittest.TestCase):
     def test_build_script_is_valid_and_wants_its_keys(self) -> None:
         script = ROOT / "packaging/build_ios_signed.sh"
         self.assertEqual(subprocess.run(["bash", "-n", str(script)]).returncode, 0)
-        done = subprocess.run(["bash", str(script), "4.4.9"], env={"PATH": "/usr/bin:/bin"}, capture_output=True, text=True)
+        done = subprocess.run(["bash", str(script), "2.0.6"], env={"PATH": "/usr/bin:/bin"}, capture_output=True, text=True)
         self.assertNotEqual(done.returncode, 0)
         self.assertIn("APPLE_TEAM_ID", done.stderr)
 
 
 class VersionTest(unittest.TestCase):
     def test_only_real_versions(self):
-        self.assertEqual(ac.clean_version("4.4.9"), "4.4.9")
-        for bad in ("", "4.4", "v4.4.9", "4.4.9/..", "../4.4", "4.4.9999", "4.4.²"):
+        self.assertEqual(ac.clean_version("2.0.6"), "2.0.6")
+        for bad in ("", "4.4", "v2.0.6", "2.0.6/..", "../4.4", "4.4.9999", "4.4.²"):
             self.assertEqual(ac.clean_version(bad), "", bad)
             self.assertEqual(ac.main(["submit", bad]), 2)
 

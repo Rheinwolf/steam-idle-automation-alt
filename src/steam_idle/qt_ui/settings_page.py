@@ -2,7 +2,7 @@
 
 The options themselves are listed in :mod:`settings_fields`; blocks that need their own code
 (QR code, schedule rules, cache table …) live in :mod:`settings_parts`. Every change is saved
-at once, except for what builds the list of a run anew (:data:`settings_fields.SAVE_KEYS`, v5.5.3): those wait in
+at once, except for what builds the list of a run anew (:data:`settings_fields.SAVE_KEYS`, v3.1.6): those wait in
 ``SettingsPage.drafts`` for the Save button, because with thousands of games every single click used to rebuild the list.
 """
 from __future__ import annotations
@@ -289,7 +289,7 @@ class GroupPage(ScrollArea):
     def _build(self, body: QWidget, lay: QVBoxLayout, blocks):
         page, t = self.page, self.page.t
         target, last = lay, ""
-        # v4.6.2: the rare options stand last; what came after them used to be folded away with them
+        # v2.1.9: the rare options stand last; what came after them used to be folded away with them
         for heading, hint, items, advanced, jump in sorted(blocks, key=lambda block: bool(block[3])):
             if advanced and self.fold is None:
                 self.more = TransparentPushButton(FIF.CHEVRON_RIGHT, plain(t("pace_advanced")), body)
@@ -372,13 +372,13 @@ class GroupPage(ScrollArea):
 
 
 class Drafts:
-    """What the settings and the Playtime page (v5.5.4) share: changes that wait for "Save", and the bar that says so."""
+    """What the settings and the Playtime page (v3.1.7) share: changes that wait for "Save", and the bar that says so."""
     win: Any
     t: Any
     drafts: dict[str, Any]
 
     def _make_bar(self) -> QWidget:
-        """v5.5.3: what is not saved yet, with "Save" and "Discard". Only there while something waits."""
+        """v3.1.6: what is not saved yet, with "Save" and "Discard". Only there while something waits."""
         t = self.t
         self.bar = SimpleCardWidget(self)
         lay = QHBoxLayout(self.bar)
@@ -444,7 +444,7 @@ class SettingsPage(Drafts, QWidget):
         super().__init__(win)
         self.setObjectName("settings")
         self.win, self.t = win, win.t
-        self.drafts: dict[str, Any] = {}        # v5.5.3: changed here, but not saved yet
+        self.drafts: dict[str, Any] = {}        # v3.1.6: changed here, but not saved yet
         t = self.t
         # One block in the middle, as in the Windows settings: a name and its switch stay close together.
         whole = QHBoxLayout(self)
@@ -556,7 +556,7 @@ class SettingsPage(Drafts, QWidget):
 
     def open(self, key: str, section: str = "") -> None:
         """Show one group, from the heading ``section`` on; it is built the first time it is needed."""
-        if key in pf.PAGES:             # v5.5.4: these stand on the Playtime page
+        if key in pf.PAGES:             # v3.1.7: these stand on the Playtime page
             self.win.open_plan(section)
             return
         self.current = key

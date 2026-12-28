@@ -1,4 +1,4 @@
-"""Rank hunter (v4.3.8): total playtime, the real pace, and when the next goal is reached.
+"""Rank hunter (v1.9.5): total playtime, the real pace, and when the next goal is reached.
 
 * **Total** – the playtime of every game added up, from the library that is loaded anyway.
   Nobody else is asked for it. Borrowed family games are left out: Steam does not list them for
@@ -9,7 +9,7 @@
 * **Goals** – round numbers and named ones ("Friend = 40k") from one line of text, or a goal every
   so many hours. Named ones count either way.
 * **Countdown** – what is missing divided by the pace, so it stands still while nothing runs.
-* **Views** (v4.8.7) – everything above for the whole library or only for the games that cost money.
+* **Views** (v2.4.9) – everything above for the whole library or only for the games that cost money.
 * **Title** – an own rank by total hours, which needs nobody's ladder.
 * **Limit** – with a target playtime every game stops one day. The sum of what is left says how
   far the present library can get, and which target would be needed for more.
@@ -305,7 +305,7 @@ class Ladder:
     before: Mapping[str, float] = field(default_factory=dict)
     since_at: float = 0.0                   # takes the place of ``before`` as soon as it is old enough itself
     since: Mapping[str, float] = field(default_factory=dict)
-    others: Mapping[str, "Ladder"] = field(default_factory=dict)    # the same moment with the best 100 of the other areas (v5.3.8)
+    others: Mapping[str, "Ladder"] = field(default_factory=dict)    # the same moment with the best 100 of the other areas (v3.0.0)
 
     def of(self, area: str) -> "Ladder":
         """This look with the best 100 of another area; nobody is named there as long as that was not asked."""
@@ -553,7 +553,7 @@ class Keeper:
         with self._lock:
             data, account = self._account(steam_id)
             looks = self._looks(account)
-            old = _dict(account.get("ladder"))      # from before v5.3.0: the first look to compare with
+            old = _dict(account.get("ladder"))      # from before v2.9.2: the first look to compare with
             if not looks and old:
                 with contextlib.suppress(KeyError, TypeError, ValueError):
                     looks = [rank_places.Look(float(old["at"]), float(old["hours"]), int(old["world"]), int(old["region"]), int(old["country"]))]
@@ -620,7 +620,7 @@ class Keeper:
         return max(0.0, self._ask_at - time.time())
 
     def fresh_at(self, steam_id: str) -> float:
-        """When Steam Ladder can read the profile again (v5.3.8). 0 = nobody knows about an earlier reading, so now."""
+        """When Steam Ladder can read the profile again (v3.0.0). 0 = nobody knows about an earlier reading, so now."""
         with self._lock:
             read = self._account(steam_id)[1].get("ladder_read")
         return read + REREAD_SECONDS if isinstance(read, (int, float)) and 0 < read <= time.time() else 0.0
@@ -747,7 +747,7 @@ def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
     for g in chosen.todo:
         if only is not None and not mine(g):
             continue
-        if plan is not None:        # v5.5.4: all blocks the game still goes through
+        if plan is not None:        # v3.1.7: all blocks the game still goes through
             seconds = plan.seconds(g.appid, g.playtime_hours, 0.1)
             hours = 0.0 if seconds <= 0 else (seconds + sum(n for _b, n in plan.further(g.appid, g.playtime_hours, 0.1))) / 3600
         else:

@@ -1,4 +1,4 @@
-"""The examples the phone shows must be sentences the PC understands, in every language (v5.4.8)."""
+"""The examples the phone shows must be sentences the PC understands, in every language (v3.1.1)."""
 import sys
 import unittest
 from pathlib import Path

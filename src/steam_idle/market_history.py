@@ -1,4 +1,4 @@
-"""The price history of everything on the Steam market (v4.8.2): every day since a thing exists, for all 460,000.
+"""The price history of everything on the Steam market (v2.4.4): every day since a thing exists, for all 460,000.
 
 Steam only tells one thing at a time, so a full run takes weeks. That is why it works like this:
 
@@ -52,7 +52,7 @@ CHOICES = {"mh_scope": mc.SCOPES + ("own",), "mh_order": ORDERS, "mh_days": EVER
 
 OFF, IDLE, RUNNING, PAUSED, RESTING, WAITING = mc.OFF, mc.IDLE, mc.RUNNING, mc.PAUSED, mc.RESTING, mc.WAITING
 LISTING, BUSY_INVENTORY, BUSY_MARKET, NO_LIST, FULL, NO_ROOM = "listing", "inventory", "market", "no_list", "full", "no_room"
-BUSY_WATCH = "watch"            # v4.9.9: the price alarm looks at its list
+BUSY_WATCH = "watch"            # v2.6.1: the price alarm looks at its list
 
 
 def options_from(settings: Any) -> dict[str, Any]:

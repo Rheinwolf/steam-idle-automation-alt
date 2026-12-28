@@ -1,4 +1,4 @@
-"""Hand running idle workers over to the next program version (v3.6.8).
+"""Hand running idle workers over to the next program version (v1.2.5).
 
 When the built-in updater swaps the program files, the window closes and the
 new version starts a few seconds later. The idle workers (one process per
@@ -255,7 +255,7 @@ def claim_worker(stop_file: str | os.PathLike, new_parent: int) -> bool:
 
 
 def hold_places(pool, jobs: Iterable["HandoffJob"]) -> None:
-    """v4.6.0: games of the previous version keep their places until their run takes them over. Without
+    """v2.1.7: games of the previous version keep their places until their run takes them over. Without
     this, the run that is ready first gave the place of a waiting game away and 33 games ran."""
     for job in jobs:
         pool.hold(job.appid, job.mode, lambda pid=job.pid, created=job.created: same_process(pid, created))
@@ -319,7 +319,7 @@ FREE_WAIT_MAX = 24 * 3600.0
 
 
 def free_note(rest: Optional[dict], claimed: int = 0, imported: Iterable[int] = ()) -> dict:
-    """v4.2.3: what the next program needs to carry on with Free Packages (``Handoff.extra["free"]``).
+    """v1.8.0: what the next program needs to carry on with Free Packages (``Handoff.extra["free"]``).
 
     ``rest``: the wait that is running now, ``{"until": <unix time>, "reason": str, "window": bool}``
     (``window``: the program's own counting ends it, no trial claims), or ``None`` while packages are added.

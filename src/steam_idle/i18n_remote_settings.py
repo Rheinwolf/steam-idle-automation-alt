@@ -1,4 +1,4 @@
-"""Texts for the settings of the program on the phone (v5.3.6), in all 17 languages.
+"""Texts for the settings of the program on the phone (v2.9.8), in all 17 languages.
 
 One row per key, in the order of ``LANGS``. ``packaging/pcset_l10n.py`` writes the ``pcset_…`` rows into the
 phone apps. The names of the options are not here: the PC sends them, see ``remote_settings``.
@@ -346,12 +346,12 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "高级", "進階", "고급", "متقدم", "उन्नत",
     ),
     "pcset_old": (
-        "The PC needs version 5.3.6 or newer for this.", "Dafür braucht der PC Version 5.3.6 oder neuer.", "Le PC a besoin de la version 5.3.6 ou plus récente.",
-        "Para esto el PC necesita la versión 5.3.6 o posterior.", "Per questo il PC ha bisogno della versione 5.3.6 o successiva.",
-        "Para isso o PC precisa da versão 5.3.6 ou mais nova.", "Hiervoor heeft de pc versie 5.3.6 of nieuwer nodig.", "Komputer potrzebuje do tego wersji 5.3.6 lub nowszej.",
-        "Для этого на ПК нужна версия 5.3.6 или новее.", "Для цього на ПК потрібна версія 5.3.6 або новіша.", "Bunun için bilgisayarda 5.3.6 veya daha yeni sürüm gerekir.",
-        "これには PC のバージョン 5.3.6 以降が必要です。", "电脑需要 5.3.6 或更高版本。", "電腦需要 5.3.6 或更新版本。", "PC에 버전 5.3.6 이상이 필요합니다.",
-        "يحتاج الكمبيوتر إلى الإصدار 5.3.6 أو أحدث.", "इसके लिए PC पर संस्करण 5.3.6 या नया चाहिए।",
+        "The PC needs version 2.9.8 or newer for this.", "Dafür braucht der PC Version 2.9.8 oder neuer.", "Le PC a besoin de la version 2.9.8 ou plus récente.",
+        "Para esto el PC necesita la versión 2.9.8 o posterior.", "Per questo il PC ha bisogno della versione 2.9.8 o successiva.",
+        "Para isso o PC precisa da versão 2.9.8 ou mais nova.", "Hiervoor heeft de pc versie 2.9.8 of nieuwer nodig.", "Komputer potrzebuje do tego wersji 2.9.8 lub nowszej.",
+        "Для этого на ПК нужна версия 2.9.8 или новее.", "Для цього на ПК потрібна версія 2.9.8 або новіша.", "Bunun için bilgisayarda 2.9.8 veya daha yeni sürüm gerekir.",
+        "これには PC のバージョン 2.9.8 以降が必要です。", "电脑需要 2.9.8 或更高版本。", "電腦需要 2.9.8 或更新版本。", "PC에 버전 2.9.8 이상이 필요합니다.",
+        "يحتاج الكمبيوتر إلى الإصدار 2.9.8 أو أحدث.", "इसके लिए PC पर संस्करण 2.9.8 या नया चाहिए।",
     ),
     "pcset_range": (
         "From {a} to {b}", "Von {a} bis {b}", "De {a} à {b}", "De {a} a {b}", "Da {a} a {b}", "De {a} a {b}", "Van {a} tot {b}", "Od {a} do {b}", "От {a} до {b}",
@@ -360,7 +360,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
     "pcset_save": (
         "Save", "Speichern", "Enregistrer", "Guardar", "Salva", "Salvar", "Opslaan", "Zapisz", "Сохранить", "Зберегти", "Kaydet", "保存", "保存", "儲存", "저장", "حفظ", "सहेजें",
     ),
-    "pcset_open": (     # v5.5.3
+    "pcset_open": (     # v3.1.6
         "Not saved yet: {a}", "Noch nicht gespeichert: {a}", "Pas encore enregistré : {a}", "Sin guardar: {a}", "Non ancora salvate: {a}", "Ainda não salvo: {a}",
         "Nog niet opgeslagen: {a}", "Jeszcze niezapisane: {a}", "Ещё не сохранено: {a}", "Ще не збережено: {a}", "Henüz kaydedilmedi: {a}", "未保存: {a}",
         "尚未保存：{a}", "尚未儲存：{a}", "아직 저장 안 됨: {a}", "لم يُحفظ بعد: {a}", "अभी सहेजा नहीं गया: {a}",

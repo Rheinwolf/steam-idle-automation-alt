@@ -306,7 +306,7 @@ class SidePanel(ScrollArea):
         self._syncs.append(show)
 
     def _to_cache(self, fold: Fold, section: str) -> PushButton:
-        """v4.8.1: everything about caches stands in the settings; this leads there."""
+        """v2.4.3: everything about caches stands in the settings; this leads there."""
         return self._button(fold, "cache_jump", lambda: self.win.open_settings("cache", section), FIF.SAVE)
 
     def _button(self, fold: Fold, text: str, fn: Callable[[], Any], icon=None) -> PushButton:

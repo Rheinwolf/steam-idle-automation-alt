@@ -1,4 +1,4 @@
-"""Write the texts about an internet outage into the phone apps (v4.8.9).
+"""Write the texts about an internet outage into the phone apps (v2.5.1).
 
     python packaging/net_l10n.py && python packaging/gen_mobile_strings.py
 

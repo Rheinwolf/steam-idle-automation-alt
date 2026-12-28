@@ -9,7 +9,7 @@
 | `tests/` | testes Python (`unittest`), bibliotecas Steam falsas em C |
 | `packaging/` | scripts PyInstaller/Inno Setup, auxiliares de build |
 | `docs/` | `REMOTE_API.md`, traduções em `docs/i18n/<lang>/`, **esta wiki em `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Rodar e testar
 
@@ -37,15 +37,15 @@ Cada push em `main` gera uma versão `v<VERSION>`: Setup/Portable do Windows, ma
 
 Uma release só é gerada depois que o job `verify` (`python -m unittest`) passou.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 O programa usa o SQLite fixado em `third_party/sqlite` (`VERSION.json` guarda a versão e o SHA3-256 de cada arquivo do sqlite.org). A compilação do app Python para Windows usa o `sqlite3.dll` oficial dessa versão. O job de CI *SQLite is the newest release* fica vermelho quando o sqlite.org tem um mais novo: rode `python packaging/sqlite_latest.py --update` e faça commit de `third_party/sqlite`.
 
-## Cache de Free Packages por tipo (3.7.7)
+## Cache de Free Packages por tipo (1.3.4)
 
 A busca na Loja roda uma vez por tipo de conteúdo (`stream_all_kinds` / `FreeScanOptions.onlyKind`), primeiro os tipos exibidos; o filtro é aplicado ao exibir (`cached_kinds_view` / `filterAndSort`). `cache_store` faz um `wal_checkpoint` passivo após cada gravação e `TRUNCATE` ao fechar; `info()` conta a parte `items` como entradas e todas as linhas como tamanho.
 
-## Instalador de prévia por pull request (3.7.8)
+## Instalador de prévia por pull request (1.3.5)
 
 `.github/workflows/preview-setup.yml` gera o instalador x64, depois o `…-Windows-Setup.exe` combinado com `installer_combo.iss` (sem os programas ARM64; o script só os inclui quando existem), roda o autoteste da janela do instalador e o envia como artefato `preview-windows-setup` (guardado 7 dias). Um push mais novo no mesmo pull request cancela a geração anterior.
 

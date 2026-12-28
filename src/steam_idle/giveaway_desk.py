@@ -1,4 +1,4 @@
-"""Asks the stores in :mod:`giveaways` on a thread of its own and brings the news (v5.0.2) – no window in here."""
+"""Asks the stores in :mod:`giveaways` on a thread of its own and brings the news (v2.6.4) – no window in here."""
 from __future__ import annotations
 
 import threading

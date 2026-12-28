@@ -1,4 +1,4 @@
-"""Which games count towards the achievement numbers on the Steam profile (v3.5.2).
+"""Which games count towards the achievement numbers on the Steam profile (v1.0.9).
 
 The app adds up every achievement of every game in the library. The Steam profile
 ("Achievement Showcase", "Achievement Collector", "Completed Games") is stricter: games
@@ -15,10 +15,10 @@ Steam has no API field for it, so the status is found in two steps:
 2. Every other game's store page is read and searched for the "learning about this game" /
    "Profile Features Limited" line. One page every two seconds, so Steam never throttles.
 
-v3.5.6: the shortcuts of v3.5.2 ("more than 100 achievements" and "Steam Trading Cards"
+v1.1.3: the shortcuts of v1.0.9 ("more than 100 achievements" and "Steam Trading Cards"
 -> counts) were wrong. Older games keep their thousands of achievements and their cards
 and can still be limited ("18+": 5,000 achievements, "Deuterium Wars": cards). Caches
-written before v3.5.6 (no ``version``) therefore forget their "counts" answers once.
+written before v1.1.3 (no ``version``) therefore forget their "counts" answers once.
 
 Results go to ``profile_features_cache.json``. Steam only ever *lifts* the limit, so a
 "counts" answer is kept for 60 days, "limited" is asked again after 7 days and "unknown"
@@ -47,7 +47,7 @@ LIMITED = "limited"    # "Steam is learning about this game": does not count
 UNKNOWN = "unknown"    # no store page (removed, region-locked …): counted, but marked
 
 TTL_SECONDS = {FULL: 60 * 24 * 3600, LIMITED: 7 * 24 * 3600, UNKNOWN: 14 * 24 * 3600}
-CACHE_VERSION = 2      # v3.5.6: "counts" answers of version 1 may come from the wrong shortcuts
+CACHE_VERSION = 2      # v1.1.3: "counts" answers of version 1 may come from the wrong shortcuts
 PAGE_DELAY_SECONDS = 2.0
 THROTTLE_PAUSE_SECONDS = 60.0
 BATCH = 100
@@ -73,7 +73,7 @@ class ProfileFeaturesCache:
         self.path = path
         self._items: dict[int, Entry] = {}
         self._dirty = False
-        self.max_age: Optional[float] = None   # v3.7.4: rule from the settings (None = the TTLs below)
+        self.max_age: Optional[float] = None   # v1.3.1: rule from the settings (None = the TTLs below)
         if path is not None:
             try:
                 raw = cache_store.load(path, {}) or {}
@@ -104,7 +104,7 @@ class ProfileFeaturesCache:
         return stamp - entry.checked_at <= ttl
 
     def expire_all(self) -> int:
-        """v3.7.4 "Refresh": every answer is asked again, but stays known until the new one arrives."""
+        """v1.3.1 "Refresh": every answer is asked again, but stays known until the new one arrives."""
         for entry in self._items.values():
             entry.checked_at = 0.0
         self._dirty = bool(self._items)
@@ -118,7 +118,7 @@ class ProfileFeaturesCache:
         return {k: v.status for k, v in self._items.items()}
 
     def detach(self) -> None:
-        """Never write this object to disk again (v3.5.6: a scan still running after "start over")."""
+        """Never write this object to disk again (v1.1.3: a scan still running after "start over")."""
         self.path = None
         self._dirty = False
 
@@ -255,7 +255,7 @@ def scan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache, *,
         cache.save()
         if on_progress:
             on_progress(prog)
-    save_every = 10 if len(pages) < 2000 else 50   # v3.6.2: whole catalog -> big file, write less often
+    save_every = 10 if len(pages) < 2000 else 50   # v1.1.9: whole catalog -> big file, write less often
     for appid in pages:
         if should_stop():
             break
@@ -285,7 +285,7 @@ def scan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache, *,
 
 
 def delete_cache(path: Path) -> int:
-    """v3.5.6 "start over": remove the cache file and every side file safe_store may leave.
+    """v1.1.3 "start over": remove the cache file and every side file safe_store may leave.
 
     Returns how many files were removed. A file that cannot be removed is emptied instead.
     """
@@ -314,7 +314,7 @@ def delete_cache(path: Path) -> int:
                 pass
     safe_store.forget(path)
     try:
-        if cache_store.delete(path):   # v3.7.4: the rows in steam_cache.db
+        if cache_store.delete(path):   # v1.3.1: the rows in steam_cache.db
             removed += 1
     except Exception:  # noqa: BLE001 - deleting a cache never breaks the app
         pass

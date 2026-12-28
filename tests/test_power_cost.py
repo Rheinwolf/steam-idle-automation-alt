@@ -1,4 +1,4 @@
-"""What idling costs in electricity (v5.4.6): the sums, the settings, the files, the card and the phone's block."""
+"""What idling costs in electricity (v3.0.9): the sums, the settings, the files, the card and the phone's block."""
 import datetime as dt
 import importlib.util
 import json

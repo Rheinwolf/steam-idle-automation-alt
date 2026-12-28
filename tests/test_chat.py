@@ -1,4 +1,4 @@
-"""Messenger (v4.9.6): letters, the client of a device, the post office."""
+"""Messenger (v2.5.8): letters, the client of a device, the post office."""
 from __future__ import annotations
 
 import json

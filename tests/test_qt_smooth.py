@@ -1,4 +1,4 @@
-"""Scrolling, tab changes and prepared rows of the Qt window (v4.1.5). No network."""
+"""Scrolling, tab changes and prepared rows of the Qt window (v1.7.2). No network."""
 import importlib.util
 import io
 import os
@@ -327,7 +327,7 @@ class WindowTest(QtCase):
         self.assertEqual(shown, ["achievements", "playtime"])
 
     def test_the_old_list_goes_when_the_new_one_is_late(self):
-        """v4.2.2: the playtime list stayed while the engine was busy, as if the click had done nothing."""
+        """v1.7.9: the playtime list stayed while the engine was busy, as if the click had done nothing."""
         from steam_idle.progress import LibraryView
         from steam_idle.qt_ui.live import EtaText, RunState, Snapshot
         page, asked = self.page, []

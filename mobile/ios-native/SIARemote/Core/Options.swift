@@ -1,6 +1,6 @@
 import Foundation
 
-/// The settings of the program on the PC (v5.3.6). The PC describes every option in the language of this phone, with its limits and its
+/// The settings of the program on the PC (v2.9.8). The PC describes every option in the language of this phone, with its limits and its
 /// recommendation; this app only draws them. So an option that is new on the PC appears here without an update.
 enum OptionValue: Hashable {
     case nothing, flag(Bool), number(Double), text(String), many([OptionValue])
@@ -46,9 +46,9 @@ struct PcOption: Identifiable {
     /// Of something secret, only this ever arrives: is there one?
     let stored: Bool
     let warn: Bool
-    /// v5.5.3: builds the running list anew, so it waits here until "Save" is pressed.
+    /// v3.1.6: builds the running list anew, so it waits here until "Save" is pressed.
     let save: Bool
-    /// v5.5.4: a button that moves, adds or removes a block of Playtime ("up", "down", "add", "drop", "gone"): it only puts `value` into the drafts.
+    /// v3.1.7: a button that moves, adds or removes a block of Playtime ("up", "down", "add", "drop", "gone"): it only puts `value` into the drafts.
     let step: String
 
     init(_ j: JSON) {
@@ -62,7 +62,7 @@ struct PcOption: Identifiable {
     var id: String { key.isEmpty ? name : step.isEmpty ? key : "\(key) \(step)" }
     /// Can this app draw it so that it can be changed? A kind that a later PC invents can only be looked at.
     var open: Bool { lock.isEmpty && on && ["switch", "number", "choice", "multi", "text", "ids", "words"].contains(kind) }
-    /// Not a setting: a button of the PC's window ("action", v5.5.2). "pc" names what of the page exists only there.
+    /// Not a setting: a button of the PC's window ("action", v3.1.5). "pc" names what of the page exists only there.
     var button: Bool { kind == "action" }
     var recommended: Bool { normalText.isEmpty || value == normal }
 
@@ -107,7 +107,7 @@ struct OptionPage {
     struct Part { let title: String, hint: String, advanced: Bool, options: [PcOption] }
     let key: String, title: String, hint: String, change: Bool, parts: [Part], more: Bool
 
-    /// What stands in one row: every setting alone, but the buttons of a block (v5.5.4) side by side.
+    /// What stands in one row: every setting alone, but the buttons of a block (v3.1.7) side by side.
     static func rows(_ all: [PcOption]) -> [[PcOption]] {
         var out: [[PcOption]] = []
         for o in all {

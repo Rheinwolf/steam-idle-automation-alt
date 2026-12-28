@@ -1,4 +1,4 @@
-"""Texts of the next places on Steam Ladder (v5.3.0) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the next places on Steam Ladder (v2.9.2) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of :data:`KEYS`. The phone apps carry the first ones, too (packaging/rank_places_l10n.py).
 """

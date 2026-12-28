@@ -1,4 +1,4 @@
-"""v3.7.9: the master key of the sia1: secrets never touches the real user folders
+"""v1.3.6: the master key of the sia1: secrets never touches the real user folders
 during tests. Discovered early (test_000…), it points ``SIA_KEY_DIR`` at a fresh
 temp folder; keychain and Secret Service are skipped there (DPAPI still counts)."""
 
@@ -13,8 +13,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 os.environ["SIA_KEY_DIR"] = tempfile.mkdtemp(prefix="sia-key-")
-os.environ.setdefault("STEAM_IDLE_NO_STREAM", "1")     # no test asks the real Steam for changes (v4.2.7)
-os.environ.setdefault("STEAM_IDLE_NO_POWER", "1")      # no test keeps this PC awake or puts it to sleep (v5.1.7)
+os.environ.setdefault("STEAM_IDLE_NO_STREAM", "1")     # no test asks the real Steam for changes (v1.8.4)
+os.environ.setdefault("STEAM_IDLE_NO_POWER", "1")      # no test keeps this PC awake or puts it to sleep (v2.7.9)
 
 from steam_idle import key_vault  # noqa: E402
 

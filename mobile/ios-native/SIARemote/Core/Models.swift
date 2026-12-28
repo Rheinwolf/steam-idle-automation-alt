@@ -5,7 +5,7 @@ import Foundation
 typealias JSON = [String: Any]
 
 enum J {
-    /// `is Bool` is also true for the plain numbers 0 and 1 of a JSON answer, so the kind of the NSNumber decides (v5.1.4).
+    /// `is Bool` is also true for the plain numbers 0 and 1 of a JSON answer, so the kind of the NSNumber decides (v2.7.6).
     private static func number(_ v: Any?) -> NSNumber? {
         guard let n = v as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() else { return nil }
         return n
@@ -35,7 +35,7 @@ enum J {
     static func ml(_ v: Any?) -> [JSON] { (v as? [Any])?.compactMap { $0 as? JSON } ?? [] }
 }
 
-/// One paired PC, as stored on the phone (same JSON as the Flutter app until 3.8.0, so its pairings move over).
+/// One paired PC, as stored on the phone (same JSON as the Flutter app until 1.3.7, so its pairings move over).
 struct PC: Codable, Equatable, Identifiable {
     var id: String
     var host: String
@@ -43,7 +43,7 @@ struct PC: Codable, Equatable, Identifiable {
     var token: String
     var name: String
     var app: String = ""
-    /// "Windows 11", "Ubuntu 24.04", … (sent by the PC since v4.7.9).
+    /// "Windows 11", "Ubuntu 24.04", … (sent by the PC since v2.4.1).
     var os: String = ""
     var version: String = ""
     var notify: Bool = true
@@ -56,9 +56,9 @@ struct PC: Codable, Equatable, Identifiable {
     var offlineMinutes: Int = 30
     var lastOkMs: Int = 0
     var offlineAlerted: Bool = false
-    /// The way to this PC on the road, learned from it at home (v4.5.9); nil = none.
+    /// The way to this PC on the road, learned from it at home (v2.1.6); nil = none.
     var relay: RelayWay?
-    /// The secret only this phone knows; the PC gets it once and then lets this phone in by it (v4.9.5).
+    /// The secret only this phone knows; the PC gets it once and then lets this phone in by it (v2.5.7).
     var key: String = ""
     /// The number the PC gave this phone; empty = it still signs with the shared pairing secret.
     var phone: String = ""
@@ -66,7 +66,7 @@ struct PC: Codable, Equatable, Identifiable {
     var gone: Bool = false
     /// Which way on the road [relay] stands for, as the PC names it.
     var road: String = ""
-    /// Name, model, iOS and app version as the PC heard them last (v5.1.1).
+    /// Name, model, iOS and app version as the PC heard them last (v2.7.3).
     var told: String = ""
 
     init(id: String, host: String, port: Int, token: String, name: String? = nil) {
@@ -123,25 +123,27 @@ struct Ping {
 
     /// The PC can send push messages through ntfy (an old PC cannot).
     var canPush: Bool { capabilities.contains("push") }
-    /// The PC sends a test the way all news go (v4.7.5+).
+    /// The PC sends a test the way all news go (v2.3.7+).
     var canNotifyTest: Bool { capabilities.contains("action:notify_test") }
-    /// Every phone has a key and rights of its own (v4.9.5+).
+    /// Every phone has a key and rights of its own (v2.5.7+).
     var canPhones: Bool { capabilities.contains("phones") }
-    /// The settings of the program (PC v5.3.6+).
+    /// The settings of the program (PC v2.9.8+).
     var canSettings: Bool { capabilities.contains("settings") }
-    /// The PC understands sentences (v5.4.8+).
+    /// The PC understands sentences (v3.1.1+).
     var canVoice: Bool { capabilities.contains("voice") }
-    /// The messenger is switched on there (v4.9.6+).
+    /// The messenger is switched on there (v2.5.8+).
     var canChat: Bool { capabilities.contains("chat") }
-    /// The PC can be reached on the road (v4.5.9+).
+    /// The PC can be reached on the road (v2.1.6+).
     var canRelay: Bool { capabilities.contains("relay") }
-    /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
+    /// The PC answers `details`, `game` and `achievements` (v2.0.5+).
     var canDetails: Bool { capabilities.contains("details") }
-    /// The PC hands out its year in review (v5.1.5+).
+    /// The PC hands out its year in review (v2.7.7+).
     var canReview: Bool { capabilities.contains("review") }
-    /// The PC keeps a history of the pings and measures the way to the phone (v4.7.2+).
+    /// The PC compares the hours with those of the friends (v3.2.1+).
+    var canFriends: Bool { capabilities.contains("friends") }
+    /// The PC keeps a history of the pings and measures the way to the phone (v2.3.3+).
     var canPings: Bool { capabilities.contains("pings") }
-    /// The PC keeps a history of its outages and tells its addresses (v5.2.3+).
+    /// The PC keeps a history of its outages and tells its addresses (v2.8.5+).
     var canNet: Bool { capabilities.contains("net") }
 
     /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
@@ -154,7 +156,7 @@ struct Ping {
     }
 }
 
-/// Answer of `GET /api/v1/push` (PC v4.3.1+). `topic` is empty when the line is not encrypted.
+/// Answer of `GET /api/v1/push` (PC v1.8.8+). `topic` is empty when the line is not encrypted.
 struct PushInfo: Equatable {
     static let defaultServer = "https://ntfy.sh"
     static let appStore = URL(string: "https://apps.apple.com/us/app/ntfy/id1625396347")!
@@ -170,7 +172,7 @@ struct PushInfo: Equatable {
     }
 }
 
-/// One by one or combined: the PC (v5.3.4+) collects for all its phones.
+/// One by one or combined: the PC (v2.9.6+) collects for all its phones.
 struct WhenTo: Equatable {
     var way: String, quiet: Int, most: Int, every: Int, hour: Int
 
@@ -180,7 +182,7 @@ struct WhenTo: Equatable {
     }
 }
 
-/// Answer of `GET /api/v1/steam_login` (PC v4.4.6+). `url` is nil until Steam has answered and when the line is not encrypted.
+/// Answer of `GET /api/v1/steam_login` (PC v2.0.3+). `url` is nil until Steam has answered and when the line is not encrypted.
 struct LoginInfo: Equatable {
     var login = "", state = "idle", device = "", text = ""
     var url: URL? = nil
@@ -198,10 +200,10 @@ struct LoginInfo: Equatable {
 /// What this phone may do. The PC checks it at every request; this only hides what would be refused.
 struct Me: Equatable {
     var id = "", role = "", road = "-"
-    var login = true
+    var login = true, friends = false
 
     init(_ j: JSON) {
-        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true)
+        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"])
         let way = J.s(j["road"]); road = way.isEmpty ? "-" : way
     }
     var admin: Bool { role == "admin" }
@@ -219,7 +221,7 @@ struct Paired: Identifiable, Equatable {
     }
 }
 
-/// The QR code with which an admin phone lets another one in (v5.2.6); `link` is empty while there is none, `why` says why there can be none.
+/// The QR code with which an admin phone lets another one in (v2.8.8); `link` is empty while there is none, `why` says why there can be none.
 struct Invitation: Equatable {
     var why = "", link = "", role = "control", until = 0, left = 0, minutes = 10, count = 1
 
@@ -232,7 +234,7 @@ struct Invitation: Equatable {
     var waiting: Bool { !link.isEmpty && left > 0 }
 }
 
-/// `shared`: everybody who comes in with the shared pairing code, nil while nobody does. `invite`: nil on a PC before v5.2.6.
+/// `shared`: everybody who comes in with the shared pairing code, nil while nobody does. `invite`: nil on a PC before v2.8.8.
 struct Fleet: Equatable {
     var phones: [Paired], shared: Paired?, invite: Invitation?
 
@@ -267,7 +269,7 @@ struct Free {
     var waiting = 0, claimed = 0, skipped = 0, total = 0, claimedSession = 0
     var pauseReason = ""
     var pauseUntil: Int? = nil
-    /// v4.4.6: "" (older PC), off, ok, none, needed or running.
+    /// v2.0.3: "" (older PC), off, ok, none, needed or running.
     var login = ""
 }
 
@@ -296,7 +298,7 @@ struct Game: Identifiable, Equatable {
 /// One line of the check list after an outage: `mark` is ok, waiting, missing, unsure or info, `key` the name of its text.
 struct NetLine: Equatable { var mark = "", key = "", count = 0 }
 
-/// What came of an outage of the PC's internet (PC v4.8.9+): how long it was gone and what arrived at Steam.
+/// What came of an outage of the PC's internet (PC v2.5.1+): how long it was gone and what arrived at Steam.
 /// The PC words it with the names of the texts, the phone only translates.
 struct NetReport: Identifiable, Equatable {
     var id = 0, start = 0, end = 0, seconds = 0
@@ -330,12 +332,12 @@ struct Status {
     var achievements = Achievements()
     var free = Free()
     var active: [Game] = []
-    var tripwire: Tripwire?      // PC v4.3.7+
-    var events: SteamEvents?     // PC v4.0.5+, not in server mode
-    var net: Net?                // PC v4.8.9+
-    var me: Me?                  // PC v4.9.5+
-    var boom: Boom?              // PC v5.0.4+
-    var lists: JSON = [:]        // PC v5.4.1+: the filter each list begins with
+    var tripwire: Tripwire?      // PC v1.9.4+
+    var events: SteamEvents?     // PC v1.6.2+, not in server mode
+    var net: Net?                // PC v2.5.1+
+    var me: Me?                  // PC v2.5.7+
+    var boom: Boom?              // PC v2.6.6+
+    var lists: JSON = [:]        // PC v3.0.3+: the filter each list begins with
 
     /// The filter this list begins with, as set on the PC.
     func startFilter(_ l: GameList) -> String {
@@ -368,7 +370,7 @@ struct Status {
     }
 }
 
-/// v5.0.4: the self-destruct mode of the PC. `phase` is "", clearing, running or stopping.
+/// v2.6.6: the self-destruct mode of the PC. `phase` is "", clearing, running or stopping.
 struct Boom: Equatable {
     /// What the PC's crash log still knows about the last time.
     struct Crash: Equatable {
@@ -380,7 +382,7 @@ struct Boom: Equatable {
     }
 
     var phase = "", ready = false, count = 0, running = 0, failed = 0, freeMB = -1
-    var phone = true             // may a phone start it? PC v5.4.0+, before that it always could
+    var phone = true             // may a phone start it? PC v3.0.2+, before that it always could
     var before: Crash?
     var on: Bool { !phase.isEmpty }
 
@@ -393,7 +395,7 @@ struct Boom: Equatable {
 /// The PC's answer to "arm": a key that works only after `seconds` and is forgotten `open` seconds later.
 struct Armed: Identifiable, Equatable {
     var token = "", seconds = 120, open = 600, count = 0, needMB = 0, freeMB = -1, totalMB = -1
-    var what = "", real = 0         // PC v5.4.0+: idle, real or both; so many games really start
+    var what = "", real = 0         // PC v3.0.2+: idle, real or both; so many games really start
     var at: ContinuousClock.Instant // this phone's own clock, it also runs while the phone sleeps
     var id: String { token }
 
@@ -414,7 +416,7 @@ struct RemoteEvent {
     var seq = 0, time = 0, appid = 0, count = 0
     var kind = "", name = "", mode = ""
     var text = ""  // a ready-made message of the PC program (kind "notice"), in its language
-    var names: [String] = []  // several packages or games in one event (PC v5.3.4+)
+    var names: [String] = []  // several packages or games in one event (PC v2.9.6+)
     var test = false  // asked for by the user
     init(_ j: JSON) {
         text = J.s(j["text"])

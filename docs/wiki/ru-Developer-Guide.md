@@ -9,7 +9,7 @@
 | `tests/` | тесты Python (`unittest`), поддельные библиотеки Steam на C |
 | `packaging/` | скрипты PyInstaller/Inno Setup, помощники сборки |
 | `docs/` | `REMOTE_API.md`, переводы в `docs/i18n/<lang>/`, **эта вики в `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Запуск и тесты
 
@@ -37,15 +37,15 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 Релиз собирается только после успешного задания `verify` (`python -m unittest`).
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 Программа использует SQLite, закреплённый в `third_party/sqlite` (`VERSION.json` хранит версию и SHA3-256 каждого файла с sqlite.org). Сборка приложения Python для Windows берёт официальную `sqlite3.dll` этой версии. Задание CI *SQLite is the newest release* становится красным, когда на sqlite.org выходит новая версия: выполните `python packaging/sqlite_latest.py --update` и закоммитьте `third_party/sqlite`.
 
-## Кэш Free Packages по видам (3.7.7)
+## Кэш Free Packages по видам (1.3.4)
 
 Поиск в магазине выполняется один раз для каждого вида содержимого (`stream_all_kinds` / `FreeScanOptions.onlyKind`), сначала показываемые; фильтр применяется при показе (`cached_kinds_view` / `filterAndSort`). `cache_store` делает пассивный `wal_checkpoint` после каждого сохранения и `TRUNCATE` при закрытии; `info()` считает часть `items` записями, а все строки – размером.
 
-## Предварительный установщик для pull request (3.7.8)
+## Предварительный установщик для pull request (1.3.5)
 
 `.github/workflows/preview-setup.yml` собирает x64-установщик, затем общий `…-Windows-Setup.exe` через `installer_combo.iss` (без программ ARM64; скрипт добавляет их, только если они есть), запускает самопроверку окна установщика и загружает его как артефакт `preview-windows-setup` (хранится 7 дней). Более новый push в тот же pull request отменяет старую сборку.
 

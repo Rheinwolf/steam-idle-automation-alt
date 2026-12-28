@@ -1,4 +1,4 @@
-"""Write the texts of the voice commands into the phone apps (v5.4.8).
+"""Write the texts of the voice commands into the phone apps (v3.1.1).
 
     python packaging/voice_l10n.py && python packaging/gen_mobile_strings.py
 

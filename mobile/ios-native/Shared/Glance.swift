@@ -43,7 +43,7 @@ struct Glance: Codable, Hashable {
         games = s.active.map { g in
             var item = Item(appid: g.appid, name: g.name, progress: min(1, max(0, g.progress.isFinite ? g.progress : 0)))
             if g.mode == "playtime", !waiting, let goal = g.targetHours, let hours = g.hours, goal > hours, goal < 100_000 {
-                let pace = Demo.isDemo(g.appid) ? 60.0 : 3600 // v4.4.9: the demo's hours pass in a minute
+                let pace = Demo.isDemo(g.appid) ? 60.0 : 3600 // v2.0.6: the demo's hours pass in a minute
                 item.until = now.addingTimeInterval((goal - hours) * pace)
                 item.from = now.addingTimeInterval(-hours * pace)
             }
@@ -64,7 +64,7 @@ struct Glance: Codable, Hashable {
 }
 
 /// The drawer that the app and its widgets share. With an App Group it is a folder: always from TestFlight, and where
-/// AltStore or SideStore signed the app. Without one the phone's safe is tried (v5.5.0), which some ways of signing leave
+/// AltStore or SideStore signed the app. Without one the phone's safe is tried (v3.1.3), which some ways of signing leave
 /// open to both. Where neither works the widget says so, and everything else works on.
 enum SharedBox {
     static let standardGroup = "group.io.github.rheinwolf.steamidle.remote"

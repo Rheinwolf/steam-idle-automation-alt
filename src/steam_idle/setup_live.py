@@ -1,4 +1,4 @@
-"""Let the Setup update a running program without stopping the games (v4.1.6).
+"""Let the Setup update a running program without stopping the games (v1.7.3).
 
 The built-in updater swaps the files and restarts; the Setup used to close the program first, games
 included. Now the two talk to each other. Analogy: a pit stop where the engine keeps running. The

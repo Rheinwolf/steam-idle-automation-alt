@@ -1,4 +1,4 @@
-"""v4.1.8: games Steam does not start for lack of a licence are checked off, not tried forever (licence.py)."""
+"""v1.7.5: games Steam does not start for lack of a licence are checked off, not tried forever (licence.py)."""
 from __future__ import annotations
 
 import json
@@ -257,7 +257,7 @@ class WorkerTests(unittest.TestCase):
         self.assertNotIn(220, runner._seen_appids)
 
     def test_run_hands_over_what_steam_turned_away(self) -> None:
-        """v4.7.4: the worker's second opinion says "not online"; the program asks again itself (headless.py)."""
+        """v2.3.6: the worker's second opinion says "not online"; the program asks again itself (headless.py)."""
         self.state.write_text("offline")
         lines: list[str] = []
         with mock.patch.dict(os.environ, {"FAKE_NO_LICENCE": ",220,"}):

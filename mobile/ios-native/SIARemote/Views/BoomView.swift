@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// v5.0.4: the self-destruct mode, everything in one red that no other card uses.
+/// v2.6.6: the self-destruct mode, everything in one red that no other card uses.
 private let fire = Color(hex: 0xC40000), ember = Color(hex: 0x7F0000)
-private let meadow = Color(hex: 0x1B7A35), forest = Color(hex: 0x0B4A1D) // v5.4.0: nothing can happen
+private let meadow = Color(hex: 0x1B7A35), forest = Color(hex: 0x0B4A1D) // v3.0.2: nothing can happen
 
 func fmtGB(_ mb: Int) -> String { mb < 0 ? "–" : (Double(mb) / 1024).formatted(.number.precision(.fractionLength(1))) }
 func fmtTimer(_ seconds: Int) -> String { "\(seconds / 60):" + String(format: "%02d", seconds % 60) }
@@ -138,7 +138,7 @@ struct BoomAlarm: View {
     }
 }
 
-/// v5.4.0: the same screen in green, when the PC lets no phone start it. There is nothing to press but the way back.
+/// v3.0.2: the same screen in green, when the PC lets no phone start it. There is nothing to press but the way back.
 struct BoomSpared: View {
     @Environment(\.dismiss) private var dismiss
 

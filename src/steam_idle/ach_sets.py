@@ -1,4 +1,4 @@
-"""Achievement sets: how far each one is, and how far each one should go (v4.9.7).
+"""Achievement sets: how far each one is, and how far each one should go (v2.5.9).
 
 A game can sort its achievements into sets: one per update, per DLC, per class. Steam's public list
 (:func:`dlc_sets.fetch_list`) says which achievement is in which set. This module turns that into rows with a bar, and

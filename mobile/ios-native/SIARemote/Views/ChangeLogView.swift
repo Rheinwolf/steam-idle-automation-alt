@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The version of the app; a tap opens the change log (v4.6.8).
+/// The version of the app; a tap opens the change log (v2.2.6).
 struct VersionButton: View {
     @Environment(AppModel.self) private var model
     @State private var open = false

@@ -1,4 +1,4 @@
-"""Steam web login that is approved in the Steam mobile app (v4.4.6) – logic only, no UI.
+"""Steam web login that is approved in the Steam mobile app (v2.0.3) – logic only, no UI.
 
 The alternative to the Mini-Browser (:mod:`steam_login`): Steam hands out the address behind a QR
 code; the phone remote opens it in the Steam app and the user approves there. No browser, no

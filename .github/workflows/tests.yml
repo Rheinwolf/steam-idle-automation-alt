@@ -64,6 +64,15 @@ jobs:
             python -m pip install "cryptography>=47" qrcodegen==1.8.0
           fi
 
+      # v3.0.6: commit 306 on main is version 3.0.6 and pull request 306 (packaging/count_versions.py)
+      - name: Is this the right version number?
+        if: matrix.label == 'linux-x86_64' && github.event_name == 'pull_request'
+        env:
+          PULL: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch -q --unshallow --filter=blob:none origin main:refs/remotes/origin/main || git fetch -q --filter=blob:none origin main:refs/remotes/origin/main
+          python3 packaging/count_versions.py check origin/main "$PULL"
+
       - name: Compile
         shell: bash
         run: |
@@ -78,7 +87,7 @@ jobs:
           "$PY" -m unittest discover -s tests -v
 
   server-image:
-    # v3.9.8: the Docker image with Steam + server mode starts, answers and ends cleanly
+    # v1.5.5: the Docker image with Steam + server mode starts, answers and ends cleanly
     name: server image (Docker)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -100,7 +109,7 @@ jobs:
       - name: Start, ask, stop
         run: packaging/server/smoke.sh steam-idle-server
 
-  # v3.7.6 (Tobias): the app always ships the newest SQLite. Red here = sqlite.org has a
+  # v1.3.3 (Tobias): the app always ships the newest SQLite. Red here = sqlite.org has a
   # newer release – run `python packaging/sqlite_latest.py --update` and commit third_party/sqlite.
   sqlite-newest:
     name: SQLite is the newest release
@@ -122,7 +131,7 @@ jobs:
   mobile-test:
     # Android app (mobile/android-native): tests of the rules, every page drawn once in light and dark, and tests
     # against the REAL remote server of the PC program (mobile/tool/fake_pc.py), at home and on the road.
-    # The branch rules of main ask for a check with exactly this name (Flutter is gone since v4.8.8),
+    # The branch rules of main ask for a check with exactly this name (Flutter is gone since v2.5.0),
     # so it must not be renamed here alone.
     name: flutter test (linux-x86_64)
     runs-on: ubuntu-latest
@@ -173,7 +182,7 @@ jobs:
           retention-days: 7
 
   android-emulator:
-    # v4.8.8: the finished app, shrunk like the one people install, on the newest and on the oldest Android it
+    # v2.5.0: the finished app, shrunk like the one people install, on the newest and on the oldest Android it
     # supports. It is paired with a pretend PC and every page is opened (packaging/android_tour.sh).
     name: Android app on an emulator (Android ${{ matrix.android }})
     runs-on: ubuntu-latest
@@ -212,12 +221,12 @@ jobs:
         run: |
           python3 -m pip install -q --break-system-packages --user "cryptography>=47"  # the messenger needs HPKE
           cd mobile/android-native
-          # v4.9.0: first a pretend newer version, then the app that updates itself to it
+          # v2.5.2: first a pretend newer version, then the app that updates itself to it
           github=-Psia.updates=http://10.0.2.2:18791
           ./gradlew :app:assembleRelease -Psia.version=9.9.9 $github --console=plain
           cp app/build/outputs/apk/release/app-release.apk update.apk
-          # v5.1.3: one from before, which Android only accepts once the newer app is gone
-          ./gradlew :app:assembleRelease -Psia.version=5.1.0 $github --console=plain
+          # v2.7.5: one from before, which Android only accepts once the newer app is gone
+          ./gradlew :app:assembleRelease -Psia.version=2.7.2 $github --console=plain
           cp app/build/outputs/apk/release/app-release.apk old.apk
           ./gradlew :app:assembleRelease :tour:assembleRelease $github --console=plain
 
@@ -308,9 +317,9 @@ jobs:
           $root = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
           $loc = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").InstallLocation
           if (-not (Test-Path (Join-Path $loc "SteamIdleAutomation.exe"))) { throw "the program is not installed" }
-          if ((Split-Path $loc.TrimEnd("\") -Leaf) -ne "Steam Idle Automation") { throw "a new installation went to $loc" }   # v5.0.9
+          if ((Split-Path $loc.TrimEnd("\") -Leaf) -ne "Steam Idle Automation") { throw "a new installation went to $loc" }   # v2.7.1
           if (Test-Path "$root\{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}_is1") { throw "the Windows Setup registered an uninstaller" }
-          # v5.0.8: the names until v5.0.7 have to go, a file that is not ours stays.
+          # v2.7.0: the names until v2.6.9 have to go, a file that is not ours stays.
           $menu = [Environment]::GetFolderPath("Programs")
           $desk = [Environment]::GetFolderPath("Desktop")
           $old = "Steam Idle Automation (Python-Tkinter)"
@@ -354,7 +363,7 @@ jobs:
           $running.Refresh()
           if (-not $running.HasExited) { throw "the running program was not closed" }
           Write-Host "OK: running program closed before the update."
-          # v3.9.3: started by the program's own update window the Setup waits, then closes it without asking.
+          # v1.5.0: started by the program's own update window the Setup waits, then closes it without asking.
           Copy-Item "$env:WINDIR\System32\PING.EXE" $exe -Force
           $running = Start-Process $exe -ArgumentList '-n','600','127.0.0.1' -PassThru -WindowStyle Hidden
           Start-Sleep 2
@@ -408,7 +417,7 @@ jobs:
             if (-not $a.available) { throw "$($a.kind) Setup missing in the payload" }
             if (-not $a.installed) { throw "$($a.kind) installation not detected" }
           }
-          # v3.6.9: the window really updated the Python program and its live
+          # v1.2.6: the window really updated the Python program and its live
           # file list saw the copied files (Tobias: "die kopiert Anzeige funktioniert nicht").
           $i = $j.install
           if (-not $i) { throw "no install run in the self-test" }
@@ -457,7 +466,7 @@ jobs:
         run: .venv/bin/python packaging/build.py --portable --smoke-test
 
   linux-setup:
-    # The Linux Setup: one self-extracting .run with the animated window (v4.0.3), here with
+    # The Linux Setup: one self-extracting .run with the animated window (v1.6.0), here with
     # this processor only. macOS (.dmg): mac-files.yml.
     name: Linux Setup (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
@@ -505,7 +514,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev xvfb
 
-      - name: Animated Setup window for Linux (v4.0.3) – test and build
+      - name: Animated Setup window for Linux (v1.6.0) – test and build
         shell: bash
         working-directory: installer_ui
         run: |
@@ -536,7 +545,7 @@ jobs:
             installer_ui/build/linux/${{ matrix.bundle }}/release/bundle
           ls -l dist
           # In a clean Ubuntu, like the release job and a user's computer: without the build folder
-          # and without the build packages. Both hid errors here that stopped the release (v4.0.3-v4.0.7).
+          # and without the build packages. Both hid errors here that stopped the release (v1.6.0-v1.6.4).
           docker run --rm -v "$PWD/packaging:/packaging:ro" -v "$PWD/dist:/dist:ro" ubuntu:${{ matrix.ubuntu }} bash -euc '
             export DEBIAN_FRONTEND=noninteractive
             apt-get update -q
@@ -544,7 +553,7 @@ jobs:
             bash /packaging/check_linux_setup.sh /dist/SteamIdleAutomation-v0.0.1-Linux-Setup.run 0.0.1'
 
   windows-arm64-python:
-    # Native Windows ARM64 build (v3.6.1) on a real ARM64 machine: x64 Steam helper
+    # Native Windows ARM64 build (v1.1.8) on a real ARM64 machine: x64 Steam helper
     # (built by x64 Python in Windows' emulation) + ARM64 window, both smoke-tested.
     name: Windows ARM64 build (Python)
     runs-on: windows-11-arm

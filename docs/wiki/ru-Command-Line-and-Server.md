@@ -4,7 +4,7 @@
 
 Представьте окно как приборную панель автомобиля. Командная строка – это брелок, а режим сервера – тот же двигатель без панели.
 
-> Только программа на Python (с 3.9.8), Windows, macOS и Linux. Настройки и прогресс те же, что и в окне.
+> Только программа на Python (с 1.5.5), Windows, macOS и Linux. Настройки и прогресс те же, что и в окне.
 
 ## Где эта команда?
 
@@ -33,7 +33,7 @@
 | `steam-idle log` | показывает последние строки журнала |
 | `steam-idle remote on` | включает пульт на телефоне, показывает адрес, код и QR-код |
 | `steam-idle relay show` | пульт вне дома: также `setup`, `test`, `on`, `off`, `remove` |
-| `steam-idle relay pair` (5.1.0) | QR-код, который подключает телефон откуда угодно (`--no-qr`: только ссылка) |
+| `steam-idle relay pair` (2.7.2) | QR-код, который подключает телефон откуда угодно (`--no-qr`: только ссылка) |
 | `steam-idle notify-test` | проверочное сообщение в Discord, Telegram, Home Assistant или на свой адрес (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | показывает сопряжённые телефоны; для одного также `role`, `rename` и `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | показывает настройки или меняет одну |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 Всё остальное берётся из настроек; `steam-idle serve --help` показывает параметры для одного запуска. Если Steam закроется или выйдет из аккаунта, сервер встанет на паузу, а потом продолжит сам. *Ctrl+C* или `steam-idle quit` аккуратно завершает его.
 
-`steam-idle serve playtime --playlist "Name"` запускает плейлист по названию. `paid` берёт только платные игры, `library` всю библиотеку. (4.5.1) `free` берёт только бесплатные игры, `free-first` и `paid-first` — один вид за другим. `touch` запускает каждую игру на несколько минут. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` запускает плейлист по названию. `paid` берёт только платные игры, `library` всю библиотеку. (2.0.8) `free` берёт только бесплатные игры, `free-first` и `paid-first` — один вид за другим. `touch` запускает каждую игру на несколько минут. (3.0.3)
 
 Автозапуск в Linux: сохраните это как `~/.config/systemd/user/steam-idle.service` и выполните `systemctl --user enable --now steam-idle`.
 

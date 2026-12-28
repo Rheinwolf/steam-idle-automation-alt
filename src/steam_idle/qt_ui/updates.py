@@ -261,7 +261,7 @@ class Updates(VersionBack, QObject):
         self.ask_alone(lambda: self._log(self.t("upd_auto_wait", version=info.version)) if self.alone
                        else self._announce(self.t("upd_auto_locked", version=info.version)))
 
-    # -- by itself (v4.2.0) ---------------------------------------------------------------------
+    # -- by itself (v1.7.7) ---------------------------------------------------------------------
     def ask_alone(self, then: Optional[Callable[[], None]] = None) -> None:
         """Would Windows ask before a change? Also called when the permission was given or taken back."""
         def answer(alone: Any) -> None:

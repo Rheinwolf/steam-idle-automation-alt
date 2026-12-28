@@ -39,7 +39,7 @@ import org.robolectric.shadows.ShadowLooper
 import org.json.JSONObject
 import androidx.core.content.pm.ShortcutManagerCompat
 
-/** What goes on outside the app: the line, its note, and whom they are about (v5.3.7). */
+/** What goes on outside the app: the line, its note, and whom they are about (v2.9.9). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class)
 class WatchTest {
@@ -123,7 +123,7 @@ class WatchTest {
         "active":[{"appid":10,"name":"Late","mode":"playtime","state":"running","hours":1,"target_hours":5},{"appid":20,"name":"Soon","mode":"playtime","state":"running","hours":4.5,"target_hours":5},
         {"appid":30,"name":"Done","mode":"playtime","state":"running","hours":6,"target_hours":5}]}"""))
 
-    /** The same choices as on the lock screen of the iPhone (v5.5.1). */
+    /** The same choices as on the lock screen of the iPhone (v3.1.4). */
     @Test fun whatTheLiveProgressIsAbout() {
         val p = Prefs()
         assertEquals("playtime", Notes.part(status(true, true, true), p))

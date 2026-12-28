@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// v4.4.6: signs the PC in to Steam. One tap here, one in the Steam app; the PC gets the login by itself.
+/// v2.0.3: signs the PC in to Steam. One tap here, one in the Steam app; the PC gets the login by itself.
 struct SteamLoginView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d

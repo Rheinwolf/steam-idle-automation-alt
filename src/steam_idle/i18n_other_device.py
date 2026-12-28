@@ -1,4 +1,4 @@
-"""Texts of "playing on another device" (v3.9.5), merged into :data:`i18n.TEXTS` at import (all 17 languages)."""
+"""Texts of "playing on another device" (v1.5.2), merged into :data:`i18n.TEXTS` at import (all 17 languages)."""
 from __future__ import annotations
 
 TEXTS = {

@@ -23,6 +23,8 @@ struct RoutePage: View {
         case .changelog: ChangeLogView()
         case .voice: VoiceView()
         case .review(let sheet): ReviewView(sheet: sheet)
+        case .friends: FriendsView()
+        case .friend(let who): OneFriendView(who: who)
         case .chats: ChatsView()
         case .widget: DetailScroll(title: t("wg_title"), small: true) { WidgetPage() }
         case .talk(let id): TalkView(id: id)
@@ -275,20 +277,23 @@ private struct LibraryPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d
 
+    private func way(_ route: Route, _ title: String, _ icon: String) -> some View {
+        NavigationLink(value: route) {
+            HStack {
+                Label(title, systemImage: icon).font(.headline)
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .siaCard(d)
+    }
+
     var body: some View {
         let lib = model.status?.library ?? Library()
-        if model.ping?.canReview == true {
-            NavigationLink(value: Route.review(.cover)) {
-                HStack {
-                    Label(t("rv_button"), systemImage: "folder.fill").font(.headline)
-                    Spacer()
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                }
-                .padding(16).contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .siaCard(d)
-        }
+        if model.ping?.canReview == true { way(.review(.cover), t("rv_button"), "folder.fill") }
+        if model.friendsOn { way(.friends, t("fc_title"), "person.2.fill") }
         if let s = model.details?.stats {
             Headline(share: s.games > 0 ? Double(s.played) / Double(s.games) : 0, value: s.games.formatted(),
                      text: t("d_played_sub", s.played.formatted(), s.unplayed.formatted()))
@@ -370,7 +375,7 @@ private struct RankedCard: View {
 
 // MARK: - total playtime
 
-/// Total hours with the decimals chosen on the PC, counting every second while the PC idles (v4.8.7).
+/// Total hours with the decimals chosen on the PC, counting every second while the PC idles (v2.4.9).
 struct LiveHours: View {
     var rank: RankInfo?
     var otherwise = 0.0
@@ -643,7 +648,7 @@ func cardLine(_ c: TradingCards) -> String {
     return c.drops > 0 ? t("cards_sum", c.count.formatted(), c.drops.formatted()) : t("cards_title")
 }
 
-/// Every open trading card in one sweep (PC v5.4.2): what is left, when the next one comes and which have arrived.
+/// Every open trading card in one sweep (PC v3.0.4): what is left, when the next one comes and which have arrived.
 private struct CardsPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d

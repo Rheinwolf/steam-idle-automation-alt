@@ -1,4 +1,4 @@
-"""The archive with the pictures of the whole Steam store (v4.1.7). No network."""
+"""The archive with the pictures of the whole Steam store (v1.7.4). No network."""
 import io
 import json
 import os
@@ -525,7 +525,7 @@ class FileTest(Base):
 
 
 class OneStockTest(Base):
-    """v4.5.7: the lists and the archive share one stock; the single files of before move in."""
+    """v2.1.4: the lists and the archive share one stock; the single files of before move in."""
 
     def setUp(self):
         super().setUp()

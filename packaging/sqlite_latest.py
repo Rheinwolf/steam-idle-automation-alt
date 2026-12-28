@@ -1,4 +1,4 @@
-"""Keep the program on the newest SQLite (v3.7.6).
+"""Keep the program on the newest SQLite (v1.3.3).
 
 The Windows program replaces the ``sqlite3.dll`` of the Python it is built with by the official
 DLL of the same version. ``third_party/sqlite/VERSION.json`` pins that version and the SHA3-256 of

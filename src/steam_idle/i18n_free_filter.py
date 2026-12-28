@@ -1,4 +1,4 @@
-"""Texts of the Free Packages fine filter (v3.9.4), merged into :data:`i18n.TEXTS` at import.
+"""Texts of the Free Packages fine filter (v1.5.1), merged into :data:`i18n.TEXTS` at import.
 
 All 17 languages in one file.
 """

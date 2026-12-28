@@ -13,7 +13,7 @@ struct VoiceOrder {
     var careful: Bool { action == "achievements_start" }
 }
 
-/// What the PC understood (v5.4.8): the phone shows it before anything happens. The same rules as in `core/Voice.kt`.
+/// What the PC understood (v3.1.1): the phone shows it before anything happens. The same rules as in `core/Voice.kt`.
 struct Heard {
     var text = "", kind = ""
     /// The PC has no doubt what is meant.

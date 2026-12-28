@@ -148,7 +148,7 @@ fun Fact(label: String, value: String, color: Color = Color.Unspecified) =
 
 /**
  * A [label] at the start and its [value] at the end. A long value goes below the label: side by side it would take all the
- * room and leave the label one letter per line (v5.3.1).
+ * room and leave the label one letter per line (v2.9.3).
  */
 @Composable
 fun Beside(label: @Composable () -> Unit, modifier: Modifier = Modifier, value: @Composable () -> Unit) =

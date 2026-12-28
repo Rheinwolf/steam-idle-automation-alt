@@ -1,4 +1,4 @@
-"""Texts of "Stop everything" (v4.4.0) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "Stop everything" (v1.9.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

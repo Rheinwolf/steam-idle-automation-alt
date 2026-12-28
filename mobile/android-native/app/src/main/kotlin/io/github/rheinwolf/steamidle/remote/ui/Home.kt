@@ -164,7 +164,7 @@ private fun Running(games: List<Game>, open: (Game) -> Unit) = Column(verticalAr
     }
 }
 
-/** The user wants to be asked before something is stopped (v5.5.1). */
+/** The user wants to be asked before something is stopped (v3.1.4). */
 val LocalAsksToStop = compositionLocalOf { false }
 
 /** Start and stop: round while it waits, square while it runs. */

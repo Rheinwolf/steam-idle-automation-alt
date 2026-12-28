@@ -1,4 +1,4 @@
-"""Texts of the catch-up calculator (v5.4.5) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the catch-up calculator (v3.0.8) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of :data:`KEYS`. The phone apps carry some of them, too (packaging/chase_l10n.py).
 """

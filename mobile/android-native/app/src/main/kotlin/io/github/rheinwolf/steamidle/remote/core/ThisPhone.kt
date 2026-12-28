@@ -7,7 +7,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
 /**
- * How this phone introduces itself (v5.2.5): the model as it is sold ("Galaxy S24 Ultra", not "SM-S928B"), the name from
+ * How this phone introduces itself (v2.8.7): the model as it is sold ("Galaxy S24 Ultra", not "SM-S928B"), the name from
  * Android's settings or one of the user's own. Android only tells the number; assets/phones.txt knows the rest (packaging/gen_phone_models.py).
  */
 object ThisPhone {

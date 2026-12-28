@@ -9,7 +9,7 @@
 
 Je kunt het venster altijd sluiten. Lopende games stoppen netjes en de volgende start gaat verder waar je gebleven was.
 
-## Installatieassistent: stap voor stap door de belangrijkste instellingen (5.2.9)
+## Installatieassistent: stap voor stap door de belangrijkste instellingen (2.9.1)
 
 - **Bij de eerste start** stelt hij in negen korte stappen één vraag tegelijk: taal, Steam-account, speeltijd, uiterlijk, telefoon, AI, afbeeldingen en wat er gebeurt als je het venster sluit. Goede voorstellen zijn al gekozen of gemarkeerd met “aanbevolen”.
 - **Niets is verplicht:** “Overslaan” sluit hem op elk moment, en alles is later in de instellingen te veranderen. Wie het programma al gebruikt, wordt niet gestoord. Je vindt hem altijd terug in de instellingen onder “Algemeen”.
@@ -45,7 +45,7 @@ Je kunt het venster altijd sluiten. Lopende games stoppen netjes en de volgende 
 
 Details van elk veld: [Instellingen-overzicht](nl-Settings-Reference).
 
-## Het nieuwe venster loopt soepel (4.5.0)
+## Het nieuwe venster loopt soepel (2.0.7)
 
 - **Thema’s en pagina’s:** een nieuw thema bevriest het venster niet meer. Wat je ziet verandert meteen, de rest volgt. Pagina’s en menu’s openen zonder trage animatie, en grote groepen instellingen worden stukje bij beetje opgebouwd.
 - **Looplicht:** een langzame komeet glijdt nu gelijkmatig in plaats van schokkerig.

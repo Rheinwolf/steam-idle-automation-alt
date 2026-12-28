@@ -18,6 +18,7 @@ import coil3.decode.BitmapFactoryDecoder
 import com.materialkolor.dynamicColorScheme
 import com.materialkolor.dynamiccolor.ColorSpec
 import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.FriendRow
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Sheet
@@ -33,6 +34,7 @@ import io.github.rheinwolf.steamidle.remote.watch.UpdateView
 import io.github.rheinwolf.steamidle.remote.watch.Updater
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeNotNull
@@ -59,7 +61,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
 
     @get:Rule val temp = TemporaryFolder()
 
-    private val joined = name == "pcsettings-end" || page == Page.Fleet || page in chats || page in options
+    private val joined = name == "pcsettings-end" || page == Page.Fleet || page == Page.Friends || page is Page.OneFriend || page in chats || page in options
 
     @Test fun picture() {
         val pc = System.getenv(if (joined) "SIA_FAKE_PC_ADMIN" else "SIA_FAKE_PC"); val folder = System.getenv("SIA_SHOTS")
@@ -124,8 +126,8 @@ private val spoken = mapOf("voice-game" to "Starte Hollow Knight", "voice-doubt"
 
 /** Back to an older version: the warnings and the way there. */
 private val backs = mapOf(
-    "back" to BackView("5.1.9", Step.Rest), "back-gone" to BackView("5.1.0", Step.Rest), "back-loading" to BackView("5.1.9", Step.Loading, 0.42f),
-    "back-steps" to BackView("5.1.0", Step.Rest, saved = Update.file("5.1.0")),
+    "back" to BackView("2.8.1", Step.Rest), "back-gone" to BackView("2.7.2", Step.Rest), "back-loading" to BackView("2.8.1", Step.Loading, 0.42f),
+    "back-steps" to BackView("2.7.2", Step.Rest, saved = Update.file("2.7.2")),
 )
 
 private val chats = setOf(Page.Chats, Page.Talk("pc"), Page.ChatSettings, Page.ChatSafe, Page.Same)
@@ -134,7 +136,7 @@ private val options = setOf(Page.Options, Page.OptionGroup("run", "Was wie lange
 
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
-    arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
+    arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library), arrayOf("friends", Page.Friends), arrayOf("friend", Page.OneFriend(FriendRow(JSONObject("""{"id":"76561190000000001","name":"Captain Toast","state":"ok","place":1,"minutes":291000,"recent":2200,"games":412,"shared":96,"ahead":81000}""")))),
     arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank), arrayOf("party", Page.Party),
     *Sheet.entries.map { arrayOf<Any>("review-${it.name.lowercase()}", Page.Review(it)) }.toTypedArray(),
     arrayOf("pings", Page.Pings), arrayOf("internet", Page.Internet), arrayOf("pcsettings", Page.PcSettings), arrayOf("pcsettings-end", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),

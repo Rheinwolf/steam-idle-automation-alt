@@ -1,4 +1,4 @@
-"""The watch list of the Steam market (v4.9.9): what is watched, what rang, and the page to change one alarm.
+"""The watch list of the Steam market (v2.6.1): what is watched, what rang, and the page to change one alarm.
 
 Nothing on these pages buys or sells; "open on the market" opens the browser and that is where it ends.
 """

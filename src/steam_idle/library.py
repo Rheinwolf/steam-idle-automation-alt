@@ -28,7 +28,7 @@ KIND_GAME = "game"    # owned game (Web API or local Steam license)
 KIND_FREE = "free"    # free license (Web API include_free_sub or local FreeOnDemand license)
 KIND_APP = "app"      # app, tool or software (local Steam library or installed manifest)
 KIND_EXTRA = "extra"  # AppID typed in by hand
-KIND_FAMILY = "family"  # v4.1.2: borrowed from the Steam family (family.py)
+KIND_FAMILY = "family"  # v1.6.9: borrowed from the Steam family (family.py)
 KINDS = (KIND_GAME, KIND_FREE, KIND_APP, KIND_FAMILY, KIND_EXTRA)
 
 # Steam's own helpers that are installed like apps but are no titles to idle
@@ -66,7 +66,7 @@ class Game:
     achievements_unlocked: int = 0
     achievements_total: Optional[int] = None  # None = not loaded yet; 0 = confirmed no achievements
     achievements_protected: int = 0  # server-only achievements a client cannot unlock
-    recent_minutes: int = 0  # v4.3.8: played in the last two weeks, as Steam says
+    recent_minutes: int = 0  # v1.9.5: played in the last two weeks, as Steam says
 
     @property
     def achievements_reachable_done(self) -> bool:
@@ -86,7 +86,7 @@ class Game:
 
 
 def own_appids(games: Iterable[Game]) -> set[int]:
-    """AppIDs on this account; a game borrowed from the family is not owned (v4.1.2)."""
+    """AppIDs on this account; a game borrowed from the family is not owned (v1.6.9)."""
     return {g.appid for g in games if getattr(g, "kind", "") != KIND_FAMILY}
 
 
@@ -167,7 +167,7 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
                                log=lambda message: None, server_only: bool = False) -> dict[int, tuple[int, int]]:
     """Fetch ``(unlocked, total)`` achievement counts via Web API batches or local Steam cache.
 
-    ``server_only`` (v4.8.9): only what Steam's server says, nothing from this PC's disk."""
+    ``server_only`` (v2.5.1): only what Steam's server says, nothing from this PC's disk."""
     unique = list(dict.fromkeys(int(a) for a in appids if int(a) > 0))
     if not unique:
         return {}
@@ -228,7 +228,7 @@ def apply_achievement_progress(games: Iterable[Game],
     """Return a copy of ``games`` enriched with fetched ``(unlocked, total)`` counts.
 
     ``keep``: ``games`` already holds what was unlocked here. Steam reports that late, so a
-    lower number does not replace it (v4.6.1).
+    lower number does not replace it (v2.1.8).
     """
     out: list[Game] = []
     for game in games:
@@ -290,7 +290,7 @@ def find_steam_folder(configured: str = "", *, platform: Optional[str] = None,
     for path in candidates:
         if (path / "steamapps").is_dir():
             return path
-    for path in candidates:  # v3.9.8: a server where no game was ever installed has no steamapps yet
+    for path in candidates:  # v1.5.5: a server where no game was ever installed has no steamapps yet
         if (path / "linux64" / "steamclient.so").is_file() and (path / "config").is_dir():
             return path
     return None
@@ -520,7 +520,7 @@ def read_packageinfo(steam: Optional[Path], weekends: Optional[dict[int, float]]
     package on this Steam installation (Package 0 is Valve's universal base package
     with 100+ dedicated servers and SDKs and is intentionally excluded).
 
-    ``weekends`` (v4.1.8) is filled with ``{appid: end}`` for games that only a free weekend covers.
+    ``weekends`` (v1.7.5) is filled with ``{appid: end}`` for games that only a free weekend covers.
     """
     if steam is None:
         return {}
@@ -967,7 +967,7 @@ def read_local_achievement_progress(steam: Optional[Path], steam_id: str) -> dic
 # trying them again and again is pointless (Steam Achievement Manager shows them as
 # "protected" for the same reason).
 ACH_PERMISSION_PROTECTED_MASK = 3
-# v4.4.7: the same as bytes, for a look before the slow parsing: an int32 or a text field
+# v2.0.4: the same as bytes, for a look before the slow parsing: an int32 or a text field
 _PROTECTED_FIELD = re.compile(rb"\x02permission\x00[^\x00\x04\x08\x0c\x10\x14\x18\x1c]|\x01permission\x00[^\x00]*[1-9]",
                               re.IGNORECASE)
 
@@ -1046,7 +1046,7 @@ def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: 
                   family: Optional[Callable[[str, list[Game], set[int]], list[Game]]] = None) -> list[Game]:
     """The whole library from every available source.
 
-    ``family`` (v4.1.2) gets the SteamID64, the list and the licensed AppIDs and marks or adds borrowed games.
+    ``family`` (v1.6.9) gets the SteamID64, the list and the licensed AppIDs and marks or adds borrowed games.
 
     * With API key (+ SteamID64, auto-detected from Steam if left empty): merges Steam Web API
       cloud data with the local Steam client cache for maximum accuracy and completeness.

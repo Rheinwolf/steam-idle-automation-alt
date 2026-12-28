@@ -1,4 +1,4 @@
-"""v5.4.3: lists of one height in every mode, whole rows only, zoom steps that fit."""
+"""v3.0.5: lists of one height in every mode, whole rows only, zoom steps that fit."""
 from __future__ import annotations
 
 import os

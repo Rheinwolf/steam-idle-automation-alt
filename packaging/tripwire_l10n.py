@@ -1,4 +1,4 @@
-"""Write the texts of the tripwire page into the phone apps (v5.2.4).
+"""Write the texts of the tripwire page into the phone apps (v2.8.6).
 
     python packaging/tripwire_l10n.py && python packaging/gen_mobile_strings.py
 

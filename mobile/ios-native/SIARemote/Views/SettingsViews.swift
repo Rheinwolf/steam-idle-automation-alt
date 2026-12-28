@@ -129,7 +129,7 @@ struct PCSettingsView: View {
                 }
                 .listRowBackground(rowBackground)
 
-                // v5.5.2: at the bottom everything that can be set on the PC, and right above it whether all devices share their settings
+                // v3.1.5: at the bottom everything that can be set on the PC, and right above it whether all devices share their settings
                 SyncHere()
                 if model.ping?.canSettings == true {
                     Section { Button { options = true } label: { Label(t("pcset_title"), systemImage: "slider.horizontal.3") } } footer: { Text(t("pcset_sub")) }
@@ -170,7 +170,7 @@ struct PCSettingsView: View {
     }
 }
 
-/// One by one or combined (v5.3.4). The PC collects, so this counts for all its phones.
+/// One by one or combined (v2.9.6). The PC collects, so this counts for all its phones.
 struct WhenSection: View {
     @Environment(AppModel.self) private var model
     let at: WhenTo
@@ -203,7 +203,7 @@ struct WhenSection: View {
     }
 }
 
-/// Messages that arrive even when this app is closed: the PC sends them through the free app "ntfy" (v4.3.1).
+/// Messages that arrive even when this app is closed: the PC sends them through the free app "ntfy" (v1.8.8).
 struct PushSection: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL

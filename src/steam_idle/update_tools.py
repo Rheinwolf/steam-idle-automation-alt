@@ -35,7 +35,7 @@ def setup_file(info: updater.ReleaseInfo) -> Optional[tuple[str, str]]:
 
 
 def has_file(info: updater.ReleaseInfo) -> bool:
-    """Is there something for this copy yet? (v4.1.4: a release is visible before its files are)"""
+    """Is there something for this copy yet? (v1.7.1: a release is visible before its files are)"""
     if sys.platform == "win32":
         if self_update.detect_copy().can_swap:
             return info.asset_for("Update") is not None
@@ -65,7 +65,7 @@ def install(zip_path: Path, info: updater.ReleaseInfo, quietly: bool = False, ex
     """Put the new files in place. On failure nothing has changed. May ask Windows for admin rights.
 
     ``quietly``: an automatic update, a question of Windows would come out of nowhere.
-    ``exactly``: this version and no other (v4.6.3). The task of update_permission always takes the newest.
+    ``exactly``: this version and no other (v2.2.0). The task of update_permission always takes the newest.
     """
     copy = self_update.detect_copy()
     if not self_update.needs_elevation(copy):
@@ -170,7 +170,7 @@ def after_update(argv: list[str], settings: cfg.Settings) -> tuple[bool, Optiona
 
 
 def tidy_names() -> None:
-    """Old names in the Start menu, on the desktop and in "Installed apps" (v5.0.8). Not on the window's thread."""
+    """Old names in the Start menu, on the desktop and in "Installed apps" (v2.7.0). Not on the window's thread."""
     copy = self_update.detect_copy()
     if copy.kind != self_update.KIND_FOLDER or (everybody := start_menu.outdated(copy.folder)) is None:
         return

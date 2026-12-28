@@ -173,7 +173,7 @@ class ChatSyncTest {
         assertFalse(bert.now.canChange(g))
     }
 
-    /** v5.5.2: the own PC needs no yes. What was set here is kept until somebody has read the notice, and a no counts for good. */
+    /** v3.1.5: the own PC needs no yes. What was set here is kept until somebody has read the notice, and a no counts for good. */
     @Test fun thePcNeedsNoYes() {
         val anna = all.getValue("anna"); val bert = all.getValue("bert")
         anna.trusts = true
@@ -198,7 +198,7 @@ class ChatSyncTest {
         assertEquals(listOf(true, -1, 1), listOf(bert.notifyStarted, bert.logEvery, bert.pingCount))
     }
 
-    /** Whoever agreed to v5.3.3 agreed to the messenger, not to more. */
+    /** Whoever agreed to v2.9.5 agreed to the messenger, not to more. */
     @Test fun askedOnceMore() {
         together()
         for (c in all.values) c.widenSync(false)
@@ -220,7 +220,7 @@ class ChatSyncTest {
             assertEquals(name, Prefs(), Prefs().with(name, text))
         }
         assertEquals(setOf("log_lines", "log_source", "log_every", "log_replay", "log_speed"), Prefs(chatSyncMore = Prefs.topics - "log").kept())
-        // the same names as in AppPrefs.swift: what the phones share has to arrive on both (v5.5.1)
+        // the same names as in AppPrefs.swift: what the phones share has to arrive on both (v3.1.4)
         for (name in listOf("island_on", "island_play", "island_ach", "island_free", "island_stop", "island_clock", "app_refresh", "app_confirm", "app_rank", "shade")) assertTrue(name, name in Prefs().shared())
         // the topic that came with an update joins in where everything was shared, and only there
         fun before(topics: Set<String>) = Prefs.of(JSONObject().put("chatSyncMore", org.json.JSONArray(topics)))

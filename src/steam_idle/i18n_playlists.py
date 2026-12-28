@@ -1,4 +1,4 @@
-"""Texts of the playlists and "paid games only" (v4.5.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the playlists and "paid games only" (v2.0.8) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """
@@ -21,7 +21,7 @@ _ROWS = {
         "Paid games only", "Nur bezahlte Spiele", "Jeux payants uniquement", "Solo juegos de pago", "Solo giochi a pagamento", "Só jogos pagos",
         "Alleen betaalde games", "Tylko płatne gry", "Только платные игры", "Лише платні ігри", "Yalnızca ücretli oyunlar", "有料ゲームのみ", "仅付费游戏",
         "僅付費遊戲", "유료 게임만", "الألعاب المدفوعة فقط", "केवल पेड गेम"),
-    "pl_free_first": (      # v5.4.1
+    "pl_free_first": (      # v3.0.3
         "Free games first, then paid games", "Erst kostenlose, dann bezahlte Spiele", "D'abord les jeux gratuits, puis les payants",
         "Primero los gratuitos, luego los de pago", "Prima i gratuiti, poi quelli a pagamento", "Primeiro os gratuitos, depois os pagos",
         "Eerst gratis games, daarna betaalde", "Najpierw darmowe, potem płatne gry", "Сначала бесплатные, потом платные игры",

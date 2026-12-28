@@ -1,4 +1,4 @@
-"""The rank hunter in the classic window (v4.4.4) and the translated reasons of a cooldown."""
+"""The rank hunter in the classic window (v2.0.1) and the translated reasons of a cooldown."""
 
 import unittest
 

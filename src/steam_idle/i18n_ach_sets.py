@@ -1,4 +1,4 @@
-"""Texts for achievement sets and their goals (v4.9.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts for achievement sets and their goals (v2.5.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

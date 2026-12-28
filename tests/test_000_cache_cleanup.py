@@ -1,4 +1,4 @@
-"""v3.7.4: steam_cache.db stays open between calls (one SQLite connection per cache
+"""v1.3.1: steam_cache.db stays open between calls (one SQLite connection per cache
 folder). Windows cannot delete an open file, so a TemporaryDirectory that held a
 cache folder failed to clean up with WinError 32. This module is discovered first
 (test_000…) and makes every shutil.rmtree close the cache connections beforehand,

@@ -1,4 +1,4 @@
-"""v4.2.6: moving the folders of the program – no file may ever get lost."""
+"""v1.8.3: moving the folders of the program – no file may ever get lost."""
 import json
 import os
 import re
@@ -100,7 +100,7 @@ class DataFolder(Case):
         self.assertIsNone(fm.resume())                              # done once, not again
 
     def test_the_bar_moves_all_the_time(self):
-        """v4.5.6: it stood at 0 % while thousands of old files were deleted."""
+        """v2.1.3: it stood at 0 % while thousands of old files were deleted."""
         for n in range(30):
             self.write(self.old / f"cache/cover_cache/{n + 1000}.jpg", "small")
         self.write(self.old / "cache/steam_cache.db", "x" * (3 * fm.CHUNK))

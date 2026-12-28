@@ -110,7 +110,7 @@ class FreeEngine(ClaimMixin):
         self._games, self._active_appids = games, active_appids
         self._hand_over, self._new_login, self._login_needed = claimed, new_login, login_needed
         self._eta_stats, self._catalog, self._open_link = eta_stats, catalog_source, open_link
-        self.net_gone: Callable[[], bool] = lambda: False       # v4.8.9: the engine knows the internet is gone
+        self.net_gone: Callable[[], bool] = lambda: False       # v2.5.1: the engine knows the internet is gone
         self.closed = threading.Event()
         self.held = False                         # the Steam account is changing: nothing may start
 
@@ -132,7 +132,7 @@ class FreeEngine(ClaimMixin):
         self._status = FreeStatus(phase=self.t("free_phase_idle"), line=self.t("free_pipeline_hint"))
         self._scan_stop = threading.Event()
         self._watch_stop = threading.Event()
-        self.rests: Callable[[], bool] = lambda: False      # v4.4.0: automatic starts rest after "Stop everything"
+        self.rests: Callable[[], bool] = lambda: False      # v1.9.7: automatic starts rest after "Stop everything"
         self._owned_cache: Optional[tuple[float, set[int], set[int]]] = None
         self._history_cache: Optional[tuple[float, ClaimedHistory]] = None
         self._client_count = 0      # free DLCs only Steam itself can add, counted before every "status"
@@ -284,7 +284,7 @@ class FreeEngine(ClaimMixin):
         """Once a second from the engine: watcher, play check, running time for the estimate."""
         self._check_play(now)
         self._tick_claimer(now)
-        if self.net_gone():             # v4.8.9: a claim run waits by itself, nothing new begins
+        if self.net_gone():             # v2.5.1: a claim run waits by itself, nothing new begins
             return
         self._maybe_watch(now)
         self._renew_login_early()
@@ -914,7 +914,7 @@ class FreeEngine(ClaimMixin):
         if status == CLAIM_OK:
             self.edit_history(lambda h: h.record_success(item))
             self.log(t("free_watch_claimed", name=item.display_name))
-            self._set(claimed=self._status.claimed + 1)      # v5.3.4: the phone hears of these as well
+            self._set(claimed=self._status.claimed + 1)      # v2.9.6: the phone hears of these as well
             self._added(item)
         elif status == CLAIM_OWNED:
             self.edit_history(lambda h: h.record_skipped(item, detail, category=SKIP_CAT_OWNED))

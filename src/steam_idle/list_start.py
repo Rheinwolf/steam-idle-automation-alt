@@ -1,4 +1,4 @@
-"""Which list is chosen when a view opens: all, open, done or skipped (v5.4.1).
+"""Which list is chosen when a view opens: all, open, done or skipped (v3.0.3).
 
 Playtime, Achievements and Free Packages have tabs above their table. Every view used to begin with "All".
 ``list_start_tab`` names the tab for all of them, the three others may say something else for one view

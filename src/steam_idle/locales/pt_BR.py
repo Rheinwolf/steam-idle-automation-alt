@@ -1,4 +1,4 @@
-"""pt-BR interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""pt-BR interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "Código",
     "remote_new_code": "Novo código",
     "remote_otp_password": "Senha para códigos de uso único …",
-    "remote_otp_intro": "Desde a 3.6.5 o app do celular envia um código de uso único em cada pedido (como um app autenticador, novo a cada 30 segundos) em vez do código de 8 caracteres. Os códigos são gerados a partir desta senha. Uma aleatória é criada a cada novo código; aqui você pode gerar uma nova (128 caracteres) ou digitar a sua (16 a 128 caracteres visíveis, sem espaços). Depois todo celular precisa ler o QR code de novo.",
+    "remote_otp_intro": "Desde a 1.2.2 o app do celular envia um código de uso único em cada pedido (como um app autenticador, novo a cada 30 segundos) em vez do código de 8 caracteres. Os códigos são gerados a partir desta senha. Uma aleatória é criada a cada novo código; aqui você pode gerar uma nova (128 caracteres) ou digitar a sua (16 a 128 caracteres visíveis, sem espaços). Depois todo celular precisa ler o QR code de novo.",
     "remote_otp_current": "Senha atual: {n} caracteres (guardada criptografada no config.json no Windows).",
     "remote_otp_show": "Mostrar senha",
     "remote_otp_length": "{n} caracteres",

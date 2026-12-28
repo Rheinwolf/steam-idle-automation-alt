@@ -1,4 +1,4 @@
-"""Games Steam does not start for this account, because it holds no licence for them (v4.1.8).
+"""Games Steam does not start for this account, because it holds no licence for them (v1.7.5).
 
 They end up in the library anyway: a free weekend that is over, a refunded game, or something that was played
 once on somebody else's copy. Steam then refuses every connection for that AppID, although it runs and somebody

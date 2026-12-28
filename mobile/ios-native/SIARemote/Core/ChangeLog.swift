@@ -9,7 +9,7 @@ struct LogEntry: Equatable, Identifiable {
     var id: String { version }
 }
 
-/// The change log inside the app (v4.6.8), in the language of the phone. The texts lie translated in the
+/// The change log inside the app (v2.2.6), in the language of the phone. The texts lie translated in the
 /// repository; they are read from there and kept on this phone. Same rules as `changelog.py` and `ChangeLog.kt`,
 /// checked against the same `tests/fixtures/shared/changelog.json`.
 enum ChangeLog {
@@ -25,7 +25,7 @@ enum ChangeLog {
         case "python": return "🖥️ \(desktop)"
         case "flutter": return "🎯 \(desktop) (Flutter)"
         case "mobile": return "📱 \(phone)"
-        default: return isNewer(version, "4.7.0") ? "✨ \(desktop) + \(phone)" : ""
+        default: return isNewer(version, "2.2.8") ? "✨ \(desktop) + \(phone)" : ""
         }
     }
 
@@ -120,7 +120,7 @@ enum ChangeLog {
     }
 }
 
-/// A newer version with a file for the iPhone (v4.9.0). iOS does not let an app that came from a computer replace itself,
+/// A newer version with a file for the iPhone (v2.5.2). iOS does not let an app that came from a computer replace itself,
 /// so the app only says so and leads to the file.
 struct PhoneRelease: Codable, Equatable {
     var version: String

@@ -1,4 +1,4 @@
-"""A table that draws every row once and then only copies the finished picture (v4.1.5).
+"""A table that draws every row once and then only copies the finished picture (v1.7.2).
 
 Qt asks the delegate for every visible cell again on every frame of a scroll: with 31 rows and six
 columns that are thousands of calls between Python and C++ per frame. While the engine works in its own

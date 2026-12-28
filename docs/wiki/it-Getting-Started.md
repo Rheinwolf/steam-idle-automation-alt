@@ -9,7 +9,7 @@
 
 Puoi chiudere la finestra quando vuoi. I giochi in corso si fermano in modo pulito e il prossimo avvio riprende da dove eri rimasto.
 
-## Assistente di configurazione: le impostazioni più importanti, passo dopo passo (5.2.9)
+## Assistente di configurazione: le impostazioni più importanti, passo dopo passo (2.9.1)
 
 - **Al primo avvio** fa una domanda alla volta, in nove brevi passi: lingua, account Steam, tempo di gioco, aspetto, telefono, IA, immagini e cosa succede chiudendo la finestra. I buoni suggerimenti sono già scelti o segnati come “consigliato”.
 - **Niente è obbligatorio:** “Salta” lo chiude in qualsiasi momento e tutto si può cambiare più tardi nelle impostazioni. Chi usa già il programma non viene disturbato. Lo ritrovi quando vuoi nelle impostazioni, alla voce “Generale”.
@@ -45,7 +45,7 @@ Puoi chiudere la finestra quando vuoi. I giochi in corso si fermano in modo puli
 
 Dettagli di ogni campo: [Riferimento impostazioni](it-Settings-Reference).
 
-## La nuova finestra è fluida (4.5.0)
+## La nuova finestra è fluida (2.0.7)
 
 - **Temi e pagine:** un nuovo tema non blocca più la finestra. Ciò che vedi cambia subito, il resto segue. Pagine e menu si aprono senza animazioni lente, e i gruppi grandi di impostazioni si formano poco a poco.
 - **Luce rotante:** una cometa lenta ora scorre in modo uniforme invece di procedere a scatti.

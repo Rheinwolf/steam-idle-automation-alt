@@ -1,4 +1,4 @@
-"""Texts of the scroll and picture memory options (v4.1.5) in all 17 languages, merged into
+"""Texts of the scroll and picture memory options (v1.7.2) in all 17 languages, merged into
 :data:`i18n_qt.TEXTS`. One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ _ROWS = {
         "Мягко начинает и останавливается", "М'яко починає і зупиняється", "Yumuşak başlar ve biter",
         "なめらかに動き出し、なめらかに止まる", "柔和开始，柔和停下", "柔和開始，柔和停下", "부드럽게 시작하고 멈춤",
         "يبدأ وينتهي بلطف", "धीरे से शुरू और धीरे से रुकता है"),
-    "row_numbers": (      # v4.1.9
+    "row_numbers": (      # v1.7.6
         "Number the rows of the game lists (only a guide while scrolling, sorts nothing)",
         "Zeilen der Spielelisten durchnummerieren (nur Orientierung beim Scrollen, sortiert nichts)",
         "Numéroter les lignes des listes de jeux (simple repère pour le défilement, ne trie rien)",

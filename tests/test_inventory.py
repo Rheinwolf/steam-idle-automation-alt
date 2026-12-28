@@ -1,4 +1,4 @@
-"""The rules of the Inventory page (v4.3.6), and its desk. Steam is never asked."""
+"""The rules of the Inventory page (v1.9.3), and its desk. Steam is never asked."""
 import json
 import tempfile
 import time
@@ -240,7 +240,7 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(len(desk.plan([i for i in many if "Redline" in i.name]).lines), 1)
 
     def test_rules_are_cleaned_once_and_not_for_every_line(self):
-        """v4.8.0: with 1,137 lines the window stood still for seconds after every answer of Steam."""
+        """v2.4.2: with 1,137 lines the window stood still for seconds after every answer of Steam."""
         desk, _client, s = self.loaded()
         self.price(desk)
         desk.net_of(desk.items[0])

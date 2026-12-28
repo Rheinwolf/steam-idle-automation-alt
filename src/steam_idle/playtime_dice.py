@@ -1,4 +1,4 @@
-"""Playtimes that look as if somebody had really played (v5.5.4): "every game gets x to y hours".
+"""Playtimes that look as if somebody had really played (v3.1.7): "every game gets x to y hours".
 
 Real playtimes are not spread evenly: most games stay near the lower end and only a few get hundreds of hours. A small
 neural network has learned that from about three million played games of a public research data set, together with a table
@@ -173,7 +173,7 @@ class Dice:
 
 
 def _read(path: Path) -> Mapping[str, Any]:
-    raw = safe_store.read_json(path, {}, expect=dict) if path.exists() else {}
+    raw = safe_store.read_json(path, {}, expect=dict)      # not there yet: {}
     games = raw.get("games")
     return games if isinstance(games, dict) else {}
 

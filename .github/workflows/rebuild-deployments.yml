@@ -1,8 +1,8 @@
-# One-off (v3.7.3): replaces EVERY deployment with one named entry per release,
-# recorded in version order from the oldest (0.1.1) to the newest, so the list
+# One-off (v1.3.0): replaces EVERY deployment with one named entry per release,
+# recorded in version order from the oldest (0.0.3) to the newest, so the list
 # under "Deployments" reads in one row and the newest version is the active one.
-# Up to v3.7.2 all entries read "release" on "main" (no version), two versions
-# were recorded twice and v3.6.5/v3.6.7 were missing. Tobias asked for this on
+# Up to v1.2.9 all entries read "release" on "main" (no version), two versions
+# were recorded twice and v1.2.2/v1.2.4 were missing. Tobias asked for this on
 # 2026-12-21 ("alle ersetzen und von 0 an hochzählen").
 # Do not start it while "Release and package" is still running.
 name: Rebuild all deployments (one-off)
@@ -88,7 +88,7 @@ jobs:
           while read -r version; do
             case "$version" in
               # build jobs failed for these two; the release page lacks some downloads
-              3.6.5|3.6.7) bash packaging/record_deployment.sh "$version" failure "some downloads could not be built" ;;
+              1.2.2|1.2.4) bash packaging/record_deployment.sh "$version" failure "some downloads could not be built" ;;
               *) bash packaging/record_deployment.sh "$version" success ;;
             esac
           done < sorted.txt

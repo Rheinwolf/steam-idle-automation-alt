@@ -54,12 +54,12 @@ class FieldListTest(unittest.TestCase):
     def test_the_menu_has_every_group_once(self):
         listed = [key for _heading, keys in sf.AREAS for key in keys]
         from steam_idle.qt_ui import plan_fields
-        self.assertEqual(sorted([*listed, *plan_fields.PAGES]), sorted([g.key for g in sf.GROUPS] + ["look"]))     # v5.5.4: two are on the Playtime page
+        self.assertEqual(sorted([*listed, *plan_fields.PAGES]), sorted([g.key for g in sf.GROUPS] + ["look"]))     # v3.1.7: two are on the Playtime page
         for heading, _keys in sf.AREAS:
             self.assertTrue(all(Translator(lang)(heading) for lang in LANGS), heading)
 
     def test_every_cache_option_stands_on_the_cache_page(self):
-        """v4.8.1: they were spread over eight places."""
+        """v2.4.3: they were spread over eight places."""
         here = {i.key for _s, i in sf.group("cache").items() if isinstance(i, sf.Field)}
         wanted = {"beat_cache_days", "proton_cache_days", "proton_pause_ms", "ach_rates_days", "family_refresh_hours",
                   "ach_pace_keep_days", "rank_history_days", "ping_keep", "ping_keep_days", "net_keep", "net_keep_days", "net_keep_short", "bundles_auto",
@@ -115,7 +115,7 @@ class SettingsPageTest(unittest.TestCase):
         self.app.processEvents()
 
     def panel(self):
-        """v5.5.4: the Playtime options stand on the Playtime page."""
+        """v3.1.7: the Playtime options stand on the Playtime page."""
         self.win.open_settings("run")
         self.app.processEvents()
         panel = self.win.overview.panel
@@ -137,7 +137,7 @@ class SettingsPageTest(unittest.TestCase):
             time.sleep(0.005)
 
     def test_the_design_page_follows_the_phone(self):
-        """v5.5.2: a phone may manage the look of the PC, and the open page shows it."""
+        """v3.1.5: a phone may manage the look of the PC, and the open page shows it."""
         look = self.win.look
         for key, _control, _put in look._shows:
             self.assertTrue(hasattr(self.s, key), key)
@@ -154,7 +154,7 @@ class SettingsPageTest(unittest.TestCase):
         return False
 
     def test_settings_stand_together_in_the_middle(self):
-        """v4.2.2: on a wide screen a name stood far left and its switch far right."""
+        """v1.7.9: on a wide screen a name stood far left and its switch far right."""
         from PySide6.QtCore import QPoint, QPointF, Qt
         from PySide6.QtGui import QWheelEvent
         page = self.page
@@ -217,7 +217,7 @@ class SettingsPageTest(unittest.TestCase):
         page.change(block + "goal", "price")
         rows = page.rows()                              # price options appear with the price target
         rows[block + "price_goal"].control.setValue(0.25)
-        self.assertEqual(self.s, self.before)           # v5.5.3: these wait for "Save"
+        self.assertEqual(self.s, self.before)           # v3.1.6: these wait for "Save"
         self.assertFalse(page.bar.isHidden())
         page.save_btn.click()
         self.assertEqual([(b["goal"], b["price_goal"]) for b in self.s.plans[0]["blocks"]], [("price", 0.25)])
@@ -258,7 +258,7 @@ class SettingsPageTest(unittest.TestCase):
         self.assertIs(self.page.stack.currentWidget(), self.page.pages["library"])
 
     def test_search_leads_to_the_playtime_page(self):
-        """v5.5.4: what moved there is still found here."""
+        """v3.1.7: what moved there is still found here."""
         self.page.search.setText("how long")
         self.pump(1, lambda: self.page.results is not None and "Playtime" in self.page.results.heads)
         self.assertFalse([k for k in self.page.results.rows() if k.startswith("plan")])
@@ -274,7 +274,7 @@ class SettingsPageTest(unittest.TestCase):
             self.assertEqual(ask.call_count, 1)
 
     def test_what_builds_the_list_waits_for_the_save_button(self):
-        """v5.5.3: all changes go to the engine in one go, and the run begins again once."""
+        """v3.1.6: all changes go to the engine in one go, and the run begins again once."""
         block = "plan.old.b1."
         self.panel().change(block + "goal", "touch")
         page = self.panel()
@@ -340,7 +340,7 @@ class SettingsPageTest(unittest.TestCase):
         return got[0]
 
     def test_a_change_from_the_phone_reaches_the_open_page(self):
-        """v5.3.6: the same way as by hand, and the row on the screen shows it."""
+        """v2.9.8: the same way as by hand, and the row on the screen shows it."""
         panel = self.panel()
         rows = panel.rows()
         page = self.from_the_phone(key="max_parallel", value=9)
@@ -423,7 +423,7 @@ class SettingsPageTest(unittest.TestCase):
             cache_store.close_all()
 
     def test_folders(self):
-        """v4.2.6: every folder in one group; backups move at once, the rest with a restart."""
+        """v1.8.3: every folder in one group; backups move at once, the rest with a restart."""
         from steam_idle import config as cfg, folder_desk, folder_move as fm, window_choice
         from steam_idle.qt_ui import part_cache as pc, part_folders as pf
         for lang in LANGS:
@@ -474,7 +474,7 @@ class SettingsPageTest(unittest.TestCase):
                 start.assert_not_called()
 
     def test_connect_an_old_folder(self):
-        """v4.5.8: the old folder after a reinstall; the question says what is in it, then both sides are merged."""
+        """v2.1.5: the old folder after a reinstall; the question says what is in it, then both sides are merged."""
         import json
         from steam_idle import config as cfg, folder_desk, folder_merge, folder_move as fm
         from steam_idle.qt_ui import part_cache as pc, part_folders as pf

@@ -1,4 +1,4 @@
-"""Texts of "Inventory & market" (v4.0.4, v4.3.2) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "Inventory & market" (v1.6.1, v1.8.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 ``KEYS`` names the lines of every language block, in the same order.
 """

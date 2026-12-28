@@ -4,381 +4,389 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
-## [5.5.4] – 2026-12-28
+## [3.2.1] – 2026-12-29
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.5.3] – 2026-12-27
+## [3.1.7] – 2026-12-28
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+## [3.1.6] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`)
 
-## [5.5.2] – 2026-12-27
+## [3.1.5] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
 
-## [5.5.1] – 2026-12-27
+## [3.1.4] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`tests/test_phone_parity.py`)
 
-## [5.5.0] – 2026-12-27
+## [3.1.3] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
 
-## [5.4.9] – 2026-12-27
+## [3.1.2] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.4.8] – 2026-12-27
+## [3.1.1] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.4.7] – 2026-12-27
+## [3.1.0] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`)
 
-## [5.4.6] – 2026-12-27
+## [3.0.9] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`CoreTest.kt`)
 
-## [5.4.5] – 2026-12-27
+## [3.0.8] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
 
-## [5.4.4] – 2026-12-27
+## [3.0.7] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.4.3] – 2026-12-27
-
-Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
-
-## [5.4.2] – 2026-12-27
+## [3.0.6] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.4.1] – 2026-12-27
+## [3.0.5] – 2026-12-27
+
+Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
+
+## [3.0.4] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+## [3.0.3] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.3.9] – 2026-12-27
+## [3.0.1] – 2026-12-27
 
 Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.7] – 2026-12-27
+## [2.9.9] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.3.1] – 2026-12-26
+## [2.9.3] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.9] – 2026-12-26
+## [2.9.1] – 2026-12-26
 
 Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +9 (`mobile/android-native/app/src/test`)
 
-## [5.2.7] – 2026-12-26
+## [2.8.9] – 2026-12-26
 
 Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.5] – 2026-12-26
+## [2.8.7] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.2] – 2026-12-26
+## [2.8.4] – 2026-12-26
 
 Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
 
-## [5.2.1] – 2026-12-26
+## [2.8.3] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.0] – 2026-12-26
+## [2.8.2] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.1.6] – 2026-12-26
+## [2.7.8] – 2026-12-26
 
 Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
-## [5.1.3] – 2026-12-26
+## [2.7.5] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [5.0.1] – 2026-12-25
+## [2.6.3] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [4.9.0] – 2026-12-25
+## [2.5.2] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.8] – 2026-12-25
+## [2.5.0] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +28 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`)
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +5 (`mobile/test/log_terminal_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/test/remote_app_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [4.7.2] – 2026-12-24
+## [2.3.3] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +7 (`mobile/test/shared_test.dart`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Testy:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 ### Dodano – Natywna aplikacja na iPhone'a z Liquid Glass
 - **Te same funkcje, natywnie od nowa:** przegląd, listy z wyszukiwaniem i filtrami, dziennik, start/stop, gry jednocześnie, parowanie kodem QR lub ręcznie, przypinanie certyfikatu, kody jednorazowe, powiadomienia w tle i alarm offline – to samo API co wcześniej.
@@ -387,33 +395,33 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Ikona** dla stylu jasnego, ciemnego, barwionego i przezroczystego/barwionego szkła iOS 26.
 - **Testy:** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 ### Dodano – Ekran startowy, ukryte komputery, kody jednorazowe
 - **Ustawienia aplikacji** (koło zębate): wybór ekranu startowego – automatycznie (od razu komputer, gdy widoczny jest tylko jeden), zawsze lista, ostatnio używany komputer lub stały komputer – oraz ukrywanie komputerów na liście (pozostają sparowane i nadal powiadamiają).
 - **Kody jednorazowe** i **odnajdywanie komputera pod nowym adresem** – zobacz [wspólny dziennik zmian](CHANGELOG.md). Na iPhonie wymaga to zgody Apple na multicast, której aplikacje instalowane przez sideloading nie dostają; tam wpisz nowy adres.
 - **Testy:** +3 (`app_prefs_test.dart`), +2 z testowym komputerem (`live_pc_test.dart`), razem 30.
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### Dodano – Alarm, gdy komputer przejdzie w tryb offline
 - **Alarm offline:** przy włączonych powiadomieniach aplikacja ostrzega też, gdy komputer, który wcześniej odpowiadał, pozostaje nieosiągalny przez 15–240 minut (brak prądu, awaria, restart po aktualizacji) – raz na awarię – i informuje, gdy znów jest osiągalny. Ustawienie dla każdego komputera na stronie *Pilot* (wł., 30 minut). Android sprawdza mniej więcej co 15 minut, iOS wtedy, gdy system pozwala aplikacji działać.
 - **Testy:** 4 nowych testów (`offline_alarm_test.dart`), łącznie 25.
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### Bezpieczeństwo – Ochrona sieci na iPhonie
 - **iPhone:** aplikacja nie wyłącza już ochrony sieci Apple (App Transport Security) dla wszystkich adresów. Dozwolona pozostaje tylko sieć domowa – tyle wystarczy; połączenie z PC nadal jest sprawdzane po odcisku.
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### Bezpieczeństwo – Szyfrowane połączenie
-- **Sprawdza odcisk PC:** z PC w wersji 3.2.1 lub nowszej aplikacja używa HTTPS i akceptuje tylko certyfikat z kodu QR. Starsze PC działają dalej bez szyfrowania.
+- **Sprawdza odcisk PC:** z PC w wersji 0.7.7 lub nowszej aplikacja używa HTTPS i akceptuje tylko certyfikat z kodu QR. Starsze PC działają dalej bez szyfrowania.
 - **Nowe certyfikaty PC bez skanowania:** gdy PC utworzy nowy certyfikat, aplikacja sprawdza dowód od PC i sama go przejmuje, także w tle. Przy błędnym dowodzie zatrzymuje się i prosi o ponowne skanowanie.
 - **Parowanie przez wpisanie:** aplikacja pokazuje odcisk PC do porównania z ekranem PC. Przegląd pokazuje 🔒, gdy połączenie jest szyfrowane.
 - **Testy:** 3 nowe testy (2 z prawdziwym szyfrowanym serwerem Python), łącznie 21.
 
-## [3.0.8] – 2026-12-19
+## [0.6.5] – 2026-12-19
 
 ### Nowość – Aplikacja na telefon z Androidem i iPhone
 - **Jedna aplikacja na oba telefony:** napisana we Flutterze (`mobile/`), aby Android i iPhone zawsze miały te same funkcje i tę samą wersję. Korzysta z kodu programu Flutter na komputer (zasady kodu parowania, wersja API, zasady wyszukiwania).

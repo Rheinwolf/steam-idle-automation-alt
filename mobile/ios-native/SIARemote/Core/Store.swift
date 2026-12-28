@@ -5,7 +5,7 @@ import Security
 /// (so the background check works). Pairings of the earlier Flutter app are taken over once.
 enum Keychain {
     static let service = "io.github.rheinwolf.steamidle.remote.native"
-    /// Where flutter_secure_storage kept them (the Flutter app until 3.8.0).
+    /// Where flutter_secure_storage kept them (the Flutter app until 1.3.7).
     static let flutterService = "flutter_secure_storage_service"
 
     /// `group`: the name under which the app and its widgets share an entry, nil = this program's own.
@@ -75,7 +75,7 @@ final class Store: @unchecked Sendable {
         self.change { list in for i in list.indices where list[i].id == id { change(&list[i]) } }
     }
 
-    // MARK: - the demo (v5.3.7), the same rules as in Store.kt
+    // MARK: - the demo (v2.9.9), the same rules as in Store.kt
 
     /// When the user was last seen in the demo, nil = it is not open. Never written down: a restart of the app always ends it.
     private var demoAt: Date?

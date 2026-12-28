@@ -1,4 +1,4 @@
-"""Free Packages waits for a new Steam sign-in; everything else keeps running (v4.4.3).
+"""Free Packages waits for a new Steam sign-in; everything else keeps running (v2.0.0).
 
 Steam's web login lasts about a day. When it has run out and cannot be renewed quietly, the claimer
 stays in this wait instead of ending behind a message box. It goes on as soon as a new login is there,

@@ -1,4 +1,4 @@
-"""zh-TW interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""zh-TW interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "程式碼",
     "remote_new_code": "新程式碼",
     "remote_otp_password": "一次性程式碼的密碼 …",
-    "remote_otp_intro": "從 3.6.5 版起，手機應用在每次請求時傳送一次性程式碼（像驗證器應用一樣，每 30 秒更新），而不是 8 位程式碼。程式碼由此密碼生成。每次生成新程式碼時都會建立一個隨機密碼；您可以在這裡生成新的（128 個字元）或輸入自己的（16 到 128 個可見字元，不含空格）。之後每部手機都需要重新掃描二維碼。",
+    "remote_otp_intro": "從 1.2.2 版起，手機應用在每次請求時傳送一次性程式碼（像驗證器應用一樣，每 30 秒更新），而不是 8 位程式碼。程式碼由此密碼生成。每次生成新程式碼時都會建立一個隨機密碼；您可以在這裡生成新的（128 個字元）或輸入自己的（16 到 128 個可見字元，不含空格）。之後每部手機都需要重新掃描二維碼。",
     "remote_otp_current": "當前密碼：{n} 個字元（在 Windows 上加密儲存在 config.json 中）。",
     "remote_otp_show": "顯示密碼",
     "remote_otp_length": "{n} 個字元",

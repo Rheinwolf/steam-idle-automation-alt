@@ -223,7 +223,7 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "",
             return path
         raise SteamworksError(f"Steamworks library not found: {path}")
 
-    from . import config as cfg   # only for the search: 32 helpers need not carry the settings (v4.4.5)
+    from . import config as cfg   # only for the search: 32 helpers need not carry the settings (v2.0.2)
     from . import steamclient
 
     plat = sys.platform if platform is None else platform
@@ -379,7 +379,7 @@ class Steamworks:
         return self._fn(f"SteamAPI_ISteamApps_{method}", restype, [c_void_p, *argtypes])
 
     def owns_app(self, appid: int) -> Optional[bool]:
-        """v4.8.3: does this account have that app or DLC? ``None`` = Steam gives no answer."""
+        """v2.4.5: does this account have that app or DLC? ``None`` = Steam gives no answer."""
         apps = self._apps()
         if not apps:
             return None
@@ -497,7 +497,7 @@ class Steamworks:
         their names in ``self.last_skipped``.
 
         An achievement Steam refuses (``self.last_refused`` counts them) costs no pause: nothing
-        was unlocked, so there is nothing to keep apart (v4.8.3).
+        was unlocked, so there is nothing to keep apart (v2.4.5).
 
         Returns ``(newly_unlocked, total, remaining_locked)``. When ``delay_seconds`` > 0,
         ``StoreStats`` is called after each individual achievement so Steam records
@@ -508,12 +508,12 @@ class Steamworks:
         kept), and with ``delay_max_seconds`` > ``delay_seconds`` every pause is a
         random length in between.
 
-        Playthrough pace (v3.9.7): ``planner(locked, all_unprotected)`` returns the order and
+        Playthrough pace (v1.5.4): ``planner(locked, all_unprotected)`` returns the order and
         the seconds to wait before each achievement (see :mod:`unlock_pacing`); the delay
         arguments are not used then. ``on_wait(number, planned, seconds)`` runs before each wait.
-        ``settle(seconds)`` has the last word on a wait, e.g. to keep the night free (v4.9.2).
+        ``settle(seconds)`` has the last word on a wait, e.g. to keep the night free (v2.5.4).
 
-        ``on_start(already_unlocked, total)`` runs once before the first unlock (v4.6.1): the
+        ``on_start(already_unlocked, total)`` runs once before the first unlock (v2.1.8): the
         window counts from there, because the library may be older or newer than this run.
         """
         total = self.load_stats()
@@ -686,7 +686,7 @@ class Steamworks:
         return items
 
     def achievement_states(self, load: bool = True) -> dict[str, bool]:
-        """API name -> unlocked (v4.9.7). ``load=False`` reads what Steam holds right now, after a change."""
+        """API name -> unlocked (v2.5.9). ``load=False`` reads what Steam holds right now, after a change."""
         if load and not self.load_stats():
             return {}
         stats = self._user_stats()
@@ -709,7 +709,7 @@ class Steamworks:
 
         Returns ``(name, result)`` pairs, result = ``unlocked``, ``locked``,
         ``unchanged``, ``protected``, ``closed``, ``unknown`` or ``failed``. ``closed``: not unlocked,
-        because they need a DLC the account lacks or are archived (v4.9.7); locking them again is fine.
+        because they need a DLC the account lacks or are archived (v2.5.9); locking them again is fine.
         """
         total = self.load_stats()
         stats = self._user_stats()

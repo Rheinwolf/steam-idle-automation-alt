@@ -1,4 +1,4 @@
-"""Achievements that belong to a DLC the account does not have (v4.8.3).
+"""Achievements that belong to a DLC the account does not have (v2.4.5).
 
 Since October 2026 a game can sort its achievements into sets, and a set can belong to a DLC. Steam does not
 unlock an achievement of a DLC set for somebody who cannot play that DLC, nor one of an archived set. A game with
@@ -151,7 +151,7 @@ def report(left_out: Iterable[str], shut: Mapping[str, int], sets: Mapping[str, 
            beyond: Iterable[str] = ()) -> str:
     """The JSON behind :data:`LINE`: how many *locked* achievements are out of reach, per DLC.
 
-    ``beyond``: within reach, but past the goal of their set (v4.9.7, ach_sets.py)."""
+    ``beyond``: within reach, but past the goal of their set (v2.5.9, ach_sets.py)."""
     counts: dict[int, int] = {}
     past, goal = set(beyond), 0
     for name in left_out:
@@ -192,7 +192,7 @@ class Verdict:
     archived: int = 0
     done: bool = False           # everything else is unlocked: the game waits for the DLC
     opened: float = 0.0          # when the DLC was opened in Steam from here
-    goal: int = 0                # locked ones past the goal of their set (v4.9.7)
+    goal: int = 0                # locked ones past the goal of their set (v2.5.9)
 
     @property
     def count(self) -> int:
@@ -386,7 +386,7 @@ def blocked(appid: int) -> int:
 
 
 def past_goal(appid: int) -> int:
-    """Locked achievements that stay locked because their set is where it should be (v4.9.7)."""
+    """Locked achievements that stay locked because their set is where it should be (v2.5.9)."""
     found = verdict(appid)
     return found.goal if found is not None else 0
 

@@ -1,4 +1,4 @@
-"""Changing the Steam account behind a window (v4.0.2) – no window in here.
+"""Changing the Steam account behind a window (v1.5.9) – no window in here.
 
 A mixin of :class:`steam_idle.qt_ui.live.QtEngine`. What a switch does to Steam and to the files is
 decided in :mod:`account_switch`; this is only the order around it: stop what runs -> switch on a
@@ -160,7 +160,7 @@ class AccountsMixin:
             modes = acc.ProfileStore(cfg.DATA_DIR).last_modes(a.steam_id)
         if after == acc.AFTER_NONE or out.code not in ("lists", acc.OK):
             modes = []                  # never start anything on an account nobody confirmed
-        stops = self.stops              # v4.4.0: "Stop everything" while the library loads calls it off
+        stops = self.stops              # v1.9.7: "Stop everything" while the library loads calls it off
         self._load_library(lambda _games: self._account_resume(modes) if stops == self.stops else None)
 
     def _account_resume(self, modes: list[str]) -> None:
@@ -189,7 +189,7 @@ class AccountsMixin:
             safe_store.forget(path)
         fresh = cfg.load_settings()
         if playlists.has_plan(self.settings):
-            plans.adopt(fresh, self._plan_name)      # an account that was put away before v5.5.4
+            plans.adopt(fresh, self._plan_name)      # an account that was put away before v3.1.7
         for f in dataclasses.fields(fresh):      # in place: window and engine share this object
             setattr(self.settings, f.name, getattr(fresh, f.name))
         self._sync_secrets()

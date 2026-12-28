@@ -9,7 +9,7 @@
 | `tests/` | test Python (`unittest`), finte librerie Steam in C |
 | `packaging/` | script PyInstaller/Inno Setup, aiuti per la build |
 | `docs/` | `REMOTE_API.md`, traduzioni in `docs/i18n/<lang>/`, **questa wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Avviare e testare
 
@@ -37,15 +37,15 @@ Ogni push su `main` crea una release `v<VERSION>`: Setup/Portable Windows, macOS
 
 Una release viene costruita solo dopo che il job `verify` (`python -m unittest`) è stato superato.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 Il programma usa lo SQLite fissato in `third_party/sqlite` (`VERSION.json` contiene la versione e lo SHA3-256 di ogni file di sqlite.org). La build Windows dell’app Python prende il `sqlite3.dll` ufficiale di quella versione. Il job CI *SQLite is the newest release* diventa rosso quando sqlite.org ne ha uno più recente: esegui `python packaging/sqlite_latest.py --update` e fai il commit di `third_party/sqlite`.
 
-## Cache Free Packages per tipo (3.7.7)
+## Cache Free Packages per tipo (1.3.4)
 
 La ricerca nello Store viene eseguita una volta per tipo di contenuto (`stream_all_kinds` / `FreeScanOptions.onlyKind`), prima i tipi mostrati; il filtro si applica alla visualizzazione (`cached_kinds_view` / `filterAndSort`). `cache_store` esegue un `wal_checkpoint` passivo dopo ogni salvataggio e `TRUNCATE` alla chiusura; `info()` conta la parte `items` come voci e ogni riga come dimensione.
 
-## Setup di anteprima per pull request (3.7.8)
+## Setup di anteprima per pull request (1.3.5)
 
 `.github/workflows/preview-setup.yml` crea il Setup x64, poi il `…-Windows-Setup.exe` combinato con `installer_combo.iss` (senza i programmi ARM64; lo script li aggiunge solo se presenti), esegue l'autotest della finestra di installazione e lo carica come artefatto `preview-windows-setup` (conservato 7 giorni). Un push più recente sulla stessa pull request annulla la build precedente.
 

@@ -1,4 +1,4 @@
-"""The counter left of the titles (v4.1.9): shows the place in the list and sorts nothing. No network, no Steam."""
+"""The counter left of the titles (v1.7.6): shows the place in the list and sorts nothing. No network, no Steam."""
 import importlib.util
 import os
 import sys

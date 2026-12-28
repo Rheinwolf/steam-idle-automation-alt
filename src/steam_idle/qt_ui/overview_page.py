@@ -125,7 +125,7 @@ class OverviewPage(QWidget):
         for mode, btn in self.run_buttons.items():
             btn.clicked.connect(lambda _c=False, m=mode: self.toggle_run(m))
             run.addWidget(btn)
-        self.what = ComboBox(self)               # v4.5.1: whole library, paid games or a playlist
+        self.what = ComboBox(self)               # v2.0.8: whole library, paid games or a playlist
         self.what.setMinimumWidth(220)
         self.what.currentIndexChanged.connect(self._what_changed)
         self.what_pair = self._pair(CaptionLabel(plain(t("pl_what")), self), self.what)
@@ -190,7 +190,7 @@ class OverviewPage(QWidget):
         self.ach_table = AchTable(self)
         root.addWidget(self.ach_table)
 
-        # v5.5.4: the list, or in its place the blocks of the Playtime plan
+        # v3.1.7: the list, or in its place the blocks of the Playtime plan
         self.panel: Optional[PlanPanel] = None
         self.list_box = QWidget(self)
         listed = QVBoxLayout(self.list_box)
@@ -273,13 +273,13 @@ class OverviewPage(QWidget):
         self.kind_boxes[KIND_FAMILY].hide()
         self.column_search = ColumnSearch(self, self.table, (c for c in COLUMNS if c != COL_PLACE), t)
         self.column_search.changed.connect(self.apply_search)
-        self.upper_head = StrongBodyLabel("", self)     # v5.4.1: free and paid games in two tables
+        self.upper_head = StrongBodyLabel("", self)     # v3.0.3: free and paid games in two tables
         self.upper_head.hide()
         listed.addWidget(self.upper_head)
         listed.addWidget(self.column_search)
         self.stack = TableStack(self, self.table, int(s.qt_run_split))
         self.stack.moved.connect(lambda percent: win.set_option("qt_run_split", percent))
-        self.room = Room(self, self.stack)      # v5.4.3: as high as in the other modes
+        self.room = Room(self, self.stack)      # v3.0.5: as high as in the other modes
         win.sizes.add(lambda: self.mode, self, self.room, self.table)
         listed.addWidget(self.room, 1)
         self.lower: Optional[LowerTable] = None         # made when it is needed for the first time
@@ -334,7 +334,7 @@ class OverviewPage(QWidget):
             self.lower.follow.columns()
         self.column_search.place()
 
-    # -- one or two tables (v5.4.1) ------------------------------------------------
+    # -- one or two tables (v3.0.3) ------------------------------------------------
     def tables(self) -> list[FastTable]:
         """Those that exist; the lower one can be hidden."""
         return [self.table] if self.lower is None else [self.table, self.lower.table]
@@ -845,7 +845,7 @@ class OverviewPage(QWidget):
         self._update_numbers()
 
     def start_tab(self, mode: str) -> None:
-        """The view is about to be opened: with the list the settings name (v5.4.1)."""
+        """The view is about to be opened: with the list the settings name (v3.0.3)."""
         tab = list_start.tab(self.win.settings, mode)
         if not list_start.every_time(self.win.settings) or tab == self._tab_of[mode]:
             return

@@ -1,4 +1,4 @@
-"""Idle schedules (v3.8.1): when each function may run.
+"""Idle schedules (v1.3.8): when each function may run.
 
 A schedule is a list of *rules*. Every rule names the functions it is for
 (Playtime, Achievements, card farming, Free Packages), the weekdays, a time

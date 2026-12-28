@@ -2,7 +2,7 @@
 
 Why: the ready-made bootloader from PyPI is byte-for-byte the same in thousands
 of malware samples, so Microsoft Defender's machine learning tends to call every
-.exe that carries it a "Trojan" (it did so for v3.5.7). The release builds the
+.exe that carries it a "Trojan" (it did so for v1.1.4). The release builds the
 bootloader from source (PYINSTALLER_COMPILE_BOOTLOADER=1, pip --no-binary).
 
 This script downloads the official wheel of the SAME PyInstaller version and
@@ -25,7 +25,7 @@ NAMES = ("run.exe", "runw.exe")
 
 
 def bootloader_target() -> tuple[str, str]:
-    """``(bootloader folder, wheel platform)`` of this machine: x64 or native ARM64 (v3.6.1)."""
+    """``(bootloader folder, wheel platform)`` of this machine: x64 or native ARM64 (v1.1.8)."""
     import platform  # noqa: PLC0415
 
     if platform.machine().strip().lower() in ("arm64", "aarch64"):

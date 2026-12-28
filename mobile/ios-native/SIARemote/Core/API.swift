@@ -5,11 +5,11 @@ import UIKit
 /// Why a call failed, so the screen can say it in the user's words.
 enum ApiError: Error, Equatable {
     case offline(String)
-    /// The way through the letter box failed too (v4.5.9): offline, silent, key, limit, gone, net or http.
+    /// The way through the letter box failed too (v2.1.6): offline, silent, key, limit, gone, net or http.
     case road(String)
     /// [serverTime]: Unix time the PC sent with the refusal; [otp] false = the PC takes no one-time codes.
     case auth(serverTime: Int?, otp: Bool)
-    /// Somebody signed this phone off, on the PC or on an admin phone (v4.9.5).
+    /// Somebody signed this phone off, on the PC or on an admin phone (v2.5.7).
     case signedOut
     case locked
     case tooNew(Int)
@@ -87,7 +87,7 @@ private final class PinDelegate: NSObject, URLSessionDelegate, @unchecked Sendab
 
 /// Client for the remote API v1 of one PC (docs/REMOTE_API.md), the same rules as the Android app:
 /// certificate pinning, renewal by proof, one-time codes with clock correction, pairing-code fallback.
-/// Since v4.9.5 the shared pairing code only opens the door: the phone brings a secret of its own (`settle`) and
+/// Since v2.5.7 the shared pairing code only opens the door: the phone brings a secret of its own (`settle`) and
 /// signs with that from then on, so the PC can give it rights of its own and sign off this phone alone.
 final class API: @unchecked Sendable {
     static let supportedApi = 1
@@ -147,7 +147,7 @@ final class API: @unchecked Sendable {
         return GamePage(total: J.i(j["total"]), offset: J.i(j["offset"]), items: J.ml(j["items"]).map(Game.init))
     }
 
-    /// From line number [after] on, or the newest. A PC before v4.8.6 always sends the newest. `src`: `file` or `app`.
+    /// From line number [after] on, or the newest. A PC before v2.4.8 always sends the newest. `src`: `file` or `app`.
     /// The PC may `wait` so many seconds for a new line, on every way.
     func logPage(_ n: Int = 150, after: Int? = nil, wait: Int = 0, src: String = "") async throws -> LogPage {
         let path = "log?page=1&n=\(n)" + (after.map { "&after=\($0)" } ?? "") + (src.isEmpty ? "" : "&src=\(src)") + (wait > 0 ? "&wait=\(wait)" : "")
@@ -158,19 +158,23 @@ final class API: @unchecked Sendable {
         return page
     }
 
-    /// State and channel of the push messages (PC v4.3.1+).
+    /// State and channel of the push messages (PC v1.8.8+).
     func push() async throws -> PushInfo { PushInfo(try await call("GET", "push")) }
 
-    /// Statistics, rank and schedules (PC v4.4.8+).
+    /// Statistics, rank and schedules (PC v2.0.5+).
     func details() async throws -> Details { Details(try await call("GET", "details")) }
     /// The year in review; `year` 0 = the one the PC looks back on.
     func review(_ year: Int) async throws -> YearReview { YearReview(try await call("GET", year > 0 ? "review?year=\(year)" : "review")) }
+    /// The hours of the friends beside the own ones (PC v3.2.1+).
+    func friends(_ ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> FriendPage {
+        FriendPage(try await call("GET", "friends?" + ask.query(offset: offset, limit: limit, opened: opened)))
+    }
     func game(_ appid: Int) async throws -> GameDetails { GameDetails(try await call("GET", "game?appid=\(appid)")) }
     func achievements(_ appid: Int) async throws -> AchievementList {
         let j = try await call("GET", "achievements?appid=\(appid)")
         return AchievementList(items: J.ml(j["items"]).map(AchievementItem.init), error: J.s(j["error"]))
     }
-    /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
+    /// The Steam sign-in the PC hands to this phone (PC v2.0.3+).
     func steamLogin() async throws -> LoginInfo { LoginInfo(try await call("GET", "steam_login")) }
 
     func events(since: Int) async throws -> EventPage {
@@ -185,13 +189,13 @@ final class API: @unchecked Sendable {
         return J.s(try await call("POST", "action", body: body)["message"])
     }
 
-    /// Asks the PC for a key of the self-destruct mode; its timer starts there, right now (v5.0.4).
+    /// Asks the PC for a key of the self-destruct mode; its timer starts there, right now (v2.6.6).
     func arm() async throws -> Armed { Armed(try await call("POST", "action", body: ["action": "boom_arm"])) }
 
-    /// The letter box of the PC, nil = none (v4.5.9).
+    /// The letter box of the PC, nil = none (v2.1.6).
     func road() async throws -> RelayWay? { RelayWay(try await call("GET", "relay")) }
 
-    /// One round trip phone → PC → phone with a stopwatch (v4.6.8), over the way every call takes right now.
+    /// One round trip phone → PC → phone with a stopwatch (v2.2.6), over the way every call takes right now.
     /// Finding out which way that is does not count; connecting, encrypting and the PC's answer do.
     func timedPing() async throws -> (ms: Double, far: Bool) {
         func stop(_ work: () async throws -> JSON) async throws -> Double {
@@ -223,7 +227,7 @@ final class API: @unchecked Sendable {
         }
     }
 
-    /// The PC's history of the pings from `since` (milliseconds, 0 = all) on (PC v4.7.2+).
+    /// The PC's history of the pings from `since` (milliseconds, 0 = all) on (PC v2.3.3+).
     func pings(since: Int = 0, limit: Int = 200) async throws -> PingHistory {
         PingHistory(try await call("GET", "pings?since=\(since)&limit=\(limit)"))
     }
@@ -231,7 +235,7 @@ final class API: @unchecked Sendable {
     /// Brings measurements to the PC, gives a mark back or asks for one: docs/REMOTE_API.md, "Pings".
     func sendPings(_ body: JSON) async throws -> JSON { try await call("POST", "pings", body: body) }
 
-    /// The PC's addresses and its outages, the newest `limit` of them (PC v5.2.3+).
+    /// The PC's addresses and its outages, the newest `limit` of them (PC v2.8.5+).
     func net(limit: Int) async throws -> NetBook { NetBook(try await call("GET", "net?limit=\(limit)")) }
 
     /// The report about an outage was read here.
@@ -239,12 +243,12 @@ final class API: @unchecked Sendable {
 
     func sendAddresses(_ body: JSON) async throws { _ = try await call("POST", "net", body: body) }
 
-    // MARK: - the phones of the PC (v4.9.5)
+    // MARK: - the phones of the PC (v2.5.7)
 
     /// Only an admin phone gets them.
     func phones() async throws -> Fleet { Fleet(try await call("GET", "phones")) }
 
-    /// A QR code that lets another phone in, only for an admin phone (PC v5.2.6+). The one before is void.
+    /// A QR code that lets another phone in, only for an admin phone (PC v2.8.8+). The one before is void.
     func invite(role: String, minutes: Int, count: Int) async throws -> Invitation {
         Invitation(J.m(try await call("POST", "phones", body: ["do": "invite", "role": role, "minutes": minutes, "count": count])["invite"]))
     }
@@ -254,18 +258,18 @@ final class API: @unchecked Sendable {
         _ = try await call("POST", "phones", body: more.merging(["do": what, "id": id]) { $1 })
     }
 
-    /// What the PC makes of a spoken sentence (v5.4.8). It only answers, nothing happens yet.
+    /// What the PC makes of a spoken sentence (v3.1.1). It only answers, nothing happens yet.
     func voice(_ text: String, _ lang: String) async throws -> Heard {
         Heard(try await call("GET", "voice?q=\(text.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")&lang=\(lang)"))
     }
     /// Names of games, so that the speech recognition expects them.
     func voiceHints() async throws -> [String] { try await call("GET", "voice")["hints"] as? [String] ?? [] }
 
-    // MARK: - the settings of the program (v5.3.6), in the language of this phone
+    // MARK: - the settings of the program (v2.9.8), in the language of this phone
 
     private func options(_ name: String = "", _ value: String = "") async throws -> JSON {
         let more = name.isEmpty ? "" : "&\(name)=\(value.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")"
-        return try await call("GET", "settings?lang=\(L10n.language)&parts=1&saves=1&steps=1\(more)") // this app knows buttons and what is only on the PC (v5.5.2), the Save button (v5.5.3) and the blocks of Playtime (v5.5.4)
+        return try await call("GET", "settings?lang=\(L10n.language)&parts=1&saves=1&steps=1\(more)") // this app knows buttons and what is only on the PC (v3.1.5), the Save button (v3.1.6) and the blocks of Playtime (v3.1.7)
     }
     func optionMenu() async throws -> OptionMenu { OptionMenu(try await options()) }
     func optionPage(_ key: String) async throws -> OptionPage { OptionPage(try await options("group", key)) }
@@ -274,16 +278,16 @@ final class API: @unchecked Sendable {
     func setOption(_ key: String, _ value: OptionValue, sure: Bool) async throws -> JSON {
         try await call("POST", "settings", body: ["key": key, "value": value.json, "lang": L10n.language, "sure": sure, "parts": true, "saves": true, "steps": true])
     }
-    /// v5.5.3: the page as it would look with these values (`save` false: the PC keeps nothing), or all of them saved in one go.
+    /// v3.1.6: the page as it would look with these values (`save` false: the PC keeps nothing), or all of them saved in one go.
     func sendOptions(_ values: [String: OptionValue], _ group: String, save: Bool) async throws -> JSON {
         try await call("POST", "settings", body: [save ? "values" : "try": values.mapValues(\.json), "group": group, "lang": L10n.language, "parts": true, "saves": true, "steps": true])
     }
-    /// Presses a button of the settings on the PC (v5.5.2).
+    /// Presses a button of the settings on the PC (v3.1.5).
     func pressOption(_ key: String) async throws -> JSON {
         try await call("POST", "settings", body: ["action": key, "lang": L10n.language, "parts": true, "saves": true, "steps": true])
     }
 
-    /// The post office of the messenger (v4.9.6); what goes through is sealed already.
+    /// The post office of the messenger (v2.5.8); what goes through is sealed already.
     func chat(_ method: String, _ what: String, _ body: JSON? = nil) async throws -> JSON { try await call(method, "chat/\(what)", body: body) }
 
     /// What a new phone brings to the PC: the `key` it signs with from now on, and how it is shown there.
@@ -298,7 +302,7 @@ final class API: @unchecked Sendable {
     /// The same as one line, to notice that something of it changed.
     private static func line(_ facts: JSON) -> String { ["name", "model", "os", "app"].map { J.s(facts[$0]) }.joined(separator: "\n") }
 
-    /// Pairs through the letter box (v5.1.0): the PC lets this phone in with its own `key` and tells what it would have learned at home.
+    /// Pairs through the letter box (v2.7.2): the PC lets this phone in with its own `key` and tells what it would have learned at home.
     static func join(_ invite: RelayWay, key: String) async throws -> JSON {
         let (code, json) = try await invite.call(pairSecret: invite.access, "POST", "phones", body: joining(key))
         if code == 429 { throw ApiError.locked }
@@ -308,7 +312,7 @@ final class API: @unchecked Sendable {
         return json
     }
 
-    /// Gets this phone a key of its own, tells the PC when its name or iOS changed (v5.1.1), and gets the way to the letter box that belongs to it. `p` and `s`: what the PC just said.
+    /// Gets this phone a key of its own, tells the PC when its name or iOS changed (v2.7.3), and gets the way to the letter box that belongs to it. `p` and `s`: what the PC just said.
     func settle(_ p: Ping, _ s: Status) async throws {
         var me = s.me
         let told = API.line(await API.facts()), first = !pc.own
@@ -417,7 +421,7 @@ final class API: @unchecked Sendable {
     /// Was it only the clock, or a PC without one-time codes? false = the PC really does not take this code.
     private func corrected(_ serverTime: Int?, _ otp: Bool) -> Bool {
         guard pc.own || useOtp else { return false }
-        guard let serverTime, otp else { return !pc.own && ApiMemory.shared.markNoOtp(baseURL) } // PC before v3.6.5 or without encryption
+        guard let serverTime, otp else { return !pc.own && ApiMemory.shared.markNoOtp(baseURL) } // PC before v1.2.2 or without encryption
         let offset = serverTime - Int(Date().timeIntervalSince1970)
         if abs(offset - ApiMemory.shared.offset(baseURL)) < 20 { return false }
         ApiMemory.shared.setOffset(baseURL, offset)

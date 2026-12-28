@@ -9,7 +9,7 @@
 | `tests/` | اختبارات Python ‏(`unittest`)، مكتبات Steam وهمية بلغة C |
 | `packaging/` | سكربتات PyInstaller/Inno Setup، أدوات مساعدة للبناء |
 | `docs/` | ‏`REMOTE_API.md`، الترجمات في `docs/i18n/<lang>/`، **هذا الويكي في `docs/wiki/`** |
-| `.github/workflows/` | ‏`tests.yml`، `mac-files.yml`، `retry-macs.yml`، `release.yml`، `deploy.yml`، `wiki.yml` |
+| `.github/workflows/` | ‏`tests.yml`، `mac-files.yml`، `retry-macs.yml`، `release.yml`، `deploy.yml`، `audit.yml`، `wiki.yml` |
 
 ## التشغيل والاختبار
 
@@ -37,15 +37,15 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 لا يُبنى الإصدار إلا بعد نجاح مهمة `verify` (`python -m unittest`).
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 يستخدم البرنامج إصدار SQLite المثبّت في `third_party/sqlite` (يحفظ `VERSION.json` الإصدار وقيمة SHA3-256 لكل ملف من sqlite.org). يأخذ بناء Windows لتطبيق Python ملف `sqlite3.dll` الرسمي من ذلك الإصدار. تصبح مهمة CI *SQLite is the newest release* حمراء عند صدور نسخة أحدث على sqlite.org: شغّل `python packaging/sqlite_latest.py --update` ثم أرسل `third_party/sqlite`.
 
-## ذاكرة Free Packages حسب النوع (3.7.7)
+## ذاكرة Free Packages حسب النوع (1.3.4)
 
 يجري بحث المتجر مرة لكل نوع محتوى (`stream_all_kinds` / `FreeScanOptions.onlyKind`)، والأنواع المعروضة أولًا؛ ويُطبَّق الفلتر عند العرض (`cached_kinds_view` / `filterAndSort`). ينفّذ `cache_store` عملية `wal_checkpoint` سلبية بعد كل حفظ و`TRUNCATE` عند الإغلاق؛ ويعدّ `info()` جزء `items` إدخالات وكل الصفوف حجمًا.
 
-## مثبّت المعاينة لكل طلب سحب (3.7.8)
+## مثبّت المعاينة لكل طلب سحب (1.3.5)
 
 يبني `.github/workflows/preview-setup.yml` مثبّت x64، ثم الملف المشترك `…-Windows-Setup.exe` عبر `installer_combo.iss` (من دون برامج ARM64، إذ لا يضيفها السكربت إلا إن وُجدت)، ويشغّل الاختبار الذاتي لنافذة المثبّت ويرفعه كأثر باسم `preview-windows-setup` (يُحفظ 7 أيام). ويلغي أي دفع أحدث إلى طلب السحب نفسه البناء الأقدم.
 

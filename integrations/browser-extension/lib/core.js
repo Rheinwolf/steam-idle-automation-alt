@@ -30,7 +30,7 @@ export function parseCode(text) {
   return found && port >= 1024 && port <= 65535 ? { port, key: found[2] } : null;
 }
 
-/** Is "5.1.7" newer than "5.1.6"? */
+/** Is "2.7.9" newer than "2.7.8"? */
 export function isNewer(there, here) {
   const [a, b] = [there, here].map((v) => String(v ?? "").split(".").map(Number));
   if (a.length !== 3 || [...a, ...b].some((n) => !Number.isInteger(n))) return false;

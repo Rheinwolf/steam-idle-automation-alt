@@ -1,4 +1,4 @@
-"""Free games at Epic, GOG and Prime Gaming (v5.0.2), without asking a store."""
+"""Free games at Epic, GOG and Prime Gaming (v2.6.4), without asking a store."""
 from __future__ import annotations
 
 import datetime as dt

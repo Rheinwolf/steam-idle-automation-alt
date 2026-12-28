@@ -1,4 +1,4 @@
-"""The setup assistant (v5.2.9): the most important settings one after the other, plainly on top of the window.
+"""The setup assistant (v2.9.1): the most important settings one after the other, plainly on top of the window.
 
 One question per step. Everything counts at once, exactly as in the settings, and uses the same controls where there
 are some; "Next" without a click changes nothing. "Skip", Esc and the last button only close it. What the answers

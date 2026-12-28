@@ -1,4 +1,4 @@
-"""ja interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""ja interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "コード",
     "remote_new_code": "新しいコード",
     "remote_otp_password": "ワンタイムコード用パスワード …",
-    "remote_otp_intro": "バージョン 3.6.5 以降、スマホアプリは 8 文字のコードの代わりに、リクエストごとにワンタイムコード（認証アプリのように 30 秒ごとに更新）を送ります。コードはこのパスワードから生成されます。新しいコードを作るたびにランダムなパスワードが作成されます。ここで新しく生成（128 文字）するか、自分で入力（16～128 文字の表示可能な文字、空白なし）できます。その後、各スマホで QR コードを再スキャンする必要があります。",
+    "remote_otp_intro": "バージョン 1.2.2 以降、スマホアプリは 8 文字のコードの代わりに、リクエストごとにワンタイムコード（認証アプリのように 30 秒ごとに更新）を送ります。コードはこのパスワードから生成されます。新しいコードを作るたびにランダムなパスワードが作成されます。ここで新しく生成（128 文字）するか、自分で入力（16～128 文字の表示可能な文字、空白なし）できます。その後、各スマホで QR コードを再スキャンする必要があります。",
     "remote_otp_current": "現在のパスワード：{n} 文字（Windows では config.json に暗号化して保存）。",
     "remote_otp_show": "パスワードを表示",
     "remote_otp_length": "{n} 文字",

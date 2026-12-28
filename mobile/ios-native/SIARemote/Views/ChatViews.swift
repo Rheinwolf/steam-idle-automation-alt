@@ -1,7 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// All chats, and everybody one could write to (v4.9.6).
+/// All chats, and everybody one could write to (v2.5.8).
 struct ChatsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d
@@ -421,7 +421,7 @@ private struct SyncAsk: View {
     }
 }
 
-/// This phone took part by itself, because its PC shares its settings from the start (v5.5.2). Said once, and one tap takes it back.
+/// This phone took part by itself, because its PC shares its settings from the start (v3.1.5). Said once, and one tap takes it back.
 struct SyncNews: View {
     @Environment(AppModel.self) private var model
 
@@ -457,7 +457,7 @@ struct SyncHere: View {
     }
 }
 
-/// This phone agreed when only the messenger was shared (v5.3.3): the other settings too? `no`: the question comes by itself.
+/// This phone agreed when only the messenger was shared (v2.9.5): the other settings too? `no`: the question comes by itself.
 private struct MoreAsk: View {
     @Environment(AppModel.self) private var model
     var no: Bool

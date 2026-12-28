@@ -42,7 +42,7 @@ from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .freepackages import SteamWebSession, verify_session
 
 STEAM_LOGIN_URL = "https://store.steampowered.com/login/?redir="
-# Steam's own way to a fresh cookie: whoever is still remembered there comes back signed in (v4.4.3).
+# Steam's own way to a fresh cookie: whoever is still remembered there comes back signed in (v2.0.0).
 STEAM_REFRESH_URL = ("https://login.steampowered.com/jwt/refresh?redir="
                      "https%3A%2F%2Fstore.steampowered.com%2Faccount%2Flicenses%2F")
 CLOSE_SECONDS = 10.0            # time for the browser to write the sign-in into its profile
@@ -60,7 +60,7 @@ class LoginCaptureResult:
     account_name: str = ""
     reason: str = ""
     cancelled: bool = False
-    community_secure: str = ""      # v4.3.2: steamcommunity.com has a cookie of its own
+    community_secure: str = ""      # v1.8.9: steamcommunity.com has a cookie of its own
     remembered: bool = True         # False: "Remember me" was not ticked, no quiet renewal possible
 
 
@@ -222,7 +222,7 @@ def _cdp_command(ws_url: str, method: str, params: Optional[dict] = None,
         path += "?" + parsed.query
 
     try:
-        # v3.7.0: connecting can fail too (window closed by the user -> "connection refused",
+        # v1.2.7: connecting can fail too (window closed by the user -> "connection refused",
         # dying browser -> timeout). Both count as "unreachable" like every other socket error,
         # otherwise the exception escaped and left the login button stuck on "Cancel login".
         sock = socket.create_connection((host, port), timeout=timeout)
@@ -294,7 +294,7 @@ def login_is_remembered(cookies: Iterable[dict]) -> bool:
 def _close_browser(proc: subprocess.Popen, ws_url: Optional[str], port: int) -> None:
     """Let the browser end by itself; only one that does not is ended.
 
-    Before v4.4.3 it was ended right after "please close". Then it often had no time to save its
+    Before v2.0.0 it was ended right after "please close". Then it often had no time to save its
     cookies, the sign-in was lost and the quiet renewal never worked.
     """
     if ws_url:
@@ -655,7 +655,7 @@ def refresh_steam_cookies_headless(
     """Silently renew ``sessionid`` + ``steamLoginSecure`` using the saved Mini-Browser profile.
 
     One at a time: opening the profile ends every other browser that still has it open. After an
-    update Free Packages and the start of the window ask at almost the same moment (v4.2.4).
+    update Free Packages and the start of the window ask at almost the same moment (v1.8.1).
     """
     if not profile_dir.is_dir():
         return LoginCaptureResult(ok=False, reason="no_profile")
@@ -667,7 +667,7 @@ def refresh_steam_cookies_headless(
         if _refresh_lock.acquire(timeout=0.2):
             break
     try:
-        kept = qr_login.renew_saved(profile_dir, ignore_expired_token)      # v4.4.6: approved on the phone once
+        kept = qr_login.renew_saved(profile_dir, ignore_expired_token)      # v2.0.3: approved on the phone once
         if kept is not None and kept.ok:
             if kept.community_secure:
                 community_login.remember(kept.community_secure)

@@ -1,4 +1,4 @@
-"""The paired phones in the settings: who is there, what each may do, and signing one off (v4.9.5)."""
+"""The paired phones in the settings: who is there, what each may do, and signing one off (v2.5.7)."""
 from __future__ import annotations
 
 import contextlib
@@ -113,7 +113,7 @@ class PhonesPart(Part):
         line.setWordWrap(True)
         line.setTextColor("#606060", "#a5a5a5")
         line.setContentsMargins(0, 0, 0, 10)
-        self.grid.addWidget(line, 2 * i + 1, 0, 1, 4)          # below the buttons, so that it has the whole width (v5.3.2)
+        self.grid.addWidget(line, 2 * i + 1, 0, 1, 4)          # below the buttons, so that it has the whole width (v2.9.4)
         self.lines[ident] = line
 
     # -- doing

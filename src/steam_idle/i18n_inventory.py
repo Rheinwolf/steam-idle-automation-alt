@@ -1,4 +1,4 @@
-"""Texts of the Inventory tab (v4.3.6) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the Inventory tab (v1.9.3) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 ``KEYS`` names the lines of every language block, in the same order. Words that also stand in the market
 window come from :mod:`i18n_market`.

@@ -4,7 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The settings of the program on the PC (v5.3.6). The PC describes every option in the language of this phone, with its limits and its
+ * The settings of the program on the PC (v2.9.8). The PC describes every option in the language of this phone, with its limits and its
  * recommendation; this app only draws them. So an option that is new on the PC appears here without an update.
  */
 data class Option(
@@ -19,9 +19,9 @@ data class Option(
     val choices: List<Pair<Any, String>>,
     /** Of something secret, only this ever arrives: is there one? */
     val stored: Boolean, val warn: Boolean,
-    /** v5.5.3: builds the running list anew, so it waits here until "Save" is pressed. */
+    /** v3.1.6: builds the running list anew, so it waits here until "Save" is pressed. */
     val save: Boolean = false,
-    /** v5.5.4: a button that moves, adds or removes a block of Playtime ("up", "down", "add", "drop", "gone"): it only puts [value] into the drafts. */
+    /** v3.1.7: a button that moves, adds or removes a block of Playtime ("up", "down", "add", "drop", "gone"): it only puts [value] into the drafts. */
     val step: String = "",
 ) {
     constructor(j: JSONObject) : this(
@@ -33,7 +33,7 @@ data class Option(
 
     /** Can this app draw it so that it can be changed? A kind that a later PC invents can only be looked at. */
     val open get() = lock.isEmpty() && on && kind in KINDS
-    /** Not a setting: a button of the PC's window ("action", v5.5.2), or what of the page exists only there ("pc"). */
+    /** Not a setting: a button of the PC's window ("action", v3.1.5), or what of the page exists only there ("pc"). */
     val button get() = kind == "action"
     val recommended get() = kind !in WITHOUT_DEFAULT && same(value, default)
     val several get() = value as? List<*> ?: emptyList<Any>()

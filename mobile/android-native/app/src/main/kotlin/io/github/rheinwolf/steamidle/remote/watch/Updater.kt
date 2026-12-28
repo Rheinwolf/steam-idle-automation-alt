@@ -58,7 +58,7 @@ data class UpdateView(val update: Update? = null, val ready: Boolean = false, va
 data class BackView(val version: String, val step: Step = Step.Looking, val part: Float = 0f, val error: String = "", val saved: String = "", val web: Boolean = false)
 
 /**
- * The app keeps itself up to date (v4.9.0): it looks at the releases on GitHub, fetches the APK, compares its checksum and its
+ * The app keeps itself up to date (v2.5.2): it looks at the releases on GitHub, fetches the APK, compares its checksum and its
  * signature and hands it to Android. From Android 12 on an app may replace itself without a question, once the user allowed
  * it to install apps; older phones ask each time. A build for Google Play has none of this (BuildConfig.UPDATER).
  */
@@ -131,7 +131,7 @@ object Updater {
         scope.launch { one.withLock { val b = box(app); if (b.ready || load(app, b)) install(app, b) } }
     }
 
-    // ---- back to an older version (v5.1.3) ----
+    // ---- back to an older version (v2.7.5) ----
     /** Fetches [version] and puts it in the place of this one, or into the downloads when Android wants this app gone first. */
     fun back(context: Context, version: String) {
         val app = context.applicationContext

@@ -1,4 +1,4 @@
-"""Inventory, badges, boosters and market (v4.0.4, v4.3.2) in the Qt window. What may be sent is decided in :mod:`market_desk`."""
+"""Inventory, badges, boosters and market (v1.6.1, v1.8.9) in the Qt window. What may be sent is decided in :mod:`market_desk`."""
 from __future__ import annotations
 
 import contextlib

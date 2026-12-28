@@ -1,4 +1,4 @@
-"""Settings block "Browser extension" (v5.1.6): the connection code, and the steps to load the extension."""
+"""Settings block "Browser extension" (v2.7.8): the connection code, and the steps to load the extension."""
 from __future__ import annotations
 
 import contextlib
@@ -22,7 +22,7 @@ NAMES = (("chrome", "Chrome, Brave, Opera, Vivaldi"), ("edge", "Microsoft Edge")
 
 
 def seen_text(t, server) -> str:
-    """"Connected: Chrome 5.1.6 (12:30:05)", or that nobody has been here yet."""
+    """"Connected: Chrome 2.7.8 (12:30:05)", or that nobody has been here yet."""
     if server is None or not server.last_seen:
         return t("bx_not_seen")
     name = server.last_client.replace("/", " ").capitalize() or "–"

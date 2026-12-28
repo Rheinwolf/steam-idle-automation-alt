@@ -1,4 +1,4 @@
-"""Texts of the watch list with its price alarm (v4.9.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the watch list with its price alarm (v2.6.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of ``KEYS``.
 """

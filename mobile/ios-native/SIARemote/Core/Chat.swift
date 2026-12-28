@@ -33,7 +33,7 @@ struct ChatState: Codable, Equatable, Sendable {
     var v = 1, seed: String, keys: [Key], told = 0, me = "", days = 30, mayWrite = true
     var people: [String: ChatPerson] = [:], chats: [String: ChatTalk] = [:]
     var out: [Out] = [], early: [Early] = [], held: [Held] = [], seen: [String: Int] = [:]
-    /// Not there in a file from before v5.3.3; see `circle`.
+    /// Not there in a file from before v2.9.5; see `circle`.
     var sync: ChatCircle?
 
     init(now: Int) { seed = ChatLetters.newSeed(); keys = [Key(seed: ChatLetters.newSeed(), t: now)] }

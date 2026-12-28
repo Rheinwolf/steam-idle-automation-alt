@@ -1,4 +1,4 @@
-"""Draws the personnel file of the computer: an open folder on a desk at night (v4.4.1).
+"""Draws the personnel file of the computer: an open folder on a desk at night (v1.9.8).
 
 Everything is painted with a plain ``QPainter`` on a sheet of 1200 × 760 units, so the window, the
 saved picture and the tests show the same thing. No pictures from outside, no graphics card.

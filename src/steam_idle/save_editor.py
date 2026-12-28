@@ -1,4 +1,4 @@
-"""Savegame editor (v3.8.4): open a game's save files and change values in them.
+"""Savegame editor (v1.4.1): open a game's save files and change values in them.
 
 Builds on the savegame manager (:mod:`savegames`) and the Ludusavi places (:mod:`ludusavi`):
 the editor lists every file of a game's save places, recognises its format and shows it as a
@@ -1027,7 +1027,7 @@ class WinRegBackend:
         return out
 
     def _float(self, handle: Any, name: str, data: int) -> Any:
-        """v4.9.3: Unity keeps floats as a DWORD of eight bytes; ``winreg`` only reads the first four."""
+        """v2.5.5: Unity keeps floats as a DWORD of eight bytes; ``winreg`` only reads the first four."""
         import ctypes
         raw, size = ctypes.create_string_buffer(8), ctypes.c_ulong(8)
         res = ctypes.windll.advapi32.RegQueryValueExW(ctypes.c_void_p(int(handle)), ctypes.c_wchar_p(name), None,

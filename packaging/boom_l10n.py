@@ -1,4 +1,4 @@
-"""Write the texts of the self-destruct mode into the phone apps (v5.0.4).
+"""Write the texts of the self-destruct mode into the phone apps (v2.6.6).
 
     python packaging/boom_l10n.py && python packaging/relay_l10n.py && python packaging/gen_mobile_strings.py
 

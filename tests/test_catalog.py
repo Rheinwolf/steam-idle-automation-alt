@@ -1,4 +1,4 @@
-"""v3.6.2: whole Steam catalog cache + caches in a folder of their own."""
+"""v1.1.9: whole Steam catalog cache + caches in a folder of their own."""
 
 from __future__ import annotations
 
@@ -151,7 +151,7 @@ ITEMS = {
 
 
 class StoreDetailsTests(unittest.TestCase):
-    """v3.6.3: kind, price, base game, demos, achievements / cards from GetItems."""
+    """v1.2.0: kind, price, base game, demos, achievements / cards from GetItems."""
 
     def _run(self, tmp: str):
         path = Path(tmp) / catalog.FILE_NAME
@@ -169,7 +169,7 @@ class StoreDetailsTests(unittest.TestCase):
             self.assertEqual(cat.apps[21].parent, 20)
             self.assertEqual(cat.apps[877360].kind_name, "dlc")
             self.assertTrue(cat.apps[620].cards)
-            # v3.7.1: counts come BEFORE the store details; the demo the details found (21)
+            # v1.2.8: counts come BEFORE the store details; the demo the details found (21)
             # has no achievements in the store and is not counted afterwards
             count_calls = [u for u in steam.calls if u.startswith(catalog.TOP_ACHIEVEMENTS_URL)]
             self.assertEqual(len(count_calls), 1)
@@ -246,7 +246,7 @@ class CacheFolderTests(unittest.TestCase):
             self.assertEqual(cfg.move_cache_files(cfg.CACHE_DIR, [data]), [])
 
     def test_cache_database_moves_with_its_log(self) -> None:
-        """v3.7.4: steam_cache.db moves with -wal/-shm; data written before is still there."""
+        """v1.3.1: steam_cache.db moves with -wal/-shm; data written before is still there."""
         with tempfile.TemporaryDirectory() as tmp:
             data, own = Path(tmp) / "data", Path(tmp) / "elsewhere"
             (data / "cache").mkdir(parents=True)
@@ -300,7 +300,7 @@ if __name__ == "__main__":
 
 
 class CountsFirstTests(unittest.TestCase):
-    """v3.7.1: the Steam-profile check no longer waits for the store details of every app."""
+    """v1.2.8: the Steam-profile check no longer waits for the store details of every app."""
 
     def test_429_on_details_keeps_counts_and_slows_down(self) -> None:
         class Throttling(FakeSteam):
@@ -333,17 +333,17 @@ class CountsFirstTests(unittest.TestCase):
         self.assertEqual(cat.profile_candidates(), {1: 12, 2: 1})
 
     def test_unreleased_free_apps_stay_out_of_free_packages(self) -> None:
-        """v3.8.8: Steam calls thousands of "Coming soon" games free – nothing to add yet.
+        """v1.4.5: Steam calls thousands of "Coming soon" games free – nothing to add yet.
 
         Tobias' list grew from ~24,700 to ~29,400: 4,648 catalog apps, all free to play,
-        no package, unreleased. Free apps from before v3.8.8 (release unknown) wait too.
+        no package, unreleased. Free apps from before v1.4.5 (release unknown) wait too.
         """
         cat = catalog.SteamCatalog(None)
         cat.set_details(1, {"success": 1, "type": 0, "is_free": True,
                             "release": {"is_coming_soon": True}}, 1000.0)
         cat.set_details(2, {"success": 1, "type": 0, "is_free": True,
                             "release": {"is_coming_soon": False, "steam_release_date": 1}}, 1000.0)
-        cat.apps[3] = catalog.CatalogApp("pre-3.8.8", kind=0, free=True, details_at=1000.0)
+        cat.apps[3] = catalog.CatalogApp("pre-1.4.5", kind=0, free=True, details_at=1000.0)
         self.assertTrue(cat.apps[1].coming_soon)
         self.assertFalse(cat.apps[2].coming_soon)
         self.assertIsNone(cat.apps[3].coming_soon)

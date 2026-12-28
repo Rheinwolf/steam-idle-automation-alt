@@ -27,7 +27,7 @@ def _load_build():
 
 
 class OldEnoughLinuxTest(unittest.TestCase):
-    """v4.7.0 was built on a newer Ubuntu and did not start on Ubuntu 24.04."""
+    """v2.2.8 was built on a newer Ubuntu and did not start on Ubuntu 24.04."""
 
     def setUp(self):
         self.build = _load_build()
@@ -102,9 +102,9 @@ class PortableBuildTest(unittest.TestCase):
 
     def test_release_uploads_and_links_portable_files(self):
         self.assertIn("-linux-${{ matrix.tar_arch }}-Portable.AppImage", RELEASE)
-        mac = (ROOT / ".github/workflows/mac-files.yml").read_text(encoding="utf-8")  # v3.9.4: added after the release
+        mac = (ROOT / ".github/workflows/mac-files.yml").read_text(encoding="utf-8")  # v1.5.1: added after the release
         self.assertIn("-macos-arm64-Portable.zip", mac)
-        # since v3.6.7 every single file is in the All-Files ZIP
+        # since v1.2.4 every single file is in the All-Files ZIP
         self.assertIn("pack_all_files.sh", RELEASE)
         self.assertIn("appimagetool", RELEASE)
 

@@ -3,9 +3,9 @@
 ; Setup only asks what is new (no license, folder, Start menu or task pages
 ; again), keeps the folder, shortcuts and install mode (all users / current
 ; user) of the existing installation, closes the running program and updates
-; it in place. The Ready page says "Update 3.0.0 → 3.0.1".
+; it in place. The Ready page says "Update 0.5.7 → 0.5.8".
 ;
-; Since v3.4.2:
+; Since v0.9.9:
 ; - Before anything else, Setup checks whether the program is running from
 ;   the installed folder and offers to close it (close_running.isi).
 ; - The update shows ONE page with the desktop shortcut checkbox: ticked when
@@ -13,7 +13,7 @@
 ;   unticking it removes the shortcut.
 ;
 ; Needs: #define UninstallKey "{xxxxxxxx-...}_is1" (the AppId with one brace),
-;        #define ShortName and OldName (shortcut now and until v5.0.7), #define CloseExes
+;        #define ShortName and OldName (shortcut now and until v2.6.9), #define CloseExes
 ;        (comma-separated exe names to close, e.g. "app.exe,worker.exe").
 
 [CustomMessages]
@@ -50,7 +50,7 @@ var
   IsUpdate: Boolean;
   HadDesktopIcon: Boolean;
   TasksPrepared: Boolean;
-  LiveExpected: Boolean;  { v4.1.6: nothing was asked, the program can be updated while it runs }
+  LiveExpected: Boolean;  { v1.7.3: nothing was asked, the program can be updated while it runs }
 
 function ReadInstalledVersion(): Boolean;
 var
@@ -108,7 +108,7 @@ begin
   Result := '';
   Dir := SiaInstallDir('{#UninstallKey}');
   if Dir = '' then exit;
-  { v4.1.6: the window hands its games over and waits. If that does not work
+  { v1.7.3: the window hands its games over and waits. If that does not work
     out, the question skipped in step 1 is asked now. }
   if (not SiaLiveBegin(Dir, SiaSplit('{#CloseExes}'))) and LiveExpected and (not WizardSilent) then
     if not SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), True) then begin
@@ -119,7 +119,7 @@ begin
     Result := FmtMessage(CustomMessage('SiaRunningFailed'), ['{#AppName}']);
     SiaLiveEnd();
   end else
-    SiaSetAside(Dir);  { v3.9.3: an AI app may keep its bridge running; v4.1.6: games and window }
+    SiaSetAside(Dir);  { v1.5.0: an AI app may keep its bridge running; v1.7.3: games and window }
 end;
 
 { 3) All files are in place: first the files without a new version get their
@@ -142,7 +142,7 @@ end;
 
 function DesktopIconExists(): Boolean;
 begin
-  { OldName: the shortcut until v5.0.7 }
+  { OldName: the shortcut until v2.6.9 }
   Result := FileExists(ExpandConstant('{autodesktop}\{#ShortName}.lnk')) or
             FileExists(ExpandConstant('{autodesktop}\{#OldName}.lnk'));
 end;

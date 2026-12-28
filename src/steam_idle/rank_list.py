@@ -1,4 +1,4 @@
-"""One list out of two (v5.3.9): the next places and the goals in hours, sorted by hours, each with its place and its hours.
+"""One list out of two (v3.0.1): the next places and the goals in hours, sorted by hours, each with its place and its hours.
 
 A goal in hours gets the place it leads to, a place gets the total it takes. Everything counts from the total shown above the
 list and with the pace stated there, so that the rows fit together. No window code in here.

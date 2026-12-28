@@ -319,7 +319,7 @@ class LookSettingsPage(ScrollArea):
         return btn
 
     def sync(self) -> None:
-        """v5.5.2: show what a phone has changed, without saying it back."""
+        """v3.1.5: show what a phone has changed, without saying it back."""
         for attr, control, show in self._shows:
             control.blockSignals(True)
             try:
@@ -408,7 +408,7 @@ class MainWindow(FluentWindow):
         self.restyler = Restyler(self)
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
-        self._fresh = False         # v5.5.3: they were saved with the button, see save_options
+        self._fresh = False         # v3.1.6: they were saved with the button, see save_options
         self.live = Live(settings, self)
         self.pictures = Pictures(settings, self.live.engine.log, self, archive=self.live.engine.store_pictures)
         self.steam_login = SteamLogin(self)
@@ -420,7 +420,6 @@ class MainWindow(FluentWindow):
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account
-        self.friend_desk = None      # reads the hours of the friends (friends_dialog)
         self.store_facts: dict = {}  # facts of the store the collection rules asked for, kept until the program ends
         self.last_wishlist = None    # answer of the last check, for the wishlist window
         self.live.wishlist.connect(self._wishlist_checked)
@@ -640,7 +639,7 @@ class MainWindow(FluentWindow):
             tell(self, text, title=title)
 
     def _party(self, row) -> None:
-        """v5.4.4: the total playtime has reached a goal."""
+        """v3.0.7: the total playtime has reached a goal."""
         from .milestone_dialog import celebrate
         celebrate(self, row)
 
@@ -719,7 +718,7 @@ class MainWindow(FluentWindow):
                               was=deal.original_text or "–"), title=self.t("wish_title"))
 
     def open_plan(self, section: str = "") -> None:
-        """v5.5.4: the Playtime page with the blocks of the plan and everything that counts for a whole run."""
+        """v3.1.7: the Playtime page with the blocks of the plan and everything that counts for a whole run."""
         self.show_mode(PLAYTIME)
         self.overview.open_plan(section)
 
@@ -879,7 +878,7 @@ class MainWindow(FluentWindow):
         self._save_timer.start()
 
     def save_options(self, values: dict, fresh: bool = True) -> None:
-        """v5.5.3: a Save button. All values count at once, and a running Playtime run begins again with them."""
+        """v3.1.6: a Save button. All values count at once, and a running Playtime run begins again with them."""
         for key, value in values.items():
             self.set_option(key, value)
         if values:
@@ -888,7 +887,7 @@ class MainWindow(FluentWindow):
             self._save()
 
     def _set_from_phone(self, order: tuple) -> None:
-        """v5.3.6: a phone has changed a setting (checked and confirmed there, see ``remote_settings``)."""
+        """v2.9.8: a phone has changed a setting (checked and confirmed there, see ``remote_settings``)."""
         values, fresh, done = order
         try:
             for key, value in values.items():

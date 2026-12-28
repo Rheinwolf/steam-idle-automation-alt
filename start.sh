@@ -6,7 +6,7 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 export PYTHONPATH="$DIR/src${PYTHONPATH:+:$PYTHONPATH}"
 
-# The phone remote and the AES-256 secrets (v3.7.9: Argon2id = cryptography >= 44) need "cryptography".
+# The phone remote and the AES-256 secrets (v1.3.6: Argon2id = cryptography >= 44) need "cryptography".
 "${PYTHON:-python3}" -c "from cryptography.hazmat.primitives.kdf.argon2 import Argon2id; import qrcodegen" 2>/dev/null \
   || "${PYTHON:-python3}" -m pip install --user --quiet --upgrade -r requirements.txt 2>/dev/null \
   || echo "Note: pip install -r requirements.txt for an encrypted phone remote and its QR code." >&2

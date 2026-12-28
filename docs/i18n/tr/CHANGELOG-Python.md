@@ -4,37 +4,43 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [5.4.9] – 2026-12-27
+## [3.1.2] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
 
-## [5.4.8] – 2026-12-27
+## [3.1.1] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +21 (`tests`)
 
-## [5.4.6] – 2026-12-27
+## [3.0.9] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +17 (`tests/test_power_cost.py`)
 
-## [5.4.5] – 2026-12-27
+## [3.0.8] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +31 (`tests`)
 
-## [5.4.4] – 2026-12-27
+## [3.0.7] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-- **Tests:** +45 (`tests`)
+- **Tests:** +52 (`tests`)
 
-## [5.4.3] – 2026-12-27
+## [3.0.6] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +5 (`tests/test_count_versions.py`)
+
+## [3.0.5] – 2026-12-27
 
 ### Yeni – Her modda aynı boyutta listeler ve yalnızca tam satırlar
 - **Tek boyut:** oynama süresi, başarımlar ve ücretsiz paketler listeleri artık tam olarak aynı yükseklikte, mod değiştirirken hiçbir şey zıplamaz. İstersen bu, büyük listesi olan tüm sayfalar için geçerli olur.
@@ -43,25 +49,25 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Tek yerden ayarlanır:** *Ayarlar → Görünüm → Liste boyutu ve tam satırlar*. Orada tüm modlar için sabit satır sayısını, yakınlaştırma adımı başına satırı ve tekerlek tıkı başına satırı da seçersin.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
-## [5.4.2] – 2026-12-27
+## [3.0.4] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
 
-## [5.4.1] – 2026-12-27
+## [3.0.3] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +35 (`tests`)
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
 
-## [5.3.9] – 2026-12-27
+## [3.0.1] – 2026-12-27
 
 ### Değişti – Sıralama avcısı: sıralar ve saatler tek listede, sayı kartları en üstte
 - **İki yerine tek liste:** sonraki sıralar ve saat hedefleri, saate göre dizilmiş tek bir listede. Her satır sırayı ve saati yan yana gösterir. 20.000 h gibi bir hedefte seni hangi sıraya götürdüğünü de görürsün (≈ = tahmini).
@@ -70,49 +76,49 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Daha iyi tahmin:** hızlı veya yavaş bir yükseliş artık ilk 100'e yakın sıraları bozmaz ve her satır listenin üstünde yazan hızla hesaplar.
 - **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +11 (`tests`)
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +4 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`)
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +14 (`tests/test_note_bundle.py`)
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +14 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`), +1 (`tests/test_qt_chat.py`)
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`tests/test_phones.py`)
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +10 (`tests/test_rank_places.py`), +1 (`tests/test_qt_rank.py`)
 
-## [5.2.9] – 2026-12-26
+## [2.9.1] – 2026-12-26
 
 ### Eklendi – Kurulum asistanı: en önemli ayarlar adım adım
 - **İlk başlatmada** dokuz kısa adımda birer soru sorar: dil, Steam hesabı, oynama süresi, görünüm, telefon, yapay zekâ, resimler ve pencere kapanınca ne olacağı. İyi öneriler zaten seçilidir ya da “önerilen” diye işaretlidir.
@@ -120,38 +126,38 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Arapça:** seçeneklerin daireleri artık sağda duruyor ve metinleri kesilmiyor.
 - **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [5.2.7] – 2026-12-26
+## [2.8.9] – 2026-12-26
 
 ### Değişti – Telefon kumandası: her şey tek ve anlaşılır bir sayfada, tek QR koduyla
 - **Yukarıdan aşağıya üç adım:** açın, telefonu nerede kullanmak istediğinizi seçin, eşleştirin. Eşleştirilmiş telefonlarınız hemen altında durur. Nadir gereken her şey “Gelişmiş” altında sıralıdır.
 - **“Yalnızca evde” veya “Evde ve dışarıda”:** Cloudflare artık Wi-Fi ağınızın yanında ikinci bir dünya değil, onun üzerine eklenir. Evde her şey Wi-Fi üzerinden çalışmaya devam eder.
 - **İki yerine tek QR kodu:** sayfa her zaman seçiminize uyan kodu gösterir. “Evde ve dışarıda” seçiliyken bir kez tararsınız, sonra telefon Wi-Fi ile posta kutusu arasında kendisi geçiş yapar.
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`tests/test_phones.py`)
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +10 (`tests/test_tripwire.py`)
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +24 (`tests/test_net_history.py`)
 
-## [5.2.2] – 2026-12-26
+## [2.8.4] – 2026-12-26
 
 ### Değişti – Sıralama avcısı: sade geri sayımlar, ikinci bir hedef ve gün olarak toplam
 - **Kutusuz geri sayım:** sonraki aşamaya kalan süre artık toplam oynama süresi gibi tek bir sade satırda yazıyor: 3 gün · 21 h · 47 min · 49 s. Bütün alan daha derli toplu.
@@ -159,25 +165,25 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Gün olarak toplam:** toplam oynama süresinin altında “= toplam 730,4 gün” yazar. Bu aynı sürenin çevrilmiş hâlidir, eklenecek bir şey yoktur. İsterseniz gün, saat, dakika ve saniyeye bölünür ya da kapatılır (*Toplam oynama süresini altında güne çevir*).
 - **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +32 (`tests/test_game_dice.py`, `tests/test_qt_dice.py`)
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
-## [5.1.6] – 2026-12-26
+## [2.7.8] – 2026-12-26
 
 ### Eklendi – Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir
 - **Oyun sayfasında bir kutu:** mağazada, toplulukta ve takas kartlarında saatleri, hedefi, başarımları ve oyunun çalışıp çalışmadığını görürsünüz. Tek tıkla başlatır veya durdurursunuz. Ücretsiz listenizdeyse kutu bunu da söyler.
@@ -187,37 +193,37 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Gizlilik:** yalnızca aynı PC’deki programla, kendi anahtarıyla konuşur. Ne parolaları ne de Steam oturumunuzu görür ve başarım açamaz. İsterseniz yalnızca bakar.
 - **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +9 (`tests/test_remote_review.py`)
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +5 (`tests/test_rank_digits.py`)
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`tests/test_remote_server.py`)
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +4 (`tests/test_phones.py`)
 
-## [5.0.9] – 2026-12-25
+## [2.7.1] – 2026-12-25
 
 ### Düzeltildi – Setup, çoktan sona ermiş bir program yüzünden artık pes etmiyor
 - **Kalıntılar Setup’ı artık durdurmuyor:** Windows bazen sona ermiş bir programı sonraki yeniden başlatmaya kadar listesinde tutar. Setup onu kapatmaya çalışıyor, başaramıyor ve hiçbir şeyi değiştirmeden duruyordu. Artık programın sona erdiğini fark edip devam ediyor.
@@ -226,7 +232,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yeni kurulumlar** “Steam Idle Automation” klasörüne gider. Var olanlar yerinde kalır.
 - **Tests:** +5 (`tests/test_updater.py`, `tests/test_release_workflow.py`, `installer_ui/test/setup_test.dart`), `packaging/ci_live_setup.ps1`
 
-## [5.0.8] – 2026-12-25
+## [2.7.0] – 2026-12-25
 
 ### Düzeltildi – Windows görev çubuğunda ve Başlat menüsünde tek kayıt
 - **Görev çubuğu ayarlarında artık kalıntı yok:** “SteamIdleAutomation.exe.sia-old7” gibi kayıtlar kaldırılır. Bunlar eski pencerenin güncellemelerinden kalmıştı. Diğer programların kayıtlarına dokunulmaz.
@@ -234,14 +240,14 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **“Steam Idle Automation” adlı tek kısayol:** Başlat menüsünde, masaüstünde ve “Yüklü uygulamalar”da artık “Python/Tkinter” yazmaz. Yüklü kopyalar adlarını kendileri değiştirir. Kaldırma “Yüklü uygulamalar” üzerinden yapılır.
 - **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
 
-## [5.0.7] – 2026-12-25
+## [2.6.9] – 2026-12-25
 
 ### Düzeltildi – Mac’te kendini imha modu
 - **Mac’in belleği artık görünüyor:** kırmızı uyarı ve günlük, boş ve toplam belleği ve işlemci yükünü artık Mac’te de gösteriyor. Eskiden yalnızca bir çizgi vardı ve “Acil fren” sınırı hiç çalışmıyordu.
 - **Çökmeden sonra:** uygulama artık Mac’te de bütün bilgisayarın mı yeniden başladığını yoksa yalnızca uygulamanın mı çöktüğünü anlıyor.
 - **Tests:** +1 (`tests/test_self_destruct.py`)
 
-## [5.0.6] – 2026-12-25
+## [2.6.8] – 2026-12-25
 
 ### Eklendi – Yılın özetinde Steam Replay
 - **Altıncı sayfa, “Steam Replay”:** yılın özeti artık Steam’in saydıklarını da gösteriyor: saatler, oyunlar, başarımlar, art arda günler, aylık saatler ve en çok oynanan oyunlar, uygulamanın kayıtlarının yanında.
@@ -249,7 +255,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Dürüst not:** okuma, gerçek herkese açık Replay’lerle denendi. Gizli bir Replay için Steam oturumun veya Web API anahtarın gerekir; bu şimdilik yalnızca taklit bir Steam ile denendi.
 - **Tests:** +17 (`tests/test_steam_replay.py`, `tests/test_qt_review.py`)
 
-## [5.0.5] – 2026-12-25
+## [2.6.7] – 2026-12-25
 
 ### Düzeltildi – Ayarlarda yanlış başlıklar
 - **Doğru adlar geri döndü:** “Eşleştirilmiş telefonlar” bölümü “Fiyat geçmişi”, “Telefonla Steam girişi” bölümü “Oynatma listeleri” adını taşıyordu, üstelik yanlış açıklamayla. Uygulamanın iki parçası farklı metinler için aynı iç adı kullanmıştı.
@@ -257,13 +263,13 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Kendini imha modu:** kırmızı uyarıyı kapattığında başlatma anahtarı hemen geçersiz olur. Şimdiye kadar pencere tamamen kaybolana dek geçerliydi.
 - **Tests:** +2 (`tests/test_i18n_consistency.py`)
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
 
-## [5.0.3] – 2026-12-25
+## [2.6.5] – 2026-12-25
 
 ### Eklendi – Fazla kartları arkadaşlarla takas et
 - **Envanterde “Kart takası”:** program fazla kartlarını arkadaşlarının herkese açık envanterleriyle karşılaştırır ve bire bir takasları listeler, her zaman aynı oyun ve aynı tür. Başka kişileri takas bağlantılarıyla ekleyebilirsin.
@@ -271,20 +277,20 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Ayarlarda “Kart takası”:** herkesin ne alabileceği, kaç kopyanın kalacağı, parlak kartlar, tamamlanmış rozetler, fiyat sınırı, atlanan oyunlar ve iki envanter arasındaki ara. Dar bir pencerede envanter artık kesik sekmeler yerine bir liste gösterir.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
 
-## [5.0.0] – 2026-12-25
+## [2.6.2] – 2026-12-25
 
 ### Düzeltildi – Pencere açılırken veya kapanırken nadir çökme
-- **Bellek her zaman doğru yerde temizlenir:** 4.7.0'dan beri pencere açıkken belleği yalnızca pencereyi çizen iş parçacığı temizler. Başlangıçta ve kapanışta bunu hâlâ başka bir iş parçacığı yapabiliyor ve kendisine ait olmayan bir pencereyi sökebiliyordu. Artık kural ilk pencereden en sona kadar geçerli.
+- **Bellek her zaman doğru yerde temizlenir:** 2.2.8'dan beri pencere açıkken belleği yalnızca pencereyi çizen iş parçacığı temizler. Başlangıçta ve kapanışta bunu hâlâ başka bir iş parçacığı yapabiliyor ve kendisine ait olmayan bir pencereyi sökebiliyordu. Artık kural ilk pencereden en sona kadar geçerli.
 - **Güncellemeler için neden önemli:** Eski sürüm kapanırken işi yenisine devreder. O anda bir çökme bu devri engelleyebilirdi.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
-## [4.9.9] – 2026-12-25
+## [2.6.1] – 2026-12-25
 
 ### Eklendi – Steam pazarı için fiyat alarmlı izleme listesi
 - **Envanterde “İzleme listesi”:** eşyaları envanterinden ya da tüm pazardan sağ tıkla veya bir pazar sayfasının bağlantısıyla ekle. Her biri için en düşük ve en yüksek istediğin fiyatı, yüzde olarak değişimi, süreyi ve kendi aralığını seçersin.
@@ -293,13 +299,13 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Tests:** +27 (`tests/test_market_watch.py`)
 
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
 
-## [4.9.7] – 2026-12-25
+## [2.5.9] – 2026-12-25
 
 ### Hedefli başarım setleri
 - **“Setler” sekmesi:** Oyuna sağ tık → başarımlar → “Setler”. Steam'in set olarak listelediği her güncelleme, DLC veya sınıf; çubuk, kalanlar ve ulaşılamayanlarla kendi satırını alır.
@@ -309,25 +315,25 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Dürüst sonuç:** Program kaydettikten sonra yeniden bakar ve Steam'in kaç tanesini atladığını, reddettiğini ya da geri aldığını söyler.
 - **Tests:** +27 (`tests/test_ach_sets.py`)
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
-## [4.9.4] – 2026-12-25
+## [2.5.6] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +12 (`tests/test_qt_late_pages.py`)
 
-## [4.9.3] – 2026-12-25
+## [2.5.5] – 2026-12-25
 
 ### Eklendi – Steam dışı oyunların kayıtları, daha güvenli kayıt defteri
 - **Steam dışı oyunlar:** Kayıtlar sekmesi artık Steam'e kendi eklediğin oyunların ve belirttiğin klasörlerdeki oyunların kayıtlarını da bulur. Onları Ludusavi veritabanında arar (Steam'de olmayan yaklaşık 2.700 oyun ve başka yerlerde de bulunanlar).
@@ -337,14 +343,14 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
 
 
-## [4.9.1] – 2026-12-25
+## [2.5.3] – 2026-12-25
 
 ### Düzeltildi – Yalnızca arka plan çalışırken pencere donuyordu
 - **Free Packages:** Sayfa, Steam'in uzun paket listesini pencerenin içinde tekrar tekrar okuyordu. Bu artık arka planda ve yalnızca Steam listeyi değiştirdiğinde yapılıyor.
@@ -353,32 +359,32 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Günlük suçluyu söylüyor:** Pencere 1,5 saniyeden uzun süre yanıt vermezse günlük, programın başka hangi bölümünün meşgul olduğunu da yazar.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +22 (`tests/test_net_watch.py`)
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`tests/test_rank_hunter.py`, `tests/test_remote_details.py`), +1 (`tests/test_qt_rank.py`)
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`tests/test_log_feed.py`)
 
-## [4.8.5] – 2026-12-25
+## [2.4.7] – 2026-12-25
 
 ### Düzeltildi – Her şey yerindeyken “19 henüz yüklenmedi”
 - **Doğru sayım:** Canlı akıştan gelen paketler ve ücretsiz DLC'ler listedeydi ama *yüklenen* sayısında yoktu. Sayfa bu yüzden hiçbir tıklamanın yükleyemeyeceği paketler istiyordu. Artık listedeki her şey sayılıyor; yalnızca arama gerçekten bitmemişse eksik görünüyor.
 - ***HEPSİNİ yükle* yanıt veriyor:** Paketler eklenirken veya program Steam'i beklerken tıklamak hiçbir şey göstermiyordu. Şimdi kısa bir mesaj sonucu bildiriyor.
 - **Tests:** +3 (`tests/test_free_engine.py`)
 
-## [4.8.4] – 2026-12-24
+## [2.4.6] – 2026-12-24
 
 ### Yeni – Her oyun ücretsiz DLC'lerini de getirir
 - **Önce oyun, hemen ardından DLC'leri:** bir oyun eklendiğinde program Steam'e hangi DLC'lerinin ücretsiz olduğunu sorar ve onları sıradaki yapar. Ana oyun zaten vardır, bu yüzden “ana oyun gerekli” artık onlarda olmaz.
@@ -387,7 +393,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Karar senin:** yeni *Oyunlarının ücretsiz DLC'leri* kutusunda dokuz seçenek: hangi oyunlar, neyin öne geçeceği, neyin başlatmadan ekleneceği, bildirimler ve ne sıklıkla yeniden bakılacağı.
 - **Tests:** +26 (`tests/test_free_dlc.py`)
 
-## [4.8.3] – 2026-12-24
+## [2.4.5] – 2026-12-24
 
 ### Düzeltildi – 1001'de 244'te takılma: kalanı bir DLC'ye ait
 - **Çalışma devam ediyor:** Steam, hesabında olmayan bir DLC'nin başarımlarını açmaz; program yine de her kapıyı çalıyordu. Artık önce Steam'e soruyor, bunları atlıyor, geri kalan her şey açılınca oyunu işaretliyor ve yerini sıradakine veriyor. Geliştiricinin arşivlediği başarımlar da atlanıyor.
@@ -396,7 +402,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Retten sonra bekleme yok:** Steam bir başarımı reddederse program bir sonrakinden önce artık beklemez.
 - **Tests:** +27 (`tests/test_dlc_sets.py`)
 
-## [4.8.2] – 2026-12-24
+## [2.4.4] – 2026-12-24
 
 ### Eklendi – Tüm pazarın fiyat geçmişi
 - **“Tüm pazarın fiyat geçmişi” (varsayılan olarak kapalı):** Yaklaşık 460.000 eşyanın her birinin var olduğundan beri ne kadar tuttuğunu yüklüyor: önce seninkiler, yavaşça ve senin girişin olmadan. Bu kabaca altı ila yedi haftalık çalışma süresi ve yarım gigabayt demek; program ikisini de başlamadan önce hesaplıyor. Her yeniden başlatmadan sonra devam ediyor, duraklatılabiliyor ve envanterin ya da pazar listesi yüklenirken bekliyor. Kapsam, sıra, süre, hız ve boyut ayarlanabiliyor.
@@ -404,7 +410,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Bir kez yüklenir, bedava sürer:** Sonrasında pazar listesinin her güncellemesi yeni fiyatı ekliyor. Pazar görünümünde 30 günlük bir sütun var ve grafik Steam'e yeniden sormadan açılıyor.
 - **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.8.1] – 2026-12-24
+## [2.4.3] – 2026-12-24
 
 ### Değişti – Tüm önbellek ayarları tek yerde
 - **Hepsi Ayarlar → “Önbellek ve Steam kataloğu” altında:** Envanter, geçmiş, pazar fiyatları, oyun paketleri, ProtonDB, bitirme süresi, başarım oranları, aile, sıralamalar, pingler ve resimler için seçenekler başka sayfalara ve pencerelere dağılmıştı. Artık konulara göre sıralı olarak burada; tüm değerlerin olduğu gibi kalıyor.
@@ -412,7 +418,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Geçmişi yüklemek daha kolay:** Seçeneklerinin yanında onu göstermek, envanteri şimdi okumak ve fiyat geçmişini yüklemek için düğmeler var. Eski yerlerde önbellek ayarlarına götüren bir düğme kalıyor.
 - **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.8.0] – 2026-12-24
+## [2.4.2] – 2026-12-24
 
 ### Düzeltildi – Envanter yüklenirken donmalar
 - **Artık duraklama yok:** Büyük bir envanterde, fiyatlar veya fiyat geçmişleri yüklenirken pencere tekrar tekrar saniyelerce durabiliyordu. 1.137 satırlık ölçümümüzde liste artık yaklaşık 14 kat hızlı doluyor ve başka bir sayfa açıkken hiçbir şey hesaplanmıyor.
@@ -420,12 +426,12 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yeniden başlatınca hemen devam:** Oyun listesini tekrar sormadan kayıtlı yerden hemen sürdürüyor.
 - **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 - **Daha anlaşılır ayarlar:** “Her şeyi kendiliğinden yeniden yükle” artık “Otomatik güncelle” adını taşıyor; hem Steam pazarında hem de paketlerde. Steam pazarında hiçbir şey silinmez. Pazar kartı ayrıca hangi oyunu okuduğunu söyler: Steam'in kendisiyle başlar.
 - **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
-## [4.7.8] – 2026-12-24
+## [2.4.0] – 2026-12-24
 
 ### Eklendi – Envanter için bir seyir defteri
 - **Her eşyanın bir geçmişi var (varsayılan olarak kapalı):** Açıldığında envanterin her okunuşu neyin yeni, giden, artan, azalan, pahalanan ya da ucuzlayan olduğunu tarih ve saatle yazar. Steam bir oyunun envanterini vermezse o envanter gitmiş sayılmaz. Öncesi sonradan tamamlanamaz.
@@ -434,10 +440,10 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Grafikler** fiyat ve değer için artık 3, 7 ve 14 gün ile 6 ayı da sunuyor.
 
 ### Düzeltildi – Nadir bir çökme
-- **Takılmayı aramak çökmeye yol açabiliyordu:** v4.7.7'den beri günlük, pencerenin nerede takıldığını not eder. Bu denetim, pencerenin yarım çizilmiş bir bölümünü gereğinden uzun yaşatabiliyor ve program çökebiliyordu. Artık yalnızca okuyor.
+- **Takılmayı aramak çökmeye yol açabiliyordu:** v2.3.9'den beri günlük, pencerenin nerede takıldığını not eder. Bu denetim, pencerenin yarım çizilmiş bir bölümünü gereğinden uzun yaşatabiliyor ve program çökebiliyordu. Artık yalnızca okuyor.
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
 
-## [4.7.7] – 2026-12-24
+## [2.3.9] – 2026-12-24
 
 ### Düzeltildi – Pencere önbelleği bekliyordu
 - **Beklemesiz değişiklik günlüğü:** Zaten önbellekteydi, ama açılırken pencere programın başka bir bölümünün büyük bir listeyi kaydetmesini bekliyordu. Başlangıçtan hemen sonra bu saniyeler sürebiliyordu. Artık pencereden ayrı okunuyor.
@@ -445,7 +451,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Günlük nerede takıldığını söylüyor:** Pencere 1,5 saniyeden uzun süre yanıt vermezse günlük o sırada ne yaptığını not eder.
 - **Tests:** +6 (`tests/test_window_never_queues.py`)
 
-## [4.7.6] – 2026-12-24
+## [2.3.8] – 2026-12-24
 
 ### Eklendi – Envanter her şeyi hatırlıyor
 - **İçerik ve fiyatlar kalıyor:** Envanter sayfası internet veya oturum olmadan bile son bilinen durumla hemen açılıyor. Eski fiyatlar kaybolmak yerine griye dönüyor. Eski bir fiyata göre asla satış yapılmıyor; önce Steam'e yeniden soruluyor.
@@ -453,13 +459,13 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **“Tüm pazar” (varsayılan olarak kapalı):** Yaklaşık 460.000 eşyayı fiyat ve teklifleriyle önbelleğe koyuyor ve aranabilir yapıyor. Yavaşça ve senin girişin olmadan soruyor, kaldığı yeri hatırlıyor ve duraklatılabiliyor. Tüm sınırlar ayarlanabilir.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.4] – 2026-12-24
+## [2.3.6] – 2026-12-24
 
 ### Düzeltildi – Günlük kullanımın kaydında bulundu
 - **Kullanımdaki bir dosya artık bozuk sayılmıyor:** Bir virüs tarayıcı veya eşitleme programı ayar dosyasını kısa süre tuttuğunda program eski yedek kopyayı alıyordu. Artık kısa bir süre bekleyip dosyayı yeniden okuyor.
@@ -468,23 +474,23 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Etkinlik yardımcısı:** Listedeki son oyundan sonra o gün için durmadan önce Steam’e indirim öğesini eklemesi için kısa bir süre tanıyor.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
-## [4.7.2] – 2026-12-24
+## [2.3.3] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.7.0] – 2026-12-24
+## [2.2.8] – 2026-12-24
 
 ### Değiştirildi – Artık tek pencere
 - **Klasik pencere kaldırıldı:** Tkinter ile çiziliyordu ve takılıyordu. Onu kullananlar güncellemeden sonra hiçbir şey yapmadan yeni pencereyi (Qt) alır; ayarlar ve çalışan oyunlar kalır. Güncelleme penceresindeki eski sürümlerle veya veda sürümüyle geri dönülebilir.
@@ -492,105 +498,105 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Başlangıçtan hemen sonra nadir çökme:** bellek artık yalnızca pencereyi çizen iş parçacığında temizlenir, asla çizimin ortasında değil. En olası neden buydu.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +4 (`tests/test_slot_share.py`)
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 ### Düzeltildi – Paket arama
 - **Eski paketler kayboluyor:** Paket kataloğu ilk kez tamamlandığında arama güncel olmayan paketleri göstermeye devam edebiliyordu. Artık hemen kayboluyorlar.
 - **Tests:** +1 (`tests/test_steam_packages.py`)
 
-## [4.6.6] – 2026-12-24
+## [2.2.3] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.6.5] – 2026-12-24
+## [2.2.2] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.6.4] – 2026-12-24
+## [2.2.1] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +11 (`tests/test_ach_reach.py`)
 
-## [4.6.3] – 2026-12-24
+## [2.2.0] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
 
-## [4.6.2] – 2026-12-24
+## [2.1.9] – 2026-12-24
 
 ### Düzeltildi
 - **Yeni pencerede ayarlar:** kapalı bir *Gelişmiş* bloğunun altındaki seçenekler onunla birlikte kayboluyordu, örneğin önbellek tablosu. Yeniden görünüyorlar.
 
 - **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
 
-## [4.6.1] – 2026-12-24
+## [2.1.8] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
 
-## [4.6.0] – 2026-12-24
+## [2.1.7] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +7 (`tests/test_limit_watch.py`)
 
-## [4.5.9] – 2026-12-24
+## [2.1.6] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
 
-## [4.5.8] – 2026-12-23
+## [2.1.5] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
 
-## [4.5.7] – 2026-12-23
+## [2.1.4] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
 
-## [4.5.6] – 2026-12-23
+## [2.1.3] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
 
-## [4.5.5] – 2026-12-23
+## [2.1.2] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.5.4] – 2026-12-23
+## [2.1.1] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
 
-## [4.5.3] – 2026-12-23
+## [2.1.0] – 2026-12-23
 
 ### Yeni – Oynama süresi listesini süzme
 - **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi. Klasik ve yeni pencerede.
 - **Her zaman canlı:** hedefine ulaşan oyun *Açık* sekmesinden *Biten* sekmesine kendiliğinden geçer. Seçilen sıra korunur; oynama süresi ve başarımlar kendi sekmesini ayrı ayrı hatırlar.
 - **Tests:** +3 (`tests/test_playtime_tabs.py`)
 
-## [4.5.2] – 2026-12-23
+## [2.0.9] – 2026-12-23
 
 ### Yeni – PC aydınlatması pencerenin renklerinde
 - **Klavye, fare, fanlar ve bellek de katılıyor:** pencerenin dönen ışığıyla aynı hareketli renkleri aynı tempoda gösterirler. Yavaş bir kuyruklu yıldız atlamak yerine lambadan lambaya süzülür.
@@ -600,13 +606,13 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - Deneysel: henüz gerçek RGB cihazlarla denenmedi. Sende çalışsa da çalışmasa da lütfen bir GitHub issue ile bize yaz.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
-## [4.5.1] – 2026-12-23
+## [2.0.8] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 ### İyileştirildi – Yeni pencere akıcı çalışıyor
 - **Temalar ve sayfalar:** Yeni bir tema artık pencereyi dondurmuyor. Gördüğünüz kısım anında değişir, gerisi ardından gelir. Sayfalar ve menüler yavaş animasyon olmadan açılır, büyük ayar grupları parça parça oluşur.
@@ -614,19 +620,19 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Listeler:** Çalışan tüm oyunlar yeşildir. Boş alana tıklamak seçimi kaldırır, liste kısaldığında veya uzadığında seçim kendi oyununda kalır. Enter seçili oyunu açar, oyun menüsü eksik lisansı belirtir ve bir AppID kopyalandığında bu onaylanır.
 - **Testler:** +15 (`tests/test_qt_quick.py`)
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +17 (`tests/test_apple_connect.py`)
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +7 (`tests/test_remote_details.py`)
 
-## [4.4.7] – 2026-12-23
+## [2.0.4] – 2026-12-23
 
 ### İyileştirildi – Önce pencere, sonra gerisi
 - **Pencere başlangıçtan sonra artık donmuyor:** görünmeyen ayarlar sayfası her başlangıçta kuruluyor ve kitaplık okunurken pencereyi kilitliyordu. Bu artık sayfayı açtığınızda oluyor. 8 saniyelik kitaplıkla yapılan testte en uzun donma 8 saniyeden yarım saniyeye indi (Linux).
@@ -635,13 +641,13 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Düzeltildi – kapatılan pencere artık gerçekten sonlanıyor:** Bir bilgisayarda klasik pencerenin programı kapatıldıktan sonra görünmeden açık kaldı ve saatlerce 2 GB ayrılmış tuttu. Artık yeni pencere gibi kaydettikten hemen sonra sonlanıyor.
 - **Testler:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
 
-## [4.4.6] – 2026-12-23
+## [2.0.3] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
 
-## [4.4.5] – 2026-12-23
+## [2.0.2] – 2026-12-23
 
 ### İyileştirildi – Belleğin dörtte biri
 - **Çok daha az RAM:** tüm Steam kataloğuyla (317.000 uygulama) pencere 1.393 MB kullanıyordu, şimdi 331 MB (Linux'ta ölçüldü).
@@ -652,25 +658,25 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Düzeltildi
 - **Yeni pencere ve sunucu modu:** çalışan sunucu modunu bitirmek için “Evet” denince yalnızca bittiği yazılıyordu. Artık gerçekten bitiyor.
 
-## [4.4.4] – 2026-12-23
+## [2.0.1] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.4.3] – 2026-12-23
+## [2.0.0] – 2026-12-23
 
 ### Düzeltildi – Qt
 - **Yeni pencere (Qt) çok daha seyrek takılıyor:** pencere çizilirken arka plandaki işler yol verir.
 - **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
-## [4.4.2] – 2026-12-23
+## [1.9.9] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +11 (`tests/test_limit_watch.py`)
 
-## [4.4.1] – 2026-12-23
+## [1.9.8] – 2026-12-23
 
 ### Yeni – Yılın özeti
 - **Bilgisayarının personel dosyası:** istatistik sayfasındaki *Yılın özeti* düğmesi beş sayfalık bir dosya açar: Puantaj, Vardiyalar, Görevler, Ödüller, Referans. Her sayfa resim olarak kaydedilebilir.
@@ -678,116 +684,116 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Altı seçenek:** örneğin listedeki oyun sayısı, oyun adlarını gizlemek ya da espri yerine sade cümleler.
 - **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
-## [4.4.0] – 2026-12-23
+## [1.9.7] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
 
-## [4.3.9] – 2026-12-23
+## [1.9.6] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
-## [4.3.8] – 2026-12-23
+## [1.9.5] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
-## [4.3.7] – 2026-12-23
+## [1.9.4] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +17 (`tests/test_tripwire.py`)
 
-## [4.3.6] – 2026-12-23
+## [1.9.3] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
 
-## [4.3.5] – 2026-12-23
+## [1.9.2] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
 
-## [4.3.4] – 2026-12-23
+## [1.9.1] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
-## [4.3.3] – 2026-12-23
+## [1.9.0] – 2026-12-23
 
 ### Düzeltildi – Önbellek listesi
 - Önbellek listesinde etiket adlarına veya Atölye adlarına tıklamak, boşluk yerine yeniden önbelleğin ne işe yaradığını gösterir.
 - **Testler:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
-## [4.3.2] – 2026-12-23
+## [1.8.9] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
 
-## [4.3.0] – 2026-12-23
+## [1.8.7] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
-## [4.2.9] – 2026-12-23
+## [1.8.6] – 2026-12-23
 
 ### Düzeltildi – Pencere kendi monitöründe kalıyor
 - **Simge durumundayken yapılan güncellemeden sonra:** küçük bir pencere sonradan ana monitörde açılabiliyordu. Artık önce yerine konuyor, sonra simge durumuna küçültülüyor.
 - **Taşınan veya gizlenen:** Win + Shift + ok tuşuyla başka bir monitöre taşınan, ekranı kaplayan pencere bir sonraki sefer orada açılır; saatin yanına gizlenen pencere de son yerini korur.
 - **Testler:** +5 (`tests/test_restart_responsive.py`)
 
-## [4.2.8] – 2026-12-23
+## [1.8.5] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +9 (`tests/test_update_auto.py`)
 
-## [4.2.7] – 2026-12-23
+## [1.8.4] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
-## [4.2.6] – 2026-12-22
+## [1.8.3] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
-## [4.2.5] – 2026-12-22
+## [1.8.2] – 2026-12-22
 
 ### Düzeltildi – Oynama süresi bir kez sayılıyor
 - **Durdurma veya duraklatmadan sonra:** bir oturum artık Steam'in zaten güncellediği saatlere eklenmiyor. Önceden bu oyunlar bitmiş sayılıyor ve program yeniden başlatılana kadar sonraki başlatmada atlanıyordu.
 - **Testler:** +7 (`tests/test_live_hours.py`)
 
-## [4.2.4] – 2026-12-22
+## [1.8.1] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +4 (`tests/test_steam_login.py`, `tests/test_restart_responsive.py`, `tests/test_qt_free.py`)
 
-## [4.2.3] – 2026-12-22
+## [1.8.0] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +9 (`tests/test_free_engine.py`, `tests/test_self_update.py`, `tests/test_update_auto.py`, `tests/test_qt_background.py`, `tests/test_restart_responsive.py`)
 
-## [4.2.2] – 2026-12-22
+## [1.7.9] – 2026-12-22
 
 ### Değiştirildi – Yakınlaştırmalı, düzenli yeni pencere
 - **Her işin kendi menü girişi var:** oynama süresi, başarımlar ve *Ücretsiz paketler* artık yan yana, *Idle*, *Oyunlar* ve *Sonuçlar* altında sıralı. Menü adlarını ve kaç oyunun çalıştığını gösterir.
@@ -796,19 +802,19 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Windows gibi ayarlar:** tüm ekrana yayılmak yerine derli toplu, ortada ve beş bölüme ayrılmış. Güncellemelerin kendi sayfası var.
 - **Testler:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
-## [4.2.1] – 2026-12-22
+## [1.7.8] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +6 (`tests/test_store_pictures.py`)
 
-## [4.2.0] – 2026-12-22
+## [1.7.7] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
 
-## [4.1.9] – 2026-12-22
+## [1.7.6] – 2026-12-22
 
 ### Yeni – Her oyun listesinde satır numaraları
 - **En solda numaralar:** *Oynama süresi* ve *Başarımlar* listeleri artık Free Packages'ın zaten yaptığı gibi satırlarını sayıyor: kaydırırken listenin neresinde olduğunu gösteren sade sayılar. Her yeni sıralama, sekme veya aramadan sonra sayım yeniden 1'den başlar.
@@ -816,23 +822,23 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Kapatılabilir:** her iki pencerenin ayarlarında yeni seçenek, `config.json` içinde `row_numbers` olarak kaydedilir.
 - **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
-## [4.1.8] – 2026-12-22
+## [1.7.5] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +13 (`tests/test_licence.py`)
 
-## [4.1.7] – 2026-12-22
+## [1.7.4] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +38 (`tests/test_store_pictures.py`, `tests/test_store_pictures_ui.py`)
 
-## [4.1.6] – 2026-12-22
+## [1.7.3] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
 
-## [4.1.5] – 2026-12-22
+## [1.7.2] – 2026-12-22
 
 ### Düzeltildi – Yeni pencere akıcı ve listelerini gösteriyor
 - **Filtreler oyunlarını yine gösteriyor:** *Hâlâ açık*, *Bitti* ve diğer başarım filtreleri tıklanınca boş kalıyordu. *Free Packages*, depolama yöneticisi ve pazarda da aynı hata vardı. Geçiş artık saniyenin birkaç yüzde biri sürüyor.
@@ -842,12 +848,12 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Ayarlanabilir:** kayma hissi, çizilen satırlar, önceden okuma, önceden indirme ve resim belleği (`config.json` içinde `qt_scroll_style`, `qt_row_cache`, `qt_pic_*`).
 - **Testler:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
 
-## [4.1.4] – 2026-12-22
+## [1.7.1] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
-## [4.1.3] – 2026-12-22
+## [1.7.0] – 2026-12-22
 
 ### Düzeltildi – Küçük pencereler
 - **Yeni pencere:** dar bir pencerede düğme sıraları ikinci satırda devam eder, filtre paneli katlanır ve oyun adları üç harfe küçülmek yerine okunur kalır.
@@ -855,57 +861,57 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Komut satırı ve sunucu:** değiştirilen aile ve hedef ayarları kütüphane yüklenirken de fark edilir.
 - **Testler:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
 
-## [4.1.2] – 2026-12-22
+## [1.6.9] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +28 (`tests/test_family.py`, `tests/test_qt_family.py`)
 
-## [4.1.1] – 2026-12-22
+## [1.6.8] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +22 (`tests/test_pictures.py`, `tests/test_qt_pictures.py`, `tests/test_remote_server.py`)
 
-## [4.0.9] – 2026-12-22
+## [1.6.6] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +20 (`tests/test_slot_share.py`)
 
-## [4.0.8] – 2026-12-22
+## [1.6.5] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +16 (`tests/test_ach_extras.py`)
 
-## [4.0.7] – 2026-12-22
+## [1.6.4] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
 
-## [4.0.6] – 2026-12-22
+## [1.6.3] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
 
-## [4.0.5] – 2026-12-22
+## [1.6.2] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
-## [4.0.4] – 2026-12-22
+## [1.6.1] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
-## [4.0.3] – 2026-12-22
+## [1.6.0] – 2026-12-22
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +4 (`tests/test_desktop_setups.py`)
 
-## [4.0.2] – 2026-12-21
+## [1.5.9] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +31 (`tests/test_account_switch.py`)
 
-## [4.0.1] – 2026-12-22
+## [1.5.8] – 2026-12-22
 
 ### Değişti – Yeni pencere (Qt)
 - **Akıcı ve modern:** program yeni bir pencereyle açılır. Listeler akıcı kayar ve tam satırlarda durur; görünüm Windows, macOS ve Linux'ta aynıdır. Tüm sayfalar ve tüm seçenekler taşındı.
@@ -916,12 +922,12 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Düzeltildi – duraklatmadan sonra:** program siz oynadığınız, başka bir cihaz kullanıldığı veya bir zamanlama istediği için duraklatıldığında, duraklatılan oyunlar yeniden başladıktan hemen sonra kapanıyor ve oturumdan düşüyordu. Artık devam ediyorlar.
 - **Testler:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
-## [4.0.0] – 2026-12-21
+## [1.5.7] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
-## [3.9.9] – 2026-12-21
+## [1.5.6] – 2026-12-21
 
 ### Düzeltildi – Güncellemeden sonra yeniden başlatma
 - **Pencere hemen kullanılabilir:** mağaza kataloğu ve fiyat listesi arka planda okunur. Önceden program açıldıktan sonra yaklaşık on saniye “yanıt vermiyor” gösterebiliyordu.
@@ -929,7 +935,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Doğru monitör:** ekranı kaplayan pencere ana monitörde değil, bulunduğu monitörde açılır.
 - **Testler:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
-## [3.9.8] – 2026-12-21
+## [1.5.5] – 2026-12-21
 
 ### Eklendi – Komut satırı ve sunucu modu
 - **Tıklamak yerine yazın:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` ve diğerleri çalışan programı yönetir; betikler için `--json` ve çıkış kodları vardır.
@@ -938,64 +944,64 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Ayarlanabilir:** yeni ayar grubu *Komut satırı ve sunucu modu* (`config.json` içinde `cli_*`, `server_*`). Başarımlar her seferinde `--yes` ister.
 - **Testler:** +24 (`tests/test_server_mode.py`)
 
-## [3.9.7] – 2026-12-21
+## [1.5.4] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +20 (`tests/test_unlock_pacing.py`)
 
-## [3.9.6] – 2026-12-21
+## [1.5.3] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +13 (`tests/test_collection_rules.py`)
 
-## [3.9.5] – 2026-12-21
+## [1.5.2] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +28 (`tests/test_other_device.py`)
 
-## [3.9.4] – 2026-12-21
+## [1.5.1] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
-## [3.9.3] – 2026-12-21
+## [1.5.0] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
-## [3.9.1] – 2026-12-21
+## [1.4.8] – 2026-12-21
 
 ### Düzeltildi – Fare tekerleği iki pencereyi birden kaydırıyordu
 - **Yalnızca farenin altındaki pencere kayar:** *Ayarlar* sekmesi açıkken ikinci bir pencerede (kayıtlar, başarımlar, listeler, herhangi bir iletişim kutusu) tekerleği çevirmek arkadaki ayarlar sayfasını da kaydırıyordu. Sayfa tüm programın her tekerlek olayını dinliyordu. Artık yalnızca fare sayfanın üzerindeyken kayar; sayfadaki hâlâ kayabilen bir metin kutusu veya liste tekerleği kendine alır, açılır liste veya sayı kutusu değeri değişirken artık sayfayı kaydırmaz.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
 
-## [3.9.0] – 2026-12-21
+## [1.4.7] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
-## [3.8.9] – 2026-12-21
+## [1.4.6] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Tests:** +8 (`tests/test_cache_central_v389.py`)
 
-## [3.8.7] – 2026-12-21
+## [1.4.4] – 2026-12-21
 
 ### Düzeltildi – Pencere "Güncellemeleri denetle"de donuyordu
 - **Artık donma yok:** Windows programın kendi klasörüne yazmasına izin vermediğinde (genellikle Program Files'a tüm kullanıcılar için kurulum), *Güncellemeleri denetle* – ve 6 saatte bir otomatik denetim – yeni bir sürüm bulunur bulunmaz tüm pencereyi donduruyordu. Oyunlar program kapatılana kadar arka planda devam ediyordu. Nedeni yerleşik güncelleyicinin yazma testiydi: Windows "erişim reddedildi" yanıtını veriyor, Python'un geçici dosya işlevi bunu "ad zaten kullanılıyor" sanıp sıradaki adı deniyordu – yaklaşık iki milyar kez. Test artık tek bir deneme dosyası yazıyor ve hemen yanıt veriyor.
-- **3.8.1–3.8.6 için önemli:** 3.8.7'yi bir kez sürüm sayfasındaki `…-Windows-Setup.exe` ile kurun; eski sürümün güncelleme penceresi yine donardı.
+- **1.3.8–1.4.3 için önemli:** 1.4.4'yi bir kez sürüm sayfasındaki `…-Windows-Setup.exe` ile kurun; eski sürümün güncelleme penceresi yine donardı.
 - **Testler:** +4 (`tests/test_self_update.py`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [3.8.4] – 2026-12-21
+## [1.4.1] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +22 (`tests/test_save_editor.py`)
 
-## [3.8.3] – 2026-12-21
+## [1.4.0] – 2026-12-21
 
 ### Eklendi – Program 17 dil konuşuyor
 - **15 yeni dil:** Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Japonca, Çince (Basitleştirilmiş), Çince (Geleneksel), Korece, Arapça ve Hintçe, İngilizce ve Almancaya katıldı – programın yaklaşık 1.530 metninin tamamı, aynı yer tutucularla (bir test her birini denetler).
@@ -1004,101 +1010,101 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - Tkinter'da sağdan sola düzen olmadığı için Arapça soldan sağa gösterilir. Flutter programı hâlâ İngilizce ve Almanca konuşur.
 - **Testler:** +11 (`tests/test_i18n_detect.py`)
 
-## [3.8.2] – 2026-12-21
+## [1.3.9] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +12 (`tests/test_ludusavi.py`)
 
-## [3.8.1] – 2026-12-21
+## [1.3.8] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +18 (`tests/test_schedule.py`)
 
-## [3.8.0] – 2026-12-21
+## [1.3.7] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +18 (`tests/test_stats_editor.py`)
 
-## [3.7.9] – 2026-12-21
+## [1.3.6] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +17 (`tests/test_key_vault_v379.py`, `tests/test_transfer_pack.py`, `tests/test_pairing_v365.py`, `tests/test_credstore.py`, `tests/test_000_key_isolation.py`)
 
-## [3.7.8] – 2026-12-21
+## [1.3.5] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +2 (`tests/test_preview_setup.py`)
 
-## [3.7.7] – 2026-12-21
+## [1.3.4] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
 
-## [3.7.6] – 2026-12-21
+## [1.3.3] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +4 (`tests/test_sqlite_vendor.py`, `tests/test_cache_store.py`)
 
-## [3.7.5] – 2026-12-21
+## [1.3.2] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [3.7.4] – 2026-12-21
+## [1.3.1] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +21 (`tests/test_cache_store.py`, `tests/test_cache_manager.py`, `tests/test_catalog.py`)
 
-## [3.7.3] – 2026-12-21
+## [1.3.0] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +1 (`tests/test_release_workflow.py`)
 
-## [3.7.2] – 2026-12-21
+## [1.2.9] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +1 (`tests/test_steamclient.py`)
 
-## [3.7.1] – 2026-12-21
+## [1.2.8] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +3 (`tests/test_catalog.py`)
 
-## [3.7.0] – 2026-12-21
+## [1.2.7] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +2 (`tests/test_steam_login.py`)
 
-## [3.6.9] – 2026-12-20
+## [1.2.6] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +4 (`tests/test_desktop_setups.py`)
 
-## [3.6.8] – 2026-12-20
+## [1.2.5] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +18 (`tests/test_self_update.py`)
 
-## [3.6.7] – 2026-12-20
+## [1.2.4] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +19 (`tests/test_pairing_v365.py`)
 
-## [3.6.4] – 2026-12-20
+## [1.2.1] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +3 (`tests/test_changelog_shared.py`)
 
-## [3.6.3] – 2026-12-20
+## [1.2.0] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
-## [3.6.2] – 2026-12-20
+## [1.1.9] – 2026-12-20
 
 ### Eklendi – Tüm Steam kataloğunu önbelleğe alma, önbellekler kendi klasöründe
 - **Tüm Steam kataloğu (isteğe bağlı, varsayılan olarak kapalı):** *Ayarlar → Tüm Steam kataloğunu önbelleğe al* **Steam'deki tüm uygulamaların** listesini ve başarım sayılarını yükler (Web API anahtarı + SteamID64) ve başarımı olan her oyun için Steam profil kontrolünü ("Steam is learning about this game") yapar – önce kendi oyunların. Yeni bir oyun böylece geldiği anda zaten bilinir. 0'dan ∞'a sıralı olarak `steam_catalog.json` dosyasına kaydedilir.
@@ -1107,7 +1113,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Önbellek klasörü:** tüm önbellekler artık ayarlardan ve ilerlemeden ayrı, kendi klasöründe – varsayılan `<veri klasörü>\cache`, ayarlarda başka bir klasör seçilebilir. Mevcut önbellekler oraya bir kez taşınır, hiçbir şeyin üzerine yazılmaz ve yeniden yüklenmez; güncellemeler onlara asla dokunmaz. İki program da aynı klasörü kullanır (`config.json` anahtarı `cache_dir`).
 - **Testler:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
 
-## [3.6.1] – 2026-12-20
+## [1.1.8] – 2026-12-20
 
 ### Eklendi – Yerel Windows ARM64 indirmeleri
 - **Windows ARM64:** ARM dizüstüleri (ör. Snapdragon X) için yeni indirmeler: `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe`. Pencere, Windows'un x64 öykünmesi yerine yerel ARM64 kodu olarak çalışır.
@@ -1115,7 +1121,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Güncellemeler ARM64 kalır:** ARM64 sürümü yalnızca ARM64 dosyalarıyla güncellenir, x64 sürümü bunları asla seçmez.
 - **Tests:** +6 (`tests/test_worker_launch.py`, `tests/test_updater.py`), CI builds both programs on a real Windows ARM64 machine
 
-## [3.6.0] – 2026-12-20
+## [1.1.7] – 2026-12-20
 
 ### Değiştirildi – Her JSON dosyası okunabilir ve sıralı
 - **A'dan Z'ye, 0'dan sonsuza sıralı:** programın yazdığı her veri dosyası (ayarlar, biten oyun listeleri, Steam profil kontrolü, mağaza önbellekleri, fiyatlar …) artık girdilerini okuma sırasıyla listeler: adlar alfabetik, AppID'ler değere göre (9, 10'dan; 10, 100'den önce). Yeni kontrol edilen bir oyun sona eklenmek yerine yerine yerleştirilir.
@@ -1124,29 +1130,29 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **İki uygulamada da aynı:** Python ve Flutter birebir aynı dosyayı yazar. Mevcut dosyalar bir sonraki kayıtta sıralanır.
 - **Tests:** +6 (`tests/test_readable_json.py`), `tests/test_autostart.py` extended
 
-## [3.5.9] – 2026-12-20
+## [1.1.6] – 2026-12-20
 
 ### Eklendi – Her sürümün bir paketi var
-- **Her sürüm için paket:** *Record a deployment* iş akışı artık sürümün ghcr.io üzerinde paketi olup olmadığını da kontrol ediyor. Eksikse, o sürümün etiketinden bir kez oluşturup yayımlıyor. Yalnızca 0.1.1 eksikti; diğer tüm sürümlerin zaten bir paketi vardı.
-- **Her sürüm için dağıtım:** 0.1.1'den 3.5.7'ye kadar 111 sürümün tamamı artık sürüm sayfasına bağlantı veren GitHub dağıtımları olarak kayıtlı.
+- **Her sürüm için paket:** *Record a deployment* iş akışı artık sürümün ghcr.io üzerinde paketi olup olmadığını da kontrol ediyor. Eksikse, o sürümün etiketinden bir kez oluşturup yayımlıyor. Yalnızca 0.0.3 eksikti; diğer tüm sürümlerin zaten bir paketi vardı.
+- **Her sürüm için dağıtım:** 0.0.3'den 1.1.4'ye kadar 111 sürümün tamamı artık sürüm sayfasına bağlantı veren GitHub dağıtımları olarak kayıtlı.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [3.5.8] – 2026-12-20
+## [1.1.5] – 2026-12-20
 
 ### Değiştirildi – Windows .exe dosyaları Microsoft Defender'a artık kötü amaçlı yazılım gibi görünmüyor
-- **Kendi önyükleyicisi:** Microsoft Defender'ın makine öğrenmesi v3.5.7 Portable'ı "Truva atı" sandı – yanlış alarm. Nedeni, binlerce kötü amaçlı yazılımın bayt bayt paylaştığı hazır PyInstaller önyükleyicisi (.exe'nin başındaki küçük açıcı). Her sürüm artık kendi önyükleyicisini kaynak koddan derliyor; hazır olan geri gelirse bir kontrol sürümü durduruyor.
+- **Kendi önyükleyicisi:** Microsoft Defender'ın makine öğrenmesi v1.1.4 Portable'ı "Truva atı" sandı – yanlış alarm. Nedeni, binlerce kötü amaçlı yazılımın bayt bayt paylaştığı hazır PyInstaller önyükleyicisi (.exe'nin başındaki küçük açıcı). Her sürüm artık kendi önyükleyicisini kaynak koddan derliyor; hazır olan geri gelirse bir kontrol sürümü durduruyor.
 - **Dosya ayrıntıları:** her Windows .exe artık yayıncıyı (Rheinwolf), ürünü, sürümü ve telif hakkını gösteriyor (sağ tık → *Özellikler* → *Ayrıntılar*).
 - **SSS:** Defender veya başka bir antivirüs programı bildirdiğinde ne yapılmalı.
 - **Tests:** +11 (`tests/test_defender_build.py`)
 
-## [3.5.7] – 2026-12-20
+## [1.1.4] – 2026-12-20
 
 ### Eklendi – Tam yol haritası, her sürüm bir dağıtım olur
-- **Yol haritası yeniden tam:** README'deki yol haritası (İngilizce ve 16 çevirinin tamamı) 0.1.0'dan 3.5.7'ye kadar yayımlanan her sürümü yeniden listeler. Yeni bir test, hiçbir sürümün kendi satırı olmadan yayımlanamamasını sağlar.
+- **Yol haritası yeniden tam:** README'deki yol haritası (İngilizce ve 16 çevirinin tamamı) 0.0.2'dan 1.1.4'ye kadar yayımlanan her sürümü yeniden listeler. Yeni bir test, hiçbir sürümün kendi satırı olmadan yayımlanamamasını sağlar.
 - **Dağıtımlar:** biten her sürüm artık sürüm sayfasına bağlantı veren bir GitHub dağıtımı (ortam *release*) olarak kaydedilir; ancak tüm dosyalar yüklendikten sonra. Eski sürümler yeni *Record a deployment* iş akışıyla kaydedilebilir.
 - **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
 
-## [3.5.6] – 2026-12-20
+## [1.1.3] – 2026-12-20
 
 ### Eklendi – Steam profili denetimi: ayarlarda açıklama + baştan başlat
 - **Ayarlar denetimi gösterir:** *Steam profili gibi* altında canlı bir satır ne kadar ilerlediğini söyler (ör. *2.600 oyundan 1.514'ü denetlendi – sürüyor, en fazla yaklaşık 45 dk kaldı*; bitince: kaçı sayılıyor, kaçını Steam saymıyor, kaçının mağaza sayfası yok), ayrıca sayının neden tahminle başlayıp oyun oyun kesinleştiğine dair basit bir açıklama.
@@ -1154,7 +1160,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Düzeltildi – Steam profili sayısı fazla yüksekti:** "100'den fazla başarım" ve "Steam Koleksiyon Kartları" kısayolları "profilde sayılır" kabul ediliyordu – eski oyunlarda yanlış ("18+": 5.000 başarım, "Deuterium Wars": kartlar, ikisini de Steam saymıyor). Artık her oyunun mağaza sayfası okunuyor; eski önbellekler "sayılır" yanıtlarını bir kez unutup yeniden denetliyor.
 - **Testler:** +8 (`tests/test_profile_features.py`)
 
-## [3.5.5] – 2026-12-20
+## [1.1.2] – 2026-12-20
 
 ### Eklendi – Saatin yanında çalışmaya devam + pencere hafızası
 - **X ne yapar:** *Ayarlar → Ekstralar → Pencere X düğmesi*: her seferinde sor, saatin yanında çalışmaya devam et veya çık. Soruda *Seçimimi hatırla* var.
@@ -1163,7 +1169,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Otomatik başlatma *küçültülmüş*** simge kullanılıyorsa saatin yanına gider.
 - **Testler:** +19 (`tests/test_window_tray.py`)
 
-## [3.5.4] – 2026-12-20
+## [1.1.1] – 2026-12-20
 
 ### Düzeltildi – yeni Claude Desktop sürümlerinde *Claude Desktop'u bağla*
 - **Yine doğru dosya:** yeni Claude Desktop sürümleri verilerini `%LOCALAPPDATA%\Claude-Data\claude_<id>\` klasörüne taşıdı. Düğme hâlâ yalnızca bir "taşındı" notunun kaldığı eski klasöre yazıyordu, bu yüzden Claude programı hiç görmüyordu. Artık yeni klasörü (doğrudan ya da not üzerinden) bulup oraya yazıyor; taşınmadan sonra eski klasörlere dokunmuyor.
@@ -1171,7 +1177,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - 🔒 Yine yalnızca `Claude` klasöründe ya da doğrudan `Claude-Data` içindeki bir `claude_<id>` klasöründe bulunan `claude_desktop_config.json` dosyaları. Nottan yalnızca klasör adı alınır, asla bir yol alınmaz.
 - **Testler:** +8 (`tests/test_mcp.py`).
 
-## [3.5.3] – 2026-12-20
+## [1.1.0] – 2026-12-20
 
 ### Eklendi – Yapay zekâ asistanları (MCP)
 - **Yapay zekâ asistanları (MCP):** Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio ve daha birçoğunun anladığı açık standart. Her yapay zekâ için tek arayüz – hiçbirinin kendine ait bir arayüze ihtiyacı yok.
@@ -1181,14 +1187,14 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - 🔒 **Yalnızca 127.0.0.1** üzerinde dinler – ağınızdaki veya internetteki hiçbir şey ona ulaşamaz. **Kendi anahtarını** ister (telefon kodu değil). 10 yanlış anahtar bir dakika kilitler. *Yeni anahtar*, URL kullanan uygulamaların bağlantısını keser; `--mcp` ile bağlananlar anahtarı kendileri okur. Steam Web API anahtarını, oturum çerezlerini, telefon kodunu veya sırrını asla vermez. Günlük satırları filtrelenir.
 - **Tests:** +34 (`tests/test_mcp.py`).
 
-## [3.5.2] – 2026-12-20
+## [1.0.9] – 2026-12-20
 
 ### Eklendi – Başarımları Steam profili gibi sayma
 - **İki sayım, her biri açılıp kapatılabilir:** *Tüm kütüphane*, sahip olduğun her oyunun her başarımını toplar (eskisi gibi). *Steam profili gibi*, mağaza sayfasında "Steam is learning about this game" yazan oyunları dışarıda bırakır – Steam bunları profildeki başarım ve tamamlanan oyun sayılarına katmaz, profilin daha az göstermesinin nedeni budur. İki anahtar da Ayarlar'da *Doğal açma*'nın yanında; *Neden iki sayı?* ayrıntılı açıklar.
 - **Uygulama bunu nasıl anlar:** 100'den fazla başarım ya da Steam Koleksiyon Kartları her zaman sayılır; aksi hâlde mağaza sayfası bir kez okunur (Steam engellemesin diye her 2 saniyede bir sayfa) ve `profile_features_cache.json` içinde hatırlanır (iki program da kullanır).
 - **Testler:** 9 yeni test (`test_profile_features.py`), toplam 579.
 
-## [3.5.1] – 2026-12-20
+## [1.0.8] – 2026-12-20
 
 ### Eklendi – Birleşik hedef: ücretli oyunlar fiyata, geri kalanı oynama süresine göre
 - **Yeni hedef modu *Birleşik*:** fiyatı olan oyunlar saat başına fiyat hedeflerine kadar (örneğin 0,00 €/sa), ücretsiz oyunlar, ücretsiz lisanslar, uygulamalar, araçlar ve fiyatı olmayan oyunlar sabit hedef oynama süresine kadar çalışır – ikisi tek çalıştırmada.
@@ -1196,21 +1202,21 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Çalışma sırasında hedefi değiştirme:** Playtime çalışırken sabit süre, sonsuz, saat başına fiyat ve birleşik arasında geçiş yapmak (ya da saatleri veya €/sa hedefini değiştirmek) artık önce onay ister. Evet dendikten sonra kuyruk yeniden oluşturulur ve kalan süresi değişen çalışan oyunlar yeni kalan süreyle hemen yeniden başlar – zaten geçen süre sayılır.
 - **Testler:** 6 yeni test (`test_price_target.py`, `test_live_retarget.py`), toplam 570.
 
-## [3.5.0] – 2026-12-20
+## [1.0.7] – 2026-12-20
 
 ### Eklendi – Üç mod için toplam kalan süre
 - **Her şey için tek bir bitiş zamanı:** Genel Bakış'ın üstünde yeni bir *Toplam kalan süre (tüm modlar)* şeridi, Free Packages her şeyi alana, tüm başarımlar açılana ve her oyun hedef saatine ulaşana kadar ne kadar süre kaldığını gösterir. Modlar yan yana çalışır; bu yüzden üç ETA'nın toplamı değil, en yavaş modun bittiği andır – tarihin hemen yanında yazan *darboğaz*.
 - **Bilerek paralel hesaplanır:** alınan oyunlar ölçülen Free Packages hızında gelir, başarımı olan bir oyun önce açılır, sonra idle edilir, Başarımlar ve Oynama süresi kendi sınırlarını korur ve Steam'in 32 yerini paylaşır. Günlük ritmin çalışma süresini gerçek bir tarihe çevirir. Hiçbir şey çalışmıyorsa işaretli Free Packages adımlarının önizlemesini gösterir. Adım adım hesap için fareyle üzerine gel.
 - **Testler:** 13 yeni test (`test_total_eta.py`, Flutter programıyla ortak durumlar), toplam 564.
 
-## [3.4.9] – 2026-12-20
+## [1.0.6] – 2026-12-20
 
 ### Değiştirildi – Ayarlar sayfası büyük ekranların genişliğini kullanıyor
 - **Üç sütuna kadar:** geniş bir pencerede (yaklaşık 2100 px'ten itibaren, örn. tam ekran 32" bir monitör) Ayarlar sekmesi gruplarını üç sütunda, yaklaşık 1300 px'ten itibaren iki sütunda, altında ise eskisi gibi tek sütunda gösterir. Hangi grubun hangi sütunda olduğu sabittir, böylece hiçbir şey yer değiştirmez.
 - **Satırlar kesilmek yerine alt satıra geçiyor:** daha dar bir sütuna artık sığmayan düğme ve alan sıraları bir sonraki satırda devam eder, uzun ipucu metinleri de sütun genişliğine göre kaydırılır.
 - **Testler:** 3 yeni test (`test_settings_layout.py`), toplam 551.
 
-## [3.4.8] – 2026-12-19
+## [1.0.5] – 2026-12-19
 
 ### Düzeltildi – giriş yapmış olmana rağmen “oturum süresi doldu”
 - **Artık sahte “oturum süresi doldu” yok:** birkaç dakikada yaklaşık 30 paketten sonra Steam sonrakileri giriş sayfasına yönlendirdi, oysa giriş sorunsuzdu (kontrol her seferinde *giriş yapıldı* dedi). Uygulama bunu süresi dolmuş oturum sandı, oturumu tekrar tekrar yeniledi ve sonunda yeni çerezler istedi. Artık girişi kontrol ediyor: giriş yapılmış ama yine de giriş sayfasına gönderilmiş = Steam’in etkinleştirme sınırı, böylece normal bekleme başlar ve oturuma dokunulmaz.
@@ -1219,19 +1225,19 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Otomatik ardışık düzen kalktı:** Free Packages’taki *Başlat* artık yalnızca paket ekliyor – bekleme süresiyle (cooldown) ve açıksa beklemeden sonra sıradaki paketleri alan sürekli döngüyle. *Kütüphaneyi yenile*, *Başarımları aç* ve *Oynama süresi biriktir* anahtarları kaldırıldı: Başarımlar ve Oynama süresi kendi sekmelerinde başlatılır, Free Packages artık onları devralmaz. Eski ayarlar otomatik olarak kapatılır.
 - **Testler:** 7 yeni test (`test_login_redirect_limit.py`, `test_claim_only.py`), toplam 548.
 
-## [3.4.7] – 2026-12-19
+## [1.0.4] – 2026-12-19
 
 ### Düzeltildi – Her sürüm tam olarak kendi versiyonunu içerir
-- **Sürüm doğru commit'i derler:** bir sürümün her derleme adımı artık tam olarak onu başlatan commit'i alır. Önceden başladığı anda `main`'in gösterdiği yeri alıyordu; derleme sırasında birleştirilen bir pull request önceki sürüm numarasıyla çıkabiliyor ya da bir sürüm atlanıyordu (v3.4.3 bu yüzden indirme almadı).
+- **Sürüm doğru commit'i derler:** bir sürümün her derleme adımı artık tam olarak onu başlatan commit'i alır. Önceden başladığı anda `main`'in gösterdiği yeri alıyordu; derleme sırasında birleştirilen bir pull request önceki sürüm numarasıyla çıkabiliyor ya da bir sürüm atlanıyordu (v1.0.0 bu yüzden indirme almadı).
 - **Testler:** 3 yeni test (`test_release_workflow.py`), toplam 541.
 
-## [3.4.6] – 2026-12-19
+## [1.0.3] – 2026-12-19
 
 ### Düzeltildi – paketler listede görünen sırayla ekleniyor
 - **Önce görünen üst kısım:** *Mağaza araması: en yeni* ve başarımlara göre sıralı listeyle uygulama en yeni oyunları (çoğu zaman başarım sayısı bilinmeyen, yani listenin çok altındaki) alıyordu, listenin üstü ise hiç kıpırdamıyordu. Artık paketleri tam olarak listenin sırasıyla alıyor: en üstteki oyun kontrol edilip eklenir ve *Açık* listesinden çıkar, sonra sıradaki yukarı kayar.
 - **Testler:** 3 yeni test (`test_claim_follows_view.py`), toplam 538.
 
-## [3.4.5] – 2026-12-19
+## [1.0.2] – 2026-12-19
 
 ### Düzeltildi – Çökmeye dayanıklı kaydetme, iki program aynı anda
 - **Artık kaybolan veya yarım yazılmış dosya yok:** her veri dosyası (ayarlar, bitmiş oyunlar, ücretsiz paket geçmişi, önbellekler, telefon kumandası sertifikası …) benzersiz adlı geçici bir dosyaya yazılır, kontrol edilir ve ancak ondan sonra değiştirilir. Çökme, elektrik kesintisi veya dolu disk önceki sürümü korur.
@@ -1243,21 +1249,21 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Belgeler:** README girişi, başlık bandı ve başlıklar 17 dilin tamamında düzeltildi; *Veri ve gizlilik* wiki sayfası güvenli kaydetmeyi açıklıyor.
 - **Testler:** 35 yeni test (güvenli kaydetme, ortak test verileriyle Flutter programıyla ayar uyumluluğu, arayüz metinleri, Setup AppId'leri), toplam 535.
 
-## [3.4.4] – 2026-12-19
+## [1.0.1] – 2026-12-19
 
 ### Değiştirildi – Design Alpha: dönen animasyon yerine kopyalanan dosyaların listesi
 - **Design Alpha Setup – canlı dosya listesi:** Design Alpha Setup kurulum sayfasında artık az önce kopyaladığı her dosyayı, kendiliğinden kayan bir listede sayaçla (*123 dosya kopyalandı*) gösterir. Dönen kuyruklu yıldız kaldırıldı. Normal Setup değişmedi.
 - **Testler:** Setup testleri güncellendi, toplam 500.
 
-## [3.4.3] – 2026-12-19
+## [1.0.0] – 2026-12-19
 
 ### Düzeltildi – Erken Erişim tanınmıyordu, yanlış bekleme süresi
-- **Erken Erişim artık tanınıyor:** 3.4.1, Idle Medieval Tavern için hâlâ "ücretsiz SubID yok" yazıyordu. Nedeni: her Steam mağaza sayfasında, sayfada hiç satın alma kutusu olmasa bile satın alma kutusundan bahseden bir stil kuralı var ve kontrol bunu bir kutu sanıyordu. Artık yalnızca gerçek bir satın alma kutusu sayılır; liste *satın alma seçeneği olmayan Erken Erişim – artık yeni oyunculara satılmıyor* der. `/api/appdetails` bir uygulama hakkında bir şey bilmiyorsa (mağazadan kaldırılan oyunlar), "hesabın için mağaza sayfası yok" yerine mağaza sayfasının kendisi de okunur.
+- **Erken Erişim artık tanınıyor:** 0.9.8, Idle Medieval Tavern için hâlâ "ücretsiz SubID yok" yazıyordu. Nedeni: her Steam mağaza sayfasında, sayfada hiç satın alma kutusu olmasa bile satın alma kutusundan bahseden bir stil kuralı var ve kontrol bunu bir kutu sanıyordu. Artık yalnızca gerçek bir satın alma kutusu sayılır; liste *satın alma seçeneği olmayan Erken Erişim – artık yeni oyunculara satılmıyor* der. `/api/appdetails` bir uygulama hakkında bir şey bilmiyorsa (mağazadan kaldırılan oyunlar), "hesabın için mağaza sayfası yok" yerine mağaza sayfasının kendisi de okunur.
 - **Kapalı oyun testleri:** Gridiron, NightSpawn ve benzeri sayfalar yalnızca *Erişim iste* sunar – liste artık *kapalı oyun testi – yalnızca mağaza sayfasındaki "Erişim iste" ile* der.
 - **Limite sayacımız değil Steam karar verir:** kendi sayacımız (90 dakikada yaklaşık 30) Steam'in limitini yalnızca tahmin eder; elle ekleme ve diğer uygulama onu öne geçirebilir (elle ekleme hâlâ çalışırken 32/30 gösteriyordu). "Dolu" dediğinde bir sonraki paket yine de denenir: Steam kabul ederse, limiti kendisi bildirene kadar bundan sonra Steam karar verir – bekleme süresi ancak o zaman başlar.
 - **Testler:** 8 yeni test (`test_store_page_reason_real.py`), toplam 500.
 
-## [3.4.2] – 2026-12-19
+## [0.9.9] – 2026-12-19
 
 ### Değiştirildi – Daha akıllı Setup, isteğe bağlı yeni görünüm
 - **Çalışan program önce kapatılır:** Windows Setup kurulumdan önce programın kurulum klasöründen çalışıp çalışmadığını kontrol eder ve kapatılıp kapatılmayacağını sorar. Önce nazikçe kapatır (X'e tıklamak gibi, böylece idle temiz şekilde durur), 6 saniye sonra hâlâ çalışıyorsa zorla kapatır. Başka yerlerdeki Portable kopyalar çalışmaya devam eder.
@@ -1265,32 +1271,32 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Design Alpha:** yeni koyu görünümlü ek bir Setup `…-Setup-Design-Alpha.exe` (arka plan resmi, karşılama sayfası, yumuşak açılış, kurulum sırasında animasyon). Tamamen aynı programı kurar.
 - **Testler:** 5 yeni Setup testi (`test_combo_installer.py`), toplam 492; Windows deneme çalıştırması artık kapatmayı ve kısayolu da kontrol ediyor.
 
-## [3.4.1] – 2026-12-19
+## [0.9.8] – 2026-12-19
 
 ### Değiştirildi – Ücretsiz lisansı olmayan her oyun için açık bir neden
 - **"Ücretsiz SubID yok" yerine açık nedenler:** bir mağaza sayfasında eklenecek bir şey yoksa liste artık nedenini söyler: yalnızca indirimde olan veya ücretsiz hafta sonu sunan oyunlar için *ücretli (17,49€, -75%)*, *satın alma seçeneği olmayan Erken Erişim – artık yeni oyunculara satılmıyor*, *satıştan kaldırıldı*, *henüz çıkmadı (yakında)*, *yalnızca Steam istemcisiyle ücretsiz oynanır* ya da *sayfada satın alma seçeneği yok – kaldırılmış veya bölgende satılmıyor*. Ücretli oyunlar *ücretli* grubuna girer ve bir hafta sonra yeniden kontrol edilir. Daha önce atlanan girişler, *Atlananları yeniden dene* kullanılana kadar eski metinlerini korur.
 - **Testler:** 10 yeni test (`test_no_free_sub_reason.py`), toplam 487.
 
-## [3.4.0] – 2026-12-19
+## [0.9.7] – 2026-12-19
 
 ### Düzeltildi – Arama sırasında sayaçlar, pencereler doğru monitörde
 - **Arama sırasında sayaçlar:** *Yüklenen / Toplam*, tüm sayfalar yüklenene kadar Steam'in toplamını *~* ile gösterir (Steam bunu yalnızca tahmin eder), *açık* ise yalnızca yüklenmiş oyunları sayar – *Açık* sekmesiyle aynı sayı, ör. *10.530 açık · ~13.104 henüz yüklenmedi*. Önceden henüz yüklenmemiş oyunlar açık sayılıyordu (10.530 yerine 23.634). İlerleme satırı *Yüklenen: 11.600 / ~24.704* şeklinde.
 - **Pencereler doğru monitörde açılır:** ek pencereler (Yeniden yükle penceresi, geçmiş, lisans temizliği …) ve mesajlar programın penceresinin ortasında, aynı monitörde açılır. Önceden Windows bunları ana monitörün sol üst köşesine koyuyordu – program ikinci monitörde tam ekrandayken bu bir çökme gibi görünüyordu.
 - **Testler:** 8 yeni test (`test_dialog_place_and_counts.py`), toplam 477.
 
-## [3.3.9] – 2026-12-19
+## [0.9.6] – 2026-12-19
 
 ### Değişti – Korumalı başarımları yeniden dene
 - **Düğme taşındı:** *Korumalıları yeniden dene* artık Başarımlar sekmelerinin arasında ayrı bir sekme gibi durmuyor. Yalnızca *Kontrol edildi – korumalı* sekmesinde, biraz aralıklı ve sayısız görünür: *🔁 Yeniden dene ▾* içinde *Tüm korumalı oyunlar (n)* olan bir menü açar. Tek bir oyun sağ tık › *🔁 Bu korumalı oyunu yeniden dene* ile *Açık*'a geri döner.
 - **Testler:** 4 yeni test (`test_retry_protected_menu.py`), toplam 469.
 
-## [3.3.8] – 2026-12-19
+## [0.9.5] – 2026-12-19
 
 ### Değişti – Free Packages önbelleği okunabilir
 - **Okunabilir önbellek dosyaları:** `free_cache.json` (Free Packages araması) ve `appdetails_cache.json` (fiyatlar, temel oyunlar) artık tek bir sonsuz satır yerine düzenli bir liste olarak kaydediliyor: girintili, her satırda bir kayıt. Bunları herhangi bir metin düzenleyicide açıp aşağı kaydırabilirsiniz. Mevcut dosyalar bir sonraki kayıtta okunabilir hale gelir (herhangi bir arama veya *🔄 Yeniden yükle*). Program her iki biçimi de okur.
 - **Testler:** 3 yeni test (`test_readable_json.py`), toplam 465.
 
-## [3.3.7] – 2026-12-19
+## [0.9.4] – 2026-12-19
 
 ### Eklendi – Korumalı başarımları yeniden dene, Free Packages için gerçek yeniden yükleme, vurgu
 - **Korumalıları yeniden dene:** Başarımlar sekmelerinde yeni bir *🔁 Korumalıları yeniden dene (n)* düğmesi var, Free Packages'taki *Atlananları yeniden dene* gibi. *Kontrol edildi – korumalı* altındaki her oyunu *Açık*'a geri gönderir ve bir sonraki Başarımlar turu onu Steam'in güncel listesine göre yeniden kontrol eder. Steam'in korumalı (yalnızca sunucu) olarak işaretlediği başarımları hiçbir araç açamaz – yeniden denemek, oyun güncellendiyse veya daha önce bir şey ters gittiyse işe yarar.
@@ -1299,7 +1305,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Güncelleme hataları yeniden görünüyor:** bir güncellemenin indirilmesi başarısız olursa pencere sessizce çökmek yerine hata mesajını gösterir.
 - **Testler:** 12 yeni test (`test_retry_protected_reload.py`), toplam 462.
 
-## [3.3.6] – 2026-12-19
+## [0.9.3] – 2026-12-19
 
 ### Düzeltildi – Free Packages: ücretsiz ana oyunlar, ücretli oyunlar, Yeniden dene düğmesi
 - **Önce ücretsiz ana oyun:** Bir DLC kendisi ücretsiz olan bir ana oyun gerektiriyorsa (free-to-play ya da %100 indirimli hediye), program DLC'yi kalıcı olarak atlamak yerine önce ana oyunu, sonra DLC'yi ekler. Bazı free-to-play oyunlar (ör. *Simutrans*) yalnızca Steam istemcisinde eklenebilir – o zaman DLC bunu belirtir ve sağ tık › *Ana oyunu Steam'de ekle (istemci)* Steam'in kurulum penceresini açar (kapatmanız yeterli, oyun kütüphanede kalır).
@@ -1308,7 +1314,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yeniden dene düğmesi onarıldı:** *Atlananları yeniden dene ▾* bir menü açar: tüm atlanan paketler (zaten sahip olunanlar ve elle atlananlar hariç) ya da tek bir atlama türü, her biri sayısıyla. Önceden yalnızca "reddedilen" paketleri geri alıyor, hiçbir şey yapmıyor gibi görünüyordu. "Ücretli" olanlar bir hafta sonra yeniden kontrol edilir.
 - **Testler:** 13 yeni test (`test_free_base_and_paid.py`).
 
-## [3.3.5] – 2026-12-19
+## [0.9.2] – 2026-12-19
 
 ### Düzeltildi – Ana oyunu olmayan DLC ve modlar
 - **Ana oyun doğru tanınıyor:** topluluk modları (ör. *Turok 2: Rok Match*) artık da kontrol ediliyor – Steam mağaza verileri onlar için ana oyun belirtmiyor, bu yüzden program onu mağaza sayfasından okuyor. Steam'in app-details hizmeti meşgulse (5 dakikada yaklaşık 200 istek), bunun yerine mağaza sayfası soruluyor; bir DLC artık gözden kaçmıyor.
@@ -1316,20 +1322,20 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Atlanan atlanmış kalır:** atlanmış olarak kaydedilen paketler, *Reddedilenlerin hepsini yeniden dene* sonrasında eski bir *Hata* etiketiyle *Açık* sekmesinin en üstünde artık görünmez. Tek bir paketi elle almak da aynı kontrolleri kullanır.
 - **Testler:** 13 yeni test (`test_dlc_base_game.py`), toplam 437.
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### Eklendi – PC ile başlat ve yeniden başlatmadan sonra devam et
 - **Otomatik başlatma:** *Ayarlar › PC ile başlat* bu sürüm için bir oturum açma girdisi ekler (Windows kayıt defteri *Run*, Linux autostart klasörü, macOS LaunchAgent; yönetici hakkı gerekmez). Seçenekler: *sonra idle'a devam et* (açık) Steam çalışana kadar artı bir bekleme süresi (60 sn, ayarlanabilir) bekler ve yeniden başlatmadan önce çalışıyorlarsa Oyun süresi ve/veya Başarımları yeniden başlatır; *simge durumunda* (açık). Durdur düğmesi notu siler (`resume.json`, iki sürüm ortak kullanır); pencereyi kapatmak silmez – böylece elektrik kesintisi veya Windows Update yeniden başlatması uzun bir oturumu artık bitirmez.
 - **Testler:** 13 yeni test (`test_autostart.py`), toplam 424.
 
-## [3.3.3] – 2026-12-19
+## [0.9.0] – 2026-12-19
 
 ### Belgeler – Eksiksiz wiki
 - **17 dilde 12 wiki sayfası:** kurulum, başlarken, oyun süresi, başarımlar, Free Packages, ek araçlar, telefon kumandası, ayarlar başvurusu (her ayar varsayılan değeriyle), veri ve gizlilik, SSS ve sorun giderme, geliştirici kılavuzu.
 - **Her zaman güncel:** bir özellik veya ayardaki her değişiklik wiki'yi aynı pull request'te günceller; yeni bir test (`tests/test_wiki.py`) her sayfanın tüm dillerde var olduğunu ve wiki bağlantılarının çalıştığını kontrol eder.
 - **Programın kendisinde hiçbir şey değişmez.**
 
-## [3.3.1] – 2026-12-19
+## [0.8.9] – 2026-12-19
 
 ### Düzeltildi – Free Packages internet kesintisinden sonra devam ediyor
 - **Artık sahte hata yok:** internet gidince paketler artık başarısız olarak işaretlenmiyor ("store page network error"). Program Steam'e hiç ulaşılamadığını fark eder, "📡 İnternet yok 0:12:34" gösterir ve bekler.
@@ -1337,7 +1343,20 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Mağaza taraması:** kesinti artık taramanın deneme hakkını tüketmez – tarama duraklar ve kaldığı yerden devam eder.
 - **Testler:** 10 yeni test (`test_offline_resume.py`), toplam 406.
 
-## [3.3.0] – 2026-12-19
+## [0.8.8] – 2026-12-19
+
+### Belgeler – Wiki şimdilik geri çekildi
+- **Fazla erken geldi:** v0.8.7 ile gelen wiki, önce v0.8.9 çıkabilsin diye şimdilik kaldırıldı. v0.9.0 ile eksiksiz olarak geri geliyor.
+- **Programın kendisinde hiçbir şey değişmez.**
+
+## [0.8.7] – 2026-12-19
+
+### Belgeler – Eksiksiz wiki
+- **17 dilde 12 wiki sayfası:** kurulum, başlarken, oyun süresi, başarımlar, Free Packages, ek araçlar, telefon kumandası, ayarlar başvurusu (her ayar varsayılan değeriyle), veri ve gizlilik, SSS ve sorun giderme, geliştirici kılavuzu.
+- **Her zaman güncel:** bir özellik veya ayardaki her değişiklik wiki'yi aynı pull request'te günceller; yeni bir test (`tests/test_wiki.py`) her sayfanın tüm dillerde var olduğunu ve wiki bağlantılarının çalıştığını kontrol eder.
+- **Programın kendisinde hiçbir şey değişmez.**
+
+## [0.8.6] – 2026-12-19
 
 ### Belgeler – Topluluk standartları ve wiki
 - **Topluluk dosyaları:** yeni davranış kuralları, katkı rehberi, güvenlik politikası (bir açığın gizlice nasıl bildirileceği), erişilebilirlik beyanı ve destek sayfası – hepsi 17 dilde.
@@ -1345,14 +1364,14 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Wiki:** ana sayfa, kurulum ve SSS 17 dilde; sayfalar `docs/wiki/` içinde durur ve her push'ta otomatik olarak GitHub wiki'sine kopyalanır.
 - **Programın kendisinde hiçbir şey değişmez.**
 
-## [3.2.9] – 2026-12-19
+## [0.8.5] – 2026-12-19
 
 ### Eklendi – İstatistik paneli
 - **Yeni İstatistik sayfası:** oyun sayısı, oynanan ve hiç başlatılmayanlar, toplam oyun süresi, oynanan oyun başına ortalama ve medyan, oyun süresi dağılımı grafiği ve en çok oynadığın oyunlar. Başarımlar: toplamdan açılanlar, kusursuz oyunlar, başlanmış oyunlar ve ortalama ilerleme.
 - **SteamDB gibi hesap değeri:** kütüphanenin normal fiyat, güncel fiyat ve tüm zamanların en düşük fiyatıyla (IsThereAnyDeal anahtarı) değeri, hiç oynanmayan oyunların değeri, genel saat başına fiyatın, kaç oyunun zaten 0,00 €/sa'e yuvarlandığı ve iki liste: en pahalı saatler ve 0,00 €/sa'e yakın oyunlar. *Fiyatları yükle* mağaza fiyatlarını API anahtarı olmadan getirir; kendi fiyatların her zaman kazanır.
 - **Testler:** 6 yeni test (`test_stats_dashboard.py`), toplam 396.
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### Güvenlik – Daha güvenli güncellemeler ve telefon kumandası
 - **Doğrulanmış güncellemeler:** yerleşik güncelleyici artık yalnızca HTTPS ile GitHub'dan indirir, GitHub'ın her dosya için yayımladığı SHA-256 sağlama toplamını kontrol eder ve uyuşmayan dosyayı reddeder – kurulum yönetici haklarıyla başlamadan önce. İndirmeler artık yeni ve özel bir geçici klasöre gider ve bir dosya adı artık bu klasörün dışını gösteremez.
@@ -1360,7 +1379,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Kod taraması incelendi:** GitHub code scanning'in (CodeQL) 118 bulgusunun tamamı incelendi. Bunlar yanlış alarm: "kontrolsüz" yollar kendi ayarlarından, ortam değişkenlerinden, testlerden ve derleme betiklerinden gelir ve programlar her zaman kabuk olmadan başlatılır. Güçlendirmeye değen tek nokta düzeltildi: Linux AppImage konumu yalnızca gerçekten bir `.AppImage` dosyasını gösteriyorsa kabul edilir.
 - **Testler:** güncelleme indirmesi için 6 yeni test (yanlış sağlama toplamı, yabancı sunucular, yönlendirmeler, güvensiz dosya adları).
 
-## [3.2.7] – 2026-12-19
+## [0.8.3] – 2026-12-19
 
 ### Eklendi – "Saat başına fiyat" idle hedefi
 - **Oyun başına yeni hedef:** tek bir sabit hedef süre yerine her oyun, saat başına fiyatı bir hedefe ulaşana kadar çalışabilir (Ayarlar › Hedef). Varsayılan 0,00 €: oyun, fiyat ÷ saat 0,00 €'ya yuvarlanana kadar (0,005 €'nun altı) çalışır, ör. 0,49 € → 98 sa, 1,79 € → 358 sa. İsteğe bağlı üst sınır, pahalı oyunların binlerce saat gerektirmesini önler. Ücretsiz ve fiyatı olmayan oyunlar dahil edilmez.
@@ -1368,7 +1387,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Kendi fiyatların:** bir oyuna sağ tık › *Kendi fiyatımı gir* veya CSV içe aktar (`AppID;fiyat` ya da `ad;fiyat`). Kendi fiyatın her zaman önceliklidir ve iki uygulamanın paylaştığı `own_prices.json` dosyasına kaydedilir. Genel bakış her oyunun kendi hedefini gösterir (ör. 12,3 / 98).
 - **Testler:** 8 yeni test (`test_price_target.py`), toplam 384.
 
-## [3.2.6] – 2026-12-19
+## [0.8.2] – 2026-12-19
 
 ### Güvenlik – Kanıtlanmış kütüphanelerden sertifikalar
 - **Artık kendi kriptografimiz yok:** telefon kumandasının anahtarı ve sertifikası artık kendi eğri hesaplarımız yerine `cryptography` paketi (OpenSSL) tarafından oluşturuluyor.
@@ -1376,7 +1395,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Kaynaktan çalıştırma:** `start.bat` / `start.sh` eksikse `cryptography` paketini kendileri kurar; o olmadan kumanda şifresiz çalışır ve bunu günlüğe yazar.
 - **Testler:** sertifika testleri yeniden yazıldı (OpenSSL ile denetlendi), toplam 376.
 
-## [3.2.5] – 2026-12-19
+## [0.8.1] – 2026-12-19
 
 ### Değiştirildi – Daha akıllı süre tahmini (ETA)
 - **Aşamalı Free Packages:** tahmin artık açık listeyi beklenen alımlar ve hızlı atlamalar olarak ayırır (çalıştırmalarınızdan öğrenilir) ve uygulamanın sayaç ayarı yerine Steam'in gerçek sınırından, yani 90 dakikada yaklaşık 30 lisanstan (≈ saatte 20) başlar. Ardından ölçülen hızınız devreye girer; yakın günler daha çok sayılır.
@@ -1386,7 +1405,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Ortak öğrenme dosyası:** iki program da aynı `eta_stats.json` (sürüm 2) dosyasını okuyup yazar ve birbirinin verisini korur.
 - **Testler:** 5 yeni test, toplam 376.
 
-## [3.2.4] – 2026-12-19
+## [0.8.0] – 2026-12-19
 
 ### Eklendi – İsteğe bağlı kütüphane düzenleme, daha akıllı ücretsiz lisans temizliği
 - **Koleksiyonları düzenle (isteğe bağlı):** Ayarlar'daki yeni düğme, işaretlediğin kurallara göre ek Steam koleksiyonları oluşturur: mağazadaki ana tür, oynama süresi (hiç / 1 saatten az / 1–10 saat / 10 saatten fazla), bu bilgisayarda kurulu, ücretsiz lisanslar / uygulamalar ve %100 başarım. Varsayılan olarak hiçbir şey olmaz. Kendi koleksiyonlarına ve sıralamana asla dokunulmaz: uygulama yalnızca kendi oluşturduğu koleksiyonları (ad önekiyle işaretli) yazar ve siler. Steam kapalı olmalı, her yazmadan önce yedek alınır ve *Yedeği geri yükle* onu geri koyar.
@@ -1394,21 +1413,21 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Başarımlı oyunlar korunur:** *Başarımlı oyunları koru* varsayılan olarak açık. Bu lisanslar gri görünür, seçilemez ve silmede atlanır: başarımlı ücretsiz oyunlar kalır, demolar gidebilir.
 - **Testler:** 12 yeni test (`test_collections_tidy.py, test_license_cleanup.py`), toplam 371.
 
-## [3.2.3] – 2026-12-19
+## [0.7.9] – 2026-12-19
 
 ### Düzeltildi – Çalışan oyunların saatleri fazla gösteriliyordu
 - **Çalışan oyunların saatleri:** bir oyun idle edilirken genel bakış tüm çalışma süresini Steam'in sayısının üstüne ekliyordu. Ancak kütüphane birkaç dakikada bir yenileniyor ve Steam'in sayısı oturumun bir kısmını zaten içeriyor – oturum iki kez sayılıyordu. Bir oyun örneğin 30,8 / 26 sa gösterirken gerçekte 25,9 saatti ve hedefte durma çalışmıyor gibi görünüyordu. Durmanın kendisi hep doğruydu (her oyun yalnızca hedef + 6 dk'ya kadar çalışır). Artık liste *başlangıçtaki saat + geçen süre* gösteriyor (Steam'in sayısı yalnızca daha yüksekse kazanır).
 - **Testler:** 3 yeni test (`test_live_hours.py`), toplam 348.
 
-## [3.2.2] – 2026-12-19
+## [0.7.8] – 2026-12-19
 
 ### Eklendi – Kayıt dosyası yöneticisi
 - **Oyun kayıtları:** Ayarlar'daki yeni düğme, bu bilgisayarda Steam Cloud kaydı olan her oyunu listeler (dosyalar, boyut, son değişiklik). Seçilen ya da tüm oyunları istediğin bir klasöre ZIP dosyası olarak yedekle, oyun başına en yeni N tanesini sakla ve istediğin yedeği geri yükle. Başka bir bilgisayara taşımak için klasörü kopyala, orada seç ve geri yükle. İki uygulama da aynı ZIP biçimini kullanır.
 - **Güvenli geri yükleme:** her geri yüklemeden önce mevcut dosyalar yedeklenir (bu güvenlik kopyaları asla silinmez), yedekte olmayan dosyalara dokunulmaz, ZIP içindeki güvensiz yollar reddedilir ve Steam hâlâ açıksa uygulama uyarır.
-- **Düzeltildi:** veri klasörünün yanındaki *Aç* düğmesi v3.2.0'dan beri disk alanı düğmesinin metnini gösteriyordu.
+- **Düzeltildi:** veri klasörünün yanındaki *Aç* düğmesi v0.7.6'dan beri disk alanı düğmesinin metnini gösteriyordu.
 - **Testler:** 12 yeni test (`test_savegames.py`), toplam 345.
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### Güvenlik – Şifreli telefon kumandası
 - **PC'nin kendi sertifikasıyla HTTPS:** telefon kumandası artık şifreli (TLS) çalışıyor. Program ilk açılışta kendi sertifikasını oluşturur; iki program da aynısını kullanır (`config.json` yanında `remote_tls_cert.pem`).
@@ -1417,70 +1436,70 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Tarayıcı:** web kumandası her sertifika için bir kez uyarır (kendinden imzalı); bu beklenen bir durum. Şifreleme kapatılabilir.
 - **Testler:** 11 yeni test, toplam 344.
 
-## [3.2.0] – 2026-12-19
+## [0.7.6] – 2026-12-19
 
 ### Eklendi – Disk alanı ve kurulumlar
 - **Disk alanı ve kurulumlar:** Ayarlar'daki yeni düğme her Steam kütüphane klasörünü (boş alan ve doluluk çubuğu), boyuta göre her kurulu oyunu son oynanma tarihiyle ve *Klasörü aç* ile *Steam'de kaldır* düğmeleriyle gösteren bir pencere açar (kaldırmayı Steam yapar).
 - **Artıklar:** artık kurulu olmayan oyunların gölgelendirici önbelleği ve Atölye dosyaları, ayrıca yarım kalan indirmeler ve geçici klasörler, boyutlarıyla. Seçilen artıklar yalnızca geri dönüşüm kutusuna gider (Windows, macOS, Linux) – asla kalıcı silinmez ve asla bir oyun klasörü değildir.
 - **Testler:** 7 yeni test (`test_storage.py`), toplam 333.
 
-## [3.1.9] – 2026-12-19
+## [0.7.5] – 2026-12-19
 
 ### Eklendi – İstek listesi ve indirim alarmı
 - **İstek listesi:** Free Packages sekmesindeki yeni *İstek listesi …* düğmesi Steam istek listenizi bugünkü fiyatlar, indirimler ve her indirimin bitiş zamanıyla gösterir – en büyük indirim önce. Çift tıklama mağaza sayfasını açar.
 - **İndirim alarmı:** en düşük indirimi (varsayılan %50) ve/veya bir fiyat sınırını ve kontrol sıklığını (saat, 0 = kapalı) ayarlayın. Yeni indirimler her fiyat için bir kez günlüğe yazılır; indirim bitince oyun unutulur, böylece bir sonraki yeniden bildirilir (`wishlist_alerts.json`). Free Packages girişi olmadan çalışır – liste herkese açık olmalı ya da bir Web API anahtarı girilmeli.
 - **Testler:** 8 yeni test (`test_wishlist.py`), toplam 326.
 
-## [3.1.8] – 2026-12-19
+## [0.7.4] – 2026-12-19
 
 ### Eklendi – Çok sayıda Steam anahtarını tek seferde etkinleştirme
 - **Anahtar etkinleştir:** Free Packages sekmesindeki yeni *Anahtar etkinleştir …* düğmesi bir pencere açar. Herhangi bir metni yapıştırın (e-posta, paket sayfası, liste) – uygulama içindeki her Steam anahtarını bulur ve Free Packages girişiyle birkaç saniye arayla hesabınızda tek tek etkinleştirir.
 - Her anahtar sonucunu gösterir (etkinleştirildi, zaten sahip, geçersiz, zaten kullanılmış, ana oyun eksik, bölge kilitli …). Steam'in saatlik sınırına ulaşılınca uygulama durur, kalanlar *bekliyor* olarak kalır. Geçmiş dosyası `keys_redeemed.json` anahtarları yalnızca kısaltılmış saklar (`ABCDE-*****-*****`).
 - **Testler:** 8 yeni test (`test_key_redeem.py`), toplam 318.
 
-## [3.1.7] – 2026-12-19
+## [0.7.3] – 2026-12-19
 
 ### Eklendi – Steam'in kendi steamclient64.dll'i
 - **Steam'in kendi kütüphanesi:** uygulama artık bir oyunun `steam_api64.dll` dosyasının yanı sıra Steam istemcisinin kendi `steamclient64.dll` dosyası üzerinden de Steam ile konuşabiliyor (Steam Achievement Manager gibi). Her zaman Steam sürümünle uyumludur ve hiç kurulu oyun gerektirmez.
 - *Otomatik* (varsayılan) bir oyunun `steam_api64.dll` dosyasını kullanmaya devam eder, yalnızca hiçbiri bulunamazsa Steam'in kendi kütüphanesine geçer. *Her zaman Steam'inki* (Ayarlar) onu her seferinde kullanır.
 - **Testler:** 8 yeni test (`test_steamclient.py`), toplam 310.
 
-## [3.1.6] – 2026-12-19
+## [0.7.2] – 2026-12-19
 
 ### Eklendi – Kendin oynarken duraklat
 - **Kendin oynarken duraklat:** Uygulama her 10 saniyede bir hangi Steam uygulamalarının çalıştığına bakar (Windows kayıt defteri, Linux'ta registry.vdf). Uygulamanın başlatmadığı bir oyun çalışıyorsa Oynama süresi, Başarımlar ve kart kasma duraklar – oyunları durur, yarıda kalanlar geçen süreyle birlikte kuyruğun başına döner.
 - Oyununu kapattıktan yaklaşık 20 saniye sonra her şey kendiliğinden devam eder. Hep çalışan araçlar (Wallpaper Engine, SteamVR, yeniden dağıtılabilirler, Linux çalışma ortamları) sayılmaz; başka AppID'leri *Oynamak sayılmaz* alanına ekle. Varsayılan olarak açık, Ayarlar'dan kapatılabilir.
 - **Testler:** 8 yeni test (`test_play_detect.py`), toplam 302.
 
-## [3.1.5] – 2026-12-19
+## [0.7.1] – 2026-12-19
 
 ### Eklendi – Koleksiyon kartı kasma
 - **Koleksiyon kartı kasma:** Oynama süresi görünümündeki yeni *Koleksiyon kartları* düğmesi steamcommunity.com'daki rozet sayfanı (Free Packages sekmesindeki girişle) okur ve hâlâ kart düşecek her oyunu listeler; en az kartı kalanlar önce.
 - *Kasmayı başlat* bu oyunlardan aynı anda en fazla N tanesini çalıştırır (varsayılan 4), rozet sayfasını birkaç dakikada bir yeniden okur (varsayılan 20), kartı kalmayan oyunları durdurup sıradakileri başlatır ve hiç kart kalmayana kadar sürer. Hariç tutulan oyunlar atlanır; kasma Steam'in 32 oyun sınırını diğer modlarla paylaşır.
 - **Testler:** 10 yeni test (`test_card_farming.py`), toplam 294.
 
-## [3.1.3] – 2026-12-19
+## [0.7.0] – 2026-12-19
 
 ### Eklendi – Ücretsiz lisansları temizle
 - **Ücretsiz lisansları temizle:** Free Packages sekmesindeki yeni *Ücretsiz lisansları temizle …* düğmesi, Steam'in kaldırmana izin verdiği ücretsiz lisansları – Steam › Hesap › Lisanslar ile aynı liste – arama ve *yalnızca bu uygulamanın aldıkları* filtresiyle listeler.
 - Satırları seç, onayla; kısa aralıklarla tek tek kaldırılırlar. Hiçbir şey kendiliğinden kaldırılmaz. Kaldırılan paketleri ne Free Packages ne de bekçi yeniden alır; bir paketi geri almak yalnızca hâlâ ücretsizken mümkündür.
 - **Testler:** 6 yeni test (`test_license_cleanup.py`), toplam 289.
 
-## [3.1.2] – 2026-12-19
+## [0.6.9] – 2026-12-19
 
 ### Eklendi – Süreli ücretsiz kampanyalar için bekçi
 - **Bekçi:** Free Packages sekmesindeki yeni bir satır, birkaç saatte bir (ne sıklıkla olacağını sen seçersin, 0 = kapalı) Steam Store'a hangi ücretli oyunların şu anda %100 indirimde – sonsuza dek ücretsiz – olduğunu sorar ve uygulama açıkken yenilerini kendiliğinden alır. Free-to-play oyunlar dışarıda kalır.
 - Etkinleştirme sınırına uyar, zaten sahip olduğun, aldığın veya atladığın oyunları atlar ve otomatik alma kapalıysa ya da giriş yapmadıysan yalnızca bulduklarını bildirir. *Şimdi kontrol et* onu hemen çalıştırır; satır bir sonraki ve son kontrolü gösterir. Varsayılan olarak kapalı; iki uygulama da free_watch.json dosyasını paylaşır.
 - **Testler:** 7 yeni test (`test_free_watch.py`), toplam 283.
 
-## [3.1.1] – 2026-12-19
+## [0.6.8] – 2026-12-19
 
 ### Eklendi – Başarımları doğal açma
 - **Doğal aç:** ayarlardaki yeni bir anahtar önce en yaygın başarımları açar – dünyada kaç oyuncunun sahip olduğuna göre sıralanır – böylece profilin oyunun iç sırasıyla değil, gerçek bir oyuncununki gibi dolar.
 - **Rastgele aralar:** *Gecikme*nin yanında artık bir *en fazla* alanı var. Gecikmeden büyükse, iki başarım arasındaki her ara bu ikisi arasında rastgele bir süre olur (ör. 5–30 dakika). Önizleme ve onay bunu belirtir. İkisi de varsayılan olarak kapalı; eski davranış aynı kalır.
 - **Testler:** 4 yeni test (`test_natural_unlock.py`), toplam 276.
 
-## [3.1.0] – 2026-12-19
+## [0.6.7] – 2026-12-19
 
 ### Eklendi – Oyun başına başarım görünümü (tek tek başarımları açma veya yeniden kilitleme)
 - **Bir oyuna sağ tık → Başarımları göster:** bir pencere o oyunun tüm başarımlarını durumu, açıklaması, açtığın tarih ve dünyada kaç oyuncunun ona sahip olduğuyla listeler. Arama ve *Tümü / Açık / Kilitli* filtresi dahil. Metinler Steam istemcinin dilinde gelir.
@@ -1488,28 +1507,28 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Nasıl çalışır:** worker'ın iki yeni modu var: `--list-achievements` ve başarım adlarıyla `--unlock` / `--lock`; okurken veya kaydederken Steam oyunu birkaç saniye çalışıyor gösterir.
 - **Testler:** 8 yeni test (`test_achievement_view.py`), toplam 272.
 
-## [3.0.9] – 2026-12-19
+## [0.6.6] – 2026-12-19
 
 ### Eklendi – Free Packages: yalnızca ücretsiz kampanyalar, demolar gerçekten kapalı
 - **Yalnızca ücretsiz kampanyalar (−100 %):** yeni bir filtre zaten her zaman ücretsiz olan oyunları (free to play) dışarıda bırakır ve yalnızca süreli ücretsiz kampanyaları tutar – etkinleştirdikten sonra sonsuza kadar sende kalanları. Uygulama etkinleştirmeden hemen önce Steam Store'a sorar (yanıtlar bir hafta `appdetails_cache.json` içinde saklanır).
 - **Demolar gerçekten kapalı:** *Demolar* kapalıyken Steam aramasından sızan demolar artık mağaza verilerinden tanınıp onlar da dışarıda bırakılır. İki filtre de yalnızca paketleri gizler, hiçbir şeyi atlanmış olarak kaydetmez; kapatınca her şey geri gelir.
 - **Testler:** 5 yeni test (`test_cost_filter.py`), toplam 264.
 
-## [3.0.7] – 2026-12-19
+## [0.6.4] – 2026-12-19
 
 ### Güvenlik – Steam oturum çerezleri Windows Kimlik Bilgileri Yöneticisi'nde
 - **Artık düz metin çerez yok:** Windows'ta Free Packages için iki Steam çerezi (`sessionid`, `steamLoginSecure`) artık Windows Kimlik Bilgileri Yöneticisi'nde (*Denetim Masası › Kimlik Bilgileri Yöneticisi › Windows Kimlik Bilgileri*, kayıt `SteamIdleAutomation/FreePackagesCookies`) Windows oturumunla şifrelenmiş olarak durur. `config.json` yalnızca boş alanlar tutar; kopyalanan veya eşitlenen bir veri klasörü artık Steam oturumunu taşımaz.
 - **Otomatik taşınır:** eski bir sürümün `config.json` içinde bıraktığı çerezler bir sonraki açılışta oraya taşınır ve dosyadan silinir. İki program aynı kaydı paylaşır, bir kez giriş yapmak yeter. *Çerezleri kaydet* kapatılınca kayıt silinir. macOS ve Linux şimdilik eskisi gibi çalışır.
 - **Testler:** 7 yeni test (`test_credstore.py`), toplam 259.
 
-## [3.0.6] – 2026-12-19
+## [0.6.3] – 2026-12-19
 
 ### Eklendi – Korumalı başarımlar ve iade koruması
 - **Korumalı başarımlar atlanır:** bazı başarımları yalnızca oyunun kendi sunucusu verebilir (Steam Achievement Manager bunlara *korumalı* der). Uygulama bunları Steam'in yerel önbelleğinden (`appcache/stats/UserGameStatsSchema_<AppID>.bin`) okur, artık açmaya çalışmaz ve yalnızca korumalılar kaldığında oyunu bitmiş sayar. Liste bunları `🔒 n` olarak gösterir.
 - **İade koruması:** Steam, satın alımdan sonraki 14 gün içinde ve 2 saatten az oynanmış bir oyunu iade eder. Uygulamanın ilk kez gördüğü oyunlara artık 14 gün geçene veya 2 saate ulaşılana kadar dokunulmaz; böylece idle asla iade hakkını yemez. Uygulama her oyunu ilk ne zaman gördüğünü hatırlar (`first_seen.json`, iki program için ortak); en ilk açılışta her oyun eski sayılır, yani hiçbir şey bekletilmez. Ücretsiz lisanslar sayılmaz ve bir oyunu elle başlatmak hâlâ çalışır. Ayar: *İade koruması* (açık), gün ve saat ayarlanabilir.
 - **Testler:** 8 yeni test (`test_refund_protected.py`), toplam 252.
 
-## [3.0.5] – 2026-12-19
+## [0.6.2] – 2026-12-19
 
 ### Eklendi – Free Packages: etkinleştirmeden önce denetim
 - **Sahip olunanlar doğrudan Steam hesabından:** Steam'e tek bir istek (`/dynamicstore/userdata`) sahip olduğun tüm uygulamaları ve paketleri, ayrıca istek ve yok sayma listeni getirir. Zaten sahip olduğun şeyler artık denenmez. Ayar: *Steam hesabından sahiplik* (açık).
@@ -1517,7 +1536,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yeni filtreler:** *Yok sayılan oyunları dışarıda bırak* (açık) ve *Yalnızca istek listesi* (kapalı). Yalnızca paketleri gizler, hiçbir şeyi atlandı olarak kaydetmez; kapatınca hepsi geri gelir.
 - **Testler:** 9 yeni test (`test_store_userdata.py`), toplam 244.
 
-## [3.0.4] – 2026-12-19
+## [0.6.1] – 2026-12-19
 
 ### Eklendi – Linux ve macOS için taşınabilir sürümler
 - **Linux AppImage:** her sürümde artık `SteamIdleAutomation-v…-Python-Tkinter-linux-x86_64-Portable.AppImage` ve `…-linux-arm64-Portable.AppImage` var – tek dosya, `chmod +x`, çift tık. Hiçbir şey kurulmaz; `.tar.gz` ve `.deb` eskisi gibi kalır.
@@ -1525,7 +1544,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **AppImage'ın yanında veri klasörü:** AppImage her başlangıçta değişen geçici bir klasörden çalışır. Program artık `.AppImage` dosyasının bulunduğu klasörü kendi klasörü sayar; böylece *Veri klasörü → Programın yanında* ve yanına konan bir `libsteam_api.so` çalışır.
 - **Her pull request'te kontrol:** yeni bir kontrol AppImage'ı (x86_64 + ARM64) ve macOS ZIP'ini derleyip test eder. 4 yeni test (`test_portable_builds.py`).
 
-## [3.0.3] – 2026-12-19
+## [0.6.0] – 2026-12-19
 
 ### Düzeltildi – Free Packages: Steam'in gerçek sınırı ve anlaşılır hata mesajları
 - **Artık yeniden giriş döngüsü yok:** Steam'den gelen HTTP 403 artık *bu paket hesabın için engelli* (bölge kilidi veya kaldırılmış) anlamına geliyor, *oturum kapandı* değil. Önceden böyle tek bir paket (ör. SubID 105502) uygulamanın girişi binlerce kez yenilemesine yol açıyordu. Ayrıca bir acil fren, 10 dakika içinde 3 oturum yenilemesinden sonra işlem hattını durdurur.
@@ -1535,7 +1554,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Günlük sınırları size kalmış (Günlük sekmesi):** günlüğü istediğiniz boyutta ya da hiç bölmeyin, istediğiniz kadar eski parça saklayın (0 = hepsi, en eskisi önce silinir). Bir ipucu, bölme olmadan hiçbir şeyin otomatik silinmediğini ve yalnızca "Dosyayı temizle"nin yer açtığını açıklar. "Dosyayı temizle" artık eski parçaları da siler; günlük düzeyi Ayarlar'dan Günlük sekmesine taşındı.
 - **Testler:** 21 yeni test (`test_claim_limits.py`), toplam 231.
 
-## [3.0.2] – 2026-12-18
+## [0.5.9] – 2026-12-18
 
 ### Eklendi – her sütunda bir arama kutusu
 - **Sütuna göre arama:** her tabloda artık sütun başlıklarının hemen yanında bir sıra arama kutusu var – *Ad*, *AppID*, *Oynama süresi*, *Durum* … içine yazın, yalnızca eşleşen satırlar kalır. Birden çok kutu birlikte çalışır.
@@ -1543,16 +1562,16 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Nerede:** kütüphane tablosu (⏱ Oynama süresi / 🏆 Başarımlar) ve 🎁 Free Packages tablosu. Filtre etkinken çalışan oyunlar güncellenmeye devam eder; *#* sütunu tam listedeki sırayı korur.
 - **Testler:** 10 yeni test (`test_column_filter.py`), toplam 209.
 
-## [3.0.1] – 2026-12-18
+## [0.5.8] – 2026-12-18
 
 ### Eklendi – Windows için birleşik Setup
 - **İki program için tek Setup:** yeni `SteamIdleAutomation-v…-Combo-Setup.exe`, Python/Tkinter ve Flutter/Dart'ı tek seferde kurar. Her program kendi adını, klasörünü, Başlat menüsü girdisini, kaldırıcısını ve güncelleme denetimini korur – birleşik Setup yalnızca iki normal Setup'ı sessizce art arda çalıştırır.
-- **Aynı zamanda güncelleyici:** yeniden çalıştırıldığında kurulu programları mevcut klasörlerinde ve aynı kullanıcı(lar) için günceller. *Hazır* sayfası ne olacağını gösterir, örn. *güncelleme 3.0.0 → 3.0.1* veya *yeni kurulum*.
+- **Aynı zamanda güncelleyici:** yeniden çalıştırıldığında kurulu programları mevcut klasörlerinde ve aynı kullanıcı(lar) için günceller. *Hazır* sayfası ne olacağını gösterir, örn. *güncelleme 0.5.7 → 0.5.8* veya *yeni kurulum*.
 - **Seçim:** ikisi de işaretli; istemediğinin işaretini kaldır. Masaüstü simgeleri ve *Kurulumdan sonra başlat* isteğe bağlıdır.
-- **Her Setup aynı zamanda güncelleyicidir:** Python/Tkinter ve Flutter/Dart Setup'ları artık mevcut bir kurulumu tanır ve yalnızca gerekeni sorar – lisans, klasör, Başlat menüsü veya görev sayfaları yok. Klasörü, kısayolları ve kurulum kipini korur, çalışan programı kapatır ve yerinde güncellemeden önce *Güncelleme 3.0.0 → 3.0.1* gösterir. Ayarlar ve ilerleme kalır.
+- **Her Setup aynı zamanda güncelleyicidir:** Python/Tkinter ve Flutter/Dart Setup'ları artık mevcut bir kurulumu tanır ve yalnızca gerekeni sorar – lisans, klasör, Başlat menüsü veya görev sayfaları yok. Klasörü, kısayolları ve kurulum kipini korur, çalışan programı kapatır ve yerinde güncellemeden önce *Güncelleme 0.5.7 → 0.5.8* gösterir. Ayarlar ve ilerleme kalır.
 - **Her pull request'te denetlenir:** bir Windows testi birleşik Setup'ı yer tutucu Setup'larla derler, iki kez çalıştırır (kurulum, güncelleme) ve iki klasörde iki ayrı programı denetler.
 
-## [3.0.0] – 2026-12-18
+## [0.5.7] – 2026-12-18
 
 ### Eklendi – Telefondan uzaktan kumanda
 - **Telefondan kontrol:** *Ayarlar → Telefondan uzaktan kumanda*. Aç, QR kodunu tara; telefonun tarayıcısı genel bakışı gösterir: ilerleme, kalan süre, çalışan oyunlar ve ⏱ Oyun süresi, 🏆 Başarımlar ve 🎁 Free Packages için başlat/durdur.
@@ -1564,7 +1583,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yerel uygulamaya hazır:** yetenek listesi, anlık bildirimler için olay akışı ve bir uygulamanın okuyabileceği QR biçimiyle belgelenmiş, sürümlü API (`docs/REMOTE_API.md`).
 - **Testler:** 13 yeni test (`test_remote_server.py`), toplam 191.
 
-## [2.9.1] – 2026-12-18
+## [0.5.6] – 2026-12-18
 
 ### Düzeltildi – Başlatma sırasında tek liste ve başarımlar için sekmeler
 - **Başlangıçta gizli oyun yok:** hedef oynama süresiyle neyin bittiğine yalnızca Steam'in gerçek saatleri karar verir. Önceki bir çalıştırmadan `done.json` içindeki oyunlar açık görünüyor ama başlangıçta sessizce atlanıyordu (ör. 26 saatin 25,x saatinde 30 oyun).
@@ -1573,7 +1592,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Free Packages:** *Atlandı* bağlantısı ayrı bir pencere yerine *Atlandı* sekmesini açar; *Reddedilenleri yeniden dene* sekmelerin yanındadır.
 - **Testler:** toplam 178.
 
-## [2.9.0] – 2026-12-18
+## [0.5.5] – 2026-12-18
 
 ### Eklendi ve düzeltildi – Oyun süresi sırası ve hedefte güvenilir duruş
 - **⏱ Oyun süresi için sıra:** tablonun üstünde yeni *Sıra* alanı: *en az kalan süre önce* (varsayılan – hedefe en yakın oyunlar önce başlar), *en çok kalan süre önce*, *ad A → Z / Z → A* ve *rastgele* (*Yeniden karıştır* ile). Tabloyu ve başlatma kuyruğunu aynı şekilde sıralar ve `playtime_order` olarak kaydedilir.
@@ -1582,23 +1601,23 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Asla hedefin ötesine geçmez:** bekleyen oyunlar her yenilemede güncel oyun süresini alır; başka yerde süre kazanan bir oyun artık eski, fazla uzun kalan süresiyle yeniden başlamaz. Hedefe zaten ulaşmış oyunlar çıkarılır ve hiç başlatılmaz.
 - **Testler:** 12 yeni test (`test_playtime_order.py`), toplam 175.
 
-## [2.8.1] – 2026-12-18
+## [0.5.4] – 2026-12-18
 
 ### Düzeltildi – tüm kütüphane yeniden bulunuyor (~600 yerine 1.500+ oyun)
 - **Yeni Steam önbellek biçimi:** güncel Steam istemcileri yerel uygulama listesini artık tek bir dosyada (`appcache/appinfo.vdf`) değil, 256 küçük dosyada (`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`) tutuyor. Uygulama bu biçimi tanımıyordu, hiç yerel oyun bulamıyor ve yalnızca Steam Web API'nin döndürdüklerini (yaklaşık 600 satın alınmış ve oynanmış oyun) gösteriyordu. Ücretsiz lisanslar, hiç oynanmamış free-to-play oyunlar, araçlar ve yerel Steam istemcisindeki yazılımlar geri geldi.
 - Tek dosyalı eski Steam istemcileri çalışmaya devam ediyor.
 - **Testler:** 2 yeni test, toplam 163.
 
-## [2.8.0] – 2026-12-18
+## [0.5.3] – 2026-12-18
 
 ### Eklendi – kendi adı, değişiklik günlüğü ve güncelleme denetimi olan bağımsız program
-- **Her yerde net ad:** pencere başlığı, Windows *Uygulamalar ve özellikler*, Başlat menüsü ve masaüstü kısayolu artık *Steam Idle Automation v2.8.0 (Python/Tkinter)* gösterir. Eski "(Python)" kısayolları güncellemede değiştirilir.
+- **Her yerde net ad:** pencere başlığı, Windows *Uygulamalar ve özellikler*, Başlat menüsü ve masaüstü kısayolu artık *Steam Idle Automation v0.5.3 (Python/Tkinter)* gösterir. Eski "(Python)" kısayolları güncellemede değiştirilir.
 - **Kendi günlüğü:** bu dosya. Flutter/Dart programının kendi günlüğü var (`CHANGELOG-Flutter.md`).
 - **Güncelleme denetimi:** uygulama açılışta daha yeni bir sürüm arar ve yalnızca bu programın değişikliklerini gösterir. *Şimdi güncelle* kendi Setup dosyasını indirip başlatır; taşınabilir kopyalar indirme sayfasını açar. Ayarlar: *Açılışta yeni sürüm ara* ve *Güncellemeleri şimdi denetle*.
 - **Yeni dosya adları:** `…-Python-Tkinter-Setup.exe`, `…-Python-Tkinter-Portable.exe`, `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb`.
 - **Testler:** 7 yeni test (`test_updater.py`), toplam 161.
 
-## [2.7.2] – 2026-12-16
+## [0.5.2] – 2026-12-16
 
 ### Düzeltildi – temiz Windows paketleri, gerçek başarım sayıları ve doğru sürüm numarası
 - **Python ve Flutter artık birbirinin üzerine yazmıyor:** iki Windows yükleyicisi de aynı AppId'yi, klasörü ve kısayol adını kullanıyordu; birini kurmak diğerinin yerini alıyor ve kısayol yanlış uygulamayı açabiliyordu. Python sürümünün artık kendi AppId'si, klasörü ve *Steam Idle Automation (Python)* kısayolu var; Flutter sürümü *Steam Idle Automation (Flutter)* olarak kurulur ve klasöründeki eski Python kalıntılarını siler.
@@ -1607,7 +1626,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Her yerde doğru sürüm:** pencere başlığı ve kenar çubuğu sabit *v2.2* / *v2.3* gösteriyordu; sürüm artık tek bir sabitten geliyor.
 - **Testler:** 2 yeni Flutter testi (`ach_counts_test.dart`), toplam 43.
 
-## [2.7.0] – 2026-12-15
+## [0.5.0] – 2026-12-15
 
 ### Eklendi – Python uygulaması: Free Packages için liste sırası, durum sekmeleri ve tıklanabilir kutucuklar
 - **Liste sırası**, Flutter uygulamasıyla aynı 8 seçenekle: başarımlar (en çok/en az önce), ad A–Z / Z–A, AppID (en yeni/en eski önce), durum ve rastgele. Yalnızca zaten yüklenmiş olanı yeniden sıralar – yeni mağaza taraması yok.
@@ -1617,14 +1636,14 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Kaydetme diğer uygulamanın ayarlarını korur:** Python uygulaması `config.json`'u kaydederken artık yalnızca Flutter uygulamasının bildiği anahtarları silmiyor.
 - **Testler:** 8 yeni test (`test_free_view.py`), toplam 154 Python testi.
 
-## [1.2.1] – 2026-12-14
+## [0.4.1] – 2026-12-14
 
 ### Düzeltildi
 - **Windows 10/11 HiDPI ve Çoklu Monitörde Tam Ekran Kapatma (X) Tıklamasının Arkadaki Pencereyi Kapatması (`src/steam_idle/app.py`):**
   - `tk.Tk()` öncesinde yerel Windows **Per-Monitor V2 DPI Awareness** etkinleştirildi ve pencere/satır yükseklikleri `get_ui_scale()` ile ölçeklendi; böylece sağ üst **X** tıklamasının arkadaki tam ekran pencereyi (örn. tarayıcı) kapatması sorunu giderildi ve 4K ekranlarda keskin görünüm sağlandı.
   - `on_close()` içine yeniden giriş koruması (`_closing`) ve 50 ms gecikmeli `root.destroy()` eklendi.
 
-## [1.2.0] – 2026-12-14
+## [0.4.0] – 2026-12-14
 
 ### Eklendi ve İyileştirildi
 - **Ücretsiz Paketlerden Oynama Süresi ve Başarımlara Gerçek Zamanlı Aktarım (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
@@ -1632,14 +1651,14 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
   - Çalışan zamanlayıcılar yeni oyunu doğrudan canlı kuyruklara ekler (aktif Başarım sıralamasını koruyarak); **⏸ Standby** modundaki zamanlayıcılar ise yerel Steam istemcisinin lisansı alması için kısa bir 2,5 sn gecikmeden sonra otomatik uyanır.
   - `_merge_live_library()` geciken Steam Web API yanıtlarında yeni eklenen oyunları korur; yalnızca SubID içe aktarmaları arka planda otomatik eşitleme planlar.
 
-## [1.1.0] – 2026-12-14
+## [0.3.9] – 2026-12-14
 
 ### Eklendi ve İyileştirildi
 - **Odak dışındayken bile koyu kalan Windows 10/11 başlık çubuğu (`src/steam_idle/app.py`):** Ana pencere ve tüm iletişim kutuları için yerel DWM öznitelikleri (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`).
 - **Mavi metin vurgusu bırakmayan temiz açılır listeler (`src/steam_idle/app.py`):** `TCombobox` seçim renkleri koyu temaya uyarlandı ve seçim sonrası otomatik temizleme eklendi.
 - **Tüm 3 modda sağ tıkla tekil başlatma / ekleme (`app.py`, `scheduler.py`):** **⏱ Oynama süresi**, **🏆 Başarımlar** ve **🎁 Free Packages**.
 
-## [1.0.0] – 2026-12-14
+## [0.3.8] – 2026-12-14
 
 ### Eklendi – İlk Kararlı Çapraz Platform Sürümü (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
 - **Tam macOS Apple Silicon (ARM64) ve Linux (x86_64 + ARM64) Desteği:**
@@ -1648,7 +1667,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
   - **macOS & Linux Arayüz İyileştirmeleri (`virtual_table.py`, `app.py`, `start.sh`):** macOS sağ tık (`<Button-2>` / `Ctrl+Tık`), akıcı trackpad ve X11 kaydırma, PNG pencere simgesi ve `start.sh`.
 - **Çoklu Platform Paketleme ve 4 İşletim Sistemli CI:** `.ico`/`.png`/`.icns` üretir ve her sürümde **8 dosya** yayınlar: Windows (`.exe` taşınabilir & kurulum), macOS ARM64 (`.dmg`), Linux x86_64 & ARM64 (`.tar.gz` + `install.sh` ve `.deb`), kaynak ZIP ve GHCR paketi.
 
-## [0.27.1] – 2026-12-14
+## [0.3.7] – 2026-12-14
 
 ### Düzeltildi
 - **Başarımlar tablosu ve başlangıç kuyruğu artık 1:1 eşleşiyor (Başlat'a basınca liste atlamıyor) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
@@ -1657,7 +1676,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Genel bakış tablosunda sağ tık menüsü (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
   - **🏆 Başarımlar** sekmesinde kontrol edilmiş/tamamlanmış bir oyuna sağ tıklayarak **↻ Başarımları yeniden kontrol et** seçeneğiyle oyunu canlı kuyruğa geri alabilir, Steam sayfasını açabilir veya AppID kopyalayabilirsiniz.
 
-## [0.27.0] – 2026-12-14
+## [0.3.6] – 2026-12-14
 
 ### Eklendi
 - **Başarımlar genel bakışı ve açma sırası için yapılandırılabilir sıralama (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
@@ -1670,7 +1689,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
     - **🎲 Rastgele** – yenilemelerde sabit kalır ve özel **🔀 Yeniden karıştır** düğmesi sunar
   - **Canlı kuyruk yeniden sıralama ve tam senkronizasyon:** Sıralamayı değiştirmek tabloyu, kuyruk önizlemesini ve **halihazırda çalışan** başarım kuyruğunu (`Scheduler.reorder_pending`) aktif oyunları kesmeden anında günceller.
 
-## [0.26.2] – 2026-12-14
+## [0.3.5] – 2026-12-14
 
 ### Düzeltildi
 - **Başarısız rastgele ve bekleme süresi (cooldown) yoklamaları anında orijinal sırasına döner (takılı kalan yeşil satırlar giderildi) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
@@ -1680,25 +1699,25 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Free Packages tablosunda daha net durum renkleri (`src/steam_idle/app.py`):**
   - **Kehribar (`#f0b429`)** artık devam eden istekleri (`⏳ Kontrol…` / `▶ Ekleniyor…`) gösterirken, **Yeşil (`#a4d007`)** yalnızca **gerçekten eklenen** paketler (`✔ Eklendi`) için kullanılır.
 
-## [0.26.1] – 2026-12-14
+## [0.3.4] – 2026-12-14
 
 ### İyileştirildi
 - **3+ engelli paket kümelerine karşı tüm katalogdan rastgele doğrulama testi (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
   - Üst üste 3 `HTTP 500` reddinden sonra bekleme süresi başlatmadan önce **tüm listeden en fazla 2 yeni rastgele paket** dener (biri başarılı olursa bekleme olmadığını kanıtlar ve 3× otomatik atlamayı ilerletir); bekleme testleri de rastgele seçilir.
 
-## [0.26.0] – 2026-12-14
+## [0.3.3] – 2026-12-14
 
 ### Eklendi
 - **Ücretsiz paketleri elle atlamak için sağ tık bağlam menüsü (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
   - **🎁 Free Packages** listesinde herhangi bir satıra sağ tıklayarak **⏭ Paketi atla** (veya geri al), Steam sayfasını aç veya AppID/SubID kopyala; aktif bekleme sırasında bile anında etki eder ve **`X atlandı ↗`** penceresinde **👤 Elle atlandı** olarak görünür.
 
-## [0.25.1] – 2026-12-14
+## [0.3.2] – 2026-12-14
 
 ### İyileştirildi
 - **Dev listeler için her zaman görünür, daha büyük ve yüksek kontrastlı kaydırma çubukları (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
   - 25.000–100.000+ satırda bile en az %10 tutamak yüksekliği, ~19 px kalıcı çelik mavisi tasarım, sağ kenardan kırpılmaya karşı koruma ve **📜 Günlük** sekmesinde otomatik gizlenmeyen kalıcı çubuk.
 
-## [0.25.0] – 2026-12-14
+## [0.3.1] – 2026-12-14
 
 ### Eklendi
 - **3 doğrulanmış reddedilmeden sonra alınamayan ücretsiz paketleri otomatik atlama (`src/steam_idle/freepackages.py`):**
@@ -1706,7 +1725,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **«Eklendi» altında tıklanabilir «X atlandı ↗» bağlantısı (`src/steam_idle/app.py`):**
   - Atlanan tüm paketleri neden, kategori, arama, çift tıklamayla Steam sayfası ve **↻ Yeniden dene** düğmeleriyle gösterir.
 
-## [0.24.0] – 2026-12-14
+## [0.3.0] – 2026-12-14
 
 ### Eklendi
 - **Ayarlanabilir sürekli hata ayıklama günlüğü (`src/steam_idle/debug_log.py`):**
@@ -1714,13 +1733,13 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
   - **Her yeniden başlatmada boş satırlarla devam eden tek dosya:** Tüm kayıtlar `steam_idle.log` dosyasına üzerine yazmadan sürekli eklenir; her açılışta **3 boş satır** ve oturum başlığı eklenir.
   - **Otomatik gizli bilgi sansürleme** (API anahtarı, `sessionid`, `steamLoginSecure`) ve gelişmiş **📜 Günlük** araç çubuğu (dosyayı/klasörü aç, canlı debug satırlarını göster, boyut bilgisi, temizle).
 
-## [0.23.1] – 2026-12-14
+## [0.2.9] – 2026-12-14
 
 ### Düzeltildi
 - **Windows 11 Microsoft Edge ile Mini-Tarayıcı çerez yakalama (`src/steam_idle/steam_login.py`):**
   - Edge uyumluluk yeniden başlatıcısının neden olduğu erken iptali (`--edge-skip-compat-layer-relaunch`) düzeltir, pencere durumunu CDP üzerinden izler, `Browser.close` ile temizce kapatır ve `/account/licenses/` yerine Steam ana sayfasına yönlendirir.
 
-## [0.23.0] – 2026-12-14
+## [0.2.8] – 2026-12-14
 
 ### Eklendi
 - **Yerleşik Steam Mini-Tarayıcı Girişi ve Otomatik 24 Saatlik Oturum Yenileme (`src/steam_idle/steam_login.py`):**
@@ -1728,7 +1747,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
   - İzole profille (`steam_login_profile`) doğrudan `store.steampowered.com/login/` üzerinde sade bir mini tarayıcı (Edge/Chrome/Brave) açar, iki çerezi otomatik yakalayıp doğrular ve pencereyi kapatır.
   - **Otomatik 24 saatlik arka plan yenileme:** “Beni hatırla” işaretliyse süresi dolan çerezler arka planda (`--headless=new`) sessizce yenilenir. Giriş profilini silme düğmesi de eklendi.
 
-## [0.22.0] – 2026-12-14
+## [0.2.7] – 2026-12-14
 
 ### Eklendi
 - **Tıklamayla satır vurgulama ve çift tıklamayla Steam sayfasını açma (`VirtualTable`):**
@@ -1740,14 +1759,14 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Free Packages taramasında %100 katalog kapsamı:** Alaka sıralamasındaki %15–35 sayfa tekrarlarını önlemek için deterministik `Released_DESC` kullanılır ve eski eksik önbellekler otomatik tamamlanır.
 - **Gece oturum süresi dolduğunda engellemeyen uyarı ve otomatik `sessionid` yenileme:** Durmadan önce `verify_session()` kontrol edilir ve pencereyi kilitlemeyen satır içi uyarı gösterilir.
 
-## [0.21.0] – 2026-12-14
+## [0.2.6] – 2026-12-14
 
 ### Düzeltildi
 - **Free Packages taraması artık birkaç bin öğeden sonra durmuyor (`src/steam_idle/freepackages.py`):**
   - **Canlı geri sayımlı `HTTP 429` otomatik devamı:** Önbelleği hemen kaydeder, sayfa hızını uyarlar (`0,4 sn` taban), Steam hız sınırını canlı geri sayımla (`15 sn → 30 sn → 60 sn …`) bekler ve %100’e kadar otomatik devam eder.
   - **`5xx`, `IncompleteRead` ve boş ara sayfa kurtarması:** `http.client.HTTPException` hatalarını yakalar, geçici ağ/JSON hatalarını ve katalog ortasındaki boş sayfaları otomatik yeniden dener.
 
-## [0.20.0] – 2026-12-14
+## [0.2.5] – 2026-12-14
 
 ### Eklendi
 - **Otomatik Yenileme (Başlangıçta & Çalışırken) + Yeni Oyunlar İçin Bekleme (Standby) Modu:**
@@ -1756,7 +1775,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
   - **Free Packages anlık uyandırma:** **🎁 Free Packages** yeni oyun eklediğinde otomatik yenileme **🏆 Başarımlar** ve **⏱ Oynama Süresi** modlarını hemen uyandırır.
   - **Bekleme / Duraklatma Modu (`watch_for_new_games`, varsayılan açık):** Açık oyunlar bittiğinde mod **⏸ Standby** durumuna geçer (kehribar rozet + geri sayım) ve manuel **■ Durdur** basılana kadar yeni oyunları bekler. **Yenile** artık çalışma sırasında da kullanılır.
 
-## [0.19.0] – 2026-12-14
+## [0.2.4] – 2026-12-14
 
 ### Eklendi
 - **Sanallaştırılmış tam katalog tabloları (`src/steam_idle/virtual_table.py`) – TÜM paketler 60 FPS kaydırılabilir:**
@@ -1764,7 +1783,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
   - **⏱ Oynama Süresi & 🏆 Başarımlar:** Kütüphane genel bakış tablosu da `VirtualTable` ile 10.000+ oyunda dahi akıcı çalışır.
   - **Önbellekli sahiplik kontrolü:** Yerel `packageinfo.vdf` okumaları 30 sn önbelleğe alınarak 66.000+ paketin canlı akışında arayüz donmaları önlenir.
 
-## [0.18.0] – 2026-12-14
+## [0.2.3] – 2026-12-14
 
 ### Eklendi
 - **3 modun tamamında öğrenen ETA (`eta.py` + `eta_stats.json`):**
@@ -1772,7 +1791,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
   - **🏆 Başarımlar:** Açık başarım sayısı, ayarlanan gecikme ve öğrenilen oyun başına süreyle hesaplanır (`kabaca` → `öğreniyor` → `kesin`).
   - **🎁 Free Packages:** Başlangıçta kaba tahmin, ilk 90 saniye sıçrama koruması ve günler boyunca `eta_stats.json` içine kaydedilen gerçek ritim öğrenmesi + canlı tarama ETA.
 
-## [0.17.0] – 2026-12-13
+## [0.2.2] – 2026-12-13
 
 ### Eklendi
 - **Ortak 32 slot havuzu (`SteamSlotPool`) ve bağımsız başlat/durdur:** **⏱ Oyun Süresi**, **🏆 Başarımlar** ve **🎁 Free Packages** artık birbirinden tamamen bağımsız başlatılıp durdurulabilir; `32 / 32` dolduğunda gerçek oyunların süre kaydetmeyeceği canlı olarak uyarılır.
@@ -1782,7 +1801,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Değiştirildi
 - **Ayarlar → Ekstralar altındaki eski «Başarımları aç» kutucuğu kaldırıldı.**
 
-## [0.16.0] – 2026-12-13
+## [0.2.1] – 2026-12-13
 
 ### Eklendi
 - **Otomatik Cooldown testi (`free_cooldown_probe_enabled`, varsayılan 60 sn'de bir):**
@@ -1792,7 +1811,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Değiştirildi
 - **🎁 Free Packages Genel Bakış içine taşındı (`⏱` / `🏆` / `🎁`):** Daha kompakt genel bakış ve arama filtreleri; web oturumu ve işlem hattı ayarları **Ayarlar** sekmesine taşındı.
 
-## [0.15.0] – 2026-12-13
+## [0.2.0] – 2026-12-13
 
 ### Eklendi
 - **🎁 Ücretsiz Paketler sekmesinde ayrıntılı canlı genel bakış:** neden/ayrıntı gösteren 6 sütunlu renkli canlı tablo, ilerleme çubuğu ve bekleme bandı.
@@ -1803,7 +1822,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Gerçek `CookieJar` oturumu:** mağaza sayfalarının atlanmasına yol açan 302 yönlendirme döngüsü düzeltildi.
 - **Güvenilir 50/saat bekleme algılama:** HTTP 429, 53/84 kodları ve art arda 3 reddi bekleme olarak algılar ve `claimed_free.json` içine kalıcı olarak gömmez.
 
-## [0.14.0] – 2026-12-13
+## [0.1.9] – 2026-12-13
 
 ### Eklendi
 - **🎁 Ücretsiz Paketler ve Oto-Boru Hattı sekmesi (tarayıcı sekmesi gibi arka planda duraklamaz):**
@@ -1811,7 +1830,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
   - `packageinfo.vdf` üzerinden zaten sahip olunan paketleri otomatik atlayan **SteamDB** (`steamdb.info/freepackages/`) liste/betik içe aktarma.
   - Saatlik **50 paket** sınırına ve otomatik bekleme süresine uyan **1. Ücretsiz paket ekle → 2. Kütüphaneyi yenile → 3. Başarımları aç → 4. Oynama süresi kas** zinciri (çerezler varsayılan olarak yalnızca RAM'de tutulur).
 
-## [0.13.0] – 2026-12-13
+## [0.1.8] – 2026-12-13
 
 ### Eklendi
 - **Otomatik Steam kalıntı temizliği (`cleanup_steam_leftovers`, varsayılan olarak açık):** yüklü olmayan bir oyun tamamlandıktan sonra boş `steamapps/shadercache/<appid>` klasörünü (0 dosya) ve sahipsiz `HKCU\Software\Valve\Steam\Apps\<appid>` kayıt defteri anahtarını otomatik temizler; kurulu oyunlara asla dokunmaz.
@@ -1821,7 +1840,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Değiştirildi
 - Arka plan worker'ları artık `SteamOverlayGameId` ayarlamıyor; böylece Steam Arayüzü gereksiz yere bağlanmıyor.
 
-## [0.12.0] – 2026-12-13
+## [0.1.7] – 2026-12-13
 
 ### Eklendi
 - **İsteğe bağlı API anahtarı ve SteamID64 (kurulumsuz anında çalışır):**
@@ -1832,20 +1851,20 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Değiştirildi
 - API anahtarı olmadan ilk açılışta artık zorla Ayarlar sekmesine geçilmiyor – yerel kütüphane hemen yükleniyor.
 
-## [0.11.0] – 2026-12-13
+## [0.1.6] – 2026-12-13
 
 ### Eklendi
 - Başarımlar modu için oynama süresi sınırından tamamen bağımsız **Aynı anda oyun (1–32)** ayarı (`achievements_max_parallel`, varsayılan: **1**) eklendi.
 - Canlı önizleme, onay penceresi ve **Şu an çalışan** kartı artık başarımlar modunun kendi eşzamanlılık sınırını gösteriyor.
 
-## [0.10.1] – 2026-12-13
+## [0.1.5] – 2026-12-13
 
 ### Düzeltildi
 - **🏆 Başarımlar** görünümündeyken **Başlat (Start)** düğmesine basmak artık oynama süresine dönmek yerine doğrudan başarım modunu başlatır ve düğme etiketi otomatik uyarlanır.
 - **Ayarlar → Başarım hızı** altına canlı önizleme eklendi; böylece `Oyun başına en fazla (0 = hepsi)` ve `Bekleme (sn.)` ayarları anında anlaşılır.
 - Başarımlar açıkken oynama süresi modu açık başarımı olmayan oyunları atlar ve sunucu korumalı başarımlar tamamlanmayı artık sonsuza dek engellemez.
 
-## [0.10.0] – 2026-12-13
+## [0.1.4] – 2026-12-13
 
 ### Eklendi
 - Oynama süresi görünümünün yanında tam **Başarımlar genel bakışı** (**⏱ Oynama süresi** | **🏆 Başarımlar** geçişiyle):
@@ -1856,7 +1875,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Değiştirildi
 - **🏆 Yalnızca başarımlar** modu, halihazırda %100 tamamlanmış (ve 0 başarımlı) oyunları gereksiz işçi başlatmadan otomatik atlar ve görünümü **🏆 Başarımlar** sekmesine geçirir.
 
-## [0.9.0] – 2026-12-13
+## [0.1.3] – 2026-12-13
 
 ### Eklendi
 - Ayarlanabilir başarım hızı (hem **Yalnızca başarımlar** hem de oynama süresi modu için):
@@ -1867,24 +1886,24 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Değiştirildi
 - Küçük ekranlarda veya yüksek Windows DPI ölçeklemesinde Kaydet ve Sıfırla düğmelerine her zaman erişilebilmesi için Ayarlar sekmesi artık kaydırılabilir.
 
-## [0.8.2] – 2026-12-13
+## [0.1.2] – 2026-12-13
 
 ### Düzeltildi
 - Başarımlar artık `SteamAPI_SteamUserStats_v011` veya `SteamUserStats()` dışa aktarmayan SDK 1.35–1.49 `steam_api64.dll` kopyalarıyla da çalışıyor: sarmalayıcı artık DLL dışa aktarımlarından tam ABI sürümünü algılayarak `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` üzerinden `ISteamUserStats` arayüzünü alıyor.
 - `load_stats()` artık yalnızca sayıyı değil, kullanıcının gerçek başarım durumunun Steam'den gelmesini bekliyor; gerekirse `StoreStats()` çağrısını bir kez yeniden deniyor ve otomatik DLL aramasında düz API içermeyen çok eski DLL'leri atlıyor.
 
-## [0.8.1] – 2026-12-13
+## [0.1.1] – 2026-12-13
 
 ### Düzeltildi
 - Windows sürüm iş akışı artık çalıştırılabilir dosya testlerini PowerShell yerine `python packaging/build.py --smoke-test` (`subprocess.run`) ile çalıştırıyor; böylece taşınabilir `.exe` ve `Setup.exe` dosyaları GitHub Releases'a güvenilir biçimde yükleniyor.
 
-## [0.8.0] – 2026-12-13
+## [0.1.0] – 2026-12-13
 
 ### Eklendi
 - Yerel Steam istemci önbellek okuyucusu (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` ve `userdata/<id>/config/localconfig.vdf`): Steam Web API'nin atladığı ücretsiz lisansları, hiç oynanmamış veya az oynanmış oyunları ve sahip olunan uygulama/araçları gerçek yerel oynama süreleri ve başarım bilgileriyle birlikte bulur.
 - Kullanıma hazır Windows çalıştırılabilir dosyaları – Python kurulumu gerektirmez:
-  - **Taşınabilir (Portable)** (`SteamIdleAutomation-v0.8.0-portable.exe`): ayarları, ilerlemeyi ve günlüğü hemen yanına kaydeden tek bağımsız `.exe`.
-  - **Kurulum (Installer)** (`SteamIdleAutomation-v0.8.0-setup.exe`): Başlat Menüsü kısayolu, isteğe bağlı masaüstü kısayolu, kaldırıcı ve `%APPDATA%\Steam Idle Automation` içinde düzenli veri saklama sunan Inno Setup kurulumu.
+  - **Taşınabilir (Portable)** (`SteamIdleAutomation-v0.1.0-portable.exe`): ayarları, ilerlemeyi ve günlüğü hemen yanına kaydeden tek bağımsız `.exe`.
+  - **Kurulum (Installer)** (`SteamIdleAutomation-v0.1.0-setup.exe`): Başlat Menüsü kısayolu, isteğe bağlı masaüstü kısayolu, kaldırıcı ve `%APPDATA%\Steam Idle Automation` içinde düzenli veri saklama sunan Inno Setup kurulumu.
 - Kurulu Steam oyunlarınızdan otomatik `steam_api64.dll` bulma (başarım destekli modern 64-bit DLL tercih edilir; programın yanına elle koyulan DLL hâlâ önceliklidir).
 - Uygulama simgesi (`assets/icon.ico`), yerel derleme betiği (`packaging/build.py`) ve GitHub Actions üzerinde otomatik Windows sürüm derlemeleri.
 
@@ -1892,7 +1911,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - Paketlenmiş `.exe` dosyaları arka plan işçilerini `python -m steam_idle.worker` yerine `--worker` ile başlatır.
 - Günlükteki kütüphane özeti artık yalnızca kurulu olanları değil, yerel olarak bulunan tüm uygulama ve araçları sayar.
 
-## [0.7.0] – 2026-12-13
+## [0.0.9] – 2026-12-13
 
 ### Eklendi
 - Daha fazla kaynak: ücretsiz lisanslar (`include_free_sub`), Valve'ın henüz incelemediği oyunlar, herhangi bir Steam kütüphane klasörüne kurulu tüm uygulamalar/araçlar/yazılımlar ve kendi AppID'lerin.
@@ -1906,21 +1925,21 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Düzeltildi
 - Kütüphane yüklenirken çıkan bir hata mesajı gösterilmek yerine pencereyi çökertebiliyordu.
 
-## [0.6.0] – 2026-12-13
+## [0.0.8] – 2026-12-13
 
 ### Eklendi
 - “🏆 Yalnızca başarımlar” düğmesi: başarımı olan her oyunun tüm başarımlarını oyun süresi biriktirmeden açar. Her oyun yalnızca birkaç saniye açık kalır, aynı anda en fazla ayarlanan sayı kadar. Hariç tutma listesi geçerli kalır; başarımı olmayan oyunlar atlanır.
 - Ayrı ilerleme dosyası `achievements_done.json`; bitenler listesi oyun başına açılan başarımları, günlük ise turun toplamını gösterir.
 - Worker seçeneği `--achievements-only`.
 
-## [0.5.0] – 2026-12-13
+## [0.0.7] – 2026-12-13
 
 ### Değiştirildi
 - “Şunun üzerindekileri atla” artık **hedef oyun süresi**: her oyun hedefi biraz geçene kadar çalışır (+6 dakika pay), ör. 12,5 saat oynanmış ve hedef 13 saat → 0,6 saat çalışır. “Oyun başına saat” artık bir tur için üst sınır.
 - Kuyruk hedefe en yakın oyunlarla başlar. Liste her oyunun ne kadar çalışacağını gösterir ve kalan süre tahmini her oyunun kendi süresini kullanır.
 - Üst sınır nedeniyle yarıda kalan oyun bitti sayılmaz ve sonraki turda devam eder.
 
-## [0.4.0] – 2026-12-13
+## [0.0.6] – 2026-12-13
 
 ### Eklendi
 - Canlı genel bakış: durum, geçen süre, kalan süre ve ilerleme çubuğuyla çalışan oyunlar tablosu; çalışan, bekleyen, biten ve toplam kalan süre kartları; genel ilerleme çubuğu; “Sıradakiler” ve “Bu turda bitenler” listeleri.
@@ -1929,7 +1948,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 ### Değiştirildi
 - Ayarlar gruplandı ve açıklandı; test AppID alanı açıkça yalnızca Test düğmesi için işaretlendi ve genel bakış, Başlat'ın tüm kütüphaneyi otomatik yüklediğini belirtiyor.
 
-## [0.3.0] – 2026-12-13
+## [0.0.5] – 2026-12-13
 
 ### Eklendi
 - Grafik arayüz (`start.bat`): API anahtarı (gizli), SteamID64, oyun başına saat, aynı anda oyun sayısı, oynama süresi sınırı, hariç tutma listesi, başarımlar ve dil alanları; Test, Listeyi göster, Başlat, Durdur ve Tamamlananları sıfırla düğmeleri; canlı günlük ve durum satırı.
@@ -1939,7 +1958,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - Durdur'a basıldığında ve pencere kapatıldığında tüm oyunların düzgünce kapatılması.
 - Günlük dosyaları `steam_idle.log` (arayüz) ve `test_worker.log` (test betiği).
 
-## [0.2.0] – 2026-12-13
+## [0.0.4] – 2026-12-13
 
 ### Eklendi
 - Arka plan işlemi `steam_idle.worker`: `steam_api64.dll` (ctypes) aracılığıyla bir oyunun AppID'si ile Steam'e kaydolur, belirlenen süre çalışır ve düzgünce kapanır.
@@ -1949,15 +1968,20 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - `test_worker.bat`: AppID 480 (Spacewar) ile 2 dakikalık çift tıklama testi.
 - Taklit Steam kütüphaneleriyle otomatik testler ve bir test iş akışı.
 
-## [0.1.1] – 2026-12-13
+## [0.0.3] – 2026-12-13
 
 ### Düzeltildi
 - Sürüm iş akışı artık kodu doğrudan git ile alıyor, çünkü `actions/checkout` SHA-256 depolarını desteklemiyor.
 
-## [0.1.0] – 2026-12-13
+## [0.0.2] – 2026-12-13
 
 ### Eklendi
 - Proje iskeleti: README, MIT lisansı, `.gitignore`, değişiklik günlüğü.
 - Otomatik sürüm ve paket iş akışı (GitHub Actions).
 - Kurulum kılavuzu ve yol haritası.
 - README ve değişiklik günlüğünün 16 dile çevirileri (`docs/i18n/`).
+
+## [0.0.1] – 2026-12-13
+
+### Eklendi
+- İlk commit: README dosyasıyla birlikte depo.

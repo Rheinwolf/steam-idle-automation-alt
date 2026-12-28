@@ -1,4 +1,4 @@
-"""Copies the texts of the party at a goal from the desktop app into the tables of the phone apps (v5.4.4).
+"""Copies the texts of the party at a goal from the desktop app into the tables of the phone apps (v3.0.7).
 
 Run:  PYTHONPATH=src python packaging/milestones_l10n.py   (then packaging/relay_l10n.py and packaging/gen_mobile_strings.py)
 """

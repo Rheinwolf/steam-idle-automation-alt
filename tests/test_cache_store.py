@@ -1,4 +1,4 @@
-"""v3.7.4: every cache lives in one SQLite file (steam_cache.db) – the schema both apps share."""
+"""v1.3.1: every cache lives in one SQLite file (steam_cache.db) – the schema both apps share."""
 
 import json
 import sqlite3
@@ -32,7 +32,7 @@ class CacheStoreTests(unittest.TestCase):
             conn.close()
 
     def test_sqlite_version_change_checks_and_optimizes_once(self) -> None:
-        """v3.7.6: an app update with a newer SQLite checks the file once and remembers it."""
+        """v1.3.3: an app update with a newer SQLite checks the file once and remembers it."""
         cache_store.save(self.path, {"a": 1})
         self.assertEqual(cache_store.get_meta(self.dir, "sqlite_version"), sqlite3.sqlite_version)
         self.assertEqual(cache_store.versions(), {"sqlite": sqlite3.sqlite_version, "schema": "1"})
@@ -195,7 +195,7 @@ class CacheStoreTests(unittest.TestCase):
         self.assertEqual(cache_store.load(sub / "steam_catalog.json"), {"a": 2})
 
     def test_info_counts_the_main_list_and_every_byte(self) -> None:
-        """v3.7.7: entries = the "items" list (not the counts beside it), size = all rows."""
+        """v1.3.4: entries = the "items" list (not the counts beside it), size = all rows."""
         free = self.dir / "free_cache.json"
         cache_store.save(free, {"version": 1, "searches": {"k": {"items": [[1, 2, "x"]] * 40}},
                                 "achievements": {str(i): i for i in range(100)},
@@ -205,7 +205,7 @@ class CacheStoreTests(unittest.TestCase):
         self.assertGreater(info["bytes"], 40 * len('[1, 2, "x"]'))
 
     def test_data_reaches_the_db_file_without_the_wal(self) -> None:
-        """v3.7.7: other programs (DB Browser) that only see steam_cache.db find the data."""
+        """v1.3.4: other programs (DB Browser) that only see steam_cache.db find the data."""
         cache_store.save(self.path, {"apps": {str(i): i for i in range(50)}})
         copy = self.dir / "copy"
         copy.mkdir()
@@ -217,7 +217,7 @@ class CacheStoreTests(unittest.TestCase):
             conn.close()
 
     def test_expire_keeps_entries_but_makes_them_old(self) -> None:
-        """v3.7.7: "Refresh" never deletes – self-filling caches only count as old."""
+        """v1.3.4: "Refresh" never deletes – self-filling caches only count as old."""
         prices = self.dir / "prices_cache.json"
         cache_store.save(prices, {"10": {"final": 999, "t": 1797823000.5}, "names_time": 1797823000,
                                   "apps": {"20": [7, 1797823000.0]}})

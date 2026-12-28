@@ -240,7 +240,7 @@ class PaceFriend(Part):
 
 
 class PaceTemplates(Part):
-    """Kept unlock pace templates: how many games have one, and away with them (v4.9.2)."""
+    """Kept unlock pace templates: how many games have one, and away with them (v2.5.4)."""
 
     def build(self) -> None:
         self.state = self.note()
@@ -271,7 +271,7 @@ class UpdateCheck(Part):
 
 
 class UpdatePermission(Part):
-    """All-users installation: one question of Windows for good instead of one per update (v4.2.0)."""
+    """All-users installation: one question of Windows for good instead of one per update (v1.7.7)."""
 
     def build(self) -> None:
         self.copy = self_update.detect_copy()

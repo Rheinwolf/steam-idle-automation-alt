@@ -1,4 +1,4 @@
-"""What idling costs in electricity (v5.4.6): running time x watts x price.
+"""What idling costs in electricity (v3.0.9): running time x watts x price.
 
 The running time is a fact (:mod:`play_history`), the watts and the price come from the settings, so every
 amount is an estimate and has to be shown as one. The PC draws the same whether one game runs or thirty, that

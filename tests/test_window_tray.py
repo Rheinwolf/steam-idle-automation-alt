@@ -1,4 +1,4 @@
-"""v3.5.5: window memory (monitor, spot, size, maximized/fullscreen), close action and
+"""v1.1.2: window memory (monitor, spot, size, maximized/fullscreen), close action and
 the notification-area icon with its small overview."""
 
 from __future__ import annotations

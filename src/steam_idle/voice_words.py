@@ -1,4 +1,4 @@
-"""What people say to the phone (v5.4.8), in all 17 languages; :mod:`steam_idle.voice` does the understanding.
+"""What people say to the phone (v3.1.1), in all 17 languages; :mod:`steam_idle.voice` does the understanding.
 
 Per language one block, per line one meaning and its phrases, separated by commas. Case, accents and punctuation do not matter.
 ``on`` and ``off`` are verbs that stand around the name ("mach … an"); ``fill`` is what may be left out at both ends;

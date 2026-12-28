@@ -1,6 +1,6 @@
 import Foundation
 
-/// The last thing a PC said, as a widget shows it (v5.5.0). Kept on the phone, so that the widget also has something to say
+/// The last thing a PC said, as a widget shows it (v3.1.3). Kept on the phone, so that the widget also has something to say
 /// without the PC. The Live Activity has its own, smaller `Glance`: iOS allows it only 4 KB.
 struct WidgetNews: Codable, Equatable {
     struct Module: Codable, Equatable {

@@ -9,7 +9,7 @@
 | `tests/` | tests Python (`unittest`), fausses bibliothèques Steam en C |
 | `packaging/` | scripts PyInstaller/Inno Setup, aides de compilation |
 | `docs/` | `REMOTE_API.md`, traductions dans `docs/i18n/<lang>/`, **ce wiki dans `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Lancer et tester
 
@@ -37,15 +37,15 @@ Chaque push sur `main` construit une version `v<VERSION>` : Setup/Portable Windo
 
 Une release n'est construite qu'une fois le job `verify` (`python -m unittest`) réussi.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 Le programme utilise le SQLite fixé dans `third_party/sqlite` (`VERSION.json` contient la version et le SHA3-256 de chaque fichier de sqlite.org). La compilation Windows de l’app Python prend le `sqlite3.dll` officiel de cette version. Le job CI *SQLite is the newest release* passe au rouge quand sqlite.org en a un plus récent : lancez `python packaging/sqlite_latest.py --update` et validez `third_party/sqlite`.
 
-## Cache Free Packages par type (3.7.7)
+## Cache Free Packages par type (1.3.4)
 
 La recherche Store s'exécute une fois par type de contenu (`stream_all_kinds` / `FreeScanOptions.onlyKind`), les types affichés d'abord ; le filtre s'applique à l'affichage (`cached_kinds_view` / `filterAndSort`). `cache_store` fait un `wal_checkpoint` passif après chaque enregistrement et `TRUNCATE` à la fermeture ; `info()` compte la partie `items` comme entrées et toutes les lignes comme taille.
 
-## Installateur d'aperçu par pull request (3.7.8)
+## Installateur d'aperçu par pull request (1.3.5)
 
 `.github/workflows/preview-setup.yml` construit l'installateur x64, puis le `…-Windows-Setup.exe` combiné avec `installer_combo.iss` (sans les programmes ARM64 ; le script ne les ajoute que s'ils existent), lance l'autotest de la fenêtre d'installation et le publie comme artefact `preview-windows-setup` (conservé 7 jours). Un push plus récent sur la même pull request annule la construction précédente.
 

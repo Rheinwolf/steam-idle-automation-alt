@@ -4,37 +4,43 @@
 
 此處缺少的版本表示該程式在該版本中沒有變更。
 
-## [5.4.9] – 2026-12-27
+## [3.1.2] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
 
-## [5.4.8] – 2026-12-27
+## [3.1.1] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +21 (`tests`)
 
-## [5.4.6] – 2026-12-27
+## [3.0.9] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +17 (`tests/test_power_cost.py`)
 
-## [5.4.5] – 2026-12-27
+## [3.0.8] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +31 (`tests`)
 
-## [5.4.4] – 2026-12-27
+## [3.0.7] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
-- **Tests:** +45 (`tests`)
+- **Tests:** +52 (`tests`)
 
-## [5.4.3] – 2026-12-27
+## [3.0.6] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +5 (`tests/test_count_versions.py`)
+
+## [3.0.5] – 2026-12-27
 
 ### 新增 – 每種模式的清單大小相同，而且只顯示整列
 - **統一大小：** 遊戲時間、成就和免費套件的清單現在高度完全相同，切換時不再跳動。需要時也可用於所有含大型清單的頁面。
@@ -43,25 +49,25 @@
 - **一處設定：** *設定 → 外觀 → 清單大小與整列顯示*。在那裡還可以選擇所有模式的固定列數、每級縮放的列數和滾輪每格的列數。
 - **Tests:** +8 (`tests/test_list_size.py`)
 
-## [5.4.2] – 2026-12-27
+## [3.0.4] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
 
-## [5.4.1] – 2026-12-27
+## [3.0.3] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +35 (`tests`)
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
 
-## [5.3.9] – 2026-12-27
+## [3.0.1] – 2026-12-27
 
 ### 變更 – 排名獵人:名次和小時合併到一個清單,數字卡片移到最上方
 - **兩個清單合成一個:** 後續名次和小時目標現在在同一個清單裡,按小時排序。每一列都並排顯示名次和小時。像 20,000 h 這樣的目標還會顯示能到第幾名(≈ = 估算)。
@@ -70,49 +76,49 @@
 - **估算更準:** 上升過快或過慢不再使接近前 100 名的名次失真,每一列都使用清單上方顯示的速度。
 - **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +11 (`tests`)
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +4 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`)
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +14 (`tests/test_note_bundle.py`)
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +14 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`), +1 (`tests/test_qt_chat.py`)
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +1 (`tests/test_phones.py`)
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +10 (`tests/test_rank_places.py`), +1 (`tests/test_qt_rank.py`)
 
-## [5.2.9] – 2026-12-26
+## [2.9.1] – 2026-12-26
 
 ### 新增 – 設定助理：一步一步完成最重要的設定
 - **首次啟動時**，它用九個簡短的步驟逐一提問：語言、Steam 帳戶、遊戲時間、外觀、手機、AI、圖片，以及關閉視窗時做什麼。合適的建議已經選好，或標有「建議」。
@@ -120,38 +126,38 @@
 - **阿拉伯文：** 選項的圓圈現在位於右側，文字不再被截斷。
 - **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [5.2.7] – 2026-12-26
+## [2.8.9] – 2026-12-26
 
 ### 變更 – 手機遙控：全部集中在一個清楚的頁面，只有一個 QR 碼
 - **從上到下三步：** 開啟，選擇在哪裡使用手機，配對。已配對的手機就在下方。很少用到的內容都整理在「進階」中。
 - **「僅在家中」或「在家和外出」：** Cloudflare 不再是 Wi-Fi 之外的另一個世界，而是在它之上的補充。在家時一切仍透過 Wi-Fi 執行。
 - **一個 QR 碼代替兩個：** 頁面始終顯示與您的選擇相符的那一個。選擇「在家和外出」時只需掃描一次，之後手機會在 Wi-Fi 和信箱之間自動切換。
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +2 (`tests/test_phones.py`)
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +10 (`tests/test_tripwire.py`)
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +24 (`tests/test_net_history.py`)
 
-## [5.2.2] – 2026-12-26
+## [2.8.4] – 2026-12-26
 
 ### 變更 – 排行榜獵人：簡潔的倒數、第二個目標和以天計的總時間
 - **沒有方塊的倒數：** 距離下一階段的時間現在與總遊玩時間的寫法相同，只有簡潔的一行：3 天 · 21 h · 47 min · 49 s。整個區域也更緊湊。
@@ -159,25 +165,25 @@
 - **以天計的總時間：** 總遊玩時間下方顯示「= 共 730.4 天」。這是同一段時間的換算，不需要相加。也可以拆分為天、小時、分鐘和秒，或者關閉（*在下方將總遊玩時間換算為天*）。
 - **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +32 (`tests/test_game_dice.py`, `tests/test_qt_dice.py`)
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
-## [5.1.6] – 2026-12-26
+## [2.7.8] – 2026-12-26
 
 ### 新增 – 瀏覽器擴充功能：在 Steam 頁面上顯示遊戲在這裡的進度
 - **遊戲頁面上的方框：** 在商店、社群和交換卡片頁面上，可以看到時數、目標、成就以及遊戲是否正在執行。點一下即可啟動或停止。如果它在你的免費清單中，方框也會說明。
@@ -187,37 +193,37 @@
 - **隱私：** 它只與同一台電腦上的程式通訊，並使用專用金鑰。它看不到密碼和你的 Steam 登入資訊，也無法解鎖成就。你也可以讓它只能查看。
 - **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +9 (`tests/test_remote_review.py`)
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +5 (`tests/test_rank_digits.py`)
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +1 (`tests/test_remote_server.py`)
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +4 (`tests/test_phones.py`)
 
-## [5.0.9] – 2026-12-25
+## [2.7.1] – 2026-12-25
 
 ### 修正 – 安裝程式不再因早已結束的程式而放棄
 - **殘留不再阻擋安裝程式：** 有時 Windows 會把已結束的程式保留在清單中，直到下次重新啟動。安裝程式想關閉它卻做不到，於是什麼都沒改就中止了。現在它會發現該程式已經結束並繼續。
@@ -226,7 +232,7 @@
 - **新安裝**會放在「Steam Idle Automation」資料夾中。既有的安裝保持原位。
 - **Tests:** +5 (`tests/test_updater.py`, `tests/test_release_workflow.py`, `installer_ui/test/setup_test.dart`), `packaging/ci_live_setup.ps1`
 
-## [5.0.8] – 2026-12-25
+## [2.7.0] – 2026-12-25
 
 ### 修正 – Windows 工作列和開始功能表中只有一個項目
 - **工作列設定中不再有殘留：** 「SteamIdleAutomation.exe.sia-old7」這類項目會被移除。它們來自舊視窗的更新。其他程式的項目不受影響。
@@ -234,14 +240,14 @@
 - **只有一個名為「Steam Idle Automation」的捷徑：** 開始功能表、桌面和「已安裝的應用程式」中不再出現「Python/Tkinter」。已安裝的程式會自行改名。解除安裝請透過「已安裝的應用程式」。
 - **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
 
-## [5.0.7] – 2026-12-25
+## [2.6.9] – 2026-12-25
 
 ### 修正 – Mac 上的自毀模式
 - **現在看得到 Mac 的記憶體：** 紅色警告和記錄檔在 Mac 上也會顯示可用記憶體、總記憶體和處理器負載。以前只有一條橫線，「緊急煞車」的限制也從未生效。
 - **當機之後：** 應用程式在 Mac 上也能分辨是整台電腦重新啟動，還是只有應用程式當掉。
 - **Tests:** +1 (`tests/test_self_destruct.py`)
 
-## [5.0.6] – 2026-12-25
+## [2.6.8] – 2026-12-25
 
 ### 新增 – 年度回顧中的 Steam Replay
 - **第六頁「Steam Replay」：** 年度回顧現在也顯示 Steam 自己統計的內容：小時數、遊戲、成就、連續天數、每月小時數和玩得最多的遊戲，與本應用程式的記錄並排顯示。
@@ -249,7 +255,7 @@
 - **坦誠說明：** 讀取功能已用真實的公開 Replay 測試。私人的 Replay 需要您的 Steam 登入或 Web API 金鑰，這一點目前只用模擬的 Steam 測試過。
 - **Tests:** +17 (`tests/test_steam_replay.py`, `tests/test_qt_review.py`)
 
-## [5.0.5] – 2026-12-25
+## [2.6.7] – 2026-12-25
 
 ### 修正 – 設定中的標題錯誤
 - **正確的名稱回來了：** 「已配對的手機」曾顯示為「價格走勢」，「用手機登入 Steam」曾顯示為「播放清單」，說明文字也不對。應用程式的兩個部分為不同的文字使用了同一個內部名稱。
@@ -257,13 +263,13 @@
 - **自毀模式：** 關閉紅色警告後，其啟動金鑰立即失效。先前要等視窗淡出後才會失效。
 - **Tests:** +2 (`tests/test_i18n_consistency.py`)
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
 
-## [5.0.3] – 2026-12-25
+## [2.6.5] – 2026-12-25
 
 ### 新增 – 與好友交換多餘的交換卡片
 - **物品庫中的「卡片交換」：** 程式將您多餘的卡片與好友的公開物品庫比較，列出一換一的交換，始終是同一款遊戲、同一種類。其他人可以用他們的交易連結新增。
@@ -271,20 +277,20 @@
 - **設定中的「交換卡片」：** 雙方可以得到什麼、保留多少張、閃亮卡片、已完成的徽章、價格上限、略過的遊戲以及讀取兩個物品庫之間的停頓。視窗較窄時，物品庫頁現在顯示下拉清單，而不是被截斷的分頁。
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
 
-## [5.0.0] – 2026-12-25
+## [2.6.2] – 2026-12-25
 
 ### 修正 – 視窗開啟或關閉時偶爾當機
-- **始終在正確的地方清理記憶體：** 從 4.7.0 起，視窗開啟期間只由繪製視窗的執行緒清理記憶體。但在啟動和關閉時，仍可能由其他執行緒清理，並拆掉不屬於它的視窗。現在這條規則從第一個視窗一直維持到最後。
+- **始終在正確的地方清理記憶體：** 從 2.2.8 起，視窗開啟期間只由繪製視窗的執行緒清理記憶體。但在啟動和關閉時，仍可能由其他執行緒清理，並拆掉不屬於它的視窗。現在這條規則從第一個視窗一直維持到最後。
 - **為什麼這對更新很重要：** 舊版本關閉時會把工作交給新版本。如果此刻當機，交接可能會失敗。
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
-## [4.9.9] – 2026-12-25
+## [2.6.1] – 2026-12-25
 
 ### 新增 – 附價格提醒的 Steam 市集關注清單
 - **物品庫中的「關注清單」：** 可在物品庫或整個市集中以右鍵加入物品，也可使用市集頁面的連結。每件物品都可設定期望的最低價和最高價、百分比變動、時間範圍以及單獨的間隔。
@@ -293,13 +299,13 @@
 - **Tests:** +27 (`tests/test_market_watch.py`)
 
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
 
-## [4.9.7] – 2026-12-25
+## [2.5.9] – 2026-12-25
 
 ### 帶目標的成就組別
 - **「組別」分頁：** 右鍵點擊遊戲 → 成就 → 「組別」。Steam 列為一組的每次更新、每個 DLC 或職業都有自己的一列，顯示進度條、還差多少以及無法達成的數量。
@@ -309,25 +315,25 @@
 - **如實的結果：** 儲存後程式會再查看一次，並告訴你 Steam 略過、拒絕或撤回了多少個。
 - **Tests:** +27 (`tests/test_ach_sets.py`)
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
-## [4.9.4] – 2026-12-25
+## [2.5.6] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +12 (`tests/test_qt_late_pages.py`)
 
-## [4.9.3] – 2026-12-25
+## [2.5.5] – 2026-12-25
 
 ### 新增 – 非 Steam 遊戲的存檔，更安全的登錄檔存檔
 - **非 Steam 遊戲：** 存檔分頁現在也能找到你自己加入 Steam 的遊戲，以及你指定資料夾中的遊戲的存檔。它會在 Ludusavi 資料庫中尋找（約 2,700 款不在 Steam 上的遊戲，以及其他平台也有的遊戲）。
@@ -337,14 +343,14 @@
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
 
 
-## [4.9.1] – 2026-12-25
+## [2.5.3] – 2026-12-25
 
 ### 修正 – 只有背景在忙，視窗卻停住不動
 - **Free Packages：** 該頁面一直在視窗內反覆讀取 Steam 很長的套件清單。現在改為在背景讀取，而且只在 Steam 變更清單時才讀取。
@@ -353,32 +359,32 @@
 - **記錄指出原因：** 如果視窗超過 1.5 秒沒有回應，記錄還會寫下當時程式的哪個其他部分正在忙。
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +22 (`tests/test_net_watch.py`)
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +3 (`tests/test_rank_hunter.py`, `tests/test_remote_details.py`), +1 (`tests/test_qt_rank.py`)
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +3 (`tests/test_log_feed.py`)
 
-## [4.8.5] – 2026-12-25
+## [2.4.7] – 2026-12-25
 
 ### 修正 – 明明全部都在，卻顯示「19 個尚未載入」
 - **計數正確：** 即時資料流發現的套件和免費 DLC 已在清單中，卻沒有計入 *已載入* 的數量，於是頁面一直要求載入點多少次也載不到的套件。現在清單中的所有內容都會計入，只有搜尋確實未完成時才會顯示缺少。
 - ***全部載入* 有回應了：** 在新增套件或等待 Steam 期間，點選它以前沒有任何反應。現在會用一則簡短訊息告知結果。
 - **Tests:** +3 (`tests/test_free_engine.py`)
 
-## [4.8.4] – 2026-12-24
+## [2.4.6] – 2026-12-24
 
 ### 新功能 – 每款遊戲都會帶上它的免費 DLC
 - **先是遊戲，緊跟著是 DLC：** 每新增一款遊戲，程式就會詢問 Steam 它的哪些 DLC 免費，並把它們排在下一位。此時主程式已在帳戶中，因此它們不再出現「需要主程式」。
@@ -387,7 +393,7 @@
 - **由你決定：** 新的「你的遊戲的免費 DLC」欄中有九個選項：哪些遊戲、什麼排在前面、什麼無需開始即可新增、通知以及多久再查一次。
 - **Tests:** +26 (`tests/test_free_dlc.py`)
 
-## [4.8.3] – 2026-12-24
+## [2.4.5] – 2026-12-24
 
 ### 修正 – 卡在 1001 個中的 244 個：其餘屬於 DLC
 - **執行繼續前進：** 對於帳戶中沒有的 DLC，Steam 不會解鎖其成就，而程式之前仍逐個嘗試。現在它會先詢問 Steam，略過這些成就，其他成就全部完成後將遊戲標為已檢查，並把位置讓給下一個。開發者已封存的成就也會略過。
@@ -396,7 +402,7 @@
 - **被拒絕後不再等待：** 如果 Steam 拒絕某個成就，程式不會再等待才嘗試下一個。
 - **Tests:** +27 (`tests/test_dlc_sets.py`)
 
-## [4.8.2] – 2026-12-24
+## [2.4.4] – 2026-12-24
 
 ### 新增 – 整個市集的價格歷史
 - **「整個市場的價格歷史」（預設關閉）：** 載入約 460,000 件物品中每一件自出現以來的價格：先載入您自己的，速度很慢，而且不使用您的登入。大約需要六到七週的執行時間和半個 GB；程式會在開始前算出這兩項。每次重新啟動後都會繼續，可以暫停，並會在載入物品庫或市集清單時等待。範圍、順序、期間、速度和大小都可以設定。
@@ -404,7 +410,7 @@
 - **載入一次，之後免費續寫：** 此後每次更新市集清單都會加上新的價格。市集檢視有 30 天變化欄，開啟圖表也無需再次詢問 Steam。
 - **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.8.1] – 2026-12-24
+## [2.4.3] – 2026-12-24
 
 ### 變更 – 所有快取設定集中在一處
 - **全部位於「設定」→「快取與 Steam 目錄」：** 物品庫、歷史、市場價格、遊戲組合包、ProtonDB、通關時長、成就達成率、家庭、排行榜、Ping 和圖片的選項以前分散在其他頁面和視窗中。現在它們依主題排序集中在這裡；你的所有設定值保持不變。
@@ -412,7 +418,7 @@
 - **更容易載入歷史：** 選項旁邊有按鈕可檢視歷史、立即讀取物品庫和載入價格歷史。原來的位置保留一個通往快取設定的按鈕。
 - **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.8.0] – 2026-12-24
+## [2.4.2] – 2026-12-24
 
 ### 修正 – 載入物品庫時的卡頓
 - **不再停住：** 物品庫很大時，在載入價格或價格歷史期間，視窗可能一次又一次停住數秒。在我們用 1,137 列進行的測量中，清單填入速度現在約為原來的 14 倍，而且開啟其他頁面時不做任何計算。
@@ -420,12 +426,12 @@
 - **重新啟動後立即繼續：** 它會馬上從儲存的位置繼續，不再重新查詢遊戲清單。
 - **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 - **更清楚的設定：** 「自動重新載入全部」現在叫「自動更新」，用於 Steam 市集和組合包。Steam 市集的更新不會刪除任何內容。市集卡片還會顯示正在讀取哪款遊戲：從 Steam 本身開始。
 - **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
-## [4.7.8] – 2026-12-24
+## [2.4.0] – 2026-12-24
 
 ### 新增 – 物品庫日誌
 - **每件物品都有歷史（預設關閉）：** 開啟後，每次讀取物品庫都會依日期和時間記下哪些新增、沒了、變多、變少、漲價或降價。如果 Steam 沒有給出某個遊戲的物品庫，不會算作沒了。開啟之前的情況無法補上。
@@ -434,10 +440,10 @@
 - **圖表**（價格和價值）現在也提供 3、7、14 天和 6 個月。
 
 ### 修正 – 罕見的當機
-- **尋找卡頓可能導致當機：** 自 v4.7.7 起，記錄檔會記下視窗卡在何處。檢查時，視窗中繪製到一半的部分可能存留過久，導致程式當機。現在只進行讀取。
+- **尋找卡頓可能導致當機：** 自 v2.3.9 起，記錄檔會記下視窗卡在何處。檢查時，視窗中繪製到一半的部分可能存留過久，導致程式當機。現在只進行讀取。
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
 
-## [4.7.7] – 2026-12-24
+## [2.3.9] – 2026-12-24
 
 ### 修正 – 視窗在等待快取
 - **更新日誌無需等待：** 它本來就在快取中，但開啟時視窗必須等程式的另一部分儲存完一個大清單，剛啟動後可能要好幾秒。現在它在視窗之外讀取。
@@ -445,7 +451,7 @@
 - **記錄會說明卡在哪裡：** 如果視窗超過 1.5 秒沒有回應，記錄會寫下它當時在做什麼。
 - **Tests:** +6 (`tests/test_window_never_queues.py`)
 
-## [4.7.6] – 2026-12-24
+## [2.3.8] – 2026-12-24
 
 ### 新增 – 物品庫會記住一切
 - **內容和價格都會保留：** 物品庫頁面會立即顯示最後已知的狀態，沒有網路或未登入時也一樣。舊價格會變灰，而不是消失。絕不會按舊價格出售；出售前會重新詢問 Steam。
@@ -453,13 +459,13 @@
 - **「整個市集」（預設關閉）：** 把約 460,000 件物品連同價格和上架數量放進快取，並可搜尋。詢問得很慢，而且不使用您的登入；會記住進度，也可以暫停。所有限制都可以設定。
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.4] – 2026-12-24
+## [2.3.6] – 2026-12-24
 
 ### 修正 – 在日常使用的記錄中發現
 - **被占用的檔案不再視為損毀：** 防毒軟體或同步程式短暫占用設定檔時，程式會改用較舊的備份。現在它會稍等片刻，再重新讀取該檔案。
@@ -468,23 +474,23 @@
 - **活動助手：** 看完清單中的最後一個遊戲後，會給 Steam 一點時間發放特賣物品，然後才結束當天的工作。
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
-## [4.7.2] – 2026-12-24
+## [2.3.3] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
-## [4.7.0] – 2026-12-24
+## [2.2.8] – 2026-12-24
 
 ### 變更 – 只有一個視窗
 - **經典視窗已移除：** 它以 Tkinter 繪製，會卡頓。先前使用它的人更新後不必做任何事就會得到新視窗（Qt）；設定和正在執行的遊戲都會保留。可以透過更新視窗中的舊版本或告別版本返回。
@@ -492,105 +498,105 @@
 - **啟動後偶爾當機：** 現在只在繪製視窗的執行緒中清理記憶體，絕不在繪製過程中清理。這是最可能的原因。
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +4 (`tests/test_slot_share.py`)
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 ### 修正 – 組合包搜尋
 - **舊組合包會消失：** 組合包目錄首次完整後，搜尋可能仍會顯示過時的組合包。現在它們會立即消失。
 - **Tests:** +1 (`tests/test_steam_packages.py`)
 
-## [4.6.6] – 2026-12-24
+## [2.2.3] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
-## [4.6.5] – 2026-12-24
+## [2.2.2] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
-## [4.6.4] – 2026-12-24
+## [2.2.1] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +11 (`tests/test_ach_reach.py`)
 
-## [4.6.3] – 2026-12-24
+## [2.2.0] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
 
-## [4.6.2] – 2026-12-24
+## [2.1.9] – 2026-12-24
 
 ### 修正
 - **新視窗中的設定：** 收合的 *進階* 區塊下方的選項會隨之消失，例如快取表。現在它們重新可見。
 
 - **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
 
-## [4.6.1] – 2026-12-24
+## [2.1.8] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
 
-## [4.6.0] – 2026-12-24
+## [2.1.7] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +7 (`tests/test_limit_watch.py`)
 
-## [4.5.9] – 2026-12-24
+## [2.1.6] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
 
-## [4.5.8] – 2026-12-23
+## [2.1.5] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
 
-## [4.5.7] – 2026-12-23
+## [2.1.4] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
 
-## [4.5.6] – 2026-12-23
+## [2.1.3] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
 
-## [4.5.5] – 2026-12-23
+## [2.1.2] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.5.4] – 2026-12-23
+## [2.1.1] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
 
-## [4.5.3] – 2026-12-23
+## [2.1.0] – 2026-12-23
 
 ### 新增 – 篩選遊戲時間清單
 - **遊戲時間清單上方的選項卡：** *全部*、*未完成*、*已完成* 和 *已跳過*，各自顯示遊戲數量，與成就和 Free Packages 一樣。經典視窗和新視窗都有。
 - **始終即時：** 達到目標的遊戲會自動從 *未完成* 移到 *已完成*。所選順序保持不變，遊戲時間和成就各自記住自己的選項卡。
 - **Tests:** +3 (`tests/test_playtime_tabs.py`)
 
-## [4.5.2] – 2026-12-23
+## [2.0.9] – 2026-12-23
 
 ### 新增 – 電腦燈光與視窗同色
 - **鍵盤、滑鼠、風扇和記憶體一起參與：** 它們以相同節奏顯示與視窗環繞燈光相同的流動顏色。慢速彗星會在燈珠之間平滑滑過，而不是跳動。
@@ -600,13 +606,13 @@
 - 實驗性功能：尚未用真實的 RGB 裝置測試。無論是否能用，請透過 GitHub Issue 告訴我們。
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
-## [4.5.1] – 2026-12-23
+## [2.0.8] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 ### 改進 – 新視窗運作流暢
 - **主題和頁面：** 更換主題不再讓視窗卡住。可見部分立即變化，其餘隨後跟上。頁面和選單開啟時沒有緩慢的動畫，較大的設定群組會逐步顯示。
@@ -614,19 +620,19 @@
 - **清單：** 所有執行中的遊戲都顯示為綠色。點一下空白處會取消選取；清單變短或變長時，選取項目仍停留在原本的遊戲上。按 Enter 開啟選取的遊戲，遊戲選單會提示缺少授權，複製 AppID 後會有確認訊息。
 - **Tests:** +15 (`tests/test_qt_quick.py`)
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +17 (`tests/test_apple_connect.py`)
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +7 (`tests/test_remote_details.py`)
 
-## [4.4.7] – 2026-12-23
+## [2.0.4] – 2026-12-23
 
 ### 改進 – 先顯示視窗，其餘隨後
 - **啟動後視窗不再卡住：** 以前每次啟動都會建立看不見的設定頁面，在讀取遊戲庫期間一直卡住視窗。現在只在開啟該頁面時才建立。在讀取遊戲庫需 8 秒的測試中，最長卡頓從 8 秒降到半秒（Linux）。
@@ -635,13 +641,13 @@
 - **修正 – 關閉的視窗現在真正結束:** 在一台電腦上，經典視窗的程式關閉後仍隱形殘留，數小時佔著 2 GB 保留記憶體。現在它和新視窗一樣，儲存後立即結束。
 - **Tests:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
 
-## [4.4.6] – 2026-12-23
+## [2.0.3] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
 
-## [4.4.5] – 2026-12-23
+## [2.0.2] – 2026-12-23
 
 ### 改進 – 記憶體降到四分之一
 - **記憶體大幅減少：** 使用整個 Steam 目錄（317,000 個應用程式）時，視窗原本佔用 1,393 MB，現在是 331 MB（在 Linux 上測量）。
@@ -652,25 +658,25 @@
 ### 修正
 - **新視窗與伺服器模式：** 對執行中的伺服器模式選擇「是」來結束時，以前只顯示已結束，實際並未結束。現在會真正結束。
 
-## [4.4.4] – 2026-12-23
+## [2.0.1] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.4.3] – 2026-12-23
+## [2.0.0] – 2026-12-23
 
 ### 修正 – Qt
 - **新視窗（Qt）卡住的次數大幅減少：** 視窗繪製時，背景工作會讓路。
 - **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
-## [4.4.2] – 2026-12-23
+## [1.9.9] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +11 (`tests/test_limit_watch.py`)
 
-## [4.4.1] – 2026-12-23
+## [1.9.8] – 2026-12-23
 
 ### 新增 – 年度回顧
 - **你電腦的人事檔案:** 統計頁面上的 *年度回顧* 按鈕會開啟一份五頁的檔案：打卡單、班次、任務、表揚、推薦信。每一頁都可以儲存為圖片。
@@ -678,116 +684,116 @@
 - **六個選項:** 例如清單中的遊戲數量、隱藏遊戲名稱，或以平實的句子取代幽默。
 - **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
-## [4.4.0] – 2026-12-23
+## [1.9.7] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
 
-## [4.3.9] – 2026-12-23
+## [1.9.6] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
-## [4.3.8] – 2026-12-23
+## [1.9.5] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
-## [4.3.7] – 2026-12-23
+## [1.9.4] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +17 (`tests/test_tripwire.py`)
 
-## [4.3.6] – 2026-12-23
+## [1.9.3] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
 
-## [4.3.5] – 2026-12-23
+## [1.9.2] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
 
-## [4.3.4] – 2026-12-23
+## [1.9.1] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
-## [4.3.3] – 2026-12-23
+## [1.9.0] – 2026-12-23
 
 ### 修正 – 快取清單
 - 在快取清單中點擊標籤名稱或工作坊名稱時，會重新顯示該快取的用途，而不是一片空白。
 - **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
-## [4.3.2] – 2026-12-23
+## [1.8.9] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
 
-## [4.3.0] – 2026-12-23
+## [1.8.7] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
-## [4.2.9] – 2026-12-23
+## [1.8.6] – 2026-12-23
 
 ### 修正 – 視窗留在原來的螢幕上
 - **最小化時更新之後：** 小視窗之後可能會在主螢幕上開啟。現在會先放回原位，再最小化。
 - **移動或隱藏：** 用 Win + Shift + 方向鍵移到另一個螢幕的最大化視窗，下次會在那裡開啟；隱藏到時鐘旁邊的視窗也會保留最後的位置。
 - **Tests:** +5 (`tests/test_restart_responsive.py`)
 
-## [4.2.8] – 2026-12-23
+## [1.8.5] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +9 (`tests/test_update_auto.py`)
 
-## [4.2.7] – 2026-12-23
+## [1.8.4] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
-## [4.2.6] – 2026-12-22
+## [1.8.3] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
-## [4.2.5] – 2026-12-22
+## [1.8.2] – 2026-12-22
 
 ### 修正 – 遊戲時間只計算一次
 - **停止或暫停之後：** 執行時間不再疊加到 Steam 已經更新的時數上。以前，這類遊戲會被當作已完成，在下次啟動時被略過，直到重新啟動程式。
 - **Tests:** +7 (`tests/test_live_hours.py`)
 
-## [4.2.4] – 2026-12-22
+## [1.8.1] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +4 (`tests/test_steam_login.py`, `tests/test_restart_responsive.py`, `tests/test_qt_free.py`)
 
-## [4.2.3] – 2026-12-22
+## [1.8.0] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +9 (`tests/test_free_engine.py`, `tests/test_self_update.py`, `tests/test_update_auto.py`, `tests/test_qt_background.py`, `tests/test_restart_responsive.py`)
 
-## [4.2.2] – 2026-12-22
+## [1.7.9] – 2026-12-22
 
 ### 變更 – 整齊的新視窗，支援縮放
 - **每項功能都有自己的選單項目：** 遊戲時長、成就和 *免費包* 現在並列顯示，歸類在「掛機」「遊戲」和「結果」下。選單會顯示名稱以及正在執行的遊戲數量。
@@ -796,19 +802,19 @@
 - **像 Windows 一樣的設定：** 緊湊、置中，分為五個區域，不再橫跨整個螢幕。更新有了自己的頁面。
 - **Tests:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
-## [4.2.1] – 2026-12-22
+## [1.7.8] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +6 (`tests/test_store_pictures.py`)
 
-## [4.2.0] – 2026-12-22
+## [1.7.7] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
 
-## [4.1.9] – 2026-12-22
+## [1.7.6] – 2026-12-22
 
 ### 新增 – 每個遊戲清單都有列號
 - **最左側的數字:** *遊戲時長* 和 *成就* 清單現在也會像 Free Packages 一樣為列計數：簡單的數字，捲動時可看出自己在清單中的位置。每次更換排序、分頁或搜尋後，都會重新從 1 開始。
@@ -816,23 +822,23 @@
 - **可以關閉:** 兩個視窗的設定中都有新選項，以 `row_numbers` 儲存在 `config.json` 中。
 - **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
-## [4.1.8] – 2026-12-22
+## [1.7.5] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +13 (`tests/test_licence.py`)
 
-## [4.1.7] – 2026-12-22
+## [1.7.4] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +38 (`tests/test_store_pictures.py`, `tests/test_store_pictures_ui.py`)
 
-## [4.1.6] – 2026-12-22
+## [1.7.3] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
 
-## [4.1.5] – 2026-12-22
+## [1.7.2] – 2026-12-22
 
 ### 修正 – 新視窗流暢並能顯示清單
 - **篩選重新顯示遊戲：** 成就中的*未完成*、*已完成*等篩選點擊後一直是空的。*Free Packages*、儲存空間管理和市集也有同樣的錯誤。現在切換只需百分之幾秒。
@@ -842,12 +848,12 @@
 - **可調整：** 滑動手感、已繪製的列、預讀、預先取得和圖片記憶體（`config.json` 中的 `qt_scroll_style`、`qt_row_cache`、`qt_pic_*`）。
 - **Tests:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
 
-## [4.1.4] – 2026-12-22
+## [1.7.1] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
-## [4.1.3] – 2026-12-22
+## [1.7.0] – 2026-12-22
 
 ### 修正 – 小視窗
 - **新視窗：** 視窗較窄時，按鈕列會延續到第二行，篩選面板會收起，遊戲名稱保持可讀，不再縮成三個字母。
@@ -855,57 +861,57 @@
 - **命令列和伺服器：** 載入收藏庫時更改的家庭和目標設定也會生效。
 - **Tests:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
 
-## [4.1.2] – 2026-12-22
+## [1.6.9] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +28 (`tests/test_family.py`, `tests/test_qt_family.py`)
 
-## [4.1.1] – 2026-12-22
+## [1.6.8] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +22 (`tests/test_pictures.py`, `tests/test_qt_pictures.py`, `tests/test_remote_server.py`)
 
-## [4.0.9] – 2026-12-22
+## [1.6.6] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +20 (`tests/test_slot_share.py`)
 
-## [4.0.8] – 2026-12-22
+## [1.6.5] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +16 (`tests/test_ach_extras.py`)
 
-## [4.0.7] – 2026-12-22
+## [1.6.4] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
 
-## [4.0.6] – 2026-12-22
+## [1.6.3] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
 
-## [4.0.5] – 2026-12-22
+## [1.6.2] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
-## [4.0.4] – 2026-12-22
+## [1.6.1] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
-## [4.0.3] – 2026-12-22
+## [1.6.0] – 2026-12-22
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +4 (`tests/test_desktop_setups.py`)
 
-## [4.0.2] – 2026-12-21
+## [1.5.9] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
-## [4.0.1] – 2026-12-22
+## [1.5.8] – 2026-12-22
 
 ### 變更 – 新視窗 (Qt)
 - **流暢且現代：** 程式現在以新視窗開啟。清單捲動流暢並停在整列上，在 Windows、macOS 和 Linux 上外觀一致。所有頁面和所有選項都已移轉。
@@ -916,12 +922,12 @@
 - **修正 – 暫停之後：** 當程式因您正在玩遊戲、其他裝置正在使用或排程要求而暫停時，被暫停的遊戲在重新啟動後會立即結束並退出本次執行。現在它們會繼續執行。
 - **Tests:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
-## [4.0.0] – 2026-12-21
+## [1.5.7] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
-## [3.9.9] – 2026-12-21
+## [1.5.6] – 2026-12-21
 
 ### 修正 – 更新後重新啟動
 - **視窗立即可用：** 商店目錄和價格清單在背景讀取。以前啟動後程式可能會顯示約十秒「沒有回應」。
@@ -929,7 +935,7 @@
 - **正確的螢幕：** 最大化的視窗會在原來的螢幕上開啟，而不是主螢幕。
 - **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
-## [3.9.8] – 2026-12-21
+## [1.5.5] – 2026-12-21
 
 ### 新增 – 命令列與伺服器模式
 - **輸入代替點選：** `steam-idle status`、`start`、`stop`、`list`、`log`、`config` 等命令可控制正在執行的程式，並為指令碼提供 `--json` 和結束代碼。
@@ -938,64 +944,64 @@
 - **可調整：** 新設定群組 *命令列與伺服器模式*（`config.json` 中的 `cli_*`、`server_*`）。成就每次都需要 `--yes`。
 - **Tests:** +24 (`tests/test_server_mode.py`)
 
-## [3.9.7] – 2026-12-21
+## [1.5.4] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +20 (`tests/test_unlock_pacing.py`)
 
-## [3.9.6] – 2026-12-21
+## [1.5.3] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +13 (`tests/test_collection_rules.py`)
 
-## [3.9.5] – 2026-12-21
+## [1.5.2] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +28 (`tests/test_other_device.py`)
 
-## [3.9.4] – 2026-12-21
+## [1.5.1] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
-## [3.9.3] – 2026-12-21
+## [1.5.0] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
-## [3.9.1] – 2026-12-21
+## [1.4.8] – 2026-12-21
 
 ### 修正 – 滑鼠滾輪同時捲動兩個視窗
 - **只捲動滑鼠下方的視窗：** 開啟 *設定* 分頁時，在第二個視窗（存檔、成就、清單或任何對話方塊）中轉動滾輪，後方的設定頁面也會跟著捲動。原因是設定頁面接收了整個程式的所有滾輪事件。現在只有滑鼠位於頁面上方時才會捲動；頁面內仍可捲動的文字方塊或清單會自己使用滾輪，下拉清單或數字欄位變更數值時也不再移動頁面。
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
 
-## [3.9.0] – 2026-12-21
+## [1.4.7] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
-## [3.8.9] – 2026-12-21
+## [1.4.6] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +8 (`tests/test_cache_central_v389.py`)
 
-## [3.8.7] – 2026-12-21
+## [1.4.4] – 2026-12-21
 
 ### 已修正 – 按下「檢查更新」時視窗凍結
 - **不再凍結：** 當 Windows 不允許程式寫入自己的資料夾時（通常是為所有使用者安裝在 Program Files 中），一旦找到新版本，*檢查更新*（以及每 6 小時的自動檢查）就會讓整個視窗凍結。遊戲會在背景繼續執行，直到程式被關閉。原因是內建更新程式的寫入測試：Windows 回答「存取被拒」，而 Python 的暫存檔函式把它當成「名稱已被使用」，接著嘗試下一個名稱——最多約二十億次。現在測試只寫一個試探檔案並立即回答。
-- **3.8.1–3.8.6 使用者注意：** 請用發布頁面上的 `…-Windows-Setup.exe` 安裝一次 3.8.7；舊版本的更新視窗仍會凍結。
+- **1.3.8–1.4.3 使用者注意：** 請用發布頁面上的 `…-Windows-Setup.exe` 安裝一次 1.4.4；舊版本的更新視窗仍會凍結。
 - **測試:** +4 (`tests/test_self_update.py`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
-## [3.8.4] – 2026-12-21
+## [1.4.1] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +22 (`tests/test_save_editor.py`)
 
-## [3.8.3] – 2026-12-21
+## [1.4.0] – 2026-12-21
 
 ### 新增 – 程式支援 17 種語言
 - **15 種新語言：** 法語、西班牙語、義大利語、葡萄牙語（巴西）、荷蘭語、波蘭語、俄語、烏克蘭語、土耳其語、日語、中文（簡體）、中文（繁體）、韓語、阿拉伯語和印地語加入英語和德語之列——程式約 1,530 條文字全部翻譯，預留位置保持一致（有測試逐條檢查）。
@@ -1004,101 +1010,101 @@
 - 由於 Tkinter 沒有由右至左的版面，阿拉伯語由左至右顯示。Flutter 程式仍只支援英語和德語。
 - **Tests:** +11 (`tests/test_i18n_detect.py`)
 
-## [3.8.2] – 2026-12-21
+## [1.3.9] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +12 (`tests/test_ludusavi.py`)
 
-## [3.8.1] – 2026-12-21
+## [1.3.8] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +18 (`tests/test_schedule.py`)
 
-## [3.8.0] – 2026-12-21
+## [1.3.7] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +18 (`tests/test_stats_editor.py`)
 
-## [3.7.9] – 2026-12-21
+## [1.3.6] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +17 (`tests/test_key_vault_v379.py`, `tests/test_transfer_pack.py`, `tests/test_pairing_v365.py`, `tests/test_credstore.py`, `tests/test_000_key_isolation.py`)
 
-## [3.7.8] – 2026-12-21
+## [1.3.5] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +2 (`tests/test_preview_setup.py`)
 
-## [3.7.7] – 2026-12-21
+## [1.3.4] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
 
-## [3.7.6] – 2026-12-21
+## [1.3.3] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +4 (`tests/test_sqlite_vendor.py`, `tests/test_cache_store.py`)
 
-## [3.7.5] – 2026-12-21
+## [1.3.2] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
-## [3.7.4] – 2026-12-21
+## [1.3.1] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +21 (`tests/test_cache_store.py`, `tests/test_cache_manager.py`, `tests/test_catalog.py`)
 
-## [3.7.3] – 2026-12-21
+## [1.3.0] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [3.7.2] – 2026-12-21
+## [1.2.9] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +1 (`tests/test_steamclient.py`)
 
-## [3.7.1] – 2026-12-21
+## [1.2.8] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +3 (`tests/test_catalog.py`)
 
-## [3.7.0] – 2026-12-21
+## [1.2.7] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +2 (`tests/test_steam_login.py`)
 
-## [3.6.9] – 2026-12-20
+## [1.2.6] – 2026-12-20
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +4 (`tests/test_desktop_setups.py`)
 
-## [3.6.8] – 2026-12-20
+## [1.2.5] – 2026-12-20
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +18 (`tests/test_self_update.py`)
 
-## [3.6.7] – 2026-12-20
+## [1.2.4] – 2026-12-20
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +19 (`tests/test_pairing_v365.py`)
 
-## [3.6.4] – 2026-12-20
+## [1.2.1] – 2026-12-20
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **測試：** +3 (`tests/test_changelog_shared.py`)
 
-## [3.6.3] – 2026-12-20
+## [1.2.0] – 2026-12-20
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **測試：** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
-## [3.6.2] – 2026-12-20
+## [1.1.9] – 2026-12-20
 
 ### 新增 – 快取整個 Steam 目錄，快取放在獨立資料夾
 - **整個 Steam 目錄（選用，預設關閉）：** *設定 → 快取整個 Steam 目錄* 會載入 **Steam 上所有應用程式** 的清單與成就數量（Web API 金鑰 + SteamID64），並對每個有成就的遊戲進行 Steam 個人檔案檢查（「Steam is learning about this game」）——優先檢查你自己的遊戲。新遊戲到來時就已經是已知的。依 0 到 ∞ 排序儲存在 `steam_catalog.json`。
@@ -1107,7 +1113,7 @@
 - **快取資料夾：** 所有快取現在都放在獨立資料夾，與設定和進度分開——預設 `<資料資料夾>\cache`，可在設定中選擇任何其他資料夾。現有快取只會搬移一次，不會覆寫也不會重新下載；更新永遠不會動到它們。兩個程式使用同一個資料夾（`config.json` 鍵 `cache_dir`）。
 - **測試：** Python +6（`tests/test_catalog.py`），Flutter +4（`test/catalog_test.dart`）
 
-## [3.6.1] – 2026-12-20
+## [1.1.8] – 2026-12-20
 
 ### 新增 – 原生 Windows ARM64 下載
 - **Windows ARM64：** 適用於 ARM 筆電（如 Snapdragon X）的新下載：`…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe`。視窗以原生 ARM64 程式碼執行，而不是在 Windows 的 x64 模擬中。
@@ -1115,7 +1121,7 @@
 - **更新維持 ARM64：** ARM64 版只會更新為 ARM64 檔案，x64 版永遠不會選用它們。
 - **Tests:** +6 (`tests/test_worker_launch.py`, `tests/test_updater.py`), CI builds both programs on a real Windows ARM64 machine
 
-## [3.6.0] – 2026-12-20
+## [1.1.7] – 2026-12-20
 
 ### 變更 – 每個 JSON 檔案都易讀且已排序
 - **依 A 到 Z、0 到無限排序:** 程式寫入的每個資料檔（設定、已完成遊戲清單、Steam 個人檔案檢查、商店快取、價格……）現在都依閱讀順序列出項目：名稱依字母順序，AppID 依數值大小（9 在 10 之前，10 在 100 之前）。新檢查的遊戲會插入到它的位置，而不是附加在最後。
@@ -1124,29 +1130,29 @@
 - **兩個應用程式完全一致:** Python 版與 Flutter 版寫出完全相同的檔案。現有檔案會在下次儲存時排序。
 - **Tests:** +6 (`tests/test_readable_json.py`), `tests/test_autostart.py` extended
 
-## [3.5.9] – 2026-12-20
+## [1.1.6] – 2026-12-20
 
 ### 新增 – 每次釋出都有套件
-- **每次釋出都有套件：** *Record a deployment* 工作流程現在還會檢查該版本在 ghcr.io 上是否有套件。如果缺少，就從該版本的標籤建置一次並發布。只有 0.1.1 缺少，其他所有版本都已有套件。
-- **每次釋出都有部署：** 從 0.1.1 到 3.5.7 的全部 111 次釋出現已記錄為 GitHub 部署，並連結到各自的釋出頁面。
+- **每次釋出都有套件：** *Record a deployment* 工作流程現在還會檢查該版本在 ghcr.io 上是否有套件。如果缺少，就從該版本的標籤建置一次並發布。只有 0.0.3 缺少，其他所有版本都已有套件。
+- **每次釋出都有部署：** 從 0.0.3 到 1.1.4 的全部 111 次釋出現已記錄為 GitHub 部署，並連結到各自的釋出頁面。
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [3.5.8] – 2026-12-20
+## [1.1.5] – 2026-12-20
 
 ### 變更 – Windows .exe 不再被 Microsoft Defender 誤認為惡意軟體
-- **自建開機載入程式：** Microsoft Defender 的機器學習把 v3.5.7 可攜版當成了「木馬」——這是誤報。原因是現成的 PyInstaller 開機載入程式（.exe 開頭的小型解包器），成千上萬的惡意軟體與它逐位元組相同。現在每個版本都從原始碼編譯自己的開機載入程式，若現成的又混進來，檢查會阻止發布。
+- **自建開機載入程式：** Microsoft Defender 的機器學習把 v1.1.4 可攜版當成了「木馬」——這是誤報。原因是現成的 PyInstaller 開機載入程式（.exe 開頭的小型解包器），成千上萬的惡意軟體與它逐位元組相同。現在每個版本都從原始碼編譯自己的開機載入程式，若現成的又混進來，檢查會阻止發布。
 - **檔案資訊：** 每個 Windows .exe 現在都寫明發行者（Rheinwolf）、產品、版本與著作權（按右鍵 → *內容* → *詳細資料*）。
 - **常見問題：** Defender 或其他防毒軟體警告時該怎麼辦。
 - **Tests:** +11 (`tests/test_defender_build.py`)
 
-## [3.5.7] – 2026-12-20
+## [1.1.4] – 2026-12-20
 
 ### 新增 – 完整路線圖，每次發布都成為部署
-- **路線圖重新完整：** README 中的路線圖（英文和全部 16 種翻譯）重新列出從 0.1.0 到 3.5.7 的每個已發布版本。新的測試確保沒有對應列的版本無法發布。
+- **路線圖重新完整：** README 中的路線圖（英文和全部 16 種翻譯）重新列出從 0.0.2 到 1.1.4 的每個已發布版本。新的測試確保沒有對應列的版本無法發布。
 - **部署：** 每次完成的發布現在都會在所有檔案上傳後，作為附有發布頁面連結的 GitHub 部署（環境 *release*）記錄下來。舊版本可以用新的 *Record a deployment* 工作流程補記。
 - **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
 
-## [3.5.6] – 2026-12-20
+## [1.1.3] – 2026-12-20
 
 ### 新增 – Steam 個人檔案檢查：在設定中說明 + 重新開始
 - **設定中顯示檢查進度：** 在 *像 Steam 個人檔案一樣* 下方，一行即時文字顯示進度（例如 *已檢查 2,600 款遊戲中的 1,514 款 – 進行中，最多約剩 45 分鐘*；完成後：多少款計入、多少款被 Steam 排除、多少款沒有商店頁面），並簡單說明為什麼數字一開始是估計值、隨每款遊戲逐漸精確。
@@ -1154,7 +1160,7 @@
 - **修正 – Steam 個人檔案數字偏高：**「超過 100 個成就」與「Steam 交換卡片」這兩條捷徑曾被當作「計入個人檔案」，這對舊遊戲是錯的（「18+」：5,000 個成就，「Deuterium Wars」：有卡片，兩者皆被 Steam 排除）。現在會讀取每款遊戲的商店頁面；舊快取會一次性捨棄「計入」的結果並重新檢查。
 - **測試：** +8 (`tests/test_profile_features.py`)
 
-## [3.5.5] – 2026-12-20
+## [1.1.2] – 2026-12-20
 
 ### 新增 – 在時鐘旁繼續執行 + 記住視窗位置
 - **X 的作用：** *設定 → 附加 → 視窗 X 按鈕*：每次詢問、在時鐘旁繼續執行或結束。詢問對話框有 *記住我的選擇*。
@@ -1163,7 +1169,7 @@
 - **自動啟動 *最小化*** 在使用圖示時會進入時鐘旁。
 - **測試：** +19 (`tests/test_window_tray.py`)
 
-## [3.5.4] – 2026-12-20
+## [1.1.1] – 2026-12-20
 
 ### 修正 – 新版 Claude Desktop 下的 *連接 Claude Desktop*
 - **重新寫入正確的檔案：** 新版 Claude Desktop 把資料搬到了 `%LOCALAPPDATA%\Claude-Data\claude_<id>\`。按鈕仍寫入舊資料夾，那裡只剩一張「已搬走」的便條，所以 Claude 一直看不到本程式。現在它會（直接或透過便條）找到新資料夾並寫入那裡；搬家之後不再改動舊資料夾。
@@ -1171,7 +1177,7 @@
 - 🔒 仍然只處理名為 `claude_desktop_config.json` 的檔案，位於 `Claude` 資料夾或 `Claude-Data` 下的 `claude_<id>` 資料夾中。便條中只取資料夾名稱，絕不取路徑。
 - **測試：** +8（`tests/test_mcp.py`）。
 
-## [3.5.3] – 2026-12-20
+## [1.1.0] – 2026-12-20
 
 ### 新增 – AI 助理（MCP）
 - **AI 助理（MCP）:** 本程式使用 **MCP**（Model Context Protocol），這是 Claude、ChatGPT/Codex、Gemini CLI、Cursor、VS Code、Windsurf、LM Studio 等眾多應用程式都能理解的開放標準。一個介面適用所有 AI——沒有哪個需要專屬介面。
@@ -1181,14 +1187,14 @@
 - 🔒 **只監聽 127.0.0.1**——你的網路和網際網路上的任何東西都連不到它。 需要**專屬金鑰**（不是手機配對碼）。輸錯 10 次鎖定一分鐘。*新金鑰* 會中斷使用 URL 的應用程式；透過 `--mcp` 連接的應用程式會自動讀取金鑰。 絕不洩漏 Steam Web API 金鑰、登入 Cookie、手機配對碼或其密鑰。記錄行會被過濾。
 - **Tests:** +34 (`tests/test_mcp.py`).
 
-## [3.5.2] – 2026-12-20
+## [1.0.9] – 2026-12-20
 
 ### 新增 – 依 Steam 個人檔案的方式統計成就
 - **兩種統計，皆可單獨開關：** *整個收藏庫* 統計你擁有的每款遊戲的每個成就（與以前相同）。*與 Steam 個人檔案一致* 會排除商店頁面顯示「Steam is learning about this game」的遊戲——Steam 不會把它們計入個人檔案的成就數與已完成遊戲數，這就是個人檔案顯示較少的原因。兩個開關都在設定中 *自然解鎖* 旁邊；*為什麼有兩個數字？* 有詳細說明。
 - **應用程式如何判斷：** 成就超過 100 個或有 Steam 交換卡片的遊戲一律計入；否則讀取一次商店頁面（每 2 秒一頁，避免被 Steam 封鎖），結果記錄在 `profile_features_cache.json`（兩個程式共用）。
 - **測試：** 新增 9 個測試（`test_profile_features.py`），共 579 個。
 
-## [3.5.1] – 2026-12-20
+## [1.0.8] – 2026-12-20
 
 ### 新增 – 組合目標：付費遊戲依價格，其餘依遊戲時數
 - **新目標模式「組合」：** 有價格的遊戲執行到每小時價格目標（例如 0.00 €/小時），免費遊戲、免費授權、應用程式、工具和沒有價格的遊戲執行到固定目標時數——兩者在同一次執行中完成。
@@ -1196,21 +1202,21 @@
 - **執行中變更目標：** 在 Playtime 執行時切換固定時數、無限、每小時價格和組合（或修改時數或 €/小時 目標）現在會先詢問確認。確認後佇列會重建，剩餘時間有變化的執行中遊戲會立即以新的剩餘時間重新啟動——已執行的時間照樣計入。
 - **測試：** 新增 6 個測試（`test_price_target.py`, `test_live_retarget.py`），共 570 個。
 
-## [3.5.0] – 2026-12-20
+## [1.0.7] – 2026-12-20
 
 ### 新增 – 三種模式的總剩餘時間
 - **一切只看一個完成時間：**概覽頂部新增的「總剩餘時間（所有模式）」橫條會告訴你，要多久 Free Packages 才能領取完所有內容、所有成就解鎖完畢、每個遊戲達到目標時數。各模式同時執行，所以它不是三個 ETA 的總和，而是最慢的模式完成的時刻——也就是日期旁標出的*瓶頸*。
 - **刻意按並行計算：**領取到的遊戲依實測的 Free Packages 速度到達，有成就的遊戲先解鎖再掛機，成就和遊戲時數各自保留上限並共用 Steam 的 32 個位置。你的日常作息把執行時間換算成真實日期。沒有任何模式執行時，它會預覽已勾選的 Free Packages 步驟。滑鼠停留可查看逐步計算過程。
 - **測試：**新增 13 個測試（`test_total_eta.py`，與 Flutter 程式共用案例），共 564 個。
 
-## [3.4.9] – 2026-12-20
+## [1.0.6] – 2026-12-20
 
 ### 變更 – 設定頁面充分利用大螢幕的寬度
 - **最多三欄：** 在寬視窗中（約 2100 px 起，例如全螢幕的 32 吋顯示器），設定分頁會把各群組排成三欄，約 1300 px 起為兩欄，更窄時仍像以前一樣為一欄。每個群組所在的欄位是固定的，不會跳來跳去。
 - **列會換行而不是被截斷：** 在較窄的欄中放不下的按鈕和輸入框會接到下一行，較長的提示文字也會依欄寬換行。
 - **測試：** 新增 3 項測試（`test_settings_layout.py`），共 551 項。
 
-## [3.4.8] – 2026-12-19
+## [1.0.5] – 2026-12-19
 
 ### 修正 – 明明已登入卻顯示「工作階段已過期」
 - **不再誤報「工作階段已過期」:** 幾分鐘內領取約 30 個後,Steam 會把後續請求轉到登入頁,但登入本身沒有問題(每次檢查都顯示*已登入*)。程式誤以為工作階段過期,一再續期,最後要求新的 Cookie。現在它會先檢查登入:已登入卻被轉到登入頁 = Steam 的啟用上限,於是開始正常冷卻,工作階段保持不動。
@@ -1219,19 +1225,19 @@
 - **取消自動流程:** Free Packages 的*開始*現在只領取套件——保留冷卻,以及(若開啟)冷卻後自動領取下一批的連續循環。*重新載入收藏庫*、*解鎖成就*、*掛機時數*這幾個開關已移除:成就和遊戲時數在各自的分頁裡單獨啟動,Free Packages 不再接手。舊設定會自動關閉。
 - **測試:** 新增 7 個測試（`test_login_redirect_limit.py`, `test_claim_only.py`），共 548 個。
 
-## [3.4.7] – 2026-12-19
+## [1.0.4] – 2026-12-19
 
 ### 修正 – 每個發行版本只包含它自己的版本
-- **發行建置正確的提交：** 發行的每個建置步驟現在都會準確取得觸發它的那個提交。以前它會使用開始時 `main` 所指向的內容，因此建置期間合併的拉取請求可能以上一個版本號發行，或者某個版本被跳過（v3.4.3 因此沒有下載檔案）。
+- **發行建置正確的提交：** 發行的每個建置步驟現在都會準確取得觸發它的那個提交。以前它會使用開始時 `main` 所指向的內容，因此建置期間合併的拉取請求可能以上一個版本號發行，或者某個版本被跳過（v1.0.0 因此沒有下載檔案）。
 - **測試：** 新增 3 個測試（`test_release_workflow.py`），共 541 個。
 
-## [3.4.6] – 2026-12-19
+## [1.0.3] – 2026-12-19
 
 ### 修正 – 依清單顯示的順序加入套件
 - **先領可見的最上面:** 在「商店搜尋:最新」且清單依成就數排序時,程式領取的是最新的遊戲(往往成就數未知,因此在清單很下面),而清單頂端一動也不動。現在嚴格依清單顯示的順序領取:最上面的遊戲會被檢查、加入並離開「待處理」,下一個隨即往上補。
 - **測試:** 新增 3 個測試（`test_claim_follows_view.py`），共 538 個。
 
-## [3.4.5] – 2026-12-19
+## [1.0.2] – 2026-12-19
 
 ### 修正 – 防當機儲存，兩個程式可同時使用
 - **不再遺失或寫壞檔案：** 每個資料檔（設定、已完成遊戲、免費套件紀錄、快取、手機遙控憑證……）都會先寫入名稱唯一的暫存檔，檢查後才取代。當機、停電或磁碟已滿都會保留之前的版本。
@@ -1243,21 +1249,21 @@
 - **文件：** 已在全部 17 種語言中修正 README 的簡介、橫幅與標題；wiki 頁面「資料與隱私」說明了安全儲存。
 - **測試：** 新增 35 個測試（安全儲存、透過共用測試資料與 Flutter 程式的設定相容性、介面文字、安裝程式 AppId），共 535 個。
 
-## [3.4.4] – 2026-12-19
+## [1.0.1] – 2026-12-19
 
 ### 變更 – Design Alpha：以已複製檔案清單取代旋轉動畫
 - **Design Alpha 安裝程式 – 即時檔案清單：** 在安裝頁面上，Design Alpha 安裝程式現在會在自動捲動的清單中顯示剛剛複製的每個檔案，並附上計數（*已複製 123 個檔案*）。旋轉的彗星已移除。一般安裝程式不變。
 - **測試：** 已更新安裝程式測試，共 500 個。
 
-## [3.4.3] – 2026-12-19
+## [1.0.0] – 2026-12-19
 
 ### 修正 – 搶先體驗沒被辨識,錯誤的冷卻
-- **現在能辨識搶先體驗:** 3.4.1 對 Idle Medieval Tavern 仍顯示「沒有免費 SubID」。原因:每個 Steam 商店頁面都帶有一條提到購買框的樣式規則,即使頁面根本沒有購買框,檢查也把它當成了購買框。現在只認真正的購買框,所以清單顯示 *沒有購買選項的搶先體驗 – 不再賣給新玩家*。當 `/api/appdetails` 對某個應用程式一無所知(已下架的遊戲)時,也會讀取商店頁面本身,而不是顯示「你的帳號沒有商店頁面」。
+- **現在能辨識搶先體驗:** 0.9.8 對 Idle Medieval Tavern 仍顯示「沒有免費 SubID」。原因:每個 Steam 商店頁面都帶有一條提到購買框的樣式規則,即使頁面根本沒有購買框,檢查也把它當成了購買框。現在只認真正的購買框,所以清單顯示 *沒有購買選項的搶先體驗 – 不再賣給新玩家*。當 `/api/appdetails` 對某個應用程式一無所知(已下架的遊戲)時,也會讀取商店頁面本身,而不是顯示「你的帳號沒有商店頁面」。
 - **封閉測試:** Gridiron、NightSpawn 等頁面只提供 *申請存取* – 清單現在顯示 *封閉測試 – 只能透過商店頁面上的「申請存取」*。
 - **上限由 Steam 決定,而不是我們的計數器:** 內建計數器(約每 90 分鐘 30 個)只是估算 Steam 的上限;手動新增和另一個應用程式會讓它跑在前面(它顯示 32/30,而手動新增仍然可以)。當它顯示「已滿」時,仍會嘗試下一個套件:如果 Steam 接受,此後由 Steam 決定,直到它自己回報達到上限——那時才開始冷卻。
 - **測試:** 新增 8 個測試（`test_store_page_reason_real.py`），共 500 個。
 
-## [3.4.2] – 2026-12-19
+## [0.9.9] – 2026-12-19
 
 ### 變更 – 更聰明的安裝程式，可選新外觀
 - **先關閉正在執行的程式：** 安裝前，Windows 安裝程式會檢查程式是否正從其安裝資料夾執行，並詢問是否關閉。它先溫和地關閉（就像點選 X，讓掛機乾淨地停止），6 秒後仍在執行則強制關閉。其他位置的可攜版會繼續執行。
@@ -1265,32 +1271,32 @@
 - **Design Alpha：** 額外的安裝程式 `…-Setup-Design-Alpha.exe`，採用全新深色外觀（背景圖、歡迎頁、淡入效果、安裝時的動畫）。安裝的程式完全相同。
 - **測試：** 新增 5 個安裝程式測試（`test_combo_installer.py`），共 492 個；Windows 演練現在也會檢查關閉和捷徑。
 
-## [3.4.1] – 2026-12-19
+## [0.9.8] – 2026-12-19
 
 ### 變更 – 每個沒有免費授權的遊戲都有明確原因
 - **用明確原因取代「沒有免費 SubID」:** 商店頁面上沒有可新增的內容時,清單現在會說明原因:只是特價或有免費週末的遊戲顯示 *需付費 (17,49€, -75%)*,還有 *沒有購買選項的搶先體驗 – 不再賣給新玩家*、*已下架*、*尚未發售 (即將推出)*、*只能透過 Steam 用戶端免費遊玩* 或 *商店頁面沒有購買選項 – 已移除或在你的地區不販售*。付費遊戲歸入 *需付費* 組,一週後重新檢查。 先前已略過的項目保留舊文字,直到你使用 *重試已略過*。
 - **測試:** 新增 10 個測試（`test_no_free_sub_reason.py`），共 487 個。
 
-## [3.4.0] – 2026-12-19
+## [0.9.7] – 2026-12-19
 
 ### 修正 – 搜尋時的計數,視窗在正確的螢幕上開啟
 - **搜尋時的計數:** 在所有頁面載入完之前,*已載入 / 總數* 用 *~* 標出 Steam 的總數(Steam 只是估算),*未完成* 只計算已經載入的遊戲——和 *未完成* 分頁的數字一樣,例如 *10,530 未完成 · ~13,104 尚未載入*。以前尚未載入的遊戲也算作未完成(23,634 而不是 10,530)。進度列顯示 *已載入: 11,600 / ~24,704*。
 - **視窗在正確的螢幕上開啟:** 額外視窗(重新載入對話框、歷史、授權清理 …)和訊息框會在程式視窗中央、同一個螢幕上開啟。以前 Windows 把它們放在主螢幕左上角——程式在第二個螢幕上全螢幕時,看起來就像當機了。
 - **測試:** 新增 8 個測試（`test_dialog_place_and_counts.py`），共 477 個。
 
-## [3.3.9] – 2026-12-19
+## [0.9.6] – 2026-12-19
 
 ### 變更 – 重試受保護的成就
 - **按鈕換了位置:** *重試受保護的* 不再夾在成就分頁中間,看起來像多了一個分頁。它現在只在 *已檢查 – 受保護* 分頁中出現,隔開一點且不帶數字:*🔁 重試 ▾* 會開啟一個選單,其中有 *所有受保護的遊戲 (n)*。單一遊戲可以按右鍵 › *🔁 重試這個受保護的遊戲* 送回 *未完成*。
 - **測試:** 新增 4 個測試（`test_retry_protected_menu.py`），共 469 個。
 
-## [3.3.8] – 2026-12-19
+## [0.9.5] – 2026-12-19
 
 ### 變更 – Free Packages 快取變得易讀
 - **易讀的快取檔案:** `free_cache.json`(Free Packages 搜尋)和 `appdetails_cache.json`(價格、本體遊戲)現在儲存為整齊的清單:有縮排,每行一筆,而不是一整行沒完沒了。可以用任何文字編輯器開啟並向下捲動。現有檔案會在下次儲存時(任何搜尋或 *🔄 重新載入*)變得易讀。程式兩種格式都能讀取。
 - **測試:** 新增 3 個測試（`test_readable_json.py`），共 465 個。
 
-## [3.3.7] – 2026-12-19
+## [0.9.4] – 2026-12-19
 
 ### 新增 – 重試受保護成就、真正重新載入 Free Packages、列醒目提示
 - **重試受保護:** 成就分頁新增按鈕 *🔁 重試受保護 (n)*，與 Free Packages 中的 *重試已略過* 相同。它把 *已檢查 – 受保護* 中的每個遊戲送回 *未完成*，下一次成就執行會依照 Steam 目前的清單重新檢查。Steam 標為受保護（僅伺服器）的成就仍然沒有任何工具能解鎖——重試只在遊戲更新過或之前出錯時有用。
@@ -1299,7 +1305,7 @@
 - **更新錯誤重新顯示:** 下載更新失敗時，視窗會顯示錯誤訊息，而不是悄悄當掉。
 - **測試:** 新增 12 個測試（`test_retry_protected_reload.py`），共 462 個。
 
-## [3.3.6] – 2026-12-19
+## [0.9.3] – 2026-12-19
 
 ### 修正 – Free Packages：免費本體、付費遊戲、重試按鈕
 - **先領取免費本體：** 當 DLC 需要的本體遊戲本身免費（免費遊玩或 -100 % 限時贈送）時，程式會先加入本體，再加入 DLC，而不是永久略過該 DLC。部分免費遊戲（如 *Simutrans*）只能在 Steam 用戶端中加入——此時 DLC 會註明，按右鍵 › *在 Steam 中加入本體（用戶端）* 會開啟 Steam 的安裝視窗（直接關閉即可，遊戲會留在收藏庫中）。
@@ -1308,7 +1314,7 @@
 - **修正重試按鈕：** *重試已略過 ▾* 會開啟選單：全部已略過的套件（已擁有與手動略過的除外）或某一類略過原因，皆顯示數量。以前它只恢復「被拒絕」的套件，看起來像沒反應。「需付費」的項目一週後重新檢查。
 - **測試：** 新增 13 個測試（`test_free_base_and_paid.py`）。
 
-## [3.3.5] – 2026-12-19
+## [0.9.2] – 2026-12-19
 
 ### 修正 – 缺少本體遊戲的 DLC 與模組
 - **正確辨識本體遊戲：** 現在也會檢查社群模組（例如 *Turok 2: Rok Match*）——Steam 商店資料沒有為它們列出本體遊戲，因此程式從商店頁面讀取。當 Steam 的 app-details 服務忙碌時（每 5 分鐘約 200 次請求），改為查詢商店頁面，DLC 不會再漏網。
@@ -1316,20 +1322,20 @@
 - **已略過的保持略過：** 點選 *重試所有被拒絕的* 後，已儲存為略過的套件不會再帶著舊的 *錯誤* 標籤出現在 *待處理* 分頁頂端。手動領取單一套件也使用相同的檢查。
 - **測試：** 新增 13 個測試（`test_dlc_base_game.py`），共 437 個。
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### 新增 – 隨電腦啟動並在重新開機後繼續
 - **開機自動啟動：** *設定 › 隨電腦啟動* 會為此版本新增登入項目（Windows 登錄 *Run*、Linux 自動啟動資料夾、macOS LaunchAgent；不需系統管理員權限）。選項：*然後繼續掛機*（開）會等待 Steam 執行再加一段緩衝時間（60 秒，可調），並在重新開機前正在執行時重新啟動遊戲時數和/或成就；*最小化*（開）。停止按鈕會清除記錄（`resume.json`，兩個版本共用）；關閉視窗不會，因此停電或 Windows Update 重新開機不再中斷長時間掛機。
 - **測試：** 新增 13 個測試（`test_autostart.py`），共 424 個。
 
-## [3.3.3] – 2026-12-19
+## [0.9.0] – 2026-12-19
 
 ### 文件 – 完整 Wiki
 - **17 種語言的 12 個 Wiki 頁面：** 安裝、入門、遊戲時間、成就、Free Packages、附加工具、手機遙控、設定參考（每個設定及其預設值）、資料與隱私、常見問題與疑難排解、開發者指南。
 - **隨時更新：** 每次修改功能或設定都會在同一個 pull request 中更新 Wiki；新測試（`tests/test_wiki.py`）檢查每個頁面都存在於所有語言中，且 Wiki 連結有效。
 - **程式本身沒有任何變化。**
 
-## [3.3.1] – 2026-12-19
+## [0.8.9] – 2026-12-19
 
 ### 修正 – 斷網後 Free Packages 會繼續執行
 - **不再誤報錯誤:** 斷網時，套件不再被標記為失敗（「store page network error」）。程式發現完全連不上 Steam，會顯示「📡 無網路 0:12:34」並等待。
@@ -1337,7 +1343,20 @@
 - **商店掃描:** 斷網不再耗盡掃描的重試次數——掃描會暫停，並從中斷處繼續。
 - **測試:** 新增 10 個測試（`test_offline_resume.py`），共 406 個。
 
-## [3.3.0] – 2026-12-19
+## [0.8.8] – 2026-12-19
+
+### 文件 – Wiki 暫時撤回
+- **發布得太早：** 為了讓 v0.8.9 先發布，v0.8.7 的 Wiki 暫時撤回。它會在 v0.9.0 中完整回歸。
+- **程式本身沒有任何變化。**
+
+## [0.8.7] – 2026-12-19
+
+### 文件 – 完整 Wiki
+- **17 種語言的 12 個 Wiki 頁面：** 安裝、入門、遊戲時間、成就、Free Packages、附加工具、手機遙控、設定參考（每個設定及其預設值）、資料與隱私、常見問題與疑難排解、開發者指南。
+- **隨時更新：** 每次修改功能或設定都會在同一個 pull request 中更新 Wiki；新測試（`tests/test_wiki.py`）檢查每個頁面都存在於所有語言中，且 Wiki 連結有效。
+- **程式本身沒有任何變化。**
+
+## [0.8.6] – 2026-12-19
 
 ### 文件 – 社群標準和 Wiki
 - **社群檔案：** 新的行為準則、貢獻指南、安全政策（如何私下回報漏洞）、無障礙聲明和支援頁面 – 全部提供 17 種語言。
@@ -1345,14 +1364,14 @@
 - **Wiki：** 首頁、安裝和常見問題，共 17 種語言；頁面位於 `docs/wiki/`，每次推送都會自動複製到 GitHub Wiki。
 - **程式本身沒有任何變化。**
 
-## [3.2.9] – 2026-12-19
+## [0.8.5] – 2026-12-19
 
 ### 新增 – 統計儀表板
 - **新的「統計」頁面：** 遊戲數量、已玩與從未啟動、總遊戲時數、每款已玩遊戲的平均值與中位數、遊戲時數分佈圖以及你玩最多的遊戲。成就：已解鎖/總數、完美遊戲、已開始的遊戲與平均完成度。
 - **像 SteamDB 一樣的帳號價值：** 以原價、現價與史低價（IsThereAnyDeal 金鑰）計算的收藏庫價值、從未玩過的遊戲價值、整體每小時價格、已四捨五入到 0.00 €/小時的遊戲數量，以及兩個清單：最貴的小時與接近 0.00 €/小時的遊戲。「載入價格」無需 API 金鑰即可取得商店價格；自訂價格永遠優先。
 - **測試：** 新增 6 個測試（`test_stats_dashboard.py`），共 396 個。
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### 安全 – 更安全的更新與手機遙控
 - **經過驗證的更新：** 內建更新程式只透過 HTTPS 從 GitHub 下載，核對 GitHub 為每個發佈檔案公布的 SHA-256 校驗碼，不相符的檔案會被拒絕——這一切都在安裝程式以系統管理員權限啟動之前完成。下載內容現在放進全新的專用暫存資料夾，檔名也無法再指向資料夾之外。
@@ -1360,7 +1379,7 @@
 - **已核查程式碼掃描：** GitHub 程式碼掃描（CodeQL）的全部 118 筆結果都已逐一檢視，皆為誤報：所謂「不受控」的路徑來自你自己的設定、環境變數、測試與建置腳本，而且程式一律不經 shell 啟動。唯一值得強化的一處已修正：Linux AppImage 的位置只有在確實指向 `.AppImage` 檔案時才會採用。
 - **測試：** 新增 6 個更新下載測試（校驗碼錯誤、外部主機、重新導向、不安全的檔名）。
 
-## [3.2.7] – 2026-12-19
+## [0.8.3] – 2026-12-19
 
 ### 新增 – 掛機目標「每小時價格」
 - **每款遊戲的新目標：**不再只用一個固定目標時數，每款遊戲可以持續執行，直到每小時價格達到目標（設定 › 目標）。預設 0.00 €：遊戲執行到 價格 ÷ 時數 四捨五入為 0.00 €（低於 0.005 €），例如 0.49 € → 98 小時，1.79 € → 358 小時。可選的上限可避免昂貴遊戲需要數千小時。免費遊戲與沒有價格的遊戲不參與。
@@ -1368,7 +1387,7 @@
 - **自訂價格：**右鍵點遊戲 › 「填寫我的價格」或匯入 CSV（`AppID;價格` 或 `名稱;價格`）。自訂價格永遠優先，儲存在兩個應用程式共用的 `own_prices.json`。總覽會顯示每款遊戲自己的目標（例如 12.3 / 98）。
 - **測試：** 新增 8 個測試（`test_price_target.py`），共 384 個。
 
-## [3.2.6] – 2026-12-19
+## [0.8.2] – 2026-12-19
 
 ### 安全 – 憑證改由成熟的函式庫產生
 - **不再使用自製密碼學：** 手機遙控的金鑰和憑證現在由 `cryptography` 套件（OpenSSL）產生，不再使用我們自己的橢圓曲線計算。
@@ -1376,7 +1395,7 @@
 - **從原始碼執行：** `start.bat` / `start.sh` 缺少 `cryptography` 時會自動安裝；沒有它時遙控以不加密方式執行，並在記錄中說明。
 - **測試：** 重寫了憑證測試（以 OpenSSL 檢查），共 376 個。
 
-## [3.2.5] – 2026-12-19
+## [0.8.1] – 2026-12-19
 
 ### 變更 – 更聰明的剩餘時間估算（ETA）
 - **分階段計算 Free Packages：** 估算會把待處理清單分成預計領取和快速略過（從你的執行中學習），起點不再是應用程式自己的計數器設定，而是 Steam 的真實上限：約每 90 分鐘 30 個授權（≈ 每小時 20 個）。之後改用你實測的速度；最近幾天的權重更高。
@@ -1386,7 +1405,7 @@
 - **共用學習檔案：** 兩個程式讀寫同一個 `eta_stats.json`（版本 2），並保留彼此的資料。
 - **測試：** 新增 5 個，共 376 個。
 
-## [3.2.4] – 2026-12-19
+## [0.8.0] – 2026-12-19
 
 ### 新增 – 可選的收藏庫整理、更聰明的免費授權清理
 - **整理收藏（可選）：**設定中的新按鈕會依你勾選的規則額外建立 Steam 收藏：商店主類型、遊戲時數（從未 / 不到 1 小時 / 1–10 小時 / 超過 10 小時）、已安裝在本機、免費授權 / 應用程式、成就 100 %。預設不做任何事。你自己的收藏和排序絕不會被更動：應用程式只寫入和刪除它自己建立的收藏（以名稱前綴標示）。Steam 必須關閉，每次寫入前都會先備份，「還原備份」可復原。
@@ -1394,21 +1413,21 @@
 - **有成就的遊戲受保護：**「保護有成就的遊戲」預設開啟。這類授權會變灰、無法勾選，刪除時會被略過：有成就的免費遊戲保留，試玩版可以刪掉。
 - **測試：** 新增 12 個測試（`test_collections_tidy.py, test_license_cleanup.py`），共 371 個。
 
-## [3.2.3] – 2026-12-19
+## [0.7.9] – 2026-12-19
 
 ### 修正 – 執行中遊戲的時數顯示過高
 - **執行中遊戲的時數:** 遊戲掛機時,總覽會把整段執行時間加到 Steam 的數字上。但收藏庫每隔幾分鐘就會重新載入,而 Steam 的數字已經包含部分執行時間——於是被重複計算。例如某個遊戲顯示 30.8 / 26 小時,實際只有 25.9 小時,看起來像是目標停止沒有生效。停止本身一直是正確的(每個遊戲只執行到目標 + 6 分鐘)。現在清單顯示 *開始時的時數 + 已執行時間*(只有 Steam 的數字較高時才採用)。
 - **測試:** 新增 3 個測試(`test_live_hours.py`),共 348 個。
 
-## [3.2.2] – 2026-12-19
+## [0.7.8] – 2026-12-19
 
 ### 新增 – 存檔管理
 - **存檔：**設定中的新按鈕會列出本機上有 Steam 雲端存檔的每個遊戲（檔案數、大小、最後修改）。可將所選或全部遊戲以 ZIP 檔備份到你選擇的資料夾，每個遊戲保留最新 N 份，並可還原任何備份。要搬到另一台電腦，複製該資料夾，在那邊選取後還原。兩個應用程式使用相同的 ZIP 格式。
 - **安全還原：**每次還原前都會先備份目前的檔案（這些安全副本永不清理），不在備份中的檔案保持不動，ZIP 中的不安全路徑會被拒絕，Steam 仍在執行時應用程式會提醒。
-- **修正：**自 v3.2.0 起，資料資料夾旁的「開啟」按鈕顯示的是磁碟空間按鈕的文字。
+- **修正：**自 v0.7.6 起，資料資料夾旁的「開啟」按鈕顯示的是磁碟空間按鈕的文字。
 - **測試：** 新增 12 個測試（`test_savegames.py`），共 345 個。
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### 安全 – 加密的手機遙控
 - **使用 PC 自有憑證的 HTTPS：** 手機遙控現已加密（TLS）。程式首次啟動時建立自己的憑證，兩個程式共用（`config.json` 旁的 `remote_tls_cert.pem`）。
@@ -1417,70 +1436,70 @@
 - **瀏覽器：** 網頁遙控對每個憑證提醒一次（自簽），這是正常的。加密可以關閉。
 - **測試：** 新增 11 個，共 344 個。
 
-## [3.2.0] – 2026-12-19
+## [0.7.6] – 2026-12-19
 
 ### 新增 – 磁碟空間與安裝
 - **磁碟空間與安裝：**設定中的新按鈕會開啟一個視窗，顯示每個 Steam 收藏庫資料夾（剩餘空間和占用條）、依大小排列的已安裝遊戲及最後遊玩日期，以及「開啟資料夾」和「在 Steam 中解除安裝」按鈕（解除安裝由 Steam 完成）。
 - **殘留：**已不再安裝的遊戲的著色器快取和工作坊檔案，以及中斷的下載和暫存資料夾，並顯示大小。選取的殘留只會移到資源回收筒（Windows、macOS、Linux），絕不會永久刪除，也絕不會是遊戲資料夾。
 - **測試：** 新增 7 個測試（`test_storage.py`），共 333 個。
 
-## [3.1.9] – 2026-12-19
+## [0.7.5] – 2026-12-19
 
 ### 新增 – 願望清單與特價提醒
 - **願望清單：**Free Packages 分頁中新的「願望清單 …」按鈕會顯示你的 Steam 願望清單，包括今日價格、折扣和每個特價的結束時間，折扣最大的排在最前。按兩下開啟商店頁面。
 - **特價提醒：**可設定最低折扣（預設 50 %）和/或價格上限，以及檢查間隔（小時，0 = 關閉）。新的特價在每個價格下只寫入記錄一次；特價結束後該遊戲會被遺忘，下次特價會再次提醒（`wishlist_alerts.json`）。不需要 Free Packages 登入，但願望清單必須公開或填寫 Web API 金鑰。
 - **測試：** 新增 8 個測試（`test_wishlist.py`），共 326 個。
 
-## [3.1.8] – 2026-12-19
+## [0.7.4] – 2026-12-19
 
 ### 新增 – 一次啟用多個 Steam 序號
 - **啟用序號：**Free Packages 分頁中新的「啟用序號 …」按鈕會開啟一個視窗。貼上任意文字（郵件、組合包頁面、清單），應用程式會找出其中所有 Steam 序號，並使用 Free Packages 登入，每隔幾秒依序在你的帳號中啟用。
 - 每個序號都會顯示結果（已啟用、已擁有、無效、已被使用、缺少主程式、鎖區 …）。達到 Steam 每小時上限時應用程式會停止，其餘保持「等待中」。歷史檔案 `keys_redeemed.json` 只儲存縮短後的序號（`ABCDE-*****-*****`）。
 - **測試：** 新增 8 個測試（`test_key_redeem.py`），共 318 個。
 
-## [3.1.7] – 2026-12-19
+## [0.7.3] – 2026-12-19
 
 ### 新增 – Steam 內建的 steamclient64.dll
 - **Steam 內建的函式庫：** 除了遊戲附帶的 `steam_api64.dll`，應用程式現在也能透過 Steam 用戶端本身的 `steamclient64.dll` 與 Steam 溝通（與 Steam Achievement Manager 相同）。它永遠與你的 Steam 版本相符，完全不需要安裝任何遊戲。
 - *自動*（預設）繼續使用遊戲的 `steam_api64.dll`，只有找不到時才改用 Steam 內建的函式庫。*一律使用 Steam 內建*（設定）每次都使用它。
 - **測試：** 新增 8 個測試（`test_steamclient.py`），共 310 個。
 
-## [3.1.6] – 2026-12-19
+## [0.7.2] – 2026-12-19
 
 ### 新增 – 你自己玩時暫停
 - **你自己玩時暫停：** 應用程式每 10 秒檢查哪些 Steam 應用程式正在執行（Windows 登錄檔，Linux 上為 registry.vdf）。若有一個不是本程式啟動的遊戲在執行，遊戲時數、成就與掛卡都會暫停——它們的遊戲停止，被中斷的遊戲帶著已執行的時間回到佇列最前面。
 - 你的遊戲關閉約 20 秒後，一切自動繼續。一直在執行的工具（Wallpaper Engine、SteamVR、可轉散發套件、Linux 執行環境）不算在內；可在 *不算作在玩* 中加入更多 AppID。預設開啟，可在設定中關閉。
 - **測試：** 新增 8 個測試（`test_play_detect.py`），共 302 個。
 
-## [3.1.5] – 2026-12-19
+## [0.7.1] – 2026-12-19
 
 ### 新增 – 掛卡（交換卡片）
 - **掛卡：** 遊戲時數檢視中的新按鈕 *交換卡片* 會（以 Free Packages 分頁的登入）讀取你在 steamcommunity.com 上的徽章頁面，列出所有仍有卡片掉落的遊戲，剩餘最少的排在前面。
 - *開始掛卡* 會同時執行最多 N 個這些遊戲（預設 4 個），每隔幾分鐘（預設 20 分鐘）重新讀取徽章頁面，停止已無掉落的遊戲並啟動下一個，直到沒有剩餘掉落。已排除的遊戲會被略過；掛卡與其他模式共用 Steam 的 32 個遊戲上限。
 - **測試：** 新增 10 個測試（`test_card_farming.py`），共 294 個。
 
-## [3.1.3] – 2026-12-19
+## [0.7.0] – 2026-12-19
 
 ### 新增 – 清理免費授權
 - **清理免費授權：** Free Packages 分頁中的新按鈕 *清理免費授權 …* 會列出 Steam 允許你移除的免費授權（與 Steam › 帳戶 › 授權 中的清單相同），並提供搜尋與 *僅限本應用程式領取的* 篩選。
 - 勾選若干列並確認後，它們會逐一移除，中間稍作停頓。不會自動移除任何內容。已移除的套件不會再被 Free Packages 或守望模式領取；只有在仍免費時才能重新領取。
 - **測試：** 新增 6 個測試（`test_license_cleanup.py`），共 289 個。
 
-## [3.1.2] – 2026-12-19
+## [0.6.9] – 2026-12-19
 
 ### 新增 – 限時免費領取的守望模式
 - **守望模式：** Free Packages 分頁中新增的一列會每隔幾小時（間隔由你設定，0 = 關閉）詢問 Steam 商店目前哪些付費遊戲正以 100 % 折扣贈送（領取後永久保留），並在應用程式開啟期間自動領取新的。免費遊玩（F2P）遊戲不在其列。
 - 它遵守你的啟用上限，略過你已擁有、已領取或已略過的遊戲；如果自動領取已關閉或你尚未登入，則只回報找到的內容。*立即檢查* 可馬上執行；這一列會顯示下次與上次檢查時間。預設關閉；兩個應用程式共用 free_watch.json 檔案。
 - **測試：** 新增 7 個測試（`test_free_watch.py`），共 283 個。
 
-## [3.1.1] – 2026-12-19
+## [0.6.8] – 2026-12-19
 
 ### 新增 – 自然地解鎖成就
 - **自然解鎖:** 設定中的新開關會先解鎖最常見的成就——依全球擁有該成就的玩家比例排序——讓你的個人檔案像真實玩家一樣逐步填滿,而不是照遊戲內部順序。
 - **隨機間隔:** 「間隔」旁新增「至」欄位。若它大於間隔,兩次解鎖之間的每次停頓都會在兩者之間隨機(例如 5–30 分鐘)。預覽與確認提示都會說明。兩項預設關閉,原本的行為不變。
 - **測試：** 新增 4 個測試（`test_natural_unlock.py`），共 276 個。
 
-## [3.1.0] – 2026-12-19
+## [0.6.7] – 2026-12-19
 
 ### 新增 – 每個遊戲的成就檢視(單獨解鎖或重新鎖定成就)
 - **在遊戲上按右鍵 → 顯示成就:** 視窗列出該遊戲的所有成就,包含狀態、說明、你的解鎖時間,以及全球擁有該成就的玩家比例。附搜尋與「全部 / 已解鎖 / 未解鎖」篩選。文字使用你的 Steam 用戶端語言。
@@ -1488,28 +1507,28 @@
 - **運作方式:** worker 新增兩種模式:`--list-achievements` 以及帶成就名稱的 `--unlock` / `--lock`;讀取或儲存時,Steam 會顯示遊戲執行幾秒鐘。
 - **測試：** 新增 8 個測試（`test_achievement_view.py`），共 272 個。
 
-## [3.0.9] – 2026-12-19
+## [0.6.6] – 2026-12-19
 
 ### 新增 – Free Packages：僅限免費贈送，真正排除試玩版
 - **僅限免費贈送（−100 %）：** 新篩選器會排除本來就永久免費的遊戲（Free to Play），只保留限時免費贈送——領取後永久歸你。程式在領取前會先詢問 Steam 商店（回覆在 `appdetails_cache.json` 中保存一週）。
 - **真正排除試玩版：** 關閉*試玩版*後，從 Steam 搜尋中漏網的試玩版現在也會依商店資訊辨識並排除。兩個篩選器都只是隱藏套件，不會儲存為已略過；關閉即可全部恢復。
 - **測試：** 新增 5 個測試（`test_cost_filter.py`），共 264 個。
 
-## [3.0.7] – 2026-12-19
+## [0.6.4] – 2026-12-19
 
 ### 安全 – Steam 登入 Cookie 存入 Windows 認證管理員
 - **不再以明文保存 Cookie：** 在 Windows 上，Free Packages 所需的兩個 Steam Cookie（`sessionid`、`steamLoginSecure`）現在保存在 Windows 認證管理員中（*控制台 › 認證管理員 › Windows 認證*，項目 `SteamIdleAutomation/FreePackagesCookies`），並以你的 Windows 登入加密。`config.json` 只剩空欄位，因此複製或同步的資料夾不再帶著你的 Steam 登入。
 - **自動搬移：** 舊版本留在 `config.json` 的 Cookie 會在下次啟動時搬過去並從檔案刪除。兩個程式共用這個項目，登入一次就夠。關閉*儲存 Cookie* 會刪除該項目。macOS 與 Linux 暫時維持原本行為。
 - **測試：** 新增 7 個測試（`test_credstore.py`），共 259 個。
 
-## [3.0.6] – 2026-12-19
+## [0.6.3] – 2026-12-19
 
 ### 新增 – 受保護成就與退款保護
 - **略過受保護成就：** 有些成就只能由遊戲本身的伺服器授予（Steam Achievement Manager 稱之為*受保護*）。程式從 Steam 的本機快取（`appcache/stats/UserGameStatsSchema_<AppID>.bin`）讀取它們，不再嘗試解鎖，並在只剩受保護成就時把遊戲算作完成。清單中顯示為 `🔒 n`。
 - **退款保護：** Steam 會為購買後 14 天內且遊玩不足 2 小時的遊戲退款。程式首次看到的遊戲現在會保持不動，直到過了 14 天或達到 2 小時，因此掛機永遠不會吃掉你的退款機會。程式會記住首次看到每款遊戲的時間（`first_seen.json`，兩個程式共用）；第一次啟動時所有遊戲都算舊遊戲，所以不會扣留任何遊戲。免費授權不計入，手動啟動遊戲仍然可行。設定：*退款保護*（開），天數和小時可調。
 - **測試：** 新增 8 個測試（`test_refund_protected.py`），共 252 個。
 
-## [3.0.5] – 2026-12-19
+## [0.6.2] – 2026-12-19
 
 ### 新增 – Free Packages：領取前檢查
 - **直接從 Steam 帳戶取得已擁有內容：** 向 Steam 發送一次請求（`/dynamicstore/userdata`）即可取得你擁有的所有應用程式與組合包，以及願望清單和忽略清單。已擁有的內容不再嘗試領取。設定：*從 Steam 帳戶取得擁有情況*（開）。
@@ -1517,7 +1536,7 @@
 - **新篩選：** *排除已忽略的遊戲*（開）和 *僅願望清單*（關）。它們只會隱藏組合包，不會儲存為已略過；關閉後全部恢復。
 - **測試：** 新增 9 個測試（`test_store_userdata.py`），共 244 個。
 
-## [3.0.4] – 2026-12-19
+## [0.6.1] – 2026-12-19
 
 ### 新增 – Linux 與 macOS 可攜版
 - **Linux AppImage:** 每個版本現在都附有 `SteamIdleAutomation-v…-Python-Tkinter-linux-x86_64-Portable.AppImage` 與 `…-linux-arm64-Portable.AppImage`——一個檔案,`chmod +x`,按兩下。不會安裝任何東西;`.tar.gz` 與 `.deb` 維持不變。
@@ -1525,7 +1544,7 @@
 - **資料夾位於 AppImage 旁邊:** AppImage 從每次啟動都會改變的暫存資料夾執行。程式現在把 `.AppImage` 檔案所在的資料夾當作自己的資料夾,因此 *資料夾 → 程式旁邊* 以及放在旁邊的 `libsteam_api.so` 都能正常運作。
 - **每個提取要求都會檢查:** 新的檢查會建置並測試 AppImage(x86_64 + ARM64)與 macOS ZIP。新增 4 個測試(`test_portable_builds.py`)。
 
-## [3.0.3] – 2026-12-19
+## [0.6.0] – 2026-12-19
 
 ### 修正 – Free Packages：Steam 的真實上限與清楚的錯誤訊息
 - **不再循環重新登入：** Steam 回傳的 HTTP 403 現在代表*此套件對你的帳號不可用*（區域鎖定或已下架），而不是*已登出*。以前只要有一個這樣的套件（例如 SubID 105502），應用程式就會重新登入成千上萬次。此外，若 10 分鐘內工作階段更新 3 次，緊急煞車會停止流程。
@@ -1535,7 +1554,7 @@
 - **記錄檔上限可自選（記錄分頁）：** 可依任意大小分割記錄檔或永不分割，保留任意數量的舊分段（0 = 全部保留，最舊的先刪除）。提示說明：不分割就不會自動刪除任何內容，只有「清空檔案」才能騰出空間。「清空檔案」現在也會刪除舊分段；記錄等級已從設定移到記錄分頁。
 - **測試：** 新增 21 個測試（`test_claim_limits.py`），共 231 個。
 
-## [3.0.2] – 2026-12-18
+## [0.5.9] – 2026-12-18
 
 ### 新增 – 每一欄都有搜尋框
 - **依欄搜尋：** 每個表格現在在欄標題旁都有一排搜尋框——在 *名稱*、*AppID*、*遊戲時間*、*狀態* … 中輸入，只保留符合的列。多個框可同時使用。
@@ -1543,16 +1562,16 @@
 - **位置：** 收藏庫表格（⏱ 遊戲時間 / 🏆 成就）和 🎁 Free Packages 表格。設定篩選時執行中的遊戲仍會即時更新；*#* 欄保留在完整清單中的位置。
 - **測試：** 新增 10 個測試（`test_column_filter.py`），共 209 個。
 
-## [3.0.1] – 2026-12-18
+## [0.5.8] – 2026-12-18
 
 ### 新增 – Windows 組合安裝程式
 - **一個安裝程式裝兩個程式：** 新的 `SteamIdleAutomation-v…-Combo-Setup.exe` 一次安裝 Python/Tkinter 和 Flutter/Dart。每個程式保留各自的名稱、資料夾、開始功能表項目、解除安裝程式和更新檢查——組合安裝程式只是依序靜默執行兩個一般安裝程式。
-- **同時也是更新程式：** 再次執行時，會在原資料夾、為相同使用者更新已安裝的程式。*準備安裝* 頁面顯示將要發生的操作，例如 *更新 3.0.0 → 3.0.1* 或 *全新安裝*。
+- **同時也是更新程式：** 再次執行時，會在原資料夾、為相同使用者更新已安裝的程式。*準備安裝* 頁面顯示將要發生的操作，例如 *更新 0.5.7 → 0.5.8* 或 *全新安裝*。
 - **可選擇：** 預設兩個都勾選；取消不需要的那個。桌面圖示和 *安裝後啟動* 為選用項目。
-- **每個安裝程式也是更新程式：** Python/Tkinter 和 Flutter/Dart 安裝程式現在會辨識既有安裝，只詢問必要內容——不再顯示授權、資料夾、開始功能表或工作頁面。它們保留資料夾、捷徑和安裝模式，關閉正在執行的程式，並在原地更新前顯示 *更新 3.0.0 → 3.0.1*。設定和進度保持不變。
+- **每個安裝程式也是更新程式：** Python/Tkinter 和 Flutter/Dart 安裝程式現在會辨識既有安裝，只詢問必要內容——不再顯示授權、資料夾、開始功能表或工作頁面。它們保留資料夾、捷徑和安裝模式，關閉正在執行的程式，並在原地更新前顯示 *更新 0.5.7 → 0.5.8*。設定和進度保持不變。
 - **每個 pull request 都會檢查：** Windows 測試用替身安裝程式建置組合安裝程式，執行兩次（安裝、更新），並檢查兩個資料夾中的兩個獨立程式。
 
-## [3.0.0] – 2026-12-18
+## [0.5.7] – 2026-12-18
 
 ### 新增 – 手機遙控
 - **用手機控制：** *設定 → 手機遙控*。開啟後掃描 QR 碼，手機瀏覽器即顯示總覽：進度、剩餘時間、執行中的遊戲，以及 ⏱ 遊戲時數、🏆 成就和 🎁 Free Packages 的啟動/停止。
@@ -1564,7 +1583,7 @@
 - **為原生 App 做好準備：** 有文件、帶版本的 API（`docs/REMOTE_API.md`），包含功能清單、用於推播通知的事件串流，以及 App 可讀取的 QR 碼格式。
 - **測試：** 新增 13 個測試（`test_remote_server.py`），共 191 個。
 
-## [2.9.1] – 2026-12-18
+## [0.5.6] – 2026-12-18
 
 ### 修正 – 依啟動順序的單一清單，以及成就的分頁
 - **啟動時不再隱藏遊戲：** 設定目標遊戲時數時，只有 Steam 的實際時數決定是否完成。先前執行留在 `done.json` 的遊戲顯示為未完成，啟動時卻被悄悄略過（例如 30 款遊戲停在 26 小時中的 25.x 小時）。
@@ -1573,7 +1592,7 @@
 - **Free Packages：** 「已略過」連結開啟「已略過」分頁，而非獨立視窗；「重試被拒絕的」位於分頁旁。
 - **測試：** 共 178 個。
 
-## [2.9.0] – 2026-12-18
+## [0.5.5] – 2026-12-18
 
 ### 新增與修正 – 遊戲時數排序，並在目標處可靠停止
 - **⏱ 遊戲時數的排序：** 表格上方新增「排序」欄：*剩餘時間最少優先*（預設 – 最接近目標的遊戲先開始）、*剩餘時間最多優先*、*名稱 A → Z / Z → A* 及 *隨機*（可*重新洗牌*）。表格與啟動佇列依同一順序排列，並儲存為 `playtime_order`。
@@ -1582,23 +1601,23 @@
 - **絕不超過目標：** 等待中的遊戲每次重新整理都會取得最新遊戲時數，在別處獲得時數的遊戲不會再以舊的、過長的剩餘時間重新啟動。已達目標的遊戲會被移出，永不啟動。
 - **測試：** 新增 12 個測試（`test_playtime_order.py`），共 175 個。
 
-## [2.8.1] – 2026-12-18
+## [0.5.4] – 2026-12-18
 
 ### 修正 – 重新辨識整個遊戲庫（1500+ 款而非約 600 款）
 - **新的 Steam 快取格式：** 新版 Steam 用戶端不再把本機應用程式清單存在單一檔案（`appcache/appinfo.vdf`），而是拆成 256 個小檔案（`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`）。應用程式不認得這種格式，找不到任何本機遊戲，只顯示 Steam Web API 傳回的內容（約 600 款已購買和玩過的遊戲）。免費授權、從未玩過的免費遊戲、本機 Steam 用戶端中的工具與軟體現已恢復。
 - 使用單一檔案的舊版 Steam 用戶端仍可正常使用。
 - **測試：** 新增 2 個，共 163 個。
 
-## [2.8.0] – 2026-12-18
+## [0.5.3] – 2026-12-18
 
 ### 新增 – 擁有獨立名稱、更新日誌與更新檢查的獨立程式
-- **處處清楚的名稱：** 視窗標題、Windows「應用程式與功能」、開始功能表與桌面捷徑現在顯示 *Steam Idle Automation v2.8.0 (Python/Tkinter)*。更新時會取代舊的「(Python)」捷徑。
+- **處處清楚的名稱：** 視窗標題、Windows「應用程式與功能」、開始功能表與桌面捷徑現在顯示 *Steam Idle Automation v0.5.3 (Python/Tkinter)*。更新時會取代舊的「(Python)」捷徑。
 - **獨立更新日誌：** 即本檔案。Flutter/Dart 程式有自己的日誌（`CHANGELOG-Flutter.md`）。
 - **更新檢查：** 啟動時尋找較新的發佈，只顯示本程式的變更。*立即更新* 會下載並啟動本程式自己的 Setup；可攜版會開啟下載頁面。設定：*啟動時檢查新版本* 與 *立即檢查更新*。
 - **新檔名：** `…-Python-Tkinter-Setup.exe`、`…-Python-Tkinter-Portable.exe`、`…-Python-Tkinter-macos-arm64.dmg`、`…-Python-Tkinter-linux-….tar.gz/.deb`。
 - **測試：** 新增 7 個測試（`test_updater.py`），共 161 個。
 
-## [2.7.2] – 2026-12-16
+## [0.5.2] – 2026-12-16
 
 ### 修正 – 乾淨的 Windows 安裝包、真實的成就數量與正確的版本號
 - **Python 版與 Flutter 版不再互相覆蓋：** 兩個 Windows 安裝程式使用相同的 AppId、資料夾與捷徑名稱，安裝其中一個會取代另一個，捷徑可能開啟錯誤的應用程式。Python 版現在有自己的 AppId、資料夾與捷徑 *Steam Idle Automation (Python)*；Flutter 版安裝為 *Steam Idle Automation (Flutter)*，並清除其資料夾中舊的 Python 殘留。
@@ -1607,7 +1626,7 @@
 - **到處都是正確的版本：** 視窗標題與側邊欄曾固定顯示 *v2.2* / *v2.3*，現在版本只來自一個常數。
 - **測試：** 2 個新的 Flutter 測試（`ach_counts_test.dart`），共 43 個。
 
-## [2.7.0] – 2026-12-15
+## [0.5.0] – 2026-12-15
 
 ### 新增 – Python 應用程式：Free Packages 的清單排序、狀態分頁與可點擊卡片
 - **清單排序**提供與 Flutter 應用程式相同的 8 種選項：成就（多/少優先）、名稱 A–Z / Z–A、AppID（最新/最舊優先）、狀態與隨機。只重新排列已載入的內容——不會重新掃描商店。
@@ -1617,14 +1636,14 @@
 - **儲存時保留另一個應用程式的設定：** Python 應用程式儲存 `config.json` 時不再丟棄只有 Flutter 應用程式使用的鍵。
 - **測試：** 8 個新測試（`test_free_view.py`），Python 測試共 154 個。
 
-## [1.2.1] – 2026-12-14
+## [0.4.1] – 2026-12-14
 
 ### 修正
 - **修正 Windows 10/11 HiDPI 與多螢幕最大化時點擊右上角關閉 (X) 穿透關閉後方視窗的問題 (`src/steam_idle/app.py`)：**
   - 在建立 `tk.Tk()` 前啟用原生 Windows **Per-Monitor V2 DPI Awareness**，並透過 `get_ui_scale()` 縮放視窗尺寸與表格列高，消除混合縮放下最大化右上角命中偏差導致誤關後方瀏覽器視窗的問題，同時讓 4K 顯示更清晰。
   - 在 `on_close()` 中加入防重入保護（`_closing`）與 50 ms 延遲 `root.destroy()`，確保 Windows 在銷毀視窗前完整結束 `WM_NCLBUTTONUP` 事件週期。
 
-## [1.2.0] – 2026-12-14
+## [0.4.0] – 2026-12-14
 
 ### 新增與改進
 - **免費禮包至遊戲時數與成就的即時推送 (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`)：**
@@ -1632,14 +1651,14 @@
   - 執行中的排程器會直接將新遊戲加入即時佇列（維持目前成就排序），而處於 **⏸ Standby** 的排程器會在 2.5 秒的短暫本機授權同步延遲後自動喚醒。
   - `_merge_live_library()` 會在 Steam Web API 延遲回應時保留剛即時推送的遊戲，僅含 SubID 的匯入則會自動排程背景資料庫同步。
 
-## [1.1.0] – 2026-12-14
+## [0.3.9] – 2026-12-14
 
 ### 新增與改進
 - **失焦後依然保持深色的 Windows 10/11 標題列 (`src/steam_idle/app.py`)：** 為主視窗與所有對話框套用原生 DWM 屬性（`DWMWA_USE_IMMERSIVE_DARK_MODE`、`DWMWA_CAPTION_COLOR = #171a21`），切換視窗時不再變白。
 - **更乾淨的下拉選單顯示（無殘留藍色選取高亮）(`src/steam_idle/app.py`)：** 統一 `TCombobox` 選取顏色並在選擇後自動清除文字選取。
 - **全部 3 種模式支援右鍵單獨啟動/領取 (`app.py`, `scheduler.py`)：** **⏱ 遊戲時數**、**🏆 成就**與 **🎁 Free Packages** 皆支援右鍵直接啟動單一遊戲或單獨領取免費套件。
 
-## [1.0.0] – 2026-12-14
+## [0.3.8] – 2026-12-14
 
 ### 新增 – 首個跨平台穩定正式版（Windows x64、macOS Apple Silicon ARM64、Linux x86_64 與 ARM64）
 - **全面支援 macOS Apple Silicon (ARM64) 與 Linux (x86_64 + ARM64)：**
@@ -1648,7 +1667,7 @@
   - **macOS 與 Linux 介面最佳化（`virtual_table.py`, `app.py`, `start.sh`）：** 支援 macOS 右鍵（`<Button-2>` / `Ctrl+點擊`）、觸控板與 Linux X11 滾輪捲動、PNG 視窗圖示及 `start.sh` 啟動腳本。
 - **全平台自動打包與 4 系統 CI：** 自動產生 `.ico`/`.png`/`.icns` 圖示並在每次發佈中建置上傳 **8 個發行資產**：Windows 可攜版/安裝版 `.exe`、macOS ARM64 `.dmg`、Linux x86_64 與 ARM64 `.tar.gz`（含 `install.sh`）與 `.deb`、原始碼 ZIP 及 GHCR 映像。
 
-## [0.27.1] – 2026-12-14
+## [0.3.7] – 2026-12-14
 
 ### 修正
 - **成就總覽表與啟動佇列現已 1:1 完全一致（點擊開始不再跳動） (`src/steam_idle/progress.py`, `src/steam_idle/app.py`)：**
@@ -1657,7 +1676,7 @@
 - **總覽表右鍵選單 (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`)：**
   - 在 **🏆 成就**中右鍵已檢查/已完成的遊戲可選擇 **↻ 重新檢查成就**（支援即時重新加入執行中的佇列），以及開啟 Steam 商店頁與複製 AppID。
 
-## [0.27.0] – 2026-12-14
+## [0.3.6] – 2026-12-14
 
 ### 新增
 - **可自訂成就清單與解鎖順序 (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`)：**
@@ -1670,7 +1689,7 @@
     - **🎲 隨機** – 重新整理時順序穩定，並提供專屬**🔀 重新隨機**按鈕
   - **即時重排與精確同步：** 切換順序或重新隨機後，會立即更新總覽表、佇列預覽以及**正在執行**的成就佇列（`Scheduler.reorder_pending`），不會中斷目前執行中的遊戲。
 
-## [0.26.2] – 2026-12-14
+## [0.3.5] – 2026-12-14
 
 ### 修正
 - **失敗的隨機探測與冷卻探測立即回到原始排名位置（不再出現卡在頂部的綠色列） (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`)：**
@@ -1680,25 +1699,25 @@
 - **Free Packages 表格狀態顏色更清晰 (`src/steam_idle/app.py`)：**
   - **琥珀色（`#f0b429`）**用於表示進行中的請求（`⏳ 檢查中…` / `▶ 新增中…`），**綠色（`#a4d007`）**僅用於**真正已新增**的套件（`✔ 已新增`）。
 
-## [0.26.1] – 2026-12-14
+## [0.3.4] – 2026-12-14
 
 ### 改進
 - **針對連續 3+ 個鎖區/異常包的全清單隨機抽測 (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`)：**
   - 連續 3 次 `HTTP 500` 後進入冷卻前，先自**整個未領取清單隨機抽取最多 2 個全新套件測試**（每次換新）；成功即證實非冷卻並自動推進 3 次略過，徹底避免 10+ 連續鎖區包卡死（冷卻探測亦同步隨機抽樣）。
 
-## [0.26.0] – 2026-12-14
+## [0.3.3] – 2026-12-14
 
 ### 新增
 - **Free Packages 右鍵手動略過選單 (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`)：**
   - 在 **🎁 Free Packages** 清單右鍵任一列即可 **⏭ 略過套件**（或復原）、開啟 Steam 商店頁或複製 AppID/SubID；即使冷卻中亦即時生效，並顯示於 **`X 已略過 ↗`** 的 **👤 手動略過** 分類中。
 
-## [0.25.1] – 2026-12-14
+## [0.3.2] – 2026-12-14
 
 ### 改進
 - **超大清單常駐、更大、高對比捲軸 (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`)：**
   - 即使達 25,000–100,000+ 列，滑塊最小高度仍維持 10%（約 35–45 px），升級為約 19 px 寬鋼藍色高對比常駐捲軸（含握紋），避免被寬欄裁切並取代**📜 日誌**自動隱藏捲軸。
 
-## [0.25.0] – 2026-12-14
+## [0.3.1] – 2026-12-14
 
 ### 新增
 - **單一無法領取/鎖區免費包連續 3 次確認拒絕後自動略過 (`src/steam_idle/freepackages.py`)：**
@@ -1706,7 +1725,7 @@
 - **「已新增」下方可點擊的「X 已略過 ↗」詳細視窗 (`src/steam_idle/app.py`)：**
   - 點擊即可檢視所有已略過套件的名稱、分類、詳細原因與時間，支援篩選、搜尋、雙擊開啟 Steam 商店頁及一鍵 **↻ 重試**。
 
-## [0.24.0] – 2026-12-14
+## [0.3.0] – 2026-12-14
 
 ### 新增
 - **可設定的連續除錯日誌系統 (`src/steam_idle/debug_log.py`)：**
@@ -1714,13 +1733,13 @@
   - **單檔連續附加並於每次重啟插入空行：** 所有日誌持續附加至 `steam_idle.log`（永不覆寫），每次重啟自動插入 **3 行空行**與清楚的工作階段標頭。
   - **機密資訊自動遮罩**（API 金鑰、`sessionid`、`steamLoginSecure`）與升級版**📜 日誌**工具列（一鍵開啟日誌檔/資料夾、可選於視窗顯示除錯細節、即時檔案大小與清除）。
 
-## [0.23.1] – 2026-12-14
+## [0.2.9] – 2026-12-14
 
 ### 修正
 - **修正 Windows 11 Microsoft Edge 迷你瀏覽器登入 Cookie 擷取（`src/steam_idle/steam_login.py`）：**
   - 傳入 `--edge-skip-compat-layer-relaunch` 解決 Edge 相容層重啟造成誤判取消的問題，改以 CDP 追蹤視窗並透過 `Browser.close` 乾淨關閉（零殘留程序），登入後導向 Steam 商店首頁而非 `/account/licenses/`。
 
-## [0.23.0] – 2026-12-14
+## [0.2.8] – 2026-12-14
 
 ### 新增
 - **內建 Steam 迷你瀏覽器登入與 24 小時工作階段自動續期（`src/steam_idle/steam_login.py`）：**
@@ -1728,7 +1747,7 @@
   - 以獨立設定檔（`steam_login_profile`）透過無邊框迷你瀏覽器（Edge/Chrome/Brave）開啟官方 `store.steampowered.com/login/`，自動擷取並驗證 Cookie 後自動關閉視窗。
   - **夜間 24 小時自動續期：** 勾選「記住我」後，Cookie 過期時系統會在背景靜默（`--headless=new`）自動更新並持續運作，亦提供清除登入設定檔按鈕。
 
-## [0.22.0] – 2026-12-14
+## [0.2.7] – 2026-12-14
 
 ### 新增
 - **單擊整列高亮與雙擊開啟 Steam 商店頁面（`VirtualTable`）：**
@@ -1740,14 +1759,14 @@
 - **Free Packages 100 % 完整目錄掃描：** 改採確定性的 `Released_DESC` 分頁，消除相關性排序造成的 15–35 % 跨頁重複漏抓，並自動補齊舊版不完整快取。
 - **夜間工作階段過期非阻斷警告與 `sessionid` 自動重新整理：** 停止前先呼叫 `verify_session()` 驗證，過期時改用內嵌提示，不再彈窗卡住介面。
 
-## [0.21.0] – 2026-12-14
+## [0.2.6] – 2026-12-14
 
 ### 修正
 - **修正 Free Packages 掃描在數千筆後意外停止的問題（`src/steam_idle/freepackages.py`）：**
   - **附即時倒數的 `HTTP 429` 自動續掃：** 遇到 Steam 商店搜尋限流時立即儲存快取、動態調整翻頁節奏（基準 `0.4 秒`），自動耐心等待限流解除（`15 秒 → 30 秒 → 60 秒 …`）並顯示即時倒數，順暢掃完 100 %。
   - **`5xx`、`IncompleteRead` 與中途空頁自動復原：** 攔截 `http.client.HTTPException`，自動重試暫時性網路/JSON 錯誤與目錄中途空頁，不再靜默中斷掃描。
 
-## [0.20.0] – 2026-12-14
+## [0.2.5] – 2026-12-14
 
 ### 新增
 - **自動重新整理（啟動時與執行中）+ 等待新遊戲的待機／暫停模式：**
@@ -1756,7 +1775,7 @@
   - **Free Packages 即時喚醒：** 當 **🎁 Free Packages** 領取到新遊戲時，自動觸發背景更新並即時喚醒 **🏆 成就** 與 **⏱ 遊玩時間**。
   - **待機／暫停模式（`watch_for_new_games`，預設開啟）：** 所有待處理遊戲完成後自動進入 **⏸ 待機**（琥珀色徽章 + 下次檢查倒數）等待新遊戲，直到手動點擊 **■ 停止**。執行期間也可直接點擊 **重新載入**。
 
-## [0.19.0] – 2026-12-14
+## [0.2.4] – 2026-12-14
 
 ### 新增
 - **虛擬化完整目錄表格（`src/steam_idle/virtual_table.py`）– 以 60 FPS 流暢捲動瀏覽所有免費套件：**
@@ -1764,7 +1783,7 @@
   - **⏱ 遊玩時間與 🏆 成就：** 遊戲庫總覽表同步採用 `VirtualTable`，即使超過 10,000 款遊戲依然滑順。
   - **本機擁有狀態快取：** 將 `packageinfo.vdf` 查詢結果快取 30 秒，即時串流載入 66,000+ 個套件時介面不卡頓。
 
-## [0.18.0] – 2026-12-14
+## [0.2.3] – 2026-12-14
 
 ### 新增
 - **全 3 種模式的自適應學習 ETA（`eta.py` + 持久化 `eta_stats.json`）：**
@@ -1772,7 +1791,7 @@
   - **🏆 成就：** 結合未解鎖成就數、延遲設定及實測開銷計算，並從`粗略` → `學習中` → `精確`持續收斂。
   - **🎁 Free Packages：** 專屬 **ETA** 卡片，初始提供粗略估算，前 90 秒內建防突刺保護，並將多小時/多日真實節奏持久化至 `eta_stats.json`（重啟不遺失），同時於 `⚡ Load ALL` 期間顯示即時掃描 ETA。
 
-## [0.17.0] – 2026-12-13
+## [0.2.2] – 2026-12-13
 
 ### 新增
 - **共享 32 槽位池（`SteamSlotPool`）與完全獨立啟停：** **⏱ 遊戲時數**、**🏆 成就** 與 **🎁 Free Packages** 現可分別獨立啟動與停止；當佔用達 `32 / 32` 時，設定與頂部狀態列會即時警告額外開啟的真實遊戲將不再記錄時數。
@@ -1782,7 +1801,7 @@
 ### 變更
 - **移除了 設定 → 額外選項 中舊的「解鎖成就」核取方塊：** 掛時數與解成就徹底分離。
 
-## [0.16.0] – 2026-12-13
+## [0.2.1] – 2026-12-13
 
 ### 新增
 - **冷卻自動檢測（`free_cooldown_probe_enabled`，預設每 60 秒一次）：**
@@ -1792,7 +1811,7 @@
 ### 變更
 - **🎁 Free Packages 移入概覽作為第 3 個子檢視（`⏱` / `🏆` / `🎁`）：** 概覽與搜尋篩選區更精簡；Web 工作階段及自動流程/冷卻設定統一移至**設定**頁（附一鍵跳轉按鈕）。
 
-## [0.15.0] – 2026-12-13
+## [0.2.0] – 2026-12-13
 
 ### 新增
 - **🎁 免費套件詳細即時總覽：** 6 欄彩色即時表格（含原因/詳情）、進度條與冷卻倒數橫幅。
@@ -1803,7 +1822,7 @@
 - **改用真正的 `CookieJar`：** 修正造成商店頁面全部被略過的 302 重新導向迴圈，準確解析 `AddFreeLicense(subid)`。
 - **可靠的 50/小時 冷卻偵測：** 辨識 HTTP 429、代碼 53/84 與連續 3 次拒絕，絕不將限流項目永久寫入 `claimed_free.json`。
 
-## [0.14.0] – 2026-12-13
+## [0.1.9] – 2026-12-13
 
 ### 新增
 - **🎁 免費套件與自動流程分頁（背景持續執行，絕不會像瀏覽器分頁一樣暫停）：**
@@ -1811,7 +1830,7 @@
   - 支援貼上 **SteamDB**（`steamdb.info/freepackages/`）腳本或 SubID 清單，透過 `packageinfo.vdf` 立即略過已擁有套件。
   - 遵守每小時 **50 個**上限與自動冷卻，串聯 **1. 新增免費套件 → 2. 重新載入收藏庫 → 3. 解鎖成就 → 4. 掛時數** 與可選連續循環；Cookie 預設僅留存於記憶體。
 
-## [0.13.0] – 2026-12-13
+## [0.1.8] – 2026-12-13
 
 ### 新增
 - **自動清理 Steam 殘留（`cleanup_steam_leftovers`，預設開啟）：** 未安裝的遊戲結束後，自動刪除空資料夾 `steamapps/shadercache/<appid>`（0 個檔案）與孤立登錄檔項目 `HKCU\Software\Valve\Steam\Apps\<appid>`，絕不更動實際已安裝的遊戲。
@@ -1821,7 +1840,7 @@
 ### 變更
 - 背景 Worker 不再設定 `SteamOverlayGameId`，避免 Steam 內嵌介面不必要地掛載背景程序。
 
-## [0.12.0] – 2026-12-13
+## [0.1.7] – 2026-12-13
 
 ### 新增
 - **API 金鑰與 SteamID64 改為選填（免設定開箱即用）：**
@@ -1832,20 +1851,20 @@
 ### 變更
 - 未設定 API 金鑰的首次啟動不再強制跳至設定頁，而是立即載入本機 Steam 收藏庫。
 
-## [0.11.0] – 2026-12-13
+## [0.1.6] – 2026-12-13
 
 ### 新增
 - 為成就模式新增獨立的**同時執行遊戲數（1–32）**設定（`achievements_max_parallel`，預設：**1**），與掛時數模式的並行上限完全分離。
 - 即時預覽、確認對話框與**執行中**卡片現在都會顯示成就模式專屬的並行上限。
 
-## [0.10.1] – 2026-12-13
+## [0.1.5] – 2026-12-13
 
 ### 修正
 - 在 **🏆 成就** 檢視下點擊 **Start** 現在會直接啟動成就解鎖模式（不再跳回時數檢視），按鈕文字也會隨目前檢視自動切換。
 - 在 **設定 → 成就解鎖節奏** 下方新增即時預覽說明，一眼看懂 `每款上限（0 = 全部）` 與 `間隔（秒）`。
 - 啟用成就的掛時數模式現在會跳過沒有未解鎖成就的遊戲，且受伺服器保護的成就不再讓遊戲永遠無法標記完成。
 
-## [0.10.0] – 2026-12-13
+## [0.1.4] – 2026-12-13
 
 ### 新增
 - 與時數總覽並列的完整**成就總覽**，可直接在總覽頁一鍵切換（**⏱ 時數** | **🏆 成就**）：
@@ -1856,7 +1875,7 @@
 ### 變更
 - **🏆 僅解鎖成就**模式會自動略過已達 100%（及 0 成就）的遊戲，避免啟動多餘工作程序，並自動切換至 **🏆 成就** 檢視。
 
-## [0.9.0] – 2026-12-13
+## [0.1.3] – 2026-12-13
 
 ### 新增
 - 成就解鎖節奏設定（同時適用於**僅解鎖成就**與掛時數模式）：
@@ -1867,24 +1886,24 @@
 ### 變更
 - 設定分頁現支援捲動，確保在小螢幕或高 DPI 縮放時儲存與重設按鈕始終可點擊。
 
-## [0.8.2] – 2026-12-13
+## [0.1.2] – 2026-12-13
 
 ### 修正
 - 成就解鎖現已支援未匯出 `SteamAPI_SteamUserStats_v011` 或 `SteamUserStats()` 的 SDK 1.35–1.49 `steam_api64.dll`：封裝層現在會依據 DLL 匯出符號精確判別 ABI 版本，並透過 `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` 取得 `ISteamUserStats`。
 - `load_stats()` 現在會等待 Steam 回傳使用者真實的成就狀態（而非僅回傳數量），必要時會在處理回呼後重試一次 `StoreStats()`，且自動尋找 DLL 時會略過缺少扁平 API 的極舊 DLL。
 
-## [0.8.1] – 2026-12-13
+## [0.1.1] – 2026-12-13
 
 ### 修正
 - Windows 發行工作流程現改以 `python packaging/build.py --smoke-test`（`subprocess.run`）取代 PowerShell 執行 `.exe` 冒煙測試，確保可攜版 `.exe` 與安裝版 `Setup.exe` 可穩定上傳至 GitHub Releases。
 
-## [0.8.0] – 2026-12-13
+## [0.1.0] – 2026-12-13
 
 ### 新增
 - 本機 Steam 用戶端快取讀取器（`appcache/appinfo.vdf`、`appcache/packageinfo.vdf` 與 `userdata/<id>/config/localconfig.vdf`）：可找出 Steam Web API 遺漏的免費授權、未遊玩或遊玩時間極短的遊戲以及擁有的應用程式/工具，並帶入真實本機遊玩時數與成就資訊。
 - 開箱即用的 Windows 執行檔——無需安裝 Python：
-  - **可攜版（Portable）**（`SteamIdleAutomation-v0.8.0-portable.exe`）：單一獨立 `.exe`，將設定、進度與日誌直接儲存在同目錄。
-  - **安裝版（Installer）**（`SteamIdleAutomation-v0.8.0-setup.exe`）：具備開始功能表捷徑、選用桌面圖示與解除安裝程式的 Inno Setup 安裝檔，使用者資料儲存在 `%APPDATA%\Steam Idle Automation`。
+  - **可攜版（Portable）**（`SteamIdleAutomation-v0.1.0-portable.exe`）：單一獨立 `.exe`，將設定、進度與日誌直接儲存在同目錄。
+  - **安裝版（Installer）**（`SteamIdleAutomation-v0.1.0-setup.exe`）：具備開始功能表捷徑、選用桌面圖示與解除安裝程式的 Inno Setup 安裝檔，使用者資料儲存在 `%APPDATA%\Steam Idle Automation`。
 - 從已安裝的 Steam 遊戲中自動尋找 `steam_api64.dll`（優先選用支援成就的現代 64 位元 DLL；手動放在程式旁的 DLL 仍具最優先權）。
 - 應用程式圖示（`assets/icon.ico`）、本機建置腳本（`packaging/build.py`）與 GitHub Actions 的自動 Windows 發行建置。
 
@@ -1892,7 +1911,7 @@
 - 封裝後的執行檔改以 `--worker` 啟動背景工作程序，而非 `python -m steam_idle.worker`。
 - 日誌中的收藏庫摘要現在會統計所有本機找到的應用程式與工具，不再僅限已安裝項目。
 
-## [0.7.0] – 2026-12-13
+## [0.0.9] – 2026-12-13
 
 ### 新增
 - 更多來源：免費授權（`include_free_sub`）、尚未經 Valve 審核的遊戲、任何 Steam 遊戲庫資料夾中已安裝的所有應用程式/工具/軟體，以及自訂 AppID。
@@ -1906,21 +1925,21 @@
 ### 修正
 - 載入遊戲庫時的錯誤訊息可能導致視窗當掉而不是顯示出來。
 
-## [0.6.0] – 2026-12-13
+## [0.0.8] – 2026-12-13
 
 ### 新增
 - 「🏆 僅成就」按鈕：為每款有成就的遊戲解鎖全部成就，不刷遊戲時數。每款遊戲只開啟幾秒，同時執行數不超過設定值。排除清單仍然有效；沒有成就的遊戲會被略過。
 - 獨立的進度檔案 `achievements_done.json`；完成清單顯示每款遊戲解鎖的成就，記錄顯示本輪總數。
 - Worker 選項 `--achievements-only`。
 
-## [0.5.0] – 2026-12-13
+## [0.0.7] – 2026-12-13
 
 ### 變更
 - 「超過以下時數則略過」現為 **目標遊戲時數**：每款遊戲只執行到略超目標（+6 分鐘緩衝），例如已玩 12.5 小時、目標 13 小時 → 執行 0.6 小時。「每款遊戲的時數」現為單輪上限。
 - 佇列從最接近目標的遊戲開始。清單顯示每款遊戲將執行多久，剩餘時間估算使用每款遊戲各自的時長。
 - 被上限截斷的遊戲不會標記為已完成，下一輪繼續執行。
 
-## [0.4.0] – 2026-12-13
+## [0.0.6] – 2026-12-13
 
 ### 新增
 - 即時概覽：顯示執行中遊戲的狀態、已執行時間、剩餘時間和進度條的表格；執行中、等待中、已完成和總剩餘時間卡片；整體進度條；「接下來」和「本輪已完成」清單。
@@ -1929,7 +1948,7 @@
 ### 變更
 - 設定已分組並附說明；測試 AppID 欄位明確標示僅供測試按鈕使用，概覽頁說明「開始」會自動載入整個遊戲庫。
 
-## [0.3.0] – 2026-12-13
+## [0.0.5] – 2026-12-13
 
 ### 新增
 - 圖形介面（`start.bat`）：API 金鑰（隱藏）、SteamID64、每款遊戲時數、同時執行數量、時數上限、排除清單、成就和語言等欄位；測試、顯示清單、開始、停止和重設已完成清單等按鈕；即時記錄和狀態列。
@@ -1939,7 +1958,7 @@
 - 按下停止或關閉視窗時正常結束所有遊戲。
 - 記錄檔 `steam_idle.log`（介面）和 `test_worker.log`（測試指令碼）。
 
-## [0.2.0] – 2026-12-13
+## [0.0.4] – 2026-12-13
 
 ### 新增
 - 背景工作程序 `steam_idle.worker`：透過 `steam_api64.dll`（ctypes）以遊戲的 AppID 向 Steam 註冊，執行設定時間後正常關閉。
@@ -1949,15 +1968,20 @@
 - `test_worker.bat`：按兩下即可用 AppID 480（Spacewar）測試 2 分鐘。
 - 使用模擬 Steam 函式庫的自動化測試及測試工作流程。
 
-## [0.1.1] – 2026-12-13
+## [0.0.3] – 2026-12-13
 
 ### 修正
 - 由於 `actions/checkout` 不支援 SHA-256 儲存庫，發布工作流程現改為直接使用 git 取得程式碼。
 
-## [0.1.0] – 2026-12-13
+## [0.0.2] – 2026-12-13
 
 ### 新增
 - 專案架構：README、MIT 授權條款、`.gitignore`、更新日誌。
 - 自動發布與封裝工作流程（GitHub Actions）。
 - 安裝指南和路線圖。
 - README 和更新日誌的 16 種語言翻譯（`docs/i18n/`）。
+
+## [0.0.1] – 2026-12-13
+
+### 新增
+- 首次提交：包含 README 的儲存庫。

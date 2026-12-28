@@ -1,7 +1,7 @@
-"""Store search (v3.9.2): ask the cached Steam catalog anything, offline.
+"""Store search (v1.4.9): ask the cached Steam catalog anything, offline.
 
 The whole Steam catalog (:mod:`catalog`) already knows every app with its kind, price,
-discount, achievements, trading cards – and since v3.9.2 also reviews, release date,
+discount, achievements, trading cards – and since v1.4.9 also reviews, release date,
 platforms, Steam Deck status, tags, categories, developer and publisher. This module turns
 that into a search engine, like a small SteamDB on the own PC:
 
@@ -50,7 +50,7 @@ COLUMNS = ("appid", "name", "kind", "ach", "price", "orig", "discount", "ppa", "
 DEFAULT_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released", "deck", "beat",
                    "proton", "tags", "owned")
 OLD_DEFAULT_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released", "tags",
-                       "owned")                    # until v4.3.2; who never chose columns gets the new ones once
+                       "owned")                    # until v1.8.9; who never chose columns gets the new ones once
 KIND_KEYS = tuple(KINDS.values()) + ("no_store", "unknown")
 
 # words of the search line -> field (English, German and a few short forms)

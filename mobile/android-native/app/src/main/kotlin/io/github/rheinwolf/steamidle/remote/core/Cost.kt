@@ -2,7 +2,7 @@ package io.github.rheinwolf.steamidle.remote.core
 
 import org.json.JSONObject
 
-/** What idling costs in electricity (PC v5.4.6+). The PC estimates it, the phone only shows it.
+/** What idling costs in electricity (PC v3.0.9+). The PC estimates it, the phone only shows it.
  * [main]: the period its owner wants to see first, [extraWatts]: what counts while the PC would be on anyway, null = never the case,
  * [around]: 30 days day and night, [perThousand]: 1,000 game hours. */
 data class Cost(

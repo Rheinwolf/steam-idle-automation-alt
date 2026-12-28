@@ -1,4 +1,4 @@
-"""v3.9.7: unlock pace from worldwide rates or a public profile (logic, worker, settings)."""
+"""v1.5.4: unlock pace from worldwide rates or a public profile (logic, worker, settings)."""
 
 from __future__ import annotations
 

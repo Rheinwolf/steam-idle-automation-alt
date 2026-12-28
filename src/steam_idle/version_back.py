@@ -1,10 +1,10 @@
-"""Go back to an older version (v4.6.3), from the change log window.
+"""Go back to an older version (v2.2.0), from the change log window.
 
 Swapping the files is the same as for an update (:mod:`self_update`). What is different is everything
 around it, because an old program does not know what came after it:
 
 * its automatic updates would pull it up again at once, so they are switched off (:func:`hold`),
-* it may drop settings it does not know (all before v3.4.5 do), so they are noted first and the gaps are
+* it may drop settings it does not know (all before v1.0.2 do), so they are noted first and the gaps are
   filled when this version or a newer one starts again (:func:`come_back`),
 * it may stumble over newer files, so a copy of the data folder is kept (:func:`backup`),
 * the person reads all that in a warning that cannot be clicked away for :data:`WAIT_SECONDS` seconds.
@@ -30,7 +30,7 @@ from . import __version__, config as cfg, folder_move, safe_store, updater
 from .debug_log import dlog_info, dlog_warn
 
 WAIT_SECONDS = 10               # on purpose no setting: nobody should skip the warning
-SECRETS_SINCE = "3.7.9"         # older versions cannot open the encrypted API key and Steam login
+SECRETS_SINCE = "1.3.6"         # older versions cannot open the encrypted API key and Steam login
 RELEASE_URL = f"https://api.github.com/repos/{updater.REPO}/releases/tags/v{{version}}"
 NOTE_FILE = "version_back_python.json"
 BACKUPS = "version_backups"     # also in folder_move._DATA_DIRS
@@ -125,7 +125,7 @@ def _prune(shelf: Path, keep: int, newest: Path) -> None:
 
 # -- the note for the way up -----------------------------------------------------------------
 def held(settings: Mapping[str, Any], choice: str) -> dict[str, Any]:
-    """The update switches for the old version. Those before v4.2.0 only know ``update_auto_download``."""
+    """The update switches for the old version. Those before v1.7.7 only know ``update_auto_download``."""
     if choice == KEEP:
         return {}
     tell = settings.get("check_updates", True) is not False or settings.get("update_mode") != "off"

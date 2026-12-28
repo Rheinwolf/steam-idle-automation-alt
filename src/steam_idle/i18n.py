@@ -768,7 +768,7 @@ TEXTS = {
         "remote_code": "Code",
         "remote_new_code": "New code",
         "remote_otp_password": "Password for one-time codes …",
-        "remote_otp_intro": "Since 3.6.5 the phone app sends a one-time code with every request (like an authenticator app, new every 30 seconds) instead of the 8-character code. The codes are made from this password. A random one is made with every new code; here you can generate a new one (128 characters) or type your own (16 to 128 visible characters, no spaces). Afterwards every phone has to scan the QR code again.",
+        "remote_otp_intro": "Since 1.2.2 the phone app sends a one-time code with every request (like an authenticator app, new every 30 seconds) instead of the 8-character code. The codes are made from this password. A random one is made with every new code; here you can generate a new one (128 characters) or type your own (16 to 128 visible characters, no spaces). Afterwards every phone has to scan the QR code again.",
         "remote_otp_current": "Current password: {n} characters (kept encrypted in config.json on Windows).",
         "remote_otp_show": "Show password",
         "remote_otp_length": "{n} characters",
@@ -2351,7 +2351,7 @@ TEXTS = {
         "remote_code": "Code",
         "remote_new_code": "Neuer Code",
         "remote_otp_password": "Passwort für Einmal-Codes …",
-        "remote_otp_intro": "Seit 3.6.5 schickt die Handy-App bei jeder Anfrage einen Einmal-Code (wie eine Authenticator-App, alle 30 Sekunden neu) statt des 8-stelligen Codes. Die Codes werden aus diesem Passwort berechnet. Bei jedem neuen Code entsteht ein zufälliges; hier kannst du ein neues erzeugen (128 Zeichen) oder ein eigenes eintippen (16 bis 128 sichtbare Zeichen, keine Leerzeichen). Danach muss jedes Handy den QR-Code neu scannen.",
+        "remote_otp_intro": "Seit 1.2.2 schickt die Handy-App bei jeder Anfrage einen Einmal-Code (wie eine Authenticator-App, alle 30 Sekunden neu) statt des 8-stelligen Codes. Die Codes werden aus diesem Passwort berechnet. Bei jedem neuen Code entsteht ein zufälliges; hier kannst du ein neues erzeugen (128 Zeichen) oder ein eigenes eintippen (16 bis 128 sichtbare Zeichen, keine Leerzeichen). Danach muss jedes Handy den QR-Code neu scannen.",
         "remote_otp_current": "Aktuelles Passwort: {n} Zeichen (unter Windows verschlüsselt in config.json).",
         "remote_otp_show": "Passwort anzeigen",
         "remote_otp_length": "{n} Zeichen",
@@ -3171,7 +3171,7 @@ TEXTS = {
     },
 }
 
-# v3.8.3: 15 more languages, one module per language in steam_idle/locales/.
+# v1.4.0: 15 more languages, one module per language in steam_idle/locales/.
 # Imported explicitly (not by name at runtime) so PyInstaller bundles them.
 from .locales import (  # noqa: E402
     ar, es, fr, hi, it, ja, ko, nl, pl, pt_BR, ru, tr, uk, zh_CN, zh_TW,
@@ -3184,13 +3184,13 @@ for _code, _mod in (
 ):
     TEXTS[_code] = _mod.TEXTS
 
-# v3.8.4: savegame editor texts live in their own file (all 17 languages)
+# v1.4.1: savegame editor texts live in their own file (all 17 languages)
 from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
 
 for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.3.0: the icon next to the clock (all 17 languages)
+# v1.8.7: the icon next to the clock (all 17 languages)
 from .i18n_tray import TEXTS as _TRAY_TEXTS  # noqa: E402
 
 for _lang, _texts in _TRAY_TEXTS.items():
@@ -3202,127 +3202,127 @@ from .i18n_qt import TEXTS as _QT_TEXTS  # noqa: E402
 for _lang, _texts in _QT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v3.9.2: Store search texts, also in their own file (all 17 languages)
+# v1.4.9: Store search texts, also in their own file (all 17 languages)
 from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
 
 for _lang, _texts in _STORE_SEARCH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v3.9.4: Free Packages fine filter, also in its own file (all 17 languages)
+# v1.5.1: Free Packages fine filter, also in its own file (all 17 languages)
 from .i18n_free_filter import TEXTS as _FREE_FILTER_TEXTS  # noqa: E402
 
 for _lang, _texts in _FREE_FILTER_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v3.9.5: playing on another device, also in their own file (all 17 languages)
+# v1.5.2: playing on another device, also in their own file (all 17 languages)
 from .i18n_other_device import TEXTS as _OTHER_DEVICE_TEXTS  # noqa: E402
 
 for _lang, _texts in _OTHER_DEVICE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v3.9.6: auto rules for Steam collections, also in their own file (all 17 languages)
+# v1.5.3: auto rules for Steam collections, also in their own file (all 17 languages)
 from .i18n_collection_rules import TEXTS as _COLLECTION_RULES_TEXTS  # noqa: E402
 
 for _lang, _texts in _COLLECTION_RULES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v3.9.7: unlock pace texts, also in their own file (all 17 languages)
+# v1.5.4: unlock pace texts, also in their own file (all 17 languages)
 from .i18n_unlock_pacing import TEXTS as _UNLOCK_PACING_TEXTS  # noqa: E402
 
 for _lang, _texts in _UNLOCK_PACING_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.2: pace templates from public profiles, also in their own file (all 17 languages)
+# v2.5.4: pace templates from public profiles, also in their own file (all 17 languages)
 from .i18n_pace_templates import TEXTS as _PACE_TEMPLATE_TEXTS  # noqa: E402
 
 for _lang, _texts in _PACE_TEMPLATE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.0.9: places shared by both modes, also in their own file (all 17 languages)
+# v1.6.6: places shared by both modes, also in their own file (all 17 languages)
 from .i18n_slot_share import TEXTS as _SLOT_SHARE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SLOT_SHARE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.2: your own game while Steam's places are full, also in its own file (all 17 languages)
+# v1.9.9: your own game while Steam's places are full, also in its own file (all 17 languages)
 from .i18n_limit_watch import TEXTS as _LIMIT_WATCH_TEXTS  # noqa: E402
 
 for _lang, _texts in _LIMIT_WATCH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.1.2: the Steam family, also in its own file (all 17 languages)
+# v1.6.9: the Steam family, also in its own file (all 17 languages)
 from .i18n_family import TEXTS as _FAMILY_TEXTS  # noqa: E402
 
 for _lang, _texts in _FAMILY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.1.8: games without a licence, also in their own file (all 17 languages)
+# v1.7.5: games without a licence, also in their own file (all 17 languages)
 from .i18n_licence import TEXTS as _LICENCE_TEXTS  # noqa: E402
 
 for _lang, _texts in _LICENCE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.8.3: achievements of DLCs the account does not have, also in their own file (all 17 languages)
+# v2.4.5: achievements of DLCs the account does not have, also in their own file (all 17 languages)
 from .i18n_dlc_sets import TEXTS as _DLC_SETS_TEXTS  # noqa: E402
 
 for _lang, _texts in _DLC_SETS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.7: achievement sets and their goals, also in their own file (all 17 languages)
+# v2.5.9: achievement sets and their goals, also in their own file (all 17 languages)
 from .i18n_ach_sets import TEXTS as _ACH_SETS_TEXTS  # noqa: E402
 
 for _lang, _texts in _ACH_SETS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.1.1: game pictures and the QR package, also in their own file (all 17 languages)
+# v1.6.8: game pictures and the QR package, also in their own file (all 17 languages)
 from .i18n_pictures import TEXTS as _PICTURES_TEXTS  # noqa: E402
 
 for _lang, _texts in _PICTURES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.1.7: pictures of the whole Steam store, also in their own file (all 17 languages)
+# v1.7.4: pictures of the whole Steam store, also in their own file (all 17 languages)
 from .i18n_store_pictures import TEXTS as _STORE_PICTURES_TEXTS  # noqa: E402
 
 for _lang, _texts in _STORE_PICTURES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.5.7: everything Steam and GitHub said is kept for the next start, also in their own file (all 17 languages)
+# v2.1.4: everything Steam and GitHub said is kept for the next start, also in their own file (all 17 languages)
 from .i18n_kept import TEXTS as _KEPT_TEXTS  # noqa: E402
 
 for _lang, _texts in _KEPT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.7.2: history of the pings between phone and PC, also in their own file (all 17 languages)
+# v2.3.3: history of the pings between phone and PC, also in their own file (all 17 languages)
 from .i18n_pings import TEXTS as _PINGS_TEXTS  # noqa: E402
 
 for _lang, _texts in _PINGS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.6.4: table "what is possible" in the Achievements tab, also in their own file (all 17 languages)
+# v2.2.1: table "what is possible" in the Achievements tab, also in their own file (all 17 languages)
 from .i18n_ach_reach import TEXTS as _ACH_REACH_TEXTS  # noqa: E402
 
 for _lang, _texts in _ACH_REACH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.2.6: moving every folder of the program, also in their own file (all 17 languages)
+# v1.8.3: moving every folder of the program, also in their own file (all 17 languages)
 from .i18n_folders import TEXTS as _FOLDERS_TEXTS  # noqa: E402
 
 for _lang, _texts in _FOLDERS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.1.4: update window with the change log, also in their own file (all 17 languages)
+# v1.7.1: update window with the change log, also in their own file (all 17 languages)
 from .i18n_updates import TEXTS as _UPDATES_TEXTS  # noqa: E402
 
 for _lang, _texts in _UPDATES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.2.0: automatic updates, also in their own file (all 17 languages)
+# v1.7.7: automatic updates, also in their own file (all 17 languages)
 from .i18n_update_auto import TEXTS as _UPDATE_AUTO_TEXTS  # noqa: E402
 
 for _lang, _texts in _UPDATE_AUTO_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.2.7: new free packages from Steam's list of changes, also in their own file (all 17 languages)
+# v1.8.4: new free packages from Steam's list of changes, also in their own file (all 17 languages)
 from .i18n_free_dlc import TEXTS as _FREE_DLC_TEXTS  # noqa: E402
 
 for _lang, _texts in _FREE_DLC_TEXTS.items():
@@ -3333,25 +3333,25 @@ from .i18n_free_live import TEXTS as _FREE_LIVE_TEXTS  # noqa: E402
 for _lang, _texts in _FREE_LIVE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.1.6: a Setup that updates the running program, also in their own file (all 17 languages)
+# v1.7.3: a Setup that updates the running program, also in their own file (all 17 languages)
 from .i18n_setup_live import TEXTS as _SETUP_LIVE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SETUP_LIVE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.0.8: quickest 100 %, guide search, unlocks per day, also in their own file (all 17 languages)
+# v1.6.5: quickest 100 %, guide search, unlocks per day, also in their own file (all 17 languages)
 from .i18n_ach_extras import TEXTS as _ACH_EXTRAS_TEXTS  # noqa: E402
 
 for _lang, _texts in _ACH_EXTRAS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.3.8: rank hunter, also in their own file (all 17 languages)
+# v1.9.5: rank hunter, also in their own file (all 17 languages)
 from .i18n_rank_hunter import TEXTS as _RANK_TEXTS  # noqa: E402
 
 for _lang, _texts in _RANK_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.8.7: everything / paid games only in the rank hunter
+# v2.4.9: everything / paid games only in the rank hunter
 from .i18n_rank_views import TEXTS as _RANK_VIEW_TEXTS  # noqa: E402
 from .i18n_rank_places import TEXTS as _RANK_PLACE_TEXTS  # noqa: E402
 
@@ -3361,31 +3361,31 @@ for _lang, _texts in _RANK_PLACE_TEXTS.items():
 for _lang, _texts in _RANK_VIEW_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v3.9.8: command line and server mode, also in their own file (all 17 languages)
+# v1.5.5: command line and server mode, also in their own file (all 17 languages)
 from .i18n_server_mode import TEXTS as _SERVER_MODE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SERVER_MODE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v3.9.9: Claude assistant and advanced AI options, also in their own file (all 17 languages)
+# v1.5.6: Claude assistant and advanced AI options, also in their own file (all 17 languages)
 from .i18n_ai import TEXTS as _AI_TEXTS  # noqa: E402
 
 for _lang, _texts in _AI_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.0.2: switching between Steam accounts, also in their own file (all 17 languages)
+# v1.5.9: switching between Steam accounts, also in their own file (all 17 languages)
 from .i18n_accounts import TEXTS as _ACCOUNT_TEXTS  # noqa: E402
 
 for _lang, _texts in _ACCOUNT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.0.5: Steam events, also in their own file (all 17 languages)
+# v1.6.2: Steam events, also in their own file (all 17 languages)
 from .i18n_events import TEXTS as _EVENT_TEXTS  # noqa: E402
 
 for _lang, _texts in _EVENT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.3.9: the good-morning report, also in its own file (all 17 languages)
+# v1.9.6: the good-morning report, also in its own file (all 17 languages)
 from .i18n_morning import TEXTS as _MORNING_TEXTS  # noqa: E402
 
 for _lang, _texts in _MORNING_TEXTS.items():
@@ -3393,19 +3393,19 @@ for _lang, _texts in _MORNING_TEXTS.items():
     for _i, _day in enumerate(TEXTS[_lang]["schedule_days_short"].split(",")):
         TEXTS[_lang][f"mr_day_{_i}"] = _day.strip()
 
-# v4.5.2: PC lighting in the colours of the window, also in its own file (all 17 languages)
+# v2.0.9: PC lighting in the colours of the window, also in its own file (all 17 languages)
 from .i18n_rgb import TEXTS as _RGB_TEXTS  # noqa: E402
 
 for _lang, _texts in _RGB_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.0.6: screenshots and Workshop, also in their own file (all 17 languages)
+# v1.6.3: screenshots and Workshop, also in their own file (all 17 languages)
 from .i18n_media import TEXTS as _MEDIA_TEXTS  # noqa: E402
 
 for _lang, _texts in _MEDIA_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.0.7: playthrough times as the target
+# v1.6.4: playthrough times as the target
 from .i18n_beat_times import TEXTS as _BEAT_TEXTS  # noqa: E402
 
 for _lang, _texts in _BEAT_TEXTS.items():
@@ -3528,277 +3528,277 @@ class Translator:
         text = TEXTS[self.language].get(key) or TEXTS["en"][key]
         return text.format(**values) if values else text
 
-# v4.3.6: the inventory tab, also in its own file
+# v1.9.3: the inventory tab, also in its own file
 from .i18n_inventory import TEXTS as _INVENTORY_TEXTS  # noqa: E402
 
 for _lang, _texts in _INVENTORY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.0.4: inventory and market, also in their own file (all 17 languages)
+# v1.6.1: inventory and market, also in their own file (all 17 languages)
 from .i18n_market import TEXTS as _MARKET_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.3.1: push messages to the phone, also in their own file (all 17 languages)
+# v1.8.8: push messages to the phone, also in their own file (all 17 languages)
 from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
 
 for _lang, _texts in _PUSH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.8: the news on Discord, Telegram, Home Assistant or an own address, also in its own file (all 17 languages)
+# v2.6.0: the news on Discord, Telegram, Home Assistant or an own address, also in its own file (all 17 languages)
 from .i18n_outlets import TEXTS as _OUTLETS_TEXTS  # noqa: E402
 
 for _lang, _texts in _OUTLETS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.0.2: free games at Epic, GOG and Prime Gaming, also in their own file (all 17 languages)
+# v2.6.4: free games at Epic, GOG and Prime Gaming, also in their own file (all 17 languages)
 from .i18n_giveaways import TEXTS as _GIVEAWAY_TEXTS  # noqa: E402
 
 for _lang, _texts in _GIVEAWAY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.4.9: playtime compared with friends, also in its own file (all 17 languages)
+# v3.1.2: playtime compared with friends, also in its own file (all 17 languages)
 from .i18n_friend_hours import TEXTS as _FRIEND_HOURS_TEXTS  # noqa: E402
 
 for _lang, _texts in _FRIEND_HOURS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.1.9: the release calendar of the wishlist, also in its own file (all 17 languages)
+# v2.8.1: the release calendar of the wishlist, also in its own file (all 17 languages)
 from .i18n_release_calendar import TEXTS as _RELEASE_TEXTS  # noqa: E402
 
 for _lang, _texts in _RELEASE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.4.4: a party when the total playtime reaches a goal, also in its own file (all 17 languages)
+# v3.0.7: a party when the total playtime reaches a goal, also in its own file (all 17 languages)
 from .i18n_milestones import TEXTS as _MILESTONE_TEXTS  # noqa: E402
 
 for _lang, _texts in _MILESTONE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.1.6: the browser extension, also in its own file (all 17 languages)
+# v2.7.8: the browser extension, also in its own file (all 17 languages)
 from .i18n_browser import TEXTS as _BROWSER_TEXTS  # noqa: E402
 
 for _lang, _texts in _BROWSER_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.5.9: the phone remote on the road without a VPN, also in its own file (all 17 languages)
+# v2.1.6: the phone remote on the road without a VPN, also in its own file (all 17 languages)
 from .i18n_relay import TEXTS as _RELAY_TEXTS  # noqa: E402
 
 for _lang, _texts in _RELAY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.3.4: one message in the phone app instead of many, also in its own file (all 17 languages)
+# v2.9.6: one message in the phone app instead of many, also in its own file (all 17 languages)
 from .i18n_note_bundle import TEXTS as _NOTE_BUNDLE_TEXTS  # noqa: E402
 
 for _lang, _texts in _NOTE_BUNDLE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.5: the list of paired phones and their rights, also in its own file (all 17 languages)
+# v2.5.7: the list of paired phones and their rights, also in its own file (all 17 languages)
 from .i18n_phones import TEXTS as _PHONES_TEXTS  # noqa: E402
 
 for _lang, _texts in _PHONES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.3.6: the settings of the program on the phone, also in its own file (all 17 languages)
+# v2.9.8: the settings of the program on the phone, also in its own file (all 17 languages)
 from .i18n_remote_settings import TEXTS as _REMOTE_SETTINGS_TEXTS  # noqa: E402
 
 for _lang, _texts in _REMOTE_SETTINGS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.6: the messenger between PC and phones, also in its own file (all 17 languages)
+# v2.5.8: the messenger between PC and phones, also in its own file (all 17 languages)
 from .i18n_chat import TEXTS as _CHAT_TEXTS  # noqa: E402
 
 for _lang, _texts in _CHAT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.6: Steam sign-in through the phone, also in its own file (all 17 languages)
+# v2.0.3: Steam sign-in through the phone, also in its own file (all 17 languages)
 from .i18n_phone_login import TEXTS as _PHONE_LOGIN_TEXTS  # noqa: E402
 
 for _lang, _texts in _PHONE_LOGIN_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.3.3: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
+# v1.9.0: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
 from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
 
 for _lang, _texts in _GAME_FACTS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.5.4: cheap game packs and the Steam cart, also in their own file (all 17 languages)
+# v2.1.1: cheap game packs and the Steam cart, also in their own file (all 17 languages)
 from .i18n_bundles import TEXTS as _BUNDLES_TEXTS  # noqa: E402
 
 for _lang, _texts in _BUNDLES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.6.2: the package catalog, also in its own file (all 17 languages)
+# v2.1.9: the package catalog, also in its own file (all 17 languages)
 from .i18n_packages import TEXTS as _PACKAGES_TEXTS  # noqa: E402
 
 for _lang, _texts in _PACKAGES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.7.6: price history and the catalog of the market, also in their own file (all 17 languages)
+# v2.3.8: price history and the catalog of the market, also in their own file (all 17 languages)
 from .i18n_price_cache import TEXTS as _PRICE_CACHE_TEXTS  # noqa: E402
 
 for _lang, _texts in _PRICE_CACHE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.7.8: the logbook of the inventory, also in its own file (all 17 languages)
+# v2.4.0: the logbook of the inventory, also in its own file (all 17 languages)
 from .i18n_inventory_log import TEXTS as _INVENTORY_LOG_TEXTS  # noqa: E402
 
 for _lang, _texts in _INVENTORY_LOG_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.8.1: every cache option on one page, also in its own file (all 17 languages)
+# v2.4.3: every cache option on one page, also in its own file (all 17 languages)
 from .i18n_cache_settings import TEXTS as _CACHE_SETTINGS_TEXTS  # noqa: E402
 
 for _lang, _texts in _CACHE_SETTINGS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.8.2: the price history of the whole market and how often things are updated (all 17 languages)
+# v2.4.4: the price history of the whole market and how often things are updated (all 17 languages)
 from .i18n_market_history import TEXTS as _MARKET_HISTORY_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_HISTORY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.9: the watch list of the market with its price alarm (all 17 languages)
+# v2.6.1: the watch list of the market with its price alarm (all 17 languages)
 from .i18n_market_watch import TEXTS as _MARKET_WATCH_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_WATCH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
+# v1.9.1: missing cards at the exchange bot, also in their own file (all 17 languages)
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 
 for _lang, _texts in _TRADE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.3: savegames in the registry and of games that are not from Steam, in their own file (all 17 languages)
+# v2.5.5: savegames in the registry and of games that are not from Steam, in their own file (all 17 languages)
 from .i18n_save_places import TEXTS as _SAVE_PLACES_TEXTS  # noqa: E402
 
 for _lang, _texts in _SAVE_PLACES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.8.9: internet outage, in its own file (all 17 languages)
+# v2.5.1: internet outage, in its own file (all 17 languages)
 from .i18n_net import TEXTS as _NET_TEXTS  # noqa: E402
 
 for _lang, _texts in _NET_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.3.7: tripwire for the playtime, also in its own file (all 17 languages)
+# v1.9.4: tripwire for the playtime, also in its own file (all 17 languages)
 from .i18n_tripwire import TEXTS as _TRIPWIRE_TEXTS  # noqa: E402
 
 for _lang, _texts in _TRIPWIRE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.0: stop everything, also in their own file (all 17 languages)
+# v1.9.7: stop everything, also in their own file (all 17 languages)
 from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
 
 for _lang, _texts in _STOP_ALL_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.1: the year in review, also in its own file (all 17 languages)
+# v1.9.8: the year in review, also in its own file (all 17 languages)
 from .i18n_review import TEXTS as _REVIEW_TEXTS  # noqa: E402
 
 for _lang, _texts in _REVIEW_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.3: an expired sign-in only pauses Free Packages, also in its own file (all 17 languages)
+# v2.0.0: an expired sign-in only pauses Free Packages, also in its own file (all 17 languages)
 from .i18n_login_pause import TEXTS as _LOGIN_PAUSE_TEXTS  # noqa: E402
 
 for _lang, _texts in _LOGIN_PAUSE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.4: why Steam takes no more free packages, also in its own file (all 17 languages)
+# v2.0.1: why Steam takes no more free packages, also in its own file (all 17 languages)
 from .i18n_claim_reason import TEXTS as _CLAIM_REASON_TEXTS  # noqa: E402
 
 for _lang, _texts in _CLAIM_REASON_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.5: how much of the catalog lies in memory, also in its own file (all 17 languages)
+# v2.0.2: how much of the catalog lies in memory, also in its own file (all 17 languages)
 from .i18n_memory import TEXTS as _MEMORY_TEXTS  # noqa: E402
 
 for _lang, _texts in _MEMORY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.7: the start in stages, also in its own file (all 17 languages)
+# v2.0.4: the start in stages, also in its own file (all 17 languages)
 from .i18n_start_order import TEXTS as _START_TEXTS  # noqa: E402
 
 for _lang, _texts in _START_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.5.1: playlists and "paid games only", also in their own file (all 17 languages)
+# v2.0.8: playlists and "paid games only", also in their own file (all 17 languages)
 from .i18n_playlists import TEXTS as _PLAYLIST_TEXTS  # noqa: E402
 
 for _lang, _texts in _PLAYLIST_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.5.3: the Save button of settings that build the list anew, also in its own file (all 17 languages)
+# v3.1.6: the Save button of settings that build the list anew, also in its own file (all 17 languages)
 from .i18n_run_save import TEXTS as _RUN_SAVE_TEXTS  # noqa: E402
 
 for _lang, _texts in _RUN_SAVE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.5.4: the Playtime plan and its blocks, also in its own file (all 17 languages)
+# v3.1.7: the Playtime plan and its blocks, also in its own file (all 17 languages)
 from .i18n_plans import TEXTS as _PLAN_TEXTS  # noqa: E402
 
 for _lang, _texts in _PLAN_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.7.3: updates in plain sight, also in their own file (all 17 languages)
+# v2.3.5: updates in plain sight, also in their own file (all 17 languages)
 from .i18n_update_seen import TEXTS as _UPDATE_SEEN_TEXTS  # noqa: E402
 
 for _lang, _texts in _UPDATE_SEEN_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.0.3: swapping cards with friends, also in its own file (all 17 languages)
+# v2.6.5: swapping cards with friends, also in its own file (all 17 languages)
 from .i18n_swap import TEXTS as _SWAP_TEXTS  # noqa: E402
 
 for _lang, _texts in _SWAP_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.0.4: the self-destruct mode, also in its own file (all 17 languages)
+# v2.6.6: the self-destruct mode, also in its own file (all 17 languages)
 from .i18n_boom import TEXTS as _BOOM_TEXTS  # noqa: E402
 
 for _lang, _texts in _BOOM_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.1.7: keep the PC awake and put it to sleep, also in its own file (all 17 languages)
+# v2.7.9: keep the PC awake and put it to sleep, also in its own file (all 17 languages)
 from .i18n_power import TEXTS as _POWER_TEXTS  # noqa: E402
 
 for _lang, _texts in _POWER_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.1.8: the dice "What do I play today?", also in its own file (all 17 languages)
+# v2.8.0: the dice "What do I play today?", also in its own file (all 17 languages)
 from .i18n_dice import TEXTS as _DICE_TEXTS  # noqa: E402
 
 for _lang, _texts in _DICE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.4.2: all open trading cards in one sweep, also in its own file (all 17 languages)
+# v3.0.4: all open trading cards in one sweep, also in its own file (all 17 languages)
 from .i18n_cards import TEXTS as _CARDS_TEXTS  # noqa: E402
 
 for _lang, _texts in _CARDS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.2.9: the setup assistant, also in its own file (all 17 languages)
+# v2.9.1: the setup assistant, also in its own file (all 17 languages)
 from .i18n_setup_guide import TEXTS as _SETUP_GUIDE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SETUP_GUIDE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.4.5: the catch-up calculator, also in its own file (all 17 languages)
+# v3.0.8: the catch-up calculator, also in its own file (all 17 languages)
 from .i18n_chase import TEXTS as _CHASE_TEXTS  # noqa: E402
 
 for _lang, _texts in _CHASE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.4.6: what idling costs in electricity, also in its own file (all 17 languages)
+# v3.0.9: what idling costs in electricity, also in its own file (all 17 languages)
 from .i18n_power_cost import TEXTS as _POWER_COST_TEXTS  # noqa: E402
 
 for _lang, _texts in _POWER_COST_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v5.4.1: which list a view begins with
+# v3.0.3: which list a view begins with
 from .i18n_list_start import TEXTS as _LIST_START_TEXTS  # noqa: E402
 
 for _lang, _texts in _LIST_START_TEXTS.items():

@@ -1,4 +1,4 @@
-"""The Inventory tab (v4.3.6): every Steam inventory in one place, and a sale of everything shown.
+"""The Inventory tab (v1.9.3): every Steam inventory in one place, and a sale of everything shown.
 
 Builds on :mod:`market` (prices, fees, plan) and :class:`market_desk.MarketDesk` (one piece of work at a
 time, nothing is sent without a confirmed list). New here:
@@ -50,14 +50,14 @@ DEFAULTS: dict[str, Any] = {
     "inventory_load_pause": 3.0,        # seconds between two inventories
     "inventory_double": "market",       # double-click: market | protect | sell
     "inventory_columns": list(SHOWN),
-    # v4.7.6: what is kept
+    # v2.3.8: what is kept
     "inventory_old_prices": True,       # go on showing prices older than market_price_hours, in grey
     "inventory_worth": True,            # write down once a day what everything is worth
     "inventory_history_auto": False,    # ask for the price history with the prices: twice the questions
     "inventory_history_hours": 168,     # younger histories are not asked for again
     "inventory_history_days": 0,        # days kept per item, 0 = everything Steam knows
     "inventory_chart_days": 365,        # last chosen span of the charts, 0 = everything
-    # v4.7.8: the logbook, what was there when (inventory_log.py)
+    # v2.4.0: the logbook, what was there when (inventory_log.py)
     "inventory_log_keep": il.OFF,       # off | 3 | 7 | 14 | 30 | 90 | 180 | 365 | all | own
     "inventory_log_own_days": 60,       # with "own"
     "inventory_log_items": {},          # Item.market_key -> off | 3 | … | all, for things that differ from that
@@ -65,7 +65,7 @@ DEFAULTS: dict[str, Any] = {
     "inventory_log_prices": True,       # and when the price does
     "inventory_log_step": il.STEPS[0],  # prices: every change, or at most one line per hour or day
     "inventory_log_auto_hours": 24,     # read the inventory in the background, 0 = only by hand
-    "inventory_update_days": 1,         # v4.8.2: contents and prices again by itself, 0 = only by hand
+    "inventory_update_days": 1,         # v2.4.4: contents and prices again by itself, 0 = only by hand
     "inventory_log_auto_prices": False,     # and ask for the prices then: one question per item
 }
 # which rule of the market takes its value from here
@@ -86,7 +86,7 @@ MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("
                 ("market_backoff_minutes", "int"), ("market_destroy_enabled", "check"))
 VIEW_OPTIONS = (("inventory_double", "choice"),
                 ("inventory_skip_games", "text"), ("inventory_load_pause", "seconds"))
-# v4.8.1: these two stand among the cache settings
+# v2.4.3: these two stand among the cache settings
 KEEP_OPTIONS = (("inventory_autoload", "check"), ("inventory_autoprice", "check"), ("inventory_fresh_hours", "int"),
                 ("inventory_old_prices", "check"), ("inventory_worth", "check"), ("inventory_history_auto", "check"),
                 ("inventory_history_hours", "int"), ("inventory_history_days", "int"))
@@ -295,14 +295,14 @@ class InventoryDesk(md.MarketDesk):
 
     def __init__(self, *args: Any, **kw: Any) -> None:
         self._own_rules = mk.Cleaned(options_from, DEFAULTS)
-        self.past = ph.Book(Path(kw["prices"]).parent)      # v4.7.6: what things used to cost
-        self.logbook = il.Log(Path(kw["prices"]).parent)    # v4.7.8: what was there when
+        self.past = ph.Book(Path(kw["prices"]).parent)      # v2.3.8: what things used to cost
+        self.logbook = il.Log(Path(kw["prices"]).parent)    # v2.4.0: what was there when
         self.read_at = 0.0                  # when the list came from Steam, 0 = it is the kept one
         self.missing: set[int] = set()      # games whose inventory that list does not show
         super().__init__(*args, **kw)
         self.sources: list[Source] = []
         self.failed: list[str] = []         # games whose inventory Steam did not hand out
-        self.loaded = self.young("items")   # the list of the last time (v4.5.7)
+        self.loaded = self.young("items")   # the list of the last time (v2.1.4)
         self.login = ("", "")               # the cookies its client was made from
         self.careful = False                # the market window is open on this desk: its rules count
 
@@ -324,7 +324,7 @@ class InventoryDesk(md.MarketDesk):
 
     @property
     def view_hours(self) -> float:
-        """The market window has its own rule; here an old price is better than none (v4.7.6)."""
+        """The market window has its own rule; here an old price is better than none (v2.3.8)."""
         return super().view_hours if self.careful or not self.own["inventory_old_prices"] else math.inf
 
     @property
@@ -372,7 +372,7 @@ class InventoryDesk(md.MarketDesk):
             dlog_warn("market", f"worth not kept: {exc}")
 
     def note_log(self, counted: bool = True) -> int:
-        """Write down what is different (v4.7.8), from a thread. ``counted``: the list was just read; the
+        """Write down what is different (v2.4.0), from a thread. ``counted``: the list was just read; the
         kept one of last time would only repeat an old state. Returns how many things changed."""
         rules = il.rules_from(self.own)
         if not rules.on or counted and not self.read_at:
@@ -445,7 +445,7 @@ class InventoryDesk(md.MarketDesk):
             return self.summary()
         return self.run("load", work)
 
-    # -- by itself (v4.8.2) ------------------------------------------------------------------------
+    # -- by itself (v2.4.4) ------------------------------------------------------------------------
     @property
     def _update_mark(self) -> str:
         return f"inventory_updated:{self.client.steamid}"
@@ -542,7 +542,7 @@ class InventoryClient(mk.MarketClient):
 
 
 class ClosedClient(InventoryClient):
-    """Stands in while there is no login (v4.7.6): the kept inventory can be looked at, nothing is asked."""
+    """Stands in while there is no login (v2.3.8): the kept inventory can be looked at, nothing is asked."""
 
     def __init__(self, steamid: int) -> None:
         super().__init__(None, steamid, self._refuse)

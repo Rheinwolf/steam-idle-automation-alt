@@ -1,4 +1,4 @@
-"""Write the texts of the page "Program settings" into the phone apps (v5.3.6).
+"""Write the texts of the page "Program settings" into the phone apps (v2.9.8).
 
     python packaging/pcset_l10n.py && python packaging/gen_mobile_strings.py
 

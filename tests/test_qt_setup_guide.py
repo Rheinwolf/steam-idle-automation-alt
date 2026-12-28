@@ -1,4 +1,4 @@
-"""The setup assistant (v5.2.9) on top of a real main window, and what it leaves for afterwards."""
+"""The setup assistant (v2.9.1) on top of a real main window, and what it leaves for afterwards."""
 import importlib.util
 import os
 import sys
@@ -62,7 +62,7 @@ class GuideTest(unittest.TestCase):
         return {k: v for k, v in vars(self.s).items() if k not in ("steam_id", "setup_seen", "qt_list_seen")}     # measured, not chosen
 
     def test_the_hours_go_into_the_plan(self):
-        """v5.5.4: the hours belong to the first block of the plan, and they count at once."""
+        """v3.1.7: the hours belong to the first block of the plan, and they count at once."""
         plans.adopt(self.s)
         guide = self.gd.open_guide(self.win)
         guide.go(self.gd.STEPS.index("goal"))

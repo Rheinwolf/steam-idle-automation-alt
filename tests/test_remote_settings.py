@@ -1,4 +1,4 @@
-"""The settings of the program on the phone (v5.3.6): what a phone sees, what it may change and what stays on the PC."""
+"""The settings of the program on the phone (v2.9.8): what a phone sees, what it may change and what stays on the PC."""
 from __future__ import annotations
 
 import json
@@ -64,7 +64,7 @@ class DeskTest(unittest.TestCase):
                     self.assertTrue(item.get("name") or item.get("text"), (lang, p["key"], item))
 
     def test_save_button(self):
-        """v5.5.3: what builds the list anew waits in the app; the PC shows it, checks it and stores all of it at once."""
+        """v3.1.6: what builds the list anew waits in the app; the PC shows it, checks it and stores all of it at once."""
         who = rs.Asker("control", True, "Pixel", True, True)
         self.assertNotIn("save", self.row("excluded"))                  # an older app changes it right away
         self.assertTrue(self.row("excluded", who)["save"])
@@ -88,7 +88,7 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.desk().change({"values": {}, "group": "run"}, who)["message"], "")
 
     def test_the_playtime_page_of_a_newer_app(self):
-        """v5.5.4: blocks come, go and move; the menu has no such page any more, the app opens it from its Playtime page."""
+        """v3.1.7: blocks come, go and move; the menu has no such page any more, the app opens it from its Playtime page."""
         who = rs.Asker("control", True, "Pixel", True, True, True)
         menus = [{g["key"] for a in self.desk().overview(w)["areas"] for g in a["groups"]} for w in (who, rs.Asker("control", True, "", True, True))]
         self.assertEqual(menus[1] - menus[0], {"run", "boom"})
@@ -225,7 +225,7 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.row("excluded")["lock"], "long")
         self.assertEqual(self.refused("excluded", "440"), "only_pc")
 
-    # -- v5.5.2: buttons, and what stays on the PC -------------------------------------------------------------------
+    # -- v3.1.5: buttons, and what stays on the PC -------------------------------------------------------------------
     def test_buttons(self):
         pressed = []
         desk = rs.Desk(self.s, "en", store=lambda *_a: None, log=self.lines.append, presses={"net:net_check": lambda: pressed.append(1)})
@@ -306,7 +306,7 @@ class ServerModeTest(unittest.TestCase):
         self.again.assert_called_once()
 
     def test_the_save_button_begins_the_run_anew(self) -> None:
-        """v5.5.3: all changes are stored at once, then the run is told once to stop everything and begin again."""
+        """v3.1.6: all changes are stored at once, then the run is told once to stop everything and begin again."""
         from steam_idle.headless import PLAYTIME
         e, run = self.engine, mock.Mock()
         run.retarget.return_value = (2, 5)

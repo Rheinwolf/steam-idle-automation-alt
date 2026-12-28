@@ -1,4 +1,4 @@
-"""Texts of the price history of the whole market and of the updating rules (v4.8.2), all 17 languages.
+"""Texts of the price history of the whole market and of the updating rules (v2.4.4), all 17 languages.
 
 One line per text, in the order of :data:`KEYS`; merged into :data:`i18n.TEXTS`. The intervals are made at the end.
 """

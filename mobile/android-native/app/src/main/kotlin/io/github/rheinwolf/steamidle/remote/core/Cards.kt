@@ -12,7 +12,7 @@ data class CameCard(val at: Long, val appid: Int, val name: String, val card: St
     constructor(j: JSONObject) : this(j.optLong("at"), j.optInt("appid"), j.text("name"), j.text("card"), j.optInt("left"))
 }
 
-/** "cards" in the details of the PC (v5.4.2): every open trading card in one sweep. */
+/** "cards" in the details of the PC (v3.0.4): every open trading card in one sweep. */
 data class Cards(
     val on: Boolean, val stopping: Boolean, val paused: Boolean, val loading: Boolean, val loaded: Boolean, val ready: Boolean, val hold: Boolean, val error: String,
     val games: List<CardGame>, val count: Int, val drops: Int, val minutes: Int?, val arrived: Int, val came: List<CameCard>,

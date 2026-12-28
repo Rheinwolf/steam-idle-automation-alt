@@ -1,4 +1,4 @@
-"""v3.8.9: caches + Steam catalog in ONE settings group, and the profile check that never
+"""v1.4.6: caches + Steam catalog in ONE settings group, and the profile check that never
 reached the rest of Steam (a 6-hour rule made every answer old before a ~2-day run was through)."""
 
 import math

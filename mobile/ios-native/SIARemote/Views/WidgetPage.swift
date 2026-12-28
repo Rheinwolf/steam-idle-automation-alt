@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The widgets for the home screen (v5.5.0): what they look like with the real numbers, how one gets there, and why one may stay empty.
+/// The widgets for the home screen (v3.1.3): what they look like with the real numbers, how one gets there, and why one may stay empty.
 /// The settings themselves belong to each widget, iOS opens them there.
 struct WidgetPage: View {
     @Environment(\.colorScheme) private var scheme

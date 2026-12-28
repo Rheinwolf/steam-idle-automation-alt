@@ -1,7 +1,7 @@
-"""Playlists, "paid games only" (v4.5.1) and free and paid games apart (v5.4.1) in the Qt window: the page to edit them and what the overview needs.
+"""Playlists, "paid games only" (v2.0.8) and free and paid games apart (v3.0.3) in the Qt window: the page to edit them and what the overview needs.
 
 The rules live in :mod:`steam_idle.playlists`; a change goes through ``win.set_option`` like every setting,
-so the engine hears of it and a running list follows at once. The options of a list wait for the Save button (v5.5.3): a click
+so the engine hears of it and a running list follows at once. The options of a list wait for the Save button (v3.1.6): a click
 on a number used to count the whole library again and to rebuild the running list, which took minutes with 5,000 games.
 """
 from __future__ import annotations
@@ -90,7 +90,7 @@ def choose(win, ident: str) -> None:
 
 
 def in_use(s: Any) -> set[str]:
-    """What a run takes its games from: the lists in the blocks of the plan (v5.5.4), or the chosen list."""
+    """What a run takes its games from: the lists in the blocks of the plan (v3.1.7), or the chosen list."""
     plan = plans.active(s)
     if plan is None:
         return {s.playlist_active}
@@ -153,7 +153,7 @@ class PlaylistsDialog(ToolDialog):
         self.shown = next((p["id"] for p in s.playlists if p["id"] in in_use(s)), "") or (
             "" if self.planned else s.playlist_active) or self._first()
         self.filling = False
-        self.dirty = False                      # v5.5.3: options were changed and wait for "Save"
+        self.dirty = False                      # v3.1.6: options were changed and wait for "Save"
         self._counted: Any = None
         self._running: frozenset[int] = frozenset()
 
@@ -494,7 +494,7 @@ class PlaylistsDialog(ToolDialog):
                        unsold=self.unsold.box.isChecked(), **sorts)
 
     def _keep(self) -> None:
-        """An option was changed: it only waits (v5.5.3)."""
+        """An option was changed: it only waits (v3.1.6)."""
         if self.filling:
             return
         self.dirty = bool(self._values())

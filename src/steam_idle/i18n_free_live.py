@@ -1,4 +1,4 @@
-"""Texts for new free packages straight from Steam's list of changes (v4.2.7), in all 17 languages.
+"""Texts for new free packages straight from Steam's list of changes (v1.8.4), in all 17 languages.
 
 One row per key, in the order of ``LANGS``.
 """

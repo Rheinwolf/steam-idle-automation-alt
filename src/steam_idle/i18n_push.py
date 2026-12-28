@@ -1,4 +1,4 @@
-"""Texts of the push messages to the phone (v4.3.1), in all 17 languages.
+"""Texts of the push messages to the phone (v1.8.8), in all 17 languages.
 
 One row per key, in the order of ``LANGS``. ``packaging/phone_push_l10n.py`` writes the ``push_…`` rows
 into the phone apps, so all of them say the same thing.

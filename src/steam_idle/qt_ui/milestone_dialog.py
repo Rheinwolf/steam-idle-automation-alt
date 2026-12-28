@@ -1,4 +1,4 @@
-"""The party at a goal (v5.4.4): the picture, a little confetti, and the note that leads here."""
+"""The party at a goal (v3.0.7): the picture, a little confetti, and the note that leads here."""
 from __future__ import annotations
 
 import contextlib

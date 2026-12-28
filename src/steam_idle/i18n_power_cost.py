@@ -1,4 +1,4 @@
-"""Texts of "what idling costs in electricity" (v5.4.6) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "what idling costs in electricity" (v3.0.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

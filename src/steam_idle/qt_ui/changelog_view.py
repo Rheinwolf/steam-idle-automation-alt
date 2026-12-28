@@ -1,4 +1,4 @@
-"""The change log in a window (v4.1.4): versions on the left, their text on the right."""
+"""The change log in a window (v1.7.1): versions on the left, their text on the right."""
 from __future__ import annotations
 
 import contextlib
@@ -22,7 +22,7 @@ LOOK_MS = 3 * 60 * 1000         # how often an open window looks whether a versi
 class ChangelogView(QWidget):
     """``upto`` = the version that is offered; everything above the installed one counts as new.
 
-    v4.6.3: ``fetch`` asks GitHub which versions are finished, ``go_back(version, view)`` changes to an older one.
+    v2.2.0: ``fetch`` asks GitHub which versions are finished, ``go_back(version, view)`` changes to an older one.
     """
 
     def __init__(self, win, upto: str, releases: Iterable[updater.ReleaseInfo] = (), parent=None,
@@ -74,7 +74,7 @@ class ChangelogView(QWidget):
         self._look()
 
     def _load(self) -> None:
-        """What the cache holds comes first, what is new a moment later. v4.7.7: neither is read in the
+        """What the cache holds comes first, what is new a moment later. v2.3.9: neither is read in the
         window's own thread: it had to wait there whenever a big list was being saved."""
         settings, language, upto, releases = self.win.settings, self.t.language, self.upto, self.releases
 
@@ -91,7 +91,7 @@ class ChangelogView(QWidget):
 
         in_background(self, work, self.loaded)
 
-    # -- v4.6.3: finished yet? -------------------------------------------------------------
+    # -- v2.2.0: finished yet? -------------------------------------------------------------
     def _look(self) -> None:
         if self.fetch is not None:
             in_background(self, self.fetch, self.looked)
@@ -166,7 +166,7 @@ class ChangelogView(QWidget):
         self.text.verticalScrollBar().setValue(0)
         self._offer(next(iter(wanted)) if len(wanted) == 1 else "")
 
-    # -- v4.6.3: what can be done with this version -------------------------------------------
+    # -- v2.2.0: what can be done with this version -------------------------------------------
     def _offer(self, version: str) -> None:
         waits = [r.version for r in self.releases if r.unfinished]
         self.picked = version if self.go_back is not None and version_back.possible(version, unfinished=waits) else ""

@@ -1,4 +1,4 @@
-"""Texts of the start in stages (v4.4.7), all 17 languages."""
+"""Texts of the start in stages (v2.0.4), all 17 languages."""
 from __future__ import annotations
 
 from .i18n_family import LANGS
@@ -95,7 +95,7 @@ _ROWS = {
         "沒有總覽也繼續（秒後）", "개요 없이도 계속하기까지(초)", "المتابعة بدون النظرة العامة بعد (ثوانٍ)",
         "अवलोकन के बिना भी आगे बढ़ें (सेकंड बाद)",
     ),
-    # v4.9.4: the pages behind the overview
+    # v2.5.6: the pages behind the overview
     "stp_title": (
         "Pages behind the overview:",
         "Seiten hinter der Übersicht:",

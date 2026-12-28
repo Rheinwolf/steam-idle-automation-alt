@@ -1,9 +1,9 @@
-"""A pretend GitHub for the test of the Android updater (v4.9.0, packaging/android_tour.sh).
+"""A pretend GitHub for the test of the Android updater (v2.5.2, packaging/android_tour.sh).
 
-    python mobile/tool/fake_github.py --port 18791 99.0.0=app-release.apk 5.1.0=old.apk
+    python mobile/tool/fake_github.py --port 18791 99.0.0=app-release.apk 2.7.2=old.apk
 
 Answers /releases and /releases/tags/v… like GitHub's API with finished releases, serves their files and, under /main/,
-the change logs of this folder (v5.1.3). Listens only on this computer.
+the change logs of this folder (v2.7.5). Listens only on this computer.
 """
 from __future__ import annotations
 

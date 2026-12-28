@@ -1,4 +1,4 @@
-"""Savegame tab (v3.9.0): every game of the library next to the saves found for it.
+"""Savegame tab (v1.4.7): every game of the library next to the saves found for it.
 
 Pure logic only, so it is easy to test. The tab itself lives in ``app.py``.
 

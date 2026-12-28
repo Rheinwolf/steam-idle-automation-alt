@@ -117,7 +117,7 @@ def add_tabs(bar, tabs: Iterable[tuple[str, str]], pick: Callable[[str], Any]) -
     """Fill a SegmentedWidget; ``pick`` gets the key of the clicked tab.
 
     QFluentWidgets hands ``True`` to the function of a clicked tab. A ``lambda key=key: …`` takes that as
-    its key, so the list then showed the games of a tab named "True": none (fixed in v4.1.5).
+    its key, so the list then showed the games of a tab named "True": none (fixed in v1.7.2).
     """
     for key, text in tabs:
         bar.addItem(key, text, functools.partial(lambda wanted, *_clicked: pick(wanted), key))
@@ -257,7 +257,7 @@ def keep_ltr(w: QWidget) -> QWidget:
 
 
 class Radio(RadioButton):
-    """With Arabic the circle belongs to the right. QFluentWidgets left it on the left and cut the text off (v5.2.9)."""
+    """With Arabic the circle belongs to the right. QFluentWidgets left it on the left and cut the text off (v2.9.1)."""
 
     def __init__(self, text: str, parent=None) -> None:
         super().__init__(parent)

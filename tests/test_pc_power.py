@@ -1,4 +1,4 @@
-"""Keep the PC awake, put it to sleep afterwards (v5.1.7). No test touches the PC: the system is a stand-in."""
+"""Keep the PC awake, put it to sleep afterwards (v2.7.9). No test touches the PC: the system is a stand-in."""
 from __future__ import annotations
 
 import importlib.util

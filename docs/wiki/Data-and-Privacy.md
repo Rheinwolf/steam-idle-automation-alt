@@ -11,56 +11,56 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `config.json` | all settings |
 | `done.json` / `achievements_done.json` | finished games (so you can stop and continue) |
 | `claimed_free.json` | claimed and skipped free packages, activation counter |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches of Steam store data; `free_cache.json` and `appdetails_cache.json` are saved readable, one entry per line (3.3.8) |
-| `steam_catalog.json` (3.6.2) | all caches, in their own folder (default `<data folder>\cache`, changeable in the settings); new in 3.6.2: `steam_catalog.json` = every app on Steam with its achievement count |
-| `steam_cache.db` (3.7.4) | every cache in one SQLite file in the cache folder (catalog, profile check, Free Packages search, store details, prices, tags, license kinds); the JSON caches above are taken over once and then deleted. *Settings → Cache management*: refresh, delete, export as JSON, memory only |
-| `store_pictures.db` (4.5.7) | Game pictures (Steam, SteamGridDB) |
-| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Game list, Steam Family, Wishlist, Inventory, Market prices, Stock of the trading bot, Newest mod versions |
-| `ping_history` / `steam_cache.db` (4.7.2) | Ping history. How long phone and PC needed to answer each other. The phone app shows it. It only exists here, so "Refresh" changes nothing and deleting it is final. |
-| `net_history` / `steam_cache.db` (5.2.3) | Outages of the internet: start, end, length and what the comparison with Steam found. It only exists here, so deleting it is final. |
-| `store_pictures.db` (4.1.7) | Pictures of the whole Steam store, only if you switched them on |
-| `family.json` (4.1.2) | Steam family: members, shared games, last played |
-| `changelog_cache` / `steam_cache.db` (4.5.6) | Change log, loaded from GitHub |
-| `steam_packages` / `steam_cache.db` (4.6.2) | Package catalog: every package of Steam: name, price, contents, also those outside the Store. Refresh asks for prices and changes and deletes nothing. |
-| `price_history` / `steam_cache.db` (4.7.6) | Price histories: what items used to cost and what your inventory was worth. Refresh marks them as old, the next look asks Steam again; nothing is lost. |
-| `inventory_log` / `steam_cache.db` (4.7.8) | History of the inventory: How many of each item you had and when, with prices. It only exists here, so "Refresh" changes nothing and deleting it is final. |
-| `market_catalog` / `steam_cache.db` (4.7.6) | Steam market: every item of the Steam market with price and offers. Refresh walks through the market again and deletes nothing. |
-| `market_history.db` (4.8.2) | Price histories of the market: What every item on the Steam market used to cost, in a file of its own (market_history.db). Refreshing goes on loading what is missing. |
-| `card_swaps` / `steam_cache.db` (5.0.3) | Your friend list and the trading cards of the people you compared with. |
-| `friend_hours` / `steam_cache.db` (5.4.9) | Your friend list and the hours of your friends in their games, as Steam shows them to everybody. |
-| `market_watch.json` (4.9.9) | Watch list / Price alarm |
-| `own_games.json` (4.1.5) | your own games of the last minutes, so that the next program does not take them for another device |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches of Steam store data; `free_cache.json` and `appdetails_cache.json` are saved readable, one entry per line (0.9.5) |
+| `steam_catalog.json` (1.1.9) | all caches, in their own folder (default `<data folder>\cache`, changeable in the settings); new in 1.1.9: `steam_catalog.json` = every app on Steam with its achievement count |
+| `steam_cache.db` (1.3.1) | every cache in one SQLite file in the cache folder (catalog, profile check, Free Packages search, store details, prices, tags, license kinds); the JSON caches above are taken over once and then deleted. *Settings → Cache management*: refresh, delete, export as JSON, memory only |
+| `store_pictures.db` (2.1.4) | Game pictures (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | Game list, Steam Family, Wishlist, Inventory, Market prices, Stock of the trading bot, Newest mod versions |
+| `ping_history` / `steam_cache.db` (2.3.3) | Ping history. How long phone and PC needed to answer each other. The phone app shows it. It only exists here, so "Refresh" changes nothing and deleting it is final. |
+| `net_history` / `steam_cache.db` (2.8.5) | Outages of the internet: start, end, length and what the comparison with Steam found. It only exists here, so deleting it is final. |
+| `store_pictures.db` (1.7.4) | Pictures of the whole Steam store, only if you switched them on |
+| `family.json` (1.6.9) | Steam family: members, shared games, last played |
+| `changelog_cache` / `steam_cache.db` (2.1.3) | Change log, loaded from GitHub |
+| `steam_packages` / `steam_cache.db` (2.1.9) | Package catalog: every package of Steam: name, price, contents, also those outside the Store. Refresh asks for prices and changes and deletes nothing. |
+| `price_history` / `steam_cache.db` (2.3.8) | Price histories: what items used to cost and what your inventory was worth. Refresh marks them as old, the next look asks Steam again; nothing is lost. |
+| `inventory_log` / `steam_cache.db` (2.4.0) | History of the inventory: How many of each item you had and when, with prices. It only exists here, so "Refresh" changes nothing and deleting it is final. |
+| `market_catalog` / `steam_cache.db` (2.3.8) | Steam market: every item of the Steam market with price and offers. Refresh walks through the market again and deletes nothing. |
+| `market_history.db` (2.4.4) | Price histories of the market: What every item on the Steam market used to cost, in a file of its own (market_history.db). Refreshing goes on loading what is missing. |
+| `card_swaps` / `steam_cache.db` (2.6.5) | Your friend list and the trading cards of the people you compared with. |
+| `friend_hours` / `steam_cache.db` (3.1.2) | Your friend list and the hours of your friends in their games, as Steam shows them to everybody. Names and hours of your friends then go from this PC to the phone, always over the encrypted line. The phone stores none of it. (3.2.1) |
+| `market_watch.json` (2.6.1) | Watch list / Price alarm |
+| `own_games.json` (1.7.2) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |
 | `window_python.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
 | `first_seen.json` | when a game first appeared (refund protection) |
 | `own_prices.json` | your own prices (price-per-hour target) |
-| `own_times.json` (4.0.7) | your own playthrough times |
-| `rank_hunter.json` (4.3.8) | measured total playtime and the last answer of Steam Ladder; your place at every look (5.3.0) |
+| `own_times.json` (1.6.4) | your own playthrough times |
+| `rank_hunter.json` (1.9.5) | measured total playtime and the last answer of Steam Ladder; your place at every look (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | watcher and deal alarm memory |
-| `release_calendar.json` (5.1.9) | dates of the release calendar, what was already reported, muted games |
-| `free_live.json` (4.2.7) | live finds and free packages that are not out yet (Steam's list of changes) |
-| `phone_push.json` (4.3.1) | push messages still waiting, today's count and the time of the offline alarm |
-| `morning_report.json` (4.3.9) | Picture of your library for the good-morning report, and the last report |
-| `messenger.json`, `messenger_post.json` (4.9.6) | Messenger: keys and chats of this PC, encrypted, and sealed letters still waiting for their reader |
-| `rgb_restore.json` (4.5.2) | The old PC lighting, so that it can come back; only there while the program controls it |
-| `steam_login_profile/phone_login.json` (4.4.6) | Steam sign-in with the phone: Keep this sign-in encrypted and renew it by itself |
+| `release_calendar.json` (2.8.1) | dates of the release calendar, what was already reported, muted games |
+| `free_live.json` (1.8.4) | live finds and free packages that are not out yet (Steam's list of changes) |
+| `phone_push.json` (1.8.8) | push messages still waiting, today's count and the time of the offline alarm |
+| `morning_report.json` (1.9.6) | Picture of your library for the good-morning report, and the last report |
+| `messenger.json`, `messenger_post.json` (2.5.8) | Messenger: keys and chats of this PC, encrypted, and sealed letters still waiting for their reader |
+| `rgb_restore.json` (2.0.9) | The old PC lighting, so that it can come back; only there while the program controls it |
+| `steam_login_profile/phone_login.json` (2.0.3) | Steam sign-in with the phone: Keep this sign-in encrypted and renew it by itself |
 | `keys_redeemed.json` | redeemed keys, **masked** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | phone remote certificate |
 | `steam_idle.log` (+ parts) | log file |
-| `self_destruct_….log` (5.0.4) | Self-destruct mode: crash logs, one per run |
-| `self_destruct_backup/` (5.0.4) | Self-destruct mode: copies of settings, lists and databases from before the last three starts |
-| `accounts/` (4.0.2) | lists and settings of the accounts not in use, one folder per account, secrets encrypted; `steam_backup/` holds the backups of the Steam settings. The transfer package only contains the login data of the account in use |
-| `version_backups/`, `version_back_*.json` (4.6.3) | Downgrade: Copy settings and lists before a downgrade |
-| `screenshots/` (4.0.6) | backups of deleted screenshots (`shots_backup_dir` changes the folder). Names of Workshop items are asked from Steam without your account and cached |
-| `control_….json` (3.9.8) | how the command line finds the running program (port and one-time key, only readable by you, deleted when the program ends) |
+| `self_destruct_….log` (2.6.6) | Self-destruct mode: crash logs, one per run |
+| `self_destruct_backup/` (2.6.6) | Self-destruct mode: copies of settings, lists and databases from before the last three starts |
+| `accounts/` (1.5.9) | lists and settings of the accounts not in use, one folder per account, secrets encrypted; `steam_backup/` holds the backups of the Steam settings. The transfer package only contains the login data of the account in use |
+| `version_backups/`, `version_back_*.json` (2.2.0) | Downgrade: Copy settings and lists before a downgrade |
+| `screenshots/` (1.6.3) | backups of deleted screenshots (`shots_backup_dir` changes the folder). Names of Workshop items are asked from Steam without your account and cached |
+| `control_….json` (1.5.5) | how the command line finds the running program (port and one-time key, only readable by you, deleted when the program ends) |
 | `savegames/`, `collections_backup/` | backups |
 | `location.json` (per user) | which data folder is active |
 
-## Readable, sorted files (3.6.0)
+## Readable, sorted files (1.1.7)
 
 All JSON files are saved readable, one entry per line, with their entries sorted A to Z and 0 to infinity (AppIDs by value: 9, 10, 100). A new entry, for example a newly checked game, is filed in its place instead of at the end. Lists whose order matters (collection rules, search results, timelines) keep their order. The log file is not changed.
 
-## Safe saving and recovery (3.4.5)
+## Safe saving and recovery (1.0.2)
 
 - Every file is first written to a temporary file with a unique name, checked, and only then swapped in. A crash, power cut or full disk leaves the previous version untouched.
 - Before each save, the last good version is kept as `<file>.bak` (one copy per file). If a file is damaged on start, the program restores it from `.bak` automatically, keeps the damaged one as `<file>.corrupt` and tells you so.
@@ -69,31 +69,31 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 ## What goes where
 
 - The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder and GitHub (update check).
-- If you choose push for updates (4.2.8), also to ntfy.sh: it sees your IP address and the program's version. It gets nothing else from the program.
+- If you choose push for updates (1.8.5), also to ntfy.sh: it sees your IP address and the program's version. It gets nothing else from the program.
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.
-- Phone remote on the road (4.5.9, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
-- Internet and IP addresses (5.2.3): Asks Cloudflare from which address this PC comes, and only while somebody looks at the overview on the PC or the phone. Nothing else is sent.
-- Notifications – straight from the phone app (4.7.5): Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
-- Messenger (4.9.6): Every message is sealed on the sending device and only opens on the receiving ones (HPKE with X25519 and AES-256, signed with Ed25519). Neither Cloudflare can read it nor, between two phones, the PC in the middle. The PC sees who writes to whom and when, and about how much. Cloudflare only sees that something passes by.
-- The settings of the program on the phone (5.3.6): **Still only on the PC:** tables, sign-ins, buttons, the design and a few things that could lock you out. Passwords and keys never travel, the phone only sees whether one is stored. More will follow step by step.
-- Messenger (5.3.3): With the same settings on all devices, those that take part tell each other their settings, sealed like every message. Nobody takes part without a yes on the device itself. Whoever takes part can also change settings for the others, for example when old messages are deleted.
-- News to Discord, Telegram, Home Assistant or your own address (4.9.8, only if you set it up): the message goes there directly from your PC. Discord and Telegram can read it and see your IP address. Names of games can be left out.
-- Free games at Epic, GOG and Prime Gaming (5.0.2, can be switched off): the app reads public pages of Epic, GOG and Amazon, without signing in and without cookies. The stores see your IP address; Epic and GOG also get the two letters of your country.
-- Steam Replay (5.0.6, can be switched off): when you open the year in review, the app asks Steam for your Replay, with your Steam sign-in or your Web API key. The request goes only to Steam, and nothing of the answer is saved.
+- Phone remote on the road (2.1.6, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
+- Internet and IP addresses (2.8.5): Asks Cloudflare from which address this PC comes, and only while somebody looks at the overview on the PC or the phone. Nothing else is sent.
+- Notifications – straight from the phone app (2.3.7): Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
+- Messenger (2.5.8): Every message is sealed on the sending device and only opens on the receiving ones (HPKE with X25519 and AES-256, signed with Ed25519). Neither Cloudflare can read it nor, between two phones, the PC in the middle. The PC sees who writes to whom and when, and about how much. Cloudflare only sees that something passes by.
+- The settings of the program on the phone (2.9.8): **Still only on the PC:** tables, sign-ins, buttons, the design and a few things that could lock you out. Passwords and keys never travel, the phone only sees whether one is stored. More will follow step by step.
+- Messenger (2.9.5): With the same settings on all devices, those that take part tell each other their settings, sealed like every message. Nobody takes part without a yes on the device itself. Whoever takes part can also change settings for the others, for example when old messages are deleted.
+- News to Discord, Telegram, Home Assistant or your own address (2.6.0, only if you set it up): the message goes there directly from your PC. Discord and Telegram can read it and see your IP address. Names of games can be left out.
+- Free games at Epic, GOG and Prime Gaming (2.6.4, can be switched off): the app reads public pages of Epic, GOG and Amazon, without signing in and without cookies. The stores see your IP address; Epic and GOG also get the two letters of your country.
+- Steam Replay (2.6.8, can be switched off): when you open the year in review, the app asks Steam for your Replay, with your Steam sign-in or your Web API key. The request goes only to Steam, and nothing of the answer is saved.
 
 ## Secrets
 
 - **Steam password:** never needed, never stored.
 - **All other secrets** (API key, phone pairing, AI key, IsThereAnyDeal/SteamGridDB key, remembered Steam login): in `config.json`, encrypted with AES-256-GCM (`sia1:…`). The master key lives in the system vault (Windows DPAPI, macOS keychain, Linux Secret Service) or, without one, in a key file only you can read (`master_key.json`). The log hides keys, cookies and codes automatically.
-- **New PC or account (3.7.9):** *Settings → Encryption & transfer → Create transfer package*, choose a password, copy the data folder and the package, then *Import transfer package* on the new PC.
+- **New PC or account (1.3.6):** *Settings → Encryption & transfer → Create transfer package*, choose a password, copy the data folder and the package, then *Import transfer package* on the new PC.
 - Don't share `config.json` or screenshots of the settings.
 
 ## Delete everything
 
 Uninstall the program, then delete `Documents/Steam Idle Automation` and the master key folder: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (plus the keychain entry `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
-## Looking inside steam_cache.db (3.7.4)
+## Looking inside steam_cache.db (1.3.1)
 
 `steam_cache.db` is an ordinary SQLite file, so any SQLite viewer can open it. The free [DB Browser for SQLite](https://sqlitebrowser.org) works well:
 

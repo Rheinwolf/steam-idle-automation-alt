@@ -31,7 +31,7 @@ import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.delay
 
-/** What the phone can tell a PC without opening the app (v5.5.1): the counterpart of Siri and Shortcuts on the iPhone. */
+/** What the phone can tell a PC without opening the app (v3.1.4): the counterpart of Siri and Shortcuts on the iPhone. */
 object Command {
     const val STATUS = "status"
     const val PLAYTIME = "playtime"

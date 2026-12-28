@@ -1,4 +1,4 @@
-"""Swapping spare cards with friends (v5.0.3): who has something, card for card, and the way to Steam's own page.
+"""Swapping spare cards with friends (v2.6.5): who has something, card for card, and the way to Steam's own page.
 
 Nothing is sent from here. "Open the trade page" opens the browser; the person puts the offer together, sends it
 and confirms it there. What fits is decided in :mod:`steam_idle.card_swap`.

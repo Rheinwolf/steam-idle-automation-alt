@@ -1,14 +1,14 @@
-"""Playlists and "paid games only" (v4.5.1): what a Playtime run is made of.
+"""Playlists and "paid games only" (v2.0.8): what a Playtime run is made of.
 
 A run normally takes every game the library filters let through. Now something else can be chosen:
 
 * a **playlist**: up to 32 favourites (Steam runs no more at once) that start with one button and by
   default run without any target until somebody stops them,
 * **paid games only** (:data:`PAID`): the whole library, but only games that cost money,
-* **free games only** (:data:`FREE`), and both kinds one after the other (v5.4.1): free games first
+* **free games only** (:data:`FREE`), and both kinds one after the other (v3.0.3): free games first
   (:data:`FREE_FIRST`) or paid games first (:data:`PAID_FIRST`). The two kinds are never mixed: each has its
   own table, the second one begins when the first is through, and inside each the chosen order counts.
-* **every game for a few minutes** (:data:`TOUCH`, v5.4.1): no game of the library stays "never played". Games
+* **every game for a few minutes** (:data:`TOUCH`, v3.0.3): no game of the library stays "never played". Games
   that have the minutes already are left out; ``touch_games`` says which games and in which order.
 
 It stays one and the same Playtime run, so stopping, pausing, schedules, the phone, the hand-over
@@ -224,7 +224,7 @@ def paid() -> Optional[frozenset[int]]:
     return _paid
 
 
-# -- free or paid: every game belongs to one side (v5.4.1) ------------------------------------------
+# -- free or paid: every game belongs to one side (v3.0.3) ------------------------------------------
 _groups: Optional[dict[int, str]] = None    # AppID -> one of GROUPS, None = the prices have not been looked at yet
 
 
@@ -262,7 +262,7 @@ def games_of(settings: Any) -> str:
 
 
 def plan(settings: Any) -> Any:
-    """v5.5.4: the plan (``plans.Compiled``) this run follows. None = none; the plain settings know no such thing."""
+    """v3.1.7: the plan (``plans.Compiled``) this run follows. None = none; the plain settings know no such thing."""
     return settings.plan() if isinstance(settings, RunView) else None
 
 
@@ -370,7 +370,7 @@ def view(settings: Any) -> RunView:
 
 
 class _StillView(RunView):
-    """:class:`RunView` for one walk over the library (v5.5.3): every value is worked out once.
+    """:class:`RunView` for one walk over the library (v3.1.6): every value is worked out once.
 
     With a playlist or a mode chosen, a single value costs a look at all of its options. Asked a dozen times for each of
     5,000 games, that kept the window from answering for up to a minute. Never keep one: it does not see later changes."""
@@ -445,7 +445,7 @@ def pool(settings: Any) -> Optional[Container[int]]:
 
 
 def shown_pool(settings: Any) -> Optional[Container[int]]:
-    """The games the overview counts as part of the run (v5.4.1), None = every game.
+    """The games the overview counts as part of the run (v3.0.3), None = every game.
 
     Only for :data:`MODES`: with a playlist the table keeps the whole library, it is where games are picked."""
     if has_plan(settings):
@@ -454,7 +454,7 @@ def shown_pool(settings: Any) -> Optional[Container[int]]:
     return _allowed(active(settings)) if needs_prices(settings) and not waits_for_prices(settings) else None
 
 
-# -- one table after the other (v5.4.1) ----------------------------------------------------------------
+# -- one table after the other (v3.0.3) ----------------------------------------------------------------
 def split(settings: Any) -> tuple[str, ...]:
     """The groups in the order they run, () = one table. Takes the plain settings or a :class:`RunView`."""
     if _groups is None:
@@ -484,7 +484,7 @@ def phase(settings: Any) -> Optional[Callable[[int], int]]:
 
 
 def phases(settings: Any) -> Optional[Callable[[int, float], int]]:
-    """(AppID, hours) -> the number of the block or table the game belongs to now, None = everything together (v5.5.4)."""
+    """(AppID, hours) -> the number of the block or table the game belongs to now, None = everything together (v3.1.7)."""
     found = plan(settings)
     if found is not None:
         return found.place if len(found.stages) > 1 else None
@@ -513,7 +513,7 @@ def extra_hours(settings: Any, usual: float) -> float:
 
 
 def table_view(settings: Any) -> Any:
-    """The settings the table is drawn with: a mode with a target of its own shows that one (v5.4.1)."""
+    """The settings the table is drawn with: a mode with a target of its own shows that one (v3.0.3)."""
     if has_plan(settings):
         return still(settings if isinstance(settings, RunView) else RunView(settings))
     chosen = active(settings) if getattr(settings, "playlist_active", "") in MODES else None

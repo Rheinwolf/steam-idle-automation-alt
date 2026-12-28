@@ -1,4 +1,4 @@
-"""One button for everything (v4.4.0): what "Stop everything" ends and how long automatic starts rest.
+"""One button for everything (v1.9.7): what "Stop everything" ends and how long automatic starts rest.
 
 Plain logic without a window. It is checked against
 ``tests/fixtures/shared/stop_all.json``.

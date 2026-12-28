@@ -1,4 +1,4 @@
-"""What the operating system offers around sleep (v5.1.7): keep the PC awake, notice who uses it, put it to sleep.
+"""What the operating system offers around sleep (v2.7.9): keep the PC awake, notice who uses it, put it to sleep.
 
 Nothing is decided in here, see :mod:`pc_power`. Every answer may be "unknown": a missing tool or a refused call
 must never stop a run. Nothing is ever forced, a program with unsaved work may always say no to a shutdown.

@@ -1,4 +1,4 @@
-"""Settings block of the comparison with friends (v5.4.9): the way to the page, and the people who are never asked."""
+"""Settings block of the comparison with friends (v3.1.2): the way to the page, and the people who are never asked."""
 from __future__ import annotations
 
 import contextlib

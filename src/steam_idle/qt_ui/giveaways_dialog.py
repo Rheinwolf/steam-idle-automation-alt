@@ -1,4 +1,4 @@
-"""Free games at Epic, GOG and Prime Gaming as a list (v5.0.2). The buttons only open the page of the store."""
+"""Free games at Epic, GOG and Prime Gaming as a list (v2.6.4). The buttons only open the page of the store."""
 from __future__ import annotations
 
 import webbrowser

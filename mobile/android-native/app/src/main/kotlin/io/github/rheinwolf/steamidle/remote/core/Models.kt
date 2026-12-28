@@ -28,7 +28,7 @@ data class PushInfo(val enabled: Boolean, val topic: String, val server: String,
     )
 }
 
-/** One by one or combined: the PC (v5.3.4+) collects for all its phones. */
+/** One by one or combined: the PC (v2.9.6+) collects for all its phones. */
 data class WhenTo(val way: String, val quiet: Int, val most: Int, val every: Int, val hour: Int) {
     constructor(j: JSONObject) : this(j.text("way"), j.optInt("quiet_minutes", 5), j.optInt("max_minutes", 60), j.optInt("every_minutes", 60), j.optInt("hour", 18))
 }
@@ -45,7 +45,7 @@ data class LoginInfo(val state: String = "idle", val url: String = "", val devic
 data class RemoteEvent(val seq: Int, val kind: String, val appid: Int = 0, val name: String = "", val text: String = "", val count: Int = 0, val names: List<String> = emptyList(), val test: Boolean = false) {
     constructor(j: JSONObject) : this(
         j.optInt("seq"), j.text("kind"), j.optInt("appid"), j.text("name"), j.text("text"), j.optInt("count"),
-        j.optJSONArray("names")?.let { a -> List(a.length()) { a.optString(it) }.filter(String::isNotEmpty) }.orEmpty(), // PC v5.3.4+
+        j.optJSONArray("names")?.let { a -> List(a.length()) { a.optString(it) }.filter(String::isNotEmpty) }.orEmpty(), // PC v2.9.6+
         j.optBoolean("test"),
     )
 }
@@ -113,9 +113,9 @@ data class Net(val state: String, val seconds: Long, val board: Boolean, val rep
     constructor(j: JSONObject) : this(j.text("state"), j.optLong("seconds"), j.optBoolean("board", true), j.optJSONObject("report")?.let(::NetReport))
 }
 
-/** What this phone is to the PC and what it may do there; a PC before v4.9.5 does not say. */
-data class Me(val id: String, val role: String, val login: Boolean, val log: Boolean, val road: String) {
-    constructor(j: JSONObject) : this(j.text("id"), j.text("role"), j.optBoolean("login", true), j.optBoolean("log", true), j.text("road").ifEmpty { "-" })
+/** What this phone is to the PC and what it may do there; a PC before v2.5.7 does not say. */
+data class Me(val id: String, val role: String, val login: Boolean, val log: Boolean, val road: String, val friends: Boolean = false) {
+    constructor(j: JSONObject) : this(j.text("id"), j.text("role"), j.optBoolean("login", true), j.optBoolean("log", true), j.text("road").ifEmpty { "-" }, j.optBoolean("friends"))
     val admin get() = role == "admin"
     fun may(action: String) = role != "read" && (login || !action.startsWith("steam_login"))
 }
@@ -128,12 +128,12 @@ data class Paired(val id: String, val name: String, val facts: String, val role:
     )
 }
 
-/** The QR code with which an admin phone lets another one in (v5.2.6); [link] is empty while there is none, [why] says why there can be none. */
+/** The QR code with which an admin phone lets another one in (v2.8.8); [link] is empty while there is none, [why] says why there can be none. */
 data class Invitation(val why: String, val link: String, val role: String, val until: Long, val left: Int, val minutes: Int, val count: Int) {
     constructor(j: JSONObject) : this(j.text("why"), j.text("link"), j.text("role").ifEmpty { "control" }, j.optLong("until"), j.optInt("left"), j.optInt("minutes", 10), j.optInt("count", 1))
 }
 
-/** [shared]: everybody who comes in with the shared pairing code, null while nobody does. [invite]: null on a PC before v5.2.6. */
+/** [shared]: everybody who comes in with the shared pairing code, null while nobody does. [invite]: null on a PC before v2.8.8. */
 data class Fleet(val phones: List<Paired>, val shared: Paired?, val invite: Invitation?) {
     constructor(j: JSONObject) : this(j.list("phones").map(::Paired), Paired(j.obj("shared")).takeIf { it.seen > 0 }, j.optJSONObject("invite")?.let(::Invitation))
 }
@@ -152,11 +152,11 @@ data class Status(
         j.optJSONObject("boom")?.let(::Boom), j.optJSONObject("lists"),
     )
 
-    /** v5.4.1: the filter this list begins with, as set on the PC. A PC before that does not say. */
+    /** v3.0.3: the filter this list begins with, as set on the PC. A PC before that does not say. */
     fun startFilter(l: GameList) = lists?.text(l.api)?.takeIf { it in l.filters } ?: "all"
 }
 
-/** v5.0.4: the self-destruct mode of the PC. [phase] is "", clearing, running or stopping. [phone]: may a phone start it? (PC v5.4.0; before that it always could) */
+/** v2.6.6: the self-destruct mode of the PC. [phase] is "", clearing, running or stopping. [phone]: may a phone start it? (PC v3.0.2; before that it always could) */
 data class Boom(val phase: String, val ready: Boolean, val count: Int, val running: Int, val failed: Int, val freeMb: Long, val phone: Boolean, val before: Crash?) {
     constructor(j: JSONObject) : this(j.text("phase"), j.optBoolean("ready"), j.optInt("count"), j.optInt("running"), j.optInt("failed"), j.optLong("ram_free_mb", -1), j.optBoolean("phone", true), j.optJSONObject("before")?.let(::Crash))
     val on get() = phase.isNotEmpty()
@@ -168,7 +168,7 @@ data class Crash(val crashed: Boolean, val rebooted: Boolean, val began: String,
 }
 
 /** The PC's answer to "arm": a key that works only after [seconds] and is forgotten [open] seconds later. [at] = this phone's own clock in ms.
- *  [what] (PC v5.4.0): idle, real or both; [real] of the games really start. */
+ *  [what] (PC v3.0.2): idle, real or both; [real] of the games really start. */
 data class Armed(val token: String, val seconds: Long, val open: Long, val count: Int, val needMb: Long, val freeMb: Long, val totalMb: Long, val what: String, val real: Int, val at: Long) {
     constructor(j: JSONObject, at: Long) : this(
         j.text("token"), j.optLong("seconds", 120).coerceAtLeast(120), j.optLong("open", 600), j.optInt("count"), j.optLong("need_mb"), j.optLong("ram_free_mb", -1), j.optLong("ram_total_mb", -1), j.text("what"), j.optInt("real"), at,

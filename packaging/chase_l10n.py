@@ -1,4 +1,4 @@
-"""Copies the texts of the catch-up calculator from the desktop app into the tables of the phone apps (v5.4.5).
+"""Copies the texts of the catch-up calculator from the desktop app into the tables of the phone apps (v3.0.8).
 
 Run:  python packaging/chase_l10n.py   (then packaging/relay_l10n.py and packaging/gen_mobile_strings.py)
 

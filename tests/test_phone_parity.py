@@ -1,4 +1,4 @@
-"""Both phone apps can do the same (v5.5.1): whoever builds something into one of them hears here that the other one lacks it.
+"""Both phone apps can do the same (v3.1.4): whoever builds something into one of them hears here that the other one lacks it.
 
 What only one app has stands below with its reason. Everything else that turns up on one side only is a gap.
 """

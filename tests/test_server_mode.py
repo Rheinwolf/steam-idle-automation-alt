@@ -1,4 +1,4 @@
-"""v3.9.8: command line, control line and the program without a window, end to end.
+"""v1.5.5: command line, control line and the program without a window, end to end.
 
 ``steam-idle serve`` runs as a real process against a fake Steam folder whose library is
 tests/fake_steam/fake_steamclient.c. The test logs that Steam out and closes it while games run."""

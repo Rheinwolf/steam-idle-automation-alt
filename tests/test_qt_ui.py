@@ -437,7 +437,7 @@ class QtWindowTest(unittest.TestCase):
         win.close()
 
     def test_panel_folds_in_a_narrow_window(self):
-        """v4.1.3: a page too narrow for list and panel shows the list; the saved choice stays as it is."""
+        """v1.7.0: a page too narrow for list and panel shows the list; the saved choice stays as it is."""
         from steam_idle.qt_ui import side_panel
         patcher = mock.patch.object(side_panel, "NARROW", 900)   # Windows makes no window wider than the screen
         patcher.start()
@@ -462,7 +462,7 @@ class QtWindowTest(unittest.TestCase):
         win.close()
 
     def test_names_stay_readable_in_a_narrow_window(self):
-        """v4.1.3: with all columns on, the name was squeezed to three letters; hidden buttons left gaps."""
+        """v1.7.0: with all columns on, the name was squeezed to three letters; hidden buttons left gaps."""
         from steam_idle.qt_ui.models import COL_BEAT, COL_NAME, COL_OWNER, COL_PROGRESS, COL_STATE
         win = self._window(0)
         win.resize(900, 620)

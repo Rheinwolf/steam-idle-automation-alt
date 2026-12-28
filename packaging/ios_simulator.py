@@ -1,6 +1,6 @@
 """Prints the id of the newest iPhone simulator, the plain "Pro" model if there is one.
 
-With "ipad" it looks for the big 13-inch iPad instead (v4.4.9: Apple wants pictures of that size).
+With "ipad" it looks for the big 13-inch iPad instead (v2.0.6: Apple wants pictures of that size).
 
 A folding iPhone comes last: it has two displays, and a screenshot then needs to know which one."""
 import json

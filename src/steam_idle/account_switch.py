@@ -1,4 +1,4 @@
-"""Switch between your own Steam accounts without ever touching a password (checklist K, v4.0.2).
+"""Switch between your own Steam accounts without ever touching a password (checklist K, v1.5.9).
 
 Steam itself remembers every account that signed in with "Remember me". Which of them signs in
 on the next start is decided by two plain switches, and only those are changed here:
@@ -674,7 +674,7 @@ class ProfileStore:
                 if key in values:
                     config[key] = values[key]           # a new account starts with the current values
             if PART_TARGETS in parts and "hours_per_game" in values and "plan_active" not in values:
-                for key in plans.KEYS:          # put away before v5.5.4: its own old settings become its plan
+                for key in plans.KEYS:          # put away before v3.1.7: its own old settings become its plan
                     config.pop(key, None)
             config["steam_id"] = new
             safe_store.atomic_write_json(config_file, config)

@@ -1,4 +1,4 @@
-"""v3.0.5: owned/wishlist/ignored from the Steam account and the pre-check before claiming."""
+"""v0.6.2: owned/wishlist/ignored from the Steam account and the pre-check before claiming."""
 
 import json
 import sys

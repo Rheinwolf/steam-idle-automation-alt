@@ -31,7 +31,7 @@ class SetupApp extends StatelessWidget {
 
 /// Progress of one program on the Installing page.
 class AppRun {
-  /// v4.1.6: the program let go of its games and came back in the new version.
+  /// v1.7.3: the program let go of its games and came back in the new version.
   bool handedOver = false;
   Phase phase = Phase.waiting;
   double? progress;
@@ -63,13 +63,13 @@ class SetupHome extends StatefulWidget {
 
 class SetupHomeState extends State<SetupHome> {
   /// Language of the window: the one Windows uses (German or English),
-  /// switchable on the welcome page (v3.6.9).
+  /// switchable on the welcome page (v1.2.6).
   late bool german = widget.backend.info.german;
   S get s => S(german);
   late int page = math.min(widget.startPage, 1);
   List<AppState>? apps;
   /// Desktop shortcut. Starts as it is now: kept when there is one, created for a
-  /// new installation, left out for an installed program without one (v3.6.9).
+  /// new installation, left out for an installed program without one (v1.2.6).
   final Map<AppKind, bool> desktopIcons = {};
   final Map<AppKind, AppRun> runs = {};
   final Set<AppKind> launched = {};

@@ -1,4 +1,4 @@
-"""Playthrough time and ProtonDB rating beside the Steam catalog (v4.3.3).
+"""Playthrough time and ProtonDB rating beside the Steam catalog (v1.9.0).
 
 The store search and the collection rules both ask "how long is it" and "does it run on Linux".
 Steam's catalog does not know either, so the answers come from :mod:`beat_times` (IGDB and own

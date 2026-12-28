@@ -1,4 +1,4 @@
-"""Free games at other stores in the window, the settings and the server mode (v5.0.2), without asking a store."""
+"""Free games at other stores in the window, the settings and the server mode (v2.6.4), without asking a store."""
 from __future__ import annotations
 
 import importlib.util

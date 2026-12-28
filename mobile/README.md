@@ -34,7 +34,7 @@ SIA_FAKE_PC=127.0.0.1:18765 SIA_SHOTS=/tmp/pictures ./gradlew :app:testDebugUnit
 ./gradlew :app:installDebug                   # sits next to the installed app and leaves it alone
 ./gradlew :app:assembleRelease :tour:assembleRelease && ../../packaging/android_tour.sh /tmp/tour   # on a running emulator
 
-bash packaging/build_ios_native.sh 4.8.8 app.ipa --test   # macOS only, from the top folder
+bash packaging/build_ios_native.sh 2.5.0 app.ipa --test   # macOS only, from the top folder
 ```
 
 Both apps carry the project's version (`../VERSION`). Release builds of the APK are signed with the key from the GitHub secrets `SIA_ANDROID_KEYSTORE_B64` and `SIA_ANDROID_STORE_PASSWORD`; without them the debug key is used.

@@ -1,4 +1,4 @@
-"""Steam Families (v4.1.2): which games come from the family, whose they are, and when to leave them alone.
+"""Steam Families (v1.6.9): which games come from the family, whose they are, and when to leave them alone.
 
 Read only. Three questions go to Steam, with the login the app already has:
 
@@ -35,7 +35,7 @@ from .other_device import SUMMARY_URL, Denied, Prober, parse_names, token_from_l
 SERVICE = "https://api.steampowered.com/IFamilyGroupsService/{method}/v1/"
 GROUP, LIBRARY, PLAYTIME = "GetFamilyGroupForUser", "GetSharedLibraryApps", "GetPlaytimeSummary"
 METHODS = {GROUP: "GET", LIBRARY: "GET", PLAYTIME: "POST"}   # PLAYTIME only reads, Steam just wants a POST
-FILE_NAME = "family.json"           # v4.5.7: the document "family" in steam_cache.db; the file is taken over once
+FILE_NAME = "family.json"           # v2.1.4: the document "family" in steam_cache.db; the file is taken over once
 VERSION = 1
 TIMEOUT = 30.0
 RETRY_SECONDS = 600.0                # after an error, automatic loads wait this long
@@ -477,7 +477,7 @@ def update_held(games: Iterable[Game], settings: Any, now: Optional[float] = Non
 
 
 def held(appid: int, achievements: bool = False) -> str:
-    """Why the game stays out of the runs; no licence (v4.1.8) comes before every family rule."""
+    """Why the game stays out of the runs; no licence (v1.7.5) comes before every family rule."""
     return licence.held(appid) or _held[achievements].get(appid, "")
 
 

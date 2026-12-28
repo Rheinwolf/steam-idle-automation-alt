@@ -1,4 +1,4 @@
-"""Tripwire in the settings: what the last check said, every open problem with its offset, cause and repair (v5.2.4)."""
+"""Tripwire in the settings: what the last check said, every open problem with its offset, cause and repair (v2.8.6)."""
 from __future__ import annotations
 
 import contextlib

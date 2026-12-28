@@ -1,4 +1,4 @@
-"""3.4.5: the claimer takes titles in the order the list shows."""
+"""1.0.2: the claimer takes titles in the order the list shows."""
 import unittest
 
 from steam_idle.freepackages import FreeItem, sort_view_items

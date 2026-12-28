@@ -1,4 +1,4 @@
-"""Inventory and market (v4.0.4): rules, readers and the desk both windows use. Steam is never asked."""
+"""Inventory and market (v1.6.1): rules, readers and the desk both windows use. Steam is never asked."""
 import json
 import tempfile
 import time

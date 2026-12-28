@@ -1,4 +1,4 @@
-"""A Setup updates the running program (v4.1.6): the talk between the two, and the texts and names both sides share."""
+"""A Setup updates the running program (v1.7.3): the talk between the two, and the texts and names both sides share."""
 import json
 import os
 import subprocess
@@ -53,9 +53,9 @@ class SetupLiveTest(unittest.TestCase):
 
     def test_request_is_answered_once(self):
         self.live.tick(True)
-        self.ask(version="4.1.6")
+        self.ask(version="1.7.3")
         request = self.live.tick(True)
-        self.assertEqual((request.pid, request.token, request.version), (4242, TOKEN, "4.1.6"))
+        self.assertEqual((request.pid, request.token, request.version), (4242, TOKEN, "1.7.3"))
         self.assertIn(f"Heard-{os.getpid()}-{TOKEN}", names(self.folder))
         self.assertIsNone(self.live.tick(True))
         self.live.refuse()
@@ -126,7 +126,7 @@ class SetupLiveTest(unittest.TestCase):
         rec = handoff.HandoffJob(mode="idle", appid=480, name="Spacewar", pid=me, created=handoff.pid_created(me),
                                  stop_file=str(stop), seconds=60.0, started_wall=1.0)
         old = time.time() - 3000
-        handoff.save_app_handoff(self.baton, handoff.Handoff("python", me, old, "4.1.6", [rec], ["playtime"]))
+        handoff.save_app_handoff(self.baton, handoff.Handoff("python", me, old, "1.7.3", [rec], ["playtime"]))
         handoff.write_worker_handoff(stop, old)
         self.assertIsNone(handoff.load_app_handoff(self.baton, "python", consume=False), "would be too old")
         self.wait(on_sleep=lambda _n: self.signs.request_file.unlink(missing_ok=True))

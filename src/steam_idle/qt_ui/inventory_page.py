@@ -1,4 +1,4 @@
-"""The Inventory page (v4.3.6): every Steam inventory as one list, filters, protection and a bulk sale.
+"""The Inventory page (v1.9.3): every Steam inventory as one list, filters, protection and a bulk sale.
 
 What may be sold is decided in :mod:`steam_idle.inventory` and :mod:`steam_idle.market_desk`; this page only
 shows it. Nothing is sent before the person has said yes to the exact list.
@@ -231,7 +231,7 @@ class InventoryPage(QWidget):
         self.dialog: Optional[MarketDialog] = None
         self._asking = False
         win.live.engine.stop_tools["inventory"] = (lambda: self.desk and self.desk.stop(),
-                                                   lambda: bool(self.desk and self.desk.busy))     # v4.4.0
+                                                   lambda: bool(self.desk and self.desk.busy))     # v1.9.7
         t, s = self.t, win.settings
 
         outer = QHBoxLayout(self)
@@ -522,7 +522,7 @@ class InventoryPage(QWidget):
             self.note_log()
         self.refresh()
 
-    # -- the logbook (v4.7.8) ------------------------------------------------------------------------
+    # -- the logbook (v2.4.0) ------------------------------------------------------------------------
     def note_log(self) -> None:
         """The rules have changed: write the state of now down, from the list or with a new reading."""
         desk = self.desk or self.open_desk()        # the settings may be used before this page was ever open
@@ -620,7 +620,7 @@ class InventoryPage(QWidget):
             self.moved.emit()
 
     def _refresh_soon(self) -> None:
-        # v4.8.0: nobody sees the lists while another page is open; showEvent and the end of the work bring them up to date
+        # v2.4.2: nobody sees the lists while another page is open; showEvent and the end of the work bring them up to date
         if not self._soon.isActive() and (self.isVisible() or self.desk is None or not self.desk.busy):
             self._soon.start()
 

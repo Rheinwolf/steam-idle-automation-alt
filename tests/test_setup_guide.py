@@ -1,4 +1,4 @@
-"""Setup assistant (v5.2.9) without its window: what an answer changes, who sees it, where the caches go."""
+"""Setup assistant (v2.9.1) without its window: what an answer changes, who sees it, where the caches go."""
 import json
 import tempfile
 import unittest

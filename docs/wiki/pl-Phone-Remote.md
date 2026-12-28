@@ -12,7 +12,7 @@ Steruj programem na komputerze z telefonu – bez chmury, bez konta. Telefon roz
 
 ## Włączanie (komputer)
 
-*Ustawienia → Pilot w telefonie* (5.2.7)
+*Ustawienia → Pilot w telefonie* (2.8.9)
 
 **1. Włącz**
 
@@ -54,160 +54,166 @@ Przegląd z postępem i pozostałym czasem; start/stop Czasu gry, Osiągnięć i
 
 - **Domyślnie wyłączony.**
 - Każde żądanie wymaga kodu parowania; 10 błędnych kodów blokuje adres na minutę. *Nowy kod* rozłącza wszystkie telefony.
-- **Szyfrowanie (3.2.1):** HTTPS z certyfikatem, który komputer tworzy sam. Kod QR zawiera jego odcisk, więc aplikacja akceptuje tylko *twój* komputer (pinning) – nikt w tej samej sieci Wi-Fi nie podsłucha. Od 3.2.6 certyfikat jest tworzony sprawdzoną biblioteką `cryptography`/OpenSSL.
+- **Szyfrowanie (0.7.7):** HTTPS z certyfikatem, który komputer tworzy sam. Kod QR zawiera jego odcisk, więc aplikacja akceptuje tylko *twój* komputer (pinning) – nikt w tej samej sieci Wi-Fi nie podsłucha. Od 0.8.2 certyfikat jest tworzony sprawdzoną biblioteką `cryptography`/OpenSSL.
 - **Nowy certyfikat:** nigdy / przy każdym starcie (domyślnie) / co X dni lub tygodni. Sparowane telefony przejmują go same.
 - Przeglądarka ostrzega raz na certyfikat (własnoręcznie podpisany) – to normalne.
 
-## Pozostaje sparowany (3.6.5)
+## Pozostaje sparowany (1.2.2)
 
 - Kod parowania, hasło parowania, klucz API Steam, klucz IsThereAnyDeal i klucz AI są zapisane **zaszyfrowane** w `config.json` (DPAPI Windows – tylko Twoje konto Windows na tym PC może je otworzyć). Jawne wartości ze starszych wersji są szyfrowane przy pierwszym uruchomieniu. Po ponownym uruchomieniu aplikacji lub PC telefon po prostu łączy się ponownie.
 - Aplikacja na telefon trzyma parowania w bezpiecznym magazynie telefonu (Keystore / Keychain).
 - **Nowy adres IP?** Aplikacja pyta w sieci domowej o swój PC (po identyfikatorze utworzonym z hasła parowania) i sama przejmuje nowy adres. iPhone: aplikacje instalowane przez sideloading mogą nie móc wysłać tego wyszukiwania – wpisz nowy adres raz.
 
-## Kody jednorazowe (3.6.5)
+## Kody jednorazowe (1.2.2)
 
 - Aplikacja nie wysyła już stałego kodu, tylko **8-cyfrowy kod jednorazowy** (TOTP, RFC 6238, HMAC-SHA256), który zmienia się co 30 sekund i powstaje z hasła parowania. Przechwycony kod po pół minucie jest bezwartościowy.
 - Nowe parowanie dostaje losowe **hasło o długości 128 znaków**. *🔑 Hasło do kodów jednorazowych …* tworzy nowe lub przyjmuje Twoje (16–128 widocznych znaków). Zmiana rozłącza wszystkie telefony – zeskanuj kod QR ponownie.
 - Zegary telefonu i PC mogą się nieco różnić; aplikacja sama to koryguje. Strona w przeglądarce nadal używa kodu parowania.
 
-## Ustawienia aplikacji (3.6.5)
+## Ustawienia aplikacji (1.2.2)
 
 Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC, gdy wyświetlany jest tylko jeden), zawsze przegląd, ostatnio otwarty PC lub stały PC. **Wyświetlane PC** – ukryj PC, których nie używasz; pozostają sparowane.
 
-## Aplikacja na telefon: od razu do głównego komputera (4.6.7)
+## Aplikacja na telefon: od razu do głównego komputera (2.2.4)
 
 - **Listę komputerów można wyłączyć:** Po wyłączeniu aplikacja zawsze otwiera się na głównym komputerze, a strzałka w lewym górnym rogu znika. Pozostałe komputery i dodawanie komputera są wtedy na karcie ustawień. Przełącznik jest na samej górze ustawień aplikacji, przy ekranie startowym; tam też wybiera się główny komputer.
 - **Widać drogę połączenia:** Pod nazwą komputera widać teraz, jak połączony jest telefon: sieć domowa, Tailscale lub Cloudflare.
 
-## Aplikacja na telefon: ping i lista zmian (4.6.8)
+## Aplikacja na telefon: ping i lista zmian (2.2.6)
 
 - **Przycisk Ping:** W przeglądzie, pod kartami. Naciśnij, poczekaj, a pojawią się milisekundy całej drogi z telefonu do komputera i z powrotem oraz użyta droga. Dotknięcie karty pokazuje ostatnie pomiary, co jest mierzone i opcje.
 - **Lista zmian w aplikacji:** Dotknij wersji aplikacji w ustawieniach: wszystkie wersje, najnowsza na górze, w twoim języku, z wyszukiwaniem i oznaczeniem wersji na telefonie i na komputerze. Kopia zostaje na telefonie, więc można ją czytać także bez internetu.
 
-## Aplikacja na telefon: historia pingów (4.7.2)
+## Aplikacja na telefon: historia pingów (2.3.3)
 
 - **Każdy ping jest zapisywany:** Komputer zapisuje każdy pomiar w swojej bazie pamięci podręcznej, a telefon wczytuje stamtąd historię: z doby, tygodnia lub całą. Nowy telefon albo ponownie zainstalowana aplikacja od razu pokazuje stare pomiary. Na komputerze można to wyłączyć lub ustawić, jak długo pingi zostają.
 - **Dwa kierunki:** Z telefonu do komputera mierzy telefon, z komputera do telefonu mierzy komputer. Oba to droga tam i z powrotem, bo pomiar w jedną stronę wymagałby dwóch zegarów zgodnych co do milisekundy.
 
-## Aplikacja na telefon: dziennik jako mini terminal (4.8.6)
+## Aplikacja na telefon: dziennik jako mini terminal (2.4.8)
 
 - **Wczytywanie jak w filmie o hakerach:** Otwórz *Dziennik*, a prawdziwy dziennik komputera przemknie wiersz po wierszu. Każdy wiersz stanu to pomiar: droga do komputera, szyfrowanie, czas odpowiedzi komputera oraz liczba wczytanych wierszy, także w procentach.
 - **Zostaje na żywo:** Nowe wiersze same pojawiają się na dole. Przewiń w górę, aby spokojnie poczytać, a jedno dotknięcie wróci do najnowszego wiersza. Cały dziennik można skopiować. Po ponownym uruchomieniu programu komputer pokazuje też ostatnie wiersze sprzed niego.
 - **Koniec z błędnym „pusty”:** Strona pisała „Dziennik jest pusty” także wtedy, gdy jeszcze wczytywała lub komputer nie odpowiadał. Teraz mówi, co się dzieje i dlaczego. Na iPhonie tło znów wypełnia całą szerokość.
 - **Wszystko do ustawienia:** Prędkość (lub bez pokazu), raz na wizytę lub za każdym razem, zieleń, bursztyn, biel lub kolor aplikacji, liczba wierszy, rozmiar tekstu i zawijanie.
 
-### Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz (5.1.2)
+### Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz (2.7.4)
 
 - **W czasie rzeczywistym:** nowy wiersz pojawia się na telefonie w chwili, gdy komputer go zapisuje, także w drodze przez twoją skrzynkę Cloudflare. Dotąd co kilka sekund przychodziły całe paczki wierszy.
 - **Tyle wierszy, ile chcesz:** wybierz 100, 200, 500, 1000, 2000, 5000 albo cały plik dziennika, u góry strony dziennika. Wszystko przelatuje przez ekran, a nawet ogromny plik pojawia się szybko.
 - **Cały plik dziennika:** telefon pokazuje teraz to, co komputer zapisuje w pliku dziennika, a nie tylko wiersze z okna programu. Możesz wrócić do poprzedniego widoku i wybrać: na żywo, co 3, 5 lub 15 sekund albo tylko ręcznie.
 - **Czego potrzeba:** programu na komputerze i aplikacji od tej wersji. Przy starszym programie strona szuka nowych wierszy co 3 sekundy.
 
-### Dziennik nie urywa się już podczas wczytywania (5.2.1)
+### Dziennik nie urywa się już podczas wczytywania (2.8.3)
 
 - **Naprawdę dociera wszystko:** przy „Wszystko” dziennik mógł stanąć po kilku tysiącach wierszy, bo jedna zgubiona odpowiedź kończyła całe wczytywanie. Przez internet mobilny, VPN lub twoją skrzynkę Cloudflare zdarza się to łatwo. Teraz aplikacja sama pyta ponownie i kontynuuje dokładnie od tego samego wiersza, bez luk i powtórzeń.
 - **Dopasowuje się do łącza:** porcje rosną przy szybkim połączeniu i maleją przy słabym. Gdy połączenia nie ma dłużej, wszystko, co już wczytano, zostaje, a wczytywanie samo rusza dalej, gdy tylko wróci, albo po dotknięciu „Wczytuj dalej”. Nowa musi być tylko aplikacja na telefonie.
 
-## Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon (5.4.8)
+## Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon (3.1.1)
 
 - **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
 - **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.
 - **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 17 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
 - **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
 
-## Aplikacja na Androida: zbudowana od nowa w stylu Pixela (4.8.8)
+## Aplikacja na Androida: zbudowana od nowa w stylu Pixela (2.5.0)
 
 - **Klocki samego Google:** Aplikacja na Androida korzysta teraz z najnowszego wyglądu Google, Material 3 Expressive: kolory z Twojej tapety, duże liczby, ruchome fale postępu i prawdziwe obrazki gier. Wygląda i porusza się jak aplikacje na Pixelu.
 - **Wszystko jest z powrotem:** Przeszła każda strona, powiadomienie i ustawienie, a do tego łączne godziny na żywo z dwoma miejscami po przecinku i kafelek szybkich ustawień. Pobieranie maleje z 58 MB do poniżej 4 MB.
 - **Sparuj jeszcze raz:** Zainstaluj ją na starej aplikacji i ponownie zeskanuj kod QR z komputera. Aplikacja o tym przypomni. Na komputerze nic się nie zmienia. Android 17 pyta też, czy aplikacja może rozmawiać z urządzeniami w sieci domowej.
-- **Dwie prawdziwe aplikacje:** Obie aplikacje są teraz napisane w języku swojego telefonu, wspólny kod Flutter zniknął. Dodatkowy plik na iPhone'a z iOS starszym niż 17 kończy się więc na v4.8.7.
+- **Dwie prawdziwe aplikacje:** Obie aplikacje są teraz napisane w języku swojego telefonu, wspólny kod Flutter zniknął. Dodatkowy plik na iPhone'a z iOS starszym niż 17 kończy się więc na v2.4.9.
 
-## Podsumowanie roku jest teraz także na telefonie (5.1.5)
+## Podsumowanie roku jest teraz także na telefonie (2.7.7)
 
 - **Akta osobowe twojego komputera do przewijania palcem:** okładka, karta pracy, zmiany, zadania, pochwały i świadectwo pracy, z tymi samymi liczbami co w aplikacji na komputer. Pieczątka spada także tutaj i można ją poczuć.
 - **Ze Steam Replay:** liczby ze Steam stoją obok liczb twojego komputera. Steam pyta komputer, więc twoje logowanie zostaje na komputerze.
 - **Gdzie to znaleźć:** przez cały rok na stronie „Biblioteka”, a w okolicach Nowego Roku od razu na pierwszej stronie aplikacji na telefon. Możesz też obejrzeć wcześniejsze lata.
 - **Ustawienia z komputera działają i tutaj:** ukryte nazwy, rzeczowe świadectwo i strona Steam Replay są przejmowane. Komputer i aplikacja na telefon potrzebują tej wersji lub nowszej.
 
-## Tablica informacyjna po awarii internetu (4.8.9)
+## Tablica informacyjna po awarii internetu (2.5.1)
 
 - **Tablica na telefonie:** Przy następnym otwarciu aplikacji na telefonie jeden raz pojawi się tablica: jak długo komputera nie było, co działało dalej i co dotarło. Wiadomość powie, kiedy komputer wrócił i jak skończyło się porównanie.
 
-### Odhaczanie awarii internetu, ich historia i wszystkie adresy IP (5.2.3)
+### Odhaczanie awarii internetu, ich historia i wszystkie adresy IP (2.8.5)
 
 - **Odhaczone znaczy znika:** komunikat o awarii ma przycisk „Oznacz jako przeczytane”. Potem znika z przeglądu, na komputerze i na każdym telefonie. Wcześniej wisiał przez cały dzień.
 - **Historia awarii:** komputer zapisuje, kiedy nie było internetu, jak długo i czy potem wszystko dotarło do Steam. Komputer i telefon pokazują to w „Internet i adresy IP”, z liczbą, łącznym czasem i najdłuższą awarią. Jak długo ją trzymać, czy liczyć krótkie awarie i czy w ogóle zapisywać, decydujesz ty (*Ustawienia → Pamięć podręczna*).
 - **Które urządzenie ma jaki adres IP:** ta sama strona podaje adresy komputera i telefonów: sieć domowa, sieć komórkowa, VPN i adres widoczny w internecie wraz z krajem. Dotknięcie kopiuje. Adres w internecie podaje Cloudflare; można to wyłączyć.
 - **Cloudflare pozostaje Cloudflare:** aplikacja na telefonie pokazywała czasem „sieć domowa”, choć była połączona przez Cloudflare. Brała „jeszcze nieznane” za „w domu”. Teraz pokazuje drogę, którą naprawdę przyszła ostatnia odpowiedź, a dopóki żadnej nie było, nie pokazuje nic.
 
-### Czujka: ile brakuje, dlaczego i jak to naprawić (5.2.4)
+### Czujka: ile brakuje, dlaczego i jak to naprawić (2.8.6)
 
 - **Koniec z „coś się nie zgadza”:** czujka wymienia każdą dotkniętą grę, z godzinami w aplikacji, godzinami w Steam, różnicą między nimi i chwilą, od której Steam już nie liczy. Poniżej jest prawdopodobna przyczyna, na przykład przerwa w internecie z godzinami, na komputerze i na telefonie.
 - **Naprawa jednym dotknięciem:** „Uruchom grę ponownie” zamyka grę, uruchamia ją ponownie i nadrabia brakujący czas. Z opcją „Naprawiaj automatycznie” aplikacja robi to sama, najwyżej dwa razy na grę; potem mówi, co jeszcze pomaga. Jedno i drugie można wyłączyć, a strona pokazuje, co naprawiono i czy Steam znów liczy.
 - **Wcześniejszy alarm:** aktualizacja aplikacji nie rozpoczyna już czekania od nowa. Przy zakończonej grze wystarczy 30 brakujących minut zamiast trzech godzin. Obie granice są w ustawieniach.
 
-## Aplikacja na Androida aktualizuje się sama (4.9.0)
+## Aplikacja na Androida aktualizuje się sama (2.5.2)
 
 - **Samodzielne aktualizacje (Android):** Aplikacja szuka nowej wersji na GitHubie, pobiera ją i instaluje. Zezwól jej raz na instalowanie aplikacji; od Androida 12 potem już nie pyta. Na starszych telefonach Android pyta za każdym razem. Przycisk, by zrobić to od razu, jest na samej górze listy zmian.
 - **Tak, jak lubisz:** Instaluj samodzielnie, pobierz i zapytaj, tylko powiadom albo wyłączone. W „Zaawansowane”: jak często sprawdza, tylko przez Wi-Fi, kiedy może instalować, tylko podczas ładowania.
 - **Sprawdzone przed instalacją:** Aplikacja porównuje sumę kontrolną pliku z sumą z GitHuba, a podpis ze swoim własnym. Niepasujący plik zostaje usunięty.
 - **iPhone:** Apple nie pozwala, aby aplikacja zainstalowana z komputera sama się zastąpiła. Aplikacja informuje o nowej wersji i prowadzi do pliku.
 
-## Aplikacja na Androida: powrót do starszej wersji i nowa nazwa (5.1.3)
+## Aplikacja na Androida: powrót do starszej wersji i nowa nazwa (2.7.5)
 
 - **Powrót do starszej wersji:** otwórz starszą wersję na liście zmian aplikacji na Androida i dotknij przycisku powrotu. Ostrzeżenie mówi, co może pójść źle i co stracisz. „Dalej” pozostaje zablokowane przez 10 sekund. Aplikacja sprawdza plik z GitHuba przed użyciem.
-- **Od v5.1.3 wszystko zostaje:** te wersje zastępują się w obie strony, razem ze sparowanymi komputerami, ustawieniami i wiadomościami. Aplikacja najpierw zapisuje ustawienia, a po powrocie uzupełnia to, co stara wersja zgubiła.
-- **Starsze niż v5.1.3:** Android pozwala na to dopiero po odinstalowaniu, a to usuwa sparowane komputery, ustawienia i wiadomości z telefonu. Aplikacja umieszcza sprawdzony plik w „Pobrane” i pokazuje trzy pozostałe kroki. Na komputerze nic się nie zmienia.
+- **Od v2.7.5 wszystko zostaje:** te wersje zastępują się w obie strony, razem ze sparowanymi komputerami, ustawieniami i wiadomościami. Aplikacja najpierw zapisuje ustawienia, a po powrocie uzupełnia to, co stara wersja zgubiła.
+- **Starsze niż v2.7.5:** Android pozwala na to dopiero po odinstalowaniu, a to usuwa sparowane komputery, ustawienia i wiadomości z telefonu. Aplikacja umieszcza sprawdzony plik w „Pobrane” i pokazuje trzy pozostałe kroki. Na komputerze nic się nie zmienia.
 - **Automatyczne aktualizacje potem:** domyślnie aplikacja tylko powiadamia o nowych wersjach i nie wraca sama w górę. Wybierzesz to w zaawansowanych ustawieniach aktualizacji aplikacji.
 - **Nowa nazwa:** aplikacja na telefon nazywa się teraz *SIA: Remote Control* na Androidzie i iPhonie, krótko *SIA Remote* pod ikoną. SIA to Steam Idle Automation. Sparowane komputery zostają. Na iPhonie nie ma powrotu, bo Apple na to nie pozwala.
 
-## Android: widżet na ekran główny (5.4.7)
+## Android: widżet na ekran główny (3.1.0)
 
 - **Twój komputer na ekranie głównym:** widżet pokazuje postęp, pozostały czas i uruchomione gry z okładkami, które wypełniają się kolorem w miarę zbliżania się do celu. Dopasowuje się do rozmiaru, od wąskiego paska po całą listę. Dotknięcie otwiera właściwą stronę lub grę, jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje. Osiągnięcia widżet może tylko zatrzymać, bo aplikacja pyta przed ich odblokowaniem.
 - **Każdy widżet ma własne ustawienia:** który komputer, czas gry, osiągnięcia, darmowe pakiety lub wszystko naraz, jasny lub ciemny, przezroczystość, rozmiar tekstu, liczba i kolejność gier i wiele więcej. Dodasz go w ustawieniach aplikacji albo przytrzymując wolne miejsce na ekranie głównym; od Androida 12 zmienisz go, przytrzymując widżet.
 - **Oszczędza baterię, także poza domem:** pyta co 30 minut (można zmienić albo tylko po dotknięciu), robi przerwę przy słabej baterii i działa też przez twoją skrzynkę Cloudflare. Dopóki włączona jest aplikacja lub „Powiadamiaj od razu”, po prostu słucha. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną. W demo pokazuje tylko wymyślony komputer.
 - **Android: „Pokazuj okładki gier” można wyłączyć:** wtedy ani aplikacja, ani widżet nie pobierają obrazów ze Steam. Polityka prywatności już obiecywała ten przełącznik, ale dotąd miała go tylko aplikacja na iPhone'a.
 
-## iPhone: widżet dogania Androida (5.5.0)
+## iPhone: widżet dogania Androida (3.1.3)
 
 - **Duża wersja, pozostały czas i przyciski:** widżet jest teraz także duży, a na iPadzie bardzo duży, z listą uruchomionych gier, których okładki wypełniają się kolorem. Pokazuje pozostały czas. Jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje, bez otwierania aplikacji. Osiągnięcia można tam tylko zatrzymać, bo aplikacja pyta, zanim je odblokuje.
 - **Każdy widżet ma własne ustawienia:** przytrzymaj go i wybierz „Edytuj widżet”. Który komputer, który obszar lub wszystko naraz, jasny lub ciemny, kolor, rozmiar tekstu, liczba i kolejność gier, jak często pyta i wiele więcej.
 - **Sam pyta komputer:** co 30 minut lub jak wybierzesz, także przez twoją skrzynkę Cloudflare. W trybie niskiego zużycia energii robi przerwę. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną.
 - **Pusty widżet mówi dlaczego:** dotknięcie prowadzi do nowej strony w aplikacji z powodem, instrukcją i podglądem. Plik dla iPhone'a podaje teraz schowek wspólny dla aplikacji i widżetów, aby AltStore i SideStore mogły go utworzyć. Z Sideloadly i darmowym Apple ID widżet prawdopodobnie nadal będzie pusty.
 
-## Ustawienia telefonu w nowym układzie, od początku wszędzie takie same (5.5.2)
+## Ustawienia telefonu w nowym układzie, od początku wszędzie takie same (3.1.5)
 
 - **Wszystkie ustawienia komputera w jednym miejscu:** na samym dole strony komputera w aplikacji jest teraz pozycja „Wszystkie ustawienia komputera”. Jest tam też strona wyglądu komputera, a wiele przycisków działa również stamtąd, na przykład nowe sprawdzenie albo wiadomość testowa. To, co da się zrobić tylko na komputerze, jak wpisywanie kluczy, logowanie i usuwanie, jest tam wymienione z nazwy, zamiast po prostu brakować.
 - **Wszędzie te same ustawienia, od początku włączone:** tuż nad tym wybierasz, czy i co jest wspólne. Komputer i jego telefony uzgadniają to teraz same. Telefon mówi o tym raz, a jedno dotknięcie to cofa i przywraca jego własne ustawienia. Kto wcześniej odmówił, ma spokój.
 - **Nowy przełącznik na komputerze:** „Synchronizuj też telefony” w ustawieniach pilota, od początku włączony. Telefony, które nie mogą zmieniać ustawień, są pomijane.
 - **Nadal nigdy wspólne:** wygląd, kolory i wszystko, co tajne. To, czym telefon mógłby odciąć sobie dostęp, nadal zmienia się tylko na komputerze.
 
-## Aplikacje na Androida i iPhone'a na równym poziomie (5.5.1)
+## Aplikacje na Androida i iPhone'a na równym poziomie (3.1.4)
 
 - **Android, bez otwierania aplikacji:** postęp na żywo można ograniczyć do czasu gry, osiągnięć lub darmowych pakietów, jednym przyciskiem zatrzymuje wszystko i pokazuje odliczanie do następnej ukończonej gry. Przytrzymanie ikony aplikacji daje stan, czas gry, darmowe pakiety i zatrzymanie.
 - **Android, w aplikacji:** uruchamiaj i zatrzymuj grę prosto z listy, udostępniaj jej stronę w sklepie, filtruj osiągnięcia i sprawdzaj, kiedy je odblokowano. Nowe ustawienia: jak często odświeżają się liczby, pytanie przed zatrzymaniem, wibracje i ukryty podgląd na liście aplikacji (od Androida 13).
 - **iPhone:** listy same wczytują się dalej po dojściu do końca. Jeśli iOS blokuje aparat lub powiadomienia, aplikacja teraz o tym mówi i prowadzi do właściwego ustawienia zamiast pokazywać czarny obraz albo nic.
 - **Równym krokiem:** te ustawienia wędrują teraz między Androidem a iPhone'em, także to, które godziny liczą się w rankingu. Kolory i wygląd pozostają osobne na każdym urządzeniu. To, na co pozwala tylko jeden system, zostaje tam, na przykład samodzielna aktualizacja na Androidzie.
 
-## Przycisk Zapisz zamiast natychmiastowych zmian (5.5.3)
+## Przycisk Zapisz zamiast natychmiastowych zmian (3.1.6)
 
 - **Przycisk Zapisz:** ustawienia, które budują działającą listę od nowa (minuty na grę, cel, kolejność, wykluczenia i inne), czekają teraz, aż naciśniesz „Zapisz”. Zapisanie zatrzymuje wszystkie działające gry i zaczyna od nowa z nowymi ustawieniami. Czas, który już minął, się liczy.
 - **Android i iPhone:** te same ustawienia mają tam ten sam przycisk. Kilka zmian trafia na komputer razem.
 
-## Czas gry składa się z bloków, na własnej stronie (5.5.4)
+## Porównanie czasu gry ze znajomymi także na telefonie (3.2.1)
+
+- **Android i iPhone:** porównanie ze znajomymi ze Steam otwierasz teraz na stronie statystyk w aplikacji: Twoje miejsce, kto jest tuż nad Tobą i tuż pod Tobą, wszyscy po kolei i każda gra obok znajomego, który grał w nią najdłużej. Wszystkie godziny albo ostatnie dwa tygodnie, z wyszukiwaniem.
+- **Jeden znajomy:** dotknij nazwy, aby zobaczyć obok siebie każdą grę, którą macie oboje, wszystkie albo tylko te, w których ktoś z Was prowadzi. „Odczytaj ponownie” pyta Steam jeszcze raz, przez PC.
+- **Nazwy zostają w Twoich rękach:** trafiają tylko na sparowane telefony i tylko szyfrowanym łączem, a telefon niczego z tego nie zapisuje. Na PC wybierasz, które telefony mogą je widzieć: wszystkie, te ze sterowaniem, tylko telefony administratora albo żaden (`remote_friends`).
+
+## Czas gry składa się z bloków, na własnej stronie (3.1.7)
 
 - **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.
 - **Android i iPhone:** te same bloki otwierasz na stronie Czas gry w aplikacji.
 
-## Aplikacja na Androida: wypróbuj bez komputera (5.2.8)
+## Aplikacja na Androida: wypróbuj bez komputera (2.9.0)
 
 - **Demo:** *Wypróbuj demo* na pustej stronie startowej (albo na samym dole ustawień aplikacji) otwiera zmyślony komputer ze zmyślonymi grami. Każdą stronę można otworzyć i obsługiwać, nic nie jest wysyłane. Aplikacja na iPhone'a ma to już od dawna.
 - **Co robi aplikacja, w jednym miejscu:** Na samym dole ustawień aplikacji jest teraz informacja, do czego służy, co mówią o tym zasady Steam, polityka prywatności i kod źródłowy.
 - **Gotowa na Google Play:** Każde wydanie zawiera teraz także plik dla sklepu (`Google-Play.aab`). Aplikacja w nim nie aktualizuje się sama, bo tam robi to Google Play. Aplikacja z GitHuba nadal aktualizuje się sama.
-- **W demo widać tylko demo:** dopóki jest otwarte, powiadomienia, stały komunikat, kafelek i widżety dotyczą tylko wymyślonego komputera. Prawdziwy komputer działa dalej, ale telefon nic o nim nie mówi. Po wyjściu z demo wraca sam, a czas spędzony w demo nie liczy się jako awaria. Jeśli zostawisz demo otwarte i odłożysz telefon, twój komputer odezwie się znów po około godzinie. (5.3.7)
-- **Android: „Postęp na żywo” wyłącza się od razu:** postęp na pasku stanu zostawał nawet cztery minuty po wyłączeniu, bo telefon czekał jeszcze na odpowiedź komputera. Teraz znika od razu i nie wraca, także po wyłączeniu i włączeniu powiadomień. Mały cichy komunikat należy do funkcji „Powiadamiaj od razu”; Android wymaga go, dopóki połączenie jest otwarte. (5.3.7)
+- **W demo widać tylko demo:** dopóki jest otwarte, powiadomienia, stały komunikat, kafelek i widżety dotyczą tylko wymyślonego komputera. Prawdziwy komputer działa dalej, ale telefon nic o nim nie mówi. Po wyjściu z demo wraca sam, a czas spędzony w demo nie liczy się jako awaria. Jeśli zostawisz demo otwarte i odłożysz telefon, twój komputer odezwie się znów po około godzinie. (2.9.9)
+- **Android: „Postęp na żywo” wyłącza się od razu:** postęp na pasku stanu zostawał nawet cztery minuty po wyłączeniu, bo telefon czekał jeszcze na odpowiedź komputera. Teraz znika od razu i nie wraca, także po wyłączeniu i włączeniu powiadomień. Mały cichy komunikat należy do funkcji „Powiadamiaj od razu”; Android wymaga go, dopóki połączenie jest otwarte. (2.9.9)
 
-## Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami (4.9.5)
+## Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami (2.5.7)
 
 - **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.
 - **Uprawnienia:** Tylko podgląd, Sterowanie lub Admin dla każdego telefonu. Tylko telefon z prawami admina może zarządzać innymi. Komputer sprawdza uprawnienia przy każdym żądaniu; aplikacja jedynie ukrywa to, co niedozwolone.
@@ -215,28 +221,28 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
 - **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
 
-## Ustawienia programu na telefonie (5.3.6)
+## Ustawienia programu na telefonie (2.9.8)
 
 - **Prawie każdy przełącznik, liczba i wybór z programu na PC jest teraz na telefonie:** w *Ustawienia → Ustawienia programu*, z tymi samymi stronami co w oknie. Zmiana od razu działa na komputerze, w domu i poza nim.
 - **Szukaj zamiast przewijać:** jedno wyszukiwanie obejmuje wszystkie strony. Każde ustawienie mówi, co robi i co jest zalecane, a jedno dotknięcie przywraca zalecenie.
 - **Ty decydujesz, kto może:** telefony tylko do odczytu jedynie patrzą. *Telefony z rolą „Sterowanie” mogą zmieniać ustawienia programu* można wyłączyć. Strony o dostępie, logowaniu i innych usługach zawsze wymagają telefonu administratora.
 - **Na razie tylko na PC:** tabele, logowanie, przyciski, wygląd i kilka rzeczy, którymi można odciąć sobie dostęp. Hasła i klucze nigdy nie podróżują, telefon widzi tylko, czy jakiś jest zapisany. Reszta będzie dochodzić stopniowo.
 
-## Nazwa tego urządzenia (5.1.1)
+## Nazwa tego urządzenia (2.7.3)
 
 - **Koniec z bezimiennym „iPhone”:** komputer sam pokazuje teraz dokładny model, na przykład „iPhone 17 Pro”. Już sparowane telefony zgłoszą go przy następnym kontakcie z komputerem, bez ponownego parowania.
 - **Nazwa z ustawień iPhone’a:** Apple ukrywa ją przed aplikacjami. Aplikacja Skróty może ją odczytać i przekazać: *Ustawienia → Nazwa tego urządzenia* w aplikacji na telefon pokazuje cztery kroki. Z automatyzacją nazwa sama pozostaje aktualna.
 - **Albo własna nazwa:** w tym samym miejscu możesz ją wpisać lub zawsze pokazywać model. Nazwa nadana na komputerze ma pierwszeństwo.
 
-### Telefony z Androidem pokazują swój model (5.2.5)
+### Telefony z Androidem pokazują swój model (2.8.7)
 
 - **„Galaxy S24 Ultra” zamiast „SM-S928B”:** na liście telefonów telefon z Androidem sam pojawia się teraz pod nazwą modelu, pod którą jest sprzedawany. Aplikacja zawiera w tym celu ponad 12 000 telefonów i tabletów z publicznej listy Google, niczego nie szuka w internecie.
 - **Ty decydujesz:** *Ustawienia aplikacji → Nazwa tego urządzenia* oferują model (zalecane), nazwę z ustawień Androida albo własną. Nazwa nadana na komputerze ma pierwszeństwo.
 - **Z producentem, jeśli chcesz:** nowy przełącznik zmienia „Pixel 8” w „Google Pixel 8”, a „iPhone 17 Pro” w „Apple iPhone 17 Pro”. Jest na Androidzie i na iPhonie, na początku wyłączony.
 - **Bez ponownego parowania:** sparowane już telefony zgłoszą to, gdy następnym razem połączą się z komputerem. Od teraz zgłaszają też nową nazwę lub nową wersję Androida.
-- **iPhone: przełącznik producenta na widoku:** „Pokazuj producenta przed modelem” jest teraz bezpośrednio w sekcji *Ustawienia aplikacji*, a nie tylko za „Nazwa tego urządzenia”. Jeśli telefon ma własną nazwę, przełącznik informuje, że teraz niczego nie zmienia. Android też to pokazuje. (5.3.1)
+- **iPhone: przełącznik producenta na widoku:** „Pokazuj producenta przed modelem” jest teraz bezpośrednio w sekcji *Ustawienia aplikacji*, a nie tylko za „Nazwa tego urządzenia”. Jeśli telefon ma własną nazwę, przełącznik informuje, że teraz niczego nie zmienia. Android też to pokazuje. (2.9.3)
 
-## Komunikator między komputerem a telefonami, szyfrowany end-to-end (4.9.6)
+## Komunikator między komputerem a telefonami, szyfrowany end-to-end (2.5.8)
 
 - **Piszcie do siebie:** Nowa strona *Komunikator* wysyła wiadomości z komputera na telefon i z powrotem. Przy kilku telefonach są czaty prywatne i grupy, także z telefonu na telefon. W domu przez Wi-Fi, poza domem przez własną skrzynkę Cloudflare.
 - **Szyfrowany end-to-end:** Urządzenie nadawcy pieczętuje każdą wiadomość i otworzyć ją mogą tylko odbiorcy. Nie przeczyta jej ani Cloudflare, ani – między dwoma telefonami – komputer pośrodku. Stare klucze są regularnie wyrzucane, a wylogowany telefon nie dostaje nowych wiadomości.
@@ -252,53 +258,53 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - Przy tych samych ustawieniach wszędzie urządzenia biorące udział przekazują sobie ustawienia, zapieczętowane jak każda wiadomość. Żadne nie dołącza bez zgody na nim samym. Kto bierze udział, może też zmienić ustawienia pozostałych, na przykład kiedy usuwane są stare wiadomości.
 - Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
 
-**Komunikator: te same ustawienia na wszystkich urządzeniach (5.3.3)**
+**Komunikator: te same ustawienia na wszystkich urządzeniach (2.9.5)**
 
 - **Jeden przełącznik i wszystkie urządzenia są zgodne:** włącz „Te same ustawienia na wszystkich urządzeniach” w ustawieniach komunikatora. Zmiana na jednym urządzeniu, na przykład jak długo zostają wiadomości, pojawia się też na komputerze i na każdym telefonie, który bierze udział, w czatach we dwoje i w grupach.
 - **Jedno pytanie i nigdy więcej:** każde inne urządzenie pyta raz i nic się tam nie zmienia, dopóki nie powiesz „tak”. Potem wszystko działa samo, także poza domem. Urządzenie, które było wyłączone, nadrabia zmiany, gdy tylko znów jest w sieci.
 - **Grupy też:** nazwę grupy i jej członków można zmienić z każdego urządzenia, które bierze udział, nie tylko z tego, które ją utworzyło.
 - **Ty decydujesz, co jest wspólne:** w „Co to urządzenie dzieli z pozostałymi” każde urządzenie może zachować pojedyncze ustawienia dla siebie albo w każdej chwili zrezygnować. Ustawienia podróżują zapieczętowane jak każda wiadomość. Wszystkie urządzenia potrzebują tej wersji.
 
-**Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze (5.3.5)**
+**Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze (2.9.7)**
 
 - **Jedna zmiana i obowiązuje wszędzie:** „Te same ustawienia na wszystkich urządzeniach” ma teraz własną stronę w ustawieniach komputera i telefonów. Oprócz komunikatora obejmuje to, o czym dostajesz powiadomienia, dziennik, ping, historię zmian, aktualizacje, drogę do komputera i inne. Komputer bierze udział z ustawieniami, które ma wspólne z telefonami.
 - **Co zostaje na każdym urządzeniu:** wygląd, kolory, rozmiar tekstu, logowania, klucze i foldery nigdy nie są udostępniane. W „Wspólne z pozostałych ustawień” każde urządzenie może też pominąć całe tematy.
 - **Już włączone?** Wtedy każde urządzenie pyta jeszcze raz, czy pozostałe ustawienia też mogą brać udział. Dopóki nie powiesz „tak”, wspólny jest tylko komunikator. Wszystkie urządzenia potrzebują tej wersji.
 
-## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
+## Aplikacja na iPhone'a z Liquid Glass (1.4.2)
 
-- Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.
+- Od 1.4.2 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.
 - **Ustawienia → Wygląd** wybiera styl (automatycznie, Liquid Glass, szkło matowe, pełne karty), szkło przezroczyste lub zwykłe, kolor akcentu, tło (zorza, gradient, okładka gry, jednolite), ciemny/jasny i wibrację. **Zaawansowane** rozwija zaokrąglenie, odstęp, łączenie, pasek kart i stanu (iOS 26), okładki, pierścień lub pasek, odświeżanie, rozmiar dziennika i *pytaj przed zatrzymaniem*. Zalecane wartości są oznaczone.
-- Ikona dopasowuje się do ekranu początkowego: jasna, ciemna, barwiona, a na iOS 26 przezroczyste lub barwione szkło. iPhone'y poniżej iOS 17 mogą używać klasycznej wersji Flutter (`…-iOS-Flutter-classic.ipa` w ZIP-ie All-Files wersji v4.8.7, ostatnia).
+- Ikona dopasowuje się do ekranu początkowego: jasna, ciemna, barwiona, a na iOS 26 przezroczyste lub barwione szkło. iPhone'y poniżej iOS 17 mogą używać klasycznej wersji Flutter (`…-iOS-Flutter-classic.ipa` w ZIP-ie All-Files wersji v2.4.9, ostatnia).
 
-## Aplikacja na iPhone'a ze wszystkimi szczegółami i nowym wyglądem (4.4.8)
+## Aplikacja na iPhone'a ze wszystkimi szczegółami i nowym wyglądem (2.0.5)
 
 - **Każda karta się otwiera:** Czas gry, osiągnięcia, Free Packages, biblioteka, łączne godziny, czujka i wydarzenia Steam mają teraz własne strony. Każda gra też, z ceną, czasem przejścia, ProtonDB i osiągnięciami. Tajne pozostają zakryte, dopóki ich nie dotkniesz. Aplikacja na Androida ma te same strony.
 - **Nowy wygląd dla iOS 27:** Okładki wypełniają się kolorem od dołu aż do celu, duże liczby od razu pokazują, co się dzieje, a karty i przyciski są z Liquid Glass. Starsze iPhone'y od iOS 17 dostają matowe szkło.
 - **Także poza aplikacją:** Aktywność na żywo na ekranie blokady i w Dynamic Island, widżety, przełączniki w centrum sterowania, Siri i Skróty oraz wibracje. Wszystko można wyłączyć lub dostosować w ustawieniach.
 - **Uczciwie mówiąc:** Po instalacji przez Sideloadly widżety prawdopodobnie pokażą tylko wskazówkę zamiast liczb, bo niepodpisanemu plikowi brakuje zgody Apple na wspólny folder. Dodatki działały dotąd tylko w symulatorze Apple, nie na prawdziwym iPhonie.
 
-## Aplikacja na iPhone'a: nazwa, demo i AltStore (4.4.9)
+## Aplikacja na iPhone'a: nazwa, demo i AltStore (2.0.6)
 
 - **Nowa nazwa na iPhonie:** aplikacja nazywa się teraz *Idle Remote*. Nie jest oficjalnym produktem Valve. Program na PC i aplikacja na Androida zachowują nazwy, a sparowane komputery zostają.
 - **Wypróbuj bez komputera:** demo na ekranie startowym lub w informacjach o aplikacji otwiera wszystkie strony z wymyślonym komputerem i grami. Mówi o tym baner, nic nie trafia do Steam, a sekunda liczy się jak minuta.
 - **TestFlight i AltStore PAL są przygotowane, ale jeszcze nie działają.** Potrzebne są płatne konto Apple i kontrola każdej wersji przez Apple. Do tego czasu instaluj przez Sideloadly jak dotąd. AltStore PAL działa tylko w UE, Japonii i Brazylii.
 
-## Powiadomienia – prosto z aplikacji w telefonie (4.7.5)
+## Powiadomienia – prosto z aplikacji w telefonie (2.3.7)
 
 - **Android: od razu i bez drugiej aplikacji:** Aplikacja w telefonie utrzymuje własną linię z komputerem, w domu bezpośrednio, a poza domem przez twoją własną skrzynkę. Android pokazuje przy tym małe ciche powiadomienie, które możesz ukryć. Sam wybierasz, co jest zgłaszane.
 - **iPhone: przygotowany, jeszcze nie gotowy:** Prawdziwy push wymaga płatnego konta deweloperskiego Apple i klucza we własnej skrzynce Cloudflare. Do tego czasu to iOS decyduje, kiedy aplikacja może sprawdzić, więc wiadomość może się spóźnić.
 - **Przycisk testu:** Na komputerze i w aplikacji w telefonie. Aplikacja ntfy zostaje jako inny sposób, ale nie jest już potrzebna.
 - **Jeśli używasz skrzynki:** Skonfiguruj ją jeszcze raz na komputerze, a wiadomości będą docierać od razu także poza domem. Telefony pozostają sparowane.
 
-**Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia (5.3.4)**
+**Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia (2.9.6)**
 
 - **Jedna wiadomość zamiast 29:** nowe darmowe pakiety i ukończone gry są zbierane i przychodzą razem, na przykład „29 nowych darmowych pakietów 💸”, a pod spodem pierwsze nazwy. Pakiety, które program sam dodaje zaraz po pojawieniu się, są teraz też liczone.
 - **Najpierw co, potem kiedy:** strona powiadomień w aplikacji na telefonie pyta teraz po kolei, o czym chcesz wiedzieć i kiedy: gdy zrobi się spokojnie, w stałych odstępach, raz dziennie albo od razu. „Kiedy” dotyczy wszystkich telefonów tego komputera i można to zmienić na telefonie i na komputerze.
 - **Dla miłośników spamu:** osobna wiadomość o każdym pakiecie nadal istnieje, jako „Od razu, każde osobno (dużo powiadomień)”. Po prostu nie jest już domyślna.
 - **ntfy na dalszym planie:** dodatkowa aplikacja jest zwinięta i lepiej opisana. Na Androidzie nikt jej nie potrzebuje, aplikacja na telefonie powiadamia sama. Pomaga tylko na iPhonie, gdy wiadomości mają przychodzić od razu.
 
-## Push na telefon (4.3.1)
+## Push na telefon (1.8.8)
 
 Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.
 
@@ -312,7 +318,7 @@ Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza
 - **Ty decydujesz:** domyślnie wyłączone, bo wiadomości przechodzą przez serwer ntfy. Można ustawić między innymi, co ma być zgłaszane, ciche godziny, zbieranie, ważność, dzienny limit i własny serwer, także w trybie serwera bez okna.
 - ntfy.sh ogranicza liczbę wiadomości na adres internetowy i dzień. Za VPN-em dzielisz ją z obcymi. Darmowe konto ntfy i jego token dają własny limit.
 
-## Poranny raport (4.3.9)
+## Poranny raport (1.9.6)
 
 Krótka wiadomość każdego ranka: ile godzin przybyło od ostatniego raportu, nowe darmowe gry, osiągnięcia i błędy. To, co idzie przez obcy serwer push, zawiera tylko liczby, chyba że zezwolisz tam na nazwy gier.
 
@@ -321,7 +327,7 @@ Krótka wiadomość każdego ranka: ile godzin przybyło od ostatniego raportu, 
 - **Niewiele opuszcza twój dom:** to, co idzie przez serwer ntfy, zawiera tylko liczby. Nazwy gier trafiają tam tylko wtedy, gdy sam to włączysz.
 - **Ty decydujesz:** godzina i dni, zawartość, liczba nazw, jak późno raport może jeszcze przyjść, gdy komputer był wyłączony, brak wiadomości, gdy nic się nie wydarzyło. Przycisk pokazuje raport w każdej chwili.
 
-## Logowanie do Steam przez telefon (4.4.6)
+## Logowanie do Steam przez telefon (2.0.3)
 
 Gdy Free Packages potrzebuje nowego logowania, jedno dotknięcie w aplikacji na telefonie otwiera oficjalną aplikację Steam i tam potwierdzasz. Żadne hasło nie przechodzi przez ten program. Wymaga szyfrowanego pilota.
 
@@ -330,7 +336,7 @@ Gdy Free Packages potrzebuje nowego logowania, jedno dotknięcie w aplikacji na 
 - **Odnawia się samo:** Komputer przechowuje potwierdzone logowanie zaszyfrowane AES-256 i odnawia je bez przeglądarki. Można to wyłączyć. Da się też ustawić powiadomienie na telefon, czas oczekiwania i nazwę pokazywaną przez Steam.
 - **Szczerze mówiąc:** Pobieranie linku ze Steam sprawdzono naprawdę. Wszystko po potwierdzeniu przetestowano dotąd tylko na symulowanym Steam.
 
-## Steam Deck (4.3.5)
+## Steam Deck (1.9.2)
 
 Wtyczka do [Decky Loader](https://decky.xyz/) pokazuje stan idle w trybie gry. Deck tylko patrzy i wydaje polecenia; idle nadal odbywa się na komputerze.
 
@@ -347,7 +353,7 @@ Wtyczka do [Decky Loader](https://decky.xyz/) pokazuje stan idle w trybie gry. D
 
 ## W drodze
 
-### Pilot w telefonie poza domem (bez VPN) (4.5.9)
+### Pilot w telefonie poza domem (bez VPN) (2.1.6)
 
 Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają się przy skrzynce na Twoim własnym, bezpłatnym koncie Cloudflare. Cloudflare przenosi tylko zapieczętowane listy: są zaszyfrowane, a klucz mają tylko ten komputer i Twoje sparowane telefony.
 
@@ -362,22 +368,22 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 - **Jedna karta zamiast dwóch:** Wi-Fi w domu i Cloudflare poza domem są teraz razem, z prostszymi objaśnieniami. Gdy skrzynka jest skonfigurowana, kroki konfiguracji znikają.
 - **Adres zostaje:** program pamięta adres w kodzie QR. Inny zaczyna działać dopiero po potwierdzeniu. Nie dotyczy to już sparowanych telefonów.
 - **Którędy działa teraz?** Karta pokazuje, czy telefon jest połączony przez Wi-Fi, Tailscale czy Cloudflare, albo kiedy był ostatnio. We wszystkich trzech oknach na PC.
-- Zwykle zostawiasz to bez zmian. Inny adres jest potrzebny tylko do Tailscale albo drugiej sieci, a program pyta przed zmianą. Cloudflare nie ma na liście, bo telefon sam znajduje tę drogę. (4.6.6)
+- Zwykle zostawiasz to bez zmian. Inny adres jest potrzebny tylko do Tailscale albo drugiej sieci, a program pyta przed zmianą. Cloudflare nie ma na liście, bo telefon sam znajduje tę drogę. (2.2.3)
 
-### Sparuj telefon z dowolnego miejsca (5.1.0)
+### Sparuj telefon z dowolnego miejsca (2.7.2)
 
 - **Bez sieci domowej:** *Ustawienia → Pilot w telefonie → W domu i poza domem* pokazuje kod QR. Zeskanuj go aplikacją, przez dane komórkowe, w innej sieci Wi-Fi lub z włączonym VPN. Dotąd telefon musiał raz być w tej samej sieci Wi-Fi.
 - **Zaproszenie, nie klucz uniwersalny:** kod QR wpuszcza jeden telefon, przez 10 minut, i do niczego innego się nie nadaje. Obie liczby można ustawić. Wspólnego kodu parowania w nim nie ma. Telefon od razu dostaje własny klucz, więc możesz nadać mu uprawnienia i wylogować go jak każdy inny.
 - **VPN nazwany po imieniu:** gdy komputer nie odpowiada, a VPN jest włączony, aplikacja mówi to teraz i wyjaśnia, co pomaga, zamiast samego „nieosiągalny”.
 - **Czego potrzeba:** skrzynki na własnym koncie Cloudflare. Jeśli twoja jest za stara i trzeba ją skonfigurować ponownie, komputer to powie.
 
-### Telefon może sparować kolejny telefon (5.2.6)
+### Telefon może sparować kolejny telefon (2.8.8)
 
 - **Nikt nie musi siedzieć przy PC:** telefon z prawami administratora pokazuje kod QR w *Zarządzaj telefonami → Sparuj kolejny telefon*. Drugi telefon go skanuje albo wysyłasz go jako link. Działa to z każdego miejsca, przez twoją własną skrzynkę Cloudflare.
 - **Ty decydujesz, co wolno nowemu:** tylko podgląd czy sterowanie, jak długo kod QR jest ważny i ile telefonów wpuszcza. Nigdy nie robi z nikogo administratora; to zmienisz potem na liście. Gdy zapraszający telefon straci prawa administratora, jego kod QR od razu traci ważność.
-- **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 5.1.0 lub nowszej.
+- **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 2.7.2 lub nowszej.
 
-### Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida? (5.3.2)
+### Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida? (2.9.4)
 
 - **Prawdziwy wiek telefonu z Androidem:** Pixel zawsze podaje tylko „Android 17”, nawet po dużych aktualizacjach. Lista sparowanych telefonów na komputerze pokazuje teraz także datę aktualizacji zabezpieczeń. Aplikacja na telefon wysyła ją tylko do Twojego komputera, i ponownie po każdej aktualizacji.
 - **Spóźnialskich widać od razu:** jeśli aktualizacja ma ponad 90 dni, pojawia się ⚠. Liczbę dni można ustawić („Oznaczaj aktualizacje zabezpieczeń starsze niż tyle dni”), a datę wyłączyć („Pokazuj datę aktualizacji zabezpieczeń telefonów z Androidem”), w zaawansowanej części ustawień pilota. Aplikacja na telefonie też musi mieć tę wersję.
@@ -390,7 +396,7 @@ Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj
 
 Programiści: API jest opisane w [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
 
-## Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie (5.4.4)
+## Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie (3.0.7)
 
 - **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
 - **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.

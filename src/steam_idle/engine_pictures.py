@@ -1,4 +1,4 @@
-"""The archive with the pictures of the whole Steam store, wired into the windowed engine (v4.1.7).
+"""The archive with the pictures of the whole Steam store, wired into the windowed engine (v1.7.4).
 
 A mixin of :class:`headless.Engine`; the work itself is in :mod:`store_pictures`.
 """

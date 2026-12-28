@@ -125,7 +125,7 @@ class ExtrasTest(unittest.TestCase):
         self.assertEqual(set(e.slot_pool.active_appids()), set())
 
     def test_sweep_reports_cards_and_goes_on(self) -> None:
-        """v5.4.2: one game at a time, every card is written down, the last one closes the game."""
+        """v3.0.4: one game at a time, every card is written down, the last one closes the game."""
         e, s = self.engine, self.settings
         s.cards_mode, s.cards_order = "sweep", "fewest_drops"
         self.cards = [cf.CardGame(10, "Ten", 2, 9.0), cf.CardGame(20, "Twenty", 1, 9.0)]

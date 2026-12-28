@@ -9,45 +9,45 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API 金鑰（可選，32 個字元） |
 | `steam_id` | 自動 | 你的 17 位 SteamID64 |
-| `language` | 自動 | 程式語言：留空 = 系統語言（否則英語），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；重新啟動後生效 (3.8.3) |
-| `setup_show` | `first` | 顯示設定助理: `first` (僅第一次), `always` (每次啟動), `never` (永不). 它會一步一步帶你設定最重要的選項。開機自動啟動和更新後絕不會自動開啟。 (5.2.9) |
+| `language` | 自動 | 程式語言：留空 = 系統語言（否則英語），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；重新啟動後生效 (1.4.0) |
+| `setup_show` | `first` | 顯示設定助理: `first` (僅第一次), `always` (每次啟動), `never` (永不). 它會一步一步帶你設定最重要的選項。開機自動啟動和更新後絕不會自動開啟。 (2.9.1) |
 | `steam_path` | 自動 | Steam 資料夾 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推薦）；`game` = 除錯：某款遊戲的 `steam_api64.dll`，否則用 Steam 自己的。舊值 `auto` 會變為 `steamclient` |
 | `check_updates` | 開 | `update_mode` = `off`: 仍然檢查新版本，但只通知我 |
-| `update_mode` | `load` | 自動更新: `off` = 關閉, `load` = 僅下載，準備好後通知我（建議）, `auto` = 自動安裝，執行中的遊戲繼續執行 (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | 程式啟動時檢查更新 / 執行期間檢查更新: `every` = 按固定間隔反覆檢查（建議）, `push` = 新版本一發布就通知（推播） (4.2.0, 4.2.8) |
-| `update_check_every` / `update_check_unit` | 6 / `hours` | 檢查間隔 (1–999) / 單位: `minutes` = 分鐘, `hours` = 小時, `days` = 天, `weeks` = 週, `months` = 個月（30天） (4.2.0) |
-| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | 推播：為保險起見仍每隔多久檢查（小時） / 推播：收到訊息後隨機等待，最多（秒） (4.2.8) |
-| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合適的時機: `unused` = 我有一段時間沒使用本程式時（建議）, `away` = 電腦前沒有人時（無滑鼠和鍵盤操作）, `no_games` = 此處沒有遊戲執行時, `start` = 僅在程式啟動後不久, `now` = 下載完成後立即 / 閒置多久後安裝（分鐘） (4.2.0) |
-| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 僅在一天中的特定時段安裝 / 從（時，0–23） / 到（時，0–23） (4.2.0) |
-| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / 「稍後」表示：多久後再試（小時） / 安裝後告訴我裝了什麼 (4.2.0) |
-| `qt_update_note` | `system` | 更新提示顯示於: `system` = Windows 通知, `window` = 程式視窗內, `both` = 兩者都顯示. 如果 Windows 不顯示通知（已關閉、專注時段），則會顯示在視窗中。 (4.7.3) |
-| `qt_title_update` / `qt_title_log` | true / true | 標題列中的更新按鈕 / 標題列中的更新日誌按鈕 (4.7.3) |
-| `qt_title_click` | `now` | 點擊「更新到 v…」時: `now` = 立即更新, `window` = 先顯示新內容 (4.7.3) |
-| `qt_update_card` | true | 視窗因更新消失時顯示小卡片. 告訴你正在更新。如果視窗已隱藏或最小化，則不顯示。 (4.7.3) |
-| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 僅安裝已發布至少這麼久的版本（小時） / 兩次自動更新之間至少間隔（小時） (4.2.0) |
-| `update_unfinished` | `previous` | 最新版本仍在產生時: `previous` = 使用最新的完整版本（建議）, `wait` = 等待最新版本, `early` = 本機所需檔案一就緒就使用 (4.1.4) |
-| `update_pending_minutes` | 15 | 版本產生期間的複查間隔（分鐘） (4.1.4) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日誌的語言 ("" = 與程式相同) / 更新日誌：同時顯示手機應用程式 / 更新日誌：同時顯示新測試的項目 (4.1.4) |
-| `update_back_updates` | "stay" | 降級後的自動更新: `stay` = 關閉，但仍通知新版本 / `quiet` = 關閉，也不尋找新版本 / `keep` = 保持不變（可能馬上又升級回去） (4.6.3) |
-| `update_back_backup` / `update_back_keep` | true / 5 | 降級前複製設定和清單 / 保留多少份副本, 1–50 (4.6.3) |
-| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 允許你自己啟動的安裝程式在程式執行時更新：遊戲繼續執行，程式自動重新啟動. 關閉：安裝程式會像以前一樣先詢問並關閉程式，遊戲也會隨之停止。 / 最長等待安裝程式的時間（分鐘）, 1–60 (4.1.6) |
+| `update_mode` | `load` | 自動更新: `off` = 關閉, `load` = 僅下載，準備好後通知我（建議）, `auto` = 自動安裝，執行中的遊戲繼續執行 (1.7.7) |
+| `update_check_start` / `update_check_plan` | true / `every` | 程式啟動時檢查更新 / 執行期間檢查更新: `every` = 按固定間隔反覆檢查（建議）, `push` = 新版本一發布就通知（推播） (1.7.7, 1.8.5) |
+| `update_check_every` / `update_check_unit` | 6 / `hours` | 檢查間隔 (1–999) / 單位: `minutes` = 分鐘, `hours` = 小時, `days` = 天, `weeks` = 週, `months` = 個月（30天） (1.7.7) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | 推播：為保險起見仍每隔多久檢查（小時） / 推播：收到訊息後隨機等待，最多（秒） (1.8.5) |
+| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合適的時機: `unused` = 我有一段時間沒使用本程式時（建議）, `away` = 電腦前沒有人時（無滑鼠和鍵盤操作）, `no_games` = 此處沒有遊戲執行時, `start` = 僅在程式啟動後不久, `now` = 下載完成後立即 / 閒置多久後安裝（分鐘） (1.7.7) |
+| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 僅在一天中的特定時段安裝 / 從（時，0–23） / 到（時，0–23） (1.7.7) |
+| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / 「稍後」表示：多久後再試（小時） / 安裝後告訴我裝了什麼 (1.7.7) |
+| `qt_update_note` | `system` | 更新提示顯示於: `system` = Windows 通知, `window` = 程式視窗內, `both` = 兩者都顯示. 如果 Windows 不顯示通知（已關閉、專注時段），則會顯示在視窗中。 (2.3.5) |
+| `qt_title_update` / `qt_title_log` | true / true | 標題列中的更新按鈕 / 標題列中的更新日誌按鈕 (2.3.5) |
+| `qt_title_click` | `now` | 點擊「更新到 v…」時: `now` = 立即更新, `window` = 先顯示新內容 (2.3.5) |
+| `qt_update_card` | true | 視窗因更新消失時顯示小卡片. 告訴你正在更新。如果視窗已隱藏或最小化，則不顯示。 (2.3.5) |
+| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 僅安裝已發布至少這麼久的版本（小時） / 兩次自動更新之間至少間隔（小時） (1.7.7) |
+| `update_unfinished` | `previous` | 最新版本仍在產生時: `previous` = 使用最新的完整版本（建議）, `wait` = 等待最新版本, `early` = 本機所需檔案一就緒就使用 (1.7.1) |
+| `update_pending_minutes` | 15 | 版本產生期間的複查間隔（分鐘） (1.7.1) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日誌的語言 ("" = 與程式相同) / 更新日誌：同時顯示手機應用程式 / 更新日誌：同時顯示新測試的項目 (1.7.1) |
+| `update_back_updates` | "stay" | 降級後的自動更新: `stay` = 關閉，但仍通知新版本 / `quiet` = 關閉，也不尋找新版本 / `keep` = 保持不變（可能馬上又升級回去） (2.2.0) |
+| `update_back_backup` / `update_back_keep` | true / 5 | 降級前複製設定和清單 / 保留多少份副本, 1–50 (2.2.0) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 允許你自己啟動的安裝程式在程式執行時更新：遊戲繼續執行，程式自動重新啟動. 關閉：安裝程式會像以前一樣先詢問並關閉程式，遊戲也會隨之停止。 / 最長等待安裝程式的時間（分鐘）, 1–60 (1.7.3) |
 | `autostart` | 關 | 隨電腦啟動（每個版本一個登入啟動項目） |
 | `autostart_resume` | 開 | 重新啟動後繼續先前執行的模式 |
 | `autostart_minimized` | 開 | 隨電腦啟動時最小化 |
 | `autostart_delay` | 60 | 登入後繼續前等待的秒數（0–900）；也會等待 Steam |
-| `start_order` | `staged` | `staged` = 先視窗和總覽，其餘逐一載入，`together` = 全部同時載入 (4.4.7) |
+| `start_order` | `staged` | `staged` = 先視窗和總覽，其餘逐一載入，`together` = 全部同時載入 (2.0.4) |
 | `start_wait_seconds` | `3` | `staged`：總覽顯示後等待的秒數 (0–120) |
 | `start_pause_seconds` | `2` | `staged`：兩個部分之間的秒數 (0–60) |
 | `start_limit_seconds` | `90` | `staged`：超過此秒數後沒有總覽也繼續 (10–600) |
-| `start_pages` | `quiet` | 總覽以外的頁面: `quiet` = 啟動後在空閒時準備（建議） · `needed` = 僅在我開啟時（節省記憶體） · `together` = 在視窗出現之前全部準備 (4.9.4) |
-| `start_pages_seconds` | `1` | `quiet`: 準備下一頁前滑鼠需靜止（秒） (0–30) (4.9.4) |
+| `start_pages` | `quiet` | 總覽以外的頁面: `quiet` = 啟動後在空閒時準備（建議） · `needed` = 僅在我開啟時（節省記憶體） · `together` = 在視窗出現之前全部準備 (2.5.6) |
+| `start_pages_seconds` | `1` | `quiet`: 準備下一頁前滑鼠需靜止（秒） (0–30) (2.5.6) |
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
-| `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
-| `tray_keep_shown` | 開 | 讓圖示在工作列設定中保持開啟 (5.0.8) |
+| `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (1.8.7) |
+| `tray_keep_shown` | 開 | 讓圖示在工作列設定中保持開啟 (2.7.0) |
 | `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
-| `stop_all_buttons` | `both` | 視窗中的按鈕 (4.4.0): `both` = 兩個都顯示（建議） / `stop` = 僅「全部停止」 / `quit` = 僅「全部停止並結束」 / `none` = 都不顯示（時鐘旁的選單中仍有） |
+| `stop_all_buttons` | `both` | 視窗中的按鈕 (1.9.7): `both` = 兩個都顯示（建議） / `stop` = 僅「全部停止」 / `quit` = 僅「全部停止並結束」 / `none` = 都不顯示（時鐘旁的選單中仍有） |
 | `stop_all_hold` | `manual` | 之後的自動啟動: `manual` = 暫停，直到我手動啟動（建議） / `minutes` = 暫停固定時間 / `none` = 立即允許（排程可能再次啟動） |
 | `stop_all_hold_minutes` | 60 | 暫停分鐘數 |
 | `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「全部停止」會停止哪些內容: `playtime` = 遊戲時間 / `achievements` = 成就 / `free` = Free Packages / `cards` = 集換式卡牌 / `tools` = 市集、金鑰與授權清理 / `events` = 活動助手 / `pictures` = 載入商店圖片 / `scans` = 搜尋（目錄、免費清單、價格、願望清單） |
@@ -56,9 +56,9 @@
 | `stop_quit_wait_seconds` | 15 | 留給遊戲正常結束的秒數 |
 | `stop_quit_resume` | 開 | 下次自動啟動時繼續之前執行的內容 |
 | `stop_quit_server` | 開 | 同時結束背景的伺服器模式 |
-| `ui_window` | `qt` | Python（4.0.1 至 4.6.9）：開啟哪個視窗。自 4.7.0 起無效，只有 Qt 視窗 |
-| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
-| `rgb_sync` (4.5.2) | 關 | Python: 讓電腦燈光與應用程式同步。實驗性功能：尚未用真實的 RGB 裝置測試。無論是否能用，請透過 GitHub Issue 告訴我們。 |
+| `ui_window` | `qt` | Python（1.5.8 至 2.2.7）：開啟哪個視窗。自 2.2.8 起無效，只有 Qt 視窗 |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (1.5.8)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
+| `rgb_sync` (2.0.9) | 關 | Python: 讓電腦燈光與應用程式同步。實驗性功能：尚未用真實的 RGB 裝置測試。無論是否能用，請透過 GitHub Issue 告訴我們。 |
 | `rgb_source` | `auto` | 連線方式: `auto` = 自動：OpenRGB，否則 Windows, `openrgb` = 僅 OpenRGB, `windows` = 僅 Windows 動態照明 |
 | `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB 伺服器位址 / OpenRGB 伺服器連接埠 |
 | `rgb_effect` | `app` | 效果: `app` = 與視窗相同, `loop`, `comet`, `pulse`, `static` |
@@ -69,26 +69,26 @@
 | `rgb_seconds` / `rgb_fps` | 0 / 30 | 每圈秒數（0 = 與視窗相同） / 每秒畫面數（建議 30） |
 | `rgb_reverse` / `rgb_restore` | 關 / 開 | 反方向運行 / 之後恢復原來的燈光 |
 | `rgb_skip` | [] | 參與的裝置: ✗ |
-| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
-| `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：清單和整個視窗的縮放百分比、帶名稱的選單 |
-| `qt_list_same` | `true` | 所有模式的清單高度相同（建議） (5.4.3) |
-| `qt_list_where` | `modes` | 哪些清單共用高度: `modes` = 遊戲時間、成就、免費套件 / `all` = 所有含大型清單的頁面 (5.4.3) |
-| `qt_list_rows` | `0` | 最多顯示的列數（0 = 能放多少放多少）, 0–200 (5.4.3) |
-| `qt_zoom_snap` | `true` | 縮放級距對齊整列（建議） (5.4.3) |
-| `qt_zoom_rows` | `1` | 每級縮放增減的列數（建議 1）, 1–5 (5.4.3) |
-| `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 4.4.1) |
-| `review_ach_runs` | 開 | 年度回顧: 計入僅解鎖成就的執行 (Python, 4.4.1) |
-| `review_names` | 開 | 年度回顧: 顯示遊戲名稱（儲存的圖片中也顯示） (Python, 4.4.1) |
-| `review_humor` | 開 | 年度回顧: 帶點幽默的推薦信 (Python, 4.4.1) |
-| `review_animate` | 開 | 年度回顧: 頁面和印章有動畫 (Python, 4.4.1) |
-| `review_remind` | 開 | 年度回顧: 新年前後提醒 (Python, 4.4.1) |
-| `review_steam` | 開 | 年度回顧: 顯示 Steam Replay 數字的頁面. 開啟年度回顧時向 Steam 取得您的 Replay，不會儲存任何內容。 (5.0.6) |
-| `review_steam_compare` | 開 | 年度回顧: 並排顯示本應用程式的數字 (5.0.6) |
-| `review_steam_months` | 開 | 年度回顧: 每月小時數（Steam 統計） (5.0.6) |
-| `review_steam_top` | 5 | 年度回顧: 玩得最多的遊戲（Steam 統計） (0–10) (5.0.6) |
-| `review_steam_open` | `browser` | 年度回顧: 開啟 Steam 頁面的位置: `browser` = 在瀏覽器中, `steam` = 在 Steam 中 (5.0.6) |
-| `qt_scroll_style` / `qt_row_cache` | `direct` / 開 | Python: 滑動手感: `direct` = 立即開始，柔和停下（建議）, `soft` = 柔和開始，柔和停下 / 保留已繪製的列（捲動更流暢，建議） (4.1.5) |
-| `row_numbers` | 開 | Python: 為遊戲清單的列編號（僅供捲動時參考，不影響排序） (4.1.9) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
+| `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：清單和整個視窗的縮放百分比、帶名稱的選單 |
+| `qt_list_same` | `true` | 所有模式的清單高度相同（建議） (3.0.5) |
+| `qt_list_where` | `modes` | 哪些清單共用高度: `modes` = 遊戲時間、成就、免費套件 / `all` = 所有含大型清單的頁面 (3.0.5) |
+| `qt_list_rows` | `0` | 最多顯示的列數（0 = 能放多少放多少）, 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | 縮放級距對齊整列（建議） (3.0.5) |
+| `qt_zoom_rows` | `1` | 每級縮放增減的列數（建議 1）, 1–5 (3.0.5) |
+| `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 1.9.8) |
+| `review_ach_runs` | 開 | 年度回顧: 計入僅解鎖成就的執行 (Python, 1.9.8) |
+| `review_names` | 開 | 年度回顧: 顯示遊戲名稱（儲存的圖片中也顯示） (Python, 1.9.8) |
+| `review_humor` | 開 | 年度回顧: 帶點幽默的推薦信 (Python, 1.9.8) |
+| `review_animate` | 開 | 年度回顧: 頁面和印章有動畫 (Python, 1.9.8) |
+| `review_remind` | 開 | 年度回顧: 新年前後提醒 (Python, 1.9.8) |
+| `review_steam` | 開 | 年度回顧: 顯示 Steam Replay 數字的頁面. 開啟年度回顧時向 Steam 取得您的 Replay，不會儲存任何內容。 (2.6.8) |
+| `review_steam_compare` | 開 | 年度回顧: 並排顯示本應用程式的數字 (2.6.8) |
+| `review_steam_months` | 開 | 年度回顧: 每月小時數（Steam 統計） (2.6.8) |
+| `review_steam_top` | 5 | 年度回顧: 玩得最多的遊戲（Steam 統計） (0–10) (2.6.8) |
+| `review_steam_open` | `browser` | 年度回顧: 開啟 Steam 頁面的位置: `browser` = 在瀏覽器中, `steam` = 在 Steam 中 (2.6.8) |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / 開 | Python: 滑動手感: `direct` = 立即開始，柔和停下（建議）, `soft` = 柔和開始，柔和停下 / 保留已繪製的列（捲動更流暢，建議） (1.7.2) |
+| `row_numbers` | 開 | Python: 為遊戲清單的列編號（僅供捲動時參考，不影響排序） (1.7.6) |
 | `test_appid` | 480 | 測試按鈕使用的遊戲 |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | 開 / 關 / 關 | 切換前詢問 / 顯示登入名稱 / 也允許未記住登入的帳戶（Steam 會詢問密碼） |
 | `account_after` | `none` (`same`, `last`) | Steam 帳戶 – 切換之後: `none` = 不啟動任何功能, `same` = 繼續之前執行的功能, `last` = 啟動該帳戶上次執行的功能 |
@@ -129,12 +129,12 @@
 | `tripwire_confirm` | 3 | 絆線 – 提醒前連續異常的檢查次數（1–20，建議 3） |
 | `tripwire_repeat_hours` | 24 | 絆線 – … 小時後再次提醒同一問題（0 = 從不，建議 24） |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 開 / 開 / 開 / 開 | 絆線 – 學習 Steam 平時的延遲，必要時等待更久（建議） / 恢復正常時也提醒 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
-| `tripwire_restart` | 開 | 絆線 – 結束並重新啟動 Steam 不再計時的遊戲 (5.2.4) |
-| `tripwire_catch_up` | 開 | 絆線 – 補上 Steam 缺少的時間 (5.2.4) |
-| `tripwire_tries` | 2 | 絆線 – 放棄前每個遊戲的嘗試次數 (5.2.4) |
-| `tripwire_done_minutes` | 30 | 絆線 – 已結束的遊戲：允許的偏差（分鐘） (5.2.4) |
+| `tripwire_restart` | 開 | 絆線 – 結束並重新啟動 Steam 不再計時的遊戲 (2.8.6) |
+| `tripwire_catch_up` | 開 | 絆線 – 補上 Steam 缺少的時間 (2.8.6) |
+| `tripwire_tries` | 2 | 絆線 – 放棄前每個遊戲的嘗試次數 (2.8.6) |
+| `tripwire_done_minutes` | 30 | 絆線 – 已結束的遊戲：允許的偏差（分鐘） (2.8.6) |
 | `tripwire_ignore` | 空 | 絆線 – 從不檢查這些遊戲（AppID，以逗號分隔） |
-| `dice_state` | `any` | 今天玩什麼？ – 哪些遊戲 (5.1.8): `any` = 全部, `new` = 從未真正玩過, `started` = 已開始玩, `forgotten` = 被遺忘的 |
+| `dice_state` | `any` | 今天玩什麼？ – 哪些遊戲 (2.8.0): `any` = 全部, `new` = 從未真正玩過, `started` = 已開始玩, `forgotten` = 被遺忘的 |
 | `dice_players` | `any` | 今天玩什麼？ – 誰來玩: `any` = 無所謂, `solo` = 單人, `coop` = 合作, `couch` = 同螢幕一起, `multi` = 多人 |
 | `dice_installed` / `dice_genres` | `any` / `[]` | 今天玩什麼？ – 已安裝: `any`, `yes`, `no` / 遊戲類型 |
 | `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | 今天玩什麼？ – 最多 … 小時通關 [0–500] / 至少 … 小時通關 [0–500] / 好評率至少 … % [0–100]; 0 = 無所謂 |
@@ -143,7 +143,7 @@
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 今天玩什麼？ – 「從未真正玩過」：不超過 … 小時 [0–100] / 「被遺忘」：… 天沒玩 [1–3650] / 不重複最近 … 個建議 [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | 開 / 開 / 開 | 今天玩什麼？ – 只算真正玩過的時間：扣除本程式掛機的時數 / 包括免費遊戲 / 包括 Steam 家庭的遊戲 |
 | `dice_other` / `dice_unknown` / `dice_animate` | 關 / 關 / 開 | 今天玩什麼？ – 包括試玩版、工具和原聲帶 / 包括資料不全的遊戲 / 顯示骰子滾動動畫 |
-| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | 追趕計算器 – 我每天的時數 (5.4.5): `nonstop` = 全天不停, `weeks` = 與最近兩週相同, `own` = 自訂數值 [1–24] |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | 追趕計算器 – 我每天的時數 (3.0.8): `nonstop` = 全天不停, `weeks` = 與最近兩週相同, `own` = 自訂數值 [1–24] |
 | `chase_lead` | 1 | 追趕計算器 – 領先多少小時算超過 |
 | `chase_still` / `chase_same` / `chase_nonstop` | 開 / 開 / 開 | 追趕計算器 – 顯示這些情況: 如果對方停下 / 如果對方照舊 / 如果對方全天執行 |
 | `chase_sort` | `hours` | 追趕計算器 – 排序: `hours` = 時數最多的在前, `soon` = 最快超過的在前 |
@@ -151,7 +151,7 @@
 | `chase_game` / `chase_rivals` | 0 / `{}` | 追趕計算器 – 尋找遊戲 (AppID) / 玩家 |
 | `dice_conds` / `dice_match` | `[]` / `all` | 今天玩什麼？ – 自訂條件 / 遊戲符合的要求：: `all` = 滿足所有條件, `any` = 至少滿足一個條件 |
 | `dice_never` / `dice_last` | `[]` / `[]` | 今天玩什麼？ – 永不建議 (AppIDs) / 不重複最近 … 個建議 (AppIDs) |
-| `awake_on` | 開 | 電腦睡眠 – 有工作執行時保持電腦喚醒 (5.1.7) |
+| `awake_on` | 開 | 電腦睡眠 – 有工作執行時保持電腦喚醒 (2.7.9) |
 | `awake_parts` | `playtime, achievements, free, cards` | 電腦睡眠 – 為以下功能保持喚醒: `playtime` = 遊戲時長, `achievements` = 成就, `free` = 免費包, `cards` = 掛卡 |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 關 / 開 / 關 / 關 | 電腦睡眠 – 同時保持螢幕開啟 / 僅在等待時也保持喚醒（自己的遊戲、排程、網路、Steam） / 只等待新遊戲時也保持喚醒 / 使用電池時也保持 |
 | `awake_battery_min` | 30 | 電腦睡眠 – 使用電池時的下限（%） [5–100] |
@@ -161,32 +161,32 @@
 | `after_schedule` / `after_respect` / `after_repeat` | 關 / 開 / 關 | 電腦睡眠 – 排程時段結束視為完成 / 其他程式保持喚醒時等待（影片、下載） / 每次都執行（否則僅一次，之後保持開機） |
 | `after_window` / `after_from` / `after_to` | 關 / 22 / 7 | 電腦睡眠 – 僅在特定時段 / 從（點） / 到（點） |
 | `after_desktop` / `after_phone` | 開 / 開 | 電腦睡眠 – 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
-| `cost_on` | 開 | 電費 – 顯示電費 (5.4.6) |
-| `cost_watts` | 60 | 電費 – 掛機時電腦的功耗（瓦） [1–3000] (5.4.6) |
-| `cost_price` / `cost_currency` | 0.373 / `EUR` | 電費 – 每度電價 [0–10000] / 貨幣 (5.4.6) |
-| `cost_anyway` | `never` | 電費 – 電腦本來就會開著嗎？: `never` = 不會，只為掛機而開, `hours` = 會，在特定時段, `always` = 會，一直開著 (5.4.6) |
-| `cost_from` / `cost_to` | 8 / 23 | 電費 – 本來就開著：從（點） / 本來就開著：到（點） (5.4.6) |
-| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | 電費 – 在這些日子: `0` = 一, `1` = 二, `2` = 三, `3` = 四, `4` = 五, `5` = 六, `6` = 日 (5.4.6) |
-| `cost_extra_watts` | 5 | 電費 – 電腦本來就開著時掛機的額外功耗（瓦） [0–1000] (5.4.6) |
-| `cost_parts` | `playtime, achievements` | 電費 – 計入內容: `playtime` = 遊戲時長, `achievements` = 成就 (5.4.6) |
-| `cost_main` | `month` | 電費 – 大號數字: `today` = 今天, `week` = 最近 7 天, `month` = 本月, `year` = 今年, `all` = 全部記錄 (5.4.6) |
-| `cost_night` | 關 | 電費 – 特定時段的第二電價（夜間電價） (5.4.6) |
-| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | 電費 – 第二電價（每度） [0–10000] / 第二電價：從（點） / 第二電價：到（點） (5.4.6) |
-| `net_watch` | 開 | 網路中斷 – 偵測網路中斷（建議） (4.8.9) |
-| `net_check_minutes` | 1 | 網路中斷 – 每隔幾分鐘檢查網路（1–60，建議 1） (4.8.9) |
-| `net_compare` | 開 | 網路中斷 – 恢復後與 Steam 核對（建議） (4.8.9) |
-| `net_compare_minutes` | 120 | 網路中斷 – 等待 Steam 更新的分鐘數（30–720，建議 120） (4.8.9) |
-| `net_catch_up` | 開 | 網路中斷 – 補上缺少的遊戲時間和成就（建議） (4.8.9) |
-| `net_min_minutes` | 2 | 網路中斷 – 中斷至少幾分鐘才提醒（0–120，建議 2） (4.8.9) |
-| `net_note_back` | 開 | 網路中斷 – 網路恢復時提醒（建議） (4.8.9) |
-| `net_note_result` | 開 | 網路中斷 – 通知核對結果（建議） (4.8.9) |
-| `net_board` | 開 | 網路中斷 – 在手機應用程式中顯示一次結果（建議） (4.8.9) |
-| `net_desktop` | 開 | 網路中斷 – 在這台電腦上顯示訊息 (4.8.9) |
-| `net_phone` | 開 | 網路中斷 – 在手機上顯示訊息 (4.8.9) |
-| `net_keep` | 開 | 網路中斷 – 儲存網路中斷歷史. 每次中斷都會連同開始、結束、時長以及與 Steam 核對的結果寫入這台電腦的快取資料庫。電腦和手機在「網路和 IP 位址」中顯示。 (5.2.3) |
-| `net_keep_days` | 365 | 網路中斷 – 中斷記錄保留（天）. 0 = 永久。最多保留最新的 5,000 次中斷。 (5.2.3) |
-| `net_keep_short` | 開 | 網路中斷 – 也記錄沒有提醒的短暫中斷 (5.2.3) |
-| `net_public_ip` | 開 | 網路中斷 – 查詢網際網路上的位址. 向 Cloudflare 詢問這台電腦來自哪個位址，僅在有人在電腦或手機上查看概覽時進行。不會傳送其他內容。 (5.2.3) |
+| `cost_on` | 開 | 電費 – 顯示電費 (3.0.9) |
+| `cost_watts` | 60 | 電費 – 掛機時電腦的功耗（瓦） [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | 電費 – 每度電價 [0–10000] / 貨幣 (3.0.9) |
+| `cost_anyway` | `never` | 電費 – 電腦本來就會開著嗎？: `never` = 不會，只為掛機而開, `hours` = 會，在特定時段, `always` = 會，一直開著 (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | 電費 – 本來就開著：從（點） / 本來就開著：到（點） (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | 電費 – 在這些日子: `0` = 一, `1` = 二, `2` = 三, `3` = 四, `4` = 五, `5` = 六, `6` = 日 (3.0.9) |
+| `cost_extra_watts` | 5 | 電費 – 電腦本來就開著時掛機的額外功耗（瓦） [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | 電費 – 計入內容: `playtime` = 遊戲時長, `achievements` = 成就 (3.0.9) |
+| `cost_main` | `month` | 電費 – 大號數字: `today` = 今天, `week` = 最近 7 天, `month` = 本月, `year` = 今年, `all` = 全部記錄 (3.0.9) |
+| `cost_night` | 關 | 電費 – 特定時段的第二電價（夜間電價） (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | 電費 – 第二電價（每度） [0–10000] / 第二電價：從（點） / 第二電價：到（點） (3.0.9) |
+| `net_watch` | 開 | 網路中斷 – 偵測網路中斷（建議） (2.5.1) |
+| `net_check_minutes` | 1 | 網路中斷 – 每隔幾分鐘檢查網路（1–60，建議 1） (2.5.1) |
+| `net_compare` | 開 | 網路中斷 – 恢復後與 Steam 核對（建議） (2.5.1) |
+| `net_compare_minutes` | 120 | 網路中斷 – 等待 Steam 更新的分鐘數（30–720，建議 120） (2.5.1) |
+| `net_catch_up` | 開 | 網路中斷 – 補上缺少的遊戲時間和成就（建議） (2.5.1) |
+| `net_min_minutes` | 2 | 網路中斷 – 中斷至少幾分鐘才提醒（0–120，建議 2） (2.5.1) |
+| `net_note_back` | 開 | 網路中斷 – 網路恢復時提醒（建議） (2.5.1) |
+| `net_note_result` | 開 | 網路中斷 – 通知核對結果（建議） (2.5.1) |
+| `net_board` | 開 | 網路中斷 – 在手機應用程式中顯示一次結果（建議） (2.5.1) |
+| `net_desktop` | 開 | 網路中斷 – 在這台電腦上顯示訊息 (2.5.1) |
+| `net_phone` | 開 | 網路中斷 – 在手機上顯示訊息 (2.5.1) |
+| `net_keep` | 開 | 網路中斷 – 儲存網路中斷歷史. 每次中斷都會連同開始、結束、時長以及與 Steam 核對的結果寫入這台電腦的快取資料庫。電腦和手機在「網路和 IP 位址」中顯示。 (2.8.5) |
+| `net_keep_days` | 365 | 網路中斷 – 中斷記錄保留（天）. 0 = 永久。最多保留最新的 5,000 次中斷。 (2.8.5) |
+| `net_keep_short` | 開 | 網路中斷 – 也記錄沒有提醒的短暫中斷 (2.8.5) |
+| `net_public_ip` | 開 | 網路中斷 – 查詢網際網路上的位址. 向 Cloudflare 詢問這台電腦來自哪個位址，僅在有人在電腦或手機上查看概覽時進行。不會傳送其他內容。 (2.8.5) |
 
 ## 收藏庫
 | 鍵 | 預設值 | 含義 |
@@ -196,25 +196,25 @@
 | `excluded` | 反作弊遊戲 | 永不啟動 |
 | `auto_refresh_minutes` | 3 | 執行時重新載入收藏庫，0 = 關 |
 | `watch_for_new_games` | 開 | 待機而不是結束 |
-| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | 開 / 開 / 開 | 遊戲圖片 – 在收藏庫清單中顯示圖片 / 在 Steam 查找較新遊戲的圖片 / 用 SteamGridDB 補齊缺少的圖片 (4.1.1) |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | 開 / 開 / 開 | 遊戲圖片 – 在收藏庫清單中顯示圖片 / 在 Steam 查找較新遊戲的圖片 / 用 SteamGridDB 補齊缺少的圖片 (1.6.8) |
 | `sgdb_key` | 空 | SteamGridDB 金鑰. 免費：在該網站用 Steam 登入，並從 API 頁面複製金鑰。金鑰會加密儲存。 |
 | `pic_sgdb_style` | `any` | SteamGridDB 圖片的風格: `any` = 評分最高，任意風格, `alternate` = 其他美術圖, `blurred` = 模糊背景, `white_logo` = 白色標誌, `material` = 扁平簡潔, `no_logo` = 無標誌 |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | 關 / 關 | 允許搞笑圖片 / 允許標記為成人的圖片 |
 | `pic_retry_days` | 14 | 多少天後重新查找缺少的圖片, 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 開 / 開 / 256 | Python: 啟動後將所有已儲存的圖片讀入記憶體（建議） / 在背景從 Steam 取得整個收藏庫缺少的圖片（建議） / 圖片佔用記憶體（MB，建議 256）, 8–8192 (4.1.5, 4.1.7) |
-| `pic_store_lists` | 開 | 在商店搜尋和 Free Packages 中也顯示圖片 (4.1.7) |
-| `spic_on` / `spic_paused` | 關 / 關 | 整個 Steam 商店的圖片 / 已由你暫停 (4.1.7) |
-| `spic_scope` | `store` | 哪些圖片: `store` = 整個商店（先載入收藏庫和願望清單）, `library` = 僅我的收藏庫, `wishlist` = 僅我的願望清單 (4.1.7) |
-| `spic_size` | `normal` | 圖片大小: `small` = 小，231 x 87（每張約 12 KB）, `normal` = 一般，460 x 215（每張約 42 KB，建議）, `large` = 大，920 x 430（每張約 95 KB） (4.1.7) |
-| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | 開 / 開 / 開 / 開 / 開 / 開 | 遊戲的圖片 / DLC 的圖片 / 試玩版的圖片 / 軟體的圖片 / 其他一切（原聲帶、影片、模組、硬體） / 包括尚未發行的 (4.1.7) |
-| `spic_min_reviews` | 0 | 僅限評論數至少為此值的遊戲（0 = 全部） (4.1.7) |
-| `spic_folder` | "" | 這些圖片的儲存位置 (4.1.7) |
-| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | 這些圖片最多佔用（GB，0 = 不限） / 磁碟一律保留的可用空間（GB） (4.1.7) |
-| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | 同時載入的圖片數（建議 6） / 每秒最多圖片數（建議 20，減輕 Steam 伺服器負擔） / 速度限制（Mbit/s，0 = 無） (4.1.7) |
-| `spic_when` | `always` | 何時載入: `always` = 一律在背景（建議）, `idle` = 僅當應用程式沒有其他工作時, `window` = 僅在特定時段 (4.1.7) |
-| `spic_from_hour` / `spic_to_hour` | 22 / 7 | 從（小時，0–23） / 到（小時，0–23） (4.1.7) |
-| `spic_pause_playing` / `spic_refresh_days` | 開 / 90 | 我玩遊戲時暫停（建議） / 多少天後檢查變更的圖片（0 = 從不） (4.1.7) |
-| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 開 / 開 / 開 / 開 / 開 | Steam 家庭（借用的遊戲） (4.1.2) – 讀取 Steam 家庭 / 家庭（借用） / 也列出我從未玩過的可借用遊戲 / 在收藏庫中顯示「擁有者」欄 / 讀取誰在何時玩過什麼 |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | 開 / 開 / 256 | Python: 啟動後將所有已儲存的圖片讀入記憶體（建議） / 在背景從 Steam 取得整個收藏庫缺少的圖片（建議） / 圖片佔用記憶體（MB，建議 256）, 8–8192 (1.7.2, 1.7.4) |
+| `pic_store_lists` | 開 | 在商店搜尋和 Free Packages 中也顯示圖片 (1.7.4) |
+| `spic_on` / `spic_paused` | 關 / 關 | 整個 Steam 商店的圖片 / 已由你暫停 (1.7.4) |
+| `spic_scope` | `store` | 哪些圖片: `store` = 整個商店（先載入收藏庫和願望清單）, `library` = 僅我的收藏庫, `wishlist` = 僅我的願望清單 (1.7.4) |
+| `spic_size` | `normal` | 圖片大小: `small` = 小，231 x 87（每張約 12 KB）, `normal` = 一般，460 x 215（每張約 42 KB，建議）, `large` = 大，920 x 430（每張約 95 KB） (1.7.4) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | 開 / 開 / 開 / 開 / 開 / 開 | 遊戲的圖片 / DLC 的圖片 / 試玩版的圖片 / 軟體的圖片 / 其他一切（原聲帶、影片、模組、硬體） / 包括尚未發行的 (1.7.4) |
+| `spic_min_reviews` | 0 | 僅限評論數至少為此值的遊戲（0 = 全部） (1.7.4) |
+| `spic_folder` | "" | 這些圖片的儲存位置 (1.7.4) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | 這些圖片最多佔用（GB，0 = 不限） / 磁碟一律保留的可用空間（GB） (1.7.4) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | 同時載入的圖片數（建議 6） / 每秒最多圖片數（建議 20，減輕 Steam 伺服器負擔） / 速度限制（Mbit/s，0 = 無） (1.7.4) |
+| `spic_when` | `always` | 何時載入: `always` = 一律在背景（建議）, `idle` = 僅當應用程式沒有其他工作時, `window` = 僅在特定時段 (1.7.4) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | 從（小時，0–23） / 到（小時，0–23） (1.7.4) |
+| `spic_pause_playing` / `spic_refresh_days` | 開 / 90 | 我玩遊戲時暫停（建議） / 多少天後檢查變更的圖片（0 = 從不） (1.7.4) |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | 開 / 開 / 開 / 開 / 開 | Steam 家庭（借用的遊戲） (1.6.9) – 讀取 Steam 家庭 / 家庭（借用） / 也列出我從未玩過的可借用遊戲 / 在收藏庫中顯示「擁有者」欄 / 讀取誰在何時玩過什麼 |
 | `family_idle` / `family_achievements` | 關 / 關 | 掛機借用的遊戲（遊戲時間） / 在借用的遊戲中解鎖成就 |
 | `family_quiet_days` | 14 | 若他人在最近 … 天內玩過，就不碰該遊戲（0 = 關閉） [0–365] |
 | `family_min_copies` | 1 | 僅限家庭至少擁有 … 份的遊戲 [1–6] |
@@ -233,22 +233,22 @@
 | `slot_share_total` | 32 | 兩種模式合計的位置數（1–32） |
 | `slot_share_pick` | `most_left` | 由哪個遊戲讓出位置：`most_left` = 離目標最遠的 / `least_left` = 離目標最近的 / `newest` = 最後啟動的 / `longest_run` = 執行時間最長的 |
 | `slot_share_same_game` | 開 | 如果等待的遊戲本身正在掛機，則使用它自己的位置 |
-| `playlist_active` | `""` | 執行內容 (4.5.1): `""` = 整個收藏庫 / `@paid` = 僅付費遊戲 / `@free` = 僅免費遊戲 / `@free_first` = 先免費遊戲，後付費遊戲 / `@paid_first` = 先付費遊戲，後免費遊戲 / `@touch` = 每款遊戲執行幾分鐘 (5.4.1) / `id` = 播放清單 |
+| `playlist_active` | `""` | 執行內容 (2.0.8): `""` = 整個收藏庫 / `@paid` = 僅付費遊戲 / `@free` = 僅免費遊戲 / `@free_first` = 先免費遊戲，後付費遊戲 / `@paid_first` = 先付費遊戲，後免費遊戲 / `@touch` = 每款遊戲執行幾分鐘 (3.0.3) / `id` = 播放清單 |
 | `playlists` | `[]` | 播放清單: `name`, `games` (≤ 32), `goal` = `endless` (直到您停止) / `total` (直到每款遊戲達到 X 小時) / `each` (每款遊戲 X 小時後停止) / `app` (設定中的目標), `hours`, `parallel` (同時執行數（0 = 自動）), `order` = `list` (按此清單) / `app` (按收藏庫上方所選), `excluded` (也執行排除清單中的遊戲) |
 | `playlist_paid` | `goal: app` | 僅付費遊戲: `goal`, `hours`, `parallel`, `unsold` (也包括 Steam 已下架的遊戲（價格未知）) |
-| `playlist_split` | `goal: app` | 先免費遊戲，後付費遊戲 / 先付費遊戲，後免費遊戲 / 僅免費遊戲: `goal`, `hours`, `parallel`, `fill` (下方表格可使用上方表格空出的位置), `unknown` (沒有價格的遊戲), `family` (從家庭借來的遊戲) = `free` / `paid` / `skip` (5.4.1) |
-| `touch_minutes` | `5` | 每款遊戲執行幾分鐘: 每款遊戲的分鐘數, 1–600 (5.4.1) |
-| `touch_games` | `all` | 哪些遊戲: `all` = 所有遊戲一起 / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
-| `touch_extra_minutes` | `1` | 額外分鐘數, 0–30. Steam 按整分鐘計算且略有延遲。留一點餘量就能確保達到目標。 (5.4.1) |
-| `touch_parallel` | `0` | 每款遊戲執行幾分鐘: 同時執行數（0 = 自動）, 0–32 (5.4.1) |
-| `run_save_restart` | `all` | 遊戲執行時儲存: `all` = 停止所有遊戲，然後重新開始 / `needed` = 僅重新啟動時間有變化的遊戲. 適用於帶「儲存」按鈕的設定。無論哪種方式，已執行的時間都會計入。 (5.5.3) |
-| `plan_active` | `""` | 執行哪個計畫： `id` (5.5.4) |
-| `plans` | `[]` | 計畫由依序執行的區塊組成。每個區塊決定哪些遊戲、執行多久、按什麼順序。 `name`, `blocks`： `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (5.5.4) |
-| `list_start_tab` | `all` | 檢視的第一個清單: `all` = 全部 / `open` = 未完成 / `done` = 已完成 / `skipped` = 已略過 (5.4.1) |
-| `list_start_when` | `switch` | 何時選取: `switch` = 每次切換檢視時 / `start` = 僅在程式啟動時，之後每個檢視記住自己的清單 (5.4.1) |
-| `list_start_playtime` | `""` | 檢視的第一個清單 – 遊戲時長: `""` = 與所有檢視相同 (5.4.1) |
-| `list_start_achievements` | `""` | 檢視的第一個清單 – 成就: `""` = 與所有檢視相同 / `checked` = 已檢查 (5.4.1) |
-| `list_start_free` | `""` | 檢視的第一個清單 – 免費包: `""` = 與所有檢視相同 (5.4.1) |
+| `playlist_split` | `goal: app` | 先免費遊戲，後付費遊戲 / 先付費遊戲，後免費遊戲 / 僅免費遊戲: `goal`, `hours`, `parallel`, `fill` (下方表格可使用上方表格空出的位置), `unknown` (沒有價格的遊戲), `family` (從家庭借來的遊戲) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | 每款遊戲執行幾分鐘: 每款遊戲的分鐘數, 1–600 (3.0.3) |
+| `touch_games` | `all` | 哪些遊戲: `all` = 所有遊戲一起 / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | 額外分鐘數, 0–30. Steam 按整分鐘計算且略有延遲。留一點餘量就能確保達到目標。 (3.0.3) |
+| `touch_parallel` | `0` | 每款遊戲執行幾分鐘: 同時執行數（0 = 自動）, 0–32 (3.0.3) |
+| `run_save_restart` | `all` | 遊戲執行時儲存: `all` = 停止所有遊戲，然後重新開始 / `needed` = 僅重新啟動時間有變化的遊戲. 適用於帶「儲存」按鈕的設定。無論哪種方式，已執行的時間都會計入。 (3.1.6) |
+| `plan_active` | `""` | 執行哪個計畫： `id` (3.1.7) |
+| `plans` | `[]` | 計畫由依序執行的區塊組成。每個區塊決定哪些遊戲、執行多久、按什麼順序。 `name`, `blocks`： `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
+| `list_start_tab` | `all` | 檢視的第一個清單: `all` = 全部 / `open` = 未完成 / `done` = 已完成 / `skipped` = 已略過 (3.0.3) |
+| `list_start_when` | `switch` | 何時選取: `switch` = 每次切換檢視時 / `start` = 僅在程式啟動時，之後每個檢視記住自己的清單 (3.0.3) |
+| `list_start_playtime` | `""` | 檢視的第一個清單 – 遊戲時長: `""` = 與所有檢視相同 (3.0.3) |
+| `list_start_achievements` | `""` | 檢視的第一個清單 – 成就: `""` = 與所有檢視相同 / `checked` = 已檢查 (3.0.3) |
+| `list_start_free` | `""` | 檢視的第一個清單 – 免費包: `""` = 與所有檢視相同 (3.0.3) |
 | `slot_share_resume` | `first` | 暫停的遊戲如何繼續：`first` = 最先，優先於其他遊戲 / `queue` = 依正常順序 |
 | `slot_share_batch` | 1 | 等待的遊戲達到此數量時讓出位置 |
 | `slot_share_wait_minutes` | 60 | ……或等待這麼多分鐘後（0 = 從不） |
@@ -260,29 +260,29 @@
 | `playtime_order` | `least_left` | 順序 |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 每小時價格目標 |
-| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 以破關時間為目標 (4.0.7) |
-| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 存取、收藏庫中的欄位、多少天後重新詢問 IGDB (4.0.7) |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 以破關時間為目標 (1.6.4) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 存取、收藏庫中的欄位、多少天後重新詢問 IGDB (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
-| `licence_check` / `licence_retry_days` | 開 / 7 | 略過沒有授權的遊戲 / 多少天後再次詢問 Steam [1–365] (4.1.8) |
-| `dlc_check` | 開 | 略過帳戶中沒有的 DLC 的成就 (4.8.3) |
-| `dlc_archived` | 開 | 也略過已封存的成就 (4.8.3) |
-| `dlc_button` | 開 | 在清單上方顯示「缺少的 DLC」 (4.8.3) |
-| `dlc_prices` | 開 | 查詢缺少的 DLC 的價格 (4.8.3) |
-| `dlc_retry_days` | 7 | 多少天後重新檢查此類遊戲 (4.8.3) |
-| `dlc_click_minutes` | 10 | 在 Steam 中開啟 DLC 後多久重新檢查（分鐘） (4.8.3) |
-| `dlc_price_hours` | 24 | 缺少的 DLC 價格保留（小時） (4.8.3) |
-| `achs_on` | 開 | 成就視窗中的「組別」頁面 (4.9.7) |
-| `achs_run` | 開 | 自動執行遵守目標 (4.9.7) |
-| `achs_goal` | 100 | 每組目標（%） (4.9.7) |
-| `achs_goal_dlc` | 100 | 每個 DLC 組的目標（%） (4.9.7) |
-| `achs_pick` | common | 低於 100 % 時先解鎖哪些: `common` = 先解鎖最常見的（建議）, `rare` = 先解鎖最稀有的, `order` = 依遊戲中的順序, `random` = 隨機 (4.9.7) |
-| `achs_sort` | steam | 組別的順序: `steam` = 與 Steam 相同, `name` = 依名稱, `least` = 進度最少的在前, `most` = 進度最多的在前, `size` = 最大的組在前 (4.9.7) |
-| `achs_show` | all | 開啟時顯示的組別: `all` = 所有組別, `open` = 未完成, `done` = 已達目標, `closed` = 無法達成 (4.9.7) |
-| `achs_single` | 開 | 只有一組的遊戲也顯示 (4.9.7) |
-| `achs_column` | 開 | 成就清單中的「組別」欄 (4.9.7) |
-| `achs_english` | 關 | 組別名稱使用英文 (4.9.7) |
+| `licence_check` / `licence_retry_days` | 開 / 7 | 略過沒有授權的遊戲 / 多少天後再次詢問 Steam [1–365] (1.7.5) |
+| `dlc_check` | 開 | 略過帳戶中沒有的 DLC 的成就 (2.4.5) |
+| `dlc_archived` | 開 | 也略過已封存的成就 (2.4.5) |
+| `dlc_button` | 開 | 在清單上方顯示「缺少的 DLC」 (2.4.5) |
+| `dlc_prices` | 開 | 查詢缺少的 DLC 的價格 (2.4.5) |
+| `dlc_retry_days` | 7 | 多少天後重新檢查此類遊戲 (2.4.5) |
+| `dlc_click_minutes` | 10 | 在 Steam 中開啟 DLC 後多久重新檢查（分鐘） (2.4.5) |
+| `dlc_price_hours` | 24 | 缺少的 DLC 價格保留（小時） (2.4.5) |
+| `achs_on` | 開 | 成就視窗中的「組別」頁面 (2.5.9) |
+| `achs_run` | 開 | 自動執行遵守目標 (2.5.9) |
+| `achs_goal` | 100 | 每組目標（%） (2.5.9) |
+| `achs_goal_dlc` | 100 | 每個 DLC 組的目標（%） (2.5.9) |
+| `achs_pick` | common | 低於 100 % 時先解鎖哪些: `common` = 先解鎖最常見的（建議）, `rare` = 先解鎖最稀有的, `order` = 依遊戲中的順序, `random` = 隨機 (2.5.9) |
+| `achs_sort` | steam | 組別的順序: `steam` = 與 Steam 相同, `name` = 依名稱, `least` = 進度最少的在前, `most` = 進度最多的在前, `size` = 最大的組在前 (2.5.9) |
+| `achs_show` | all | 開啟時顯示的組別: `all` = 所有組別, `open` = 未完成, `done` = 已達目標, `closed` = 無法達成 (2.5.9) |
+| `achs_single` | 開 | 只有一組的遊戲也顯示 (2.5.9) |
+| `achs_column` | 開 | 成就清單中的「組別」欄 (2.5.9) |
+| `achs_english` | 關 | 組別名稱使用英文 (2.5.9) |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
-| `limit_watch` | 開 | 當我自己啟動遊戲而 Steam 位置已滿時通知我 (4.4.2) |
+| `limit_watch` | 開 | 當我自己啟動遊戲而 Steam 位置已滿時通知我 (1.9.9) |
 | `limit_watch_action` | `room` | 此時的處理: `tell` = 僅通知 / `room` = 通知，並由一個掛機遊戲讓出位置 |
 | `limit_watch_pick` | `most_left` | 由哪個遊戲讓出位置: `most_left` = 離目標最遠的 / `least_left` = 離目標最近的 / `newest` = 最後啟動的 / `longest_run` = 執行時間最長的 |
 | `limit_watch_total` | 32 | 超過此遊戲數即視為已滿（1–32） |
@@ -291,20 +291,20 @@
 | `limit_watch_repeat_minutes` | 0 | 再次提醒間隔（分鐘，0 = 每個遊戲一次） |
 | `limit_watch_desktop` | 開 | 在此電腦上通知 |
 | `limit_watch_phone` | 開 | 在手機應用程式中通知 |
-| `limit_watch_room_default` | 開 | 一次性切換到 `room`（4.6.0）已完成 |
+| `limit_watch_room_default` | 開 | 一次性切換到 `room`（2.1.7）已完成 |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | 開 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他裝置上玩遊戲 |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
-| `rank_card` | 開 | 在統計頁面顯示排名獵人 (4.3.8) |
-| `rank_cards_first` | 開 | 在排名獵人上方顯示數字卡片 (5.3.9) |
-| `rank_view` | `all` | 倒數與目標對象: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (4.8.7) |
-| `rank_table` | 開 | 顯示「全部 / 僅付費遊戲」表格 (4.8.7) |
+| `rank_card` | 開 | 在統計頁面顯示排名獵人 (1.9.5) |
+| `rank_cards_first` | 開 | 在排名獵人上方顯示數字卡片 (3.0.1) |
+| `rank_view` | `all` | 倒數與目標對象: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (2.4.9) |
+| `rank_table` | 開 | 顯示「全部 / 僅付費遊戲」表格 (2.4.9) |
 | `rank_goal_mode` | `list` | 目標: `list` = 來自清單 / `step` = 每隔若干小時 |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標清單. 用分號分隔,也可以寫 50k。加上名字就成了對手:Friend = 40k。對手在兩種方式中都有效。 |
 | `rank_step_hours` | 2000 | 每 … 小時一個目標 |
 | `rank_step_rows` | 5 | 顯示幾個 |
 | `rank_far_goal` | 100000 | 旁邊的第二個目標（小時） (0–100000000). 一個較遠的目標，有自己的倒數，顯示在下一階段的倒數旁邊。0 為關閉；達到後自動消失。 |
-| `rank_stripes` | `rows` | 名次與目標清單交替著色: `rows` = 隔列 / `columns` = 隔欄 / `both` = 列和欄 / `off` = 不著色 (5.3.9) |
+| `rank_stripes` | `rows` | 名次與目標清單交替著色: `rows` = 隔列 / `columns` = 隔欄 / `both` = 列和欄 / `off` = 不著色 (3.0.1) |
 | `rank_clock` | `seconds` | 倒數: `seconds` = 精確到秒 / `minutes` = 精確到分鐘 / `days` = 以天計 |
 | `rank_titles` | 開 | 顯示我的稱號 |
 | `rank_decimals` | 3 | 總遊戲時數的小數位數 (0–20). 用於統計頁面和手機 App 中的大數字；小卡片保持簡短。Steam 本身只按分鐘計算，更細的部分由程式即時累加。程式的時鐘只到奈秒：再往下的 ps、fs 和 as 純屬表演。 |
@@ -318,37 +318,37 @@
 | `rank_count_free` | 開 | 計入免費遊戲 |
 | `rank_count_apps` | 開 | 計入軟體 |
 | `rank_count_family` | 關 | 計入從家庭借來的遊戲 |
-| `rank_paid_unsold` | 關 | 將已停售的遊戲算作付費遊戲 (4.8.7) |
-| `rank_ladder` | 關 | 向 Steam Ladder 詢問我的名次. 只把你的 Steam ID 和金鑰傳送給 steamladder.com。以上所有功能不用它也能運作。 (4.5.5) |
+| `rank_paid_unsold` | 關 | 將已停售的遊戲算作付費遊戲 (2.4.9) |
+| `rank_ladder` | 關 | 向 Steam Ladder 詢問我的名次. 只把你的 Steam ID 和金鑰傳送給 steamladder.com。以上所有功能不用它也能運作。 (2.1.2) |
 | `ladder_key` | `""` | Steam Ladder 金鑰. 來自你在 steamladder.com 的帳號。加密儲存。 |
-| `rank_ladder_area` | `country` | 對手來自:`country` = 我的國家 / `region` = 我的地區 (5.3.8) / `world` = 全世界 |
-| `rank_ladder_minutes` | 10 | 每 … 分鐘重新載入 Steam Ladder 的資料. 0 = 僅用按鈕。 (5.3.8) |
+| `rank_ladder_area` | `country` | 對手來自:`country` = 我的國家 / `region` = 我的地區 (3.0.0) / `world` = 全世界 |
+| `rank_ladder_minutes` | 10 | 每 … 分鐘重新載入 Steam Ladder 的資料. 0 = 僅用按鈕。 (3.0.0) |
 | `rank_ladder_rows` | 5 | 顯示幾個對手 |
-| `rank_ladder_refresh` | 開 | 查詢前讓 Steam Ladder 重新讀取我的個人檔案. 否則你的名次可能依據舊的時數。最多每 4 小時一次。 (5.3.0) |
-| `rank_ladder_refresh_hours` | 4 | 每 … 小時讓它重新讀取我的時數. 在固定時刻進行，從午夜算起。4 = 0、4、8、12、16 和 20 點。如果 Steam Ladder 拒絕，應用程式會每分鐘重試一次。 (5.3.8) |
-| `rank_places` | 開 | 顯示接下來的名次，即使遠在前 100 名之外 (5.3.0) |
-| `rank_place_rows` | 5 | 顯示多少個接下來的名次 (5.3.0) |
-| `rank_place_step` | 0 | 名次之間的間隔. 1 = 每一個名次。0 = 自動：適合你名次的整數。 (5.3.0) |
-| `rank_place_since` | `day` | 將我的名次與以下時間比較: `day` = 前一天, `week` = 一週前, `month` = 一個月前, `start` = 第一次查詢時 (5.3.0) |
-| `party_on` | 開 | 總遊戲時間達到目標時慶祝 (5.4.4) |
-| `party_goals` | `20000` | 要慶祝的目標. 用 ; 分隔，也可以取名字：20k; 半程 = 50000 (5.4.4) |
-| `party_source` | `own` | 慶祝: `own` = 僅這些目標 / `countdown` = 倒數計時的目標 / `both` = 兩者都要 (5.4.4) |
-| `party_view` | `all` | 計入的總時間: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (5.4.4) |
-| `party_late_days` | 7 | 最多可在 … 天內補辦慶祝. 適用於應用程式還來不及慶祝就已達成的目標。0 = 從不。 (5.4.4) |
-| `party_show` | `note` | 在電腦上: `note` = 帶按鈕的小提示 / `open` = 視窗在最前面時直接顯示圖片 / `off` = 不提示，只在統計中顯示一行 (5.4.4) |
-| `party_animate` | 開 | 撒一點彩紙 (5.4.4) |
-| `party_wait_play` | 開 | 我自己在玩時先等等 (5.4.4) |
-| `party_quiet` | 開 | 安靜時段內先等等 (5.4.4) |
-| `party_quiet_from` | 22 | 安靜開始（點） (5.4.4) |
-| `party_quiet_to` | 8 | 安靜結束（點） (5.4.4) |
-| `party_phone` | 開 | 同時通知手機應用程式 (5.4.4) |
-| `party_humor` | 開 | 數字下方加一句冷幽默 (5.4.4) |
-| `party_pic_form` | `wide` | 格式: `wide` = 寬幅 (1920 × 1080) / `square` = 方形 (1080 × 1080) / `story` = 直幅 (1080 × 1920) (5.4.4) |
-| `party_pic_look` | `auto` | 顏色: `auto` = 與視窗相同 / `dark` = 深色 / `light` = 淺色 (5.4.4) |
-| `party_pic_name` | – | 圖片上的名字. 留空則圖片上沒有名字。 (5.4.4) |
-| `party_pic_date` | 開 | 圖片上顯示日期 (5.4.4) |
-| `party_pic_days` | 開 | 圖片上顯示不間斷的天數 (5.4.4) |
-| `party_pic_games` | 開 | 圖片上顯示遊戲數量 (5.4.4) |
+| `rank_ladder_refresh` | 開 | 查詢前讓 Steam Ladder 重新讀取我的個人檔案. 否則你的名次可能依據舊的時數。最多每 4 小時一次。 (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | 每 … 小時讓它重新讀取我的時數. 在固定時刻進行，從午夜算起。4 = 0、4、8、12、16 和 20 點。如果 Steam Ladder 拒絕，應用程式會每分鐘重試一次。 (3.0.0) |
+| `rank_places` | 開 | 顯示接下來的名次，即使遠在前 100 名之外 (2.9.2) |
+| `rank_place_rows` | 5 | 顯示多少個接下來的名次 (2.9.2) |
+| `rank_place_step` | 0 | 名次之間的間隔. 1 = 每一個名次。0 = 自動：適合你名次的整數。 (2.9.2) |
+| `rank_place_since` | `day` | 將我的名次與以下時間比較: `day` = 前一天, `week` = 一週前, `month` = 一個月前, `start` = 第一次查詢時 (2.9.2) |
+| `party_on` | 開 | 總遊戲時間達到目標時慶祝 (3.0.7) |
+| `party_goals` | `20000` | 要慶祝的目標. 用 ; 分隔，也可以取名字：20k; 半程 = 50000 (3.0.7) |
+| `party_source` | `own` | 慶祝: `own` = 僅這些目標 / `countdown` = 倒數計時的目標 / `both` = 兩者都要 (3.0.7) |
+| `party_view` | `all` | 計入的總時間: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (3.0.7) |
+| `party_late_days` | 7 | 最多可在 … 天內補辦慶祝. 適用於應用程式還來不及慶祝就已達成的目標。0 = 從不。 (3.0.7) |
+| `party_show` | `note` | 在電腦上: `note` = 帶按鈕的小提示 / `open` = 視窗在最前面時直接顯示圖片 / `off` = 不提示，只在統計中顯示一行 (3.0.7) |
+| `party_animate` | 開 | 撒一點彩紙 (3.0.7) |
+| `party_wait_play` | 開 | 我自己在玩時先等等 (3.0.7) |
+| `party_quiet` | 開 | 安靜時段內先等等 (3.0.7) |
+| `party_quiet_from` | 22 | 安靜開始（點） (3.0.7) |
+| `party_quiet_to` | 8 | 安靜結束（點） (3.0.7) |
+| `party_phone` | 開 | 同時通知手機應用程式 (3.0.7) |
+| `party_humor` | 開 | 數字下方加一句冷幽默 (3.0.7) |
+| `party_pic_form` | `wide` | 格式: `wide` = 寬幅 (1920 × 1080) / `square` = 方形 (1080 × 1080) / `story` = 直幅 (1080 × 1920) (3.0.7) |
+| `party_pic_look` | `auto` | 顏色: `auto` = 與視窗相同 / `dark` = 深色 / `light` = 淺色 (3.0.7) |
+| `party_pic_name` | – | 圖片上的名字. 留空則圖片上沒有名字。 (3.0.7) |
+| `party_pic_date` | 開 | 圖片上顯示日期 (3.0.7) |
+| `party_pic_days` | 開 | 圖片上顯示不間斷的天數 (3.0.7) |
+| `party_pic_games` | 開 | 圖片上顯示遊戲數量 (3.0.7) |
 
 ## 成就
 | 鍵 | 預設值 | 含義 |
@@ -370,35 +370,35 @@
 | `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
 | `ach_pace_missing` | `global` | 好友沒有的成就: `global` = 之後依全球解鎖率解鎖 / `blend` = 插在中間，放到全球解鎖率合適的位置 / `skip` = 保持鎖定 |
 | `ach_pace_fallback` | `global` | 個人檔案中沒有某個遊戲的資料時: `global` = 使用全球解鎖率 / `skip` = 不處理該遊戲 |
-| `ach_pace_more` | – | 更多個人檔案（以逗號分隔） (4.9.2) |
-| `ach_pace_pick` | `first` | 有多個個人檔案時：: `first` = 使用第一個合適的 / `most` = 使用成就最多的 (4.9.2) |
-| `ach_pace_take` | `both` | 從個人檔案採用：: `both` = 順序和間隔 / `order` = 僅順序 (4.9.2) |
-| `ach_pace_stretch` | `speed` | 每個遊戲的時長：: `speed` = 與個人檔案相同，依速度調整 / `total` = 拉長或縮短到下方設定的時間 (4.9.2) |
-| `ach_pace_min_cover` | 20 | 個人檔案中至少要有解鎖時間的成就（%，0 = 不限） (4.9.2) |
-| `ach_pace_max_bulk` | 50 | 同一時刻解鎖的超過此比例則略過該個人檔案（%，100 = 從不） (4.9.2) |
-| `ach_pace_keep_days` | 30 | 保留範本（天，0 = 每次都詢問 Steam） (4.9.2) |
-| `ach_pace_night` | 關 | 夜間不解鎖 (4.9.2) |
-| `ach_pace_night_from` | 23 | 安靜開始（點） (4.9.2) |
-| `ach_pace_night_to` | 7 | 安靜結束（點） (4.9.2) |
-| `ach_pace_night_spread` | 45 | 夜間結束後隨機延後最多 … 分鐘再繼續 (4.9.2) |
-| `ach_pace_games` | – | 此遊戲專用的個人檔案 (4.9.2) |
+| `ach_pace_more` | – | 更多個人檔案（以逗號分隔） (2.5.4) |
+| `ach_pace_pick` | `first` | 有多個個人檔案時：: `first` = 使用第一個合適的 / `most` = 使用成就最多的 (2.5.4) |
+| `ach_pace_take` | `both` | 從個人檔案採用：: `both` = 順序和間隔 / `order` = 僅順序 (2.5.4) |
+| `ach_pace_stretch` | `speed` | 每個遊戲的時長：: `speed` = 與個人檔案相同，依速度調整 / `total` = 拉長或縮短到下方設定的時間 (2.5.4) |
+| `ach_pace_min_cover` | 20 | 個人檔案中至少要有解鎖時間的成就（%，0 = 不限） (2.5.4) |
+| `ach_pace_max_bulk` | 50 | 同一時刻解鎖的超過此比例則略過該個人檔案（%，100 = 從不） (2.5.4) |
+| `ach_pace_keep_days` | 30 | 保留範本（天，0 = 每次都詢問 Steam） (2.5.4) |
+| `ach_pace_night` | 關 | 夜間不解鎖 (2.5.4) |
+| `ach_pace_night_from` | 23 | 安靜開始（點） (2.5.4) |
+| `ach_pace_night_to` | 7 | 安靜結束（點） (2.5.4) |
+| `ach_pace_night_spread` | 45 | 夜間結束後隨機延後最多 … 分鐘再繼續 (2.5.4) |
+| `ach_pace_games` | – | 此遊戲專用的個人檔案 (2.5.4) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 最快 100 %：排序（`effort`、`rarest`、`open`、`progress`、`hours`）、未解鎖成就上限、最低解鎖率、最低進度、排除哪些遊戲、稀有成就的權重 |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 全球解鎖率的有效期、同時讀取的遊戲數、兩次請求之間的間隔 |
 | `ach_guide_*` | `steam` | 指南搜尋：網站（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、自訂網址、附加詞語、精確片語、Steam 上的排序 |
 | `ach_chart_*` | 90, `day`, `auto` | 圖表：期間天數（0 = 全部）、每條為 `day`/`week`/`month`/`year`、來源、對數刻度、累計總數 |
 | `ach_count_library` | 開 | 統計收藏庫中所有成就 |
-| `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
-| `ach_table_on` | 開 | 在成就分頁顯示「遊戲庫、免費套件、整個 Steam」表格 (4.6.4) |
-| `ach_table_games` | 開 | 顯示遊戲數量欄 (4.6.4) |
-| `ach_table_have` | 開 | 顯示已獲得欄 (4.6.4) |
-| `ach_table_gone` | 關 | 也計算已停售的遊戲 (4.6.4) |
-| `ach_table_only_games` | 關 | 「Steam 上的所有遊戲」：只算真正的遊戲，不含試玩版和軟體 (4.6.4) |
-| `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (3.6.2) |
-| `cache_dir` | 空白 | 所有快取的獨立資料夾；空白 = `<資料資料夾>\cache` (3.6.2) |
-| `log_dir` | 空白 | 記錄檔的專用資料夾；空白 = 資料資料夾 (4.2.6) |
-| `move_compare` | `content` | 移動後的副本如何比較：`content`（內容）或 `size`（大小） (4.2.6) |
-| `move_originals` | `delete` | 移動後的原始檔案：`delete`（刪除）或 `keep`（保留） (4.2.6) |
-| `connect_settings` | `old` | 連接舊資料夾時以哪一方的設定為準：`old`（資料夾中的）或 `new`（這台電腦的） (4.5.8) |
+| `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (1.0.9) |
+| `ach_table_on` | 開 | 在成就分頁顯示「遊戲庫、免費套件、整個 Steam」表格 (2.2.1) |
+| `ach_table_games` | 開 | 顯示遊戲數量欄 (2.2.1) |
+| `ach_table_have` | 開 | 顯示已獲得欄 (2.2.1) |
+| `ach_table_gone` | 關 | 也計算已停售的遊戲 (2.2.1) |
+| `ach_table_only_games` | 關 | 「Steam 上的所有遊戲」：只算真正的遊戲，不含試玩版和軟體 (2.2.1) |
+| `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (1.1.9) |
+| `cache_dir` | 空白 | 所有快取的獨立資料夾；空白 = `<資料資料夾>\cache` (1.1.9) |
+| `log_dir` | 空白 | 記錄檔的專用資料夾；空白 = 資料資料夾 (1.8.3) |
+| `move_compare` | `content` | 移動後的副本如何比較：`content`（內容）或 `size`（大小） (1.8.3) |
+| `move_originals` | `delete` | 移動後的原始檔案：`delete`（刪除）或 `keep`（保留） (1.8.3) |
+| `connect_settings` | `old` | 連接舊資料夾時以哪一方的設定為準：`old`（資料夾中的）或 `new`（這台電腦的） (2.1.5) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages
@@ -423,234 +423,234 @@
 | `free_live_claim` | 關 | 即使 Free Packages 未執行，也立即新增新發現 |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 開 / 6 / 30 | 記住尚未發行的套件；每 … 小時重新查看；… 天後忘記 |
 | `free_live_catalog` | 開 | 把有變更的遊戲寫入 Steam 目錄（需要 `catalog_cache`） |
-| `free_dlc` | 開 | 為每款遊戲尋找免費 DLC (4.8.4) |
-| `free_dlc_own` | 開 | 也包括已擁有的遊戲 (4.8.4) |
-| `free_dlc_first` | new | 排到佇列最前面: `new` = 剛新增的遊戲的 DLC, `all` = 所有免費 DLC, `off` = 無，保持清單順序 (4.8.4) |
-| `free_dlc_claim` | new | 無需「開始」即新增: `new` = 在其遊戲新增後立即, `all` = 全部, `off` = 從不，僅在 Free Packages 執行時 (4.8.4) |
-| `free_dlc_always` | 開 | 即使上方未勾選 DLC (4.8.4) |
-| `free_dlc_steam` | 關 | 在 Steam 中開啟只能由 Steam 本身新增的 DLC (4.8.4) |
-| `free_dlc_tell` | 開 | 找到時通知我 (4.8.4) |
-| `free_dlc_days` | 14 | 多少天後再次檢查遊戲 (4.8.4) |
-| `free_dlc_pause_ms` | 1000 | 兩次查詢間隔（毫秒） (4.8.4) |
-| `pipeline_loop` | 開 | 連續循環:冷卻後領取下一批(其餘流程步驟已在 3.4.8 中移除) |
+| `free_dlc` | 開 | 為每款遊戲尋找免費 DLC (2.4.6) |
+| `free_dlc_own` | 開 | 也包括已擁有的遊戲 (2.4.6) |
+| `free_dlc_first` | new | 排到佇列最前面: `new` = 剛新增的遊戲的 DLC, `all` = 所有免費 DLC, `off` = 無，保持清單順序 (2.4.6) |
+| `free_dlc_claim` | new | 無需「開始」即新增: `new` = 在其遊戲新增後立即, `all` = 全部, `off` = 從不，僅在 Free Packages 執行時 (2.4.6) |
+| `free_dlc_always` | 開 | 即使上方未勾選 DLC (2.4.6) |
+| `free_dlc_steam` | 關 | 在 Steam 中開啟只能由 Steam 本身新增的 DLC (2.4.6) |
+| `free_dlc_tell` | 開 | 找到時通知我 (2.4.6) |
+| `free_dlc_days` | 14 | 多少天後再次檢查遊戲 (2.4.6) |
+| `free_dlc_pause_ms` | 1000 | 兩次查詢間隔（毫秒） (2.4.6) |
+| `pipeline_loop` | 開 | 連續循環:冷卻後領取下一批(其餘流程步驟已在 1.0.5 中移除) |
 
 ## 工具
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集換式卡牌 |
-| `cards_order` | fewest_drops | 順序: `fewest_drops` 剩餘掉落最少的優先, `most_drops` 剩餘掉落最多的優先, `least_played` 遊玩最少的優先, `most_played` 遊玩最多的優先, `name` 依名稱, `appid` 依 AppID, `random` 隨機 (4.0.4) |
-| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 預熱：先一起執行低於此小時數的遊戲（0 = 關閉） / 預熱時同時執行的遊戲數 (4.0.4) |
-| `cards_mode` | `sweep` | 集換式卡牌 – 方式: `sweep` = 一口氣完成（建議） / `all` = 全部同時 / `own` = 自訂數值 (5.4.2) |
-| `cards_sweep_hours` | 3.0 | 集換式卡牌 – 遊戲需先達到的小時數 (5.4.2) |
-| `cards_quick_minutes` | 5 | 集換式卡牌 – 每隔多久查看新卡片（分鐘） (5.4.2) |
-| `cards_skip_hours` | 6.0 | 集換式卡牌 – 多少小時沒有卡片就先換其他遊戲 (5.4.2) |
-| `cards_hold_others` | 開 | 集換式卡牌 – 期間暫停遊戲時數和成就 (5.4.2) |
-| `cards_tell` | `card` | 集換式卡牌 – 手機通知: `card` = 每張卡片 / `game` = 每個完成的遊戲 / `end` = 僅在全部完成時 / `off` = 從不 (5.4.2) |
-| `market_sell_enabled` | off | 允許出售（一律有預覽和確認） (4.0.4) |
-| `market_strategy` | lowest | 價格規則: `lowest` 與最低報價相同, `undercut` 略低於最低報價, `median` 近期成交的中位數, `higher` 報價與中位數中較高者 (4.0.4) |
-| `market_undercut` | 1 | 低於最低價（百分之一單位） (4.0.4) |
-| `market_adjust_percent` | 0 | 提高或降低價格（%） (4.0.4) |
-| `market_min_price` | 0.05 | 買家支付的最低價格 (4.0.4) |
-| `market_review_above` | 2 | 高於此價格只能逐件出售（0 = 關閉） (4.0.4) |
-| `market_keep_copies` | 1 | 每種物品保留的數量 (4.0.4) |
-| `market_keep_foil` | on | 永不出售閃亮卡片 (4.0.4) |
-| `market_kinds` | card | 「推薦選取」包括: `card` 卡片, `foil` 閃亮卡片, `booster` 擴充包, `background` 背景, `emoticon` 表情符號, `gems` 寶石, `other` 其他 (4.0.4) |
-| `market_exclude` | "" | 永不出售這些遊戲的物品（AppID） (4.0.4) |
-| `market_daily_items` | 50 | 每天最多件數（0 = 不限） (4.0.4) |
-| `market_daily_value` | 0 | 每天最多金額（0 = 不限） (4.0.4) |
-| `market_price_pause` | 4 | 價格查詢間隔（秒） (4.0.4) |
-| `market_sell_pause` | 5 | 出售間隔（秒） (4.0.4) |
-| `market_backoff_minutes` | 5 | 「請求過多」後的等待時間（分鐘） (4.0.4) |
-| `market_price_hours` | 12 | 價格有效時間（小時） (4.0.4) |
-| `market_currency` | 3 | 錢包未知時使用的貨幣 (4.0.4) |
-| `market_destroy_enabled` | off | 允許寶石、徽章和補充包操作（無法復原） (4.0.4) |
-| `market_orders_with_prices` | off | 「取得價格」時也查詢最高求購價 (4.3.2) |
-| `market_order_min_percent` | 70 | 僅當求購價達到最低售價的此比例時才賣（%，0 = 一律） (4.3.2) |
-| `market_order_levels` | 1 | 使用多少檔求購價格 (4.3.2) |
-| `market_reprice_raise` | on | 新價格也可以更高 (4.3.2) |
-| `market_reprice_max_drop` | 50 | 降價幅度絕不超過（%） (4.3.2) |
-| `market_reprice_min_change` | 1 | 忽略更小的價格變動（分） (4.3.2) |
-| `market_reprice_min_days` | 0 | 僅限上架至少這麼多天的物品 (4.3.2) |
-| `market_booster_keep` | 0 | 每款遊戲保留不開啟的補充包 (4.3.2) |
-| `market_booster_gems_keep` | 0 | 保留的寶石 (4.3.2) |
-| `market_booster_untradable` | off | 也使用會產生不可交易補充包的寶石 (4.3.2) |
-| `market_booster_max` | 10 | 單次最多製作的補充包（0 = 不限） (4.3.2) |
-| `market_trade_bot` | on | 顯示交換機器人處的缺少卡片（SteamCardExchange） (4.3.4) |
-| `market_trade_filter` | all | 徽章清單顯示: `all` 所有徽章, `some` 僅機器人有卡片的徽章, `complete` 僅機器人有全部缺少卡片的徽章 (4.3.4) |
-| `market_trade_max_missing` | 0 | 使用此篩選時：最多缺少卡片數（0 = 不限） (4.3.4) |
-| `market_trade_max_credits` | 0 | 使用此篩選時：每張卡片最多點數（0 = 不限） (4.3.4) |
-| `market_trade_auto` | off | 每次載入徽章時也查詢交換機器人 (4.3.4) |
-| `market_trade_details` | on | 「缺少的卡片」同時讀取機器人的遊戲頁面 (4.3.4) |
-| `market_trade_hours` | 6 | 機器人庫存有效時間（小時） (4.3.4) |
-| `inventory_filter` | {} | 篩選 (4.3.6) |
-| `inventory_protect` | [] | 保護 / 取消保護 (4.3.6) |
-| `inventory_kinds` | card, foil, booster, background, emoticon, other | 「全部出售」包括 (4.3.6) |
-| `inventory_keep_copies` | 0 | 每種物品保留的數量 (4.3.6) |
-| `inventory_keep_foil` | off | 永不出售閃亮卡片 (4.3.6) |
-| `inventory_min_price` | 0.03 | 買家支付的最低價格 (4.3.6) |
-| `inventory_review_above` | 2.0 | 高於此價格只能逐件出售（0 = 關閉） (4.3.6) |
-| `inventory_daily_items` | 0 | 每天最多件數（0 = 不限） (4.3.6) |
-| `inventory_daily_value` | 0.0 | 每天最多金額（0 = 不限） (4.3.6) |
-| `inventory_fresh_hours` | 6 | 出售前重新查詢早於以下時間的價格（小時） (4.3.6) |
-| `inventory_autoload` | on | 開啟此頁面時載入物品庫 (4.3.6) |
-| `inventory_autoprice` | off | 載入後立即查詢價格 (4.3.6) |
-| `inventory_skip_games` | "" | 不載入這些遊戲的物品庫（AppID） (4.3.6) |
-| `inventory_load_pause` | 3.0 | 兩個物品庫之間的間隔（秒） (4.3.6) |
-| `inventory_double` | market | 按兩下 (4.3.6) |
-| `inventory_columns` | name, game, kind, count, net, total, state | 欄位 (4.3.6) |
-| `inventory_old_prices` | on | 在有新價格之前繼續顯示舊價格（灰色） (4.7.6) |
-| `inventory_worth` | on | 每天記錄一次物品庫的價值 (4.7.6) |
-| `inventory_history_auto` | off | 與價格一起載入走勢（每件物品多問一次） (4.7.6) |
-| `inventory_update_days` | 1 | 我的物品（內容和價格） (4.8.2) |
-| `inventory_history_hours` | 168 | 多少小時後重新詢問走勢 (4.7.6) |
-| `inventory_history_days` | 0 | 每件物品保留的走勢天數（0 = 全部） (4.7.6) |
-| `inventory_log_keep` | off | 保存多久 (4.7.8) |
-| `inventory_log_own_days` | 60 | 自訂天數（更早的記錄會被刪除） (4.7.8) |
-| `inventory_log_counts` | on | 數量變化時記錄 (4.7.8) |
-| `inventory_log_prices` | on | 價格變化時記錄 (4.7.8) |
-| `inventory_log_step` | change | 價格追蹤的細緻程度 (4.7.8) |
-| `inventory_log_auto_hours` | 24 | 每隔多少小時自動讀取物品庫（0 = 僅在按「載入」時） (4.7.8) |
-| `inventory_log_auto_prices` | off | 同時也詢問價格（每件物品詢問一次） (4.7.8) |
-| `inventory_log_items` | {} | 保存此物品 (4.7.8) |
+| `cards_order` | fewest_drops | 順序: `fewest_drops` 剩餘掉落最少的優先, `most_drops` 剩餘掉落最多的優先, `least_played` 遊玩最少的優先, `most_played` 遊玩最多的優先, `name` 依名稱, `appid` 依 AppID, `random` 隨機 (1.6.1) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 預熱：先一起執行低於此小時數的遊戲（0 = 關閉） / 預熱時同時執行的遊戲數 (1.6.1) |
+| `cards_mode` | `sweep` | 集換式卡牌 – 方式: `sweep` = 一口氣完成（建議） / `all` = 全部同時 / `own` = 自訂數值 (3.0.4) |
+| `cards_sweep_hours` | 3.0 | 集換式卡牌 – 遊戲需先達到的小時數 (3.0.4) |
+| `cards_quick_minutes` | 5 | 集換式卡牌 – 每隔多久查看新卡片（分鐘） (3.0.4) |
+| `cards_skip_hours` | 6.0 | 集換式卡牌 – 多少小時沒有卡片就先換其他遊戲 (3.0.4) |
+| `cards_hold_others` | 開 | 集換式卡牌 – 期間暫停遊戲時數和成就 (3.0.4) |
+| `cards_tell` | `card` | 集換式卡牌 – 手機通知: `card` = 每張卡片 / `game` = 每個完成的遊戲 / `end` = 僅在全部完成時 / `off` = 從不 (3.0.4) |
+| `market_sell_enabled` | off | 允許出售（一律有預覽和確認） (1.6.1) |
+| `market_strategy` | lowest | 價格規則: `lowest` 與最低報價相同, `undercut` 略低於最低報價, `median` 近期成交的中位數, `higher` 報價與中位數中較高者 (1.6.1) |
+| `market_undercut` | 1 | 低於最低價（百分之一單位） (1.6.1) |
+| `market_adjust_percent` | 0 | 提高或降低價格（%） (1.6.1) |
+| `market_min_price` | 0.05 | 買家支付的最低價格 (1.6.1) |
+| `market_review_above` | 2 | 高於此價格只能逐件出售（0 = 關閉） (1.6.1) |
+| `market_keep_copies` | 1 | 每種物品保留的數量 (1.6.1) |
+| `market_keep_foil` | on | 永不出售閃亮卡片 (1.6.1) |
+| `market_kinds` | card | 「推薦選取」包括: `card` 卡片, `foil` 閃亮卡片, `booster` 擴充包, `background` 背景, `emoticon` 表情符號, `gems` 寶石, `other` 其他 (1.6.1) |
+| `market_exclude` | "" | 永不出售這些遊戲的物品（AppID） (1.6.1) |
+| `market_daily_items` | 50 | 每天最多件數（0 = 不限） (1.6.1) |
+| `market_daily_value` | 0 | 每天最多金額（0 = 不限） (1.6.1) |
+| `market_price_pause` | 4 | 價格查詢間隔（秒） (1.6.1) |
+| `market_sell_pause` | 5 | 出售間隔（秒） (1.6.1) |
+| `market_backoff_minutes` | 5 | 「請求過多」後的等待時間（分鐘） (1.6.1) |
+| `market_price_hours` | 12 | 價格有效時間（小時） (1.6.1) |
+| `market_currency` | 3 | 錢包未知時使用的貨幣 (1.6.1) |
+| `market_destroy_enabled` | off | 允許寶石、徽章和補充包操作（無法復原） (1.6.1) |
+| `market_orders_with_prices` | off | 「取得價格」時也查詢最高求購價 (1.8.9) |
+| `market_order_min_percent` | 70 | 僅當求購價達到最低售價的此比例時才賣（%，0 = 一律） (1.8.9) |
+| `market_order_levels` | 1 | 使用多少檔求購價格 (1.8.9) |
+| `market_reprice_raise` | on | 新價格也可以更高 (1.8.9) |
+| `market_reprice_max_drop` | 50 | 降價幅度絕不超過（%） (1.8.9) |
+| `market_reprice_min_change` | 1 | 忽略更小的價格變動（分） (1.8.9) |
+| `market_reprice_min_days` | 0 | 僅限上架至少這麼多天的物品 (1.8.9) |
+| `market_booster_keep` | 0 | 每款遊戲保留不開啟的補充包 (1.8.9) |
+| `market_booster_gems_keep` | 0 | 保留的寶石 (1.8.9) |
+| `market_booster_untradable` | off | 也使用會產生不可交易補充包的寶石 (1.8.9) |
+| `market_booster_max` | 10 | 單次最多製作的補充包（0 = 不限） (1.8.9) |
+| `market_trade_bot` | on | 顯示交換機器人處的缺少卡片（SteamCardExchange） (1.9.1) |
+| `market_trade_filter` | all | 徽章清單顯示: `all` 所有徽章, `some` 僅機器人有卡片的徽章, `complete` 僅機器人有全部缺少卡片的徽章 (1.9.1) |
+| `market_trade_max_missing` | 0 | 使用此篩選時：最多缺少卡片數（0 = 不限） (1.9.1) |
+| `market_trade_max_credits` | 0 | 使用此篩選時：每張卡片最多點數（0 = 不限） (1.9.1) |
+| `market_trade_auto` | off | 每次載入徽章時也查詢交換機器人 (1.9.1) |
+| `market_trade_details` | on | 「缺少的卡片」同時讀取機器人的遊戲頁面 (1.9.1) |
+| `market_trade_hours` | 6 | 機器人庫存有效時間（小時） (1.9.1) |
+| `inventory_filter` | {} | 篩選 (1.9.3) |
+| `inventory_protect` | [] | 保護 / 取消保護 (1.9.3) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | 「全部出售」包括 (1.9.3) |
+| `inventory_keep_copies` | 0 | 每種物品保留的數量 (1.9.3) |
+| `inventory_keep_foil` | off | 永不出售閃亮卡片 (1.9.3) |
+| `inventory_min_price` | 0.03 | 買家支付的最低價格 (1.9.3) |
+| `inventory_review_above` | 2.0 | 高於此價格只能逐件出售（0 = 關閉） (1.9.3) |
+| `inventory_daily_items` | 0 | 每天最多件數（0 = 不限） (1.9.3) |
+| `inventory_daily_value` | 0.0 | 每天最多金額（0 = 不限） (1.9.3) |
+| `inventory_fresh_hours` | 6 | 出售前重新查詢早於以下時間的價格（小時） (1.9.3) |
+| `inventory_autoload` | on | 開啟此頁面時載入物品庫 (1.9.3) |
+| `inventory_autoprice` | off | 載入後立即查詢價格 (1.9.3) |
+| `inventory_skip_games` | "" | 不載入這些遊戲的物品庫（AppID） (1.9.3) |
+| `inventory_load_pause` | 3.0 | 兩個物品庫之間的間隔（秒） (1.9.3) |
+| `inventory_double` | market | 按兩下 (1.9.3) |
+| `inventory_columns` | name, game, kind, count, net, total, state | 欄位 (1.9.3) |
+| `inventory_old_prices` | on | 在有新價格之前繼續顯示舊價格（灰色） (2.3.8) |
+| `inventory_worth` | on | 每天記錄一次物品庫的價值 (2.3.8) |
+| `inventory_history_auto` | off | 與價格一起載入走勢（每件物品多問一次） (2.3.8) |
+| `inventory_update_days` | 1 | 我的物品（內容和價格） (2.4.4) |
+| `inventory_history_hours` | 168 | 多少小時後重新詢問走勢 (2.3.8) |
+| `inventory_history_days` | 0 | 每件物品保留的走勢天數（0 = 全部） (2.3.8) |
+| `inventory_log_keep` | off | 保存多久 (2.4.0) |
+| `inventory_log_own_days` | 60 | 自訂天數（更早的記錄會被刪除） (2.4.0) |
+| `inventory_log_counts` | on | 數量變化時記錄 (2.4.0) |
+| `inventory_log_prices` | on | 價格變化時記錄 (2.4.0) |
+| `inventory_log_step` | change | 價格追蹤的細緻程度 (2.4.0) |
+| `inventory_log_auto_hours` | 24 | 每隔多少小時自動讀取物品庫（0 = 僅在按「載入」時） (2.4.0) |
+| `inventory_log_auto_prices` | off | 同時也詢問價格（每件物品詢問一次） (2.4.0) |
+| `inventory_log_items` | {} | 保存此物品 (2.4.0) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
-| `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (4.9.3) |
-| `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (4.9.3) |
-| `savegame_nonsteam_hidden` | true | 包括在 Steam 中隱藏的 (4.9.3) |
-| `savegame_nonsteam_unknown` | true | 即使存檔位置未知也列出 (4.9.3) |
-| `savegame_nonsteam_match` | folder | 在資料庫中尋找方式 (4.9.3) |
-| `savegame_nonsteam_steam_places` | false | 同時檢查僅適用於 Steam 版的位置 (4.9.3) |
-| `savegame_nonsteam_folders` | [] | 其他遊戲的資料夾（以 ; 分隔） (4.9.3) |
-| `savegame_own_games` | [] | 自訂遊戲 (4.9.3) |
-| `savegame_registry_machine` | true | 包括適用於所有使用者的機碼（還原需要系統管理員權限） (4.9.3) |
-| `savegame_registry_mode` | merge | 還原時 (4.9.3) |
-| `savegame_registry_max_kb` | 10240 | 安全限制 – 每個遊戲最多 KB (4.9.3) |
-| `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存檔編輯器 (3.8.4) |
-| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存檔 (3.9.0) |
-| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存檔、作弊選單和模組 (4.0.0) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (2.5.5) |
+| `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (2.5.5) |
+| `savegame_nonsteam_hidden` | true | 包括在 Steam 中隱藏的 (2.5.5) |
+| `savegame_nonsteam_unknown` | true | 即使存檔位置未知也列出 (2.5.5) |
+| `savegame_nonsteam_match` | folder | 在資料庫中尋找方式 (2.5.5) |
+| `savegame_nonsteam_steam_places` | false | 同時檢查僅適用於 Steam 版的位置 (2.5.5) |
+| `savegame_nonsteam_folders` | [] | 其他遊戲的資料夾（以 ; 分隔） (2.5.5) |
+| `savegame_own_games` | [] | 自訂遊戲 (2.5.5) |
+| `savegame_registry_machine` | true | 包括適用於所有使用者的機碼（還原需要系統管理員權限） (2.5.5) |
+| `savegame_registry_mode` | merge | 還原時 (2.5.5) |
+| `savegame_registry_max_kb` | 10240 | 安全限制 – 每個遊戲最多 KB (2.5.5) |
+| `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存檔編輯器 (1.4.1) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存檔 (1.4.7) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存檔、作弊選單和模組 (1.5.7) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
-| `collections_auto_rules` | [] | 收藏夾的自訂自動規則（3.9.6） |
-| `collections_min_size` | 2 | 內建規則的最小收藏夾（3.9.6） |
-| `store_search_facts_limit` | 200 | 在商店搜尋中點擊一次「載入破關時間和 ProtonDB」查詢的遊戲數 (4.3.3) |
-| `proton_cache_days` | 30 | 再次向 ProtonDB 查詢同一遊戲前的天數 (4.3.3) |
-| `proton_pause_ms` | 300 | 兩次查詢 ProtonDB 之間的停頓（毫秒） (4.3.3) |
-| `bundles_auto` | 開 | 清單過舊時自動更新 (4.5.4) |
-| `bundles_cache_hours` | 24 | 多少小時後算過舊 (4.5.4) |
-| `bundles_full_days` | 14 | 多少天後重新走遍全部編號 (4.5.4) |
-| `bundles_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (4.5.4) |
-| `bundles_limit` | 5000 | 最多顯示行數（0 = 全部，推薦 5000） (4.5.4) |
-| `bundles_double` | store | 雙擊 (4.5.4) |
-| `cart_max_items` | 50 | 每次點擊最多 (4.5.4) |
-| `cart_batch` | 10 | 一起傳送 (4.5.4) |
-| `cart_pause_ms` | 1000 | 兩批之間的間隔（毫秒） (4.5.4) |
-| `cart_confirm` | 開 | 先顯示今天價格的清單 (4.5.4) |
-| `cart_warn_total` | 50 | 超過此金額再次詢問（€，0 = 從不） (4.5.4) |
-| `cart_unmark` | 開 | 之後清除標記 (4.5.4) |
-| `cart_open` | browser | 之後 (4.5.4) |
-| `pkgs_on` | off | 快取整個套件目錄 (4.6.2) |
-| `pkgs_scope` | hidden | 範圍 (4.6.2) |
-| `pkgs_stream` | 開 | 依 Steam 的變更清單更新有變動的套件 (4.6.2) |
-| `pkgs_minutes` | 5 | 查看變更清單的間隔（分鐘） (4.6.2) |
-| `pkgs_full_days` | 30 | 全部重新查一遍的間隔（天） (4.6.2) |
-| `pkgs_recent` | 100000 | 短輪次中最新的套件編號數量 (4.6.2) |
-| `pkgs_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (4.6.2) |
-| `pkgs_single` | off | 在套件搜尋中也顯示只含一款遊戲的套件 (4.6.2) |
-| `mkt_on` | off | 在快取中保存整個 Steam 市集 (4.7.6) |
-| `mkt_scope` | all | 載入什麼 (4.7.6) |
-| `mkt_auto` | on | 自動更新 (4.7.6) |
-| `mkt_days` | 7 | 更新間隔（天） (4.7.6) |
-| `mkt_pause` | 5 | 兩次詢問之間的間隔（秒） (4.7.6) |
-| `mkt_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (4.7.6) |
-| `mkt_only` | "" | 僅這些遊戲（AppID） (4.7.6) |
-| `mkt_skip` | "" | 略過這些遊戲（AppID） (4.7.6) |
-| `mkt_points` | 60 | 每件物品保留的先前價格數 (4.7.6) |
-| `mkt_results` | 1000 | 搜尋最多顯示的結果數 (4.7.6) |
-| `mkt_convert` | on | 把價格換算成我的貨幣 (4.7.6) |
-| `mh_on` | off | 載入所有物品的價格歷史 (4.8.2) |
-| `mh_scope` | all | 載入什麼 (4.8.2) |
-| `mh_own_first` | on | 我自己的物品優先於其他一切 (4.8.2) |
-| `mh_order` | offers | 優先順序 (4.8.2) |
-| `mh_days` | 0 | 再次向 Steam 查詢歷史 (4.8.2) |
-| `mh_keep_days` | 0 | 保留多少歷史 (4.8.2) |
-| `mh_min_offers` | 0 | 僅限至少有這麼多報價的物品 (4.8.2) |
-| `mh_min_price` | 0.0 | 僅限不低於此價格的物品（美元） (4.8.2) |
-| `mh_only` | "" | 僅這些遊戲（AppID） (4.8.2) |
-| `mh_skip` | "" | 略過這些遊戲（AppID） (4.8.2) |
-| `mh_pause` | 8 | 兩次詢問之間的間隔（秒） (4.8.2) |
-| `mh_adapt` | on | 出現「請求過多」後自動放慢 (4.8.2) |
-| `mh_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (4.8.2) |
-| `mh_cap_gb` | 10 | 此檔案的最大大小（GB） (4.8.2) |
-| `mh_min_free_gb` | 5 | 磁碟一律保留的可用空間（GB） (4.8.2) |
-| `swap_need` | missing | 交換卡片 – 你得到 (5.0.3) |
-| `swap_fair` | missing | 交換卡片 – 對方得到 (5.0.3) |
-| `swap_keep` | 1 | 交換卡片 – 每種卡片你保留的張數 (5.0.3) |
-| `swap_max` | 20 | 交換卡片 – 每個提案最多交換數（0 = 全部） (5.0.3) |
-| `swap_foil` | on | 交換卡片 – 也交換閃亮卡片（僅閃亮換閃亮） (5.0.3) |
-| `swap_skip_full` | on | 交換卡片 – 略過已達最高等級的徽章 (5.0.3) |
-| `swap_keep_theirs` | 1 | 交換卡片 – 每種卡片對方保留的張數 (5.0.3) |
-| `swap_max_loss` | 0.0 | 交換卡片 – 你的卡片最多可以貴多少（0 = 不限） (5.0.3) |
-| `swap_skip_games` | – | 交換卡片 – 略過這些遊戲（AppID） (5.0.3) |
-| `swap_remember_days` | 3 | 交換卡片 – 已開啟提案中的卡片保留天數（0 = 否） (5.0.3) |
-| `swap_most` | 50 | 交換卡片 – 每次尋找最多人數（0 = 全部） (5.0.3) |
-| `swap_pause` | 8 | 交換卡片 – 兩次詢問之間的間隔（秒） (5.0.3) |
-| `swap_login` | off | 交換卡片 – 使用你的登入讀取（也顯示僅好友可見的物品庫） (5.0.3) |
-| `swap_fill` | on | 交換卡片 – 在交易頁面連結中寫明卡片 (5.0.3) |
-| `swap_only` | off | 交換卡片 – 僅顯示有相符交換的人 (5.0.3) |
-| `swap_hours` | 12 | 交換卡片 – 好友卡片在多少小時內視為最新 (5.0.3) |
-| `swap_people` | [] | 交換卡片 – 新增使用者 (5.0.3) |
-| `swap_hidden` | [] | 交換卡片 – 永不詢問此人 (5.0.3) |
-| `fc_by` | `total` | 與好友比較 – 名次依據：: `total` = 全部時數 / `recent` = 最近兩週 (5.4.9) |
-| `fc_view` | `friends` | 與好友比較 – 首先顯示：: `friends` = 好友 / `together` = 單一好友 / `games` = 逐款遊戲 (5.4.9) |
-| `fc_open` | 開 | 與好友比較 – 開啟頁面時讀取已過期的內容 (5.4.9) |
-| `fc_free` | 開 | 與好友比較 – 計入玩過的免費遊戲 (5.4.9) |
-| `fc_private` | 開 | 與好友比較 – 同時列出看不到時數的好友 (5.4.9) |
-| `fc_played` | 關 | 與好友比較 – 僅雙方都玩過的遊戲 (5.4.9) |
-| `fc_min_hours` | 0 | 與好友比較 – 遊戲：僅顯示達到此時數的（0 = 全部）： [0–10000] (5.4.9) |
-| `fc_skip_games` | – | 與好友比較 – 略過這些遊戲（AppID）： (5.4.9) |
-| `fc_most` | 0 | 與好友比較 – 一次最多讀取的好友數（0 = 全部）： [0–2000] (5.4.9) |
-| `fc_pause` | 1 | 與好友比較 – 兩次詢問之間的間隔（秒）： [0–60] (5.4.9) |
-| `fc_hours` | 24 | 與好友比較 – 好友時數在多少小時內視為最新： [1–720] (5.4.9) |
-| `fc_hidden` | [] | 與好友比較 – 永不詢問此人 (5.4.9) |
-| `boom_timer_seconds` | 120 | 自毀模式 – 安全倒數（秒，至少 120） (5.0.4) |
-| `boom_what` | `idle` | 自毀模式 – 自毀方式. 「真正啟動」是指 Steam 像您點擊「開始遊戲」那樣啟動遊戲。軟體、工具、需要更新的遊戲以及被保護規則排除的內容不會啟動。透過其他啟動器執行的遊戲可能需要您自行關閉。 `idle` = 整個收藏庫掛機 / `real` = 真正啟動所有已安裝的遊戲 / `both` = 兩者：已安裝的真正啟動，其餘掛機 (5.4.0) |
-| `boom_phone` | off | 自毀模式 – 允許手機啟動此模式. 關閉（建議）：任何手機都不能啟動，管理員手機也不行。停止始終可用。此開關只能在這台電腦上變更。 (5.4.0) |
-| `boom_real_pause` | 5.0 | 自毀模式 – 真正的遊戲：啟動間隔（秒） (5.4.0) |
-| `boom_real_max` | 0 | 自毀模式 – 真正的遊戲：最多（0 = 全部） (5.4.0) |
-| `boom_real_grace` | 10 | 自毀模式 – 真正的遊戲：自行關閉的時間（秒） (5.4.0) |
-| `boom_kinds` | game, free, app, extra, family | 自毀模式 – 啟動哪些 (5.0.4) |
-| `boom_excluded` | off | 自毀模式 – 也啟動已排除的遊戲 (5.0.4) |
-| `boom_wave` | 10 | 自毀模式 – 每波遊戲數 (5.0.4) |
-| `boom_wave_pause` | 1.0 | 自毀模式 – 兩波之間的間隔（秒） (5.0.4) |
-| `boom_minutes` | 0 | 自毀模式 – 多久後結束（分鐘，0 = 直到手動停止） (5.0.4) |
-| `boom_min_free_mb` | 0 | 自毀模式 – 緊急煞車：可用記憶體低於此值時結束（MB，0 = 關） (5.0.4) |
-| `boom_low_priority` | on | 自毀模式 – 處理器優先留給 Windows 和記錄 (5.0.4) |
-| `boom_resume` | on | 自毀模式 – 結束後繼續之前執行的內容 (5.0.4) |
-| `boom_backup` | on | 自毀模式 – 啟動前備份設定和資料庫 (5.0.4) |
-| `boom_beat_seconds` | 1.0 | 自毀模式 – 記錄：記下狀態的間隔（秒） (5.0.4) |
-| `boom_keep_logs` | 10 | 自毀模式 – 保留的記錄數量 (5.0.4) |
-| `mw_on` | on | 價格提醒 – 檢查關注清單的價格（建議） (4.9.9) |
-| `mw_minutes` | 30 | 價格提醒 – 檢查間隔（分鐘） (4.9.9) |
-| `mw_desktop` | on | 價格提醒 – 在這台電腦上顯示訊息 (4.9.9) |
-| `mw_phone` | on | 價格提醒 – 在手機上顯示訊息 (4.9.9) |
-| `mw_quiet` | off | 價格提醒 – 安靜時段：此期間不提醒 (4.9.9) |
-| `mw_quiet_from` | 22 | 價格提醒 – 安靜開始（點） (4.9.9) |
-| `mw_quiet_to` | 8 | 價格提醒 – 安靜結束（點） (4.9.9) |
-| `mw_quiet_do` | later | 價格提醒 – 安靜時段內的提醒 (4.9.9) |
-| `mw_new_drop` | 10 | 價格提醒 – 下跌多少 % 時通知（0 = 否） (4.9.9) |
-| `mw_new_rise` | 0 | 價格提醒 – 上漲多少 % 時通知（0 = 否） (4.9.9) |
-| `mw_new_days` | 7 | 價格提醒 – 變動的計算範圍 (4.9.9) |
-| `mw_new_once` | off | 價格提醒 – 只提醒一次，然後關閉 (4.9.9) |
-| `mw_source` | lowest | 價格提醒 – 以哪個價格為準 (4.9.9) |
-| `mw_confirm` | 1 | 價格提醒 – 連續檢查到多少次才提醒 (4.9.9) |
-| `mw_rearm` | 3 | 價格提醒 – 價格回調多少 % 後重新待命 (4.9.9) |
-| `mw_more` | 10 | 價格提醒 – 價格再變動多少 % 時再次提醒（0 = 否） (4.9.9) |
-| `mw_repeat_hours` | 0 | 價格提醒 – 持續期間每隔幾小時提醒一次（0 = 否） (4.9.9) |
-| `mw_min_sold` | 0 | 價格提醒 – 僅在 24 小時內至少售出這麼多件時提醒 (4.9.9) |
-| `mw_pause` | 8 | 價格提醒 – 兩次詢問之間的間隔（秒） (4.9.9) |
-| `mw_adapt` | on | 價格提醒 – 出現「請求過多」後自動放慢 (4.9.9) |
-| `mw_rest_minutes` | 5 | 價格提醒 – 「請求過多」後的休息（分鐘，每次加倍） (4.9.9) |
-| `mw_log_most` | 200 | 價格提醒 – 保留多少筆以往提醒 (4.9.9) |
+| `collections_auto_rules` | [] | 收藏夾的自訂自動規則（1.5.3） |
+| `collections_min_size` | 2 | 內建規則的最小收藏夾（1.5.3） |
+| `store_search_facts_limit` | 200 | 在商店搜尋中點擊一次「載入破關時間和 ProtonDB」查詢的遊戲數 (1.9.0) |
+| `proton_cache_days` | 30 | 再次向 ProtonDB 查詢同一遊戲前的天數 (1.9.0) |
+| `proton_pause_ms` | 300 | 兩次查詢 ProtonDB 之間的停頓（毫秒） (1.9.0) |
+| `bundles_auto` | 開 | 清單過舊時自動更新 (2.1.1) |
+| `bundles_cache_hours` | 24 | 多少小時後算過舊 (2.1.1) |
+| `bundles_full_days` | 14 | 多少天後重新走遍全部編號 (2.1.1) |
+| `bundles_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (2.1.1) |
+| `bundles_limit` | 5000 | 最多顯示行數（0 = 全部，推薦 5000） (2.1.1) |
+| `bundles_double` | store | 雙擊 (2.1.1) |
+| `cart_max_items` | 50 | 每次點擊最多 (2.1.1) |
+| `cart_batch` | 10 | 一起傳送 (2.1.1) |
+| `cart_pause_ms` | 1000 | 兩批之間的間隔（毫秒） (2.1.1) |
+| `cart_confirm` | 開 | 先顯示今天價格的清單 (2.1.1) |
+| `cart_warn_total` | 50 | 超過此金額再次詢問（€，0 = 從不） (2.1.1) |
+| `cart_unmark` | 開 | 之後清除標記 (2.1.1) |
+| `cart_open` | browser | 之後 (2.1.1) |
+| `pkgs_on` | off | 快取整個套件目錄 (2.1.9) |
+| `pkgs_scope` | hidden | 範圍 (2.1.9) |
+| `pkgs_stream` | 開 | 依 Steam 的變更清單更新有變動的套件 (2.1.9) |
+| `pkgs_minutes` | 5 | 查看變更清單的間隔（分鐘） (2.1.9) |
+| `pkgs_full_days` | 30 | 全部重新查一遍的間隔（天） (2.1.9) |
+| `pkgs_recent` | 100000 | 短輪次中最新的套件編號數量 (2.1.9) |
+| `pkgs_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (2.1.9) |
+| `pkgs_single` | off | 在套件搜尋中也顯示只含一款遊戲的套件 (2.1.9) |
+| `mkt_on` | off | 在快取中保存整個 Steam 市集 (2.3.8) |
+| `mkt_scope` | all | 載入什麼 (2.3.8) |
+| `mkt_auto` | on | 自動更新 (2.3.8) |
+| `mkt_days` | 7 | 更新間隔（天） (2.3.8) |
+| `mkt_pause` | 5 | 兩次詢問之間的間隔（秒） (2.3.8) |
+| `mkt_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (2.3.8) |
+| `mkt_only` | "" | 僅這些遊戲（AppID） (2.3.8) |
+| `mkt_skip` | "" | 略過這些遊戲（AppID） (2.3.8) |
+| `mkt_points` | 60 | 每件物品保留的先前價格數 (2.3.8) |
+| `mkt_results` | 1000 | 搜尋最多顯示的結果數 (2.3.8) |
+| `mkt_convert` | on | 把價格換算成我的貨幣 (2.3.8) |
+| `mh_on` | off | 載入所有物品的價格歷史 (2.4.4) |
+| `mh_scope` | all | 載入什麼 (2.4.4) |
+| `mh_own_first` | on | 我自己的物品優先於其他一切 (2.4.4) |
+| `mh_order` | offers | 優先順序 (2.4.4) |
+| `mh_days` | 0 | 再次向 Steam 查詢歷史 (2.4.4) |
+| `mh_keep_days` | 0 | 保留多少歷史 (2.4.4) |
+| `mh_min_offers` | 0 | 僅限至少有這麼多報價的物品 (2.4.4) |
+| `mh_min_price` | 0.0 | 僅限不低於此價格的物品（美元） (2.4.4) |
+| `mh_only` | "" | 僅這些遊戲（AppID） (2.4.4) |
+| `mh_skip` | "" | 略過這些遊戲（AppID） (2.4.4) |
+| `mh_pause` | 8 | 兩次詢問之間的間隔（秒） (2.4.4) |
+| `mh_adapt` | on | 出現「請求過多」後自動放慢 (2.4.4) |
+| `mh_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (2.4.4) |
+| `mh_cap_gb` | 10 | 此檔案的最大大小（GB） (2.4.4) |
+| `mh_min_free_gb` | 5 | 磁碟一律保留的可用空間（GB） (2.4.4) |
+| `swap_need` | missing | 交換卡片 – 你得到 (2.6.5) |
+| `swap_fair` | missing | 交換卡片 – 對方得到 (2.6.5) |
+| `swap_keep` | 1 | 交換卡片 – 每種卡片你保留的張數 (2.6.5) |
+| `swap_max` | 20 | 交換卡片 – 每個提案最多交換數（0 = 全部） (2.6.5) |
+| `swap_foil` | on | 交換卡片 – 也交換閃亮卡片（僅閃亮換閃亮） (2.6.5) |
+| `swap_skip_full` | on | 交換卡片 – 略過已達最高等級的徽章 (2.6.5) |
+| `swap_keep_theirs` | 1 | 交換卡片 – 每種卡片對方保留的張數 (2.6.5) |
+| `swap_max_loss` | 0.0 | 交換卡片 – 你的卡片最多可以貴多少（0 = 不限） (2.6.5) |
+| `swap_skip_games` | – | 交換卡片 – 略過這些遊戲（AppID） (2.6.5) |
+| `swap_remember_days` | 3 | 交換卡片 – 已開啟提案中的卡片保留天數（0 = 否） (2.6.5) |
+| `swap_most` | 50 | 交換卡片 – 每次尋找最多人數（0 = 全部） (2.6.5) |
+| `swap_pause` | 8 | 交換卡片 – 兩次詢問之間的間隔（秒） (2.6.5) |
+| `swap_login` | off | 交換卡片 – 使用你的登入讀取（也顯示僅好友可見的物品庫） (2.6.5) |
+| `swap_fill` | on | 交換卡片 – 在交易頁面連結中寫明卡片 (2.6.5) |
+| `swap_only` | off | 交換卡片 – 僅顯示有相符交換的人 (2.6.5) |
+| `swap_hours` | 12 | 交換卡片 – 好友卡片在多少小時內視為最新 (2.6.5) |
+| `swap_people` | [] | 交換卡片 – 新增使用者 (2.6.5) |
+| `swap_hidden` | [] | 交換卡片 – 永不詢問此人 (2.6.5) |
+| `fc_by` | `total` | 與好友比較 – 名次依據：: `total` = 全部時數 / `recent` = 最近兩週 (3.1.2) |
+| `fc_view` | `friends` | 與好友比較 – 首先顯示：: `friends` = 好友 / `together` = 單一好友 / `games` = 逐款遊戲 (3.1.2) |
+| `fc_open` | 開 | 與好友比較 – 開啟頁面時讀取已過期的內容 (3.1.2) |
+| `fc_free` | 開 | 與好友比較 – 計入玩過的免費遊戲 (3.1.2) |
+| `fc_private` | 開 | 與好友比較 – 同時列出看不到時數的好友 (3.1.2) |
+| `fc_played` | 關 | 與好友比較 – 僅雙方都玩過的遊戲 (3.1.2) |
+| `fc_min_hours` | 0 | 與好友比較 – 遊戲：僅顯示達到此時數的（0 = 全部）： [0–10000] (3.1.2) |
+| `fc_skip_games` | – | 與好友比較 – 略過這些遊戲（AppID）： (3.1.2) |
+| `fc_most` | 0 | 與好友比較 – 一次最多讀取的好友數（0 = 全部）： [0–2000] (3.1.2) |
+| `fc_pause` | 1 | 與好友比較 – 兩次詢問之間的間隔（秒）： [0–60] (3.1.2) |
+| `fc_hours` | 24 | 與好友比較 – 好友時數在多少小時內視為最新： [1–720] (3.1.2) |
+| `fc_hidden` | [] | 與好友比較 – 永不詢問此人 (3.1.2) |
+| `boom_timer_seconds` | 120 | 自毀模式 – 安全倒數（秒，至少 120） (2.6.6) |
+| `boom_what` | `idle` | 自毀模式 – 自毀方式. 「真正啟動」是指 Steam 像您點擊「開始遊戲」那樣啟動遊戲。軟體、工具、需要更新的遊戲以及被保護規則排除的內容不會啟動。透過其他啟動器執行的遊戲可能需要您自行關閉。 `idle` = 整個收藏庫掛機 / `real` = 真正啟動所有已安裝的遊戲 / `both` = 兩者：已安裝的真正啟動，其餘掛機 (3.0.2) |
+| `boom_phone` | off | 自毀模式 – 允許手機啟動此模式. 關閉（建議）：任何手機都不能啟動，管理員手機也不行。停止始終可用。此開關只能在這台電腦上變更。 (3.0.2) |
+| `boom_real_pause` | 5.0 | 自毀模式 – 真正的遊戲：啟動間隔（秒） (3.0.2) |
+| `boom_real_max` | 0 | 自毀模式 – 真正的遊戲：最多（0 = 全部） (3.0.2) |
+| `boom_real_grace` | 10 | 自毀模式 – 真正的遊戲：自行關閉的時間（秒） (3.0.2) |
+| `boom_kinds` | game, free, app, extra, family | 自毀模式 – 啟動哪些 (2.6.6) |
+| `boom_excluded` | off | 自毀模式 – 也啟動已排除的遊戲 (2.6.6) |
+| `boom_wave` | 10 | 自毀模式 – 每波遊戲數 (2.6.6) |
+| `boom_wave_pause` | 1.0 | 自毀模式 – 兩波之間的間隔（秒） (2.6.6) |
+| `boom_minutes` | 0 | 自毀模式 – 多久後結束（分鐘，0 = 直到手動停止） (2.6.6) |
+| `boom_min_free_mb` | 0 | 自毀模式 – 緊急煞車：可用記憶體低於此值時結束（MB，0 = 關） (2.6.6) |
+| `boom_low_priority` | on | 自毀模式 – 處理器優先留給 Windows 和記錄 (2.6.6) |
+| `boom_resume` | on | 自毀模式 – 結束後繼續之前執行的內容 (2.6.6) |
+| `boom_backup` | on | 自毀模式 – 啟動前備份設定和資料庫 (2.6.6) |
+| `boom_beat_seconds` | 1.0 | 自毀模式 – 記錄：記下狀態的間隔（秒） (2.6.6) |
+| `boom_keep_logs` | 10 | 自毀模式 – 保留的記錄數量 (2.6.6) |
+| `mw_on` | on | 價格提醒 – 檢查關注清單的價格（建議） (2.6.1) |
+| `mw_minutes` | 30 | 價格提醒 – 檢查間隔（分鐘） (2.6.1) |
+| `mw_desktop` | on | 價格提醒 – 在這台電腦上顯示訊息 (2.6.1) |
+| `mw_phone` | on | 價格提醒 – 在手機上顯示訊息 (2.6.1) |
+| `mw_quiet` | off | 價格提醒 – 安靜時段：此期間不提醒 (2.6.1) |
+| `mw_quiet_from` | 22 | 價格提醒 – 安靜開始（點） (2.6.1) |
+| `mw_quiet_to` | 8 | 價格提醒 – 安靜結束（點） (2.6.1) |
+| `mw_quiet_do` | later | 價格提醒 – 安靜時段內的提醒 (2.6.1) |
+| `mw_new_drop` | 10 | 價格提醒 – 下跌多少 % 時通知（0 = 否） (2.6.1) |
+| `mw_new_rise` | 0 | 價格提醒 – 上漲多少 % 時通知（0 = 否） (2.6.1) |
+| `mw_new_days` | 7 | 價格提醒 – 變動的計算範圍 (2.6.1) |
+| `mw_new_once` | off | 價格提醒 – 只提醒一次，然後關閉 (2.6.1) |
+| `mw_source` | lowest | 價格提醒 – 以哪個價格為準 (2.6.1) |
+| `mw_confirm` | 1 | 價格提醒 – 連續檢查到多少次才提醒 (2.6.1) |
+| `mw_rearm` | 3 | 價格提醒 – 價格回調多少 % 後重新待命 (2.6.1) |
+| `mw_more` | 10 | 價格提醒 – 價格再變動多少 % 時再次提醒（0 = 否） (2.6.1) |
+| `mw_repeat_hours` | 0 | 價格提醒 – 持續期間每隔幾小時提醒一次（0 = 否） (2.6.1) |
+| `mw_min_sold` | 0 | 價格提醒 – 僅在 24 小時內至少售出這麼多件時提醒 (2.6.1) |
+| `mw_pause` | 8 | 價格提醒 – 兩次詢問之間的間隔（秒） (2.6.1) |
+| `mw_adapt` | on | 價格提醒 – 出現「請求過多」後自動放慢 (2.6.1) |
+| `mw_rest_minutes` | 5 | 價格提醒 – 「請求過多」後的休息（分鐘，每次加倍） (2.6.1) |
+| `mw_log_most` | 200 | 價格提醒 – 保留多少筆以往提醒 (2.6.1) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控
@@ -658,30 +658,31 @@
 |---|---|---|
 | `remote_enabled` | 關 | 開/關 |
 | `remote_port` | 8765 | 埠 |
-| `remote_address` (4.6.6) | – | QR 碼中的位址；空 = 第一個（家庭網路） |
+| `remote_address` (2.2.3) | – | QR 碼中的位址；空 = 第一個（家庭網路） |
 | `remote_tls` | 開 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 證書更新 |
-| `remote_relay` (4.5.9) | off | 在家和外出 |
+| `remote_relay` (2.1.6) | off | 在家和外出 |
 | `remote_relay_url` | – | 信箱位址 |
 | `remote_relay_access` / `remote_relay_key` | – | 信箱的兩把金鑰，加密儲存 |
 | `remote_relay_actions` | on | 外出時也可控制（關閉：僅查看） |
 | `remote_relay_login` | on | 外出時也可登入 Steam |
 | `remote_relay_log` | on | 外出時也顯示記錄 |
-| `remote_phones` (4.9.5) | – | 已配對的手機及其鑰匙和權限，加密儲存 |
+| `remote_phones` (2.5.7) | – | 已配對的手機及其鑰匙和權限，加密儲存 |
 | `remote_new_role` | `control` | 新配對手機的權限 (`read`, `control`) |
 | `remote_relay_admin` | 開 | 管理員手機外出時也可以管理手機 |
 | `remote_control_login` | 開 | 擁有「控制」權限的手機也可以登入 Steam |
-| `remote_control_settings` (5.3.6) | 開 | 擁有「控制」權限的手機可以更改程式設定. 有關存取、登入和其他服務的頁面一律需要管理員手機。 |
-| `remote_sync_phones` (5.5.2) | 開 | 可以更改設定的已配對手機與此電腦共用設定 |
+| `remote_control_settings` (2.9.8) | 開 | 擁有「控制」權限的手機可以更改程式設定. 有關存取、登入和其他服務的頁面一律需要管理員手機。 |
+| `remote_sync_phones` (3.1.5) | 開 | 可以更改設定的已配對手機與此電腦共用設定 |
+| `remote_friends` (3.2.1) | `all` | 手機可以查看與好友的比較: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 這樣，好友的名字和時數會從這台電腦傳到手機，一律透過加密線路。手機不會儲存任何內容。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
-| `remote_patch_show` (5.3.2) | 開 | 顯示 Android 手機的安全性更新日期 |
+| `remote_patch_show` (2.9.4) | 開 | 顯示 Android 手機的安全性更新日期 |
 | `remote_patch_days` | 90 | 標記早於這麼多天的安全性更新（0 = 永不） |
-| `remote_relay_pair` (5.1.0) | 開 | 透過信箱配對新手機 |
+| `remote_relay_pair` (2.7.2) | 開 | 透過信箱配對新手機 |
 | `remote_invite_minutes` | 10 | 從任何地方配對：QR 碼有效分鐘數 |
 | `remote_invite_phones` | 1 | 從任何地方配對：一個 QR 碼可配對的手機數 |
-| `chat_on` (4.9.6) | 開 | 此電腦與手機之間的訊息功能 |
+| `chat_on` (2.5.8) | 開 | 此電腦與手機之間的訊息功能 |
 | `chat_between` | 開 | 手機之間可以互傳訊息 |
 | `chat_read_only` | 開 | 僅可檢視的手機也能傳訊息 |
 | `chat_road` | 開 | 外出時也可用，透過你的 Cloudflare 信箱 |
@@ -694,16 +695,16 @@
 | `chat_keep_days` | 0 | 此裝置上的訊息保留 (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | 未送達訊息保留 (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | 信件金鑰更換間隔 (`1`, `7`, `30`) |
-| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | 所有裝置使用相同設定: 共用的訊息設定 (`note` = 新訊息通知, `receipts` = 向他人顯示已讀, `secret` = 遮住新訊息（極機密）, `burn` = 新訊息閱後即焚, `keep` = 此裝置上的訊息保留, `keys` = 信件金鑰更換間隔, `groups` = 可從任一裝置更改群組) |
-| `chat_sync_more` (5.3.5) | `news_others, news_tests, net_ask, update_told, update_back` | 所有裝置使用相同設定: 共用的其他設定 (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
-| `ping_keep` (4.7.2) | on | 儲存 Ping 歷史 |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | 所有裝置使用相同設定: 共用的訊息設定 (`note` = 新訊息通知, `receipts` = 向他人顯示已讀, `secret` = 遮住新訊息（極機密）, `burn` = 新訊息閱後即焚, `keep` = 此裝置上的訊息保留, `keys` = 信件金鑰更換間隔, `groups` = 可從任一裝置更改群組) |
+| `chat_sync_more` (2.9.7) | `news_others, news_tests, net_ask, update_told, update_back` | 所有裝置使用相同設定: 共用的其他設定 (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
+| `ping_keep` (2.3.3) | on | 儲存 Ping 歷史 |
 | `ping_keep_days` | 365 | Ping 儲存天數. 0 = 永久。最多儲存最新的 4,000 次測量。 |
-| `nb_way` (5.3.4) | `calm` | 訊息何時送達？ `calm` = 合併，不再有新內容時（建議）, `every` = 合併，按固定間隔, `daily` = 合併，每天一次, `each` = 立即，逐則傳送（訊息很多） |
+| `nb_way` (2.9.6) | `calm` | 訊息何時送達？ `calm` = 合併，不再有新內容時（建議）, `every` = 合併，按固定間隔, `daily` = 合併，每天一次, `each` = 立即，逐則傳送（訊息很多） |
 | `nb_kinds` | `free, game` | 合併哪些內容: `free` = 已新增免費套件, `game` = 某個遊戲達成目標, `other` = 其他所有內容（Steam 活動、價格、斷網等） |
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | 無新內容持續（分鐘） / 但最多等待（分鐘） |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | 間隔（分鐘） / 幾點（0–23） |
 | `nb_names` | 5 | 列出多少個套件或遊戲的名稱（0 = 只顯示數量） |
-| `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |
+| `push_enabled` (1.8.8) | 關 | 傳送訊息到手機 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
 | `push_topic` | – | 私人頻道（像密碼一樣保密） |
 | `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 伺服器 / 存取權杖（選用） |
@@ -715,7 +716,7 @@
 | `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
-| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (4.9.8) |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
 | `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `power` = 電腦睡眠, `started` = 有工作啟動 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
@@ -728,12 +729,12 @@
 | `out_home_alive` / `out_web_alive` | 0 | 存活訊號間隔（分鐘，0 = 無） |
 | `out_quiet` / `out_quiet_from` / `out_quiet_to` | 關 / 22 / 8 | 安靜時段：無聲送達 / 安靜開始（點） / 安靜結束（點） |
 | `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 關 / 200 | 彙整已完成的遊戲（分鐘，0 = 立即通知） / 寫出這台電腦的名稱 / 每天最多訊息數 |
-| `phone_login` (4.4.6) | 開 | 用手機登入 Steam： 允許用手機登入 |
+| `phone_login` (2.0.3) | 開 | 用手機登入 Steam： 允許用手機登入 |
 | `phone_login_keep` | 開 | 加密保存此登入並自動續期 |
 | `phone_login_notify` | 開 | 需要登入時通知手機 |
 | `phone_login_minutes` | 5 | 等待確認（分鐘） (1–30) |
 | `phone_login_name` | – | Steam 中顯示的本機名稱（留空 = 自動） |
-| `morning_enabled` (4.3.9) | 開 | 早安報告: 傳送報告 |
+| `morning_enabled` (1.9.6) | 開 | 早安報告: 傳送報告 |
 | `morning_hour` / `morning_minute` | 8 / 0 | 小時（0–23） / 分鐘（0–59） |
 | `morning_days` | [0,1,2,3,4,5,6] | 傳送日期 |
 | `morning_late_hours` | 6 | 電腦當時關機：最多延後多少小時仍然傳送（0 = 僅準時） |
@@ -756,7 +757,7 @@
 | `ai_lock_seconds` | 60 | 鎖定時間，秒 (10–3600) |
 | `ai_plugin_link` | 關 | 讓 Claude 擴充功能/外掛自動找到位址和金鑰（僅限你的使用者帳戶的檔案） |
 
-## 瀏覽器擴充功能 (5.1.6)
+## 瀏覽器擴充功能 (2.7.8)
 
 在瀏覽器的 Steam 頁面上顯示遊戲在這裡的進度：時數、目標、成就、是否正在執行。點一下即可啟動或停止。
 
@@ -769,7 +770,7 @@
 | `browser_lock_tries` | 10 | 鎖定前允許的錯誤金鑰次數 (3–100) |
 | `browser_lock_seconds` | 60 | 鎖定時間，秒 (10–3600) |
 
-## 命令列與伺服器模式 (3.9.8)
+## 命令列與伺服器模式 (1.5.5)
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
 | `cli_enabled` | 開 | 此視窗回應命令列（建議） |
@@ -783,23 +784,23 @@
 | `server_ai` | 開 | 伺服器模式也提供 AI 助手（如已開啟） |
 
 ## 快取
-**全部位於「設定」→「快取與 Steam 目錄」：** 物品庫、歷史、市場價格、遊戲組合包、ProtonDB、通關時長、成就達成率、家庭、排行榜、Ping 和圖片的選項以前分散在其他頁面和視窗中。現在它們依主題排序集中在這裡；你的所有設定值保持不變。 (4.8.1)
+**全部位於「設定」→「快取與 Steam 目錄」：** 物品庫、歷史、市場價格、遊戲組合包、ProtonDB、通關時長、成就達成率、家庭、排行榜、Ping 和圖片的選項以前分散在其他頁面和視窗中。現在它們依主題排序集中在這裡；你的所有設定值保持不變。 (2.4.3)
 
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
-| `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 僅記憶體，每次啟動重新建立 (3.7.4) |
-| `catalog_memory` | `auto` | Steam 目錄有多少放在記憶體中：`full` = 全部，`part` = 僅使用中的部分，`auto` = 依安裝的記憶體 (4.4.5) |
+| `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 僅記憶體，每次啟動重新建立 (1.3.1) |
+| `catalog_memory` | `auto` | Steam 目錄有多少放在記憶體中：`full` = 全部，`part` = 僅使用中的部分，`auto` = 依安裝的記憶體 (2.0.2) |
 | `catalog_memory_auto_gb` | `24` | `auto`：記憶體達到此 GB 數時全部放入記憶體 (2–1024) |
 | `catalog_memory_entries` | `5000` | `part`：完整資料保留在記憶體中的應用程式數 (500–400000) |
-| `cache_refresh` | `{}` | 每個快取的更新規則：`auto`、`never` 或完成後每 N `minutes`/`hours`/`days`；下限 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘 (3.7.4) |
-| `catalog_prices` | `false` | 儲存目錄中每個付費應用程式的目前價格與歷史最低價，每天最多一次 (3.7.4) |
-| `profile_scan_scope` | `catalog` | Steam 個人檔案檢查涵蓋哪些遊戲: `library` = 僅你的收藏庫，`catalog` = 先你的收藏庫，再 Steam 目錄其餘部分（建議）；無論 `cache_refresh` 如何，答案至少 7 天內保持新鮮 (3.8.9) |
-| `profile_page_delay` | `2.0` | Steam 個人檔案檢查中兩個商店頁面之間的秒數，1–60 (3.8.9) |
+| `cache_refresh` | `{}` | 每個快取的更新規則：`auto`、`never` 或完成後每 N `minutes`/`hours`/`days`；下限 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘 (1.3.1) |
+| `catalog_prices` | `false` | 儲存目錄中每個付費應用程式的目前價格與歷史最低價，每天最多一次 (1.3.1) |
+| `profile_scan_scope` | `catalog` | Steam 個人檔案檢查涵蓋哪些遊戲: `library` = 僅你的收藏庫，`catalog` = 先你的收藏庫，再 Steam 目錄其餘部分（建議）；無論 `cache_refresh` 如何，答案至少 7 天內保持新鮮 (1.4.6) |
+| `profile_page_delay` | `2.0` | Steam 個人檔案檢查中兩個商店頁面之間的秒數，1–60 (1.4.6) |
 
 ## 掛機排程
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
-| `schedule_enabled` | `false` | 排程開/關（3.8.1） |
+| `schedule_enabled` | `false` | 排程開/關（1.3.8） |
 | `schedule_rules` | `[]` | 最多 50 條規則：`name`、`enabled`、`action`（`allow`/`block`）、`days`（0 = 星期一）、`start`/`end`（`HH:MM`，結束早於開始 = 跨午夜，相同 = 整天）、`modes`（`playtime`、`achievements`、`cards`、`free`）、`date_from`/`date_until`（`YYYY-MM-DD[ HH:MM]`）、`max_parallel`（0 = 不變） |
 | `schedule_modes` | `{}` | 依功能：`outside`（`pause`、`stop`、`ignore`）和 `auto_start` |
 | `schedule_log` | `true` | 每次切換寫入日誌 |
@@ -812,7 +813,7 @@
 | `log_rotate_mb` | 10 | 日誌達到此大小時分割，0 = 從不 |
 | `log_keep_files` | 3 | 保留的舊分段數，0 = 全部 |
 
-## 統計與成就編輯器 (3.8.0)
+## 統計與成就編輯器 (1.3.7)
 | 鍵 | 預設值 | 含義 |
 |---|---|---|
 | `stats_editor_enabled` | `true` | 提供統計編輯器（右鍵 → *編輯統計*） |
@@ -830,4 +831,4 @@
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解鎖/鎖定前詢問 / 載入全球百分比 |
 | `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保護的成就 |
-| `achv_allow_closed` | `false` | 也嘗試缺少的 DLC 和已封存的成就 (4.9.7) |
+| `achv_allow_closed` | `false` | 也嘗試缺少的 DLC 和已封存的成就 (2.5.9) |

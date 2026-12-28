@@ -1,4 +1,4 @@
-"""v3.7.8: every pull request builds a Windows Setup to try out before release."""
+"""v1.3.5: every pull request builds a Windows Setup to try out before release."""
 
 import re
 import unittest

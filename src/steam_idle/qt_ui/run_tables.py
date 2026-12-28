@@ -1,4 +1,4 @@
-"""The library table of the overview, and the second one below it (v5.4.1).
+"""The library table of the overview, and the second one below it (v3.0.3).
 
 With "free games first" or "paid games first" both kinds have a table of their own, one above the other.
 The upper one stays the table the overview always had. The lower one is only made when it is needed and

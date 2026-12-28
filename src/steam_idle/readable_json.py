@@ -4,7 +4,7 @@ Containers that only hold plain values (``[appid, subid, "name"]``, ``{"ok": tru
 line, everything else is indented. So a cache with 66,000 Store items becomes 66,000 short lines –
 still fast to write and to load, and still normal JSON.
 
-v3.6.0: every object is written with its keys in reading order, A to Z and 0 to infinity
+v1.1.7: every object is written with its keys in reading order, A to Z and 0 to infinity
 (numbers by value, so ``"9"`` comes before ``"10"`` and ``"app:372000"`` before
 ``"app:1691280"``). New entries land in their place instead of at the end. Lists keep their
 order, because there it can mean something (rule priority, search order, a timeline);

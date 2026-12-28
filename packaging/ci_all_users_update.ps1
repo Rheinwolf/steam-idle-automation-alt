@@ -1,4 +1,4 @@
-# v3.9.3 – CI only: the built-in updater with a real all-users installation.
+# v1.5.0 – CI only: the built-in updater with a real all-users installation.
 # Installs the finished Setup into Program Files, starts the program, lets the
 # updater's helper (--apply-update) swap the files underneath it and checks the
 # result: exit codes, files, "Apps & Features" version, the running program and
@@ -12,7 +12,7 @@ param(
   [switch] $AiBridge   # also keep "--mcp" open like Claude Desktop does (Python program only)
 )
 $ErrorActionPreference = "Stop"
-$env:SIA_NO_GUIDE = "1"   # v5.2.9: a fresh installation would begin with the setup assistant
+$env:SIA_NO_GUIDE = "1"   # v2.9.1: a fresh installation would begin with the setup assistant
 
 $p = Start-Process (Resolve-Path $Setup) -Wait -PassThru -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/ALLUSERS', '/NORESTART'
 if ($p.ExitCode) { throw "Setup exit code $($p.ExitCode)" }
@@ -57,7 +57,7 @@ function Invoke-Helper([string] $hash) {
 $code = Invoke-Helper ("0" * 64)
 if ($code -ne 21) { throw "a changed update file must be refused with 21, got $code" }
 if (Test-Path (Join-Path $dir "update_marker.txt")) { throw "a refused update changed the program folder" }
-# v5.0.8: an installation from the time of "(Python-Tkinter)" gets its new names from the program itself.
+# v2.7.0: an installation from the time of "(Python-Tkinter)" gets its new names from the program itself.
 $old = "Steam Idle Automation (Python-Tkinter)"
 $menu = [Environment]::GetFolderPath("CommonPrograms")
 $desk = [Environment]::GetFolderPath("CommonDesktopDirectory")
@@ -67,7 +67,7 @@ function Set-OldNames {
   Copy-Item (Join-Path $menu "$old\$old.lnk") (Join-Path $menu "$old\$old entfernen.lnk") -Force
   Copy-Item (Join-Path $menu "$old\$old.lnk") (Join-Path $desk "$old.lnk") -Force
   Remove-Item (Join-Path $desk "Steam Idle Automation.lnk") -ErrorAction SilentlyContinue
-  Set-ItemProperty $key DisplayName "Steam Idle Automation (Python/Tkinter) 5.0.7"
+  Set-ItemProperty $key DisplayName "Steam Idle Automation (Python/Tkinter) 2.6.9"
 }
 function Test-NewNames([string] $who) {
   if (Test-Path (Join-Path $menu $old)) { throw "${who}: the old Start menu folder is still there" }
@@ -119,7 +119,7 @@ if ($AiBridge) {
 }
 Stop-Process -Id $again.Id -Force
 
-# v4.2.0: the permission to update without a question of Windows (update_permission.*). The task runs
+# v1.7.7: the permission to update without a question of Windows (update_permission.*). The task runs
 # with system rights and without a screen; there is nothing newer than this version, so it ends with 30.
 function Run-Program([string[]] $arguments) {
   $x = Start-Process $prog -PassThru -ArgumentList $arguments

@@ -1,7 +1,7 @@
 name: iPhone app for AltStore
 run-name: "AltStore: ${{ inputs.step }} (v${{ inputs.version }})"
 
-# v4.4.9: started by hand by the owner of the Apple account, never by another workflow (guide: docs/APPLE.md).
+# v2.0.6: started by hand by the owner of the Apple account, never by another workflow (guide: docs/APPLE.md).
 #   1. "submit to Apple" hands one version, already uploaded by mac-files.yml, to Apple for notarization.
 #   2. After Apple's mail, "publish" puts the finished package and the AltStore source on the website.
 # Without the variable APPLE_TEAM_ID nothing happens.
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version without v, e.g. 4.4.9"
+        description: "Version without v, e.g. 2.0.6"
         required: true
       step:
         description: "What to do"

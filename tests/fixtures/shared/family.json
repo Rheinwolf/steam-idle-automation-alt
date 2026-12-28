@@ -1,5 +1,5 @@
 {
- "about": "Steam family (v4.1.2): checked by tests/test_family.py and flutter_preview/test/family_test.dart. Made-up accounts and games.",
+ "about": "Steam family (v1.6.9): checked by tests/test_family.py and flutter_preview/test/family_test.dart. Made-up accounts and games.",
  "now": 1800000000,
  "me": "76561198000000001",
  "defaults": {

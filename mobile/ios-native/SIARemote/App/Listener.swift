@@ -2,7 +2,7 @@ import AVFoundation
 import Speech
 import SwiftUI
 
-/// Listens to one sentence with Apple's speech recognition (v5.4.8). Nothing is recorded: the sound goes straight to the recognition.
+/// Listens to one sentence with Apple's speech recognition (v3.1.1). Nothing is recorded: the sound goes straight to the recognition.
 /// A pause ends the sentence, like with Siri.
 @MainActor @Observable
 final class Listener {

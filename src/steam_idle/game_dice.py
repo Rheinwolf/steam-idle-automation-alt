@@ -1,4 +1,4 @@
-"""The dice "What do I play today?" (v5.1.8): one or a few games of the own library, drawn by chance.
+"""The dice "What do I play today?" (v2.8.0): one or a few games of the own library, drawn by chance.
 
 Which games may come up is decided with the conditions of the collection rules
 (:mod:`collection_rules`): the simple choices of the page become such conditions, own ones can be added.

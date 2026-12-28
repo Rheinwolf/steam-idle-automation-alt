@@ -6,7 +6,7 @@
 
 MCP를 만능 콘센트라고 생각하세요: 프로그램이 콘센트이고, 모든 AI 앱이 같은 플러그를 가져옵니다.
 
-> 3.5.3부터.
+> 1.1.0부터.
 
 ## 켜기 (클릭 2번)
 
@@ -16,7 +16,7 @@ MCP를 만능 콘센트라고 생각하세요: 프로그램이 콘센트이고, 
 
 프로그램을 켜 두세요: AI는 프로그램이 실행 중일 때 대화합니다. 꺼져 있으면 AI는 “프로그램을 시작하세요”라는 명확한 답을 받습니다.
 
-3.9.9부터 Claude는 자체 작은 확장 프로그램으로 연결됩니다. 프로그램을 시작하거나 잠그지 않으므로 업데이트를 막지 않습니다. 최신 파일은 모든 릴리스에 있습니다(*Claude extension*, `.mcpb`).
+1.5.6부터 Claude는 자체 작은 확장 프로그램으로 연결됩니다. 프로그램을 시작하거나 잠그지 않으므로 업데이트를 막지 않습니다. 최신 파일은 모든 릴리스에 있습니다(*Claude extension*, `.mcpb`).
 
 **다른 방법: 플러그인으로(Claude Code, Code 탭):** Claude에서 + → Plugins → Add marketplace, `Rheinwolf/steam-idle-automation` 붙여넣기, 그다음 Install. 또는 터미널에서: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 

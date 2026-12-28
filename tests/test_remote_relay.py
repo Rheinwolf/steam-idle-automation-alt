@@ -121,7 +121,7 @@ class LineTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(tmp.cleanup)
         self.bridge = FakeBridge()
-        self.server = rs.RemoteServer(self.bridge, version="4.5.9")
+        self.server = rs.RemoteServer(self.bridge, version="2.1.6")
         info = remote_tls.CertStore(Path(tmp.name)).ensure("never", 30, "days", starting=False)
         self.server.start(free_port(), "ABCD2345", host="127.0.0.1", tls=info, pair_secret=SECRET)
         self.addCleanup(self.server.stop)

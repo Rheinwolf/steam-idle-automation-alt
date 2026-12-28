@@ -17,7 +17,7 @@ data class Address(val ip: String, val kind: String, val net: String = "")
 /** The address the internet sees, and the [country] (two letters) it belongs to. */
 data class PublicAddress(val ip: String, val country: String)
 
-/** Which addresses this phone has (v5.2.3). The same rules as `own_addresses.py` of the PC program and the iPhone app. */
+/** Which addresses this phone has (v2.8.5). The same rules as `own_addresses.py` of the PC program and the iPhone app. */
 object Addresses {
     private const val TRACE = "https://www.cloudflare.com/cdn-cgi/trace" // says from which address one came, nothing else
     private val order = listOf("wifi", "lan", "home", "mobile", "vpn", "tailscale", "other")

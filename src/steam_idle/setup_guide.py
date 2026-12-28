@@ -1,4 +1,4 @@
-"""The setup assistant (v5.2.9) without its window: what an answer changes and what is left to do afterwards.
+"""The setup assistant (v2.9.1) without its window: what an answer changes and what is left to do afterwards.
 
 :mod:`qt_ui.guide_dialog` asks one question per step. In here is what the answers mean, so all of it can be tested:
 
@@ -35,7 +35,7 @@ RECOMMENDED = {AI: OFF, PICTURES: "mine", PROGRAM: "tray"}
 
 MOVE_CACHE, STORE_PICTURES = TODO = ("move_cache", "store_pictures")
 
-# Measured on 22.12.2026 for v4.1.7: about 42 KB per picture, about 288,900 pages in the whole store.
+# Measured on 22.12.2026 for v1.7.4: about 42 KB per picture, about 288,900 pages in the whole store.
 STORE_BYTES = {"small": 3_300_000_000, "normal": 12_000_000_000, "large": 25_000_000_000}
 STORE_HOURS = (4, 8)
 SPARE_BYTES = 5_000_000_000             # so much stays free, as in ``spic_min_free_gb``
@@ -99,7 +99,7 @@ def clean_todo(value: Any) -> list[str]:
 
 
 def normalize(settings: Any, data: Any) -> None:
-    """After loading. ``data``: the file itself; one from before v5.2.9 belongs to somebody who knows the program."""
+    """After loading. ``data``: the file itself; one from before v2.9.1 belongs to somebody who knows the program."""
     s = settings
     if "setup_seen" not in data:
         s.setup_seen = EDITION

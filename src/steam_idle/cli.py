@@ -1,4 +1,4 @@
-"""The command line (v3.9.8): start, stop and watch Steam Idle Automation without its window.
+"""The command line (v1.5.5): start, stop and watch Steam Idle Automation without its window.
 
     steam-idle status                 what runs right now (window or server mode)
     steam-idle start playtime         start in the running program
@@ -304,7 +304,7 @@ def _phone_list(s: cfg.Settings):
 
 
 def cmd_phones(args) -> int:
-    """Every paired phone by itself (v4.9.5): see them, name them, change their rights, sign one off."""
+    """Every paired phone by itself (v2.5.7): see them, name them, change their rights, sign one off."""
     from . import phones
     from .i18n import Translator
     from .phones import SHARED, PhoneError
@@ -845,7 +845,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = add("relay", cmd_relay, "phone remote on the road through your own Cloudflare account, without a VPN", json_flag=False)
     p.add_argument("what", nargs="?", choices=("show", "setup", "pair", "test", "on", "off", "remove"), default="show",
-                   help="pair: a QR code for a phone that is not in this network (v5.1.0)")
+                   help="pair: a QR code for a phone that is not in this network (v2.7.2)")
     p.add_argument("--no-qr", action="store_true", help="with pair: only the link")
 
     p = add("notify-test", cmd_notify_test, "test message to Discord, Telegram, Home Assistant or your own address", json_flag=False)

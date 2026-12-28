@@ -91,7 +91,7 @@ class LifecycleTest(unittest.TestCase):
         new = Engine()
         with mock.patch.object(handoff, "same_process", lambda _pid, _c: True), \
                 mock.patch.object(handoff, "claim_worker", return_value=True) as claim:
-            new.take_over(handoff.Handoff("python", 1, time.time(), "4.0.0", jobs, modes))
+            new.take_over(handoff.Handoff("python", 1, time.time(), "1.5.7", jobs, modes))
         self.assertEqual(claim.call_count, 3)
         self.assertEqual(new._other_prober.memory.current(), {j.appid for j in jobs})
         self.assertEqual(sorted(new._want), ["achievements", "playtime"])
@@ -109,7 +109,7 @@ class LifecycleTest(unittest.TestCase):
         old.free.baton = lambda: note
         old.hand_over()
         extra = update_tools.window_extra("tray", "free", True, old.free_left)
-        new.take_over(handoff.Handoff("python", 1, time.time(), "4.2.3", [], [], extra))
+        new.take_over(handoff.Handoff("python", 1, time.time(), "1.8.0", [], [], extra))
         new.free.carry_on.assert_called_once_with(note)
         other = Engine()
         other.hand_over()                           # nothing was running
@@ -120,7 +120,7 @@ class LifecycleTest(unittest.TestCase):
         jobs = [job("idle", 10), job("idle", 11), job("achievements", 12)]
         with mock.patch.object(handoff, "same_process", lambda _pid, _c: True), \
                 mock.patch.object(handoff, "claim_worker", return_value=True):
-            e.take_over(handoff.Handoff("python", 1, time.time(), "4.0.0", jobs, ["playtime", "achievements"]))
+            e.take_over(handoff.Handoff("python", 1, time.time(), "1.5.7", jobs, ["playtime", "achievements"]))
         self.assertEqual((e._handed_over("playtime"), e._handed_over("achievements")), (2, 1))
         self.assertEqual(e.slot_pool.counts(), (3, {"idle": 2, "achievements": 1}))     # nobody else gets their places
         e._run("playtime", Runner("idle"))
@@ -134,7 +134,7 @@ class LifecycleTest(unittest.TestCase):
         kept.stop_file, other.stop_file = str(folder / "stop_10"), str(folder / "stop_12")
         with mock.patch.object(handoff, "same_process", lambda _pid, _c: True), \
                 mock.patch.object(handoff, "claim_worker", return_value=True):
-            e.take_over(handoff.Handoff("python", 1, time.time(), "4.0.0", [kept, other], ["playtime", "achievements"]))
+            e.take_over(handoff.Handoff("python", 1, time.time(), "1.5.7", [kept, other], ["playtime", "achievements"]))
         e._stop_mode("playtime")
         self.assertTrue((folder / "stop_10").exists())
         self.assertFalse((folder / "stop_12").exists())
@@ -315,7 +315,7 @@ class WindowTest(unittest.TestCase):
         self.assertIsNone(b.icon)
 
     def test_the_place_in_the_taskbar_is_kept(self):
-        """v5.0.8: the switch in the taskbar settings is remembered and put back, a renamed file stays silent."""
+        """v2.7.0: the switch in the taskbar settings is remembered and put back, a renamed file stays silent."""
         from steam_idle import tray_places
         with mock.patch.object(tray_places, "tidy", return_value=(True, False)) as tidy:
             b = self.win.background
@@ -491,7 +491,7 @@ class WindowTest(unittest.TestCase):
             self.assertEqual(u.ready, file)         # loaded in the background, nothing else happens
             self.assertIsNotNone(u.bar)
             self.assertNotIn(self.up.ROUTE, self.win.navigationInterface.panel.items)
-            self.s.qt_title_update = False          # v4.7.3: the entry stands in for the box in the title bar
+            self.s.qt_title_update = False          # v2.3.5: the entry stands in for the box in the title bar
             u.changed.emit()
             self.assertIn(self.up.ROUTE, self.win.navigationInterface.panel.items)
             self.win.live.engine.runners = {"playtime": Runner("idle")}
@@ -583,7 +583,7 @@ class WindowTest(unittest.TestCase):
     def test_new_version_stands_where_the_old_one_stood(self):
         update_tools.save_baton([], [], update_tools.window_extra("tray", "", True))
         old = handoff.load_app_handoff(update_tools.baton_file(), "python")
-        old.version_from = "1.0.0"
+        old.version_from = "0.3.8"
         win = self.new_window()
         with mock.patch.object(update_tools, "after_update", lambda *_a: (True, old)), \
                 mock.patch.object(win.live.engine, "take_over"), \
@@ -593,10 +593,10 @@ class WindowTest(unittest.TestCase):
             end = time.monotonic() + 5
             while not tell.called and time.monotonic() < end:
                 self.app.processEvents()
-        tell.assert_called_once_with("1.0.0")
+        tell.assert_called_once_with("0.3.8")
 
     def test_a_setup_gets_the_files_while_the_games_run_on(self):
-        """v4.1.6: the window goes, the hand-over stays, and the program starts again when the Setup is done."""
+        """v1.7.3: the window goes, the hand-over stays, and the program starts again when the Setup is done."""
         from steam_idle import self_update, setup_live
 
         u, folder = self.win.updates, self.dir / "app"
@@ -640,11 +640,11 @@ class WindowTest(unittest.TestCase):
         self.assertTrue(self.win.isVisible())
 
     def test_going_back_to_an_older_version(self):
-        """v4.6.3: warn, copy, load, swap, switch the automatic updates off, hand over, restart."""
+        """v2.2.0: warn, copy, load, swap, switch the automatic updates off, hand over, restart."""
         from steam_idle import version_back
         from steam_idle.qt_ui import version_back as page
 
-        u, old = self.win.updates, self.info("1.0.0")
+        u, old = self.win.updates, self.info("0.3.8")
         self.s.update_mode = "auto"
         view, launched, told = SimpleNamespace(say=mock.Mock()), [], []
         with mock.patch.object(version_back, "find", return_value=old), \
@@ -654,21 +654,21 @@ class WindowTest(unittest.TestCase):
                 mock.patch.object(version_back, "carry_out", return_value=Path("old.exe")) as work, \
                 mock.patch.object(self.up.self_update, "launch", launched.append):
             answer = False
-            u.go_back("1.0.0", view)
+            u.go_back("0.3.8", view)
             work.assert_not_called()                # cancelled: nothing happens
             self.assertFalse(u.busy or u.swapping)
             answer = True
             work.side_effect = version_back.BackupFailed("disk full")
-            u.go_back("1.0.0", view)
+            u.go_back("0.3.8", view)
             self.assertIn("nothing was changed", self.said[-1])
             self.assertFalse(u.busy or u.swapping)
             self.assertEqual(self.s.update_mode, "auto")
             work.side_effect = None
-            u.go_back("1.0.0", view)
+            u.go_back("0.3.8", view)
             self.spin()
             u.finish()
         self.assertEqual(launched[0][:2], ["old.exe", "--after-update"])
-        self.assertEqual(told[0][0], "1.0.0")
+        self.assertEqual(told[0][0], "0.3.8")
         saved = safe_store.read_json(cfg.CONFIG_FILE)
         self.assertEqual((saved["update_mode"], saved["update_auto_download"], saved["check_updates"]), ("off", False, True))
         self.assertTrue(version_back.come_back(cfg.DATA_DIR))
@@ -679,11 +679,11 @@ class WindowTest(unittest.TestCase):
         from steam_idle.qt_ui import version_back as page
 
         view = SimpleNamespace(say=mock.Mock())
-        with mock.patch.object(version_back, "find", return_value=self.info("1.0.0")), \
+        with mock.patch.object(version_back, "find", return_value=self.info("0.3.8")), \
                 mock.patch.object(update_tools, "swap_file", lambda _i: None), \
                 mock.patch.object(page, "Warning10", lambda *_a: mock.Mock(exec=lambda: True)), \
                 mock.patch.object(page.webbrowser, "open") as opened:
-            self.win.updates.go_back("1.0.0", view)
+            self.win.updates.go_back("0.3.8", view)
         opened.assert_called_once_with("https://x")
         self.assertTrue(list((cfg.DATA_DIR / version_back.BACKUPS).iterdir()))
         self.assertFalse(self.win.updates.busy or self.win.updates.swapping)
@@ -725,7 +725,7 @@ class WindowTest(unittest.TestCase):
 
     def test_change_log_shows_all_new_versions_and_finds_older_ones(self):
         log = changelog.Log([changelog.Entry(v, "2026-12-22", (("shared", f"- Text {v}"),))
-                             for v in ("9.9.9", "9.9.8", __version__, "1.0.0")])
+                             for v in ("9.9.9", "9.9.8", __version__, "0.3.8")])
         with mock.patch.object(changelog, "read", lambda *_a: log):
             dialog = self.up.UpdateDialog(self.win, self.info())
             self.addCleanup(dialog.done, 0)
@@ -733,9 +733,9 @@ class WindowTest(unittest.TestCase):
         view = dialog.log
         self.assertEqual(view.list.count(), 5)
         self.assertIn("Text 9.9.8", view.text.toPlainText())
-        self.assertNotIn("Text 1.0.0", view.text.toPlainText())
-        view.search.setText("1.0.0")
-        self.assertIn("Text 1.0.0", view.text.toPlainText())
+        self.assertNotIn("Text 0.3.8", view.text.toPlainText())
+        view.search.setText("0.3.8")
+        self.assertIn("Text 0.3.8", view.text.toPlainText())
         view.search.setText("nowhere")
         self.assertEqual(view.text.toPlainText(), self.win.t("upd_log_empty"))
 

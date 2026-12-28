@@ -1,4 +1,4 @@
-"""Texts of playthrough time, ProtonDB and the new collection rules (v4.3.3), all 17 languages.
+"""Texts of playthrough time, ProtonDB and the new collection rules (v1.9.0), all 17 languages.
 
 One row per text, languages in the order of ``LANGS``; merged into :data:`i18n.TEXTS`.
 """

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Packs every single file of a release into ONE "…-All-Files.zip" (with
 # SHA256SUMS.txt), uploads it and only then takes the single files off the
-# release page (v3.6.7, Tobias' wish: a short release page).
+# release page (v1.2.4, Tobias' wish: a short release page).
 # Used by release.yml after each release and by repack-release.yml for an
-# older tag. mac-files.yml runs it again later (v3.9.4): the Mac and iPhone files
+# older tag. mac-files.yml runs it again later (v1.5.1): the Mac and iPhone files
 # are then added to the ZIP that is already there. Needs GH_TOKEN and GH_REPO (owner/name) in the environment.
 set -euo pipefail
 : "${GH_REPO:?set GH_REPO=owner/name}"

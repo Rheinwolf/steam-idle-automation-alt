@@ -1,8 +1,8 @@
 """Shared changes are written once (Tobias, 2026-12-20).
 
-Since v3.6.4 a change that concerns everybody lives in CHANGELOG.md (and at the top of the
+Since v1.2.1 a change that concerns everybody lives in CHANGELOG.md (and at the top of the
 release notes). The logs of the programs only list their own changes - the same bullet must never
-stand in two of them again. CHANGELOG-Flutter.md ends with v4.7.0 (the Flutter program for the PC).
+stand in two of them again. CHANGELOG-Flutter.md ends with v2.2.8 (the Flutter program for the PC).
 """
 import re
 import unittest
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi".split()
-FIRST = (3, 6, 3)  # the first version written this way
+FIRST = (1, 2, 0)  # the first version written this way
 
 
 def sections(path):
@@ -42,7 +42,7 @@ class SharedChangelogTest(unittest.TestCase):
                     self.assertEqual(bullets(py[version]) & bullets(fl[version]), set())
 
     def test_every_version_stands_only_once(self):
-        """v3.9.4: merging main into a waiting branch can double a section without a conflict."""
+        """v1.5.1: merging main into a waiting branch can double a section without a conflict."""
         for base in self.bases():
             for path in sorted(base.glob("CHANGELOG*.md")):
                 found = re.findall(r"^## \[([^\]]+)\]", path.read_text(encoding="utf-8"), re.M)
@@ -59,7 +59,7 @@ class SharedChangelogTest(unittest.TestCase):
                                 f"{version}: nothing in CHANGELOG.md and no own changes in the app change logs")
 
     def test_the_phone_knows_the_current_version(self):
-        """v5.1.6: the phone reads only the shared and its own log. A version that stands in neither is missing
+        """v2.7.8: the phone reads only the shared and its own log. A version that stands in neither is missing
         in its list, and nobody can go back to it."""
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         for base in self.bases():
@@ -70,7 +70,7 @@ class SharedChangelogTest(unittest.TestCase):
     def test_the_flutter_log_is_closed(self):
         for base in self.bases():
             with self.subTest(base=str(base.relative_to(ROOT))):
-                self.assertEqual(max(sections(base / "CHANGELOG-Flutter.md"), key=key), "4.7.0")
+                self.assertEqual(max(sections(base / "CHANGELOG-Flutter.md"), key=key), "2.2.8")
 
     def test_shared_bullets_not_repeated_in_app_logs(self):
         for base in self.bases():

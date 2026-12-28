@@ -15,12 +15,12 @@ Safety rules:
 The backup folder can live anywhere (USB stick, cloud drive), which is how saves
 move to another PC: copy the folder, pick it there, restore.
 
-v3.8.2: besides Steam's cloud folder a backup can hold the save locations the Ludusavi
+v1.3.9: besides Steam's cloud folder a backup can hold the save locations the Ludusavi
 manifest names (see :mod:`ludusavi`): ``files/<n>/…`` per found file/folder, each recorded in
 ``backup.json`` with its *portable* path (``<winAppData>/Game``), and on Windows the game's
 registry keys as ``registry/<n>.reg``.
 
-v4.9.3: the safety backup holds the registry keys as well, and only keys that the manifest gives to the
+v2.5.5: the safety backup holds the registry keys as well, and only keys that the manifest gives to the
 game are read or written (see :mod:`reg_saves`). Games that are not from Steam use the same backups.
 """
 from __future__ import annotations

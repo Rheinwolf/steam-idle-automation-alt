@@ -1,4 +1,4 @@
-"""v3.5.2: counting achievements like the Steam profile (profile_features.py)."""
+"""v1.0.9: counting achievements like the Steam profile (profile_features.py)."""
 
 import io
 import json
@@ -34,7 +34,7 @@ FULL_PAGE = '<div class="apphub_AppName">X</div><div id="category_block">Single-
 
 class StatusRules(unittest.TestCase):
     def test_store_item(self):
-        # v3.5.6: trading cards do not mean "counts" (Deuterium Wars has cards and is limited)
+        # v1.1.3: trading cards do not mean "counts" (Deuterium Wars has cards and is limited)
         self.assertIsNone(pf.status_from_store_item({"success": 1, "visible": True,
                                                      "categories": {"feature_categoryids": [22, 29]}}))
         self.assertIsNone(pf.status_from_store_item({"success": 1, "visible": True,
@@ -62,7 +62,7 @@ class Counting(unittest.TestCase):
         self.assertEqual((c.limited, c.unknown, c.unchecked), (1, 1, 0))
 
     def test_unchecked_counted_even_over_100(self):
-        # v3.5.6: "18+" has 5,000 achievements and is limited, so >100 decides nothing
+        # v1.1.3: "18+" has 5,000 achievements and is limited, so >100 decides nothing
         c = pf.steam_counts([(1, 4, 8), (2, 5000, 5000)], {})
         self.assertEqual(c.unchecked, 2)
         self.assertEqual((c.unlocked, c.perfect), (5004, 1))
@@ -162,7 +162,7 @@ if __name__ == "__main__":
 
 
 class StartOver(unittest.TestCase):
-    """v3.5.6: settings show how far the check is and can start it over (cache deleted)."""
+    """v1.1.3: settings show how far the check is and can start it over (cache deleted)."""
 
     def test_delete_cache_removes_file_and_side_files(self):
         with tempfile.TemporaryDirectory() as tmp:

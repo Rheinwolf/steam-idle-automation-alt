@@ -1,4 +1,4 @@
-"""One entry for this program in the taskbar settings of Windows, and it stays switched on (v5.0.8).
+"""One entry for this program in the taskbar settings of Windows, and it stays switched on (v2.7.0).
 
 Windows 11 keeps a card index of every icon that was ever next to the clock (``NotifyIconSettings``): one card
 per program *path* and icon number, with a tick "always show". The updater renames a program file that is still
@@ -22,7 +22,7 @@ KEY = r"Control Panel\NotifyIconSettings"
 TICK = "IsPromoted"
 OLD_NAME = re.compile(r"\.sia-old\d*$", re.IGNORECASE)
 KNOWN_FOLDER = re.compile(r"^\{[0-9A-F-]{36}\}(?=\\)", re.IGNORECASE)   # Windows writes "Program Files" as a number
-OLD_WINDOW = 1      # number of the icon of the window until v4.6.9; the one of today has 0
+OLD_WINDOW = 1      # number of the icon of the window until v2.2.7; the one of today has 0
 
 
 @dataclass(frozen=True)

@@ -4,37 +4,43 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [5.4.9] – 2026-12-27
+## [3.1.2] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
 
-## [5.4.8] – 2026-12-27
+## [3.1.1] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +21 (`tests`)
 
-## [5.4.6] – 2026-12-27
+## [3.0.9] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +17 (`tests/test_power_cost.py`)
 
-## [5.4.5] – 2026-12-27
+## [3.0.8] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +31 (`tests`)
 
-## [5.4.4] – 2026-12-27
+## [3.0.7] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-- **Tests:** +45 (`tests`)
+- **Tests:** +52 (`tests`)
 
-## [5.4.3] – 2026-12-27
+## [3.0.6] – 2026-12-27
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_count_versions.py`)
+
+## [3.0.5] – 2026-12-27
 
 ### Nieuw – Lijsten in elke modus even groot, en alleen hele rijen
 - **Eén grootte:** de lijsten van speeltijd, prestaties en gratis pakketten zijn nu precies even hoog, er verspringt niets meer bij het wisselen. Als je wilt, geldt dat voor alle pagina's met een grote lijst.
@@ -43,25 +49,25 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Op één plek ingesteld:** *Instellingen → Uiterlijk → Grootte van de lijsten en hele rijen*. Daar kies je ook een vast aantal rijen voor alle modi, de rijen per zoomstap en de rijen per wielklik.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
-## [5.4.2] – 2026-12-27
+## [3.0.4] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
 
-## [5.4.1] – 2026-12-27
+## [3.0.3] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +35 (`tests`)
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
 
-## [5.3.9] – 2026-12-27
+## [3.0.1] – 2026-12-27
 
 ### Gewijzigd – Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan
 - **Eén lijst in plaats van twee:** de volgende plaatsen en de doelen in uren staan in één lijst, gesorteerd op uren. Elke rij toont plaats en uren naast elkaar. Bij een doel als 20.000 h zie je ook naar welke plaats het leidt (≈ = geschat).
@@ -70,49 +76,49 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Betere schatting:** een snelle of trage klim vertekent de plaatsen vlak onder de top 100 niet meer, en elke rij gebruikt het tempo dat boven de lijst staat.
 - **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +11 (`tests`)
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`)
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_note_bundle.py`)
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`), +1 (`tests/test_qt_chat.py`)
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_phones.py`)
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_rank_places.py`), +1 (`tests/test_qt_rank.py`)
 
-## [5.2.9] – 2026-12-26
+## [2.9.1] – 2026-12-26
 
 ### Toegevoegd – Installatieassistent: stap voor stap door de belangrijkste instellingen
 - **Bij de eerste start** stelt hij in negen korte stappen één vraag tegelijk: taal, Steam-account, speeltijd, uiterlijk, telefoon, AI, afbeeldingen en wat er gebeurt als je het venster sluit. Goede voorstellen zijn al gekozen of gemarkeerd met “aanbevolen”.
@@ -120,38 +126,38 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Arabisch:** de rondjes van keuzes staan nu rechts en hun tekst wordt niet meer afgesneden.
 - **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [5.2.7] – 2026-12-26
+## [2.8.9] – 2026-12-26
 
 ### Gewijzigd – Telefoonbediening: alles op één overzichtelijke pagina, met één QR-code
 - **Drie stappen van boven naar beneden:** aanzetten, kiezen waar je de telefoon wilt gebruiken, koppelen. Direct daaronder staan je gekoppelde telefoons. Alles wat je zelden nodig hebt, staat gesorteerd onder “Geavanceerd”.
 - **“Alleen thuis” of “Thuis en onderweg”:** Cloudflare is geen tweede wereld meer naast je wifi, maar komt erbovenop. Thuis blijft alles via de wifi lopen.
 - **Eén QR-code in plaats van twee:** de pagina toont altijd de code die bij je keuze past. Bij “Thuis en onderweg” scan je hem één keer, daarna wisselt de telefoon vanzelf tussen wifi en postbus.
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +2 (`tests/test_phones.py`)
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_tripwire.py`)
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +24 (`tests/test_net_history.py`)
 
-## [5.2.2] – 2026-12-26
+## [2.8.4] – 2026-12-26
 
 ### Gewijzigd – Ranglijstjager: eenvoudige aftellingen, een tweede doel en het totaal in dagen
 - **Aftellen zonder tegels:** de tijd tot de volgende etappe staat er nu net zo als de totale speeltijd, als één eenvoudige regel: 3 dagen · 21 h · 47 min · 49 s. Het hele gedeelte is compacter.
@@ -159,25 +165,25 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Het totaal in dagen:** onder de totale speeltijd staat “= 730,4 dagen in totaal”. Dat is dezelfde tijd omgerekend, niets om op te tellen. Als je wilt wordt die opgesplitst in dagen, uren, minuten en seconden, of uitgezet (*Totale speeltijd eronder in dagen omrekenen*).
 - **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +32 (`tests/test_game_dice.py`, `tests/test_qt_dice.py`)
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
-## [5.1.6] – 2026-12-26
+## [2.7.8] – 2026-12-26
 
 ### Toegevoegd – Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is
 - **Een vak op de gamepagina:** in de winkel, in de community en bij de ruilkaarten zie je uren, doel, prestaties en of de game actief is. Eén klik start of stopt hem. Staat hij op je gratis lijst, dan zegt het vak dat ook.
@@ -187,37 +193,37 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Privé:** hij praat alleen met het programma op dezelfde pc, met een eigen sleutel. Hij ziet geen wachtwoorden en niet je Steam-aanmelding, en kan geen prestaties ontgrendelen. Als je wilt, mag hij alleen kijken.
 - **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_remote_review.py`)
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +5 (`tests/test_rank_digits.py`)
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_remote_server.py`)
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_phones.py`)
 
-## [5.0.9] – 2026-12-25
+## [2.7.1] – 2026-12-25
 
 ### Opgelost – De Setup geeft niet meer op vanwege een programma dat al gestopt is
 - **Restanten houden de Setup niet meer tegen:** soms houdt Windows een gestopt programma tot de volgende herstart in de lijst. De Setup wilde het sluiten, kon dat niet en stopte zonder iets te wijzigen. Nu merkt hij dat het programma gestopt is en gaat verder.
@@ -226,7 +232,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Nieuwe installaties** komen in de map “Steam Idle Automation”. Bestaande blijven waar ze zijn.
 - **Tests:** +5 (`tests/test_updater.py`, `tests/test_release_workflow.py`, `installer_ui/test/setup_test.dart`), `packaging/ci_live_setup.ps1`
 
-## [5.0.8] – 2026-12-25
+## [2.7.0] – 2026-12-25
 
 ### Opgelost – Eén vermelding in de taakbalk en het Startmenu van Windows
 - **Geen restanten meer in de taakbalkinstellingen:** vermeldingen zoals “SteamIdleAutomation.exe.sia-old7” worden verwijderd. Ze kwamen van updates van het oude venster. Vermeldingen van andere programma’s blijven onaangeroerd.
@@ -234,14 +240,14 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Eén snelkoppeling, “Steam Idle Automation”:** geen “Python/Tkinter” meer in het Startmenu, op het bureaublad en bij “Geïnstalleerde apps”. Geïnstalleerde kopieën hernoemen zichzelf. Verwijderen doe je via “Geïnstalleerde apps”.
 - **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
 
-## [5.0.7] – 2026-12-25
+## [2.6.9] – 2026-12-25
 
 ### Opgelost – Zelfvernietigingsmodus op de Mac
 - **Het geheugen van de Mac is er:** de rode waarschuwing en het logboek tonen nu ook op een Mac het vrije en totale geheugen en de processorbelasting. Eerst stond er alleen een streepje, en de grens “Noodrem” werkte nooit.
 - **Na een crash:** de app ziet nu ook op een Mac of de hele computer opnieuw is gestart of alleen de app was gecrasht.
 - **Tests:** +1 (`tests/test_self_destruct.py`)
 
-## [5.0.6] – 2026-12-25
+## [2.6.8] – 2026-12-25
 
 ### Toegevoegd – Steam Replay in het jaaroverzicht
 - **Een zesde pagina, ‘Steam Replay’:** het jaaroverzicht toont nu ook wat Steam zelf heeft geteld: uren, games, achievements, dagen op rij, uren per maand en de meest gespeelde games, naast wat de app heeft vastgelegd.
@@ -249,7 +255,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Eerlijk gezegd:** het uitlezen is getest met echte openbare Replays. Een privé-Replay heeft je Steam-aanmelding of je Web API-sleutel nodig; dat is tot nu toe alleen met een nagebouwde Steam getest.
 - **Tests:** +17 (`tests/test_steam_replay.py`, `tests/test_qt_review.py`)
 
-## [5.0.5] – 2026-12-25
+## [2.6.7] – 2026-12-25
 
 ### Opgelost – Verkeerde koppen in de instellingen
 - **De juiste namen zijn terug:** “Gekoppelde telefoons” heette “Prijsverloop” en “Bij Steam aanmelden met de telefoon” heette “Playlists”, met de verkeerde uitleg. Twee delen van de app gebruikten dezelfde interne naam voor verschillende teksten.
@@ -257,13 +263,13 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Zelfvernietigingsmodus:** sluit je de rode waarschuwing, dan vervalt de startsleutel meteen. Tot nu toe bleef die geldig tot het venster was vervaagd.
 - **Tests:** +2 (`tests/test_i18n_consistency.py`)
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
 
-## [5.0.3] – 2026-12-25
+## [2.6.5] – 2026-12-25
 
 ### Toegevoegd – Dubbele ruilkaarten ruilen met vrienden
 - **“Kaarten ruilen” in de inventaris:** het programma vergelijkt je dubbele kaarten met de openbare inventarissen van je vrienden en toont ruilen één tegen één, altijd hetzelfde spel en dezelfde soort. Andere mensen voeg je toe met hun ruillink.
@@ -271,20 +277,20 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **“Kaarten ruilen” in de instellingen:** wat ieder mag krijgen, hoeveel exemplaren blijven, glanskaarten, voltooide badges, prijsgrens, overgeslagen spellen en de pauze tussen twee inventarissen. In een smal venster toont de inventaris nu een lijst in plaats van afgesneden tabbladen.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
 
-## [5.0.0] – 2026-12-25
+## [2.6.2] – 2026-12-25
 
 ### Opgelost – Zeldzame crash bij het openen of sluiten van het venster
-- **Het geheugen wordt altijd op de juiste plek opgeruimd:** Sinds 4.7.0 ruimt bij een open venster alleen de thread op die het venster tekent. Bij het starten en afsluiten kon een andere thread dat nog doen en een venster afbreken dat niet van hem is. Nu geldt de regel van het eerste venster tot het allerlaatst.
+- **Het geheugen wordt altijd op de juiste plek opgeruimd:** Sinds 2.2.8 ruimt bij een open venster alleen de thread op die het venster tekent. Bij het starten en afsluiten kon een andere thread dat nog doen en een venster afbreken dat niet van hem is. Nu geldt de regel van het eerste venster tot het allerlaatst.
 - **Waarom dat voor updates telt:** Terwijl de oude versie sluit, draagt ze over aan de nieuwe. Een crash op dat moment had de overdracht kunnen verhinderen.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
-## [4.9.9] – 2026-12-25
+## [2.6.1] – 2026-12-25
 
 ### Toegevoegd – Een volglijst met prijsalarm voor de Steam-markt
 - **“Volglijst” in de inventaris:** zet er voorwerpen op met een rechtermuisklik, uit je inventaris of de hele markt, of met de link van een marktpagina. Per voorwerp kies je een laagste en hoogste gewenste prijs, een verandering in procenten, de periode en een eigen interval.
@@ -293,13 +299,13 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Tests:** +27 (`tests/test_market_watch.py`)
 
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
 
-## [4.9.7] – 2026-12-25
+## [2.5.9] – 2026-12-25
 
 ### Sets met achievements en doelen
 - **Tabblad “Sets”:** Rechtsklik op een spel → achievements → “Sets”. Elke update, DLC of klasse die Steam als set toont, krijgt een eigen rij met een balk, wat nog ontbreekt en wat onbereikbaar is.
@@ -309,25 +315,25 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Een eerlijk resultaat:** Na het opslaan kijkt het programma nog eens en zegt hoeveel Steam er oversloeg, weigerde of terugdraaide.
 - **Tests:** +27 (`tests/test_ach_sets.py`)
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
-## [4.9.4] – 2026-12-25
+## [2.5.6] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_qt_late_pages.py`)
 
-## [4.9.3] – 2026-12-25
+## [2.5.5] – 2026-12-25
 
 ### Toegevoegd – Savegames van spellen die niet van Steam zijn, veiliger register
 - **Spellen die niet van Steam zijn:** Het tabblad met savegames vindt nu ook die van spellen die je zelf aan Steam hebt toegevoegd en van spellen in mappen die je opgeeft. Het zoekt ze op in de Ludusavi-database (ongeveer 2.700 spellen die niet op Steam staan, plus spellen die ook elders bestaan).
@@ -337,14 +343,14 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
 
 
-## [4.9.1] – 2026-12-25
+## [2.5.3] – 2026-12-25
 
 ### Opgelost – Het venster stond stil terwijl alleen de achtergrond bezig was
 - **Free Packages:** De pagina las Steams lange pakketlijst steeds opnieuw in het venster zelf. Dat gebeurt nu op de achtergrond, en alleen als Steam de lijst heeft gewijzigd.
@@ -353,32 +359,32 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Het logboek noemt de schuldige:** Reageert het venster langer dan 1,5 seconde niet, dan staat in het logboek ook welk ander deel van het programma bezig was.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_net_watch.py`)
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_rank_hunter.py`, `tests/test_remote_details.py`), +1 (`tests/test_qt_rank.py`)
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_log_feed.py`)
 
-## [4.8.5] – 2026-12-25
+## [2.4.7] – 2026-12-25
 
 ### Opgelost – “19 nog niet geladen”, terwijl alles er al was
 - **Goed geteld:** Pakketten uit de livestroom en gratis DLC's stonden in de lijst, maar niet in het aantal *geladen*. De pagina vroeg dus om pakketten die geen klik kon laden. Nu telt alles wat in de lijst staat, en ontbreekt er alleen iets zolang het zoeken echt niet klaar is.
 - ***ALLES laden* antwoordt:** Terwijl er pakketten werden toegevoegd of het programma op Steam wachtte, liet een klik helemaal niets zien. Nu meldt een kort bericht het resultaat.
 - **Tests:** +3 (`tests/test_free_engine.py`)
 
-## [4.8.4] – 2026-12-24
+## [2.4.6] – 2026-12-24
 
 ### Nieuw – Elke game brengt zijn gratis DLC's mee
 - **Eerst de game, meteen daarna de DLC's:** telkens als er een game bij komt, vraagt het programma aan Steam welke DLC's gratis zijn en zet die als volgende klaar. De basisgame is er dan al, en ‘heeft de basisgame nodig’ gebeurt bij hen niet meer.
@@ -387,7 +393,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Jij kiest:** negen opties in het nieuwe vak *Gratis DLC's van je games*: welke games, wat vooraan komt, wat zonder start wordt toegevoegd, meldingen en hoe vaak opnieuw wordt gekeken.
 - **Tests:** +26 (`tests/test_free_dlc.py`)
 
-## [4.8.3] – 2026-12-24
+## [2.4.5] – 2026-12-24
 
 ### Opgelost – Vast op 244 van 1001: de rest hoort bij een DLC
 - **De run gaat verder:** Steam ontgrendelt geen achievements van een DLC die niet op je account staat, en toch klopte het programma op elke deur. Nu vraagt het Steam eerst, laat ze weg, vinkt het spel af zodra de rest klaar is en geeft de plek aan het volgende. Door de ontwikkelaar gearchiveerde achievements worden ook overgeslagen.
@@ -396,7 +402,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Geen pauze na een weigering:** weigert Steam een achievement, dan wacht het programma niet meer voor het volgende.
 - **Tests:** +27 (`tests/test_dlc_sets.py`)
 
-## [4.8.2] – 2026-12-24
+## [2.4.4] – 2026-12-24
 
 ### Toegevoegd – Het prijsverloop van de hele markt
 - **‘Prijsverloop van de hele markt’ (standaard uit):** laadt wat elk van de ongeveer 460.000 voorwerpen heeft gekost sinds het bestaat: eerst die van jou, langzaam en zonder je aanmelding. Dat kost ruwweg zes tot zeven weken looptijd en een halve gigabyte; het programma rekent beide uit voordat het begint. Het gaat na elke herstart verder, kan worden gepauzeerd en wacht zolang je inventaris of de marktlijst laadt. Bereik, volgorde, periode, tempo en grootte zijn instelbaar.
@@ -404,7 +410,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Eén keer geladen, gratis aangevuld:** daarna voegt elke update van de marktlijst de nieuwe prijs toe. De marktweergave heeft een kolom van 30 dagen, en een grafiek opent zonder Steam opnieuw te vragen.
 - **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.8.1] – 2026-12-24
+## [2.4.3] – 2026-12-24
 
 ### Gewijzigd – Alle cache-instellingen op één plek
 - **Alles onder Instellingen → “Cache & Steam-catalogus”:** de opties voor inventaris, verloop, marktprijzen, gamebundels, ProtonDB, speelduur, prestatiepercentages, familie, ranglijsten, pings en afbeeldingen stonden verspreid over andere pagina's en vensters. Ze staan nu hier, gesorteerd op onderwerp; al je waarden blijven zoals ze waren.
@@ -412,7 +418,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Het verloop is makkelijker te laden:** naast de opties staan knoppen om het te bekijken, de inventaris nu te lezen en prijsverlopen te laden. Op de oude plekken blijft een knop naar de cache-instellingen.
 - **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.8.0] – 2026-12-24
+## [2.4.2] – 2026-12-24
 
 ### Opgelost – Vastlopers tijdens het laden van de inventaris
 - **Geen stilstand meer:** bij een grote inventaris kon het venster telkens secondenlang stilstaan terwijl prijzen of prijsverlopen werden geladen. In onze meting met 1.137 regels vult de lijst zich nu ongeveer 14 keer zo snel, en zolang een andere pagina open is, wordt er niets berekend.
@@ -420,12 +426,12 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Meteen verder na een herstart:** hij gaat direct verder op de bewaarde plek, zonder de gamelijst opnieuw op te vragen.
 - **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 - **Duidelijkere instellingen:** ‘Alles vanzelf opnieuw laden’ heet nu ‘Automatisch bijwerken’, bij de Steam-markt en bij de bundels. Bij de Steam-markt wordt niets verwijderd. De marktkaart zegt ook welk spel wordt gelezen: het begint met Steam zelf.
 - **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
-## [4.7.8] – 2026-12-24
+## [2.4.0] – 2026-12-24
 
 ### Toegevoegd – Een logboek voor de inventaris
 - **Elk item heeft een verloop (standaard uit):** eenmaal aan noteert elke lezing van de inventaris met datum en tijd wat nieuw, weg, meer, minder, duurder of goedkoper is. Geeft Steam de inventaris van een spel niet af, dan telt die niet als weg. De tijd daarvoor is niet in te halen.
@@ -434,10 +440,10 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Grafieken** van prijzen en waarde bieden nu ook 3, 7 en 14 dagen en 6 maanden.
 
 ### Opgelost – Een zeldzame crash
-- **Zoeken naar een vastloper kon zelf een crash veroorzaken:** Sinds v4.7.7 noteert het logboek waar het venster vastzat. Daarbij kon een half getekend deel van het venster te lang blijven bestaan, en het programma kon crashen. Nu leest het alleen mee.
+- **Zoeken naar een vastloper kon zelf een crash veroorzaken:** Sinds v2.3.9 noteert het logboek waar het venster vastzat. Daarbij kon een half getekend deel van het venster te lang blijven bestaan, en het programma kon crashen. Nu leest het alleen mee.
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
 
-## [4.7.7] – 2026-12-24
+## [2.3.9] – 2026-12-24
 
 ### Opgelost – Het venster wachtte op de cache
 - **Wijzigingenlijst zonder pauze:** hij stond al in de cache, maar bij het openen moest het venster wachten tot een ander deel van het programma een grote lijst had opgeslagen. Kort na de start kon dat seconden duren. Nu wordt hij naast het venster gelezen.
@@ -445,7 +451,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Het logboek zegt waar het haperde:** reageert het venster langer dan 1,5 seconde niet, dan noteert het logboek wat het aan het doen was.
 - **Tests:** +6 (`tests/test_window_never_queues.py`)
 
-## [4.7.6] – 2026-12-24
+## [2.3.8] – 2026-12-24
 
 ### Toegevoegd – De inventaris onthoudt alles
 - **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
@@ -453,13 +459,13 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **‘Hele markt’ (standaard uit):** zet ongeveer 460.000 voorwerpen met prijs en aanbiedingen in de cache en maakt ze doorzoekbaar. Er wordt langzaam en zonder je aanmelding gevraagd, de plek wordt onthouden en pauzeren kan altijd. Alle grenzen zijn instelbaar.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.4] – 2026-12-24
+## [2.3.6] – 2026-12-24
 
 ### Opgelost – Gevonden in het logboek van dagelijks gebruik
 - **Een bestand in gebruik telt niet meer als beschadigd:** hield een virusscanner of synchronisatieprogramma een instellingenbestand even vast, dan nam het programma de oudere reservekopie. Nu wacht het kort en leest het bestand opnieuw.
@@ -468,23 +474,23 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Evenementenhulp:** na het laatste spel van de lijst geeft hij Steam even de tijd om het sale-item toe te voegen voordat hij voor die dag stopt.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
-## [4.7.2] – 2026-12-24
+## [2.3.3] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-## [4.7.0] – 2026-12-24
+## [2.2.8] – 2026-12-24
 
 ### Gewijzigd – Nog maar één venster
 - **Het klassieke venster is weg:** het werd met Tkinter getekend en haperde. Wie het gebruikte, krijgt na de update vanzelf het nieuwe venster (Qt); instellingen en lopende spellen blijven. Terug kan met de oudere versies in het updatevenster of met de afscheidsrelease.
@@ -492,105 +498,105 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Zeldzame crash direct na de start:** het geheugen wordt nu alleen nog opgeruimd in de thread die het venster tekent, nooit midden in het tekenen. Dat was de waarschijnlijkste oorzaak.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_slot_share.py`)
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 ### Opgelost – Pakketten zoeken
 - **Oude pakketten verdwijnen:** Was de pakkettencatalogus voor het eerst compleet, dan kon de zoekfunctie verouderde pakketten blijven tonen. Nu verdwijnen ze meteen.
 - **Tests:** +1 (`tests/test_steam_packages.py`)
 
-## [4.6.6] – 2026-12-24
+## [2.2.3] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-## [4.6.5] – 2026-12-24
+## [2.2.2] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-## [4.6.4] – 2026-12-24
+## [2.2.1] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +11 (`tests/test_ach_reach.py`)
 
-## [4.6.3] – 2026-12-24
+## [2.2.0] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
 
-## [4.6.2] – 2026-12-24
+## [2.1.9] – 2026-12-24
 
 ### Opgelost
 - **Instellingen in het nieuwe venster:** opties onder een ingeklapt blok *Geavanceerd* verdwenen mee, bijvoorbeeld de cachetabel. Ze zijn weer zichtbaar.
 
 - **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
 
-## [4.6.1] – 2026-12-24
+## [2.1.8] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
 
-## [4.6.0] – 2026-12-24
+## [2.1.7] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +7 (`tests/test_limit_watch.py`)
 
-## [4.5.9] – 2026-12-24
+## [2.1.6] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
 
-## [4.5.8] – 2026-12-23
+## [2.1.5] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
 
-## [4.5.7] – 2026-12-23
+## [2.1.4] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
 
-## [4.5.6] – 2026-12-23
+## [2.1.3] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
 
-## [4.5.5] – 2026-12-23
+## [2.1.2] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.5.4] – 2026-12-23
+## [2.1.1] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
 
-## [4.5.3] – 2026-12-23
+## [2.1.0] – 2026-12-23
 
 ### Nieuw – De speeltijdlijst filteren
 - **Tabbladen boven de speeltijdlijst:** *Alle*, *Open*, *Klaar* en *Overgeslagen*, elk met het aantal games, net als bij Achievements en Free Packages. In het klassieke en het nieuwe venster.
 - **Altijd live:** een game die zijn doel bereikt, gaat vanzelf van *Open* naar *Klaar*. De gekozen volgorde blijft, en Speeltijd en Achievements onthouden elk hun eigen tabblad.
 - **Tests:** +3 (`tests/test_playtime_tabs.py`)
 
-## [4.5.2] – 2026-12-23
+## [2.0.9] – 2026-12-23
 
 ### Nieuw – Pc-verlichting in de kleuren van het venster
 - **Toetsenbord, muis, ventilatoren en geheugen doen mee:** ze tonen dezelfde bewegende kleuren als het rondlopende licht van het venster, in dezelfde maat. Een langzame komeet glijdt van lampje naar lampje in plaats van te springen.
@@ -600,13 +606,13 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - Experimenteel: nog niet getest met echte RGB-apparaten. Of het bij jou werkt of niet, laat het ons weten in een GitHub-issue.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
-## [4.5.1] – 2026-12-23
+## [2.0.8] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 ### Verbeterd – Het nieuwe venster loopt soepel
 - **Thema’s en pagina’s:** een nieuw thema bevriest het venster niet meer. Wat je ziet verandert meteen, de rest volgt. Pagina’s en menu’s openen zonder trage animatie, en grote groepen instellingen worden stukje bij beetje opgebouwd.
@@ -614,19 +620,19 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Lijsten:** alle actieve games zijn groen. Een klik op een lege plek heft de selectie op, en die blijft bij haar game als de lijst korter of langer wordt. Enter opent de geselecteerde game, het gamemenu meldt een ontbrekende licentie en het kopiëren van een AppID wordt bevestigd.
 - **Tests:** +15 (`tests/test_qt_quick.py`)
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +17 (`tests/test_apple_connect.py`)
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +7 (`tests/test_remote_details.py`)
 
-## [4.4.7] – 2026-12-23
+## [2.0.4] – 2026-12-23
 
 ### Verbeterd – Eerst het venster, dan de rest
 - **Het venster blijft na de start niet meer hangen:** de onzichtbare instellingenpagina werd bij elke start opgebouwd en blokkeerde het venster zolang de bibliotheek werd gelezen. Dat gebeurt nu pas als je de pagina opent. In een test met een bibliotheek van 8 seconden daalde de langste blokkade van 8 seconden naar een halve seconde (Linux).
@@ -635,13 +641,13 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Opgelost – het gesloten venster stopt nu echt:** op één pc bleef het programma van het klassieke venster na het sluiten onzichtbaar achter en hield het urenlang 2 GB gereserveerd. Het stopt nu direct na het opslaan, net als het nieuwe venster.
 - **Tests:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
 
-## [4.4.6] – 2026-12-23
+## [2.0.3] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
 
-## [4.4.5] – 2026-12-23
+## [2.0.2] – 2026-12-23
 
 ### Verbeterd – Een kwart van het geheugen
 - **Veel minder RAM:** met de hele Steam-catalogus (317.000 apps) gebruikte het venster 1.393 MB, nu 331 MB (gemeten op Linux).
@@ -652,25 +658,25 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Opgelost
 - **Nieuw venster en servermodus:** wie een lopende servermodus met “Ja” wilde beëindigen, kreeg alleen de melding dat die beëindigd was. Nu stopt hij echt.
 
-## [4.4.4] – 2026-12-23
+## [2.0.1] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.4.3] – 2026-12-23
+## [2.0.0] – 2026-12-23
 
 ### Opgelost – Qt
 - **Het nieuwe venster (Qt) hangt veel minder vaak:** werk op de achtergrond gaat opzij zolang het venster tekent.
 - **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
-## [4.4.2] – 2026-12-23
+## [1.9.9] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +11 (`tests/test_limit_watch.py`)
 
-## [4.4.1] – 2026-12-23
+## [1.9.8] – 2026-12-23
 
 ### Nieuw – Jaaroverzicht
 - **Het personeelsdossier van je pc:** de knop *Jaaroverzicht* op de statistiekpagina opent een dossier met vijf bladen: Prikkaart, Diensten, Taken, Eervol, Getuigschrift. Elk blad kan als afbeelding worden opgeslagen.
@@ -678,116 +684,116 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Zes opties:** bijvoorbeeld het aantal spellen op de lijst, spelnamen verbergen of nuchtere zinnen in plaats van de knipoog.
 - **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
-## [4.4.0] – 2026-12-23
+## [1.9.7] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
 
-## [4.3.9] – 2026-12-23
+## [1.9.6] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
-## [4.3.8] – 2026-12-23
+## [1.9.5] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
-## [4.3.7] – 2026-12-23
+## [1.9.4] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +17 (`tests/test_tripwire.py`)
 
-## [4.3.6] – 2026-12-23
+## [1.9.3] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
 
-## [4.3.5] – 2026-12-23
+## [1.9.2] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
 
-## [4.3.4] – 2026-12-23
+## [1.9.1] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
-## [4.3.3] – 2026-12-23
+## [1.9.0] – 2026-12-23
 
 ### Opgelost – Cachelijst
 - Een klik op de tagnamen of Workshop-namen in de cachelijst toont weer waar de cache voor is, in plaats van niets.
 - **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
-## [4.3.2] – 2026-12-23
+## [1.8.9] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
 
-## [4.3.0] – 2026-12-23
+## [1.8.7] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
-## [4.2.9] – 2026-12-23
+## [1.8.6] – 2026-12-23
 
 ### Opgelost – Het venster blijft op zijn monitor
 - **Na een update terwijl het geminimaliseerd was:** een klein venster kon daarna op de hoofdmonitor openen. Het wordt nu eerst op zijn plek gezet en dan geminimaliseerd.
 - **Verplaatst of verborgen:** een gemaximaliseerd venster dat met Win + Shift + pijltoets naar een andere monitor is verplaatst, opent daar de volgende keer, en een venster dat naast de klok is verborgen houdt zijn laatste plek.
 - **Tests:** +5 (`tests/test_restart_responsive.py`)
 
-## [4.2.8] – 2026-12-23
+## [1.8.5] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_update_auto.py`)
 
-## [4.2.7] – 2026-12-23
+## [1.8.4] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
-## [4.2.6] – 2026-12-22
+## [1.8.3] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
-## [4.2.5] – 2026-12-22
+## [1.8.2] – 2026-12-22
 
 ### Opgelost – Speeltijd wordt één keer geteld
 - **Na stoppen of pauzeren:** een sessie wordt niet meer opgeteld bij uren die Steam al heeft bijgewerkt. Eerder golden zulke spellen als klaar en werden ze bij de volgende start overgeslagen, tot het programma opnieuw werd gestart.
 - **Tests:** +7 (`tests/test_live_hours.py`)
 
-## [4.2.4] – 2026-12-22
+## [1.8.1] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_steam_login.py`, `tests/test_restart_responsive.py`, `tests/test_qt_free.py`)
 
-## [4.2.3] – 2026-12-22
+## [1.8.0] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_free_engine.py`, `tests/test_self_update.py`, `tests/test_update_auto.py`, `tests/test_qt_background.py`, `tests/test_restart_responsive.py`)
 
-## [4.2.2] – 2026-12-22
+## [1.7.9] – 2026-12-22
 
 ### Gewijzigd – Een opgeruimd nieuw venster met zoom
 - **Elke taak heeft een eigen menu-item:** speeltijd, achievements en *Gratis pakketten* staan nu gelijkwaardig naast elkaar, gesorteerd onder *Idlen*, *Games* en *Overzicht*. Het menu toont de namen en hoeveel games er draaien.
@@ -796,19 +802,19 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Instellingen zoals in Windows:** compact, in het midden en gesorteerd in vijf gebieden in plaats van uitgerekt over het hele scherm. Updates hebben een eigen pagina.
 - **Tests:** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
-## [4.2.1] – 2026-12-22
+## [1.7.8] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +6 (`tests/test_store_pictures.py`)
 
-## [4.2.0] – 2026-12-22
+## [1.7.7] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
 
-## [4.1.9] – 2026-12-22
+## [1.7.6] – 2026-12-22
 
 ### Nieuw – Regelnummers in elke spellenlijst
 - **Nummers helemaal links:** de lijsten *Speeltijd* en *Achievements* tellen nu hun regels, zoals Free Packages al deed: gewone nummers die tijdens het scrollen laten zien waar je in de lijst bent. Na elke nieuwe volgorde, elk tabblad en elke zoekopdracht begint het tellen weer bij 1.
@@ -816,23 +822,23 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Uit te zetten:** nieuwe optie in de instellingen van beide vensters, opgeslagen als `row_numbers` in `config.json`.
 - **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
-## [4.1.8] – 2026-12-22
+## [1.7.5] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +13 (`tests/test_licence.py`)
 
-## [4.1.7] – 2026-12-22
+## [1.7.4] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +38 (`tests/test_store_pictures.py`, `tests/test_store_pictures_ui.py`)
 
-## [4.1.6] – 2026-12-22
+## [1.7.3] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
 
-## [4.1.5] – 2026-12-22
+## [1.7.2] – 2026-12-22
 
 ### Opgelost – Het nieuwe venster is vloeiend en toont zijn lijsten
 - **Filters tonen hun spellen weer:** *Nog open*, *Klaar* en de andere filters bij prestaties bleven leeg na een klik. *Free Packages*, het opslagbeheer en de markt hadden dezelfde fout. Een wissel duurt nu enkele honderdsten van een seconde.
@@ -842,12 +848,12 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Instelbaar:** gevoel bij het glijden, getekende regels, vooruitlezen, vooraf ophalen en geheugen voor afbeeldingen (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` in `config.json`).
 - **Tests:** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
 
-## [4.1.4] – 2026-12-22
+## [1.7.1] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
-## [4.1.3] – 2026-12-22
+## [1.7.0] – 2026-12-22
 
 ### Opgelost – Kleine vensters
 - **Nieuw venster:** in een smal venster gaan rijen knoppen verder op een tweede regel, klapt het filterpaneel in en blijven spelnamen leesbaar in plaats van te krimpen tot drie letters.
@@ -855,57 +861,57 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Opdrachtregel en server:** gewijzigde familie- en doelinstellingen worden ook opgemerkt terwijl de bibliotheek laadt.
 - **Tests:** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
 
-## [4.1.2] – 2026-12-22
+## [1.6.9] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +28 (`tests/test_family.py`, `tests/test_qt_family.py`)
 
-## [4.1.1] – 2026-12-22
+## [1.6.8] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +22 (`tests/test_pictures.py`, `tests/test_qt_pictures.py`, `tests/test_remote_server.py`)
 
-## [4.0.9] – 2026-12-22
+## [1.6.6] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +20 (`tests/test_slot_share.py`)
 
-## [4.0.8] – 2026-12-22
+## [1.6.5] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +16 (`tests/test_ach_extras.py`)
 
-## [4.0.7] – 2026-12-22
+## [1.6.4] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
 
-## [4.0.6] – 2026-12-22
+## [1.6.3] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
 
-## [4.0.5] – 2026-12-22
+## [1.6.2] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
-## [4.0.4] – 2026-12-22
+## [1.6.1] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
-## [4.0.3] – 2026-12-22
+## [1.6.0] – 2026-12-22
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +4 (`tests/test_desktop_setups.py`)
 
-## [4.0.2] – 2026-12-21
+## [1.5.9] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
-## [4.0.1] – 2026-12-22
+## [1.5.8] – 2026-12-22
 
 ### Gewijzigd – Nieuw venster (Qt)
 - **Vloeiend en modern:** het programma opent met een nieuw venster. Lijsten scrollen vloeiend en stoppen op hele rijen, en het ziet er op Windows, macOS en Linux hetzelfde uit. Alle pagina's en alle opties zijn verhuisd.
@@ -916,12 +922,12 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Opgelost – na een pauze:** had het programma gepauzeerd omdat je zelf speelde, een ander apparaat in gebruik was of een schema dat vroeg, dan stopten de gepauzeerde spellen direct na de herstart weer en vielen ze uit de sessie. Nu gaan ze verder.
 - **Tests:** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
-## [4.0.0] – 2026-12-21
+## [1.5.7] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
-## [3.9.9] – 2026-12-21
+## [1.5.6] – 2026-12-21
 
 ### Opgelost – Herstart na een update
 - **Het venster is meteen bruikbaar:** de winkelcatalogus en de prijslijst worden op de achtergrond gelezen. Voorheen kon het programma na de start zo'n tien seconden “reageert niet” tonen.
@@ -929,7 +935,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Juiste monitor:** een gemaximaliseerd venster opent op de monitor waar het stond, niet op de hoofdmonitor.
 - **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
-## [3.9.8] – 2026-12-21
+## [1.5.5] – 2026-12-21
 
 ### Toegevoegd – Opdrachtregel en servermodus
 - **Typen in plaats van klikken:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` en meer besturen het draaiende programma, met `--json` en afsluitcodes voor scripts.
@@ -938,64 +944,64 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Instelbaar:** nieuwe groep *Opdrachtregel en servermodus* (`cli_*`, `server_*` in `config.json`). Prestaties vragen elke keer `--yes`.
 - **Tests:** +24 (`tests/test_server_mode.py`)
 
-## [3.9.7] – 2026-12-21
+## [1.5.4] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +20 (`tests/test_unlock_pacing.py`)
 
-## [3.9.6] – 2026-12-21
+## [1.5.3] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +13 (`tests/test_collection_rules.py`)
 
-## [3.9.5] – 2026-12-21
+## [1.5.2] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +28 (`tests/test_other_device.py`)
 
-## [3.9.4] – 2026-12-21
+## [1.5.1] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
-## [3.9.3] – 2026-12-21
+## [1.5.0] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
-## [3.9.1] – 2026-12-21
+## [1.4.8] – 2026-12-21
 
 ### Opgelost – Muiswiel scrolde twee vensters tegelijk
 - **Alleen het venster onder de muis scrolt:** met het tabblad *Instellingen* open scrolde het muiswiel in een tweede venster (savegames, prestaties, lijsten, elk dialoogvenster) ook de instellingenpagina erachter. De pagina luisterde naar elke muiswielbeweging van het hele programma. Nu scrolt ze alleen als de muis boven de pagina zelf staat; een tekstvak of lijst in de pagina die nog kan scrollen houdt het muiswiel, en een keuzelijst of getalveld verschuift de pagina niet meer terwijl de waarde verandert.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
 
-## [3.9.0] – 2026-12-21
+## [1.4.7] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
-## [3.8.9] – 2026-12-21
+## [1.4.6] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +8 (`tests/test_cache_central_v389.py`)
 
-## [3.8.7] – 2026-12-21
+## [1.4.4] – 2026-12-21
 
 ### Opgelost – Venster bevroor bij "Naar updates zoeken"
 - **Geen bevriezing meer:** als Windows het programma niet in zijn eigen map laat schrijven (meestal een installatie voor alle gebruikers in Program Files), bevroor *Naar updates zoeken* – en de automatische controle elke 6 uur – het hele venster zodra er een nieuwe versie was. De games liepen op de achtergrond door tot het programma werd gesloten. De oorzaak was de schrijftest van de ingebouwde updater: Windows antwoordt "toegang geweigerd" en de tijdelijke-bestandenfunctie van Python leest dat als "naam al bezet" en probeert de volgende naam – tot zo'n twee miljard keer. De test schrijft nu één proefbestand en antwoordt meteen.
-- **Belangrijk voor 3.8.1–3.8.6:** installeer 3.8.7 één keer met de `…-Windows-Setup.exe` van de releasepagina; het updatevenster van de oude versie zou weer bevriezen.
+- **Belangrijk voor 1.3.8–1.4.3:** installeer 1.4.4 één keer met de `…-Windows-Setup.exe` van de releasepagina; het updatevenster van de oude versie zou weer bevriezen.
 - **Tests:** +4 (`tests/test_self_update.py`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-## [3.8.4] – 2026-12-21
+## [1.4.1] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +22 (`tests/test_save_editor.py`)
 
-## [3.8.3] – 2026-12-21
+## [1.4.0] – 2026-12-21
 
 ### Toegevoegd – Het programma spreekt 17 talen
 - **15 nieuwe talen:** Frans, Spaans, Italiaans, Portugees (Brazilië), Nederlands, Pools, Russisch, Oekraïens, Turks, Japans, Chinees (vereenvoudigd), Chinees (traditioneel), Koreaans, Arabisch en Hindi komen bij Engels en Duits – alle ongeveer 1.530 teksten van het programma, met dezelfde plaatsaanduidingen (een test controleert ze allemaal).
@@ -1004,101 +1010,101 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - Arabisch wordt van links naar rechts getoond, omdat Tkinter geen rechts-naar-links-opmaak kent. Het Flutter-programma spreekt nog steeds Engels en Duits.
 - **Tests:** +11 (`tests/test_i18n_detect.py`)
 
-## [3.8.2] – 2026-12-21
+## [1.3.9] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +12 (`tests/test_ludusavi.py`)
 
-## [3.8.1] – 2026-12-21
+## [1.3.8] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +18 (`tests/test_schedule.py`)
 
-## [3.8.0] – 2026-12-21
+## [1.3.7] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +18 (`tests/test_stats_editor.py`)
 
-## [3.7.9] – 2026-12-21
+## [1.3.6] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +17 (`tests/test_key_vault_v379.py`, `tests/test_transfer_pack.py`, `tests/test_pairing_v365.py`, `tests/test_credstore.py`, `tests/test_000_key_isolation.py`)
 
-## [3.7.8] – 2026-12-21
+## [1.3.5] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +2 (`tests/test_preview_setup.py`)
 
-## [3.7.7] – 2026-12-21
+## [1.3.4] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
 
-## [3.7.6] – 2026-12-21
+## [1.3.3] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +4 (`tests/test_sqlite_vendor.py`, `tests/test_cache_store.py`)
 
-## [3.7.5] – 2026-12-21
+## [1.3.2] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
-## [3.7.4] – 2026-12-21
+## [1.3.1] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +21 (`tests/test_cache_store.py`, `tests/test_cache_manager.py`, `tests/test_catalog.py`)
 
-## [3.7.3] – 2026-12-21
+## [1.3.0] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [3.7.2] – 2026-12-21
+## [1.2.9] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +1 (`tests/test_steamclient.py`)
 
-## [3.7.1] – 2026-12-21
+## [1.2.8] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +3 (`tests/test_catalog.py`)
 
-## [3.7.0] – 2026-12-21
+## [1.2.7] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +2 (`tests/test_steam_login.py`)
 
-## [3.6.9] – 2026-12-20
+## [1.2.6] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +4 (`tests/test_desktop_setups.py`)
 
-## [3.6.8] – 2026-12-20
+## [1.2.5] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +18 (`tests/test_self_update.py`)
 
-## [3.6.7] – 2026-12-20
+## [1.2.4] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +19 (`tests/test_pairing_v365.py`)
 
-## [3.6.4] – 2026-12-20
+## [1.2.1] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +3 (`tests/test_changelog_shared.py`)
 
-## [3.6.3] – 2026-12-20
+## [1.2.0] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 - **Tests:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
-## [3.6.2] – 2026-12-20
+## [1.1.9] – 2026-12-20
 
 ### Toegevoegd – De hele Steam-catalogus cachen, caches in een eigen map
 - **Hele Steam-catalogus (optioneel, standaard uit):** *Instellingen → Hele Steam-catalogus cachen* laadt de app-lijst en het aantal prestaties van **elke app op Steam** (Web API-sleutel + SteamID64) en voert de Steam-profielcontrole ("Steam is learning about this game") uit voor elk spel met prestaties – je eigen spellen eerst. Een nieuw spel is dan al bekend als het binnenkomt. Opgeslagen, gesorteerd 0 tot ∞, in `steam_catalog.json`.
@@ -1107,7 +1113,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Cachemap:** alle caches staan nu in een eigen map, los van instellingen en voortgang – standaard `<gegevensmap>\cache`, elke andere map is te kiezen in de instellingen. Bestaande caches verhuizen er één keer heen, niets wordt overschreven of opnieuw geladen; updates raken ze nooit aan. Beide programma's gebruiken dezelfde map (`config.json`-sleutel `cache_dir`).
 - **Tests:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
 
-## [3.6.1] – 2026-12-20
+## [1.1.8] – 2026-12-20
 
 ### Toegevoegd – Native Windows ARM64-downloads
 - **Windows ARM64:** nieuwe downloads voor ARM-laptops (bijv. Snapdragon X): `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe`. Het venster draait als native ARM64-code in plaats van in de x64-emulatie van Windows.
@@ -1115,7 +1121,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Updates blijven ARM64:** de ARM64-versie werkt zich alleen bij met ARM64-bestanden, de x64-versie kiest ze nooit.
 - **Tests:** +6 (`tests/test_worker_launch.py`, `tests/test_updater.py`), CI builds both programs on a real Windows ARM64 machine
 
-## [3.6.0] – 2026-12-20
+## [1.1.7] – 2026-12-20
 
 ### Gewijzigd – Elk JSON-bestand is leesbaar en gesorteerd
 - **Gesorteerd van A tot Z en van 0 tot oneindig:** elk gegevensbestand dat het programma schrijft (instellingen, lijsten met voltooide games, Steam-profielcontrole, winkelcaches, prijzen …) toont zijn items nu in leesvolgorde: namen alfabetisch, AppID's op waarde (9 vóór 10 vóór 100). Een nieuw gecontroleerde game komt op zijn plek in plaats van onderaan.
@@ -1124,29 +1130,29 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Gelijk in beide apps:** Python en Flutter schrijven precies hetzelfde bestand. Bestaande bestanden worden bij de volgende keer opslaan gesorteerd.
 - **Tests:** +6 (`tests/test_readable_json.py`), `tests/test_autostart.py` extended
 
-## [3.5.9] – 2026-12-20
+## [1.1.6] – 2026-12-20
 
 ### Toegevoegd – Elke release heeft een package
-- **Packages voor elke release:** de workflow *Record a deployment* controleert nu ook of de versie zijn package op ghcr.io heeft. Ontbreekt het, dan bouwt hij het één keer vanaf de tag van die versie en publiceert het. Alleen 0.1.1 ontbrak; alle andere releases hadden er al een.
-- **Deployments voor elke release:** alle 111 releases, van 0.1.1 tot 3.5.7, staan nu als GitHub-deployments geregistreerd met een link naar hun releasepagina.
+- **Packages voor elke release:** de workflow *Record a deployment* controleert nu ook of de versie zijn package op ghcr.io heeft. Ontbreekt het, dan bouwt hij het één keer vanaf de tag van die versie en publiceert het. Alleen 0.0.3 ontbrak; alle andere releases hadden er al een.
+- **Deployments voor elke release:** alle 111 releases, van 0.0.3 tot 1.1.4, staan nu als GitHub-deployments geregistreerd met een link naar hun releasepagina.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [3.5.8] – 2026-12-20
+## [1.1.5] – 2026-12-20
 
 ### Gewijzigd – Windows-.exe-bestanden lijken voor Microsoft Defender niet meer op malware
-- **Eigen bootloader:** de machine learning van Microsoft Defender zag de Portable van v3.5.7 aan voor een "Trojaans paard" – vals alarm. De oorzaak is de kant-en-klare PyInstaller-bootloader (de kleine uitpakker aan het begin van de .exe), die duizenden malwarebestanden byte voor byte delen. Elke release bouwt nu zijn eigen bootloader uit de broncode, en een controle stopt de release als de standaardversie terugkomt.
+- **Eigen bootloader:** de machine learning van Microsoft Defender zag de Portable van v1.1.4 aan voor een "Trojaans paard" – vals alarm. De oorzaak is de kant-en-klare PyInstaller-bootloader (de kleine uitpakker aan het begin van de .exe), die duizenden malwarebestanden byte voor byte delen. Elke release bouwt nu zijn eigen bootloader uit de broncode, en een controle stopt de release als de standaardversie terugkomt.
 - **Bestandsdetails:** elke Windows-.exe vermeldt nu uitgever (Rheinwolf), product, versie en copyright (rechtsklik → *Eigenschappen* → *Details*).
 - **FAQ:** wat te doen als Defender of een andere virusscanner het programma meldt.
 - **Tests:** +11 (`tests/test_defender_build.py`)
 
-## [3.5.7] – 2026-12-20
+## [1.1.4] – 2026-12-20
 
 ### Toegevoegd – Volledige roadmap, elke release wordt een deployment
-- **Roadmap weer volledig:** de roadmap in de README (Engels en alle 16 vertalingen) toont weer elke uitgebrachte versie, van 0.1.0 tot 3.5.7. Een nieuwe test zorgt ervoor dat geen versie verschijnt zonder haar regel.
+- **Roadmap weer volledig:** de roadmap in de README (Engels en alle 16 vertalingen) toont weer elke uitgebrachte versie, van 0.0.2 tot 1.1.4. Een nieuwe test zorgt ervoor dat geen versie verschijnt zonder haar regel.
 - **Deployments:** elke voltooide release wordt nu vastgelegd als GitHub-deployment (omgeving *release*) met een link naar de releasepagina, pas als alle bestanden zijn geüpload. Oudere versies kunnen worden vastgelegd met de nieuwe workflow *Record a deployment*.
 - **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
 
-## [3.5.6] – 2026-12-20
+## [1.1.3] – 2026-12-20
 
 ### Toegevoegd – Steam-profielcontrole: uitgelegd in de instellingen + opnieuw beginnen
 - **De instellingen tonen de controle:** onder *Zoals het Steam-profiel* zegt een live regel hoe ver ze is (bijv. *1.514 van 2.600 games gecontroleerd – bezig, hooguit nog ongeveer 45 min*; daarna: hoeveel tellen, hoeveel Steam weglaat, hoeveel geen winkelpagina hebben), plus een eenvoudige uitleg waarom het getal als schatting begint en game na game exact wordt.
@@ -1154,7 +1160,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Opgelost – Steam-profielgetal te hoog:** de snelkoppelingen „meer dan 100 achievements” en „Steam-ruilkaarten” golden als „telt voor het profiel” – fout bij oudere games („18+”: 5.000 achievements, „Deuterium Wars”: kaarten, beide laat Steam weg). Nu wordt de winkelpagina van elke game gelezen; oude caches vergeten hun „telt”-antwoorden eenmalig en controleren ze opnieuw.
 - **Tests:** +8 (`tests/test_profile_features.py`)
 
-## [3.5.5] – 2026-12-20
+## [1.1.2] – 2026-12-20
 
 ### Toegevoegd – Naast de klok doorlopen + venstergeheugen
 - **Wat de X doet:** *Instellingen → Extra's → X-knop van het venster*: elke keer vragen, naast de klok doorlopen of afsluiten. De vraag heeft *Keuze onthouden*.
@@ -1163,7 +1169,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Autostart *geminimaliseerd*** gaat naast de klok als het pictogram in gebruik is.
 - **Tests:** +19 (`tests/test_window_tray.py`)
 
-## [3.5.4] – 2026-12-20
+## [1.1.1] – 2026-12-20
 
 ### Opgelost – *Claude Desktop verbinden* met nieuwere Claude Desktop-versies
 - **Weer het juiste bestand:** nieuwere Claude Desktop-versies hebben hun gegevens verhuisd naar `%LOCALAPPDATA%\Claude-Data\claude_<id>\`. De knop schreef nog in de oude map, waar alleen een verhuisbriefje ligt, dus Claude zag het programma nooit. Nu vindt hij de nieuwe map (direct of via het briefje) en schrijft daar; na de verhuizing blijven de oude mappen ongemoeid.
@@ -1171,7 +1177,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - 🔒 Nog steeds alleen bestanden met de naam `claude_desktop_config.json`, in een map `Claude` of in een map `claude_<id>` direct in `Claude-Data`. Uit het briefje wordt alleen de mapnaam overgenomen, nooit een pad.
 - **Tests:** +8 (`tests/test_mcp.py`).
 
-## [3.5.3] – 2026-12-20
+## [1.1.0] – 2026-12-20
 
 ### Toegevoegd – AI-assistenten (MCP)
 - **AI-assistenten (MCP):** Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio en vele andere begrijpen. Eén koppeling voor elke AI – geen enkele heeft een eigen nodig.
@@ -1181,14 +1187,14 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - 🔒 Luistert **alleen op 127.0.0.1** – niets in je netwerk of op internet kan erbij. Vereist een **eigen sleutel** (niet de telefooncode). 10 foute sleutels blokkeren een minuut. *Nieuwe sleutel* koppelt apps los die de URL gebruiken; via `--mcp` gekoppelde apps lezen de sleutel zelf. Geeft nooit de Steam Web API-sleutel, inlogcookies, de telefooncode of het geheim ervan prijs. Logregels worden gefilterd.
 - **Tests:** +34 (`tests/test_mcp.py`).
 
-## [3.5.2] – 2026-12-20
+## [1.0.9] – 2026-12-20
 
 ### Toegevoegd – Prestaties tellen zoals het Steam-profiel
 - **Twee tellingen, elk aan of uit te zetten:** *Hele bibliotheek* telt elke prestatie van elk spel dat je bezit op (zoals voorheen). *Zoals het Steam-profiel* laat de spellen weg waarvan de winkelpagina "Steam is learning about this game" zegt – Steam telt die niet mee in de prestatie- en voltooid-cijfers van het profiel, daarom toonde het profiel er minder. Beide schakelaars staan in de Instellingen naast *Natuurlijk ontgrendelen*; *Waarom twee getallen?* legt het uitgebreid uit.
 - **Hoe de app het uitzoekt:** meer dan 100 prestaties of Steam-ruilkaarten tellen altijd; anders wordt de winkelpagina één keer gelezen (één pagina per 2 seconden, zodat Steam nooit blokkeert) en onthouden in `profile_features_cache.json` (gedeeld door beide programma's).
 - **Tests:** 9 nieuwe tests (`test_profile_features.py`), 579 in totaal.
 
-## [3.5.1] – 2026-12-20
+## [1.0.8] – 2026-12-20
 
 ### Toegevoegd – Gecombineerd doel: betaalde games op prijs, de rest op speeltijd
 - **Nieuwe doelmodus *Gecombineerd*:** games met een prijs idlen tot hun prijs-per-uur-doel (bijvoorbeeld 0,00 €/u), gratis games, gratis licenties, apps, tools en games zonder prijs tot de vaste doelspeeltijd – allebei in één run.
@@ -1196,21 +1202,21 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Doel tijdens een run wijzigen:** wisselen tussen vaste speeltijd, eindeloos, prijs per uur en gecombineerd (of uren of het €/u-doel wijzigen) terwijl Playtime loopt, vraagt nu eerst om bevestiging. Na een ja wordt de wachtrij opnieuw opgebouwd en herstarten lopende games waarvan de resttijd verandert meteen met de nieuwe resttijd – de al gelopen tijd telt mee.
 - **Tests:** 6 nieuwe tests (`test_price_target.py`, `test_live_retarget.py`), 570 in totaal.
 
-## [3.5.0] – 2026-12-20
+## [1.0.7] – 2026-12-20
 
 ### Toegevoegd – Totale resterende tijd voor alle drie modi
 - **Eén eindtijd voor alles:** Een nieuwe balk *Totale resterende tijd (alle modi)* bovenaan het overzicht vertelt hoe lang het duurt tot Free Packages alles heeft opgehaald, alle prestaties ontgrendeld zijn en elk spel zijn doeluren heeft bereikt. De modi draaien naast elkaar, dus het is niet de som van de drie ETA's maar het moment waarop de traagste modus klaar is – de *bottleneck*, direct naast de datum vermeld.
 - **Bewust parallel berekend:** opgehaalde spellen komen binnen in het gemeten Free Packages-tempo, een spel met prestaties wordt eerst ontgrendeld en daarna geïdled, Prestaties en Speeltijd houden hun eigen limieten en delen de 32 plaatsen van Steam. Je dagritme maakt van de looptijd een echte datum. Draait er nog niets, dan toont het een voorbeeld van de aangevinkte Free Packages-stappen. Beweeg de muis erover voor de berekening stap voor stap.
 - **Tests:** 13 nieuwe tests (`test_total_eta.py`, gevallen gedeeld met het Flutter-programma), 564 in totaal.
 
-## [3.4.9] – 2026-12-20
+## [1.0.6] – 2026-12-20
 
 ### Gewijzigd – de instellingenpagina benut de breedte van grote schermen
 - **Tot drie kolommen:** in een breed venster (vanaf ongeveer 2100 px, bijv. een 32"-scherm op volledig scherm) toont het tabblad Instellingen zijn groepen in drie kolommen, vanaf ongeveer 1300 px in twee, daaronder zoals voorheen in één. Welke groep in welke kolom staat ligt vast, zodat niets verspringt.
 - **Rijen lopen door in plaats van afgekapt te worden:** rijen met knoppen en velden die niet meer in een smallere kolom passen gaan verder op de volgende regel, en lange hinttekst past zich aan de kolombreedte aan.
 - **Tests:** 3 nieuwe tests (`test_settings_layout.py`), 551 in totaal.
 
-## [3.4.8] – 2026-12-19
+## [1.0.5] – 2026-12-19
 
 ### Opgelost – ‘sessie verlopen’ terwijl je ingelogd was
 - **Geen valse ‘sessie verlopen’ meer:** na zo’n 30 pakketten in een paar minuten stuurde Steam de volgende naar zijn inlogpagina, terwijl de login gewoon in orde was (de controle zei elke keer *ingelogd*). De app zag dat als een verlopen sessie, vernieuwde die steeds opnieuw en vroeg uiteindelijk om nieuwe cookies. Nu controleert hij de login: ingelogd maar toch naar de inlogpagina gestuurd = activatielimiet van Steam, dus start de normale wachttijd en blijft de sessie ongemoeid.
@@ -1219,19 +1225,19 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Geen automatische pipeline meer:** *Start* bij Free Packages voegt nu alleen pakketten toe – met de wachttijd (cooldown) en, als die aanstaat, de doorlopende lus die na de wachttijd de volgende pakketten haalt. De schakelaars *Bibliotheek herladen*, *Prestaties ontgrendelen* en *Speeltijd idlen* zijn weg: Prestaties en Speeltijd start je op hun eigen tabbladen, en Free Packages neemt ze niet meer over. Oude instellingen worden automatisch uitgeschakeld.
 - **Tests:** 7 nieuwe tests (`test_login_redirect_limit.py`, `test_claim_only.py`), 548 in totaal.
 
-## [3.4.7] – 2026-12-19
+## [1.0.4] – 2026-12-19
 
 ### Opgelost – Elke release bevat precies zijn eigen versie
-- **Release bouwt de juiste commit:** elke buildstap van een release haalt nu precies de commit op die hem startte. Eerst nam hij waar `main` bij de start naar wees, waardoor een tijdens de build samengevoegde pull request onder het vorige versienummer kon belanden, of een versie werd overgeslagen (v3.4.3 kreeg zo geen downloads).
+- **Release bouwt de juiste commit:** elke buildstap van een release haalt nu precies de commit op die hem startte. Eerst nam hij waar `main` bij de start naar wees, waardoor een tijdens de build samengevoegde pull request onder het vorige versienummer kon belanden, of een versie werd overgeslagen (v1.0.0 kreeg zo geen downloads).
 - **Tests:** 3 nieuwe tests (`test_release_workflow.py`), 541 in totaal.
 
-## [3.4.6] – 2026-12-19
+## [1.0.3] – 2026-12-19
 
 ### Opgelost – pakketten worden toegevoegd in de volgorde van de lijst
 - **De zichtbare top eerst:** met *Store-zoektocht: nieuwste* en de lijst gesorteerd op prestaties pakte de app de nieuwste titels (vaak zonder bekend aantal prestaties, dus ver onderaan) terwijl de top van de lijst niet bewoog. Nu pakt hij pakketten precies in de volgorde van de lijst: de bovenste titel wordt gecontroleerd, toegevoegd en verdwijnt uit *Open*, daarna schuift de volgende op.
 - **Tests:** 3 nieuwe tests (`test_claim_follows_view.py`), 538 in totaal.
 
-## [3.4.5] – 2026-12-19
+## [1.0.2] – 2026-12-19
 
 ### Opgelost – Crashbestendig opslaan, beide programma's tegelijk
 - **Geen verloren of half geschreven bestanden meer:** elk gegevensbestand (instellingen, voltooide spellen, geschiedenis van gratis pakketten, caches, certificaat van de afstandsbediening …) wordt naar een tijdelijk bestand met unieke naam geschreven, gecontroleerd en pas dan omgewisseld. Een crash, stroomuitval of volle schijf laat de vorige versie staan.
@@ -1243,21 +1249,21 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Documentatie:** inleiding, banner en koppen van de README gecorrigeerd in alle 17 talen; de wikipagina *Gegevens en privacy* legt veilig opslaan uit.
 - **Tests:** 35 nieuwe tests (veilig opslaan, compatibiliteit van instellingen met het Flutter-programma via gedeelde testgegevens, interfaceteksten, Setup-AppIds), 535 in totaal.
 
-## [3.4.4] – 2026-12-19
+## [1.0.1] – 2026-12-19
 
 ### Gewijzigd – Design Alpha: lijst van gekopieerde bestanden in plaats van de draaier
 - **Design Alpha-Setup – live bestandslijst:** op de installatiepagina toont de Design Alpha-Setup nu elk bestand dat zojuist is gekopieerd, in een meescrollende lijst, met een teller (*123 bestanden gekopieerd*). De draaiende komeet is weg. De normale Setup blijft ongewijzigd.
 - **Tests:** Setup-tests aangepast, 500 in totaal.
 
-## [3.4.3] – 2026-12-19
+## [1.0.0] – 2026-12-19
 
 ### Opgelost – Early Access werd niet herkend, een onterechte cooldown
-- **Early Access wordt nu herkend:** 3.4.1 schreef bij Idle Medieval Tavern nog "geen gratis SubID". De oorzaak: elke Steam-winkelpagina bevat een stijlregel die het koopvak noemt, ook als de pagina helemaal geen koopvak heeft, en de controle zag dat aan voor een koopvak. Nu telt alleen een echt koopvak, dus de lijst zegt *Early Access zonder koopoptie – wordt niet meer aan nieuwe spelers verkocht*. Als `/api/appdetails` niets over een app weet (uit de winkel gehaalde games), wordt ook de winkelpagina zelf gelezen in plaats van "geen winkelpagina voor je account".
+- **Early Access wordt nu herkend:** 0.9.8 schreef bij Idle Medieval Tavern nog "geen gratis SubID". De oorzaak: elke Steam-winkelpagina bevat een stijlregel die het koopvak noemt, ook als de pagina helemaal geen koopvak heeft, en de controle zag dat aan voor een koopvak. Nu telt alleen een echt koopvak, dus de lijst zegt *Early Access zonder koopoptie – wordt niet meer aan nieuwe spelers verkocht*. Als `/api/appdetails` niets over een app weet (uit de winkel gehaalde games), wordt ook de winkelpagina zelf gelezen in plaats van "geen winkelpagina voor je account".
 - **Gesloten playtests:** Gridiron, NightSpawn en soortgelijke pagina's bieden alleen *Toegang aanvragen* – de lijst zegt nu *gesloten playtest – alleen via "Toegang aanvragen" op de winkelpagina*.
 - **Steam beslist over de limiet, niet onze teller:** de eigen teller (ongeveer 30 per 90 minuten) schat Steams limiet alleen; handmatig toevoegen en de andere app kunnen hem laten voorlopen (hij toonde 32/30 terwijl handmatig toevoegen nog werkte). Zegt hij "vol", dan wordt het volgende pakket toch geprobeerd: accepteert Steam het, dan beslist Steam vanaf dan tot het zelf de limiet meldt – pas dan begint de cooldown.
 - **Tests:** 8 nieuwe tests (`test_store_page_reason_real.py`), 500 in totaal.
 
-## [3.4.2] – 2026-12-19
+## [0.9.9] – 2026-12-19
 
 ### Gewijzigd – Slimmere Setup, optioneel nieuwe look
 - **Draaiend programma wordt eerst gesloten:** vóór de installatie controleert de Windows-Setup of het programma vanuit zijn installatiemap draait en vraagt of het gesloten moet worden. Eerst netjes (zoals met het kruisje, zodat het idlen schoon stopt), en geforceerd als het na 6 seconden nog draait. Portable-kopieën elders blijven draaien.
@@ -1265,32 +1271,32 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Design Alpha:** een extra Setup `…-Setup-Design-Alpha.exe` in een nieuwe donkere look (achtergrondafbeelding, welkomstpagina, invloeien, animatie tijdens het installeren). Hij installeert precies hetzelfde programma.
 - **Tests:** 5 nieuwe Setup-tests (`test_combo_installer.py`), 492 in totaal; de Windows-proefrun controleert nu ook het sluiten en de snelkoppeling.
 
-## [3.4.1] – 2026-12-19
+## [0.9.8] – 2026-12-19
 
 ### Gewijzigd – Een duidelijke reden voor elke titel zonder gratis licentie
 - **Duidelijke redenen in plaats van "geen gratis SubID":** als een winkelpagina niets aanbiedt om toe te voegen, zegt de lijst nu waarom: *kost geld (17,49€, -75%)* voor games die alleen in de aanbieding zijn of een gratis weekend hebben, *Early Access zonder koopoptie – wordt niet meer aan nieuwe spelers verkocht*, *uit de verkoop gehaald*, *nog niet verschenen (binnenkort)*, *free-to-play alleen via de Steam-client* of *geen koopoptie op de winkelpagina – verwijderd of niet verkocht in jouw regio*. Betaalde titels komen in de groep *kost geld* en worden na een week opnieuw gecontroleerd. Eerder overgeslagen items houden hun oude tekst tot je *Overgeslagen opnieuw proberen* gebruikt.
 - **Tests:** 10 nieuwe tests (`test_no_free_sub_reason.py`), 487 in totaal.
 
-## [3.4.0] – 2026-12-19
+## [0.9.7] – 2026-12-19
 
 ### Opgelost – Tellers tijdens het zoeken, vensters op de juiste monitor
 - **Tellers tijdens het zoeken:** *Geladen / Totaal* toont het totaal van Steam met een *~* tot alle pagina's geladen zijn (Steam schat het alleen), en *open* telt alleen titels die al geladen zijn – hetzelfde getal als het tabblad *Open*, bv. *10.530 open · ~13.104 nog niet geladen*. Eerder telden nog niet geladen titels als open (23.634 in plaats van 10.530). De voortgangsregel luidt *Geladen: 11.600 / ~24.704*.
 - **Vensters openen op de juiste monitor:** extra vensters (Herladen-venster, geschiedenis, licenties opruimen …) en meldingen openen gecentreerd boven het programmavenster, op dezelfde monitor. Eerder zette Windows ze linksboven op de hoofdmonitor – met het programma schermvullend op een tweede monitor leek dat op een crash.
 - **Tests:** 8 nieuwe tests (`test_dialog_place_and_counts.py`), 477 in totaal.
 
-## [3.3.9] – 2026-12-19
+## [0.9.6] – 2026-12-19
 
 ### Gewijzigd – Beschermde prestaties opnieuw proberen
 - **Knop verplaatst:** *Beschermde opnieuw proberen* staat niet meer tussen de Prestaties-tabbladen alsof het een extra tabblad is. Hij verschijnt alleen op het tabblad *Gecontroleerd – beschermd*, met wat ruimte en zonder getal: *🔁 Opnieuw proberen ▾* opent een menu met *Alle beschermde titels (n)*. Eén titel gaat terug naar *Open* via rechtsklik › *🔁 Deze beschermde titel opnieuw proberen*.
 - **Tests:** 4 nieuwe tests (`test_retry_protected_menu.py`), 469 in totaal.
 
-## [3.3.8] – 2026-12-19
+## [0.9.5] – 2026-12-19
 
 ### Gewijzigd – Free Packages-cache is leesbaar
 - **Leesbare cachebestanden:** `free_cache.json` (Free Packages-zoektocht) en `appdetails_cache.json` (prijzen, basisspellen) worden nu als nette lijst opgeslagen: ingesprongen, één item per regel, in plaats van één eindeloze regel. Je kunt ze in elke teksteditor openen en naar beneden scrollen. Bestaande bestanden worden leesbaar bij de volgende keer opslaan (elke zoektocht of *🔄 Herladen*). Het programma leest beide vormen.
 - **Tests:** 3 nieuwe tests (`test_readable_json.py`), 465 in totaal.
 
-## [3.3.7] – 2026-12-19
+## [0.9.4] – 2026-12-19
 
 ### Toegevoegd – Beschermde prestaties opnieuw proberen, echt herladen bij Free Packages, markering
 - **Beschermde opnieuw proberen:** de Prestaties-tabbladen hebben een nieuwe knop *🔁 Beschermde opnieuw proberen (n)*, net als *Overgeslagen opnieuw proberen* bij Free Packages. Hij stuurt elke titel uit *Gecontroleerd – beschermd* terug naar *Open*, en de volgende Prestaties-ronde controleert hem opnieuw tegen de huidige lijst van Steam. Prestaties die Steam als beschermd markeert (alleen de server) kan nog steeds geen enkele tool vrijspelen – opnieuw proberen helpt als een spel is bijgewerkt of er eerder iets misging.
@@ -1299,7 +1305,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Updatefouten weer zichtbaar:** als het downloaden van een update mislukt, toont het venster nu de foutmelding in plaats van stil vast te lopen.
 - **Tests:** 12 nieuwe tests (`test_retry_protected_reload.py`), 462 in totaal.
 
-## [3.3.6] – 2026-12-19
+## [0.9.3] – 2026-12-19
 
 ### Opgelost – Free Packages: gratis basisspellen, betaalde spellen, knop Opnieuw proberen
 - **Eerst het gratis basisspel:** als een DLC een basisspel nodig heeft dat zelf gratis is (free-to-play of een -100 %-actie), voegt het programma eerst het basisspel en dan de DLC toe, in plaats van de DLC voorgoed over te slaan. Sommige free-to-play-spellen (bijv. *Simutrans*) kun je alleen in de Steam-client toevoegen – dan meldt de DLC dat, en rechtsklik › *Basisspel in Steam toevoegen (client)* opent het installatievenster van Steam (gewoon sluiten, het spel blijft in je bibliotheek).
@@ -1308,7 +1314,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Knop Opnieuw proberen gerepareerd:** *Overgeslagen opnieuw proberen ▾* opent een menu: alle overgeslagen pakketten (behalve al bezeten en handmatig overgeslagen) of één soort, elk met aantal. Eerder haalde hij alleen "geweigerde" terug en leek hij niets te doen. "Kost geld" wordt na een week opnieuw gecontroleerd.
 - **Tests:** 13 nieuwe tests (`test_free_base_and_paid.py`).
 
-## [3.3.5] – 2026-12-19
+## [0.9.2] – 2026-12-19
 
 ### Opgelost – DLC en mods zonder basisspel
 - **Basisspel wordt goed herkend:** communitymods (bijv. *Turok 2: Rok Match*) worden nu ook gecontroleerd – Steams storegegevens noemen voor hen geen basisspel, dus leest het programma het van de storepagina. Is Steams app-details-dienst overbelast (ongeveer 200 verzoeken per 5 minuten), dan wordt de storepagina gevraagd; een DLC glipt er zo niet meer doorheen.
@@ -1316,20 +1322,20 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Overgeslagen blijft overgeslagen:** pakketten die als overgeslagen zijn opgeslagen, verschijnen na *Alle geweigerde opnieuw proberen* niet meer bovenaan het tabblad *Open* met een oud *Fout*-label. Eén pakket handmatig ophalen gebruikt dezelfde controles.
 - **Tests:** 13 nieuwe tests (`test_dlc_base_game.py`), 437 in totaal.
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### Toegevoegd – Starten met de pc en doorgaan na een herstart
 - **Autostart:** *Instellingen › Starten met de pc* maakt een aanmeldingsitem voor deze editie (Windows-register *Run*, Linux-autostartmap, macOS-LaunchAgent; geen beheerdersrechten nodig). Opties: *daarna doorgaan met idlen* (aan) wacht tot Steam draait plus een marge (60 s, instelbaar) en herstart Speeltijd en/of Achievements als die vóór de herstart liepen; *geminimaliseerd* (aan). De Stop-knop wist het briefje (`resume.json`, gedeeld door beide edities); het venster sluiten niet – een stroomstoring of herstart door Windows Update beëindigt een lange sessie dus niet meer.
 - **Tests:** 13 nieuwe tests (`test_autostart.py`), in totaal 424.
 
-## [3.3.3] – 2026-12-19
+## [0.9.0] – 2026-12-19
 
 ### Docs – Volledige wiki
 - **12 wikipagina's in 17 talen:** installatie, aan de slag, speeltijd, prestaties, Free Packages, extra hulpmiddelen, telefoonbediening, instellingenoverzicht (elke instelling met standaardwaarde), gegevens en privacy, FAQ en probleemoplossing, ontwikkelaarsgids.
 - **Altijd actueel:** elke wijziging aan een functie of instelling werkt de wiki bij in dezelfde pull request; een nieuwe test (`tests/test_wiki.py`) controleert dat elke pagina in alle talen bestaat en dat de wikilinks werken.
 - **Aan het programma zelf verandert niets.**
 
-## [3.3.1] – 2026-12-19
+## [0.8.9] – 2026-12-19
 
 ### Opgelost – Free Packages gaat door na een internetstoring
 - **Geen valse fouten meer:** valt het internet weg, dan worden pakketten niet meer als mislukt gemarkeerd ("store page network error"). Het programma merkt dat Steam helemaal niet bereikbaar is, toont "📡 Geen internet 0:12:34" en wacht.
@@ -1337,7 +1343,20 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Store-scan:** een storing verbruikt niet meer de herhaalpogingen van de scan – hij pauzeert en gaat verder waar hij was.
 - **Tests:** 10 nieuwe tests (`test_offline_resume.py`), 406 in totaal.
 
-## [3.3.0] – 2026-12-19
+## [0.8.8] – 2026-12-19
+
+### Docs – Wiki voorlopig teruggetrokken
+- **Kwam te vroeg:** de wiki uit v0.8.7 is er voorlopig weer uit, zodat v0.8.9 eerst kan komen. In v0.9.0 komt hij compleet terug.
+- **Aan het programma zelf verandert niets.**
+
+## [0.8.7] – 2026-12-19
+
+### Docs – Volledige wiki
+- **12 wikipagina's in 17 talen:** installatie, aan de slag, speeltijd, prestaties, Free Packages, extra hulpmiddelen, telefoonbediening, instellingenoverzicht (elke instelling met standaardwaarde), gegevens en privacy, FAQ en probleemoplossing, ontwikkelaarsgids.
+- **Altijd actueel:** elke wijziging aan een functie of instelling werkt de wiki bij in dezelfde pull request; een nieuwe test (`tests/test_wiki.py`) controleert dat elke pagina in alle talen bestaat en dat de wikilinks werken.
+- **Aan het programma zelf verandert niets.**
+
+## [0.8.6] – 2026-12-19
 
 ### Documentatie – Communitystandaarden en wiki
 - **Communitybestanden:** nieuwe gedragscode, handleiding om bij te dragen, beveiligingsbeleid (hoe je een kwetsbaarheid vertrouwelijk meldt), toegankelijkheidsverklaring en ondersteuningspagina – allemaal in 17 talen.
@@ -1345,14 +1364,14 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Wiki:** startpagina, installatie en FAQ in 17 talen; de pagina's staan in `docs/wiki/` en worden bij elke push automatisch naar de GitHub-wiki gekopieerd.
 - **Aan het programma zelf verandert niets.**
 
-## [3.2.9] – 2026-12-19
+## [0.8.5] – 2026-12-19
 
 ### Toegevoegd – Statistiekendashboard
 - **Nieuwe pagina Statistieken:** titels, gespeeld vs. nooit gestart, totale speeltijd, gemiddelde en mediaan per gespeeld spel, een grafiek van de speeltijdverdeling en je meest gespeelde spellen. Achievements: ontgrendeld van totaal, perfecte spellen, begonnen spellen en gemiddelde voortgang.
 - **Accountwaarde zoals bij SteamDB:** waarde van je bibliotheek tegen normale prijs, huidige prijs en laagste prijs ooit (IsThereAnyDeal-sleutel), waarde van nooit gespeelde spellen, je totale prijs per uur, hoeveel spellen al op 0,00 €/u afronden en twee lijsten: duurste uren en spellen bijna op 0,00 €/u. *Prijzen laden* haalt winkelprijzen zonder API-sleutel op; eigen prijzen winnen altijd.
 - **Tests:** 6 nieuwe tests (`test_stats_dashboard.py`), in totaal 396.
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### Beveiliging – Veiligere updates en telefoonbediening
 - **Gecontroleerde updates:** de ingebouwde updater downloadt alleen nog via HTTPS van GitHub, controleert de SHA-256-controlesom die GitHub voor elk bestand publiceert en weigert een bestand dat niet klopt – voordat de Setup met beheerdersrechten start. Downloads komen nu in een nieuwe, eigen tijdelijke map en een bestandsnaam kan er niet meer buiten wijzen.
@@ -1360,7 +1379,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Codescan nagekeken:** alle 118 meldingen van GitHubs code scanning (CodeQL) zijn bekeken. Het zijn vals alarmen: de "ongecontroleerde" paden komen uit je eigen instellingen, omgevingsvariabelen, tests en buildscripts, en programma's worden altijd zonder shell gestart. Het ene punt dat versterking waard was, is opgelost: de locatie van de Linux-AppImage telt alleen als die echt naar een `.AppImage`-bestand wijst.
 - **Tests:** 6 nieuwe tests voor het downloaden van updates (verkeerde controlesom, vreemde servers, omleidingen, onveilige bestandsnamen).
 
-## [3.2.7] – 2026-12-19
+## [0.8.3] – 2026-12-19
 
 ### Toegevoegd – Idle-doel "prijs per uur"
 - **Nieuw doel per spel:** in plaats van één vaste doelspeeltijd kan elk spel draaien tot zijn prijs per uur een doel bereikt (Instellingen › Doel). Standaard 0,00 €: het spel draait tot prijs ÷ uren afgerond 0,00 € is (onder 0,005 €), bv. 0,49 € → 98 u, 1,79 € → 358 u. Een optionele bovengrens voorkomt dat dure spellen duizenden uren nodig hebben. Gratis spellen en spellen zonder prijs doen niet mee.
@@ -1368,7 +1387,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Eigen prijzen:** rechtsklik op een spel › *Mijn eigen prijs invullen* of een CSV importeren (`AppID;prijs` of `naam;prijs`). Een eigen prijs wint altijd en staat in `own_prices.json`, gedeeld door beide apps. Het overzicht toont het eigen doel van elk spel (bv. 12,3 / 98).
 - **Tests:** 8 nieuwe tests (`test_price_target.py`), in totaal 384.
 
-## [3.2.6] – 2026-12-19
+## [0.8.2] – 2026-12-19
 
 ### Beveiliging – Certificaten uit beproefde bibliotheken
 - **Geen eigen cryptografie meer:** sleutel en certificaat van de telefoonbediening maakt nu het pakket `cryptography` (OpenSSL) in plaats van onze eigen curve-berekening.
@@ -1376,7 +1395,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Starten vanuit de broncode:** `start.bat` / `start.sh` installeren `cryptography` zelf als het ontbreekt; zonder werkt de bediening onversleuteld en meldt dat in het logboek.
 - **Tests:** certificaattests herschreven (gecontroleerd met OpenSSL), 376 in totaal.
 
-## [3.2.5] – 2026-12-19
+## [0.8.1] – 2026-12-19
 
 ### Gewijzigd – Slimmere tijdschatting (ETA)
 - **Free Packages in stappen:** de schatting splitst de open lijst in verwachte claims en snelle overslagen (geleerd van je runs) en begint bij Steams echte limiet van ongeveer 30 licenties per 90 minuten (≈ 20 per uur) in plaats van de eigen tellerinstelling. Daarna neemt je gemeten tempo het over; recente dagen tellen zwaarder.
@@ -1386,7 +1405,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Gedeeld leerbestand:** beide programma's lezen en schrijven hetzelfde `eta_stats.json` (versie 2) en bewaren elkaars gegevens.
 - **Tests:** 5 nieuwe tests, 376 in totaal.
 
-## [3.2.4] – 2026-12-19
+## [0.8.0] – 2026-12-19
 
 ### Toegevoegd – Optioneel bibliotheek opruimen, slimmer opruimen van gratis licenties
 - **Collecties opruimen (optioneel):** een nieuwe knop in Instellingen maakt extra Steam-collecties volgens de regels die je aanvinkt: hoofdgenre in de winkel, speeltijd (nooit / onder 1 u / 1–10 u / boven 10 u), geïnstalleerd op deze pc, gratis licenties / apps en 100 % prestaties. Standaard gebeurt er niets. Je eigen collecties en sortering worden nooit aangeraakt: de app schrijft en verwijdert alleen collecties die hij zelf maakte (herkenbaar aan een voorvoegsel). Steam moet gesloten zijn, elke schrijfactie maakt eerst een back-up en *Back-up terugzetten* zet die terug.
@@ -1394,21 +1413,21 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Spellen met prestaties zijn beschermd:** *Spellen met prestaties beschermen* staat standaard aan. Zulke licenties zijn grijs, kunnen niet gekozen worden en worden bij verwijderen overgeslagen: gratis spellen met prestaties blijven, demo's mogen weg.
 - **Tests:** 12 nieuwe tests (`test_collections_tidy.py, test_license_cleanup.py`), in totaal 371.
 
-## [3.2.3] – 2026-12-19
+## [0.7.9] – 2026-12-19
 
 ### Opgelost – Uren van lopende spellen te hoog getoond
 - **Uren van lopende spellen:** terwijl een spel idlede, telde het overzicht de hele looptijd bij het getal van Steam op. De bibliotheek wordt echter om de paar minuten herladen en het getal van Steam bevat al een deel van de sessie – die werd dus dubbel geteld. Een spel toonde bijv. 30,8 / 26 u terwijl het echt 25,9 u had, en het leek alsof de doelstop niet werkte. De stop zelf was altijd juist (elk spel loopt alleen tot doel + 6 min). Nu toont de lijst *uren bij start + verstreken tijd* (het getal van Steam wint alleen als het hoger is).
 - **Tests:** 3 nieuwe tests (`test_live_hours.py`), 348 in totaal.
 
-## [3.2.2] – 2026-12-19
+## [0.7.8] – 2026-12-19
 
 ### Toegevoegd – Savegame-beheer
 - **Savegames:** een nieuwe knop in Instellingen toont elk spel met Steam Cloud-saves op deze pc (bestanden, grootte, laatste wijziging). Maak een back-up van gekozen spellen of alle spellen als ZIP-bestanden in een map naar keuze, bewaar de nieuwste N per spel en zet elke back-up terug. Naar een andere pc: kopieer de map, kies hem daar en zet terug. Beide apps gebruiken hetzelfde ZIP-formaat.
 - **Veilig terugzetten:** voor elke terugzetting worden de huidige bestanden eerst geback-upt (deze veiligheidskopieën worden nooit opgeruimd), bestanden die niet in de back-up staan blijven staan, onveilige paden in een ZIP worden geweigerd en de app waarschuwt als Steam nog draait.
-- **Opgelost:** de knop *Openen* naast de gegevensmap toonde sinds v3.2.0 de tekst van de schijfruimteknop.
+- **Opgelost:** de knop *Openen* naast de gegevensmap toonde sinds v0.7.6 de tekst van de schijfruimteknop.
 - **Tests:** 12 nieuwe tests (`test_savegames.py`), in totaal 345.
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### Beveiliging – Versleutelde telefoonbediening
 - **HTTPS met eigen pc-certificaat:** de telefoonbediening is nu versleuteld (TLS). Het programma maakt bij de eerste start zijn eigen certificaat; beide programma's delen het (`remote_tls_cert.pem` naast `config.json`).
@@ -1417,70 +1436,70 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Browser:** de webbediening waarschuwt één keer per certificaat (zelf gemaakt); dat is normaal. Versleuteling kan uit.
 - **Tests:** 11 nieuwe tests, 344 in totaal.
 
-## [3.2.0] – 2026-12-19
+## [0.7.6] – 2026-12-19
 
 ### Toegevoegd – Schijfruimte en installaties
 - **Schijfruimte & installaties:** een nieuwe knop in Instellingen opent een venster met elke Steam-bibliotheekmap (vrije ruimte en vulbalk), elk geïnstalleerd spel op grootte met laatst gespeeld, en de knoppen *Map openen* en *Verwijderen in Steam* (Steam doet het verwijderen).
 - **Restanten:** shadercache en Workshop-bestanden van spellen die niet meer geïnstalleerd zijn, plus afgebroken downloads en tijdelijke mappen, met hun grootte. Gemarkeerde restanten gaan alleen naar de prullenbak (Windows, macOS, Linux) – nooit definitief gewist en nooit een spelmap.
 - **Tests:** 7 nieuwe tests (`test_storage.py`), in totaal 333.
 
-## [3.1.9] – 2026-12-19
+## [0.7.5] – 2026-12-19
 
 ### Toegevoegd – Verlanglijst en aanbiedingsalarm
 - **Verlanglijst:** een nieuwe knop *Verlanglijst …* op het tabblad Free Packages toont je Steam-verlanglijst met de prijzen van vandaag, kortingen en wanneer elke aanbieding eindigt – grootste korting eerst. Dubbelklikken opent de winkelpagina.
 - **Aanbiedingsalarm:** stel een minimale korting (standaard 50 %) en/of een prijsgrens in en hoe vaak gecontroleerd wordt (uren, 0 = uit). Nieuwe aanbiedingen komen één keer per prijs in het logboek; eindigt een aanbieding, dan wordt het spel vergeten zodat de volgende weer gemeld wordt (`wishlist_alerts.json`). Werkt zonder Free Packages-login – de verlanglijst moet openbaar zijn of er moet een Web API-sleutel ingevuld zijn.
 - **Tests:** 8 nieuwe tests (`test_wishlist.py`), in totaal 326.
 
-## [3.1.8] – 2026-12-19
+## [0.7.4] – 2026-12-19
 
 ### Toegevoegd – Veel Steam-keys tegelijk inwisselen
 - **Keys inwisselen:** een nieuwe knop *Keys inwisselen …* op het tabblad Free Packages opent een venster. Plak willekeurige tekst (mail, bundelpagina, lijst) – de app vindt elke Steam-key erin en wisselt ze een voor een in op je account, met een paar seconden pauze, via de Free Packages-login.
 - Elke key toont zijn resultaat (ingewisseld, al in bezit, ongeldig, al gebruikt, basisspel ontbreekt, regio geblokkeerd …). Bij Steams uurlimiet stopt de app en blijft de rest *wachtend*. Het geschiedenisbestand `keys_redeemed.json` bewaart keys alleen ingekort (`ABCDE-*****-*****`).
 - **Tests:** 8 nieuwe tests (`test_key_redeem.py`), in totaal 318.
 
-## [3.1.7] – 2026-12-19
+## [0.7.3] – 2026-12-19
 
 ### Toegevoegd – Steams eigen steamclient64.dll
 - **Steams eigen bibliotheek:** naast de `steam_api64.dll` van een spel kan de app nu via de `steamclient64.dll` van de Steam-client zelf met Steam praten (zoals Steam Achievement Manager). Die past altijd bij je Steam-versie en heeft helemaal geen geïnstalleerd spel nodig.
 - *Automatisch* (standaard) blijft de `steam_api64.dll` van een spel gebruiken en schakelt alleen over op Steams eigen bibliotheek als er geen gevonden wordt. *Altijd die van Steam* (Instellingen) gebruikt hem elke keer.
 - **Tests:** 8 nieuwe tests (`test_steamclient.py`), in totaal 310.
 
-## [3.1.6] – 2026-12-19
+## [0.7.2] – 2026-12-19
 
 ### Toegevoegd – Pauze als je zelf speelt
 - **Pauze als je zelf speelt:** elke 10 seconden kijkt de app welke Steam-apps draaien (Windows-register, registry.vdf op Linux). Draait er een spel dat de app niet zelf startte, dan pauzeren Speeltijd, Prestaties en kaarten farmen – hun spellen stoppen en afgebroken spellen gaan met de al gedraaide tijd weer vooraan in de wachtrij.
 - Zo'n 20 seconden nadat je spel dicht is, gaat alles vanzelf verder. Tools die altijd draaien (Wallpaper Engine, SteamVR, redistributables, Linux-runtimes) tellen niet mee; voeg meer AppID's toe bij *Telt niet als spelen*. Standaard aan, uit te zetten in Instellingen.
 - **Tests:** 8 nieuwe tests (`test_play_detect.py`), in totaal 302.
 
-## [3.1.5] – 2026-12-19
+## [0.7.1] – 2026-12-19
 
 ### Toegevoegd – Ruilkaarten farmen
 - **Ruilkaarten farmen:** een nieuwe knop *Ruilkaarten* in de speeltijdweergave leest je badgepagina op steamcommunity.com (met de login uit het tabblad Free Packages) en toont elk spel dat nog kaartdrops over heeft, die met de minste eerst.
 - *Farmen starten* laat tot N van deze spellen tegelijk draaien (standaard 4), leest de badgepagina om de paar minuten opnieuw (standaard 20), stopt spellen zonder drops en start de volgende tot er geen drops meer over zijn. Uitgesloten spellen worden overgeslagen; farmen deelt Steams limiet van 32 spellen met de andere modi.
 - **Tests:** 10 nieuwe tests (`test_card_farming.py`), in totaal 294.
 
-## [3.1.3] – 2026-12-19
+## [0.7.0] – 2026-12-19
 
 ### Toegevoegd – Gratis licenties opruimen
 - **Gratis licenties opruimen:** een nieuwe knop *Gratis licenties opruimen …* in het tabblad Free Packages toont de gratis licenties op je Steam-account die Steam laat verwijderen – dezelfde lijst als Steam › Account › Licenties – met zoeken en het filter *alleen die deze app heeft geclaimd*.
 - Selecteer regels, bevestig, en ze worden een voor een met een korte pauze verwijderd. Er wordt niets vanzelf verwijderd. Verwijderde pakketten worden niet opnieuw geclaimd door Free Packages of de wachter; terughalen kan alleen zolang een pakket nog gratis is.
 - **Tests:** 6 nieuwe tests (`test_license_cleanup.py`), in totaal 289.
 
-## [3.1.2] – 2026-12-19
+## [0.6.9] – 2026-12-19
 
 ### Toegevoegd – Wachter voor tijdelijke gratis acties
 - **Wachter:** een nieuwe regel in het tabblad Free Packages vraagt de Steam Store om de paar uur (jij kiest hoe vaak, 0 = uit) welke betaalde games nu 100 % korting hebben – gratis om te houden – en claimt de nieuwe vanzelf zolang de app open is. Free-to-play-titels blijven erbuiten.
 - Hij houdt zich aan je activeringslimiet, slaat over wat je al hebt, al geclaimd of overgeslagen hebt, en meldt de vondsten alleen als automatisch claimen uit staat of je niet ingelogd bent. *Nu controleren* start hem meteen; de regel toont de volgende en de laatste controle. Standaard uit; beide apps delen het bestand free_watch.json.
 - **Tests:** 7 nieuwe tests (`test_free_watch.py`), in totaal 283.
 
-## [3.1.1] – 2026-12-19
+## [0.6.8] – 2026-12-19
 
 ### Toegevoegd – Prestaties natuurlijk ontgrendelen
 - **Natuurlijk ontgrendelen:** een nieuwe schakelaar in de instellingen ontgrendelt eerst de meest voorkomende prestaties – gesorteerd op hoeveel spelers wereldwijd ze hebben – zodat je profiel zich vult zoals bij een echte speler in plaats van in de interne volgorde van het spel.
 - **Willekeurige pauzes:** naast *Vertraging* staat nu een veld *tot*. Is dat groter dan de vertraging, dan duurt elke pauze tussen twee prestaties willekeurig lang, ergens daartussen (bijv. 5–30 minuten). Voorbeeld en bevestiging vermelden dat. Beide staan standaard uit; het oude gedrag blijft hetzelfde.
 - **Tests:** 4 nieuwe tests (`test_natural_unlock.py`), in totaal 276.
 
-## [3.1.0] – 2026-12-19
+## [0.6.7] – 2026-12-19
 
 ### Toegevoegd – Prestatieoverzicht per spel (losse prestaties ontgrendelen of weer vergrendelen)
 - **Rechtsklik op een spel → Prestaties tonen:** een venster toont alle prestaties van dat spel met status, beschrijving, de datum waarop je ze ontgrendelde en hoeveel spelers wereldwijd ze hebben. Met zoeken en filter *Alle / Ontgrendeld / Vergrendeld*. De teksten komen in de taal van je Steam-client.
@@ -1488,28 +1507,28 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Hoe het werkt:** de worker heeft twee nieuwe modi, `--list-achievements` en `--unlock` / `--lock` met prestatienamen; Steam toont het spel een paar seconden als actief tijdens lezen of opslaan.
 - **Tests:** 8 nieuwe tests (`test_achievement_view.py`), in totaal 272.
 
-## [3.0.9] – 2026-12-19
+## [0.6.6] – 2026-12-19
 
 ### Toegevoegd – Free Packages: alleen weggeefacties, demo's echt uit
 - **Alleen weggeefacties (−100 %):** een nieuw filter laat spellen weg die altijd gratis zijn (free to play) en houdt alleen tijdelijke weggeefacties over, die je na het activeren voor altijd houdt. De app vraagt het vlak voor het activeren aan de Steam Store (antwoorden een week bewaard in `appdetails_cache.json`).
 - **Demo's echt uit:** staat *Demo's* uit, dan worden demo's die door de zoekfunctie van Steam glippen nu aan hun winkelgegevens herkend en ook weggelaten. Beide filters verbergen alleen pakketten en slaan niets op als overgeslagen; uitzetten brengt alles terug.
 - **Tests:** 5 nieuwe tests (`test_cost_filter.py`), in totaal 264.
 
-## [3.0.7] – 2026-12-19
+## [0.6.4] – 2026-12-19
 
 ### Beveiliging – Steam-inlogcookies in Windows Referentiebeheer
 - **Geen cookies meer als platte tekst:** op Windows staan de twee Steam-cookies voor Free Packages (`sessionid`, `steamLoginSecure`) nu in Windows Referentiebeheer (*Configuratiescherm › Referentiebeheer › Windows-referenties*, item `SteamIdleAutomation/FreePackagesCookies`), versleuteld met je Windows-login. `config.json` bevat alleen nog lege velden, dus een gekopieerde of gesynchroniseerde datamap draagt je Steam-login niet meer mee.
 - **Automatisch verhuisd:** cookies die een oudere versie in `config.json` achterliet, gaan bij de volgende start daarheen en worden uit het bestand verwijderd. Beide programma's delen het item, één keer inloggen is genoeg. *Cookies opslaan* uitzetten verwijdert het. macOS en Linux houden voorlopig het oude gedrag.
 - **Tests:** 7 nieuwe tests (`test_credstore.py`), in totaal 259.
 
-## [3.0.6] – 2026-12-19
+## [0.6.3] – 2026-12-19
 
 ### Toegevoegd – Beschermde prestaties en terugbetalingsbescherming
 - **Beschermde prestaties worden overgeslagen:** sommige prestaties kan alleen de server van het spel zelf toekennen (Steam Achievement Manager noemt ze *beschermd*). De app leest ze uit de lokale cache van Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), probeert ze niet meer te ontgrendelen en telt een spel als klaar als alleen beschermde over zijn. De lijst toont ze als `🔒 n`.
 - **Terugbetalingsbescherming:** Steam betaalt een spel terug binnen 14 dagen na aankoop als het minder dan 2 uur gespeeld is. Spellen die de app voor het eerst ziet, blijven nu met rust tot 14 dagen voorbij zijn of 2 uur bereikt is, dus idlen kost je nooit je terugbetaling. De app onthoudt wanneer hij elk spel voor het eerst zag (`first_seen.json`, gedeeld door beide programma's); bij de allereerste start telt elk spel als oud, dus er wordt niets tegengehouden. Gratis licenties tellen niet mee, en een spel met de hand starten werkt nog steeds. Instelling: *Terugbetalingsbescherming* (aan), dagen en uren instelbaar.
 - **Tests:** 8 nieuwe tests (`test_refund_protected.py`), in totaal 252.
 
-## [3.0.5] – 2026-12-19
+## [0.6.2] – 2026-12-19
 
 ### Toegevoegd – Free Packages: controles vóór het activeren
 - **Bezit rechtstreeks van je Steam-account:** één verzoek aan Steam (`/dynamicstore/userdata`) geeft alle apps en pakketten die je bezit, plus je verlanglijst en negeerlijst. Wat je al hebt wordt niet meer geprobeerd. Instelling: *Bezit van Steam-account* (aan).
@@ -1517,7 +1536,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Nieuwe filters:** *Genegeerde spellen weglaten* (aan) en *Alleen verlanglijst* (uit). Ze verbergen alleen pakketten en slaan niets op als overgeslagen; uitzetten brengt alles terug.
 - **Tests:** 9 nieuwe tests (`test_store_userdata.py`), in totaal 244.
 
-## [3.0.4] – 2026-12-19
+## [0.6.1] – 2026-12-19
 
 ### Toegevoegd – portable versies voor Linux en macOS
 - **Linux-AppImage:** elke release bevat nu `SteamIdleAutomation-v…-Python-Tkinter-linux-x86_64-Portable.AppImage` en `…-linux-arm64-Portable.AppImage` – één bestand, `chmod +x`, dubbelklik. Er wordt niets geïnstalleerd; de `.tar.gz` en `.deb` blijven zoals ze waren.
@@ -1525,7 +1544,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Gegevensmap naast de AppImage:** een AppImage draait vanuit een tijdelijke map die bij elke start verandert. Het programma gebruikt nu de map waarin het `.AppImage`-bestand staat als eigen map, dus *Gegevensmap → Naast het programma* en een `libsteam_api.so` daarnaast werken.
 - **Gecontroleerd in elke pull request:** een nieuwe check bouwt en test de AppImage (x86_64 + ARM64) en de macOS-ZIP. 4 nieuwe tests (`test_portable_builds.py`).
 
-## [3.0.3] – 2026-12-19
+## [0.6.0] – 2026-12-19
 
 ### Opgelost – Free Packages: de echte limiet van Steam en duidelijke foutmeldingen
 - **Geen inloglus meer:** HTTP 403 van Steam betekent nu *dit pakket is geblokkeerd voor je account* (regioslot of stopgezet), niet *uitgelogd*. Eerder liet één zo'n pakket (bijv. SubID 105502) de app de login duizenden keren vernieuwen. Daarnaast stopt een noodrem de pijplijn na 3 sessievernieuwingen binnen 10 minuten.
@@ -1535,7 +1554,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Loglimieten naar keuze (tabblad Log):** het log bij elke gewenste grootte splitsen of nooit, zoveel oude delen bewaren als je wilt (0 = alle, het oudste gaat eerst). Een tip legt uit dat zonder splitsen niets automatisch wordt verwijderd en alleen "Bestand legen" ruimte vrijmaakt. "Bestand legen" verwijdert nu ook de oude delen; het logniveau is van Instellingen naar het tabblad Log verhuisd.
 - **Tests:** 21 nieuwe tests (`test_claim_limits.py`), 231 in totaal.
 
-## [3.0.2] – 2026-12-18
+## [0.5.9] – 2026-12-18
 
 ### Toegevoegd – een zoekvak in elke kolom
 - **Zoeken per kolom:** elke tabel heeft nu een rij zoekvakken direct bij de kolomkoppen – typ in *Naam*, *AppID*, *Speeltijd*, *Status* … en alleen passende rijen blijven over. Meerdere vakken werken samen.
@@ -1543,16 +1562,16 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Waar:** de bibliotheektabel (⏱ Speeltijd / 🏆 Achievements) en de 🎁 Free Packages-tabel. Lopende spellen blijven bijwerken terwijl een filter actief is; de kolom *#* houdt de positie in de volledige lijst.
 - **Tests:** 10 nieuwe tests (`test_column_filter.py`), 209 in totaal.
 
-## [3.0.1] – 2026-12-18
+## [0.5.8] – 2026-12-18
 
 ### Toegevoegd – Combi-Setup voor Windows
 - **Eén Setup voor beide programma's:** de nieuwe `SteamIdleAutomation-v…-Combo-Setup.exe` installeert Python/Tkinter en Flutter/Dart in één keer. Elk programma houdt eigen naam, map, Startmenu-item, verwijderprogramma en updatecontrole – de combi-Setup start alleen de twee normale Setups stil na elkaar.
-- **Ook de updater:** opnieuw gestart werkt hij de al geïnstalleerde programma's bij in hun huidige map en voor dezelfde gebruiker(s). De pagina *Gereed* toont wat er gebeurt, bijv. *update 3.0.0 → 3.0.1* of *nieuwe installatie*.
+- **Ook de updater:** opnieuw gestart werkt hij de al geïnstalleerde programma's bij in hun huidige map en voor dezelfde gebruiker(s). De pagina *Gereed* toont wat er gebeurt, bijv. *update 0.5.7 → 0.5.8* of *nieuwe installatie*.
 - **Kiezen:** beide zijn aangevinkt; vink uit wat je niet wilt. Bureaubladpictogrammen en *Starten na installatie* zijn optioneel.
-- **Elke Setup is ook de updater:** de Python/Tkinter- en de Flutter/Dart-Setup herkennen nu een bestaande installatie en vragen alleen het nodige – geen licentie-, map-, Startmenu- of takenpagina's meer. Ze behouden map, snelkoppelingen en installatiemodus, sluiten het draaiende programma en tonen *Update 3.0.0 → 3.0.1* voordat ze ter plekke bijwerken. Instellingen en voortgang blijven.
+- **Elke Setup is ook de updater:** de Python/Tkinter- en de Flutter/Dart-Setup herkennen nu een bestaande installatie en vragen alleen het nodige – geen licentie-, map-, Startmenu- of takenpagina's meer. Ze behouden map, snelkoppelingen en installatiemodus, sluiten het draaiende programma en tonen *Update 0.5.7 → 0.5.8* voordat ze ter plekke bijwerken. Instellingen en voortgang blijven.
 - **Gecontroleerd in elke pull request:** een Windows-test bouwt de combi-Setup met vervangende Setups, voert hem twee keer uit (installatie, update) en controleert op twee aparte programma's in twee mappen.
 
-## [3.0.0] – 2026-12-18
+## [0.5.7] – 2026-12-18
 
 ### Toegevoegd – Afstandsbediening via telefoon
 - **Bediening vanaf de telefoon:** *Instellingen → Afstandsbediening via telefoon*. Inschakelen, QR-code scannen en de browser van de telefoon toont het overzicht: voortgang, resterende tijd, lopende games en starten/stoppen voor ⏱ Speeltijd, 🏆 Prestaties en 🎁 Free Packages.
@@ -1564,7 +1583,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Klaar voor een native app:** gedocumenteerde, geversioneerde API (`docs/REMOTE_API.md`) met mogelijkhedenlijst, gebeurtenisfeed voor pushmeldingen en een QR-formaat dat een app kan lezen.
 - **Tests:** 13 nieuwe tests (`test_remote_server.py`), 191 in totaal.
 
-## [2.9.1] – 2026-12-18
+## [0.5.6] – 2026-12-18
 
 ### Opgelost – Eén lijst in startvolgorde en tabbladen voor prestaties
 - **Geen verborgen games bij de start:** met een doel-speeltijd bepalen alleen de echte uren van Steam wat klaar is. Games uit `done.json` van een eerdere run stonden als open, maar werden bij de start stil overgeslagen (bijv. 30 games met 25,x van 26 u).
@@ -1573,7 +1592,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Free Packages:** de link *Overgeslagen* opent het tabblad *Overgeslagen* in plaats van een apart venster; *Afgewezen opnieuw proberen* staat naast de tabbladen.
 - **Tests:** 178 in totaal.
 
-## [2.9.0] – 2026-12-18
+## [0.5.5] – 2026-12-18
 
 ### Toegevoegd & opgelost – Speeltijdvolgorde en betrouwbare stop bij het doel
 - **Volgorde voor ⏱ Speeltijd:** nieuw veld *Volgorde* boven de tabel: *minste resterende tijd eerst* (standaard – de games die het dichtst bij het doel zitten starten eerst), *meeste resterende tijd eerst*, *naam A → Z / Z → A* en *willekeurig* (met *Opnieuw schudden*). Het sorteert tabel en startwachtrij op dezelfde manier en wordt opgeslagen als `playtime_order`.
@@ -1582,23 +1601,23 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Nooit voorbij het doel:** wachtende games krijgen bij elke verversing hun actuele speeltijd, dus een game die elders speeltijd kreeg start niet meer met zijn oude, te lange resterende tijd. Games die het doel al bereikten worden verwijderd en nooit gestart.
 - **Tests:** 12 nieuwe tests (`test_playtime_order.py`), 175 in totaal.
 
-## [2.8.1] – 2026-12-18
+## [0.5.4] – 2026-12-18
 
 ### Opgelost – de hele bibliotheek wordt weer gevonden (1.500+ titels in plaats van ~600)
 - **Nieuw Steam-cacheformaat:** recente Steam-clients bewaren de lokale app-lijst niet meer in één bestand (`appcache/appinfo.vdf`), maar in 256 kleine bestanden (`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`). De app kende dit formaat niet, vond geen lokale titels en toonde alleen wat de Steam Web API teruggeeft (ongeveer 600 gekochte en gespeelde games). Gratis licenties, nooit gespeelde free-to-play-games, tools en software uit de lokale Steam-client zijn terug.
 - Oudere Steam-clients met het ene bestand blijven werken.
 - **Tests:** 2 nieuwe tests, 163 in totaal.
 
-## [2.8.0] – 2026-12-18
+## [0.5.3] – 2026-12-18
 
 ### Toegevoegd – eigen programma met eigen naam, wijzigingslog en updatecontrole
-- **Duidelijke naam overal:** venstertitel, Windows *Apps en onderdelen*, Startmenu en bureaubladsnelkoppeling tonen nu *Steam Idle Automation v2.8.0 (Python/Tkinter)*. Oude snelkoppelingen "(Python)" worden bij de update vervangen.
+- **Duidelijke naam overal:** venstertitel, Windows *Apps en onderdelen*, Startmenu en bureaubladsnelkoppeling tonen nu *Steam Idle Automation v0.5.3 (Python/Tkinter)*. Oude snelkoppelingen "(Python)" worden bij de update vervangen.
 - **Eigen wijzigingslog:** dit bestand. Het Flutter/Dart-programma heeft een eigen log (`CHANGELOG-Flutter.md`).
 - **Updatecontrole:** bij het starten zoekt de app naar een nieuwere release en toont alleen de wijzigingen van dit programma. *Nu bijwerken* downloadt en start de eigen Setup; portable kopieën openen de downloadpagina. Instellingen: *Bij starten naar een nieuwe versie zoeken* en *Nu naar updates zoeken*.
 - **Nieuwe bestandsnamen:** `…-Python-Tkinter-Setup.exe`, `…-Python-Tkinter-Portable.exe`, `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb`.
 - **Tests:** 7 nieuwe tests (`test_updater.py`), 161 in totaal.
 
-## [2.7.2] – 2026-12-16
+## [0.5.2] – 2026-12-16
 
 ### Opgelost – schone Windows-pakketten, echte prestatieaantallen en het juiste versienummer
 - **Python en Flutter overschrijven elkaar niet meer:** beide installers gebruikten dezelfde AppId, map en snelkoppelingsnaam; de ene installeren verving de andere en de snelkoppeling kon de verkeerde app starten. De Python-editie heeft nu een eigen AppId, map en snelkoppeling *Steam Idle Automation (Python)*; de Flutter-editie installeert als *Steam Idle Automation (Flutter)* en ruimt oude Python-resten in haar map op.
@@ -1607,7 +1626,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Overal de juiste versie:** venstertitel en zijbalk toonden vast *v2.2* / *v2.3*; de versie komt nu uit één constante.
 - **Tests:** 2 nieuwe Flutter-tests (`ach_counts_test.dart`), 43 in totaal.
 
-## [2.7.0] – 2026-12-15
+## [0.5.0] – 2026-12-15
 
 ### Toegevoegd – Python-app: lijstvolgorde, statustabbladen en klikbare tegels bij Free Packages
 - **Lijstvolgorde** met dezelfde 8 keuzes als de Flutter-app: prestaties (meeste/minste eerst), naam A–Z / Z–A, AppID (nieuwste/oudste eerst), status en willekeurig. Sorteert alleen wat al geladen is – geen nieuwe Store-scan.
@@ -1617,14 +1636,14 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Opslaan behoudt instellingen van de andere app:** de Python-app gooit bij het opslaan van `config.json` geen sleutels meer weg die alleen de Flutter-app kent.
 - **Tests:** 8 nieuwe tests (`test_free_view.py`), in totaal 154 Python-tests.
 
-## [1.2.1] – 2026-12-14
+## [0.4.1] – 2026-12-14
 
 ### Opgelost
 - **Doorklikken op gemaximaliseerd venster erachter bij sluiten (X) op Windows 10/11 HiDPI & multi-monitor (`src/steam_idle/app.py`):**
   - Native Windows **Per-Monitor V2 DPI Awareness** ingeschakeld vóór `tk.Tk()` met automatische schaling van venster- en rijhoogtes (`get_ui_scale()`). Dit verhelpt de Windows 10/11 mixed-DPI hit-test bug waarbij klikken op **X** rechtsboven het gemaximaliseerde venster erachter (bijv. de browser) kon sluiten, en maakt de UI haarscherp op 4K-schermen.
   - Re-entry-beveiliging (`_closing`) en 50 ms uitgestelde `root.destroy()` in `on_close()` zodat Windows `WM_NCLBUTTONUP` afrondt vóór het venster verdwijnt.
 
-## [1.2.0] – 2026-12-14
+## [0.4.0] – 2026-12-14
 
 ### Toegevoegd en verbeterd
 - **Realtime doorgifte van Gratis pakketten naar Speeltijd & Prestaties (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
@@ -1632,14 +1651,14 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
   - Actieve planners voegen het nieuwe spel direct toe aan hun live wachtrijen (met behoud van de actieve Prestaties-sortering), terwijl planners in **⏸ Standby** na een korte wachttijd van 2,5 s automatisch ontwaken zodra Steam de licentie lokaal heeft geregistreerd.
   - `_merge_live_library()` behoudt realtime toegevoegde spellen bij vertraagde Steam Web API-antwoorden, en SubID-only imports plannen automatisch een achtergrond-synchronisatie in.
 
-## [1.1.0] – 2026-12-14
+## [0.3.9] – 2026-12-14
 
 ### Toegevoegd & Verbeterd
 - **Donkere Windows 10/11-titelbalk, ook zonder focus (`src/steam_idle/app.py`):** Native DWM-attributen (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`) voor hoofdvenster en alle dialoogvensters.
 - **Schone keuzelijsten zonder blijvende blauwe markering (`src/steam_idle/app.py`):** `TCombobox`-selectiekleuren aangepast en automatische selectie-opschoning na keuze.
 - **Individueel starten / claimen per rechtermuisklik in alle 3 modi (`app.py`, `scheduler.py`):** **⏱ Speeltijd**, **🏆 Achievements** en **🎁 Free Packages** (*Dit pakket nu toevoegen*).
 
-## [1.0.0] – 2026-12-14
+## [0.3.8] – 2026-12-14
 
 ### Toegevoegd – Eerste stabiele cross-platform release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
 - **Volledige ondersteuning voor macOS Apple Silicon (ARM64) & Linux (x86_64 + ARM64):**
@@ -1648,7 +1667,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
   - **macOS- & Linux-UI-afwerking (`virtual_table.py`, `app.py`, `start.sh`):** macOS-rechtermuisklik (`<Button-2>` / `Ctrl+Klik`), vloeiend trackpad- & X11-scrollen, PNG-pictogram en `start.sh`.
 - **Multi-platform packaging & 4-OS CI:** genereert `.ico`/`.png`/`.icns` en publiceert **8 bestanden** per release: Windows (`.exe` portable & setup), macOS ARM64 (`.dmg`), Linux x86_64 & ARM64 (`.tar.gz` + `install.sh` & `.deb`), bron-ZIP en GHCR-pakket.
 
-## [0.27.1] – 2026-12-14
+## [0.3.7] – 2026-12-14
 
 ### Opgelost
 - **Achievements-tabel en startwachtrij komen nu 1:1 overeen (geen verspringen bij starten) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
@@ -1657,7 +1676,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Rechtermuisklik-menu in de overzichtstabel (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
   - Rechtsklikken op een gecontroleerd/voltooid spel in **🏆 Achievements** biedt **↻ Opnieuw controleren op achievements** (ook live in de lopende wachtrij), naast Steam-pagina openen en AppID kopiëren.
 
-## [0.27.0] – 2026-12-14
+## [0.3.6] – 2026-12-14
 
 ### Toegevoegd
 - **Instelbare volgorde voor prestatie-overzicht en ontgrendeling (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
@@ -1670,7 +1689,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
     - **🎲 Willekeurig** – stabiel bij verversen met een eigen **🔀 Opnieuw schudden**-knop
   - **Live hersorteren en exacte synchronisatie:** Het wijzigen van de volgorde werkt meteen de tabel, wachtrij-voorvertoning en elke **lopende** achievements-wachtrij bij (`Scheduler.reorder_pending`) zonder actieve spellen te onderbreken.
 
-## [0.26.2] – 2026-12-14
+## [0.3.5] – 2026-12-14
 
 ### Opgelost
 - **Mislukte willekeurige en cooldown-probes keren direct terug naar hun oorspronkelijke plaats (geen vastzittende groene rijen meer) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
@@ -1680,25 +1699,25 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Duidelijkere statuskleuren in de Free Packages-tabel (`src/steam_idle/app.py`):**
   - **Amber (`#f0b429`)** wordt nu gebruikt voor lopende verzoeken (`⏳ Controleren…` / `▶ Toevoegen…`), terwijl **Groen (`#a4d007`)** uitsluitend geldt voor **daadwerkelijk toegevoegde** pakketten (`✔ Toegevoegd`).
 
-## [0.26.1] – 2026-12-14
+## [0.3.4] – 2026-12-14
 
 ### Verbeterd
 - **Willekeurige catalogus-check tegen clusters van 3+ geblokkeerde pakketten (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
   - Test voor het starten van een cooldown na 3 opeenvolgende `HTTP 500`-afwijzingen tot **2 nieuwe willekeurige pakketten uit de hele lijst** (slaagt er één, dan is er geen cooldown en lopen de 3×-skip-tellers direct op); ook cooldown-probes kiezen willekeurig uit de hele lijst.
 
-## [0.26.0] – 2026-12-14
+## [0.3.3] – 2026-12-14
 
 ### Toegevoegd
 - **Rechtermuisklik-menu om pakketten handmatig over te slaan (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
   - Klik met rechts op een rij in **🎁 Free Packages** voor **⏭ Pakket overslaan** (of ongedaan maken), Steam-pagina openen of AppID/SubID kopiëren; werkt direct zelfs tijdens een actieve cooldown en verschijnt als **👤 Handmatig overgeslagen** onder **`X overgeslagen ↗`**.
 
-## [0.25.1] – 2026-12-14
+## [0.3.2] – 2026-12-14
 
 ### Verbeterd
 - **Altijd zichtbare, grotere scrollbalken met hoog contrast (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
   - Minimale duimhoogte van 10 % zelfs bij 25.000–100.000+ rijen, permanente breedte (~19 px) in staalblauw met griplijnen, rechts vast verankerd zonder wegvallen en vervanging van de automatisch verbergende scrollbalk in **📜 Logboek**.
 
-## [0.25.0] – 2026-12-14
+## [0.3.1] – 2026-12-14
 
 ### Toegevoegd
 - **Automatisch overslaan van niet-claimbare gratis pakketten na 3 bevestigde afwijzingen (`src/steam_idle/freepackages.py`):**
@@ -1706,7 +1725,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Klikbare «X overgeslagen ↗»-link onder «Toegevoegd» (`src/steam_idle/app.py`):**
   - Opent een doorzoekbaar overzicht met alle overgeslagen pakketten, categorie, reden, dubbelklik naar Steam en knoppen **↻ Opnieuw proberen**.
 
-## [0.24.0] – 2026-12-14
+## [0.3.0] – 2026-12-14
 
 ### Toegevoegd
 - **Instelbare doorlopende debug-logging (`src/steam_idle/debug_log.py`):**
@@ -1714,13 +1733,13 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
   - **Eén doorlopend logbestand met lege regels bij elke herstart:** Alles wordt doorlopend toegevoegd aan `steam_idle.log` (nooit overschreven) met **3 lege regels** en een sessiebanner bij iedere start.
   - **Automatische redactie van geheimen** (API-sleutel, `sessionid`, `steamLoginSecure`) en uitgebreide **📜 Logboek**-werkbalk (bestand/map openen, live debug-regels tonen, bestandsgrootte en legen).
 
-## [0.23.1] – 2026-12-14
+## [0.2.9] – 2026-12-14
 
 ### Opgelost
 - **Cookie-overname van de Mini-Browser met Microsoft Edge op Windows 11 (`src/steam_idle/steam_login.py`):**
   - Lost vroegtijdig afbreken door Edge’s compat-layer relauncher op (`--edge-skip-compat-layer-relaunch`), controleert via CDP of het venster open is, sluit netjes af met `Browser.close` (geen achterblijvende processen) en stuurt naar de Steam Store-startpagina i.p.v. `/account/licenses/`.
 
-## [0.23.0] – 2026-12-14
+## [0.2.8] – 2026-12-14
 
 ### Toegevoegd
 - **Ingebouwde Steam Mini-Browser-login & automatische 24-uurs sessievernieuwing (`src/steam_idle/steam_login.py`):**
@@ -1728,7 +1747,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
   - Opent een strakke mini-browser (Edge/Chrome/Brave) op `store.steampowered.com/login/` met geïsoleerd profiel (`steam_login_profile`), leest en verifieert beide cookies automatisch en sluit zelf af.
   - **Automatische nachtelijke 24-uurs vernieuwing:** Met “Onthoud mij” vernieuwt de pipeline verlopen cookies stil op de achtergrond (`--headless=new`). Inclusief knop om het inlogprofiel te wissen.
 
-## [0.22.0] – 2026-12-14
+## [0.2.7] – 2026-12-14
 
 ### Toegevoegd
 - **Rijmarkering bij klikken & dubbelklikken naar de Steam-pagina (`VirtualTable`):**
@@ -1740,14 +1759,14 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Volledige 100%-dekking bij Free Packages-scan:** Gebruikt deterministische `Released_DESC`-paginering (geen 15–35 % duplicaten meer uit Relevantie-sortering) en vult oudere onvolledige caches automatisch aan.
 - **Niet-blokkerende melding bij verlopen sessie ’s nachts & auto-refresh van `sessionid`:** Controleert eerst `verify_session()` en toont een inline waarschuwing zonder de UI te blokkeren.
 
-## [0.21.0] – 2026-12-14
+## [0.2.6] – 2026-12-14
 
 ### Opgelost
 - **Free Packages-scan stopt niet meer na een paar duizend items (`src/steam_idle/freepackages.py`):**
   - **Automatisch hervatten bij `HTTP 429` met live aftelklok:** Slaat de cache direct op, past het paginatempo adaptief aan (`0,4 s` basis), wacht de Steam-limiet automatisch af (`15 s → 30 s → 60 s …`) met live aftelklok en gaat door tot 100 %.
   - **Herstel bij `5xx`, `IncompleteRead` en lege tussenpagina’s:** Vangt `http.client.HTTPException` op, herprobeert tijdelijke netwerk-/JSON-fouten en lege pagina’s midden in de catalogus zonder stil af te breken.
 
-## [0.20.0] – 2026-12-14
+## [0.2.5] – 2026-12-14
 
 ### Toegevoegd
 - **Automatisch vernieuwen (bij start & tijdens uitvoering) + Stand-by-/Pauzemodus voor nieuwe games:**
@@ -1756,7 +1775,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
   - **Direct wakker via Free Packages:** Zodra **🎁 Free Packages** nieuwe games claimt, wekt een achtergrondvernieuwing meteen **🏆 Prestaties** en **⏱ Speeltijd**.
   - **Stand-by-/Pauzemodus (`watch_for_new_games`, standaard aan):** Als alle open games klaar zijn, blijft de modus in **⏸ Stand-by** (amberkleurige badge + aftelklok) wachten op nieuwe games tot je handmatig op **■ Stop** klikt. **Herladen** werkt nu ook live.
 
-## [0.19.0] – 2026-12-14
+## [0.2.4] – 2026-12-14
 
 ### Toegevoegd
 - **Gevirtualiseerde volledige tabellen (`src/steam_idle/virtual_table.py`) – ALLE pakketten vloeiend met 60 FPS scrollbaar:**
@@ -1764,7 +1783,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
   - **⏱ Speeltijd & 🏆 Prestaties:** Ook het bibliotheekoverzicht gebruikt nu `VirtualTable`, zodat bibliotheken met meer dan 10.000 titels vloeiend blijven.
   - **Gecachte eigendomscontrole:** Lokale `packageinfo.vdf`-opzoekingen worden 30 s gecachet zodat live streamen van 66.000+ pakketten de interface nooit vertraagt.
 
-## [0.18.0] – 2026-12-14
+## [0.2.3] – 2026-12-14
 
 ### Toegevoegd
 - **Zelflerende ETA in alle 3 modi (`eta.py` + `eta_stats.json`):**
@@ -1772,7 +1791,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
   - **🏆 Achievements:** Gebaseerd op open achievements, ingestelde pauze en geleerde Steam-overhead (`grof` → `lerend` → `precies`).
   - **🎁 Free Packages:** Eigen **ETA**-kaart met grove startschatting, burst-bescherming voor de eerste 90 s en meerdaagse ritme-kalibratie opgeslagen in `eta_stats.json` + live scan-ETA.
 
-## [0.17.0] – 2026-12-13
+## [0.2.2] – 2026-12-13
 
 ### Toegevoegd
 - **Gedeelde 32-slotpool (`SteamSlotPool`) & onafhankelijk starten/stoppen:** **⏱ Speeltijd**, **🏆 Achievements** en **🎁 Free Packages** zijn nu volledig los van elkaar te starten en te stoppen, met live waarschuwing bij `32 / 32` dat extra echte spellen geen speeltijd meer opslaan.
@@ -1782,7 +1801,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Gewijzigd
 - **Oud vinkje „Achievements ontgrendelen“ verwijderd uit Instellingen → Extra's.**
 
-## [0.16.0] – 2026-12-13
+## [0.2.1] – 2026-12-13
 
 ### Toegevoegd
 - **Automatische cooldown-test (`free_cooldown_probe_enabled`, standaard elke 60 s):**
@@ -1792,7 +1811,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Gewijzigd
 - **🎁 Free Packages verplaatst naar Overzicht (`⏱` / `🏆` / `🎁`):** Compacter overzicht en zoekfilters; websessie- en pipeline-instellingen verplaatst naar **Instellingen** (met snelknop **⚙ Session & Pipeline**).
 
-## [0.15.0] – 2026-12-13
+## [0.2.0] – 2026-12-13
 
 ### Toegevoegd
 - **Uitgebreid live-overzicht in 🎁 Free Packages:** 6-koloms kleurtabel met exacte reden/detail, voortgangsbalk en cooldown-banner.
@@ -1803,7 +1822,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Echte `CookieJar`-sessie:** verhelpt de 302-redirectlus waardoor winkelpagina's werden overgeslagen.
 - **Betrouwbare 50/uur cooldown-detectie:** herkent HTTP 429, codes 53/84 en 3 opeenvolgende weigeringen zonder ze blijvend in `claimed_free.json` te verbergen.
 
-## [0.14.0] – 2026-12-13
+## [0.1.9] – 2026-12-13
 
 ### Toegevoegd
 - **Tabblad 🎁 Free Packages & Auto-Pipeline (draait op de achtergrond door zonder browsertab-pauze):**
@@ -1811,7 +1830,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
   - **SteamDB**-import (`steamdb.info/freepackages/`) waarbij reeds gekochte/geclaimde pakketten direct via `packageinfo.vdf` worden overgeslagen.
   - Koppelt **1. Free Packages toevoegen (50/uur-limiet + cooldown) → 2. Bibliotheek herladen → 3. Achievements → 4. Speeltijd** met optionele doorlopende lus; cookies standaard alleen in RAM.
 
-## [0.13.0] – 2026-12-13
+## [0.1.8] – 2026-12-13
 
 ### Toegevoegd
 - **Automatisch opruimen van Steam-resten (`cleanup_steam_leftovers`, standaard aan):** verwijdert na elk niet-geïnstalleerd spel automatisch de lege map `steamapps/shadercache/<appid>` (0 bestanden) en de verweesde registersleutel `HKCU\Software\Valve\Steam\Apps\<appid>` zonder ooit echt geïnstalleerde spellen aan te raken.
@@ -1821,7 +1840,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Gewijzigd
 - Workers zetten `SteamOverlayGameId` niet langer, zodat Steam Overlay niet onnodig aankoppelt.
 
-## [0.12.0] – 2026-12-13
+## [0.1.7] – 2026-12-13
 
 ### Toegevoegd
 - **Optionele API-key & SteamID64 (werkt direct zonder instellen):**
@@ -1832,20 +1851,20 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Gewijzigd
 - Bij de eerste start zonder API-key wordt niet langer geforceerd naar Instellingen gegaan – de lokale bibliotheek laadt direct.
 
-## [0.11.0] – 2026-12-13
+## [0.1.6] – 2026-12-13
 
 ### Toegevoegd
 - Aparte instelling **Games tegelijk (1–32)** voor de achievements-modus (`achievements_max_parallel`, standaard: **1**), volledig los van de limiet voor speeltijd.
 - Live voorbeeld, bevestigingsvenster en de tegel **Actief** tonen nu de eigen parallelle limiet voor achievements.
 
-## [0.10.1] – 2026-12-13
+## [0.1.5] – 2026-12-13
 
 ### Opgelost
 - Klikken op **Start** in het **🏆 Achievements**-overzicht start nu direct de achievements-modus (in plaats van terug te springen naar speeltijd) en de knoptekst past zich automatisch aan.
 - Live voorbeeld toegevoegd onder **Instellingen → Achievement-tempo** zodat `Max. per game (0 = alle)` en `Pauze (sec.)` direct duidelijk zijn.
 - Speeltijd-idlen met achievements ingeschakeld slaat games zonder open achievements nu over en server-beveiligde achievements blokkeren voltooiing niet langer permanent.
 
-## [0.10.0] – 2026-12-13
+## [0.1.4] – 2026-12-13
 
 ### Toegevoegd
 - Compleet **Achievements-overzicht** naast het speeltijdoverzicht, direct om te schakelen (**⏱ Speeltijd** | **🏆 Achievements**):
@@ -1856,7 +1875,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Gewijzigd
 - **🏆 Alleen achievements** slaat games die al op 100% staan (en games met 0 achievements) automatisch over zonder onnodige workers en schakelt direct naar **🏆 Achievements**.
 
-## [0.9.0] – 2026-12-13
+## [0.1.3] – 2026-12-13
 
 ### Toegevoegd
 - Instelbaar achievement-tempo (voor zowel **Alleen achievements** als speeltijd-idlen):
@@ -1867,24 +1886,24 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Gewijzigd
 - Het tabblad Instellingen is nu schuifbaar zodat Opslaan en Resetten altijd bereikbaar blijven op kleinere schermen of bij hoge DPI-schaling.
 
-## [0.8.2] – 2026-12-13
+## [0.1.2] – 2026-12-13
 
 ### Opgelost
 - Achievements werken nu ook met `steam_api64.dll`-kopieën uit SDK 1.35–1.49 die geen `SteamAPI_SteamUserStats_v011` of `SteamUserStats()` exporteren: de wrapper haalt `ISteamUserStats` nu op via `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` met de exacte ABI-versie uit de DLL-exports.
 - `load_stats()` wacht nu tot de echte achievement-status van de gebruiker door Steam is geladen (niet alleen het aantal), probeert `StoreStats()` zo nodig nog eenmaal en slaat bij automatisch zoeken zeer oude DLL's zonder flat API over.
 
-## [0.8.1] – 2026-12-13
+## [0.1.1] – 2026-12-13
 
 ### Opgelost
 - De Windows-releaseworkflow voert de rooktest van de `.exe`-bestanden nu uit via `python packaging/build.py --smoke-test` (`subprocess.run`) in plaats van PowerShell, zodat de portable `.exe` en `Setup.exe` betrouwbaar naar GitHub Releases worden geüpload.
 
-## [0.8.0] – 2026-12-13
+## [0.1.0] – 2026-12-13
 
 ### Toegevoegd
 - Lokale lezer voor de Steam-clientcache (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` en `userdata/<id>/config/localconfig.vdf`): vindt gratis licenties, ongespeelde of kort gespeelde games en apps/tools die de Steam Web API weglaat, inclusief echte lokale speeltijd en achievement-informatie.
 - Kant-en-klare Windows-uitvoerbare bestanden – geen Python-installatie meer nodig:
-  - **Portable** (`SteamIdleAutomation-v0.8.0-portable.exe`): één losse `.exe` die instellingen, voortgang en logboek naast zichzelf opslaat.
-  - **Installer** (`SteamIdleAutomation-v0.8.0-setup.exe`): Inno Setup-installatieprogramma met Startmenu-snelkoppeling, optioneel bureaubladpictogram, verwijderprogramma en gebruikersgegevens netjes in `%APPDATA%\Steam Idle Automation`.
+  - **Portable** (`SteamIdleAutomation-v0.1.0-portable.exe`): één losse `.exe` die instellingen, voortgang en logboek naast zichzelf opslaat.
+  - **Installer** (`SteamIdleAutomation-v0.1.0-setup.exe`): Inno Setup-installatieprogramma met Startmenu-snelkoppeling, optioneel bureaubladpictogram, verwijderprogramma en gebruikersgegevens netjes in `%APPDATA%\Steam Idle Automation`.
 - Automatische detectie van `steam_api64.dll` in geïnstalleerde Steam-games (met voorkeur voor een moderne 64-bits DLL met achievement-ondersteuning; een handmatig naast het programma geplaatste DLL heeft nog steeds voorrang).
 - App-pictogram (`assets/icon.ico`), lokaal buildscript (`packaging/build.py`) en automatische Windows-builds in GitHub Actions.
 
@@ -1892,7 +1911,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - Verpakte `.exe`-bestanden starten achtergrondworkers via `--worker` in plaats van `python -m steam_idle.worker`.
 - De bibliotheeksamenvatting in het logboek telt nu alle lokaal gevonden apps en tools, niet alleen de geïnstalleerde.
 
-## [0.7.0] – 2026-12-13
+## [0.0.9] – 2026-12-13
 
 ### Toegevoegd
 - Meer bronnen: gratis licenties (`include_free_sub`), titels die Valve nog niet heeft beoordeeld, alle apps/tools/software in elke Steam-bibliotheekmap en je eigen AppID's.
@@ -1906,21 +1925,21 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Opgelost
 - Een foutmelding bij het laden van de bibliotheek kon het venster laten crashen in plaats van getoond te worden.
 
-## [0.6.0] – 2026-12-13
+## [0.0.8] – 2026-12-13
 
 ### Toegevoegd
 - Knop ‘🏆 Alleen prestaties’: ontgrendelt alle prestaties van elke game die ze heeft, zonder speeltijd te verzamelen. Elke game is maar enkele seconden open, tot het ingestelde aantal tegelijk. De uitsluitingslijst blijft gelden; games zonder prestaties worden overgeslagen.
 - Eigen voortgangsbestand `achievements_done.json`; de klaarlijst toont de ontgrendelde prestaties per game en het logboek het totaal van de ronde.
 - Worker-optie `--achievements-only`.
 
-## [0.5.0] – 2026-12-13
+## [0.0.7] – 2026-12-13
 
 ### Gewijzigd
 - ‘Overslaan boven’ is nu de **doelspeeltijd**: elke game loopt alleen tot net voorbij het doel (+6 minuten marge), bijv. 12,5 u gespeeld en doel 13 u → loopt 0,6 u. ‘Uren per game’ is nu de bovengrens voor één ronde.
 - De wachtrij begint met de games die het dichtst bij het doel zitten. De lijst toont hoelang elke game loopt en de resterende-tijdschatting gebruikt de looptijd per game.
 - Een game die door de bovengrens wordt afgebroken, telt niet als klaar en gaat de volgende ronde verder.
 
-## [0.4.0] – 2026-12-13
+## [0.0.6] – 2026-12-13
 
 ### Toegevoegd
 - Live-overzicht: tabel met lopende games met status, verstreken tijd, resterende tijd en voortgangsbalk; kaarten voor lopend, wachtend, klaar en totale resterende tijd; totale voortgangsbalk; lijsten ‘Hierna’ en ‘Klaar in deze ronde’.
@@ -1929,7 +1948,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ### Gewijzigd
 - Instellingen zijn gegroepeerd en uitgelegd; het test-AppID-veld is duidelijk alleen voor de Test-knop, en het overzicht vermeldt dat Start de hele bibliotheek automatisch laadt.
 
-## [0.3.0] – 2026-12-13
+## [0.0.5] – 2026-12-13
 
 ### Toegevoegd
 - Grafische interface (`start.bat`): velden voor API-sleutel (verborgen), SteamID64, uren per spel, spellen tegelijk, speeltijdgrens, uitsluitingslijst, prestaties en taal; knoppen Test, Lijst tonen, Start, Stop en Klaar-lijst wissen; live log en statusregel.
@@ -1939,7 +1958,7 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - Alle spellen netjes stoppen bij Stop en bij het sluiten van het venster.
 - Logbestanden `steam_idle.log` (interface) en `test_worker.log` (testscript).
 
-## [0.2.0] – 2026-12-13
+## [0.0.4] – 2026-12-13
 
 ### Toegevoegd
 - Achtergrondproces `steam_idle.worker`: meldt zich via `steam_api64.dll` (ctypes) met de AppID van een spel aan bij Steam, draait een ingestelde tijd en sluit netjes af.
@@ -1949,15 +1968,20 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - `test_worker.bat`: dubbelkliktest met AppID 480 (Spacewar) voor 2 minuten.
 - Automatische tests met nagebootste Steam-bibliotheken en een testworkflow.
 
-## [0.1.1] – 2026-12-13
+## [0.0.3] – 2026-12-13
 
 ### Opgelost
 - De release-workflow haalt de code nu op met gewone git, omdat `actions/checkout` geen SHA-256-repositories ondersteunt.
 
-## [0.1.0] – 2026-12-13
+## [0.0.2] – 2026-12-13
 
 ### Toegevoegd
 - Projectgeraamte: README, MIT-licentie, `.gitignore`, wijzigingslogboek.
 - Automatische release- en pakketworkflow (GitHub Actions).
 - Installatiehandleiding en roadmap.
 - Vertalingen van README en wijzigingslogboek in 16 talen (`docs/i18n/`).
+
+## [0.0.1] – 2026-12-13
+
+### Toegevoegd
+- Eerste commit: de repository met de README.

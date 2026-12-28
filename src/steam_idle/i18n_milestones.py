@@ -1,4 +1,4 @@
-"""Texts of the party at a goal (v5.4.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the party at a goal (v3.0.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of :data:`KEYS`. The phone apps carry some of them, too (packaging/milestones_l10n.py).
 """

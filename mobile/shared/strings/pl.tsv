@@ -365,7 +365,7 @@ say_game	Otwórz grę w %1$s
 lv_stop	Zatrzymaj wszystko
 in_start	Start
 in_stop	Stop
-# v4.6.8
+# v2.2.6
 ping_title	Ping do komputera
 ping_go	Ping!
 ping_hint	Naciśnij, poczekaj i zobacz, ile milisekund twój komputer potrzebuje na odpowiedź.
@@ -401,7 +401,7 @@ cl_preview	podgląd
 cl_loading	Wczytywanie zmian…
 cl_english	Część nie jest teraz dostępna w twoim języku i jest pokazana po angielsku.
 cl_empty	Nic nie znaleziono.
-# v4.7.2
+# v2.3.3
 ping_up	Telefon do komputera
 ping_down	Komputer do telefonu
 ping_dir	Kierunek
@@ -487,7 +487,7 @@ term_file	Plik dziennika: %1$s MB
 term_important	Komputer zapisuje w nim tylko ważne wiersze
 term_no_file	Komputer nie zapisuje pliku dziennika, to są wiersze z jego okna
 term_copied	Skopiowane wiersze: %1$s
-# v4.8.8
+# v2.5.0
 back	Wstecz
 allow	Zezwól
 pair_again	Ta aplikacja powstała od nowa. Sparuj komputer jeszcze raz: na komputerze otwórz Ustawienia → Pilot w telefonie i zeskanuj kod QR. Na komputerze nic się nie zmienia.
@@ -733,7 +733,7 @@ pcset_unset	Puste
 pcset_default	Zalecane: %1$s
 pcset_back	Użyj zalecanej
 pcset_more	Zaawansowane
-pcset_old	Komputer potrzebuje do tego wersji 5.3.6 lub nowszej.
+pcset_old	Komputer potrzebuje do tego wersji 2.9.8 lub nowszej.
 pcset_range	Od %1$s do %2$s
 pcset_save	Zapisz
 pcset_open	Jeszcze niezapisane: %1$s
@@ -743,6 +743,46 @@ pcset_sure	Zmień
 pcset_many	Jest więcej. Dodaj słowo do wyszukiwania.
 play_plan	W co grać i jak długo
 play_plan_sub	Które gry, przez ile godzin i w jakiej kolejności
+fc_title	Porównaj ze znajomymi
+fc_view_friends	Znajomi
+fc_view_games	Gra po grze
+fc_load	Wczytaj ponownie
+fc_col_total	Łączne godziny
+fc_col_recent	Ostatnie 2 tygodnie
+fc_col_games	Gry
+fc_col_shared	Wspólne
+fc_col_ahead	W porównaniu z tobą
+fc_col_best	Najwięcej godzin
+fc_me	Ty
+fc_state_private	prywatny
+fc_state_no_hours	ukrywa godziny
+fc_line_place	Jesteś na miejscu %1$s z %2$s.
+fc_line_above	%1$s wyprzedza cię o %2$s.
+fc_line_below	%1$s jest za tobą o %2$s.
+fc_line_two	Wspólne gry: %1$s. Ty masz więcej godzin w %2$s, %3$s w %4$s.
+fc_reading	Odczytuję %1$s z %2$s …
+fc_done	Znajomi z godzinami: %1$s. Bez: %2$s.
+fc_never	Nic jeszcze nie odczytano. „Wczytaj ponownie” zaczyna odczyt.
+fc_err_key	Do tego potrzebny jest twój klucz Steam Web API (Ustawienia → Konto).
+fc_err_closed	Steam nie udostępnia twojej listy znajomych. Czy jest publiczna, a klucz Web API poprawny?
+fc_why_private	%1$s nie pokazuje gier i godzin wszystkim. Może to zmienić tylko %1$s, w ustawieniach prywatności Steam.
+fc_why_no_hours	%s pokazuje gry, ale ukrywa godziny.
+fc_by_total	wszystkie godziny
+fc_by_recent	ostatnie dwa tygodnie
+fc_played	Tylko gry, w które grały obie osoby
+fc_search	Szukaj po nazwie
+fc_show_ahead	Masz więcej
+fc_show_behind	Znajomy ma więcej
+fc_phone_note	PC odczytuje to ze Steam, a Steam pokazuje to wszystkim. Ten telefon tylko to wyświetla i niczego nie zapisuje.
+fc_state_new	jeszcze nie odczytano
+fc_state_error	nie udało się odczytać
+fc_err_limit	Steam zgłasza: zbyt wiele zapytań. Spróbuj później.
+fc_err_offline	Brak połączenia ze Steam.
+fc_err_unknown	Steam nie dał użytecznej odpowiedzi.
+fc_loading	Wczytywanie listy znajomych …
+fc_checked	Ostatnio sprawdzono: %s
+fc_profile	Otwórz profil Steam
+fc_again	Odczytaj ponownie
 fleet_role_read	Tylko podgląd
 fleet_role_control	Sterowanie
 fleet_role_admin	Admin
@@ -973,7 +1013,7 @@ ch_safe_3	Klucze do listów są regularnie wymieniane i wyrzucane. Tego, co kto�
 ch_safe_4	Niechronione: odblokowane lub zainfekowane urządzenie, zrzuty ekranu, ktoś patrzący przez ramię. Dopóki nie porównasz numeru bezpieczeństwa, pierwszy klucz przyjmowany jest na słowo. Przyszłe komputery kwantowe mogłyby otworzyć nagrane listy.
 ch_safe_5	Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
 ch_off_pc	Komunikator jest wyłączony na komputerze.
-ch_missing	Komputer nie oferuje komunikatora. Potrzebna jest wersja 4.9.6 lub nowsza, szyfrowane połączenie i włączony komunikator w ustawieniach.
+ch_missing	Komputer nie oferuje komunikatora. Potrzebna jest wersja 2.5.8 lub nowsza, szyfrowane połączenie i włączony komunikator w ustawieniach.
 ch_note_one	Nowa wiadomość
 ch_note_from	Nowa wiadomość od: %1$s
 ch_note_many	Nowe wiadomości: %1$s
@@ -991,7 +1031,7 @@ chat_burn	Nowe wiadomości niszczą się po przeczytaniu
 chat_key_days	Nowy klucz do listów po
 chat_keep_days	Usuwaj wiadomości na tym urządzeniu po
 ch_sync	Te same ustawienia na wszystkich urządzeniach
-ch_sync_hint	Zmień tu ustawienie, a zmieni się też na pozostałych: w komunikatorze i we wszystkim, co wybierzesz poniżej. Wygląd, kolory, logowania i foldery zawsze zostają na każdym urządzeniu osobno. Między komputerem a jego telefonami jest to włączone od początku (zalecane); każde inne urządzenie zapyta raz. Na początku obowiązują ustawienia urządzenia, na którym to włączysz. Wszędzie potrzebna jest wersja 5.3.5.
+ch_sync_hint	Zmień tu ustawienie, a zmieni się też na pozostałych: w komunikatorze i we wszystkim, co wybierzesz poniżej. Wygląd, kolory, logowania i foldery zawsze zostają na każdym urządzeniu osobno. Między komputerem a jego telefonami jest to włączone od początku (zalecane); każde inne urządzenie zapyta raz. Na początku obowiązują ustawienia urządzenia, na którym to włączysz. Wszędzie potrzebna jest wersja 2.9.7.
 ch_sync_ask	„%1$s” chce mieć te same ustawienia na wszystkich urządzeniach. Dołączyć to urządzenie? Ustawienia tutaj mogą się zmienić, wygląd nie.
 ch_sync_new	Ten telefon ma teraz te same ustawienia co komputer. Wygląd i kolory zostają tu bez zmian.
 ch_sync_ok	Dobrze, zostaw
@@ -1070,7 +1110,7 @@ net_ip_none	nie znaleziono
 net_ip_copied	Skopiowano adres
 net_ip_ask	Sprawdzaj adres w internecie (pyta Cloudflare)
 net_ip_share	Pokazuj adresy tego telefonu na komputerze
-net_old_pc	Do tego program na PC musi mieć wersję v5.2.3 lub nowszą.
+net_old_pc	Do tego program na PC musi mieć wersję v2.8.5 lub nowszą.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

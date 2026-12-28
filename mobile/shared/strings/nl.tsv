@@ -365,7 +365,7 @@ say_game	Open een game in %1$s
 lv_stop	Alles stoppen
 in_start	Start
 in_stop	Stop
-# v4.6.8
+# v2.2.6
 ping_title	Ping naar de pc
 ping_go	Ping!
 ping_hint	Druk, wacht en zie hoeveel milliseconden je pc nodig heeft om te antwoorden.
@@ -401,7 +401,7 @@ cl_preview	voorvertoning
 cl_loading	Wijzigingen worden geladen…
 cl_english	Een deel is nu niet in je taal beschikbaar en staat er in het Engels.
 cl_empty	Niets gevonden.
-# v4.7.2
+# v2.3.3
 ping_up	Telefoon naar pc
 ping_down	Pc naar telefoon
 ping_dir	Richting
@@ -487,7 +487,7 @@ term_file	Logbestand: %1$s MB
 term_important	De pc schrijft er alleen belangrijke regels in
 term_no_file	De pc schrijft geen logbestand, dit zijn de regels uit zijn venster
 term_copied	Regels gekopieerd: %1$s
-# v4.8.8
+# v2.5.0
 back	Terug
 allow	Toestaan
 pair_again	Deze app is helemaal opnieuw gebouwd. Koppel je pc nog één keer: open op de pc Instellingen → Telefoonbediening en scan de QR-code. Op de pc blijft alles zoals het is.
@@ -733,7 +733,7 @@ pcset_unset	Leeg
 pcset_default	Aanbevolen: %1$s
 pcset_back	Aanbeveling gebruiken
 pcset_more	Geavanceerd
-pcset_old	Hiervoor heeft de pc versie 5.3.6 of nieuwer nodig.
+pcset_old	Hiervoor heeft de pc versie 2.9.8 of nieuwer nodig.
 pcset_range	Van %1$s tot %2$s
 pcset_save	Opslaan
 pcset_open	Nog niet opgeslagen: %1$s
@@ -743,6 +743,46 @@ pcset_sure	Wijzigen
 pcset_many	Er is meer. Voeg een woord toe aan de zoekopdracht.
 play_plan	Wat er speelt, en hoelang
 play_plan_sub	Welke games, hoeveel uur en in welke volgorde
+fc_title	Vergelijken met vrienden
+fc_view_friends	Vrienden
+fc_view_games	Spel voor spel
+fc_load	Opnieuw lezen
+fc_col_total	Totale uren
+fc_col_recent	Laatste 2 weken
+fc_col_games	Spellen
+fc_col_shared	Gezamenlijk
+fc_col_ahead	Vergeleken met jou
+fc_col_best	Meeste uren
+fc_me	Jij
+fc_state_private	privé
+fc_state_no_hours	verbergt de uren
+fc_line_place	Je staat op plaats %1$s van %2$s.
+fc_line_above	%1$s ligt %2$s op je voor.
+fc_line_below	%1$s ligt %2$s achter je.
+fc_line_two	Gezamenlijke spellen: %1$s. Jij hebt meer uren in %2$s, %3$s in %4$s.
+fc_reading	%1$s van %2$s lezen …
+fc_done	Vrienden met uren: %1$s. Zonder: %2$s.
+fc_never	Er is nog niets gelezen. “Opnieuw lezen” start het.
+fc_err_key	Hiervoor is je Steam Web API-sleutel nodig (Instellingen → Account).
+fc_err_closed	Steam geeft je vriendenlijst niet vrij. Is die openbaar en klopt de Web API-sleutel?
+fc_why_private	%1$s toont spellen en uren niet aan iedereen. Alleen %1$s kan dat wijzigen, in de privacy-instellingen van Steam.
+fc_why_no_hours	%s toont de spellen, maar verbergt de uren.
+fc_by_total	alle uren
+fc_by_recent	de laatste twee weken
+fc_played	Alleen spellen die beiden hebben gespeeld
+fc_search	Zoeken op naam
+fc_show_ahead	Jij hebt meer
+fc_show_behind	De vriend heeft meer
+fc_phone_note	De pc leest dit bij Steam, en Steam toont het aan iedereen. Deze telefoon laat het alleen zien en bewaart er niets van.
+fc_state_new	nog niet gelezen
+fc_state_error	niet leesbaar
+fc_err_limit	Steam meldt: te veel verzoeken. Probeer het later nog eens.
+fc_err_offline	Geen verbinding met Steam.
+fc_err_unknown	Steam gaf geen bruikbaar antwoord.
+fc_loading	Vriendenlijst laden …
+fc_checked	Laatst gekeken: %s
+fc_profile	Steam-profiel openen
+fc_again	Opnieuw lezen
 fleet_role_read	Alleen kijken
 fleet_role_control	Bedienen
 fleet_role_admin	Beheerder
@@ -973,7 +1013,7 @@ ch_safe_3	De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand
 ch_safe_4	Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
 ch_safe_5	Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
 ch_off_pc	De messenger staat uit op de pc.
-ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 4.9.6 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
+ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 2.5.8 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
 ch_note_one	Nieuw bericht
 ch_note_from	Nieuw bericht van %1$s
 ch_note_many	Nieuwe berichten: %1$s
@@ -991,7 +1031,7 @@ chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
 chat_key_days	Nieuwe briefsleutel na
 chat_keep_days	Berichten op dit apparaat verwijderen na
 ch_sync	Dezelfde instellingen op alle apparaten
-ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Tussen je pc en zijn telefoons staat dit standaard aan (aanbevolen); elk ander apparaat vraagt het je één keer. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 5.3.5 nodig.
+ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Tussen je pc en zijn telefoons staat dit standaard aan (aanbevolen); elk ander apparaat vraagt het je één keer. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 2.9.7 nodig.
 ch_sync_ask	“%1$s” wil op alle apparaten dezelfde instellingen. Meedoen met dit apparaat? De instellingen hier kunnen veranderen, het ontwerp niet.
 ch_sync_new	Deze telefoon heeft nu dezelfde instellingen als je pc. Ontwerp en kleuren blijven hier zoals ze zijn.
 ch_sync_ok	Prima, zo laten
@@ -1070,7 +1110,7 @@ net_ip_none	niet gevonden
 net_ip_copied	Adres gekopieerd
 net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
 net_ip_share	Adressen van deze telefoon op de pc tonen
-net_old_pc	Hiervoor heeft het pc-programma v5.2.3 of nieuwer nodig.
+net_old_pc	Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

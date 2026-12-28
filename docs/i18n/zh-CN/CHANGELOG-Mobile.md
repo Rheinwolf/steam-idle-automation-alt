@@ -4,381 +4,389 @@
 
 手机应用与电脑程序使用相同的版本号，并在每个版本中重新构建。此处缺少的版本表示应用没有变化。
 
-## [5.5.4] – 2026-12-28
+## [3.2.1] – 2026-12-29
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.5.3] – 2026-12-27
+## [3.1.7] – 2026-12-28
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+## [3.1.6] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`)
 
-## [5.5.2] – 2026-12-27
+## [3.1.5] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
 
-## [5.5.1] – 2026-12-27
+## [3.1.4] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`tests/test_phone_parity.py`)
 
-## [5.5.0] – 2026-12-27
+## [3.1.3] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
 
-## [5.4.9] – 2026-12-27
+## [3.1.2] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.4.8] – 2026-12-27
+## [3.1.1] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.4.7] – 2026-12-27
+## [3.1.0] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`)
 
-## [5.4.6] – 2026-12-27
+## [3.0.9] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`CoreTest.kt`)
 
-## [5.4.5] – 2026-12-27
+## [3.0.8] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
 
-## [5.4.4] – 2026-12-27
+## [3.0.7] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.4.3] – 2026-12-27
-
-没有单独的更改。此版本只更改桌面应用。
-
-## [5.4.2] – 2026-12-27
+## [3.0.6] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.4.1] – 2026-12-27
+## [3.0.5] – 2026-12-27
+
+没有单独的更改。此版本只更改桌面应用。
+
+## [3.0.4] – 2026-12-27
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+## [3.0.3] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.3.9] – 2026-12-27
+## [3.0.1] – 2026-12-27
 
 没有单独的更改。此版本只更改桌面应用。
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.7] – 2026-12-27
+## [2.9.9] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.3.1] – 2026-12-26
+## [2.9.3] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.9] – 2026-12-26
+## [2.9.1] – 2026-12-26
 
 没有单独的更改。此版本只更改桌面应用。
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +9 (`mobile/android-native/app/src/test`)
 
-## [5.2.7] – 2026-12-26
+## [2.8.9] – 2026-12-26
 
 没有单独的更改。此版本只更改桌面应用。
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.5] – 2026-12-26
+## [2.8.7] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.2] – 2026-12-26
+## [2.8.4] – 2026-12-26
 
 没有单独的更改。此版本只更改桌面应用。
 
-## [5.2.1] – 2026-12-26
+## [2.8.3] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.0] – 2026-12-26
+## [2.8.2] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.1.6] – 2026-12-26
+## [2.7.8] – 2026-12-26
 
 没有单独的更改。此版本只更改桌面应用。
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
-## [5.1.3] – 2026-12-26
+## [2.7.5] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [5.0.1] – 2026-12-25
+## [2.6.3] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [4.9.0] – 2026-12-25
+## [2.5.2] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.8] – 2026-12-25
+## [2.5.0] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +28 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`)
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +5 (`mobile/test/log_terminal_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +2 (`mobile/test/remote_app_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [4.7.2] – 2026-12-24
+## [2.3.3] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +7 (`mobile/test/shared_test.dart`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 - **Tests:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 ### 新增 – 支持 Liquid Glass 的原生 iPhone 应用
 - **功能不变，原生重建：** 概览、带搜索和筛选的列表、日志、启动/停止、同时运行的游戏数、通过二维码或手动输入配对、证书固定、一次性代码、后台通知和离线提醒——与以前相同的 API。
@@ -387,33 +395,33 @@
 - 适用于浅色、深色、着色以及 iOS 26 透明/着色玻璃外观的 **应用图标**。
 - **Tests:** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 ### 新增 – 启动界面、隐藏电脑、一次性验证码
 - **应用设置**（齿轮图标）：选择启动界面 – 自动（只显示一台电脑时直接打开它）、始终显示列表、上次使用的电脑或固定某台电脑 – 并可在列表中隐藏电脑（仍保持配对并继续通知）。
 - **一次性验证码**和**在新地址找到电脑** – 请看[共同更新日志](CHANGELOG.md)。在 iPhone 上这需要 Apple 的多播权限，侧载安装的应用拿不到；请在那里输入新地址。
 - **Tests:** +3（`app_prefs_test.dart`），使用测试电脑 +2（`live_pc_test.dart`），共 30 个。
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### 新增 – 电脑离线时提醒
 - **离线提醒：** 开启通知后，若之前有响应的电脑连续 15 到 240 分钟无法连接（停电、崩溃、更新重启），应用也会提醒你，每次故障只提醒一次，恢复连接时再通知。可在 *遥控* 页面为每台电脑设置（开，30 分钟）。Android 约每 15 分钟检查一次，iOS 由系统决定何时运行应用。
 - **测试：** 新增 4 个测试（`offline_alarm_test.dart`），共 25 个。
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### 安全 – iPhone 网络保护
 - **iPhone：** 应用不再对所有地址关闭苹果的网络保护（App Transport Security），只允许家庭网络，这正是应用所需；与电脑的连接仍通过其指纹校验。
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### 安全 – 加密连接
-- **校验 PC 指纹：** 连接 3.2.1 及以上版本的 PC 时，应用使用 HTTPS，只接受二维码中的证书。旧版 PC 仍可在不加密的情况下使用。
+- **校验 PC 指纹：** 连接 0.7.7 及以上版本的 PC 时，应用使用 HTTPS，只接受二维码中的证书。旧版 PC 仍可在不加密的情况下使用。
 - **新证书无需扫码：** PC 生成新证书时，应用会校验 PC 提供的证明并自动接受，后台也一样。证明不正确时会停止并要求重新扫码。
 - **手动输入配对：** 应用显示 PC 指纹，供你与 PC 屏幕对照。连接加密时概览显示 🔒。
 - **测试：** 新增 3 个（其中 2 个针对真实的加密 Python 服务器），共 21 个。
 
-## [3.0.8] – 2026-12-19
+## [0.6.5] – 2026-12-19
 
 ### 新增 – Android 和 iPhone 手机应用
 - **一个应用适用两种手机：** 用 Flutter 编写（`mobile/`），Android 和 iPhone 始终拥有相同功能和相同版本。复用了 Flutter 桌面程序的代码（配对码规则、API 版本、搜索规则）。

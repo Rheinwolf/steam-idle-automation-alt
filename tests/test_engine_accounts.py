@@ -128,7 +128,7 @@ class SwitchTest(Base):
         self.assertEqual(set(plans._done), set())
         self.assertNotEqual(playtime_dice.dice().of(730), place, "another account looks like another person")
         path = acc.ProfileStore(self.data).file(A, "settings.json")
-        old = json.loads(path.read_text(encoding="utf-8"))       # as v5.5.3 put it away: no plan yet
+        old = json.loads(path.read_text(encoding="utf-8"))       # as v3.1.6 put it away: no plan yet
         for key in plans.KEYS:
             old["settings"].pop(key)
         old["settings"]["skip_above_hours"] = 77

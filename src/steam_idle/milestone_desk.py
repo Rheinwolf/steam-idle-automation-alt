@@ -1,4 +1,4 @@
-"""Watches the total for :mod:`milestones` and says when there is something to celebrate (v5.4.4) – no window in here."""
+"""Watches the total for :mod:`milestones` and says when there is something to celebrate (v3.0.7) – no window in here."""
 from __future__ import annotations
 
 import dataclasses

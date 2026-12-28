@@ -1,4 +1,4 @@
-"""The browser extension itself (v5.1.6): manifests, texts, permissions, and its logic in Node."""
+"""The browser extension itself (v2.7.8): manifests, texts, permissions, and its logic in Node."""
 from __future__ import annotations
 
 import json
@@ -25,11 +25,11 @@ SCRIPTS = sorted(SOURCE.rglob("*.js"))
 
 class FilesTest(unittest.TestCase):
     def manifests(self):
-        return {kind: json.loads(bl.files(kind, "5.1.6")["manifest.json"]) for kind in bl.KINDS}
+        return {kind: json.loads(bl.files(kind, "2.7.8")["manifest.json"]) for kind in bl.KINDS}
 
     def test_each_browser_gets_its_manifest(self):
         both = self.manifests()
-        self.assertEqual({m["version"] for m in both.values()}, {"5.1.6"})
+        self.assertEqual({m["version"] for m in both.values()}, {"2.7.8"})
         self.assertEqual(both["chrome"]["background"], {"service_worker": "background.js", "type": "module"})
         self.assertNotIn("browser_specific_settings", both["chrome"])
         self.assertEqual(both["firefox"]["background"], {"scripts": ["background.js"], "type": "module"})
@@ -48,7 +48,7 @@ class FilesTest(unittest.TestCase):
             self.assertNotIn("web_accessible_resources", m)
 
     def test_every_named_file_is_there(self):
-        files = bl.files("chrome", "5.1.6")
+        files = bl.files("chrome", "2.7.8")
         m = json.loads(files["manifest.json"])
         named = [*m["icons"].values(), *m["action"]["default_icon"].values(), m["action"]["default_popup"], m["options_ui"]["page"],
                  m["background"]["service_worker"], *m["content_scripts"][0]["js"], *m["content_scripts"][0]["css"]]
@@ -74,13 +74,13 @@ class FilesTest(unittest.TestCase):
 
     def test_zip_for_the_release(self):
         with tempfile.TemporaryDirectory() as folder:
-            one = browser_extension.build(Path(folder) / "a", "5.1.6")
-            two = browser_extension.build(Path(folder) / "b", "5.1.6")
-            self.assertEqual(one.name, "SteamIdleAutomation-v5.1.6-Browser-Extension.zip")
+            one = browser_extension.build(Path(folder) / "a", "2.7.8")
+            two = browser_extension.build(Path(folder) / "b", "2.7.8")
+            self.assertEqual(one.name, "SteamIdleAutomation-v2.7.8-Browser-Extension.zip")
             self.assertEqual(one.read_bytes(), two.read_bytes())
             with zipfile.ZipFile(one) as z:
                 self.assertEqual({n.split("/")[0] for n in z.namelist()}, {"README.md", "chrome", "firefox"})
-                self.assertEqual(json.loads(z.read("firefox/manifest.json"))["version"], "5.1.6")
+                self.assertEqual(json.loads(z.read("firefox/manifest.json"))["version"], "2.7.8")
 
     def test_the_program_brings_it_along(self):
         self.assertIn("browser-extension", (ROOT / "packaging" / "build.py").read_text(encoding="utf-8"))
@@ -115,8 +115,8 @@ assert.deepEqual(cleanSettings(undefined), DEFAULTS);
 assert.deepEqual(cleanSettings({ store: "yes", place: "moon", refresh: 1, badge: "off", extra: 1 }), { ...DEFAULTS, refresh: 5, badge: "off" });
 assert.equal(cleanSettings({ refresh: NaN }).refresh, 15);
 assert.equal(cleanSettings({ refresh: 99999 }).refresh, 600);
-assert.ok(isNewer("5.1.10", "5.1.9") && isNewer("6.0.0", "5.9.9"));
-for (const [a, b] of [["5.1.6", "5.1.6"], ["5.1.5", "5.1.6"], ["", "5.1.6"], [undefined, "5.1.6"], ["5.2", "5.1.6"]]) assert.ok(!isNewer(a, b), a);
+assert.ok(isNewer("5.1.10", "2.8.1") && isNewer("6.0.0", "5.9.9"));
+for (const [a, b] of [["2.7.8", "2.7.8"], ["2.7.7", "2.7.8"], ["", "2.7.8"], [undefined, "2.7.8"], ["5.2", "2.7.8"]]) assert.ok(!isNewer(a, b), a);
 const status = { active: [{}, {}], playtime: { total: 12345, done: 45 } };
 assert.deepEqual(["running", "open", "off"].map((w) => badgeOf(status, w)), ["2", "12k", ""]);
 assert.equal(badgeOf(null, "running"), "");

@@ -156,7 +156,7 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 radio("${t("name_model")}: $phone ${t("ios_recommended")}", p.nameFrom == "model") { put(p.copy(nameFrom = "model")) }
                 radio("${t("name_sys")}: ${system.ifEmpty { t("name_none") }}", p.nameFrom == "system") { put(p.copy(nameFrom = "system")) }
                 radio(t("name_own") + if (p.nameOwn.isEmpty()) "" else ": ${p.nameOwn}", p.nameFrom == "own") { naming = true }
-                // it only counts for the model, not for a name (v5.3.1)
+                // it only counts for the model, not for a name (v2.9.3)
                 val named = ThisPhone.of(p.nameFrom, p.nameOwn, system, "").isNotEmpty()
                 switch(t("name_maker"), p.nameMaker, if (named) t("name_maker_off") else ThisPhone.full) { put(p.copy(nameMaker = it)) }
             }
@@ -235,7 +235,7 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         item { Rows { row(t("forget_pc"), icon = R.drawable.ic_delete, warn = true, end = 0) { forget = true } } }
-        // v5.5.2: at the bottom everything that can be set on the PC, and right above it whether all devices share their settings
+        // v3.1.5: at the bottom everything that can be set on the PC, and right above it whether all devices share their settings
         item { SyncHere(m, open) }
         if (m.has("settings")) item { Rows { row(t("pcset_title"), t("pcset_sub"), R.drawable.ic_tune) { open(Page.Options) } } }
         else if (m.ping != null && pc.encrypted && !pc.demo) item { Rows(t("pcset_title")) { note(t("pcset_old")) } }

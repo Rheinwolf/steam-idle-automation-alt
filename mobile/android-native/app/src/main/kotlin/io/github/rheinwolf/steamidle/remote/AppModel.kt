@@ -13,6 +13,7 @@ import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
@@ -113,7 +114,7 @@ class AppModel(
     var loaded by mutableStateOf(false); private set
     var pcs by mutableStateOf<List<Pc>>(emptyList()); private set
     var prefs by mutableStateOf(Prefs()); private set
-    /** The app before v4.8.8 was paired; this one cannot read its safe. */
+    /** The app before v2.5.0 was paired; this one cannot read its safe. */
     var oldApp by mutableStateOf(false); private set
     var message by mutableStateOf<String?>(null)
     /** The page a tapped notification asks for, until it is open. */
@@ -336,14 +337,14 @@ class AppModel(
         loadFleet()
     }
 
-    // ---- the settings of the program (v5.3.6) ----
+    // ---- the settings of the program (v2.9.8) ----
     var optionMenu by mutableStateOf<OptionMenu?>(null); private set
     var optionPages by mutableStateOf<Map<String, OptionPage>>(emptyMap()); private set
     var optionHits by mutableStateOf<OptionHits?>(null); private set
     var optionError by mutableStateOf(""); private set
     /** What is on its way to the PC: shown at once, because the answer takes a moment through the mailbox. */
     var setting by mutableStateOf<Map<String, Any>>(emptyMap()); private set
-    /** v5.5.3: changed here, but not saved yet. The PC knows nothing of it before "Save". */
+    /** v3.1.6: changed here, but not saved yet. The PC knows nothing of it before "Save". */
     var optionDrafts by mutableStateOf<Map<String, Any>>(emptyMap()); private set
     private var searched = ""
     private val oneByOne = Mutex()
@@ -424,7 +425,7 @@ class AppModel(
         }
     }
 
-    /** The Save button (v5.5.3): all changes in one go. The PC then stops the games and begins again once. */
+    /** The Save button (v3.1.6): all changes in one go. The PC then stops the games and begins again once. */
     suspend fun saveOptions(group: String) {
         val pc = current ?: return
         try {
@@ -449,7 +450,7 @@ class AppModel(
         if (searched.isNotEmpty()) findOptions(searched)
     }
 
-    /** Presses a button of the PC's settings page (v5.5.2). */
+    /** Presses a button of the PC's settings page (v3.1.5). */
     suspend fun pressOption(key: String) {
         val pc = current ?: return
         try {
@@ -462,7 +463,7 @@ class AppModel(
         }
     }
 
-    /** The goals of the total playtime that are behind, and how their picture looks (PC v5.4.4+). */
+    /** The goals of the total playtime that are behind, and how their picture looks (PC v3.0.7+). */
     val party: Party? get() = details?.optJSONObject("party")?.let(::Party)?.takeIf { it.reached.isNotEmpty() }
     /** A goal of the last two weeks whose picture was not looked at yet. */
     val freshGoal: Reached? get() = party?.fresh(prefs.partySeen[openId] ?: 0)
@@ -483,7 +484,7 @@ class AppModel(
     var askingLadder by mutableStateOf(false); private set
     val ladderAsk get() = details?.optJSONObject("rank")?.optJSONObject("ladder_ask")?.let(::LadderAsk)
 
-    /** null on a PC before v5.4.2 */
+    /** null on a PC before v3.0.4 */
     val cards get() = details?.optJSONObject("cards")?.let(::Cards)
     /** When the page was opened, in Unix seconds: what came after that stands out. */
     var cardsSince by mutableStateOf(0L); private set
@@ -518,10 +519,13 @@ class AppModel(
         }
     }
     suspend fun review(year: Int) = ask { it.review(year) }
+    /** The PC hands the comparison with friends to this phone (v3.2.1). */
+    val friendsOn get() = has("friends") && status?.me?.friends == true
+    suspend fun friends(ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.friends(ask, offset, limit, opened) }
     suspend fun game(appid: Int) = ask { it.game(appid) }
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 
-    // ---- voice commands (v5.4.8) ----
+    // ---- voice commands (v3.1.1) ----
     /** The PC understands sentences, and this phone may do more than look. */
     val voiceOn get() = has("voice") && can("game_toggle")
     var heard by mutableStateOf<Heard?>(null); private set
@@ -568,7 +572,7 @@ class AppModel(
     /** The self-destruct mode while its timer runs: lives here, so turning the phone does not start the timer again. */
     var armed by mutableStateOf<Armed?>(null); private set
 
-    /** v5.4.0: the PC lets no phone start it. The green page lies over the app. */
+    /** v3.0.2: the PC lets no phone start it. The green page lies over the app. */
     var spared by mutableStateOf(false)
 
     fun arm() {
@@ -761,7 +765,7 @@ class AppModel(
         ask { it.pings(PingHistory.since(period, System.currentTimeMillis())) }?.let { if (prefs.pingPeriod == period) pingHistory = it }
     }
 
-    // ---- internet and addresses (v5.2.3) ----
+    // ---- internet and addresses (v2.8.5) ----
     /** What the PC says about it, null = not loaded. */
     var netBook by mutableStateOf<NetBook?>(null); private set
     var addresses by mutableStateOf<List<Address>?>(null); private set
@@ -910,7 +914,7 @@ class AppModel(
     /** The invitation tried last and the key made for it: when the answer gets lost, the same phone asks again and not a second one. */
     private var asked: Pair<RelayWay, String>? = null
 
-    /** Through the mailbox, from anywhere (v5.1.0). The PC never hears of the shared code, and this phone never learns it. */
+    /** Through the mailbox, from anywhere (v2.7.2). The PC never hears of the shared code, and this phone never learns it. */
     private suspend fun join(invite: RelayWay): Pc {
         val known = pcs.firstOrNull { it.relay?.url == invite.url && !it.gone }
         val key = asked?.takeIf { it.first == invite }?.second ?: known?.key?.ifEmpty { null } ?: random(32).b64()

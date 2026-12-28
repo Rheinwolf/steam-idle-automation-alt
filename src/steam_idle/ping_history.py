@@ -1,4 +1,4 @@
-"""v4.7.2: every ping between phone and PC, kept in ``steam_cache.db`` so the phones can show a history.
+"""v2.3.3: every ping between phone and PC, kept in ``steam_cache.db`` so the phones can show a history.
 
 Two directions, each measured by the clock of the side that starts it, so neither clock has to be right:
 

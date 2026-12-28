@@ -1,4 +1,4 @@
-"""Texts of the auto rules for Steam collections (v3.9.6), merged into :data:`i18n.TEXTS` at import.
+"""Texts of the auto rules for Steam collections (v1.5.3), merged into :data:`i18n.TEXTS` at import.
 
 All 17 languages in one file.
 """

@@ -1,4 +1,4 @@
-"""v4.4.7: window and overview first, the rest one by one; a start before a restart is not lost."""
+"""v2.0.4: window and overview first, the rest one by one; a start before a restart is not lost."""
 
 import struct
 import tempfile

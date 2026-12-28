@@ -1,4 +1,4 @@
-"""v5.4.8: what somebody says to the phone becomes the right command, in every language."""
+"""v3.1.1: what somebody says to the phone becomes the right command, in every language."""
 import sys
 import time
 import unittest
@@ -179,7 +179,7 @@ class OverTheLine(unittest.TestCase):
         from fake_pc import FakeBridge
         self.bridge = FakeBridge()
         self.bridge.remote_snapshot = lambda appid=0: snap(("Portal 2",))
-        self.server = rs.RemoteServer(rs.UiThreadBridge(self.bridge, lambda fn: fn()), version="5.4.8")
+        self.server = rs.RemoteServer(rs.UiThreadBridge(self.bridge, lambda fn: fn()), version="3.1.1")
         self.port = free_port()
         self.server.start(self.port, "ABCD2345", host="127.0.0.1")
         self.addCleanup(self.server.stop)

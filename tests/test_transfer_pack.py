@@ -1,4 +1,4 @@
-"""v3.7.9: transfer package (Argon2id + AES-256-GCM) to move the secrets to another PC."""
+"""v1.3.6: transfer package (Argon2id + AES-256-GCM) to move the secrets to another PC."""
 
 import base64
 import json

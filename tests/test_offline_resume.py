@@ -1,4 +1,4 @@
-"""v3.2.8: an internet outage never marks Free Packages as failed – the claimer waits and resumes."""
+"""v0.8.4: an internet outage never marks Free Packages as failed – the claimer waits and resumes."""
 
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ class ClaimerRidesOutOutageTests(unittest.TestCase):
         self.assertIn(("app:7", CLAIM_OFFLINE), events)
 
     def test_long_outage_never_fakes_a_cooldown(self) -> None:
-        # Five packages in a row fail while offline: before v3.2.8 this looked like Steam's limit.
+        # Five packages in a row fail while offline: before v0.8.4 this looked like Steam's limit.
         online = _Online(down=50)
         state = {"n": 0}
 

@@ -9,45 +9,45 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 |---|---|---|
 | `api_key` | empty | Steam Web API key (optional, 32 characters) |
 | `steam_id` | auto | your 17-digit SteamID64 |
-| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; applies after a restart (3.8.3) |
-| `setup_show` | `first` | Show the setup assistant: `first` (Only the first time), `always` (At every start), `never` (Never). It goes through the most important settings step by step. After a start with the computer or an update it never opens by itself. (5.2.9) |
+| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; applies after a restart (1.4.0) |
+| `setup_show` | `first` | Show the setup assistant: `first` (Only the first time), `always` (At every start), `never` (Never). It goes through the most important settings step by step. After a start with the computer or an update it never opens by itself. (2.9.1) |
 | `steam_path` | auto | Steam folder |
 | `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | `update_mode` = `off`: Still look for new versions and only tell me |
-| `update_mode` | `load` | Automatic updates: `off` = Off, `load` = Only load, and tell me when the update is ready (recommended), `auto` = Install by itself, running games keep going (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Look for updates when the program starts / While it is running, look for updates: `every` = Again and again after a while (recommended), `push` = As soon as a version comes out (push) (4.2.0, 4.2.8) |
-| `update_check_every` / `update_check_unit` | 6 / `hours` | Look every (1–999) / Unit: `minutes` = minutes, `hours` = hours, `days` = days, `weeks` = weeks, `months` = months (30 days) (4.2.0) |
-| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: to be safe, still look every (hours) / Push: after the message, wait a random time of up to (seconds) (4.2.8) |
-| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Good moment: `unused` = When I have not used this program for a while (recommended), `away` = When nobody is at the PC (no mouse, no keyboard), `no_games` = When no game is running here, `start` = Only right after the program was started, `now` = At once, as soon as it is loaded / Wait for this long without use (minutes) (4.2.0) |
-| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Only install at certain hours of the day / From (hour, 0 to 23) / Until (hour, 0 to 23) (4.2.0) |
-| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Announce it this long before (seconds, 0 = not at all) / “Later” means: ask again after (hours) / Tell me afterwards what was installed (4.2.0) |
-| `qt_update_note` | `system` | Show update notices: `system` = As a Windows notification, `window` = In the program window, `both` = Both. If Windows keeps the notification to itself (switched off, focus session), it appears in the window. (4.7.3) |
-| `qt_title_update` / `qt_title_log` | true / true | Update button in the title bar / Changelog button in the title bar (4.7.3) |
-| `qt_title_click` | `now` | A click on “Update to v…”: `now` = Updates right away, `window` = Shows first what is new (4.7.3) |
-| `qt_update_card` | true | Small card while the window is away for an update. Says that an update is running. Not shown if the window was hidden or minimised. (4.7.3) |
-| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Only install versions that have been out for at least (hours) / Leave at least this much time between two automatic updates (hours) (4.2.0) |
-| `update_unfinished` | `previous` | When the newest version is still being built: `previous` = Take the newest finished version (recommended), `wait` = Wait for the newest version, `early` = Take it as soon as the file for this PC is there (4.1.4) |
-| `update_pending_minutes` | 15 | While a version is being built, look again every (minutes) (4.1.4) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Language of the change log ("" = Same as the program) / Change log: also show the phone app / Change log: also show the lines about new tests (4.1.4) |
-| `update_back_updates` | "stay" | Automatic updates after a downgrade: `stay` = Off, but still tell me about new versions / `quiet` = Off, and do not look for new versions / `keep` = Leave as they are (may pull the program up again at once) (4.6.3) |
-| `update_back_backup` / `update_back_keep` | true / 5 | Copy settings and lists before a downgrade / Keep this many of these copies, 1–50 (4.6.3) |
-| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | A Setup you start yourself may update the program while it runs: games keep going, the program restarts by itself. Off: the Setup asks and closes the program first, as before. The games stop then. / Wait this long for the Setup at most (minutes), 1–60 (4.1.6) |
+| `update_mode` | `load` | Automatic updates: `off` = Off, `load` = Only load, and tell me when the update is ready (recommended), `auto` = Install by itself, running games keep going (1.7.7) |
+| `update_check_start` / `update_check_plan` | true / `every` | Look for updates when the program starts / While it is running, look for updates: `every` = Again and again after a while (recommended), `push` = As soon as a version comes out (push) (1.7.7, 1.8.5) |
+| `update_check_every` / `update_check_unit` | 6 / `hours` | Look every (1–999) / Unit: `minutes` = minutes, `hours` = hours, `days` = days, `weeks` = weeks, `months` = months (30 days) (1.7.7) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: to be safe, still look every (hours) / Push: after the message, wait a random time of up to (seconds) (1.8.5) |
+| `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Good moment: `unused` = When I have not used this program for a while (recommended), `away` = When nobody is at the PC (no mouse, no keyboard), `no_games` = When no game is running here, `start` = Only right after the program was started, `now` = At once, as soon as it is loaded / Wait for this long without use (minutes) (1.7.7) |
+| `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Only install at certain hours of the day / From (hour, 0 to 23) / Until (hour, 0 to 23) (1.7.7) |
+| `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Announce it this long before (seconds, 0 = not at all) / “Later” means: ask again after (hours) / Tell me afterwards what was installed (1.7.7) |
+| `qt_update_note` | `system` | Show update notices: `system` = As a Windows notification, `window` = In the program window, `both` = Both. If Windows keeps the notification to itself (switched off, focus session), it appears in the window. (2.3.5) |
+| `qt_title_update` / `qt_title_log` | true / true | Update button in the title bar / Changelog button in the title bar (2.3.5) |
+| `qt_title_click` | `now` | A click on “Update to v…”: `now` = Updates right away, `window` = Shows first what is new (2.3.5) |
+| `qt_update_card` | true | Small card while the window is away for an update. Says that an update is running. Not shown if the window was hidden or minimised. (2.3.5) |
+| `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Only install versions that have been out for at least (hours) / Leave at least this much time between two automatic updates (hours) (1.7.7) |
+| `update_unfinished` | `previous` | When the newest version is still being built: `previous` = Take the newest finished version (recommended), `wait` = Wait for the newest version, `early` = Take it as soon as the file for this PC is there (1.7.1) |
+| `update_pending_minutes` | 15 | While a version is being built, look again every (minutes) (1.7.1) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Language of the change log ("" = Same as the program) / Change log: also show the phone app / Change log: also show the lines about new tests (1.7.1) |
+| `update_back_updates` | "stay" | Automatic updates after a downgrade: `stay` = Off, but still tell me about new versions / `quiet` = Off, and do not look for new versions / `keep` = Leave as they are (may pull the program up again at once) (2.2.0) |
+| `update_back_backup` / `update_back_keep` | true / 5 | Copy settings and lists before a downgrade / Keep this many of these copies, 1–50 (2.2.0) |
+| `setup_live_update` / `setup_live_wait_minutes` | true / 10 | A Setup you start yourself may update the program while it runs: games keep going, the program restarts by itself. Off: the Setup asks and closes the program first, as before. The games stop then. / Wait this long for the Setup at most (minutes), 1–60 (1.7.3) |
 | `autostart` | off | start with the PC (one sign-in entry per edition) |
 | `autostart_resume` | on | after a restart, continue the modes that were running |
 | `autostart_minimized` | on | start minimized when started with the PC |
 | `autostart_delay` | 60 | seconds to wait after sign-in before continuing (0–900); also waits for Steam |
-| `start_order` | `staged` | `staged` = window and overview first, the rest one by one, `together` = everything at once (4.4.7) |
+| `start_order` | `staged` | `staged` = window and overview first, the rest one by one, `together` = everything at once (2.0.4) |
 | `start_wait_seconds` | `3` | `staged`: seconds to wait after the overview is there (0–120) |
 | `start_pause_seconds` | `2` | `staged`: seconds between two parts (0–60) |
 | `start_limit_seconds` | `90` | `staged`: go on without the overview after this many seconds (10–600) |
-| `start_pages` | `quiet` | Pages behind the overview: `quiet` = Build them in a quiet moment after the start (recommended) · `needed` = Only when I open them (saves memory) · `together` = All of them before the window appears (4.9.4) |
-| `start_pages_seconds` | `1` | `quiet`: Mouse must rest this long before the next page (seconds) (0–30) (4.9.4) |
+| `start_pages` | `quiet` | Pages behind the overview: `quiet` = Build them in a quiet moment after the start (recommended) · `needed` = Only when I open them (saves memory) · `together` = All of them before the window appears (2.5.6) |
+| `start_pages_seconds` | `1` | `quiet`: Mouse must rest this long before the next page (seconds) (0–30) (2.5.6) |
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
-| `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |
-| `tray_keep_shown` | on | Keep the icon switched on in the taskbar settings (5.0.8) |
+| `tray_always` | on | Always show the icon next to the clock while the program runs (1.8.7) |
+| `tray_keep_shown` | on | Keep the icon switched on in the taskbar settings (2.7.0) |
 | `remember_window` | on | reopen on the same monitor, spot and size, maximized/fullscreen like last time |
-| `stop_all_buttons` | `both` | Buttons in the window (4.4.0): `both` = Both (recommended) / `stop` = Only "Stop everything" / `quit` = Only "Stop everything and quit" / `none` = None (still in the menu next to the clock) |
+| `stop_all_buttons` | `both` | Buttons in the window (1.9.7): `both` = Both (recommended) / `stop` = Only "Stop everything" / `quit` = Only "Stop everything and quit" / `none` = None (still in the menu next to the clock) |
 | `stop_all_hold` | `manual` | Automatic starts afterwards: `manual` = Rest until I start something (recommended) / `minutes` = Rest for a set time / `none` = Allowed right away (a schedule may start again) |
 | `stop_all_hold_minutes` | 60 | Minutes of rest |
 | `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | What "Stop everything" stops: `playtime` = Playtime / `achievements` = Achievements / `free` = Free Packages / `cards` = Trading cards / `tools` = Market, keys and licence clean-up / `events` = Event helper / `pictures` = Loading store pictures / `scans` = Searches (catalog, free list, prices, wishlist) |
@@ -56,9 +56,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stop_quit_wait_seconds` | 15 | Seconds games get to end cleanly when quitting |
 | `stop_quit_resume` | on | The next automatic start continues what was running |
 | `stop_quit_server` | on | Also end a server mode running in the background |
-| `ui_window` | `qt` | Python (4.0.1 to 4.6.9): which window opened. Without effect since 4.7.0, there is only the Qt window |
-| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
-| `rgb_sync` (4.5.2) | off | Python: Sync the PC lighting with the app. Experimental: not tested with real RGB devices yet. Whether it works for you or not, please tell us in a GitHub issue. |
+| `ui_window` | `qt` | Python (1.5.8 to 2.2.7): which window opened. Without effect since 2.2.8, there is only the Qt window |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (1.5.8): design, own colours and the light running around (place, style, colours, speed, width …) |
+| `rgb_sync` (2.0.9) | off | Python: Sync the PC lighting with the app. Experimental: not tested with real RGB devices yet. Whether it works for you or not, please tell us in a GitHub issue. |
 | `rgb_source` | `auto` | Connection: `auto` = Automatic: OpenRGB, otherwise Windows, `openrgb` = Only OpenRGB, `windows` = Only Windows Dynamic Lighting |
 | `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Address of the OpenRGB server / Port of the OpenRGB server |
 | `rgb_effect` | `app` | Effect: `app` = Like in the window, `loop`, `comet`, `pulse`, `static` |
@@ -69,26 +69,26 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rgb_seconds` / `rgb_fps` | 0 / 30 | Seconds per lap (0 = like in the window) / Pictures per second (30 recommended) |
 | `rgb_reverse` / `rgb_restore` | off / on | Run the other way round / Put the old lighting back afterwards |
 | `rgb_skip` | [] | Devices that take part: ✗ |
-| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
-| `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
-| `qt_list_same` | `true` | Lists of the same height in every mode (recommended) (5.4.3) |
-| `qt_list_where` | `modes` | Which lists share the height: `modes` = Playtime, achievements, free packages / `all` = All pages with a large list (5.4.3) |
-| `qt_list_rows` | `0` | Rows shown at most (0 = as many as fit), 0–200 (5.4.3) |
-| `qt_zoom_snap` | `true` | Zoom steps snap to whole rows (recommended) (5.4.3) |
-| `qt_zoom_rows` | `1` | Rows more or fewer per zoom step (1 recommended), 1–5 (5.4.3) |
-| `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
-| `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
-| `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |
-| `review_humor` | on | Year in review: Reference letter with a wink (Python, 4.4.1) |
-| `review_animate` | on | Year in review: Pages and stamp move (Python, 4.4.1) |
-| `review_remind` | on | Year in review: Point to it around New Year (Python, 4.4.1) |
-| `review_steam` | on | Year in review: Page with the numbers of Steam Replay. Asks Steam for your Replay when you open the year in review. Nothing of it is saved. (5.0.6) |
-| `review_steam_compare` | on | Year in review: Show the app's own numbers next to it (5.0.6) |
-| `review_steam_months` | on | Year in review: Hours per month, counted by Steam (5.0.6) |
-| `review_steam_top` | 5 | Year in review: Most played games, counted by Steam (0–10) (5.0.6) |
-| `review_steam_open` | `browser` | Year in review: Open Steam's own page: `browser` = in the browser, `steam` = in Steam (5.0.6) |
-| `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (4.1.5) |
-| `row_numbers` | on | Python: Number the rows of the game lists (only a guide while scrolling, sorts nothing) (4.1.9) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
+| `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom of the lists and of the whole window in percent, menu with its names |
+| `qt_list_same` | `true` | Lists of the same height in every mode (recommended) (3.0.5) |
+| `qt_list_where` | `modes` | Which lists share the height: `modes` = Playtime, achievements, free packages / `all` = All pages with a large list (3.0.5) |
+| `qt_list_rows` | `0` | Rows shown at most (0 = as many as fit), 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | Zoom steps snap to whole rows (recommended) (3.0.5) |
+| `qt_zoom_rows` | `1` | Rows more or fewer per zoom step (1 recommended), 1–5 (3.0.5) |
+| `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 1.9.8) |
+| `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 1.9.8) |
+| `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 1.9.8) |
+| `review_humor` | on | Year in review: Reference letter with a wink (Python, 1.9.8) |
+| `review_animate` | on | Year in review: Pages and stamp move (Python, 1.9.8) |
+| `review_remind` | on | Year in review: Point to it around New Year (Python, 1.9.8) |
+| `review_steam` | on | Year in review: Page with the numbers of Steam Replay. Asks Steam for your Replay when you open the year in review. Nothing of it is saved. (2.6.8) |
+| `review_steam_compare` | on | Year in review: Show the app's own numbers next to it (2.6.8) |
+| `review_steam_months` | on | Year in review: Hours per month, counted by Steam (2.6.8) |
+| `review_steam_top` | 5 | Year in review: Most played games, counted by Steam (0–10) (2.6.8) |
+| `review_steam_open` | `browser` | Year in review: Open Steam's own page: `browser` = in the browser, `steam` = in Steam (2.6.8) |
+| `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (1.7.2) |
+| `row_numbers` | on | Python: Number the rows of the game lists (only a guide while scrolling, sorts nothing) (1.7.6) |
 | `test_appid` | 480 | game for the test button |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | on / off / off | Ask before switching / Show login names / Also allow accounts without a remembered login (Steam then asks for the password) |
 | `account_after` | `none` (`same`, `last`) | Steam accounts – After the switch: `none` = Start nothing, `same` = Continue what was running before, `last` = Start what ran last on that account |
@@ -129,12 +129,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `tripwire_confirm` | 3 | Tripwire – Checks in a row before an alarm (1–20, recommended 3) |
 | `tripwire_repeat_hours` | 24 | Tripwire – Remind me of the same problem after … hours (0 = never, recommended 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | on / on / on / on | Tripwire – Learn how late Steam usually reports, and wait longer if needed (recommended) / Also tell me when it is fine again / Message on this PC / Message on the phone |
-| `tripwire_restart` | on | Tripwire – End and restart a game Steam no longer counts (5.2.4) |
-| `tripwire_catch_up` | on | Tripwire – Make up the time that is missing at Steam (5.2.4) |
-| `tripwire_tries` | 2 | Tripwire – Attempts per game before the app gives up (5.2.4) |
-| `tripwire_done_minutes` | 30 | Tripwire – Finished games: allowed offset in minutes (5.2.4) |
+| `tripwire_restart` | on | Tripwire – End and restart a game Steam no longer counts (2.8.6) |
+| `tripwire_catch_up` | on | Tripwire – Make up the time that is missing at Steam (2.8.6) |
+| `tripwire_tries` | 2 | Tripwire – Attempts per game before the app gives up (2.8.6) |
+| `tripwire_done_minutes` | 30 | Tripwire – Finished games: allowed offset in minutes (2.8.6) |
 | `tripwire_ignore` | empty | Tripwire – Never check these games (AppIDs, separated by commas) |
-| `dice_state` | `any` | What do I play today? – Which games (5.1.8): `any` = all, `new` = never really played, `started` = started, `forgotten` = forgotten |
+| `dice_state` | `any` | What do I play today? – Which games (2.8.0): `any` = all, `new` = never really played, `started` = started, `forgotten` = forgotten |
 | `dice_players` | `any` | What do I play today? – Who plays: `any` = doesn't matter, `solo` = alone, `coop` = together (co-op), `couch` = on one couch, `multi` = multiplayer |
 | `dice_installed` / `dice_genres` | `any` / `[]` | What do I play today? – Installed: `any`, `yes`, `no` / Genre |
 | `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | What do I play today? – Finished in at most … hours [0–500] / Finished in at least … hours [0–500] / At least … % positive reviews [0–100]; 0 = doesn't matter |
@@ -143,7 +143,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | What do I play today? – “Never really played” up to … hours [0–100] / “Forgotten” after … days without playing [1–3650] / Do not repeat the last … suggestions [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | on / on / on | What do I play today? – Only count real playing: take off the time this app idled / Free games too / Games of the Steam family too |
 | `dice_other` / `dice_unknown` / `dice_animate` | off / off / on | What do I play today? – Demos, tools and soundtracks too / Also games whose details are missing / Let the die tumble |
-| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Catch-up calculator – My hours a day (5.4.5): `nonstop` = around the clock, `weeks` = as in the last two weeks, `own` = own number [1–24] |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Catch-up calculator – My hours a day (3.0.8): `nonstop` = around the clock, `weeks` = as in the last two weeks, `own` = own number [1–24] |
 | `chase_lead` | 1 | Catch-up calculator – So many hours ahead count as passed |
 | `chase_still` / `chase_same` / `chase_nonstop` | on / on / on | Catch-up calculator – Show these cases: If they stop / If they go on as before / If they run it 24/7 |
 | `chase_sort` | `hours` | Catch-up calculator – Order: `hours` = most hours first, `soon` = passed soonest first |
@@ -151,7 +151,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `chase_game` / `chase_rivals` | 0 / `{}` | Catch-up calculator – Find a game (AppID) / Player |
 | `dice_conds` / `dice_match` | `[]` / `all` | What do I play today? – Own conditions / A game fits if it meets: `all` = all conditions, `any` = at least one condition |
 | `dice_never` / `dice_last` | `[]` / `[]` | What do I play today? – Never suggested (AppIDs) / Do not repeat the last … suggestions (AppIDs) |
-| `awake_on` | on | PC sleep – Keep the PC awake while something runs (5.1.7) |
+| `awake_on` | on | PC sleep – Keep the PC awake while something runs (2.7.9) |
 | `awake_parts` | `playtime, achievements, free, cards` | PC sleep – Keep awake for: `playtime` = Playtime, `achievements` = Achievements, `free` = Free Packages, `cards` = Card farming |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | off / on / off / off | PC sleep – Keep the screen on as well / Also while something only waits (own game, schedule, internet, Steam) / Also while it only waits for new games / Also on battery |
 | `awake_battery_min` | 30 | PC sleep – On battery only down to (percent) [5–100] |
@@ -161,32 +161,32 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `after_schedule` / `after_respect` / `after_repeat` | off / on / off | PC sleep – The end of a schedule's hours counts as finished / Wait while another program keeps the PC awake (film, download) / Every time (otherwise only once, then it stays on again) |
 | `after_window` / `after_from` / `after_to` | off / 22 / 7 | PC sleep – Only at certain hours / From (hour) / To (hour) |
 | `after_desktop` / `after_phone` | on / on | PC sleep – Message on this PC / Message on the phone |
-| `cost_on` | on | Electricity costs – Show the electricity costs (5.4.6) |
-| `cost_watts` | 60 | Electricity costs – Power draw of the PC while idling (watts) [1–3000] (5.4.6) |
-| `cost_price` / `cost_currency` | 0.373 / `EUR` | Electricity costs – Price per kWh [0–10000] / Currency (5.4.6) |
-| `cost_anyway` | `never` | Electricity costs – Would the PC be on anyway?: `never` = No, it only runs for idling, `hours` = Yes, at certain hours, `always` = Yes, always (5.4.6) |
-| `cost_from` / `cost_to` | 8 / 23 | Electricity costs – On anyway from (hour) / On anyway until (hour) (5.4.6) |
-| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Electricity costs – On these days: `0` = Mon, `1` = Tue, `2` = Wed, `3` = Thu, `4` = Fri, `5` = Sat, `6` = Sun (5.4.6) |
-| `cost_extra_watts` | 5 | Electricity costs – Extra draw of idling while the PC is on anyway (watts) [0–1000] (5.4.6) |
-| `cost_parts` | `playtime, achievements` | Electricity costs – What counts: `playtime` = Playtime, `achievements` = Achievements (5.4.6) |
-| `cost_main` | `month` | Electricity costs – Large number: `today` = Today, `week` = Last 7 days, `month` = This month, `year` = This year, `all` = All recorded (5.4.6) |
-| `cost_night` | off | Electricity costs – Second price at certain hours (night rate) (5.4.6) |
-| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Electricity costs – Second price per kWh [0–10000] / Second price from (hour) / Second price until (hour) (5.4.6) |
-| `net_watch` | on | Internet outage – Notice when the internet is gone (recommended) (4.8.9) |
-| `net_check_minutes` | 1 | Internet outage – Check every … minutes whether the internet is there (1–60, recommended 1) (4.8.9) |
-| `net_compare` | on | Internet outage – Compare with Steam afterwards (recommended) (4.8.9) |
-| `net_compare_minutes` | 120 | Internet outage – Give Steam this many minutes to report (30–720, recommended 120) (4.8.9) |
-| `net_catch_up` | on | Internet outage – Catch up on missing playtime and achievements (recommended) (4.8.9) |
-| `net_min_minutes` | 2 | Internet outage – Only report outages from this many minutes (0–120, recommended 2) (4.8.9) |
-| `net_note_back` | on | Internet outage – Tell me when the internet is back (recommended) (4.8.9) |
-| `net_note_result` | on | Internet outage – Tell me what the comparison found (recommended) (4.8.9) |
-| `net_board` | on | Internet outage – Show the result once as a board in the phone app (recommended) (4.8.9) |
-| `net_desktop` | on | Internet outage – Message on this PC (4.8.9) |
-| `net_phone` | on | Internet outage – Message on the phone (4.8.9) |
-| `net_keep` | on | Internet outage – Keep a history of the internet outages. Every outage is written into the cache database of this PC with its start, end and length, and with what the comparison with Steam found. PC and phone show it under "Internet and IP addresses". (5.2.3) |
-| `net_keep_days` | 365 | Internet outage – Keep outages for (days). 0 = forever. At most the newest 5,000 outages are kept. (5.2.3) |
-| `net_keep_short` | on | Internet outage – Also write down short outages without a message (5.2.3) |
-| `net_public_ip` | on | Internet outage – Look up the address on the internet. Asks Cloudflare from which address this PC comes, and only while somebody looks at the overview on the PC or the phone. Nothing else is sent. (5.2.3) |
+| `cost_on` | on | Electricity costs – Show the electricity costs (3.0.9) |
+| `cost_watts` | 60 | Electricity costs – Power draw of the PC while idling (watts) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Electricity costs – Price per kWh [0–10000] / Currency (3.0.9) |
+| `cost_anyway` | `never` | Electricity costs – Would the PC be on anyway?: `never` = No, it only runs for idling, `hours` = Yes, at certain hours, `always` = Yes, always (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | Electricity costs – On anyway from (hour) / On anyway until (hour) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Electricity costs – On these days: `0` = Mon, `1` = Tue, `2` = Wed, `3` = Thu, `4` = Fri, `5` = Sat, `6` = Sun (3.0.9) |
+| `cost_extra_watts` | 5 | Electricity costs – Extra draw of idling while the PC is on anyway (watts) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | Electricity costs – What counts: `playtime` = Playtime, `achievements` = Achievements (3.0.9) |
+| `cost_main` | `month` | Electricity costs – Large number: `today` = Today, `week` = Last 7 days, `month` = This month, `year` = This year, `all` = All recorded (3.0.9) |
+| `cost_night` | off | Electricity costs – Second price at certain hours (night rate) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Electricity costs – Second price per kWh [0–10000] / Second price from (hour) / Second price until (hour) (3.0.9) |
+| `net_watch` | on | Internet outage – Notice when the internet is gone (recommended) (2.5.1) |
+| `net_check_minutes` | 1 | Internet outage – Check every … minutes whether the internet is there (1–60, recommended 1) (2.5.1) |
+| `net_compare` | on | Internet outage – Compare with Steam afterwards (recommended) (2.5.1) |
+| `net_compare_minutes` | 120 | Internet outage – Give Steam this many minutes to report (30–720, recommended 120) (2.5.1) |
+| `net_catch_up` | on | Internet outage – Catch up on missing playtime and achievements (recommended) (2.5.1) |
+| `net_min_minutes` | 2 | Internet outage – Only report outages from this many minutes (0–120, recommended 2) (2.5.1) |
+| `net_note_back` | on | Internet outage – Tell me when the internet is back (recommended) (2.5.1) |
+| `net_note_result` | on | Internet outage – Tell me what the comparison found (recommended) (2.5.1) |
+| `net_board` | on | Internet outage – Show the result once as a board in the phone app (recommended) (2.5.1) |
+| `net_desktop` | on | Internet outage – Message on this PC (2.5.1) |
+| `net_phone` | on | Internet outage – Message on the phone (2.5.1) |
+| `net_keep` | on | Internet outage – Keep a history of the internet outages. Every outage is written into the cache database of this PC with its start, end and length, and with what the comparison with Steam found. PC and phone show it under "Internet and IP addresses". (2.8.5) |
+| `net_keep_days` | 365 | Internet outage – Keep outages for (days). 0 = forever. At most the newest 5,000 outages are kept. (2.8.5) |
+| `net_keep_short` | on | Internet outage – Also write down short outages without a message (2.8.5) |
+| `net_public_ip` | on | Internet outage – Look up the address on the internet. Asks Cloudflare from which address this PC comes, and only while somebody looks at the overview on the PC or the phone. Nothing else is sent. (2.8.5) |
 
 ## Library
 | Key | Default | Meaning |
@@ -196,25 +196,25 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `excluded` | anti-cheat games | never started |
 | `auto_refresh_minutes` | 3 | reload library while running, 0 = off |
 | `watch_for_new_games` | on | standby instead of ending |
-| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | on / on / on | Game pictures – Show pictures in the library list / Look up the picture of newer games at Steam / Fill the gaps from SteamGridDB (4.1.1) |
+| `pic_library` / `pic_steam_lookup` / `pic_sgdb` | on / on / on | Game pictures – Show pictures in the library list / Look up the picture of newer games at Steam / Fill the gaps from SteamGridDB (1.6.8) |
 | `sgdb_key` | empty | SteamGridDB key. Free: sign in there with Steam and copy the key from the API page. It is stored encrypted. |
 | `pic_sgdb_style` | `any` | Style of SteamGridDB pictures: `any` = Best rated, any style, `alternate` = Other artwork, `blurred` = Blurred background, `white_logo` = White logo, `material` = Flat and simple, `no_logo` = Without logo |
 | `pic_sgdb_humor` / `pic_sgdb_nsfw` | off / off | Allow joke pictures / Allow pictures marked as adult |
 | `pic_retry_days` | 14 | Search again for missing pictures after (days), 1–365 |
-| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | on / on / 256 | Python: Read all saved pictures into memory after the start (recommended) / Quietly fetch missing pictures of the whole library from Steam (recommended) / Memory for pictures (MB, 256 recommended), 8–8192 (4.1.5, 4.1.7) |
-| `pic_store_lists` | on | Show pictures in the Store search and Free Packages, too (4.1.7) |
-| `spic_on` / `spic_paused` | off / off | Pictures of the whole Steam store / Paused by you (4.1.7) |
-| `spic_scope` | `store` | Which pictures: `store` = The whole store (library and wishlist first), `library` = Only my library, `wishlist` = Only my wishlist (4.1.7) |
-| `spic_size` | `normal` | Picture size: `small` = Small, 231 x 87 (about 12 KB each), `normal` = Normal, 460 x 215 (about 42 KB each, recommended), `large` = Large, 920 x 430 (about 95 KB each) (4.1.7) |
-| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | on / on / on / on / on / on | Pictures of games / Pictures of DLC / Pictures of demos / Pictures of software / Everything else (soundtracks, videos, mods, hardware) / Also what is not released yet (4.1.7) |
-| `spic_min_reviews` | 0 | Only games with at least this many reviews (0 = all) (4.1.7) |
-| `spic_folder` | "" | Where these pictures are kept (4.1.7) |
-| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | Room for these pictures at most (GB, 0 = no limit) / Always leave this much free on the drive (GB) (4.1.7) |
-| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | Pictures at the same time (6 recommended) / Pictures per second at most (20 recommended, spares Steam's servers) / Speed limit (Mbit/s, 0 = none) (4.1.7) |
-| `spic_when` | `always` | When to load: `always` = Always, in the background (recommended), `idle` = Only when the app does nothing else, `window` = Only at certain hours (4.1.7) |
-| `spic_from_hour` / `spic_to_hour` | 22 / 7 | From (hour, 0–23) / Until (hour, 0–23) (4.1.7) |
-| `spic_pause_playing` / `spic_refresh_days` | on / 90 | Pause while I am playing (recommended) / Look for changed pictures after (days, 0 = never) (4.1.7) |
-| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | on / on / on / on / on | Steam family (borrowed games) (4.1.2) – Read the Steam family / Family (borrowed) / Also list borrowable games I never played / Show the "Owner" column in the library / Read who played which game and when |
+| `qt_pic_preload` / `qt_pic_prefetch` / `qt_pic_memory_mb` | on / on / 256 | Python: Read all saved pictures into memory after the start (recommended) / Quietly fetch missing pictures of the whole library from Steam (recommended) / Memory for pictures (MB, 256 recommended), 8–8192 (1.7.2, 1.7.4) |
+| `pic_store_lists` | on | Show pictures in the Store search and Free Packages, too (1.7.4) |
+| `spic_on` / `spic_paused` | off / off | Pictures of the whole Steam store / Paused by you (1.7.4) |
+| `spic_scope` | `store` | Which pictures: `store` = The whole store (library and wishlist first), `library` = Only my library, `wishlist` = Only my wishlist (1.7.4) |
+| `spic_size` | `normal` | Picture size: `small` = Small, 231 x 87 (about 12 KB each), `normal` = Normal, 460 x 215 (about 42 KB each, recommended), `large` = Large, 920 x 430 (about 95 KB each) (1.7.4) |
+| `spic_games` / `spic_dlc` / `spic_demos` / `spic_software` / `spic_other` / `spic_soon` | on / on / on / on / on / on | Pictures of games / Pictures of DLC / Pictures of demos / Pictures of software / Everything else (soundtracks, videos, mods, hardware) / Also what is not released yet (1.7.4) |
+| `spic_min_reviews` | 0 | Only games with at least this many reviews (0 = all) (1.7.4) |
+| `spic_folder` | "" | Where these pictures are kept (1.7.4) |
+| `spic_cap_gb` / `spic_min_free_gb` | 0 / 5 | Room for these pictures at most (GB, 0 = no limit) / Always leave this much free on the drive (GB) (1.7.4) |
+| `spic_parallel` / `spic_per_second` / `spic_mbit` | 6 / 20 / 0 | Pictures at the same time (6 recommended) / Pictures per second at most (20 recommended, spares Steam's servers) / Speed limit (Mbit/s, 0 = none) (1.7.4) |
+| `spic_when` | `always` | When to load: `always` = Always, in the background (recommended), `idle` = Only when the app does nothing else, `window` = Only at certain hours (1.7.4) |
+| `spic_from_hour` / `spic_to_hour` | 22 / 7 | From (hour, 0–23) / Until (hour, 0–23) (1.7.4) |
+| `spic_pause_playing` / `spic_refresh_days` | on / 90 | Pause while I am playing (recommended) / Look for changed pictures after (days, 0 = never) (1.7.4) |
+| `family_enabled` / `include_family` / `family_show_all` / `family_owner_column` / `family_playtime` | on / on / on / on / on | Steam family (borrowed games) (1.6.9) – Read the Steam family / Family (borrowed) / Also list borrowable games I never played / Show the "Owner" column in the library / Read who played which game and when |
 | `family_idle` / `family_achievements` | off / off | Idle borrowed games (playtime) / Unlock achievements in borrowed games |
 | `family_quiet_days` | 14 | Leave a game alone if others played it in the last … days (0 = off) [0–365] |
 | `family_min_copies` | 1 | Only games the family owns at least … times [1–6] |
@@ -233,22 +233,22 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `slot_share_total` | 32 | Places for both modes together (1–32) |
 | `slot_share_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
 | `slot_share_same_game` | on | If the waiting game is idling itself, it uses its own place |
-| `playlist_active` | `""` | What runs (4.5.1): `""` = Whole library / `@paid` = Paid games only / `@free` = Free games only / `@free_first` = Free games first, then paid games / `@paid_first` = Paid games first, then free games / `@touch` = Play every game for a few minutes (5.4.1) / `id` = Playlists |
+| `playlist_active` | `""` | What runs (2.0.8): `""` = Whole library / `@paid` = Paid games only / `@free` = Free games only / `@free_first` = Free games first, then paid games / `@paid_first` = Paid games first, then free games / `@touch` = Play every game for a few minutes (3.0.3) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (until you stop it) / `total` (until every game has X h) / `each` (X h per game, then stop) / `app` (target from the settings), `hours`, `parallel` (Games at the same time (0 = automatic)), `order` = `list` (as in this list) / `app` (as chosen above the library), `excluded` (Also run games from the exclusion list) |
 | `playlist_paid` | `goal: app` | Paid games only: `goal`, `hours`, `parallel`, `unsold` (Also games Steam no longer sells (price unknown)) |
-| `playlist_split` | `goal: app` | Free games first, then paid games / Paid games first, then free games / Free games only: `goal`, `hours`, `parallel`, `fill` (Let the lower table use places the upper one leaves empty), `unknown` (Games without a price), `family` (Games borrowed from the family) = `free` / `paid` / `skip` (5.4.1) |
-| `touch_minutes` | `5` | Play every game for a few minutes: Minutes per game, 1–600 (5.4.1) |
-| `touch_games` | `all` | Which games: `all` = All games together / `free_first` / `paid_first` / `free` / `paid` (5.4.1) |
-| `touch_extra_minutes` | `1` | Extra minutes, 0–30. Steam counts whole minutes and a little late. With a small reserve the goal is surely reached. (5.4.1) |
-| `touch_parallel` | `0` | Play every game for a few minutes: Games at the same time (0 = automatic), 0–32 (5.4.1) |
-| `run_save_restart` | `all` | When you save while games are running: `all` = Stop all games, then start again / `needed` = Restart only games whose time changes. For the settings with a Save button. The time the games ran counts either way. (5.5.3) |
-| `plan_active` | `""` | Which plan runs: `id` (5.5.4) |
-| `plans` | `[]` | A plan is made of blocks that run one after the other. Every block says which games, how long and in which order. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (5.5.4) |
-| `list_start_tab` | `all` | First list of a view: `all` = All / `open` = Open / `done` = Done / `skipped` = Skipped (5.4.1) |
-| `list_start_when` | `switch` | When to select it: `switch` = Every time you switch to a view / `start` = Only at program start, then each view remembers its list (5.4.1) |
-| `list_start_playtime` | `""` | First list of a view – Playtime: `""` = Same as for all views (5.4.1) |
-| `list_start_achievements` | `""` | First list of a view – Achievements: `""` = Same as for all views / `checked` = Checked (5.4.1) |
-| `list_start_free` | `""` | First list of a view – Free Packages: `""` = Same as for all views (5.4.1) |
+| `playlist_split` | `goal: app` | Free games first, then paid games / Paid games first, then free games / Free games only: `goal`, `hours`, `parallel`, `fill` (Let the lower table use places the upper one leaves empty), `unknown` (Games without a price), `family` (Games borrowed from the family) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | Play every game for a few minutes: Minutes per game, 1–600 (3.0.3) |
+| `touch_games` | `all` | Which games: `all` = All games together / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | Extra minutes, 0–30. Steam counts whole minutes and a little late. With a small reserve the goal is surely reached. (3.0.3) |
+| `touch_parallel` | `0` | Play every game for a few minutes: Games at the same time (0 = automatic), 0–32 (3.0.3) |
+| `run_save_restart` | `all` | When you save while games are running: `all` = Stop all games, then start again / `needed` = Restart only games whose time changes. For the settings with a Save button. The time the games ran counts either way. (3.1.6) |
+| `plan_active` | `""` | Which plan runs: `id` (3.1.7) |
+| `plans` | `[]` | A plan is made of blocks that run one after the other. Every block says which games, how long and in which order. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
+| `list_start_tab` | `all` | First list of a view: `all` = All / `open` = Open / `done` = Done / `skipped` = Skipped (3.0.3) |
+| `list_start_when` | `switch` | When to select it: `switch` = Every time you switch to a view / `start` = Only at program start, then each view remembers its list (3.0.3) |
+| `list_start_playtime` | `""` | First list of a view – Playtime: `""` = Same as for all views (3.0.3) |
+| `list_start_achievements` | `""` | First list of a view – Achievements: `""` = Same as for all views / `checked` = Checked (3.0.3) |
+| `list_start_free` | `""` | First list of a view – Free Packages: `""` = Same as for all views (3.0.3) |
 | `slot_share_resume` | `first` | Paused games continue: `first` = first, before all others / `queue` = in the normal order |
 | `slot_share_batch` | 1 | Make room once this many games wait |
 | `slot_share_wait_minutes` | 60 | … or after this many minutes of waiting (0 = never) |
@@ -260,29 +260,29 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `playtime_order` | `least_left` | order |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / empty | price-per-hour target |
-| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | playthrough time as the target (4.0.7) |
-| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB access, library column, days until IGDB is asked again (4.0.7) |
+| `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | playthrough time as the target (1.6.4) |
+| `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB access, library column, days until IGDB is asked again (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
-| `licence_check` / `licence_retry_days` | on / 7 | Leave out games without a licence / Ask Steam again after (days) [1–365] (4.1.8) |
-| `dlc_check` | on | Leave out achievements of DLCs that are not on the account (4.8.3) |
-| `dlc_archived` | on | Also leave out archived achievements (4.8.3) |
-| `dlc_button` | on | Show "Missing DLCs" above the list (4.8.3) |
-| `dlc_prices` | on | Look up what the missing DLCs cost (4.8.3) |
-| `dlc_retry_days` | 7 | Check such games again after (days) (4.8.3) |
-| `dlc_click_minutes` | 10 | Check again after a DLC was opened in Steam (minutes) (4.8.3) |
-| `dlc_price_hours` | 24 | Keep prices of missing DLCs for (hours) (4.8.3) |
-| `achs_on` | on | Page "Sets" in the achievements window (4.9.7) |
-| `achs_run` | on | The automatic run keeps to the goals (4.9.7) |
-| `achs_goal` | 100 | Goal per set (%) (4.9.7) |
-| `achs_goal_dlc` | 100 | Goal per DLC set (%) (4.9.7) |
-| `achs_pick` | common | Which come first below 100 %: `common` = Most common first (recommended), `rare` = Rarest first, `order` = In the game's order, `random` = Random (4.9.7) |
-| `achs_sort` | steam | Order of the sets: `steam` = As on Steam, `name` = By name, `least` = Least progress first, `most` = Most progress first, `size` = Biggest set first (4.9.7) |
-| `achs_show` | all | Sets shown at first: `all` = All sets, `open` = Still to do, `done` = At their goal, `closed` = Out of reach (4.9.7) |
-| `achs_single` | on | Also for games with a single set (4.9.7) |
-| `achs_column` | on | Column "Set" in the list of achievements (4.9.7) |
-| `achs_english` | off | Names of the sets in English (4.9.7) |
+| `licence_check` / `licence_retry_days` | on / 7 | Leave out games without a licence / Ask Steam again after (days) [1–365] (1.7.5) |
+| `dlc_check` | on | Leave out achievements of DLCs that are not on the account (2.4.5) |
+| `dlc_archived` | on | Also leave out archived achievements (2.4.5) |
+| `dlc_button` | on | Show "Missing DLCs" above the list (2.4.5) |
+| `dlc_prices` | on | Look up what the missing DLCs cost (2.4.5) |
+| `dlc_retry_days` | 7 | Check such games again after (days) (2.4.5) |
+| `dlc_click_minutes` | 10 | Check again after a DLC was opened in Steam (minutes) (2.4.5) |
+| `dlc_price_hours` | 24 | Keep prices of missing DLCs for (hours) (2.4.5) |
+| `achs_on` | on | Page "Sets" in the achievements window (2.5.9) |
+| `achs_run` | on | The automatic run keeps to the goals (2.5.9) |
+| `achs_goal` | 100 | Goal per set (%) (2.5.9) |
+| `achs_goal_dlc` | 100 | Goal per DLC set (%) (2.5.9) |
+| `achs_pick` | common | Which come first below 100 %: `common` = Most common first (recommended), `rare` = Rarest first, `order` = In the game's order, `random` = Random (2.5.9) |
+| `achs_sort` | steam | Order of the sets: `steam` = As on Steam, `name` = By name, `least` = Least progress first, `most` = Most progress first, `size` = Biggest set first (2.5.9) |
+| `achs_show` | all | Sets shown at first: `all` = All sets, `open` = Still to do, `done` = At their goal, `closed` = Out of reach (2.5.9) |
+| `achs_single` | on | Also for games with a single set (2.5.9) |
+| `achs_column` | on | Column "Set" in the list of achievements (2.5.9) |
+| `achs_english` | off | Names of the sets in English (2.5.9) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
-| `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (4.4.2) |
+| `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (1.9.9) |
 | `limit_watch_action` | `room` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
 | `limit_watch_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
 | `limit_watch_total` | 32 | Counts as full above this many games (1–32) |
@@ -291,20 +291,20 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `limit_watch_repeat_minutes` | 0 | Remind me every (minutes, 0 = once per game) |
 | `limit_watch_desktop` | on | Notification on this PC |
 | `limit_watch_phone` | on | Message in the phone app |
-| `limit_watch_room_default` | on | The one-time switch to `room` (4.6.0) is done |
+| `limit_watch_room_default` | on | The one-time switch to `room` (2.1.7) is done |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
-| `rank_card` | on | Show the rank hunter on the statistics page (4.3.8) |
-| `rank_cards_first` | on | Show the number cards above the rank hunter (5.3.9) |
-| `rank_view` | `all` | Countdown and goals for: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (4.8.7) |
-| `rank_table` | on | Show the table "everything / paid games only" (4.8.7) |
+| `rank_card` | on | Show the rank hunter on the statistics page (1.9.5) |
+| `rank_cards_first` | on | Show the number cards above the rank hunter (3.0.1) |
+| `rank_view` | `all` | Countdown and goals for: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (2.4.9) |
+| `rank_table` | on | Show the table "everything / paid games only" (2.4.9) |
 | `rank_goal_mode` | `list` | Goals: `list` = from a list / `step` = every so many hours |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | List of goals. Separated by semicolons, 50k is fine. A name makes it a rival: Friend = 40k. Rivals count in both modes. |
 | `rank_step_hours` | 2000 | A goal every … hours |
 | `rank_step_rows` | 5 | How many of them to show |
 | `rank_far_goal` | 100000 | Second goal beside it, in hours (0–100000000). A far goal with a countdown of its own, next to the one of the next step. 0 turns it off; once reached it disappears. |
-| `rank_stripes` | `rows` | Shade the list of places and goals: `rows` = every other row / `columns` = every other column / `both` = rows and columns / `off` = not at all (5.3.9) |
+| `rank_stripes` | `rows` | Shade the list of places and goals: `rows` = every other row / `columns` = every other column / `both` = rows and columns / `off` = not at all (3.0.1) |
 | `rank_clock` | `seconds` | Countdown: `seconds` = to the second / `minutes` = to the minute / `days` = in days |
 | `rank_titles` | on | Show my rank title |
 | `rank_decimals` | 3 | Decimals of the total playtime (0–20). For the big number on the statistics page and in the phone app; small cards stay short. Steam itself only counts minutes, the program counts everything finer live. Its clock ends at nanoseconds: ps, fs and as below that are pure show. |
@@ -318,37 +318,37 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_count_free` | on | Count free games |
 | `rank_count_apps` | on | Count programs |
 | `rank_count_family` | off | Count borrowed family games |
-| `rank_paid_unsold` | off | Count games that are no longer sold as paid (4.8.7) |
-| `rank_ladder` | off | Ask Steam Ladder for my place. Sends your Steam ID and your key to steamladder.com, nothing else. Everything above works without it. (4.5.5) |
+| `rank_paid_unsold` | off | Count games that are no longer sold as paid (2.4.9) |
+| `rank_ladder` | off | Ask Steam Ladder for my place. Sends your Steam ID and your key to steamladder.com, nothing else. Everything above works without it. (2.1.2) |
 | `ladder_key` | `""` | Steam Ladder key. Comes from your account on steamladder.com. It is stored encrypted. |
-| `rank_ladder_area` | `country` | Show rivals from: `country` = my country / `region` = my region (5.3.8) / `world` = the whole world |
-| `rank_ladder_minutes` | 10 | Load the numbers from Steam Ladder again every … minutes. 0 = only with the button. (5.3.8) |
+| `rank_ladder_area` | `country` | Show rivals from: `country` = my country / `region` = my region (3.0.0) / `world` = the whole world |
+| `rank_ladder_minutes` | 10 | Load the numbers from Steam Ladder again every … minutes. 0 = only with the button. (3.0.0) |
 | `rank_ladder_rows` | 5 | How many rivals to show |
-| `rank_ladder_refresh` | on | Have Steam Ladder read my profile again before asking. Without this, your place can be based on old hours. At most every 4 hours. (5.3.0) |
-| `rank_ladder_refresh_hours` | 4 | Have my hours read again every … hours. At fixed times, counted from midnight. 4 = at 0, 4, 8, 12, 16 and 20 o'clock. If Steam Ladder refuses, the app tries again every minute. (5.3.8) |
-| `rank_places` | on | Show the next places, also far below the top 100 (5.3.0) |
-| `rank_place_rows` | 5 | How many next places to show (5.3.0) |
-| `rank_place_step` | 0 | Steps between the places. 1 = every single place. 0 = automatic: round numbers that suit your place. (5.3.0) |
-| `rank_place_since` | `day` | Compare my place with: `day` = the day before, `week` = a week ago, `month` = a month ago, `start` = the very first look (5.3.0) |
-| `party_on` | on | Celebrate when the total playtime reaches a goal (5.4.4) |
-| `party_goals` | `20000` | Goals to celebrate. Separate them with ; and give them a name if you like: 20k; Halfway = 50000 (5.4.4) |
-| `party_source` | `own` | Celebrate: `own` = only these goals / `countdown` = the goals of the countdown / `both` = both (5.4.4) |
-| `party_view` | `all` | The total that counts: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (5.4.4) |
-| `party_late_days` | 7 | Make up for a party up to … days later. For goals that were passed before the app could celebrate them. 0 = never. (5.4.4) |
-| `party_show` | `note` | On the PC: `note` = a small note with a button / `open` = the picture at once, if the window is in front / `off` = nothing, only a line in the statistics (5.4.4) |
-| `party_animate` | on | Let a little confetti fall (5.4.4) |
-| `party_wait_play` | on | Wait while I am playing (5.4.4) |
-| `party_quiet` | on | Wait during the quiet hours (5.4.4) |
-| `party_quiet_from` | 22 | Quiet from (hour) (5.4.4) |
-| `party_quiet_to` | 8 | Quiet until (hour) (5.4.4) |
-| `party_phone` | on | Also tell the phone app (5.4.4) |
-| `party_humor` | on | One dry sentence below the number (5.4.4) |
-| `party_pic_form` | `wide` | Format: `wide` = wide (1920 × 1080) / `square` = square (1080 × 1080) / `story` = upright (1080 × 1920) (5.4.4) |
-| `party_pic_look` | `auto` | Colours: `auto` = like the window / `dark` = dark / `light` = light (5.4.4) |
-| `party_pic_name` | – | Name on the picture. Leave it empty for a picture without a name. (5.4.4) |
-| `party_pic_date` | on | Date on the picture (5.4.4) |
-| `party_pic_days` | on | Days without a break on the picture (5.4.4) |
-| `party_pic_games` | on | Number of games on the picture (5.4.4) |
+| `rank_ladder_refresh` | on | Have Steam Ladder read my profile again before asking. Without this, your place can be based on old hours. At most every 4 hours. (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | Have my hours read again every … hours. At fixed times, counted from midnight. 4 = at 0, 4, 8, 12, 16 and 20 o'clock. If Steam Ladder refuses, the app tries again every minute. (3.0.0) |
+| `rank_places` | on | Show the next places, also far below the top 100 (2.9.2) |
+| `rank_place_rows` | 5 | How many next places to show (2.9.2) |
+| `rank_place_step` | 0 | Steps between the places. 1 = every single place. 0 = automatic: round numbers that suit your place. (2.9.2) |
+| `rank_place_since` | `day` | Compare my place with: `day` = the day before, `week` = a week ago, `month` = a month ago, `start` = the very first look (2.9.2) |
+| `party_on` | on | Celebrate when the total playtime reaches a goal (3.0.7) |
+| `party_goals` | `20000` | Goals to celebrate. Separate them with ; and give them a name if you like: 20k; Halfway = 50000 (3.0.7) |
+| `party_source` | `own` | Celebrate: `own` = only these goals / `countdown` = the goals of the countdown / `both` = both (3.0.7) |
+| `party_view` | `all` | The total that counts: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (3.0.7) |
+| `party_late_days` | 7 | Make up for a party up to … days later. For goals that were passed before the app could celebrate them. 0 = never. (3.0.7) |
+| `party_show` | `note` | On the PC: `note` = a small note with a button / `open` = the picture at once, if the window is in front / `off` = nothing, only a line in the statistics (3.0.7) |
+| `party_animate` | on | Let a little confetti fall (3.0.7) |
+| `party_wait_play` | on | Wait while I am playing (3.0.7) |
+| `party_quiet` | on | Wait during the quiet hours (3.0.7) |
+| `party_quiet_from` | 22 | Quiet from (hour) (3.0.7) |
+| `party_quiet_to` | 8 | Quiet until (hour) (3.0.7) |
+| `party_phone` | on | Also tell the phone app (3.0.7) |
+| `party_humor` | on | One dry sentence below the number (3.0.7) |
+| `party_pic_form` | `wide` | Format: `wide` = wide (1920 × 1080) / `square` = square (1080 × 1080) / `story` = upright (1080 × 1920) (3.0.7) |
+| `party_pic_look` | `auto` | Colours: `auto` = like the window / `dark` = dark / `light` = light (3.0.7) |
+| `party_pic_name` | – | Name on the picture. Leave it empty for a picture without a name. (3.0.7) |
+| `party_pic_date` | on | Date on the picture (3.0.7) |
+| `party_pic_days` | on | Days without a break on the picture (3.0.7) |
+| `party_pic_games` | on | Number of games on the picture (3.0.7) |
 
 ## Achievements
 | Key | Default | Meaning |
@@ -370,35 +370,35 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_pace_friend_speed` | 1 | Speed (2 = twice as fast as the friend) |
 | `ach_pace_missing` | `global` | Achievements the friend does not have: `global` = unlock afterwards by worldwide rate / `blend` = unlock in between, where the worldwide rate fits / `skip` = leave them locked |
 | `ach_pace_fallback` | `global` | When the profile shows nothing for a game: `global` = use the worldwide unlock rates / `skip` = leave the game alone |
-| `ach_pace_more` | – | More profiles (separated by commas) (4.9.2) |
-| `ach_pace_pick` | `first` | With several profiles: `first` = take the first one that fits / `most` = take the one with the most achievements (4.9.2) |
-| `ach_pace_take` | `both` | Take from the profile: `both` = order and pauses / `order` = only the order (4.9.2) |
-| `ach_pace_stretch` | `speed` | Length of a game: `speed` = as in the profile, changed by the speed / `total` = stretch or shrink to the time set below (4.9.2) |
-| `ach_pace_min_cover` | 20 | Achievements with an unlock time the profile must have (%, 0 = any) (4.9.2) |
-| `ach_pace_max_bulk` | 50 | Pass over a profile if more came in one moment (%, 100 = never) (4.9.2) |
-| `ach_pace_keep_days` | 30 | Keep templates (days, 0 = ask Steam every time) (4.9.2) |
-| `ach_pace_night` | off | Unlock nothing at night (4.9.2) |
-| `ach_pace_night_from` | 23 | Quiet from (hour) (4.9.2) |
-| `ach_pace_night_to` | 7 | Quiet until (hour) (4.9.2) |
-| `ach_pace_night_spread` | 45 | Go on at random up to … minutes after the night (4.9.2) |
-| `ach_pace_games` | – | Own profile for this game (4.9.2) |
+| `ach_pace_more` | – | More profiles (separated by commas) (2.5.4) |
+| `ach_pace_pick` | `first` | With several profiles: `first` = take the first one that fits / `most` = take the one with the most achievements (2.5.4) |
+| `ach_pace_take` | `both` | Take from the profile: `both` = order and pauses / `order` = only the order (2.5.4) |
+| `ach_pace_stretch` | `speed` | Length of a game: `speed` = as in the profile, changed by the speed / `total` = stretch or shrink to the time set below (2.5.4) |
+| `ach_pace_min_cover` | 20 | Achievements with an unlock time the profile must have (%, 0 = any) (2.5.4) |
+| `ach_pace_max_bulk` | 50 | Pass over a profile if more came in one moment (%, 100 = never) (2.5.4) |
+| `ach_pace_keep_days` | 30 | Keep templates (days, 0 = ask Steam every time) (2.5.4) |
+| `ach_pace_night` | off | Unlock nothing at night (2.5.4) |
+| `ach_pace_night_from` | 23 | Quiet from (hour) (2.5.4) |
+| `ach_pace_night_to` | 7 | Quiet until (hour) (2.5.4) |
+| `ach_pace_night_spread` | 45 | Go on at random up to … minutes after the night (2.5.4) |
+| `ach_pace_games` | – | Own profile for this game (2.5.4) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Quickest 100 %: order (`effort`, `rarest`, `open`, `progress`, `hours`), most open achievements, lowest rate, lowest progress, which games are left out, weight of rare ones |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | How long worldwide rates stay fresh, games read at the same time, pause between two requests |
 | `ach_guide_*` | `steam` | Guide search: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), own address, extra words, exact phrase, order on Steam |
 | `ach_chart_*` | 90, `day`, `auto` | Chart: period in days (0 = everything), bar per `day`/`week`/`month`/`year`, source, logarithmic scale, running total |
 | `ach_count_library` | on | count every achievement of the library |
-| `ach_count_steam` | on | count like the Steam profile (3.5.2) |
-| `ach_table_on` | on | Show the table "library, free packages, all of Steam" in the Achievements tab (4.6.4) |
-| `ach_table_games` | on | Column with the number of games (4.6.4) |
-| `ach_table_have` | on | Column with what you already have (4.6.4) |
-| `ach_table_gone` | off | Also count games that are no longer sold (4.6.4) |
-| `ach_table_only_games` | off | "Every game on Steam": only real games, no demos or software (4.6.4) |
-| `catalog_cache` | off | cache answers for every app on Steam, not only your library (3.6.2) |
-| `cache_dir` | empty | own folder for all caches; empty = `<data folder>\cache` (3.6.2) |
-| `log_dir` | empty | own folder for the log files; empty = data folder (4.2.6) |
-| `move_compare` | `content` | how a moved copy is compared: `content` or `size` (4.2.6) |
-| `move_originals` | `delete` | originals after a move: `delete` or `keep` (4.2.6) |
-| `connect_settings` | `old` | whose settings count when an old folder is connected: `old` (of the folder) or `new` (of this PC) (4.5.8) |
+| `ach_count_steam` | on | count like the Steam profile (1.0.9) |
+| `ach_table_on` | on | Show the table "library, free packages, all of Steam" in the Achievements tab (2.2.1) |
+| `ach_table_games` | on | Column with the number of games (2.2.1) |
+| `ach_table_have` | on | Column with what you already have (2.2.1) |
+| `ach_table_gone` | off | Also count games that are no longer sold (2.2.1) |
+| `ach_table_only_games` | off | "Every game on Steam": only real games, no demos or software (2.2.1) |
+| `catalog_cache` | off | cache answers for every app on Steam, not only your library (1.1.9) |
+| `cache_dir` | empty | own folder for all caches; empty = `<data folder>\cache` (1.1.9) |
+| `log_dir` | empty | own folder for the log files; empty = data folder (1.8.3) |
+| `move_compare` | `content` | how a moved copy is compared: `content` or `size` (1.8.3) |
+| `move_originals` | `delete` | originals after a move: `delete` or `keep` (1.8.3) |
+| `connect_settings` | `old` | whose settings count when an old folder is connected: `old` (of the folder) or `new` (of this PC) (2.1.5) |
 | `achievements_order` | `progress` | order |
 
 ## Free Packages
@@ -423,234 +423,234 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `free_live_claim` | off | add finds at once, even while Free Packages is not running |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | on / 6 / 30 | remember packages that are not out yet; look at them again every … hours; forget a find after … days |
 | `free_live_catalog` | on | write changed games into the Steam catalog (needs `catalog_cache`) |
-| `free_dlc` | on | Look for free DLCs of every game (4.8.4) |
-| `free_dlc_own` | on | Also games you already have (4.8.4) |
-| `free_dlc_first` | new | In front of the queue: `new` = DLCs of just added games, `all` = All free DLCs, `off` = None, keep the order of the list (4.8.4) |
-| `free_dlc_claim` | new | Add without "Start": `new` = Right after their game was added, `all` = All of them, `off` = Never, only while Free Packages runs (4.8.4) |
-| `free_dlc_always` | on | Even when DLCs are switched off above (4.8.4) |
-| `free_dlc_steam` | off | Open DLCs in Steam that only Steam itself can add (4.8.4) |
-| `free_dlc_tell` | on | Tell me when some were found (4.8.4) |
-| `free_dlc_days` | 14 | Look at a game again after (days) (4.8.4) |
-| `free_dlc_pause_ms` | 1000 | Pause between two questions (ms) (4.8.4) |
-| `pipeline_loop` | on | endless loop: next packages after the cooldown (the other pipeline steps were removed in 3.4.8) |
+| `free_dlc` | on | Look for free DLCs of every game (2.4.6) |
+| `free_dlc_own` | on | Also games you already have (2.4.6) |
+| `free_dlc_first` | new | In front of the queue: `new` = DLCs of just added games, `all` = All free DLCs, `off` = None, keep the order of the list (2.4.6) |
+| `free_dlc_claim` | new | Add without "Start": `new` = Right after their game was added, `all` = All of them, `off` = Never, only while Free Packages runs (2.4.6) |
+| `free_dlc_always` | on | Even when DLCs are switched off above (2.4.6) |
+| `free_dlc_steam` | off | Open DLCs in Steam that only Steam itself can add (2.4.6) |
+| `free_dlc_tell` | on | Tell me when some were found (2.4.6) |
+| `free_dlc_days` | 14 | Look at a game again after (days) (2.4.6) |
+| `free_dlc_pause_ms` | 1000 | Pause between two questions (ms) (2.4.6) |
+| `pipeline_loop` | on | endless loop: next packages after the cooldown (the other pipeline steps were removed in 1.0.5) |
 
 ## Tools
 | Key | Default | Meaning |
 |---|---|---|
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
-| `cards_order` | fewest_drops | Order: `fewest_drops` fewest drops first, `most_drops` most drops first, `least_played` least played first, `most_played` most played first, `name` by name, `appid` by AppID, `random` random (4.0.4) |
-| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Warm-up: first run games below this many hours together (0 = off) / Games at the same time during the warm-up (4.0.4) |
-| `cards_mode` | `sweep` | Trading cards – How: `sweep` = In one sweep (recommended) / `all` = All at the same time / `own` = My own numbers (5.4.2) |
-| `cards_sweep_hours` | 3.0 | Trading cards – Hours a game needs first (5.4.2) |
-| `cards_quick_minutes` | 5 | Trading cards – Look for new cards every (minutes) (5.4.2) |
-| `cards_skip_hours` | 6.0 | Trading cards – Hours without a card until the others go first (5.4.2) |
-| `cards_hold_others` | on | Trading cards – Pause Playtime and Achievements meanwhile (5.4.2) |
-| `cards_tell` | `card` | Trading cards – Message to the phone: `card` = for every card / `game` = for every finished game / `end` = only when everything is done / `off` = never (5.4.2) |
-| `market_sell_enabled` | off | Allow selling (always with a preview and a question) (4.0.4) |
-| `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (4.0.4) |
-| `market_undercut` | 1 | Undercut by (cents) (4.0.4) |
-| `market_adjust_percent` | 0 | Raise or lower the price (%) (4.0.4) |
-| `market_min_price` | 0.05 | Lowest price the buyer pays (4.0.4) |
-| `market_review_above` | 2 | Above this price only one at a time (0 = off) (4.0.4) |
-| `market_keep_copies` | 1 | Copies of each item that stay (4.0.4) |
-| `market_keep_foil` | on | Never sell foil cards (4.0.4) |
-| `market_kinds` | card | “Suggest” picks: `card` Card, `foil` Foil card, `booster` Booster pack, `background` Background, `emoticon` Emoticon, `gems` Gems, `other` Other (4.0.4) |
-| `market_exclude` | "" | Never sell items of these games (AppIDs) (4.0.4) |
-| `market_daily_items` | 50 | Pieces per day at most (0 = no limit) (4.0.4) |
-| `market_daily_value` | 0 | Amount per day at most (0 = no limit) (4.0.4) |
-| `market_price_pause` | 4 | Pause between prices (seconds) (4.0.4) |
-| `market_sell_pause` | 5 | Pause between sales (seconds) (4.0.4) |
-| `market_backoff_minutes` | 5 | Wait after “too many requests” (minutes) (4.0.4) |
-| `market_price_hours` | 12 | Use a price for (hours) (4.0.4) |
-| `market_currency` | 3 | Currency while the wallet is unknown (4.0.4) |
-| `market_destroy_enabled` | off | Allow gems, badges and booster packs (cannot be undone) (4.0.4) |
-| `market_orders_with_prices` | off | “Get prices” also asks for the highest buy order (4.3.2) |
-| `market_order_min_percent` | 70 | Sell to a buy order only from this share of the cheapest offer (%, 0 = always) (4.3.2) |
-| `market_order_levels` | 1 | How many price steps of buy orders are used (4.3.2) |
-| `market_reprice_raise` | on | New prices may also be higher (4.3.2) |
-| `market_reprice_max_drop` | 50 | Never lower a price by more than (%) (4.3.2) |
-| `market_reprice_min_change` | 1 | Leave smaller price changes alone (cents) (4.3.2) |
-| `market_reprice_min_days` | 0 | Only listings that are at least this many days old (4.3.2) |
-| `market_booster_keep` | 0 | Booster packs of each game that stay closed (4.3.2) |
-| `market_booster_gems_keep` | 0 | Gems that are kept (4.3.2) |
-| `market_booster_untradable` | off | Also use gems that make an untradable pack (4.3.2) |
-| `market_booster_max` | 10 | Booster packs made in one go at most (0 = no limit) (4.3.2) |
-| `market_trade_bot` | on | Show missing cards at the trade bot (SteamCardExchange) (4.3.4) |
-| `market_trade_filter` | all | Badge list shows: `all` all badges, `some` only with cards at the trade bot, `complete` only if the trade bot has all missing cards (4.3.4) |
-| `market_trade_max_missing` | 0 | With this filter: missing cards at most (0 = any) (4.3.4) |
-| `market_trade_max_credits` | 0 | With this filter: credits per card at most (0 = any) (4.3.4) |
-| `market_trade_auto` | off | Ask the trade bot whenever the badges are loaded (4.3.4) |
-| `market_trade_details` | on | “Missing cards” also reads the trade bot's page of that game (4.3.4) |
-| `market_trade_hours` | 6 | Use the trade bot's stock for (hours) (4.3.4) |
-| `inventory_filter` | {} | Filter (4.3.6) |
-| `inventory_protect` | [] | Protect / unprotect (4.3.6) |
-| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Sell everything” includes (4.3.6) |
-| `inventory_keep_copies` | 0 | Copies of each item that stay (4.3.6) |
-| `inventory_keep_foil` | off | Never sell foil cards (4.3.6) |
-| `inventory_min_price` | 0.03 | Lowest price the buyer pays (4.3.6) |
-| `inventory_review_above` | 2.0 | Above this price only one at a time (0 = off) (4.3.6) |
-| `inventory_daily_items` | 0 | Pieces per day at most (0 = no limit) (4.3.6) |
-| `inventory_daily_value` | 0.0 | Amount per day at most (0 = no limit) (4.3.6) |
-| `inventory_fresh_hours` | 6 | Before a sale, ask again for prices older than (hours) (4.3.6) |
-| `inventory_autoload` | on | Load the inventory when this page is opened (4.3.6) |
-| `inventory_autoprice` | off | Get the prices right after loading (4.3.6) |
-| `inventory_skip_games` | "" | Do not load the inventories of these games (AppIDs) (4.3.6) |
-| `inventory_load_pause` | 3.0 | Pause between two inventories (seconds) (4.3.6) |
-| `inventory_double` | market | Double-click (4.3.6) |
-| `inventory_columns` | name, game, kind, count, net, total, state | Columns (4.3.6) |
-| `inventory_old_prices` | on | Go on showing old prices (grey) until there are new ones (4.7.6) |
-| `inventory_worth` | on | Write down once a day what the inventory is worth (4.7.6) |
-| `inventory_history_auto` | off | Load the price history together with the prices (one more question per item) (4.7.6) |
-| `inventory_update_days` | 1 | My items (contents and prices) (4.8.2) |
-| `inventory_history_hours` | 168 | Ask for a price history again after (hours) (4.7.6) |
-| `inventory_history_days` | 0 | Days of history to keep per item (0 = everything) (4.7.6) |
-| `inventory_log_keep` | off | How long to keep it (4.7.8) |
-| `inventory_log_own_days` | 60 | Own number of days (older entries are deleted) (4.7.8) |
-| `inventory_log_counts` | on | Write down when the number of pieces changes (4.7.8) |
-| `inventory_log_prices` | on | Write down when the price changes (4.7.8) |
-| `inventory_log_step` | change | How closely to follow prices (4.7.8) |
-| `inventory_log_auto_hours` | 24 | Read the inventory by itself every … hours (0 = only when you press Load) (4.7.8) |
-| `inventory_log_auto_prices` | off | Ask for the prices as well then (one question per item) (4.7.8) |
-| `inventory_log_items` | {} | Keep this item (4.7.8) |
+| `cards_order` | fewest_drops | Order: `fewest_drops` fewest drops first, `most_drops` most drops first, `least_played` least played first, `most_played` most played first, `name` by name, `appid` by AppID, `random` random (1.6.1) |
+| `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Warm-up: first run games below this many hours together (0 = off) / Games at the same time during the warm-up (1.6.1) |
+| `cards_mode` | `sweep` | Trading cards – How: `sweep` = In one sweep (recommended) / `all` = All at the same time / `own` = My own numbers (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Trading cards – Hours a game needs first (3.0.4) |
+| `cards_quick_minutes` | 5 | Trading cards – Look for new cards every (minutes) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Trading cards – Hours without a card until the others go first (3.0.4) |
+| `cards_hold_others` | on | Trading cards – Pause Playtime and Achievements meanwhile (3.0.4) |
+| `cards_tell` | `card` | Trading cards – Message to the phone: `card` = for every card / `game` = for every finished game / `end` = only when everything is done / `off` = never (3.0.4) |
+| `market_sell_enabled` | off | Allow selling (always with a preview and a question) (1.6.1) |
+| `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (1.6.1) |
+| `market_undercut` | 1 | Undercut by (cents) (1.6.1) |
+| `market_adjust_percent` | 0 | Raise or lower the price (%) (1.6.1) |
+| `market_min_price` | 0.05 | Lowest price the buyer pays (1.6.1) |
+| `market_review_above` | 2 | Above this price only one at a time (0 = off) (1.6.1) |
+| `market_keep_copies` | 1 | Copies of each item that stay (1.6.1) |
+| `market_keep_foil` | on | Never sell foil cards (1.6.1) |
+| `market_kinds` | card | “Suggest” picks: `card` Card, `foil` Foil card, `booster` Booster pack, `background` Background, `emoticon` Emoticon, `gems` Gems, `other` Other (1.6.1) |
+| `market_exclude` | "" | Never sell items of these games (AppIDs) (1.6.1) |
+| `market_daily_items` | 50 | Pieces per day at most (0 = no limit) (1.6.1) |
+| `market_daily_value` | 0 | Amount per day at most (0 = no limit) (1.6.1) |
+| `market_price_pause` | 4 | Pause between prices (seconds) (1.6.1) |
+| `market_sell_pause` | 5 | Pause between sales (seconds) (1.6.1) |
+| `market_backoff_minutes` | 5 | Wait after “too many requests” (minutes) (1.6.1) |
+| `market_price_hours` | 12 | Use a price for (hours) (1.6.1) |
+| `market_currency` | 3 | Currency while the wallet is unknown (1.6.1) |
+| `market_destroy_enabled` | off | Allow gems, badges and booster packs (cannot be undone) (1.6.1) |
+| `market_orders_with_prices` | off | “Get prices” also asks for the highest buy order (1.8.9) |
+| `market_order_min_percent` | 70 | Sell to a buy order only from this share of the cheapest offer (%, 0 = always) (1.8.9) |
+| `market_order_levels` | 1 | How many price steps of buy orders are used (1.8.9) |
+| `market_reprice_raise` | on | New prices may also be higher (1.8.9) |
+| `market_reprice_max_drop` | 50 | Never lower a price by more than (%) (1.8.9) |
+| `market_reprice_min_change` | 1 | Leave smaller price changes alone (cents) (1.8.9) |
+| `market_reprice_min_days` | 0 | Only listings that are at least this many days old (1.8.9) |
+| `market_booster_keep` | 0 | Booster packs of each game that stay closed (1.8.9) |
+| `market_booster_gems_keep` | 0 | Gems that are kept (1.8.9) |
+| `market_booster_untradable` | off | Also use gems that make an untradable pack (1.8.9) |
+| `market_booster_max` | 10 | Booster packs made in one go at most (0 = no limit) (1.8.9) |
+| `market_trade_bot` | on | Show missing cards at the trade bot (SteamCardExchange) (1.9.1) |
+| `market_trade_filter` | all | Badge list shows: `all` all badges, `some` only with cards at the trade bot, `complete` only if the trade bot has all missing cards (1.9.1) |
+| `market_trade_max_missing` | 0 | With this filter: missing cards at most (0 = any) (1.9.1) |
+| `market_trade_max_credits` | 0 | With this filter: credits per card at most (0 = any) (1.9.1) |
+| `market_trade_auto` | off | Ask the trade bot whenever the badges are loaded (1.9.1) |
+| `market_trade_details` | on | “Missing cards” also reads the trade bot's page of that game (1.9.1) |
+| `market_trade_hours` | 6 | Use the trade bot's stock for (hours) (1.9.1) |
+| `inventory_filter` | {} | Filter (1.9.3) |
+| `inventory_protect` | [] | Protect / unprotect (1.9.3) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Sell everything” includes (1.9.3) |
+| `inventory_keep_copies` | 0 | Copies of each item that stay (1.9.3) |
+| `inventory_keep_foil` | off | Never sell foil cards (1.9.3) |
+| `inventory_min_price` | 0.03 | Lowest price the buyer pays (1.9.3) |
+| `inventory_review_above` | 2.0 | Above this price only one at a time (0 = off) (1.9.3) |
+| `inventory_daily_items` | 0 | Pieces per day at most (0 = no limit) (1.9.3) |
+| `inventory_daily_value` | 0.0 | Amount per day at most (0 = no limit) (1.9.3) |
+| `inventory_fresh_hours` | 6 | Before a sale, ask again for prices older than (hours) (1.9.3) |
+| `inventory_autoload` | on | Load the inventory when this page is opened (1.9.3) |
+| `inventory_autoprice` | off | Get the prices right after loading (1.9.3) |
+| `inventory_skip_games` | "" | Do not load the inventories of these games (AppIDs) (1.9.3) |
+| `inventory_load_pause` | 3.0 | Pause between two inventories (seconds) (1.9.3) |
+| `inventory_double` | market | Double-click (1.9.3) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Columns (1.9.3) |
+| `inventory_old_prices` | on | Go on showing old prices (grey) until there are new ones (2.3.8) |
+| `inventory_worth` | on | Write down once a day what the inventory is worth (2.3.8) |
+| `inventory_history_auto` | off | Load the price history together with the prices (one more question per item) (2.3.8) |
+| `inventory_update_days` | 1 | My items (contents and prices) (2.4.4) |
+| `inventory_history_hours` | 168 | Ask for a price history again after (hours) (2.3.8) |
+| `inventory_history_days` | 0 | Days of history to keep per item (0 = everything) (2.3.8) |
+| `inventory_log_keep` | off | How long to keep it (2.4.0) |
+| `inventory_log_own_days` | 60 | Own number of days (older entries are deleted) (2.4.0) |
+| `inventory_log_counts` | on | Write down when the number of pieces changes (2.4.0) |
+| `inventory_log_prices` | on | Write down when the price changes (2.4.0) |
+| `inventory_log_step` | change | How closely to follow prices (2.4.0) |
+| `inventory_log_auto_hours` | 24 | Read the inventory by itself every … hours (0 = only when you press Load) (2.4.0) |
+| `inventory_log_auto_prices` | off | Ask for the prices as well then (one question per item) (2.4.0) |
+| `inventory_log_items` | {} | Keep this item (2.4.0) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
-| `savegame_nonsteam` | true | Also look for their saves (recommended) (4.9.3) |
-| `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (4.9.3) |
-| `savegame_nonsteam_hidden` | true | Also those hidden in Steam (4.9.3) |
-| `savegame_nonsteam_unknown` | true | List them even if no save place is known (4.9.3) |
-| `savegame_nonsteam_match` | folder | Find in the database (4.9.3) |
-| `savegame_nonsteam_steam_places` | false | Also check places meant only for the Steam version (4.9.3) |
-| `savegame_nonsteam_folders` | [] | Folders with other games (separated by ;) (4.9.3) |
-| `savegame_own_games` | [] | Own games (4.9.3) |
-| `savegame_registry_machine` | true | Also keys for all users of the PC (restoring them needs administrator rights) (4.9.3) |
-| `savegame_registry_mode` | merge | When restoring (4.9.3) |
-| `savegame_registry_max_kb` | 10240 | Safety brake – at most KB per game (4.9.3) |
-| `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame editor (3.8.4) |
-| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
-| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in plain words, cheat menu and mods (4.0.0) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_nonsteam` | true | Also look for their saves (recommended) (2.5.5) |
+| `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (2.5.5) |
+| `savegame_nonsteam_hidden` | true | Also those hidden in Steam (2.5.5) |
+| `savegame_nonsteam_unknown` | true | List them even if no save place is known (2.5.5) |
+| `savegame_nonsteam_match` | folder | Find in the database (2.5.5) |
+| `savegame_nonsteam_steam_places` | false | Also check places meant only for the Steam version (2.5.5) |
+| `savegame_nonsteam_folders` | [] | Folders with other games (separated by ;) (2.5.5) |
+| `savegame_own_games` | [] | Own games (2.5.5) |
+| `savegame_registry_machine` | true | Also keys for all users of the PC (restoring them needs administrator rights) (2.5.5) |
+| `savegame_registry_mode` | merge | When restoring (2.5.5) |
+| `savegame_registry_max_kb` | 10240 | Safety brake – at most KB per game (2.5.5) |
+| `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame editor (1.4.1) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (1.4.7) |
+| `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in plain words, cheat menu and mods (1.5.7) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | tidy collections |
-| `collections_auto_rules` | [] | own auto rules for collections (3.9.6) |
-| `collections_min_size` | 2 | smallest collection of the built-in rules (3.9.6) |
-| `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (4.3.3) |
-| `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (4.3.3) |
-| `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (4.3.3) |
-| `bundles_auto` | on | Update automatically when the list is too old (4.5.4) |
-| `bundles_cache_hours` | 24 | Too old after (hours) (4.5.4) |
-| `bundles_full_days` | 14 | Look through all numbers again after (days) (4.5.4) |
-| `bundles_pause_ms` | 500 | Pause between questions (ms) (4.5.4) |
-| `bundles_limit` | 5000 | Rows shown at most (0 = all, recommended 5000) (4.5.4) |
-| `bundles_double` | store | Double-click (4.5.4) |
-| `cart_max_items` | 50 | At most per click (4.5.4) |
-| `cart_batch` | 10 | Sent together (4.5.4) |
-| `cart_pause_ms` | 1000 | Pause between two parcels (ms) (4.5.4) |
-| `cart_confirm` | on | Show the list with today's prices first (4.5.4) |
-| `cart_warn_total` | 50 | Ask once more above (€, 0 = never) (4.5.4) |
-| `cart_unmark` | on | Remove the marks afterwards (4.5.4) |
-| `cart_open` | browser | Afterwards (4.5.4) |
-| `pkgs_on` | off | Cache the whole package catalog (4.6.2) |
-| `pkgs_scope` | hidden | How much (4.6.2) |
-| `pkgs_stream` | on | Refresh changed packages from Steam's list of changes (4.6.2) |
-| `pkgs_minutes` | 5 | Look at the list of changes every (minutes) (4.6.2) |
-| `pkgs_full_days` | 30 | Go through everything again after (days) (4.6.2) |
-| `pkgs_recent` | 100000 | Newest package numbers in the short run (4.6.2) |
-| `pkgs_pause_ms` | 500 | Pause between questions (ms) (4.6.2) |
-| `pkgs_single` | off | Show packages with a single game in the pack search, too (4.6.2) |
-| `mkt_on` | off | Keep the whole Steam market in the cache (4.7.6) |
-| `mkt_scope` | all | What to load (4.7.6) |
-| `mkt_auto` | on | Update automatically (4.7.6) |
-| `mkt_days` | 7 | Update every (days) (4.7.6) |
-| `mkt_pause` | 5 | Pause between two questions (seconds) (4.7.6) |
-| `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.7.6) |
-| `mkt_only` | "" | Only these games (AppIDs) (4.7.6) |
-| `mkt_skip` | "" | Leave out these games (AppIDs) (4.7.6) |
-| `mkt_points` | 60 | Earlier prices to keep per item (4.7.6) |
-| `mkt_results` | 1000 | Most hits a search shows (4.7.6) |
-| `mkt_convert` | on | Convert prices into my currency (4.7.6) |
-| `mh_on` | off | Load the price history of every item (4.8.2) |
-| `mh_scope` | all | What to load (4.8.2) |
-| `mh_own_first` | on | My own items before everything else (4.8.2) |
-| `mh_order` | offers | What comes first (4.8.2) |
-| `mh_days` | 0 | Ask Steam for a history again (4.8.2) |
-| `mh_keep_days` | 0 | How much history to keep (4.8.2) |
-| `mh_min_offers` | 0 | Only items with at least this many offers (4.8.2) |
-| `mh_min_price` | 0.0 | Only items from this price (US dollars) (4.8.2) |
-| `mh_only` | "" | Only these games (AppIDs) (4.8.2) |
-| `mh_skip` | "" | Leave out these games (AppIDs) (4.8.2) |
-| `mh_pause` | 8 | Pause between two questions (seconds) (4.8.2) |
-| `mh_adapt` | on | Go slower by itself after "too many requests" (4.8.2) |
-| `mh_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.8.2) |
-| `mh_cap_gb` | 10 | This file may grow to at most (GB) (4.8.2) |
-| `mh_min_free_gb` | 5 | Always leave this much free on the drive (GB) (4.8.2) |
-| `swap_need` | missing | Swap cards – You get (5.0.3) |
-| `swap_fair` | missing | Swap cards – The other person gets (5.0.3) |
-| `swap_keep` | 1 | Swap cards – How many of each card you keep (5.0.3) |
-| `swap_max` | 20 | Swap cards – At most this many swaps per offer (0 = all) (5.0.3) |
-| `swap_foil` | on | Swap cards – Swap foil cards too (foil only for foil) (5.0.3) |
-| `swap_skip_full` | on | Swap cards – Leave out badges that are already at the highest level (5.0.3) |
-| `swap_keep_theirs` | 1 | Swap cards – How many of each card the other person keeps (5.0.3) |
-| `swap_max_loss` | 0.0 | Swap cards – Your card may be worth at most this much more (0 = any amount) (5.0.3) |
-| `swap_skip_games` | – | Swap cards – Skip these games (AppIDs) (5.0.3) |
-| `swap_remember_days` | 3 | Swap cards – Set the cards of an opened offer aside for so many days (0 = no) (5.0.3) |
-| `swap_most` | 50 | Swap cards – At most this many people per search (0 = all) (5.0.3) |
-| `swap_pause` | 8 | Swap cards – Pause between two questions (seconds) (5.0.3) |
-| `swap_login` | off | Swap cards – Read with your own login (also shows inventories open to friends only) (5.0.3) |
-| `swap_fill` | on | Swap cards – Name the cards in the link to the trade page (5.0.3) |
-| `swap_only` | off | Swap cards – Only list people with matching swaps (5.0.3) |
-| `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (5.0.3) |
-| `swap_people` | [] | Swap cards – Add person (5.0.3) |
-| `swap_hidden` | [] | Swap cards – Never ask this person (5.0.3) |
-| `fc_by` | `total` | Compare with friends – The places count: `total` = all hours / `recent` = the last two weeks (5.4.9) |
-| `fc_view` | `friends` | Compare with friends – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (5.4.9) |
-| `fc_open` | on | Compare with friends – Read what is too old when the page opens (5.4.9) |
-| `fc_free` | on | Compare with friends – Count free games that were played (5.4.9) |
-| `fc_private` | on | Compare with friends – Also list friends without visible hours (5.4.9) |
-| `fc_played` | off | Compare with friends – Only games both have played (5.4.9) |
-| `fc_min_hours` | 0 | Compare with friends – Games: only from so many hours (0 = all) [0–10000] (5.4.9) |
-| `fc_skip_games` | – | Compare with friends – Skip these games (AppIDs) (5.4.9) |
-| `fc_most` | 0 | Compare with friends – At most this many friends in one go (0 = all) [0–2000] (5.4.9) |
-| `fc_pause` | 1 | Compare with friends – Pause between two questions (seconds) [0–60] (5.4.9) |
-| `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (5.4.9) |
-| `fc_hidden` | [] | Compare with friends – Never ask this person (5.4.9) |
-| `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (5.0.4) |
-| `boom_what` | `idle` | Self-destruct mode – Kind of self-destruct. "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself. `idle` = The whole library idles / `real` = All installed games for real / `both` = Both: installed ones for real, the rest idles (5.4.0) |
-| `boom_phone` | off | Self-destruct mode – Phones may start this mode. Off (recommended): no phone can start it, not even an admin phone. Stopping always works. This switch can only be changed here on the PC. (5.4.0) |
-| `boom_real_pause` | 5.0 | Self-destruct mode – Real games: pause between two (seconds) (5.4.0) |
-| `boom_real_max` | 0 | Self-destruct mode – Real games: at most (0 = all) (5.4.0) |
-| `boom_real_grace` | 10 | Self-destruct mode – Real games: time to close by themselves (seconds) (5.4.0) |
-| `boom_kinds` | game, free, app, extra, family | Self-destruct mode – What starts (5.0.4) |
-| `boom_excluded` | off | Self-destruct mode – Also start excluded games (5.0.4) |
-| `boom_wave` | 10 | Self-destruct mode – Games per wave (5.0.4) |
-| `boom_wave_pause` | 1.0 | Self-destruct mode – Pause between two waves (seconds) (5.0.4) |
-| `boom_minutes` | 0 | Self-destruct mode – End after (minutes, 0 = until I stop it) (5.0.4) |
-| `boom_min_free_mb` | 0 | Self-destruct mode – Emergency brake: end below (MB of free memory, 0 = off) (5.0.4) |
-| `boom_low_priority` | on | Self-destruct mode – Leave the processor to Windows and the log first (5.0.4) |
-| `boom_resume` | on | Self-destruct mode – Afterwards carry on with what ran before (5.0.4) |
-| `boom_backup` | on | Self-destruct mode – Back up settings and databases before the start (5.0.4) |
-| `boom_beat_seconds` | 1.0 | Self-destruct mode – Crash log: note the state every (seconds) (5.0.4) |
-| `boom_keep_logs` | 10 | Self-destruct mode – Crash logs to keep (5.0.4) |
-| `mw_on` | on | Price alarm – Check the prices of the watch list (recommended) (4.9.9) |
-| `mw_minutes` | 30 | Price alarm – Check every … minutes (4.9.9) |
-| `mw_desktop` | on | Price alarm – Message on this PC (4.9.9) |
-| `mw_phone` | on | Price alarm – Message on the phone (4.9.9) |
-| `mw_quiet` | off | Price alarm – Quiet hours: no alarm during this time (4.9.9) |
-| `mw_quiet_from` | 22 | Price alarm – Quiet from (hour) (4.9.9) |
-| `mw_quiet_to` | 8 | Price alarm – Quiet until (hour) (4.9.9) |
-| `mw_quiet_do` | later | Price alarm – Alarms from the quiet hours (4.9.9) |
-| `mw_new_drop` | 10 | Price alarm – Tell me when it falls by … % (0 = no) (4.9.9) |
-| `mw_new_rise` | 0 | Price alarm – Tell me when it rises by … % (0 = no) (4.9.9) |
-| `mw_new_days` | 7 | Price alarm – The change counts within (4.9.9) |
-| `mw_new_once` | off | Price alarm – Ring only once, then switch off (4.9.9) |
-| `mw_source` | lowest | Price alarm – Which price counts (4.9.9) |
-| `mw_confirm` | 1 | Price alarm – Only ring after this many checks in a row (4.9.9) |
-| `mw_rearm` | 3 | Price alarm – Ready to ring again once the price has gone back by … % (4.9.9) |
-| `mw_more` | 10 | Price alarm – Ring again if the price moves another … % (0 = no) (4.9.9) |
-| `mw_repeat_hours` | 0 | Price alarm – Remind me every … hours while it lasts (0 = no) (4.9.9) |
-| `mw_min_sold` | 0 | Price alarm – Only ring if at least this many were sold in 24 hours (4.9.9) |
-| `mw_pause` | 8 | Price alarm – Pause between two questions (seconds) (4.9.9) |
-| `mw_adapt` | on | Price alarm – Go slower by itself after "too many requests" (4.9.9) |
-| `mw_rest_minutes` | 5 | Price alarm – Break after "too many requests" (minutes, doubles each time) (4.9.9) |
-| `mw_log_most` | 200 | Price alarm – How many past alarms to keep (4.9.9) |
+| `collections_auto_rules` | [] | own auto rules for collections (1.5.3) |
+| `collections_min_size` | 2 | smallest collection of the built-in rules (1.5.3) |
+| `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (1.9.0) |
+| `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (1.9.0) |
+| `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (1.9.0) |
+| `bundles_auto` | on | Update automatically when the list is too old (2.1.1) |
+| `bundles_cache_hours` | 24 | Too old after (hours) (2.1.1) |
+| `bundles_full_days` | 14 | Look through all numbers again after (days) (2.1.1) |
+| `bundles_pause_ms` | 500 | Pause between questions (ms) (2.1.1) |
+| `bundles_limit` | 5000 | Rows shown at most (0 = all, recommended 5000) (2.1.1) |
+| `bundles_double` | store | Double-click (2.1.1) |
+| `cart_max_items` | 50 | At most per click (2.1.1) |
+| `cart_batch` | 10 | Sent together (2.1.1) |
+| `cart_pause_ms` | 1000 | Pause between two parcels (ms) (2.1.1) |
+| `cart_confirm` | on | Show the list with today's prices first (2.1.1) |
+| `cart_warn_total` | 50 | Ask once more above (€, 0 = never) (2.1.1) |
+| `cart_unmark` | on | Remove the marks afterwards (2.1.1) |
+| `cart_open` | browser | Afterwards (2.1.1) |
+| `pkgs_on` | off | Cache the whole package catalog (2.1.9) |
+| `pkgs_scope` | hidden | How much (2.1.9) |
+| `pkgs_stream` | on | Refresh changed packages from Steam's list of changes (2.1.9) |
+| `pkgs_minutes` | 5 | Look at the list of changes every (minutes) (2.1.9) |
+| `pkgs_full_days` | 30 | Go through everything again after (days) (2.1.9) |
+| `pkgs_recent` | 100000 | Newest package numbers in the short run (2.1.9) |
+| `pkgs_pause_ms` | 500 | Pause between questions (ms) (2.1.9) |
+| `pkgs_single` | off | Show packages with a single game in the pack search, too (2.1.9) |
+| `mkt_on` | off | Keep the whole Steam market in the cache (2.3.8) |
+| `mkt_scope` | all | What to load (2.3.8) |
+| `mkt_auto` | on | Update automatically (2.3.8) |
+| `mkt_days` | 7 | Update every (days) (2.3.8) |
+| `mkt_pause` | 5 | Pause between two questions (seconds) (2.3.8) |
+| `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (2.3.8) |
+| `mkt_only` | "" | Only these games (AppIDs) (2.3.8) |
+| `mkt_skip` | "" | Leave out these games (AppIDs) (2.3.8) |
+| `mkt_points` | 60 | Earlier prices to keep per item (2.3.8) |
+| `mkt_results` | 1000 | Most hits a search shows (2.3.8) |
+| `mkt_convert` | on | Convert prices into my currency (2.3.8) |
+| `mh_on` | off | Load the price history of every item (2.4.4) |
+| `mh_scope` | all | What to load (2.4.4) |
+| `mh_own_first` | on | My own items before everything else (2.4.4) |
+| `mh_order` | offers | What comes first (2.4.4) |
+| `mh_days` | 0 | Ask Steam for a history again (2.4.4) |
+| `mh_keep_days` | 0 | How much history to keep (2.4.4) |
+| `mh_min_offers` | 0 | Only items with at least this many offers (2.4.4) |
+| `mh_min_price` | 0.0 | Only items from this price (US dollars) (2.4.4) |
+| `mh_only` | "" | Only these games (AppIDs) (2.4.4) |
+| `mh_skip` | "" | Leave out these games (AppIDs) (2.4.4) |
+| `mh_pause` | 8 | Pause between two questions (seconds) (2.4.4) |
+| `mh_adapt` | on | Go slower by itself after "too many requests" (2.4.4) |
+| `mh_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (2.4.4) |
+| `mh_cap_gb` | 10 | This file may grow to at most (GB) (2.4.4) |
+| `mh_min_free_gb` | 5 | Always leave this much free on the drive (GB) (2.4.4) |
+| `swap_need` | missing | Swap cards – You get (2.6.5) |
+| `swap_fair` | missing | Swap cards – The other person gets (2.6.5) |
+| `swap_keep` | 1 | Swap cards – How many of each card you keep (2.6.5) |
+| `swap_max` | 20 | Swap cards – At most this many swaps per offer (0 = all) (2.6.5) |
+| `swap_foil` | on | Swap cards – Swap foil cards too (foil only for foil) (2.6.5) |
+| `swap_skip_full` | on | Swap cards – Leave out badges that are already at the highest level (2.6.5) |
+| `swap_keep_theirs` | 1 | Swap cards – How many of each card the other person keeps (2.6.5) |
+| `swap_max_loss` | 0.0 | Swap cards – Your card may be worth at most this much more (0 = any amount) (2.6.5) |
+| `swap_skip_games` | – | Swap cards – Skip these games (AppIDs) (2.6.5) |
+| `swap_remember_days` | 3 | Swap cards – Set the cards of an opened offer aside for so many days (0 = no) (2.6.5) |
+| `swap_most` | 50 | Swap cards – At most this many people per search (0 = all) (2.6.5) |
+| `swap_pause` | 8 | Swap cards – Pause between two questions (seconds) (2.6.5) |
+| `swap_login` | off | Swap cards – Read with your own login (also shows inventories open to friends only) (2.6.5) |
+| `swap_fill` | on | Swap cards – Name the cards in the link to the trade page (2.6.5) |
+| `swap_only` | off | Swap cards – Only list people with matching swaps (2.6.5) |
+| `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (2.6.5) |
+| `swap_people` | [] | Swap cards – Add person (2.6.5) |
+| `swap_hidden` | [] | Swap cards – Never ask this person (2.6.5) |
+| `fc_by` | `total` | Compare with friends – The places count: `total` = all hours / `recent` = the last two weeks (3.1.2) |
+| `fc_view` | `friends` | Compare with friends – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (3.1.2) |
+| `fc_open` | on | Compare with friends – Read what is too old when the page opens (3.1.2) |
+| `fc_free` | on | Compare with friends – Count free games that were played (3.1.2) |
+| `fc_private` | on | Compare with friends – Also list friends without visible hours (3.1.2) |
+| `fc_played` | off | Compare with friends – Only games both have played (3.1.2) |
+| `fc_min_hours` | 0 | Compare with friends – Games: only from so many hours (0 = all) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Compare with friends – Skip these games (AppIDs) (3.1.2) |
+| `fc_most` | 0 | Compare with friends – At most this many friends in one go (0 = all) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Compare with friends – Pause between two questions (seconds) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (3.1.2) |
+| `fc_hidden` | [] | Compare with friends – Never ask this person (3.1.2) |
+| `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (2.6.6) |
+| `boom_what` | `idle` | Self-destruct mode – Kind of self-destruct. "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself. `idle` = The whole library idles / `real` = All installed games for real / `both` = Both: installed ones for real, the rest idles (3.0.2) |
+| `boom_phone` | off | Self-destruct mode – Phones may start this mode. Off (recommended): no phone can start it, not even an admin phone. Stopping always works. This switch can only be changed here on the PC. (3.0.2) |
+| `boom_real_pause` | 5.0 | Self-destruct mode – Real games: pause between two (seconds) (3.0.2) |
+| `boom_real_max` | 0 | Self-destruct mode – Real games: at most (0 = all) (3.0.2) |
+| `boom_real_grace` | 10 | Self-destruct mode – Real games: time to close by themselves (seconds) (3.0.2) |
+| `boom_kinds` | game, free, app, extra, family | Self-destruct mode – What starts (2.6.6) |
+| `boom_excluded` | off | Self-destruct mode – Also start excluded games (2.6.6) |
+| `boom_wave` | 10 | Self-destruct mode – Games per wave (2.6.6) |
+| `boom_wave_pause` | 1.0 | Self-destruct mode – Pause between two waves (seconds) (2.6.6) |
+| `boom_minutes` | 0 | Self-destruct mode – End after (minutes, 0 = until I stop it) (2.6.6) |
+| `boom_min_free_mb` | 0 | Self-destruct mode – Emergency brake: end below (MB of free memory, 0 = off) (2.6.6) |
+| `boom_low_priority` | on | Self-destruct mode – Leave the processor to Windows and the log first (2.6.6) |
+| `boom_resume` | on | Self-destruct mode – Afterwards carry on with what ran before (2.6.6) |
+| `boom_backup` | on | Self-destruct mode – Back up settings and databases before the start (2.6.6) |
+| `boom_beat_seconds` | 1.0 | Self-destruct mode – Crash log: note the state every (seconds) (2.6.6) |
+| `boom_keep_logs` | 10 | Self-destruct mode – Crash logs to keep (2.6.6) |
+| `mw_on` | on | Price alarm – Check the prices of the watch list (recommended) (2.6.1) |
+| `mw_minutes` | 30 | Price alarm – Check every … minutes (2.6.1) |
+| `mw_desktop` | on | Price alarm – Message on this PC (2.6.1) |
+| `mw_phone` | on | Price alarm – Message on the phone (2.6.1) |
+| `mw_quiet` | off | Price alarm – Quiet hours: no alarm during this time (2.6.1) |
+| `mw_quiet_from` | 22 | Price alarm – Quiet from (hour) (2.6.1) |
+| `mw_quiet_to` | 8 | Price alarm – Quiet until (hour) (2.6.1) |
+| `mw_quiet_do` | later | Price alarm – Alarms from the quiet hours (2.6.1) |
+| `mw_new_drop` | 10 | Price alarm – Tell me when it falls by … % (0 = no) (2.6.1) |
+| `mw_new_rise` | 0 | Price alarm – Tell me when it rises by … % (0 = no) (2.6.1) |
+| `mw_new_days` | 7 | Price alarm – The change counts within (2.6.1) |
+| `mw_new_once` | off | Price alarm – Ring only once, then switch off (2.6.1) |
+| `mw_source` | lowest | Price alarm – Which price counts (2.6.1) |
+| `mw_confirm` | 1 | Price alarm – Only ring after this many checks in a row (2.6.1) |
+| `mw_rearm` | 3 | Price alarm – Ready to ring again once the price has gone back by … % (2.6.1) |
+| `mw_more` | 10 | Price alarm – Ring again if the price moves another … % (0 = no) (2.6.1) |
+| `mw_repeat_hours` | 0 | Price alarm – Remind me every … hours while it lasts (0 = no) (2.6.1) |
+| `mw_min_sold` | 0 | Price alarm – Only ring if at least this many were sold in 24 hours (2.6.1) |
+| `mw_pause` | 8 | Price alarm – Pause between two questions (seconds) (2.6.1) |
+| `mw_adapt` | on | Price alarm – Go slower by itself after "too many requests" (2.6.1) |
+| `mw_rest_minutes` | 5 | Price alarm – Break after "too many requests" (minutes, doubles each time) (2.6.1) |
+| `mw_log_most` | 200 | Price alarm – How many past alarms to keep (2.6.1) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote
@@ -658,30 +658,31 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 |---|---|---|
 | `remote_enabled` | off | on/off |
 | `remote_port` | 8765 | port |
-| `remote_address` (4.6.6) | – | Address in the QR code; empty = the first one (home network) |
+| `remote_address` (2.2.3) | – | Address in the QR code; empty = the first one (home network) |
 | `remote_tls` | on | encryption |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificate renewal |
-| `remote_relay` (4.5.9) | off | At home and on the road |
+| `remote_relay` (2.1.6) | off | At home and on the road |
 | `remote_relay_url` | – | Address of the mailbox |
 | `remote_relay_access` / `remote_relay_key` | – | The two keys of the mailbox, stored encrypted |
 | `remote_relay_actions` | on | Control on the road too (off: only look) |
 | `remote_relay_login` | on | Steam sign-in on the road too |
 | `remote_relay_log` | on | Show the log on the road too |
-| `remote_phones` (4.9.5) | – | The paired phones with their keys and rights, stored encrypted |
+| `remote_phones` (2.5.7) | – | The paired phones with their keys and rights, stored encrypted |
 | `remote_new_role` | `control` | Rights of newly paired phones (`read`, `control`) |
 | `remote_relay_admin` | on | Admin phones may manage phones on the road too |
 | `remote_control_login` | on | Phones with “Control” may sign in to Steam too |
-| `remote_control_settings` (5.3.6) | on | Phones with “Control” may change the program's settings. Pages about access, sign-ins and other services always need an admin phone. |
-| `remote_sync_phones` (5.5.2) | on | Paired phones that may change settings share the settings of this PC |
+| `remote_control_settings` (2.9.8) | on | Phones with “Control” may change the program's settings. Pages about access, sign-ins and other services always need an admin phone. |
+| `remote_sync_phones` (3.1.5) | on | Paired phones that may change settings share the settings of this PC |
+| `remote_friends` (3.2.1) | `all` | Phones may see the comparison with friends: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names and hours of your friends then go from this PC to the phone, always over the encrypted line. The phone stores none of it. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
-| `remote_patch_show` (5.3.2) | on | Show the date of the security update for Android phones |
+| `remote_patch_show` (2.9.4) | on | Show the date of the security update for Android phones |
 | `remote_patch_days` | 90 | Mark security updates older than this many days (0 = never) |
-| `remote_relay_pair` (5.1.0) | on | Pair new phones through the mailbox |
+| `remote_relay_pair` (2.7.2) | on | Pair new phones through the mailbox |
 | `remote_invite_minutes` | 10 | Pairing from anywhere: minutes until the QR code expires |
 | `remote_invite_phones` | 1 | Pairing from anywhere: phones one QR code lets in |
-| `chat_on` (4.9.6) | on | Messenger between this PC and the phones |
+| `chat_on` (2.5.8) | on | Messenger between this PC and the phones |
 | `chat_between` | on | Phones may write to each other |
 | `chat_read_only` | on | Phones that may only look may write |
 | `chat_road` | on | Also on the road, over your Cloudflare mailbox |
@@ -694,16 +695,16 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `chat_keep_days` | 0 | Delete messages on this device after (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Undelivered messages wait for (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | New letter key after (`1`, `7`, `30`) |
-| `chat_sync_what` (5.3.3) | `note, receipts, secret, burn, keep, keys, groups` | Same settings on all devices: Shared from the messenger (`note` = Notification for new messages, `receipts` = Tell the others what I have read, `secret` = Cover new messages (top secret), `burn` = New messages destroy themselves after reading, `keep` = Delete messages on this device after, `keys` = New letter key after, `groups` = Change groups from every device) |
-| `chat_sync_more` (5.3.5) | `news_others, news_tests, net_ask, update_told, update_back` | Same settings on all devices: Shared from the other settings (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
-| `ping_keep` (4.7.2) | on | Keep a history of the pings |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Same settings on all devices: Shared from the messenger (`note` = Notification for new messages, `receipts` = Tell the others what I have read, `secret` = Cover new messages (top secret), `burn` = New messages destroy themselves after reading, `keep` = Delete messages on this device after, `keys` = New letter key after, `groups` = Change groups from every device) |
+| `chat_sync_more` (2.9.7) | `news_others, news_tests, net_ask, update_told, update_back` | Same settings on all devices: Shared from the other settings (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
+| `ping_keep` (2.3.3) | on | Keep a history of the pings |
 | `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
-| `nb_way` (5.3.4) | `calm` | When should the message come? `calm` = Combined, as soon as nothing new comes in (recommended), `every` = Combined, at a fixed interval, `daily` = Combined, once a day, `each` = At once, every single one (many messages) |
+| `nb_way` (2.9.6) | `calm` | When should the message come? `calm` = Combined, as soon as nothing new comes in (recommended), `every` = Combined, at a fixed interval, `daily` = Combined, once a day, `each` = At once, every single one (many messages) |
 | `nb_kinds` | `free, game` | What is combined: `free` = New free packages added, `game` = A game reached its goal, `other` = Everything else (Steam events, prices, internet outage …) |
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nothing new for (minutes) / But wait no longer than (minutes) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Interval (minutes) / At this hour (0–23) |
 | `nb_names` | 5 | Name so many packages or games (0 = only the number) |
-| `push_enabled` (4.3.1) | off | Send messages to the phone |
+| `push_enabled` (1.8.8) | off | Send messages to the phone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `notice` = Steam events (sales, stickers, dates), `offline` = Alarm: the PC is no longer reachable, `started` = Something was started |
 | `push_topic` | – | Private channel (keep it secret like a password) |
 | `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy server / Access token (optional) |
@@ -715,7 +716,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
-| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (4.9.8) |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
 | `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `power` = PC sleep, `started` = Something was started |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
@@ -728,12 +729,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `out_home_alive` / `out_web_alive` | 0 | Sign of life every (minutes, 0 = none) |
 | `out_quiet` / `out_quiet_from` / `out_quiet_to` | off / 22 / 8 | Quiet hours: arrive without a sound / Quiet from (hour) / Quiet until (hour) |
 | `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / off / 200 | Collect finished games for (minutes, 0 = tell at once) / Mention the name of this PC / Messages per day at most |
-| `phone_login` (4.4.6) | on | Steam sign-in with the phone: Allow signing in with the phone |
+| `phone_login` (2.0.3) | on | Steam sign-in with the phone: Allow signing in with the phone |
 | `phone_login_keep` | on | Keep this sign-in encrypted and renew it by itself |
 | `phone_login_notify` | on | Tell the phone when a sign-in is needed |
 | `phone_login_minutes` | 5 | Wait for the approval (minutes) (1–30) |
 | `phone_login_name` | – | Name Steam shows for this PC (empty = automatic) |
-| `morning_enabled` (4.3.9) | on | Good-morning report: Send the report |
+| `morning_enabled` (1.9.6) | on | Good-morning report: Send the report |
 | `morning_hour` / `morning_minute` | 8 / 0 | Hour (0–23) / Minute (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | On these days |
 | `morning_late_hours` | 6 | PC was off: still send it up to this many hours later (0 = only on time) |
@@ -756,7 +757,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ai_lock_seconds` | 60 | Lock time in seconds (10–3600) |
 | `ai_plugin_link` | off | Let the Claude extension/plugin find address and key by itself (a file only for your user account) |
 
-## Browser extension (5.1.6)
+## Browser extension (2.7.8)
 
 Shows on Steam's pages in your browser how far a game is here: hours, target, achievements, running or not. One click starts or stops it.
 
@@ -769,7 +770,7 @@ Shows on Steam's pages in your browser how far a game is here: hours, target, ac
 | `browser_lock_tries` | 10 | Wrong keys until it locks (3–100) |
 | `browser_lock_seconds` | 60 | Lock time in seconds (10–3600) |
 
-## Command line & server mode (3.9.8)
+## Command line & server mode (1.5.5)
 | Key | Default | Meaning |
 |---|---|---|
 | `cli_enabled` | on | This window answers the command line (recommended) |
@@ -783,23 +784,23 @@ Shows on Steam's pages in your browser how far a game is here: hours, target, ac
 | `server_ai` | on | Server mode also serves AI assistants (when they are switched on) |
 
 ## Caches
-**Everything under Settings → “Cache & Steam catalog”:** The options for inventory, history, market prices, game bundles, ProtonDB, time to beat, achievement rates, family, leaderboards, pings and pictures were spread over other pages and windows. They have moved here, sorted by topic; all your values stay as they were. (4.8.1)
+**Everything under Settings → “Cache & Steam catalog”:** The options for inventory, history, market prices, game bundles, ProtonDB, time to beat, achievement rates, family, leaderboards, pings and pictures were spread over other pages and windows. They have moved here, sorted by topic; all your values stay as they were. (2.4.3)
 
 | Key | Default | Meaning |
 |---|---|---|
-| `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = memory only, rebuilt after each start (3.7.4) |
-| `catalog_memory` | `auto` | how much of the Steam catalog lies in RAM: `full` = everything, `part` = only the active part, `auto` = depends on the built-in RAM (4.4.5) |
+| `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = memory only, rebuilt after each start (1.3.1) |
+| `catalog_memory` | `auto` | how much of the Steam catalog lies in RAM: `full` = everything, `part` = only the active part, `auto` = depends on the built-in RAM (2.0.2) |
 | `catalog_memory_auto_gb` | `24` | `auto`: everything in RAM from this many GB on (2–1024) |
 | `catalog_memory_entries` | `5000` | `part`: apps whose full data stays in RAM (500–400000) |
-| `cache_refresh` | `{}` | refresh rule per cache: `auto`, `never` or every N `minutes`/`hours`/`days` once complete; floor 60 min (catalog, profile check, Free Packages) or 15 min (3.7.4) |
-| `catalog_prices` | `false` | keep the current and historical lowest price of every paid app in the catalog, at most once a day (3.7.4) |
-| `profile_scan_scope` | `catalog` | which games the Steam-profile check covers: `library` = only your library, `catalog` = your library, then the rest of the Steam catalog (recommended); its answers stay fresh at least 7 days whatever `cache_refresh` says (3.8.9) |
-| `profile_page_delay` | `2.0` | seconds between two store pages of the Steam-profile check, 1–60 (3.8.9) |
+| `cache_refresh` | `{}` | refresh rule per cache: `auto`, `never` or every N `minutes`/`hours`/`days` once complete; floor 60 min (catalog, profile check, Free Packages) or 15 min (1.3.1) |
+| `catalog_prices` | `false` | keep the current and historical lowest price of every paid app in the catalog, at most once a day (1.3.1) |
+| `profile_scan_scope` | `catalog` | which games the Steam-profile check covers: `library` = only your library, `catalog` = your library, then the rest of the Steam catalog (recommended); its answers stay fresh at least 7 days whatever `cache_refresh` says (1.4.6) |
+| `profile_page_delay` | `2.0` | seconds between two store pages of the Steam-profile check, 1–60 (1.4.6) |
 
 ## Idle schedules
 | Key | Default | Meaning |
 |---|---|---|
-| `schedule_enabled` | `false` | schedules on/off (3.8.1) |
+| `schedule_enabled` | `false` | schedules on/off (1.3.8) |
 | `schedule_rules` | `[]` | up to 50 rules: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = Monday), `start`/`end` (`HH:MM`, end before start = over midnight, equal = whole day), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`YYYY-MM-DD[ HH:MM]`), `max_parallel` (0 = unchanged) |
 | `schedule_modes` | `{}` | per function: `outside` (`pause`, `stop`, `ignore`) and `auto_start` |
 | `schedule_log` | `true` | write every switch into the log |
@@ -812,7 +813,7 @@ Shows on Steam's pages in your browser how far a game is here: hours, target, ac
 | `log_rotate_mb` | 10 | split log at this size, 0 = never |
 | `log_keep_files` | 3 | old parts kept, 0 = all |
 
-## Stats & achievement editor (3.8.0)
+## Stats & achievement editor (1.3.7)
 | Key | Default | Meaning |
 |---|---|---|
 | `stats_editor_enabled` | `true` | offer the stats editor (right-click → *Edit stats*) |
@@ -830,4 +831,4 @@ Shows on Steam's pages in your browser how far a game is here: hours, target, ac
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | ask before unlocking/locking / load global percentages |
 | `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | change protected achievements anyway |
-| `achv_allow_closed` | `false` | Also try achievements of missing DLCs and archived ones (4.9.7) |
+| `achv_allow_closed` | `false` | Also try achievements of missing DLCs and archived ones (2.5.9) |

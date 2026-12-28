@@ -365,7 +365,7 @@ say_game	Apri un gioco in %1$s
 lv_stop	Ferma tutto
 in_start	Avvia
 in_stop	Ferma
-# v4.6.8
+# v2.2.6
 ping_title	Ping al PC
 ping_go	Ping!
 ping_hint	Premi, aspetta e vedi quanti millisecondi impiega il tuo PC a rispondere.
@@ -401,7 +401,7 @@ cl_preview	anteprima
 cl_loading	Caricamento delle modifiche…
 cl_english	Una parte al momento non è disponibile nella tua lingua ed è mostrata in inglese.
 cl_empty	Nessun risultato.
-# v4.7.2
+# v2.3.3
 ping_up	Telefono a PC
 ping_down	PC a telefono
 ping_dir	Direzione
@@ -487,7 +487,7 @@ term_file	File di log: %1$s MB
 term_important	Il PC vi scrive solo le righe importanti
 term_no_file	Il PC non scrive un file di log, queste sono le righe della sua finestra
 term_copied	Righe copiate: %1$s
-# v4.8.8
+# v2.5.0
 back	Indietro
 allow	Consenti
 pair_again	Questa app è stata rifatta da zero. Associa di nuovo il PC: sul PC apri Impostazioni → Telecomando del telefono e scansiona il codice QR. Sul PC non cambia nulla.
@@ -733,7 +733,7 @@ pcset_unset	Vuoto
 pcset_default	Consigliato: %1$s
 pcset_back	Usa il valore consigliato
 pcset_more	Avanzate
-pcset_old	Per questo il PC ha bisogno della versione 5.3.6 o successiva.
+pcset_old	Per questo il PC ha bisogno della versione 2.9.8 o successiva.
 pcset_range	Da %1$s a %2$s
 pcset_save	Salva
 pcset_open	Non ancora salvate: %1$s
@@ -743,6 +743,46 @@ pcset_sure	Cambia
 pcset_many	Ce ne sono altre. Aggiungi una parola alla ricerca.
 play_plan	Cosa giocare e per quanto
 play_plan_sub	Quali giochi, per quante ore e in che ordine
+fc_title	Confronta con gli amici
+fc_view_friends	Amici
+fc_view_games	Gioco per gioco
+fc_load	Rileggi
+fc_col_total	Ore totali
+fc_col_recent	Ultime 2 settimane
+fc_col_games	Giochi
+fc_col_shared	In comune
+fc_col_ahead	Rispetto a te
+fc_col_best	Più ore
+fc_me	Tu
+fc_state_private	privato
+fc_state_no_hours	nasconde le ore
+fc_line_place	Sei al posto %1$s su %2$s.
+fc_line_above	%1$s è avanti di %2$s.
+fc_line_below	%1$s è dietro di te di %2$s.
+fc_line_two	Giochi in comune: %1$s. Tu hai più ore in %2$s, %3$s in %4$s.
+fc_reading	Lettura di %1$s su %2$s …
+fc_done	Amici con ore: %1$s. Senza: %2$s.
+fc_never	Non è stato ancora letto nulla. «Rileggi» avvia la lettura.
+fc_err_key	Serve la tua chiave Steam Web API (Impostazioni → Account).
+fc_err_closed	Steam non fornisce la tua lista amici. È pubblica e la chiave Web API è corretta?
+fc_why_private	%1$s non mostra a tutti giochi e ore. Solo %1$s può cambiarlo, nelle impostazioni sulla privacy di Steam.
+fc_why_no_hours	%s mostra i giochi, ma nasconde le ore.
+fc_by_total	tutte le ore
+fc_by_recent	le ultime due settimane
+fc_played	Solo giochi giocati da entrambi
+fc_search	Cerca per nome
+fc_show_ahead	Ne hai di più tu
+fc_show_behind	Ne ha di più l'amico
+fc_phone_note	Il PC legge questi dati da Steam, che li mostra a tutti. Questo telefono li mostra soltanto e non ne salva nulla.
+fc_state_new	non ancora letto
+fc_state_error	non leggibile
+fc_err_limit	Steam dice: troppe richieste. Riprova più tardi.
+fc_err_offline	Nessuna connessione a Steam.
+fc_err_unknown	Steam non ha dato una risposta utilizzabile.
+fc_loading	Carico la lista amici …
+fc_checked	Ultimo controllo: %s
+fc_profile	Apri profilo Steam
+fc_again	Leggi di nuovo
 fleet_role_read	Solo lettura
 fleet_role_control	Controllo
 fleet_role_admin	Admin
@@ -973,7 +1013,7 @@ ch_safe_3	Le chiavi delle lettere vengono sostituite regolarmente e buttate. Ci�
 ch_safe_4	Non protetto: un dispositivo sbloccato o infetto, gli screenshot, chi ti guarda da sopra la spalla. Finché non confronti il numero di sicurezza, la prima chiave è accettata sulla fiducia. I futuri computer quantistici potrebbero aprire lettere registrate.
 ch_safe_5	Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
 ch_off_pc	Il messenger è disattivato sul PC.
-ch_missing	Il PC non offre il messenger. Serve la versione 4.9.6 o successiva, una connessione cifrata e il messenger attivo nelle impostazioni.
+ch_missing	Il PC non offre il messenger. Serve la versione 2.5.8 o successiva, una connessione cifrata e il messenger attivo nelle impostazioni.
 ch_note_one	Nuovo messaggio
 ch_note_from	Nuovo messaggio da %1$s
 ch_note_many	Nuovi messaggi: %1$s
@@ -991,7 +1031,7 @@ chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
 chat_key_days	Nuova chiave delle lettere dopo
 chat_keep_days	Elimina i messaggi su questo dispositivo dopo
 ch_sync	Stesse impostazioni su tutti i dispositivi
-ch_sync_hint	Se cambi qui un'impostazione, cambia anche sugli altri: nel messenger e in tutto ciò che scegli qui sotto. Design, colori, accessi e cartelle restano sempre di ogni dispositivo. Tra il PC e i suoi telefoni è attivo da subito (consigliato); ogni altro dispositivo ti chiede una volta. All'inizio valgono le impostazioni del dispositivo su cui lo attivi. Serve la versione 5.3.5 ovunque.
+ch_sync_hint	Se cambi qui un'impostazione, cambia anche sugli altri: nel messenger e in tutto ciò che scegli qui sotto. Design, colori, accessi e cartelle restano sempre di ogni dispositivo. Tra il PC e i suoi telefoni è attivo da subito (consigliato); ogni altro dispositivo ti chiede una volta. All'inizio valgono le impostazioni del dispositivo su cui lo attivi. Serve la versione 2.9.7 ovunque.
 ch_sync_ask	“%1$s” vuole le stesse impostazioni su tutti i dispositivi. Partecipare con questo dispositivo? Le impostazioni qui possono cambiare, il design no.
 ch_sync_new	Questo telefono ora ha le stesse impostazioni del PC. Design e colori qui restano come sono.
 ch_sync_ok	Bene, lascia così
@@ -1070,7 +1110,7 @@ net_ip_none	non trovato
 net_ip_copied	Indirizzo copiato
 net_ip_ask	Trova l'indirizzo su internet (chiede a Cloudflare)
 net_ip_share	Mostra sul PC gli indirizzi di questo telefono
-net_old_pc	Per questo il programma per PC deve essere v5.2.3 o successivo.
+net_old_pc	Per questo il programma per PC deve essere v2.8.5 o successivo.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

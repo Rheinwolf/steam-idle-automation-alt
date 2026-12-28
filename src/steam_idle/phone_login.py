@@ -1,4 +1,4 @@
-"""The Steam sign-in handed to the phone (v4.4.6): what the phone remote may ask for and what it is told.
+"""The Steam sign-in handed to the phone (v2.0.3): what the phone remote may ask for and what it is told.
 
 The PC starts Steam's own QR sign-in (:mod:`qr_login`). The phone app fetches the address of the code over the
 encrypted pairing, opens it in the official Steam app and the user approves there; the PC receives the login

@@ -4,7 +4,7 @@
 
 विंडो को कार का डैशबोर्ड समझिए। कमांड लाइन रिमोट चाबी है, और सर्वर मोड वही इंजन है, बस डैशबोर्ड के बिना।
 
-> केवल Python प्रोग्राम (3.9.8 से), Windows, macOS और Linux। सेटिंग्स और प्रगति वही हैं जो विंडो में हैं।
+> केवल Python प्रोग्राम (1.5.5 से), Windows, macOS और Linux। सेटिंग्स और प्रगति वही हैं जो विंडो में हैं।
 
 ## कमांड कहाँ है?
 
@@ -33,7 +33,7 @@
 | `steam-idle log` | लॉग की नई लाइनें दिखाता है |
 | `steam-idle remote on` | फ़ोन रिमोट चालू करता है; पता, कोड और QR कोड दिखाता है |
 | `steam-idle relay show` | घर से बाहर फ़ोन रिमोट: `setup`, `test`, `on`, `off`, `remove` भी |
-| `steam-idle relay pair` (5.1.0) | QR कोड जो कहीं से भी फ़ोन जोड़ता है (`--no-qr`: केवल लिंक) |
+| `steam-idle relay pair` (2.7.2) | QR कोड जो कहीं से भी फ़ोन जोड़ता है (`--no-qr`: केवल लिंक) |
 | `steam-idle notify-test` | Discord, Telegram, Home Assistant या आपके अपने पते पर टेस्ट संदेश (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | जुड़े फ़ोन दिखाता है; एक फ़ोन के लिए `role`, `rename` और `remove` भी |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | सेटिंग्स की सूची दिखाता है या एक बदलता है |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 बाक़ी सब सेटिंग्स से आता है; `steam-idle serve --help` एक बार के लिए विकल्प दिखाता है। Steam बंद हो या लॉग आउट हो, तो सर्वर रुक जाता है और बाद में अपने आप जारी रखता है। *Ctrl+C* या `steam-idle quit` उसे ठीक से बंद करता है।
 
-`steam-idle serve playtime --playlist "Name"` नाम से प्लेलिस्ट शुरू करता है। `paid` केवल पेड गेम लेता है, `library` पूरी लाइब्रेरी। (4.5.1) `free` केवल मुफ़्त गेम लेता है, `free-first` और `paid-first` एक के बाद एक प्रकार। `touch` हर गेम कुछ मिनट चलाता है। (5.4.1)
+`steam-idle serve playtime --playlist "Name"` नाम से प्लेलिस्ट शुरू करता है। `paid` केवल पेड गेम लेता है, `library` पूरी लाइब्रेरी। (2.0.8) `free` केवल मुफ़्त गेम लेता है, `free-first` और `paid-first` एक के बाद एक प्रकार। `touch` हर गेम कुछ मिनट चलाता है। (3.0.3)
 
 Linux पर अपने आप शुरू करना: इसे `~/.config/systemd/user/steam-idle.service` के रूप में सेव करें, फिर `systemctl --user enable --now steam-idle` चलाएँ।
 

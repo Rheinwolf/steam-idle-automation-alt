@@ -1,4 +1,4 @@
-"""Texts of the "Tripwire" settings (v4.3.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the "Tripwire" settings (v1.9.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """
@@ -196,7 +196,7 @@ _ROWS = {
     "tw_msg_restart": (
         "Starting again: {names}.", "Wird neu gestartet: {names}.", "Relance : {names}.", "Reiniciando: {names}.", "Riavvio: {names}.", "Reiniciando: {names}.", "Wordt opnieuw gestart: {names}.", "Ponowne uruchamianie: {names}.",
         "Перезапуск: {names}.", "Перезапуск: {names}.", "Yeniden başlatılıyor: {names}.", "再起動します：{names}。", "正在重新启动：{names}。", "正在重新啟動：{names}。", "다시 시작 중: {names}.", "تجري إعادة التشغيل: {names}.", "फिर शुरू हो रहे हैं: {names}।"),
-    **_HELP_ROWS,           # v5.2.4
+    **_HELP_ROWS,           # v2.8.6
 }
 
 TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}

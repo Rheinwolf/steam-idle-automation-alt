@@ -1,4 +1,4 @@
-"""The phone remote on the road, without a VPN (v4.5.9).
+"""The phone remote on the road, without a VPN (v2.1.6).
 
 At home the phone talks to this PC directly. On the road nobody can call the PC, because the router keeps
 strangers out. So both meet at a "letter box" in the user's own free Cloudflare account
@@ -8,9 +8,9 @@ a sealed letter there and gets the PC's sealed answer back.
 * Off until it is set up. Every user has a box of their own; there is no server of this project.
 * Cloudflare cannot read the letters: AES-256-GCM with keys that only the PC and its paired phones know.
   A new pairing code changes those keys too, so phones that were locked out stay outside.
-* From v4.9.5 every phone app seals with a secret of its own (:mod:`phones`) and has a key of its own to the box,
+* From v2.5.7 every phone app seals with a secret of its own (:mod:`phones`) and has a key of its own to the box,
   so one phone can be signed off: the box closes its door and tells it why, and its letters open nothing here.
-* From v5.1.0 a phone can also be paired this way (:meth:`Relay.invite`): the QR code holds a key to the box and one
+* From v2.7.2 a phone can also be paired this way (:meth:`Relay.invite`): the QR code holds a key to the box and one
   for sealing, both only for this. The PC answers such a letter with nothing but the pairing.
 * A letter is accepted once and only for two minutes, so a copy of it is worth nothing.
 * A letter is answered by this program's own web server, asked over 127.0.0.1. So the phone sees exactly
@@ -58,7 +58,7 @@ RETRY_FIRST, RETRY_LAST = 2.0, 60.0
 REPLACED_PAUSE = 120.0                  # another program holds the line: do not fight over it
 AT_ONCE = 16                            # letters answered at the same time; a phone that shows the log holds one
 API = "/api/v1/"
-OLD_BOX_SECONDS = 10.0                  # a box that has not said its version by then is of v4.5.9 to v4.7.4
+OLD_BOX_SECONDS = 10.0                  # a box that has not said its version by then is of v2.1.6 to v2.3.6
 IN_USE = 90                             # seconds: a phone that asked this lately is connected
 USER_AGENT = f"SteamIdleAutomation/{__version__}"
 
@@ -122,7 +122,7 @@ def way_name(t: Callable[..., str], way: str) -> str:
 
 
 def phone_access(access: str) -> str:
-    """The key to the box all phones shared up to v4.9.4. It is made from the PC's, but does not lead back to it."""
+    """The key to the box all phones shared up to v2.5.6. It is made from the PC's, but does not lead back to it."""
     mac = hmac.new(access.encode("ascii"), b"sia-relay-phone-v1", hashlib.sha256).digest()
     return base64.urlsafe_b64encode(mac).decode("ascii").rstrip("=")
 
@@ -399,7 +399,7 @@ class RelayLine(WebSocketLine):
         self.wake()
 
     def ring(self, kinds: Iterable[str] = (), to: Optional[Iterable[str]] = None) -> None:
-        """There is news (v4.7.5): the box rings at the phones that listen, and at iPhones that want these kinds.
+        """There is news (v2.3.7): the box rings at the phones that listen, and at iPhones that want these kinds.
         It learns the kinds of news, never what they say. ``to`` = only at these (``phones.road_name``)."""
         words = ["ring", ",".join(sorted(set(kinds)))]
         if to is not None and self.version >= 3:
@@ -408,7 +408,7 @@ class RelayLine(WebSocketLine):
         self.wake()
 
     def tell_phones(self, phones: dict[str, list[str]]) -> None:
-        """v4.9.5: whom the box lets in from now on."""
+        """v2.5.7: whom the box lets in from now on."""
         self._out.append((b"phones " + json.dumps(phones, separators=(",", ":")).encode(), 0x1))
         self.wake()
 
@@ -591,7 +591,7 @@ class Relay:
         return {"enabled": on, "encrypted": encrypted, "url": o["remote_relay_url"] if on else "",
                 "access": self.access_of(o, phone) if on else "", "key": o["remote_relay_key"] if on else ""}
 
-    # -- pairing on the road (v5.1.0)
+    # -- pairing on the road (v2.7.2)
     def can_invite(self) -> str:
         """"" = yes, else why not, in the user's language."""
         t, s = self._tr(), self.state()
@@ -604,7 +604,7 @@ class Relay:
 
     def invite(self, role: str = "", minutes: Any = None, count: Any = None, by: str = "") -> str:
         """A new invitation; the answer is its link for the QR code. Raises :class:`RelayError` ("off") when it cannot be.
-        ``by`` = the admin phone that asks for it (v5.2.6)."""
+        ``by`` = the admin phone that asks for it (v2.8.8)."""
         why, phones = self.can_invite(), self._phones
         if why or phones is None:
             raise RelayError("off", why)
@@ -621,7 +621,7 @@ class Relay:
         return f"{o['remote_relay_url']}/#a={ph.road_access(o['remote_relay_access'], found.road)}&i={found.key}"
 
     def invitation(self) -> dict[str, Any]:
-        """What an admin phone sees of it (v5.2.6). ``why`` = why there can be none, "" = there can."""
+        """What an admin phone sees of it (v2.8.8). ``why`` = why there can be none, "" = there can."""
         phones, link = self._phones, self.invite_link()
         found = phones.invited() if phones is not None else None
         o = phones.options() if phones is not None else {}
@@ -630,7 +630,7 @@ class Relay:
         return out if found is None or not link else {**out, "link": link, "role": found.role, "until": found.until, "left": found.left}
 
     def invite_for(self, phone: str, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
-        """The answer to an admin phone that wants to let another one in (v5.2.6)."""
+        """The answer to an admin phone that wants to let another one in (v2.8.8)."""
         try:
             self.invite(str(body.get("role") or ""), body.get("minutes"), body.get("count"), by=phone)
         except RelayError as exc:               # there is no way for it; the text says why

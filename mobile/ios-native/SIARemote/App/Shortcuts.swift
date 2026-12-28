@@ -58,7 +58,7 @@ struct SetSlots: AppIntent {
     }
 }
 
-/// A sentence for the PC (v5.4.8): Siri asks for it, says what the PC understood and waits for a yes, like the page in the app.
+/// A sentence for the PC (v3.1.1): Siri asks for it, says what the PC understood and waits for a yes, like the page in the app.
 struct SayCommand: AppIntent {
     static let title = LocalizedStringResource("in_voice", defaultValue: "Voice command")
     static let description = IntentDescription(LocalizedStringResource("in_voice_text", defaultValue: "Say or type what the PC should do, for example “Start Portal 2”. It asks before it runs."))
@@ -84,7 +84,7 @@ struct SayCommand: AppIntent {
     }
 }
 
-/// Brings the name from Settings into the app (v5.1.1): Apple tells it to the Shortcuts app, but not to other apps.
+/// Brings the name from Settings into the app (v2.7.3): Apple tells it to the Shortcuts app, but not to other apps.
 struct NamePhone: AppIntent {
     static let title = LocalizedStringResource("in_name", defaultValue: "Set the name of this device")
     static let description = IntentDescription(LocalizedStringResource("in_name_text", defaultValue: "Takes the name of this device from the action before it, so that the PC does not only show \"iPhone\"."))

@@ -405,7 +405,7 @@ private fun SyncAsk(m: AppModel, s: ChatState, who: String) = Surface(Modifier.f
     }
 }
 
-/** This phone took part by itself, because its PC shares its settings from the start (v5.5.2). Said once, and one tap takes it back. */
+/** This phone took part by itself, because its PC shares its settings from the start (v3.1.5). Said once, and one tap takes it back. */
 @Composable
 fun SyncNews(m: AppModel) {
     val s = m.chat?.takeIf { m.chatOn }?.state?.collectAsState()?.value ?: return
@@ -436,7 +436,7 @@ fun SyncHere(m: AppModel, open: (Page) -> Unit) {
     }
 }
 
-/** This phone agreed when only the messenger was shared (v5.3.3): the other settings too? [no]: the question comes by itself. */
+/** This phone agreed when only the messenger was shared (v2.9.5): the other settings too? [no]: the question comes by itself. */
 @Composable
 private fun MoreAsk(m: AppModel, no: Boolean) = Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.tertiaryContainer) {
     Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp)) {

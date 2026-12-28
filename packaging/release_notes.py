@@ -1,4 +1,4 @@
-"""Writes the text of a GitHub release (v3.9.4, before: a shell step in release.yml).
+"""Writes the text of a GitHub release (v1.5.1, before: a shell step in release.yml).
 
     python3 packaging/release_notes.py <version> <owner/name>
     python3 packaging/release_notes.py --building <version> <owner/name>
@@ -6,15 +6,15 @@
     python3 packaging/release_notes.py --links <version> <owner/name> < release.json
 
 On top a table: the platform on the left, on the right one box for the Setup and
-one for the Portable, each with links and a short description (v3.9.9; GitHub
+one for the Portable, each with links and a short description (v1.5.6; GitHub
 needs HTML for the tall platform cell). Below it the changes everybody gets,
-then a section for the desktop app and one for the phone app (v4.7.9: nothing but these two). New tests count as
+then a section for the desktop app and one for the phone app (v2.4.1: nothing but these two). New tests count as
 changes of that program; one without any just says "No individual changes".
 
 Mac and iPhone files are built after the release (mac-files.yml). Until then their
 boxes say "later"; ``--links`` turns them into links once the files are there.
 
-A version is on the release page before its files are (v4.6.0, announce_release.sh):
+A version is on the release page before its files are (v2.1.7, announce_release.sh):
 ``--building`` puts a note about that on top, ``--finished`` takes it away again.
 """
 
@@ -27,8 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INTRO = ("Two parts: the **desktop app** (Windows, Linux, macOS) and the **phone app** (Android, iPhone). The second "
-         "PC program (Flutter) ended with v4.7.0; its last version stays online as a "
-         "[release of its own](https://github.com/{repo}/releases/tag/last-flutter-pc-app).")
+         "PC program (Flutter) ended with v2.2.8; its last version stays online as a "
+         "[release of its own](https://github.com/{repo}/releases/tag/v2.2.8).")
 # heading of the section, change log; installed updaters look for the words in the comments (GitHub hides them)
 SHARED = ("## ✨ Desktop app + phone app <!-- in both programs -->", "CHANGELOG.md")
 OWN = (("## 🖥️ Desktop app <!-- python -->", "CHANGELOG-Python.md"),

@@ -48,7 +48,7 @@ ACH_TAB_DONE = "done"
 ACH_TAB_CHECKED = "checked"
 ACH_TAB_SKIPPED = "skipped"
 ACH_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_CHECKED, ACH_TAB_SKIPPED)
-# The Playtime table has the same tabs, only nothing to check there (v4.5.3).
+# The Playtime table has the same tabs, only nothing to check there (v2.1.0).
 PT_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_SKIPPED)
 _ACH_TAB_OF_STATE = {
     ROW_RUNNING: ACH_TAB_OPEN,
@@ -111,8 +111,8 @@ class Row:
     protected: int = 0  # server-only achievements a client cannot unlock
     blocked: int = 0    # locked ones that need a missing DLC or are archived (dlc_sets.py)
     target: float = 0.0  # target hours of this game (per game in price-per-hour mode)
-    group: str = ""      # v5.4.1: its table when free and paid games run one after the other (playlists.GROUPS, the id of a block)
-    whole: float = -1.0  # v5.5.4: how far it is on the way through all blocks of the plan; -1 = like ``fraction``
+    group: str = ""      # v3.0.3: its table when free and paid games run one after the other (playlists.GROUPS, the id of a block)
+    whole: float = -1.0  # v3.1.7: how far it is on the way through all blocks of the plan; -1 = like ``fraction``
 
     @property
     def counts(self) -> bool:
@@ -146,7 +146,7 @@ def live_played_hours(library_hours: float, job) -> float:
 
 
 def live_unlocked(library_count: int, job) -> int:
-    """Achievements of a running game, counted once like :func:`live_played_hours` (v4.6.1).
+    """Achievements of a running game, counted once like :func:`live_played_hours` (v2.1.8).
 
     Seen with "Zup! X": 628 of 2880 unlocked, the window showed 1093, because the library was
     read again after 465 of them and the whole run was added on top.
@@ -164,8 +164,8 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
 
     ``session_hours``: hours the titles had when their run in this session ended.
     Steam reports late, so the higher number of the two is shown. They are never added
-    up: a library loaded during the run already contains part of it (v4.2.5).
-    ``other``: the achievements run. Steam counts the time of its games too (v4.6.1).
+    up: a library loaded during the run already contains part of it (v1.8.2).
+    ``other``: the achievements run. Steam counts the time of its games too (v2.1.8).
     """
     if playlists.has_plan(settings):
         games = list(games)
@@ -187,7 +187,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
     excluded = set(settings.excluded)
     if plan is not None:        # a list may bring excluded games along
         excluded = {a for a in excluded if not plan.contains(a)}
-    only, phase = playlists.shown_pool(settings), playlists.phases(settings)     # v5.4.1
+    only, phase = playlists.shown_pool(settings), playlists.phases(settings)     # v3.0.3
     rows = []
     for count, game in enumerate(games):
         if count % 64 == 0:
@@ -263,7 +263,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
     """Achievements overview of the whole library: running, waiting, open, done and no-achievement titles.
 
     ``session_unlocked``: how many achievements the titles had when their run in this session
-    ended. Like the hours in :func:`build_view` they are never added up (v4.6.1).
+    ended. Like the hours in :func:`build_view` they are never added up (v2.1.8).
     ``other``: the playtime run, which can unlock achievements along the way.
     """
     extra_unlocked = dict(session_unlocked or {})
@@ -308,7 +308,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             or (total is None and in_done)
         )
         protected = max(0, int(getattr(game, "achievements_protected", 0) or 0))
-        blocked = dlc_sets.blocked(game.appid) if has_ach and not is_complete else 0    # v4.8.3: DLC missing
+        blocked = dlc_sets.blocked(game.appid) if has_ach and not is_complete else 0    # v2.4.5: DLC missing
         # Every achievement a client can reach is unlocked: the rest is protected.
         reachable_done = (total is not None and total > 0 and protected > 0
                           and unlocked + protected >= total)
@@ -340,7 +340,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
         elif is_complete:
             state = ROW_DONE
         elif no_licence:
-            state = ROW_CHECKED  # v4.1.8: Steam refuses it, so there is nothing left to do here
+            state = ROW_CHECKED  # v1.7.5: Steam refuses it, so there is nothing left to do here
         elif blocked and dlc_sets.held(game.appid):
             state, why = ROW_CHECKED, dlc_sets.MISSING
         elif is_checked_partial:

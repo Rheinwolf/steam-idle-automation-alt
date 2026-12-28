@@ -1,4 +1,4 @@
-"""Rank hunter (v4.3.8): the card on the statistics page of the new window."""
+"""Rank hunter (v1.9.5): the card on the statistics page of the new window."""
 import importlib.util
 import os
 import sys
@@ -132,7 +132,7 @@ class QtRankTest(unittest.TestCase):
         self.card._running = 32
         self.card._count(60)
         self.assertEqual(self.card.total.text(), "10.656,533 h")
-        self.settings.rank_decimals = 5                     # the total follows the setting at once (v5.1.1)
+        self.settings.rank_decimals = 5                     # the total follows the setting at once (v2.7.3)
         self.card._count(60)
         self.assertEqual((self.card.total.text(), self.card.fine.text()), ("10.656 h · 32 min · 00 s", "000 ms"))
         self.assertTrue(self.card.fast.isActive())
@@ -206,7 +206,7 @@ class QtRankTest(unittest.TestCase):
         self.assertTrue(self.card.places_note.isVisible())
         if os.environ.get("RANK_SHOT"):
             self.card.grab().save(os.environ["RANK_SHOT"])
-        self.assertTrue(self.card.area_pick.isVisible())    # v5.3.8: the other areas are there already
+        self.assertTrue(self.card.area_pick.isVisible())    # v3.0.0: the other areas are there already
         self.card.area_pick.widget("world").click()
         self.spin()
         self.assertEqual((s.rank_ladder_area, self.places()[0]), ("world", "#199.000"))
@@ -224,7 +224,7 @@ class QtRankTest(unittest.TestCase):
         self.assertFalse(self.card.places_note.isVisible())
 
     def test_button_and_limit_below_the_places(self):
-        """v5.3.8: ask again right where the numbers are, with what is in the way and the limit."""
+        """v3.0.0: ask again right where the numbers are, with what is in the way and the limit."""
         s, now = self.settings, time.time()
         s.rank_ladder, s.ladder_key = True, KEY
         keeper = self.engine.rank
@@ -241,7 +241,7 @@ class QtRankTest(unittest.TestCase):
         self.assertEqual(limit, "Limit: 3 von 1.000 Anfragen in der letzten Stunde.")
 
     def test_steam_ladder_has_its_own_pace(self):
-        """v5.3.8: every ten minutes from the last look, apart from the samples."""
+        """v3.0.0: every ten minutes from the last look, apart from the samples."""
         s, engine = self.settings, self.engine
         s.rank_ladder, s.ladder_key = True, KEY
         with mock.patch.object(rank_engine, "take_sample") as sample, mock.patch.object(rank_engine, "look_at_ladder") as look:

@@ -1,4 +1,4 @@
-"""Among the cache settings (v4.8.1): what stands on this long page, and the buttons of the inventory's history."""
+"""Among the cache settings (v2.4.3): what stands on this long page, and the buttons of the inventory's history."""
 from __future__ import annotations
 
 import contextlib

@@ -1,4 +1,4 @@
-"""Texts of the screenshots and Workshop page (v4.0.6), merged into :data:`i18n.TEXTS` at import (all 17 languages)."""
+"""Texts of the screenshots and Workshop page (v1.6.3), merged into :data:`i18n.TEXTS` at import (all 17 languages)."""
 from __future__ import annotations
 
 TEXTS = {

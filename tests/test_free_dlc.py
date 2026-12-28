@@ -1,4 +1,4 @@
-"""Free DLCs of the games in the account (v4.8.4)."""
+"""Free DLCs of the games in the account (v2.4.6)."""
 from __future__ import annotations
 
 import io
@@ -298,7 +298,7 @@ class EngineTests(FreeEngineCase):
         self.assertEqual(self.engine.history().skipped["app:52"].category, SKIP_CAT_NO_FREE_SUB)
 
     def test_the_page_never_reads_steams_files_itself(self) -> None:
-        """v4.8.4 log: the window stood still for up to 14 s because its text read the package file."""
+        """v2.4.6 log: the window stood still for up to 14 s because its text read the package file."""
         self.engine._added(game(5))
         self.engine.follow_dlcs()               # 52 has no package on the web
         readers = []

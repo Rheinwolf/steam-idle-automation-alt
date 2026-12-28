@@ -1,4 +1,4 @@
-"""Rank hunter (v4.3.8): shared rules, the file, Steam Ladder, and the engine. The Qt card: test_qt_rank.py."""
+"""Rank hunter (v1.9.5): shared rules, the file, Steam Ladder, and the engine. The Qt card: test_qt_rank.py."""
 import json
 import tempfile
 import time
@@ -347,7 +347,7 @@ class EngineTest(unittest.TestCase):
             self.assertIsNone(self.engine([]).rank_views())
 
     def test_paid_games_only(self):
-        """v4.8.7: a second total for the games that cost money, with its own pace, goals and limit."""
+        """v2.4.9: a second total for the games that cost money, with its own pace, goals and limit."""
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "DATA_DIR", Path(tmp)), \
                 mock.patch.object(cfg, "CACHE_DIR", Path(tmp)):
             self.addCleanup(cache_store.close_all)
@@ -376,7 +376,7 @@ class EngineTest(unittest.TestCase):
             self.assertEqual([[h for _t, h in e.rank.samples(SID, view)] for view in rh.VIEWS], [[121], [80], []])
 
     def test_without_the_games_steam_is_learning_about(self):
-        """v5.1.1: a third total for the games that count for Steam; a game without an answer counts for now."""
+        """v2.7.3: a third total for the games that count for Steam; a game without an answer counts for now."""
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "DATA_DIR", Path(tmp)), \
                 mock.patch.object(cfg, "CACHE_DIR", Path(tmp)):
             self.addCleanup(cache_store.close_all)

@@ -1,4 +1,4 @@
-"""v3.0.6: protected achievements (#8) and refund protection (#9)."""
+"""v0.6.3: protected achievements (#8) and refund protection (#9)."""
 import struct
 import tempfile
 import unittest

@@ -1,4 +1,4 @@
-"""Texts of the browser extension: writes ``integrations/browser-extension/_locales`` (v5.1.6).
+"""Texts of the browser extension: writes ``integrations/browser-extension/_locales`` (v2.7.8).
 
     python packaging/browser_l10n.py
 

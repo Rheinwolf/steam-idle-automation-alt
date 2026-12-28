@@ -4,37 +4,43 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
-## [5.4.9] – 2026-12-27
+## [3.1.2] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
 
-## [5.4.8] – 2026-12-27
+## [3.1.1] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +21 (`tests`)
 
-## [5.4.6] – 2026-12-27
+## [3.0.9] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +17 (`tests/test_power_cost.py`)
 
-## [5.4.5] – 2026-12-27
+## [3.0.8] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +31 (`tests`)
 
-## [5.4.4] – 2026-12-27
+## [3.0.7] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-- **Tests:** +45 (`tests`)
+- **Tests:** +52 (`tests`)
 
-## [5.4.3] – 2026-12-27
+## [3.0.6] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_count_versions.py`)
+
+## [3.0.5] – 2026-12-27
 
 ### Nouveau – Des listes de même taille dans chaque mode, et seulement des lignes entières
 - **Une seule taille :** les listes du temps de jeu, des succès et des packs gratuits ont maintenant exactement la même hauteur, rien ne saute quand vous changez de mode. Au choix, cela vaut pour toutes les pages avec une grande liste.
@@ -43,25 +49,25 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Un seul endroit :** *Paramètres → Apparence → Taille des listes et lignes entières*. Vous y choisissez aussi un nombre fixe de lignes pour tous les modes, les lignes par cran de zoom et les lignes par cran de molette.
 - **Tests:** +8 (`tests/test_list_size.py`)
 
-## [5.4.2] – 2026-12-27
+## [3.0.4] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
 
-## [5.4.1] – 2026-12-27
+## [3.0.3] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +35 (`tests`)
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
 
-## [5.3.9] – 2026-12-27
+## [3.0.1] – 2026-12-27
 
 ### Modifié – Chasseur de classement : places et heures dans une seule liste, cartes de chiffres en haut
 - **Une liste au lieu de deux :** les prochaines places et les objectifs en heures sont réunis dans une liste triée par heures. Chaque ligne montre la place et les heures côte à côte. Pour un objectif comme 20 000 h, vous voyez aussi à quelle place il mène (≈ = estimation).
@@ -70,49 +76,49 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Meilleure estimation :** une progression rapide ou lente ne fausse plus les places proches du top 100, et chaque ligne utilise le rythme affiché au-dessus de la liste.
 - **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +11 (`tests`)
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`)
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_note_bundle.py`)
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`), +1 (`tests/test_qt_chat.py`)
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_phones.py`)
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_rank_places.py`), +1 (`tests/test_qt_rank.py`)
 
-## [5.2.9] – 2026-12-26
+## [2.9.1] – 2026-12-26
 
 ### Ajouté – Assistant de configuration : les réglages les plus importants, étape par étape
 - **Au premier démarrage**, il pose une question à la fois, en neuf petites étapes : langue, compte Steam, temps de jeu, apparence, téléphone, IA, images et ce qui se passe à la fermeture de la fenêtre. De bonnes suggestions sont déjà choisies ou marquées « recommandé ».
@@ -120,38 +126,38 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Arabe :** les cercles des choix sont maintenant à droite et leur texte n'est plus coupé.
 - **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [5.2.7] – 2026-12-26
+## [2.8.9] – 2026-12-26
 
 ### Modifié – Télécommande mobile : tout sur une page claire, avec un seul QR code
 - **Trois étapes de haut en bas :** activer, choisir où utiliser le téléphone, l'associer. Vos téléphones associés sont juste en dessous. Tout ce qui est rare est rangé sous « Avancé ».
 - **« Seulement à la maison » ou « À la maison et en déplacement » :** Cloudflare n'est plus un second monde à côté de votre Wi-Fi, il s'y ajoute. À la maison, tout continue de passer par le Wi-Fi.
 - **Un QR code au lieu de deux :** la page montre toujours celui qui correspond à votre choix. Avec « À la maison et en déplacement », vous le scannez une fois, puis le téléphone passe tout seul du Wi-Fi à la boîte aux lettres.
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +2 (`tests/test_phones.py`)
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_tripwire.py`)
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +24 (`tests/test_net_history.py`)
 
-## [5.2.2] – 2026-12-26
+## [2.8.4] – 2026-12-26
 
 ### Modifié – Chasseur de classement : comptes à rebours sobres, un deuxième objectif et le total en jours
 - **Compte à rebours sans tuiles :** le temps jusqu'à la prochaine étape s'écrit maintenant comme le temps de jeu total, sur une ligne sobre : 3 jours · 21 h · 47 min · 49 s. Toute la zone est plus compacte.
@@ -159,25 +165,25 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Le total en jours :** sous le temps de jeu total figure « = 730,4 jours au total ». C'est le même temps converti, rien à ajouter. Au choix, il est réparti en jours, heures, minutes et secondes, ou désactivé (*Convertir en dessous le temps de jeu total en jours*).
 - **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +32 (`tests/test_game_dice.py`, `tests/test_qt_dice.py`)
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
-## [5.1.6] – 2026-12-26
+## [2.7.8] – 2026-12-26
 
 ### Ajouté – Une extension de navigateur montre sur les pages Steam où en est un jeu ici
 - **Un encadré sur la page du jeu :** dans le magasin, la communauté et les cartes à échanger, vous voyez heures, objectif, succès et si le jeu tourne. Un clic le lance ou l’arrête. S’il est dans votre liste gratuite, l’encadré le dit aussi.
@@ -187,37 +193,37 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Privé :** elle ne parle qu’au programme du même PC, avec sa propre clé. Elle ne voit ni mots de passe ni connexion Steam et ne peut pas débloquer de succès. Si vous voulez, elle regarde seulement.
 - **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_remote_review.py`)
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +5 (`tests/test_rank_digits.py`)
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_remote_server.py`)
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_phones.py`)
 
-## [5.0.9] – 2026-12-25
+## [2.7.1] – 2026-12-25
 
 ### Corrigé – Le Setup n'abandonne plus à cause d'un programme déjà terminé
 - **Les restes n'arrêtent plus le Setup :** Windows garde parfois un programme terminé dans sa liste jusqu'au prochain redémarrage. Le Setup voulait le fermer, n'y arrivait pas et s'arrêtait sans rien changer. Il voit maintenant que le programme est terminé et continue.
@@ -226,7 +232,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Les nouvelles installations** vont dans le dossier « Steam Idle Automation ». Les installations existantes restent à leur place.
 - **Tests:** +5 (`tests/test_updater.py`, `tests/test_release_workflow.py`, `installer_ui/test/setup_test.dart`), `packaging/ci_live_setup.ps1`
 
-## [5.0.8] – 2026-12-25
+## [2.7.0] – 2026-12-25
 
 ### Corrigé – Une seule entrée dans la barre des tâches et le menu Démarrer de Windows
 - **Plus de restes dans les paramètres de la barre des tâches :** les entrées comme « SteamIdleAutomation.exe.sia-old7 » sont supprimées. Elles venaient des mises à jour de l’ancienne fenêtre. Les entrées des autres programmes ne sont pas touchées.
@@ -234,14 +240,14 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Un seul raccourci, nommé « Steam Idle Automation » :** plus de « Python/Tkinter » dans le menu Démarrer, sur le bureau et dans « Applications installées ». Les copies installées se renomment d’elles-mêmes. La désinstallation passe par « Applications installées ».
 - **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
 
-## [5.0.7] – 2026-12-25
+## [2.6.9] – 2026-12-25
 
 ### Corrigé – Mode autodestruction sur Mac
 - **La mémoire du Mac s’affiche :** l’avertissement rouge et le journal indiquent aussi sur Mac la mémoire libre et totale ainsi que la charge du processeur. Avant, il n’y avait qu’un tiret, et la limite « Frein d'urgence » n’agissait jamais.
 - **Après un plantage :** l’application reconnaît aussi sur Mac si tout l’ordinateur a redémarré ou si elle seule avait planté.
 - **Tests:** +1 (`tests/test_self_destruct.py`)
 
-## [5.0.6] – 2026-12-25
+## [2.6.8] – 2026-12-25
 
 ### Ajouté – Steam Replay dans le bilan de l’année
 - **Une sixième page, « Steam Replay » :** le bilan de l’année montre aussi ce que Steam a compté : heures, jeux, succès, jours d’affilée, heures par mois et jeux les plus joués, à côté de ce que l’app a enregistré.
@@ -249,7 +255,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **En toute honnêteté :** la lecture a été testée avec de vrais Replays publics. Un Replay privé demande votre connexion Steam ou votre clé Web API ; cela n’a été testé qu’avec un Steam simulé.
 - **Tests:** +17 (`tests/test_steam_replay.py`, `tests/test_qt_review.py`)
 
-## [5.0.5] – 2026-12-25
+## [2.6.7] – 2026-12-25
 
 ### Corrigé – Titres erronés dans les réglages
 - **Les bons noms sont de retour :** « Téléphones associés » s’appelait « Historique des prix » et « Connexion à Steam avec le téléphone » s’appelait « Playlists », avec la mauvaise explication. Deux parties de l’application utilisaient le même nom interne pour des textes différents.
@@ -257,13 +263,13 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Mode autodestruction :** quand vous fermez l’avertissement rouge, sa clé de démarrage est jetée aussitôt. Jusqu’ici, elle restait valable jusqu’à la disparition de la fenêtre.
 - **Tests:** +2 (`tests/test_i18n_consistency.py`)
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
 
-## [5.0.3] – 2026-12-25
+## [2.6.5] – 2026-12-25
 
 ### Ajouté – Échanger des cartes en double avec des amis
 - **« Échange de cartes » dans l’inventaire :** l’application compare tes cartes en double avec les inventaires publics de tes amis et liste des échanges un contre un, toujours même jeu et même type. Tu peux ajouter d’autres personnes avec leur lien d’échange.
@@ -271,20 +277,20 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **« Échanger des cartes » dans les réglages :** ce que chacun peut recevoir, les exemplaires à garder, cartes brillantes, badges terminés, limite de prix, jeux ignorés et pause entre deux inventaires. Dans une fenêtre étroite, l’inventaire montre désormais une liste au lieu d’onglets coupés.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
 
-## [5.0.0] – 2026-12-25
+## [2.6.2] – 2026-12-25
 
 ### Corrigé – Plantage rare à l'ouverture ou à la fermeture de la fenêtre
-- **La mémoire est toujours nettoyée au bon endroit :** Depuis la 4.7.0, tant que la fenêtre est ouverte, seul le fil qui la dessine nettoie la mémoire. Au démarrage et à la fermeture, un autre fil pouvait encore le faire et démonter une fenêtre qui n'est pas la sienne. La règle vaut maintenant de la première fenêtre jusqu'à la toute fin.
+- **La mémoire est toujours nettoyée au bon endroit :** Depuis la 2.2.8, tant que la fenêtre est ouverte, seul le fil qui la dessine nettoie la mémoire. Au démarrage et à la fermeture, un autre fil pouvait encore le faire et démonter une fenêtre qui n'est pas la sienne. La règle vaut maintenant de la première fenêtre jusqu'à la toute fin.
 - **Pourquoi c'est important pour les mises à jour :** Pendant que l'ancienne version se ferme, elle passe le relais à la nouvelle. Un plantage à ce moment aurait pu empêcher ce passage.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
-## [4.9.9] – 2026-12-25
+## [2.6.1] – 2026-12-25
 
 ### Ajouté – Une liste de suivi avec alerte de prix pour le marché Steam
 - **« Liste de suivi » dans l’inventaire :** ajoute des objets d’un clic droit, depuis ton inventaire ou tout le marché, ou par le lien d’une page du marché. Pour chacun, tu choisis un prix souhaité minimal et maximal, une variation en pour cent, la période et un intervalle propre.
@@ -293,13 +299,13 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests:** +27 (`tests/test_market_watch.py`)
 
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
 
-## [4.9.7] – 2026-12-25
+## [2.5.9] – 2026-12-25
 
 ### Ensembles de succès avec objectifs
 - **Onglet « Ensembles » :** Clic droit sur un jeu → succès → « Ensembles ». Chaque mise à jour, DLC ou classe que Steam présente comme un ensemble a sa ligne avec une barre, ce qui reste et ce qui est hors de portée.
@@ -309,25 +315,25 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Un résultat honnête :** Après l'enregistrement, le programme vérifie et dit combien de succès ont été ignorés, refusés ou annulés par Steam.
 - **Tests:** +27 (`tests/test_ach_sets.py`)
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
-## [4.9.4] – 2026-12-25
+## [2.5.6] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_qt_late_pages.py`)
 
-## [4.9.3] – 2026-12-25
+## [2.5.5] – 2026-12-25
 
 ### Ajouté – Sauvegardes des jeux hors Steam, registre plus sûr
 - **Jeux hors Steam :** L'onglet *Sauvegardes* trouve maintenant aussi celles des jeux que vous avez ajoutés vous-même à Steam et des jeux situés dans les dossiers que vous indiquez. Il les cherche dans la base Ludusavi (environ 2 700 jeux absents de Steam, plus ceux qui existent aussi ailleurs).
@@ -337,14 +343,14 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
 
 
-## [4.9.1] – 2026-12-25
+## [2.5.3] – 2026-12-25
 
 ### Corrigé – La fenêtre se figeait alors que seul l'arrière-plan travaillait
 - **Free Packages :** La page relisait sans cesse la longue liste de paquets de Steam dans la fenêtre même. Cela se fait maintenant en arrière-plan, et seulement quand Steam a modifié la liste.
@@ -353,32 +359,32 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Le journal nomme le coupable :** Si la fenêtre ne répond pas pendant plus de 1,5 seconde, le journal note aussi quelle autre partie du programme était occupée.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_net_watch.py`)
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_rank_hunter.py`, `tests/test_remote_details.py`), +1 (`tests/test_qt_rank.py`)
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_log_feed.py`)
 
-## [4.8.5] – 2026-12-25
+## [2.4.7] – 2026-12-25
 
 ### Corrigé – « 19 pas encore chargés » alors que tout était là
 - **Un compte juste :** Les paquets du flux en direct et les DLC gratuits étaient dans la liste, mais pas dans le nombre *chargés*. La page réclamait donc des paquets qu'aucun clic ne pouvait charger. Désormais, tout ce qui est dans la liste compte, et il ne manque quelque chose que tant que la recherche n'est vraiment pas terminée.
 - ***Tout charger* répond :** Pendant l'ajout de paquets ou l'attente de Steam, un clic n'affichait rien du tout. Un court message donne maintenant le résultat.
 - **Tests:** +3 (`tests/test_free_engine.py`)
 
-## [4.8.4] – 2026-12-24
+## [2.4.6] – 2026-12-24
 
 ### Nouveau – Chaque jeu amène ses DLC gratuits
 - **Le jeu d’abord, ses DLC juste derrière :** à chaque jeu ajouté, le programme demande à Steam lesquels de ses DLC sont gratuits et les place ensuite dans la file. Le jeu de base est donc déjà là, et « nécessite le jeu de base » ne leur arrive plus.
@@ -387,7 +393,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **À vous de choisir :** neuf options dans le nouveau bloc *DLC gratuits de vos jeux* : quels jeux, ce qui passe devant, ce qui est ajouté sans démarrer, les messages et la fréquence des vérifications.
 - **Tests:** +26 (`tests/test_free_dlc.py`)
 
-## [4.8.3] – 2026-12-24
+## [2.4.5] – 2026-12-24
 
 ### Corrigé – Bloqué à 244 sur 1001 : le reste appartient à un DLC
 - **La session continue :** Steam ne débloque pas les succès d’un DLC absent de ton compte, et le programme frappait pourtant à chaque porte. Il demande maintenant d’abord à Steam, les laisse de côté, coche le jeu dès que tout le reste est débloqué et donne sa place au suivant. Les succès archivés par le développeur sont aussi ignorés.
@@ -396,7 +402,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Pas de pause après un refus :** si Steam refuse un succès, le programme n’attend plus avant le suivant.
 - **Tests:** +27 (`tests/test_dlc_sets.py`)
 
-## [4.8.2] – 2026-12-24
+## [2.4.4] – 2026-12-24
 
 ### Ajouté – L’historique des prix de tout le marché
 - **« Historique des prix de tout le marché » (désactivé par défaut) :** charge ce que chacun des quelque 460 000 objets a coûté depuis qu’il existe : les tiens d’abord, lentement et sans ta connexion. Cela demande environ six à sept semaines de fonctionnement et un demi-gigaoctet ; le programme calcule les deux avant de démarrer. Il reprend après chaque redémarrage, peut être suspendu et attend pendant que ton inventaire ou la liste du marché se charge. Étendue, ordre, durée, rythme et taille se règlent.
@@ -404,7 +410,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Chargé une fois, prolongé sans frais :** ensuite, chaque mise à jour de la liste du marché ajoute le nouveau prix. La vue du marché a une colonne sur 30 jours, et un graphique s’ouvre sans redemander à Steam.
 - **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.8.1] – 2026-12-24
+## [2.4.3] – 2026-12-24
 
 ### Modifié – Tous les réglages de cache au même endroit
 - **Tout sous Paramètres → « Cache et catalogue Steam » :** les options de l’inventaire, de l’historique, des prix du marché, des packs de jeux, de ProtonDB, de la durée des jeux, des taux de succès, de la famille, des classements, des pings et des images étaient dispersées sur d’autres pages et fenêtres. Elles sont maintenant ici, triées par thème ; toutes vos valeurs restent inchangées.
@@ -412,7 +418,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **L’historique est plus facile à charger :** à côté de ses options, des boutons permettent de le voir, de lire l’inventaire maintenant et de charger l’historique des prix. Les anciens endroits gardent un bouton vers les réglages du cache.
 - **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.8.0] – 2026-12-24
+## [2.4.2] – 2026-12-24
 
 ### Corrigé – Blocages pendant le chargement de l’inventaire
 - **Plus d’arrêts :** avec un grand inventaire, la fenêtre pouvait se figer plusieurs secondes, encore et encore, pendant le chargement des prix ou de leur historique. La liste se remplit maintenant environ 14 fois plus vite dans notre mesure avec 1 137 lignes, et rien n’est calculé tant qu’une autre page est ouverte.
@@ -420,12 +426,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Reprise immédiate après un redémarrage :** il continue tout de suite à l’endroit enregistré, sans redemander la liste des jeux.
 - **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 - **Réglages plus clairs :** « Tout recharger automatiquement » s’appelle maintenant « Mettre à jour automatiquement », pour le marché Steam et pour les packs. Sur le marché Steam, rien n’est supprimé. La carte du marché indique aussi quel jeu elle lit : elle commence par Steam lui-même.
 - **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
-## [4.7.8] – 2026-12-24
+## [2.4.0] – 2026-12-24
 
 ### Ajouté – Un journal de bord pour l’inventaire
 - **Chaque objet a un historique (désactivé par défaut) :** une fois activé, chaque lecture de l’inventaire note avec date et heure ce qui est nouveau, parti, en plus, en moins, plus cher ou moins cher. Si Steam ne donne pas l’inventaire d’un jeu, celui-ci ne compte pas comme parti. La période d’avant ne peut pas être rattrapée.
@@ -434,10 +440,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Les graphiques** des prix et de la valeur proposent aussi 3, 7 et 14 jours et 6 mois.
 
 ### Corrigé – Un plantage rare
-- **La recherche d’un blocage pouvait provoquer un plantage :** Depuis la v4.7.7, le journal note où la fenêtre est restée bloquée. Cette vérification pouvait garder en vie trop longtemps une partie de la fenêtre à moitié dessinée, et le programme pouvait planter. Désormais, elle ne fait que lire.
+- **La recherche d’un blocage pouvait provoquer un plantage :** Depuis la v2.3.9, le journal note où la fenêtre est restée bloquée. Cette vérification pouvait garder en vie trop longtemps une partie de la fenêtre à moitié dessinée, et le programme pouvait planter. Désormais, elle ne fait que lire.
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
 
-## [4.7.7] – 2026-12-24
+## [2.3.9] – 2026-12-24
 
 ### Corrigé – La fenêtre attendait le cache
 - **Journal des modifications sans pause :** il était déjà dans le cache, mais son ouverture devait attendre qu’une autre partie du programme ait fini d’enregistrer une grande liste, parfois plusieurs secondes juste après le démarrage. Il est maintenant lu à côté de la fenêtre.
@@ -445,7 +451,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Le journal indique où cela bloquait :** si la fenêtre ne répond pas pendant plus de 1,5 seconde, le journal note ce qu’elle faisait.
 - **Tests:** +6 (`tests/test_window_never_queues.py`)
 
-## [4.7.6] – 2026-12-24
+## [2.3.8] – 2026-12-24
 
 ### Ajouté – L’inventaire se souvient de tout
 - **Contenu et prix restent :** la page Inventaire s’ouvre aussitôt avec le dernier état connu, même hors ligne ou sans connexion au compte. Les anciens prix deviennent gris au lieu de disparaître. Rien n’est jamais vendu d’après un ancien prix ; Steam est d’abord interrogé à nouveau.
@@ -453,13 +459,13 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **« Tout le marché » (désactivé par défaut) :** met environ 460 000 objets avec prix et offres dans le cache et permet d’y chercher. Les questions sont lentes et sans ta connexion, la position est retenue et la pause est possible. Toutes les limites se règlent.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.4] – 2026-12-24
+## [2.3.6] – 2026-12-24
 
 ### Corrigé – Trouvé dans le journal du quotidien
 - **Un fichier en cours d’utilisation ne passe plus pour endommagé :** quand un antivirus ou un programme de synchronisation bloquait un instant un fichier de réglages, le programme prenait l’ancienne copie de sauvegarde. Il attend maintenant un peu et relit le fichier.
@@ -468,23 +474,23 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Assistant d’événements :** après le dernier jeu de la liste, il laisse à Steam un moment pour ajouter l’objet des soldes avant de s’arrêter pour la journée.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
-## [4.7.2] – 2026-12-24
+## [2.3.3] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-## [4.7.0] – 2026-12-24
+## [2.2.8] – 2026-12-24
 
 ### Modifié – Une seule fenêtre
 - **La fenêtre classique disparaît :** elle était dessinée avec Tkinter et saccadait. Ceux qui l’utilisaient obtiennent la nouvelle fenêtre (Qt) après la mise à jour, sans rien faire ; les réglages et les jeux en cours restent. Le retour est possible avec les anciennes versions dans la fenêtre de mise à jour ou avec la version d’adieu.
@@ -492,105 +498,105 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Plantage rare juste après le démarrage :** la mémoire n’est plus nettoyée que dans le fil qui dessine la fenêtre, jamais au milieu du dessin. C’était la cause la plus probable.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_slot_share.py`)
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 ### Corrigé – Recherche de packs
 - **Les anciens packs disparaissent :** Une fois le catalogue de packs complet pour la première fois, la recherche pouvait encore afficher des packs périmés. Ils disparaissent maintenant aussitôt.
 - **Tests:** +1 (`tests/test_steam_packages.py`)
 
-## [4.6.6] – 2026-12-24
+## [2.2.3] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-## [4.6.5] – 2026-12-24
+## [2.2.2] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-## [4.6.4] – 2026-12-24
+## [2.2.1] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +11 (`tests/test_ach_reach.py`)
 
-## [4.6.3] – 2026-12-24
+## [2.2.0] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
 
-## [4.6.2] – 2026-12-24
+## [2.1.9] – 2026-12-24
 
 ### Corrigé
 - **Réglages dans la nouvelle fenêtre :** les options placées sous un bloc *Avancé* replié disparaissaient avec lui, par exemple le tableau des caches. Elles sont de nouveau visibles.
 
 - **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
 
-## [4.6.1] – 2026-12-24
+## [2.1.8] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
 
-## [4.6.0] – 2026-12-24
+## [2.1.7] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +7 (`tests/test_limit_watch.py`)
 
-## [4.5.9] – 2026-12-24
+## [2.1.6] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
 
-## [4.5.8] – 2026-12-23
+## [2.1.5] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
 
-## [4.5.7] – 2026-12-23
+## [2.1.4] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
 
-## [4.5.6] – 2026-12-23
+## [2.1.3] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
 
-## [4.5.5] – 2026-12-23
+## [2.1.2] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.5.4] – 2026-12-23
+## [2.1.1] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
 
-## [4.5.3] – 2026-12-23
+## [2.1.0] – 2026-12-23
 
 ### Nouveau – Filtrer la liste du temps de jeu
 - **Onglets au-dessus de la liste du temps de jeu :** *Tous*, *Restants*, *Terminés* et *Ignorés*, chacun avec son nombre de jeux, comme pour les succès et Free Packages. Dans la fenêtre classique et la nouvelle.
 - **Toujours en direct :** un jeu qui atteint son objectif passe de lui-même de *Restants* à *Terminés*. L'ordre choisi est conservé, et le temps de jeu et les succès gardent chacun leur propre onglet.
 - **Tests:** +3 (`tests/test_playtime_tabs.py`)
 
-## [4.5.2] – 2026-12-23
+## [2.0.9] – 2026-12-23
 
 ### Nouveau – L'éclairage du PC aux couleurs de la fenêtre
 - **Clavier, souris, ventilateurs et mémoire participent :** ils affichent les mêmes couleurs en mouvement que la lumière tournante de la fenêtre, au même rythme. Une comète lente glisse de lampe en lampe au lieu de sauter.
@@ -600,13 +606,13 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - Expérimental : pas encore testé avec de vrais appareils RGB. Que cela fonctionne ou non chez vous, dites-le-nous dans une issue GitHub.
 - **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
 
-## [4.5.1] – 2026-12-23
+## [2.0.8] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 ### Amélioré – La nouvelle fenêtre est fluide
 - **Thèmes et pages :** un nouveau thème ne fige plus la fenêtre. Ce que vous voyez change aussitôt, le reste suit. Les pages et les menus s’ouvrent sans animation lente, et les grands groupes de réglages se construisent peu à peu.
@@ -614,19 +620,19 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Listes :** tous les jeux en cours sont en vert. Un clic dans le vide annule la sélection, et celle-ci reste sur son jeu quand la liste raccourcit ou s’allonge. Entrée ouvre le jeu sélectionné, le menu du jeu signale une licence manquante, et la copie d’un AppID est confirmée.
 - **Tests :** +15 (`tests/test_qt_quick.py`)
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +17 (`tests/test_apple_connect.py`)
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +7 (`tests/test_remote_details.py`)
 
-## [4.4.7] – 2026-12-23
+## [2.0.4] – 2026-12-23
 
 ### Amélioré – La fenêtre d'abord, le reste ensuite
 - **La fenêtre ne se fige plus après le démarrage :** la page des réglages, invisible, était construite à chaque démarrage et bloquait la fenêtre pendant la lecture de la bibliothèque. Cela se fait maintenant quand tu ouvres la page. Dans un test avec une bibliothèque de 8 secondes, le plus long blocage est passé de 8 secondes à une demi-seconde (Linux).
@@ -635,13 +641,13 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Corrigé – la fenêtre fermée se termine vraiment :** sur un PC, le programme de la fenêtre classique restait en arrière-plan, invisible, après la fermeture et gardait 2 Go réservés pendant des heures. Il se termine maintenant juste après l'enregistrement, comme la nouvelle fenêtre.
 - **Tests :** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
 
-## [4.4.6] – 2026-12-23
+## [2.0.3] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
 
-## [4.4.5] – 2026-12-23
+## [2.0.2] – 2026-12-23
 
 ### Amélioré – Un quart de la mémoire
 - **Beaucoup moins de RAM :** avec tout le catalogue Steam (317 000 apps), la fenêtre prenait 1 393 Mo, maintenant 331 Mo (mesuré sous Linux).
@@ -652,25 +658,25 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Corrigé
 - **Nouvelle fenêtre et mode serveur :** répondre « Oui » pour arrêter un mode serveur en cours affichait seulement qu'il était arrêté. Il s'arrête maintenant vraiment.
 
-## [4.4.4] – 2026-12-23
+## [2.0.1] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
-## [4.4.3] – 2026-12-23
+## [2.0.0] – 2026-12-23
 
 ### Corrigé – Qt
 - **La nouvelle fenêtre (Qt) se fige beaucoup moins souvent :** le travail en arrière-plan cède la place pendant que la fenêtre se dessine.
 - **Tests :** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
-## [4.4.2] – 2026-12-23
+## [1.9.9] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +11 (`tests/test_limit_watch.py`)
 
-## [4.4.1] – 2026-12-23
+## [1.9.8] – 2026-12-23
 
 ### Nouveau – Bilan de l'année
 - **Le dossier du personnel de votre PC :** le bouton *Bilan de l’année* de la page des statistiques ouvre un dossier de cinq pages : Pointage, Horaires, Missions, Mérites, Certificat. Chaque page peut être enregistrée comme image.
@@ -678,116 +684,116 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Six options :** par exemple le nombre de jeux dans la liste, masquer les noms des jeux ou des phrases sobres au lieu du clin d'œil.
 - **Tests :** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
 
-## [4.4.0] – 2026-12-23
+## [1.9.7] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
 
-## [4.3.9] – 2026-12-23
+## [1.9.6] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
-## [4.3.8] – 2026-12-23
+## [1.9.5] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
-## [4.3.7] – 2026-12-23
+## [1.9.4] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +17 (`tests/test_tripwire.py`)
 
-## [4.3.6] – 2026-12-23
+## [1.9.3] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
 
-## [4.3.5] – 2026-12-23
+## [1.9.2] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
 
-## [4.3.4] – 2026-12-23
+## [1.9.1] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
-## [4.3.3] – 2026-12-23
+## [1.9.0] – 2026-12-23
 
 ### Corrigé – Liste des caches
 - Un clic sur les noms de tags ou les noms du Workshop dans la liste des caches montre de nouveau à quoi sert le cache, au lieu de rien.
 - **Tests :** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
-## [4.3.2] – 2026-12-23
+## [1.8.9] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
 
-## [4.3.0] – 2026-12-23
+## [1.8.7] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
-## [4.2.9] – 2026-12-23
+## [1.8.6] – 2026-12-23
 
 ### Corrigé – La fenêtre reste sur son écran
 - **Après une mise à jour, fenêtre réduite :** une petite fenêtre pouvait ensuite s'ouvrir sur l'écran principal. Elle est maintenant mise à sa place avant d'être réduite.
 - **Déplacée ou masquée :** une fenêtre agrandie déplacée vers un autre écran avec Win + Maj + flèche s'y ouvre la fois suivante, et une fenêtre masquée à côté de l'horloge garde sa dernière place.
 - **Tests :** +5 (`tests/test_restart_responsive.py`)
 
-## [4.2.8] – 2026-12-23
+## [1.8.5] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +9 (`tests/test_update_auto.py`)
 
-## [4.2.7] – 2026-12-23
+## [1.8.4] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
-## [4.2.6] – 2026-12-22
+## [1.8.3] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
-## [4.2.5] – 2026-12-22
+## [1.8.2] – 2026-12-22
 
 ### Corrigé – Le temps de jeu n'est compté qu'une fois
 - **Après un arrêt ou une pause :** une session n'est plus ajoutée à des heures que Steam a déjà mises à jour. Avant, ces jeux passaient pour terminés et étaient oubliés au démarrage suivant, jusqu'au redémarrage du programme.
 - **Tests :** +7 (`tests/test_live_hours.py`)
 
-## [4.2.4] – 2026-12-22
+## [1.8.1] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +4 (`tests/test_steam_login.py`, `tests/test_restart_responsive.py`, `tests/test_qt_free.py`)
 
-## [4.2.3] – 2026-12-22
+## [1.8.0] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +9 (`tests/test_free_engine.py`, `tests/test_self_update.py`, `tests/test_update_auto.py`, `tests/test_qt_background.py`, `tests/test_restart_responsive.py`)
 
-## [4.2.2] – 2026-12-22
+## [1.7.9] – 2026-12-22
 
 ### Modifié – Une nouvelle fenêtre bien rangée, avec zoom
 - **Chaque tâche a sa propre entrée de menu :** *Temps de jeu*, *Succès* et *Paquets gratuits* sont maintenant côte à côte, rangés sous *Idle*, *Jeux* et *Bilan*. Le menu affiche ses noms et le nombre de jeux en cours.
@@ -796,19 +802,19 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Des paramètres comme dans Windows :** compacts, centrés et répartis en cinq domaines au lieu d’être étirés sur tout l’écran. Les mises à jour ont leur propre page.
 - **Tests :** +10 (`tests/test_qt_smooth.py`, `tests/test_qt_settings.py`)
 
-## [4.2.1] – 2026-12-22
+## [1.7.8] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +6 (`tests/test_store_pictures.py`)
 
-## [4.2.0] – 2026-12-22
+## [1.7.7] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
 
-## [4.1.9] – 2026-12-22
+## [1.7.6] – 2026-12-22
 
 ### Nouveau – Numéros de ligne dans chaque liste de jeux
 - **Des numéros tout à gauche :** les listes *Temps de jeu* et *Succès* comptent désormais leurs lignes, comme Free Packages le faisait déjà : de simples numéros qui indiquent où vous en êtes dans la liste pendant le défilement. Le compte repart de 1 après chaque nouvel ordre, onglet ou recherche.
@@ -816,23 +822,23 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Désactivable :** nouvelle option dans les réglages des deux fenêtres, enregistrée sous `row_numbers` dans `config.json`.
 - **Tests:** +9 (`tests/test_row_numbers.py`, `tests/test_pairing_v365.py`)
 
-## [4.1.8] – 2026-12-22
+## [1.7.5] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +13 (`tests/test_licence.py`)
 
-## [4.1.7] – 2026-12-22
+## [1.7.4] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +38 (`tests/test_store_pictures.py`, `tests/test_store_pictures_ui.py`)
 
-## [4.1.6] – 2026-12-22
+## [1.7.3] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
 
-## [4.1.5] – 2026-12-22
+## [1.7.2] – 2026-12-22
 
 ### Corrigé – La nouvelle fenêtre est fluide et affiche ses listes
 - **Les filtres montrent à nouveau leurs jeux :** *Encore ouverts*, *Terminés* et les autres filtres des succès restaient vides au clic. *Free Packages*, le gestionnaire de stockage et le marché avaient le même défaut. Un changement prend maintenant quelques centièmes de seconde.
@@ -842,12 +848,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Réglable :** sensation du glissement, lignes dessinées, lecture anticipée, téléchargement anticipé et mémoire pour les images (`qt_scroll_style`, `qt_row_cache`, `qt_pic_*` dans `config.json`).
 - **Tests :** +19 (`tests/test_qt_smooth.py`), +2 (`tests/test_together.py`)
 
-## [4.1.4] – 2026-12-22
+## [1.7.1] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
-## [4.1.3] – 2026-12-22
+## [1.7.0] – 2026-12-22
 
 ### Corrigé – Petites fenêtres
 - **Nouvelle fenêtre :** dans une fenêtre étroite, les rangées de boutons continuent sur une deuxième ligne, le panneau de filtres se replie et les noms de jeux restent lisibles au lieu de se réduire à trois lettres.
@@ -855,57 +861,57 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Ligne de commande et serveur :** les réglages de famille et d'objectif modifiés sont aussi pris en compte pendant le chargement de la bibliothèque.
 - **Tests :** +2 (`tests/test_slot_share.py`), +2 (`tests/test_together.py`), +2 (`tests/test_button_rows.py`), +3 (`tests/test_small_windows.py`), +2 (`tests/test_qt_ui.py`)
 
-## [4.1.2] – 2026-12-22
+## [1.6.9] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +28 (`tests/test_family.py`, `tests/test_qt_family.py`)
 
-## [4.1.1] – 2026-12-22
+## [1.6.8] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +22 (`tests/test_pictures.py`, `tests/test_qt_pictures.py`, `tests/test_remote_server.py`)
 
-## [4.0.9] – 2026-12-22
+## [1.6.6] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +20 (`tests/test_slot_share.py`)
 
-## [4.0.8] – 2026-12-22
+## [1.6.5] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +16 (`tests/test_ach_extras.py`)
 
-## [4.0.7] – 2026-12-22
+## [1.6.4] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
 
-## [4.0.6] – 2026-12-22
+## [1.6.3] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
 
-## [4.0.5] – 2026-12-22
+## [1.6.2] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
-## [4.0.4] – 2026-12-22
+## [1.6.1] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
-## [4.0.3] – 2026-12-22
+## [1.6.0] – 2026-12-22
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +4 (`tests/test_desktop_setups.py`)
 
-## [4.0.2] – 2026-12-21
+## [1.5.9] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +31 (`tests/test_account_switch.py`)
 
-## [4.0.1] – 2026-12-22
+## [1.5.8] – 2026-12-22
 
 ### Modifié – Nouvelle fenêtre (Qt)
 - **Fluide et moderne :** le programme s'ouvre avec une nouvelle fenêtre. Les listes défilent en douceur et s'arrêtent sur des lignes entières, et l'aspect est le même sous Windows, macOS et Linux. Toutes les pages et toutes les options ont été reprises.
@@ -916,12 +922,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Corrigé – après une pause :** quand le programme s’était mis en pause parce que vous jouiez, qu’un autre appareil était utilisé ou qu’un planning le demandait, les jeux en pause s’arrêtaient juste après leur redémarrage et sortaient de la session. Maintenant, ils continuent.
 - **Tests :** +155 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`, `tests/test_safe_store.py`)
 
-## [4.0.0] – 2026-12-21
+## [1.5.7] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
-## [3.9.9] – 2026-12-21
+## [1.5.6] – 2026-12-21
 
 ### Corrigé – Redémarrage après une mise à jour
 - **La fenêtre est utilisable tout de suite :** le catalogue du magasin et la liste des prix sont lus en arrière-plan. Avant, le programme pouvait afficher « ne répond pas » pendant une dizaine de secondes après le démarrage.
@@ -929,7 +935,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Bon écran :** une fenêtre agrandie s'ouvre sur l'écran où elle était, pas sur l'écran principal.
 - **Tests :** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
-## [3.9.8] – 2026-12-21
+## [1.5.5] – 2026-12-21
 
 ### Ajouté – Ligne de commande et mode serveur
 - **Taper au lieu de cliquer :** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` et d'autres pilotent le programme en cours, avec `--json` et des codes de retour pour les scripts.
@@ -938,64 +944,64 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Réglable :** nouveau groupe *Ligne de commande et mode serveur* (`cli_*`, `server_*` dans `config.json`). Les succès exigent `--yes` à chaque fois.
 - **Tests :** +24 (`tests/test_server_mode.py`)
 
-## [3.9.7] – 2026-12-21
+## [1.5.4] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +20 (`tests/test_unlock_pacing.py`)
 
-## [3.9.6] – 2026-12-21
+## [1.5.3] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +13 (`tests/test_collection_rules.py`)
 
-## [3.9.5] – 2026-12-21
+## [1.5.2] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +28 (`tests/test_other_device.py`)
 
-## [3.9.4] – 2026-12-21
+## [1.5.1] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
-## [3.9.3] – 2026-12-21
+## [1.5.0] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
-## [3.9.1] – 2026-12-21
+## [1.4.8] – 2026-12-21
 
 ### Corrigé – La molette faisait défiler deux fenêtres à la fois
 - **Seule la fenêtre sous la souris défile :** avec l'onglet *Paramètres* ouvert, la molette dans une deuxième fenêtre (sauvegardes, succès, listes, toute boîte de dialogue) faisait aussi défiler la page des paramètres derrière. La page écoutait chaque mouvement de molette du programme entier. Elle ne défile désormais que si la souris est au-dessus d'elle ; une zone de texte ou une liste de la page qui peut encore défiler garde la molette, et une liste déroulante ou un champ numérique ne déplace plus la page quand sa valeur change.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
 
-## [3.9.0] – 2026-12-21
+## [1.4.7] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
-## [3.8.9] – 2026-12-21
+## [1.4.6] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests:** +8 (`tests/test_cache_central_v389.py`)
 
-## [3.8.7] – 2026-12-21
+## [1.4.4] – 2026-12-21
 
 ### Corrigé – La fenêtre se figeait sur « Rechercher une mise à jour »
 - **Plus de blocage :** quand Windows interdit au programme d'écrire dans son propre dossier (en général une installation pour tous les utilisateurs dans Program Files), *Rechercher une mise à jour* – et la vérification automatique toutes les 6 heures – figeait toute la fenêtre dès qu'une nouvelle version était trouvée. Les jeux continuaient en arrière-plan jusqu'à la fermeture du programme. La cause : le test d'écriture du programme de mise à jour intégré. Windows répond « accès refusé », et la fonction de fichiers temporaires de Python le comprend comme « nom déjà pris » et essaie le nom suivant – jusqu'à environ deux milliards de fois. Le test écrit désormais un seul fichier d'essai et répond aussitôt.
-- **Important pour 3.8.1–3.8.6 :** installez 3.8.7 une fois avec le `…-Windows-Setup.exe` de la page des versions ; la fenêtre de mise à jour de l'ancienne version se figerait encore.
+- **Important pour 1.3.8–1.4.3 :** installez 1.4.4 une fois avec le `…-Windows-Setup.exe` de la page des versions ; la fenêtre de mise à jour de l'ancienne version se figerait encore.
 - **Tests:** +4 (`tests/test_self_update.py`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-## [3.8.4] – 2026-12-21
+## [1.4.1] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +22 (`tests/test_save_editor.py`)
 
-## [3.8.3] – 2026-12-21
+## [1.4.0] – 2026-12-21
 
 ### Ajouté – Le programme parle 17 langues
 - **15 nouvelles langues :** le français, l'espagnol, l'italien, le portugais (Brésil), le néerlandais, le polonais, le russe, l'ukrainien, le turc, le japonais, le chinois (simplifié), le chinois (traditionnel), le coréen, l'arabe et le hindi rejoignent l'anglais et l'allemand – les quelque 1 530 textes du programme, avec les mêmes paramètres (un test vérifie chacun d'eux).
@@ -1004,101 +1010,101 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - L'arabe s'affiche de gauche à droite, car Tkinter n'a pas de mise en page de droite à gauche. Le programme Flutter parle toujours anglais et allemand.
 - **Tests :** +11 (`tests/test_i18n_detect.py`)
 
-## [3.8.2] – 2026-12-21
+## [1.3.9] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +12 (`tests/test_ludusavi.py`)
 
-## [3.8.1] – 2026-12-21
+## [1.3.8] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +18 (`tests/test_schedule.py`)
 
-## [3.8.0] – 2026-12-21
+## [1.3.7] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +18 (`tests/test_stats_editor.py`)
 
-## [3.7.9] – 2026-12-21
+## [1.3.6] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +17 (`tests/test_key_vault_v379.py`, `tests/test_transfer_pack.py`, `tests/test_pairing_v365.py`, `tests/test_credstore.py`, `tests/test_000_key_isolation.py`)
 
-## [3.7.8] – 2026-12-21
+## [1.3.5] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +2 (`tests/test_preview_setup.py`)
 
-## [3.7.7] – 2026-12-21
+## [1.3.4] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
 
-## [3.7.6] – 2026-12-21
+## [1.3.3] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +4 (`tests/test_sqlite_vendor.py`, `tests/test_cache_store.py`)
 
-## [3.7.5] – 2026-12-21
+## [1.3.2] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-## [3.7.4] – 2026-12-21
+## [1.3.1] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +21 (`tests/test_cache_store.py`, `tests/test_cache_manager.py`, `tests/test_catalog.py`)
 
-## [3.7.3] – 2026-12-21
+## [1.3.0] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +1 (`tests/test_release_workflow.py`)
 
-## [3.7.2] – 2026-12-21
+## [1.2.9] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +1 (`tests/test_steamclient.py`)
 
-## [3.7.1] – 2026-12-21
+## [1.2.8] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +3 (`tests/test_catalog.py`)
 
-## [3.7.0] – 2026-12-21
+## [1.2.7] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +2 (`tests/test_steam_login.py`)
 
-## [3.6.9] – 2026-12-20
+## [1.2.6] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +4 (`tests/test_desktop_setups.py`)
 
-## [3.6.8] – 2026-12-20
+## [1.2.5] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +18 (`tests/test_self_update.py`)
 
-## [3.6.7] – 2026-12-20
+## [1.2.4] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +19 (`tests/test_pairing_v365.py`)
 
-## [3.6.4] – 2026-12-20
+## [1.2.1] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +3 (`tests/test_changelog_shared.py`)
 
-## [3.6.3] – 2026-12-20
+## [1.2.0] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Tests :** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
-## [3.6.2] – 2026-12-20
+## [1.1.9] – 2026-12-20
 
 ### Ajouté – Mettre en cache tout le catalogue Steam, caches dans leur propre dossier
 - **Catalogue Steam complet (facultatif, désactivé par défaut) :** *Paramètres → Mettre en cache tout le catalogue Steam* charge la liste des applications et le nombre de succès de **toutes les applications Steam** (clé Web API + SteamID64) et effectue la vérification du profil Steam (« Steam is learning about this game ») pour chaque jeu avec succès – vos propres jeux en premier. Un nouveau jeu est alors déjà connu à son arrivée. Enregistré, trié de 0 à ∞, dans `steam_catalog.json`.
@@ -1107,7 +1113,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Dossier de cache :** tous les caches se trouvent désormais dans leur propre dossier, séparés des paramètres et de la progression – par défaut `<dossier de données>\cache`, tout autre dossier peut être choisi dans les paramètres. Les caches existants y sont déplacés une fois, rien n'est écrasé ni rechargé ; les mises à jour ne les touchent jamais. Les deux programmes utilisent le même dossier (clé `cache_dir` de `config.json`).
 - **Tests :** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
 
-## [3.6.1] – 2026-12-20
+## [1.1.8] – 2026-12-20
 
 ### Ajouté – Téléchargements Windows ARM64 natifs
 - **Windows ARM64 :** nouveaux téléchargements pour les portables ARM (p. ex. Snapdragon X) : `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe`. La fenêtre tourne en code ARM64 natif au lieu de l'émulation x64 de Windows.
@@ -1115,7 +1121,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Les mises à jour restent ARM64 :** la version ARM64 ne se met à jour qu'avec des fichiers ARM64, la version x64 ne les prend jamais.
 - **Tests:** +6 (`tests/test_worker_launch.py`, `tests/test_updater.py`), CI builds both programs on a real Windows ARM64 machine
 
-## [3.6.0] – 2026-12-20
+## [1.1.7] – 2026-12-20
 
 ### Modifié – Chaque fichier JSON est lisible et trié
 - **Trié de A à Z et de 0 à l'infini :** chaque fichier de données écrit par le programme (paramètres, listes de jeux terminés, vérification du profil Steam, caches de la boutique, prix …) range désormais ses entrées dans l'ordre de lecture : noms par ordre alphabétique, AppID par valeur (9 avant 10 avant 100). Un jeu nouvellement vérifié est rangé à sa place au lieu d'être ajouté à la fin.
@@ -1124,29 +1130,29 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Identique dans les deux applications :** Python et Flutter écrivent exactement le même fichier. Les fichiers existants sont triés au prochain enregistrement.
 - **Tests:** +6 (`tests/test_readable_json.py`), `tests/test_autostart.py` extended
 
-## [3.5.9] – 2026-12-20
+## [1.1.6] – 2026-12-20
 
 ### Ajouté – Chaque version a un package
-- **Packages pour chaque version :** le workflow *Record a deployment* vérifie maintenant aussi que la version a son package sur ghcr.io. S'il manque, il le construit une fois à partir du tag de cette version et le publie. Seule la 0.1.1 en manquait ; toutes les autres versions en avaient déjà un.
-- **Déploiements pour chaque version :** les 111 versions, de 0.1.1 à 3.5.7, sont maintenant enregistrées comme déploiements GitHub avec un lien vers leur page de version.
+- **Packages pour chaque version :** le workflow *Record a deployment* vérifie maintenant aussi que la version a son package sur ghcr.io. S'il manque, il le construit une fois à partir du tag de cette version et le publie. Seule la 0.0.3 en manquait ; toutes les autres versions en avaient déjà un.
+- **Déploiements pour chaque version :** les 111 versions, de 0.0.3 à 1.1.4, sont maintenant enregistrées comme déploiements GitHub avec un lien vers leur page de version.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
-## [3.5.8] – 2026-12-20
+## [1.1.5] – 2026-12-20
 
 ### Modifié – Les fichiers .exe Windows ne ressemblent plus à un logiciel malveillant pour Microsoft Defender
-- **Bootloader maison :** l'apprentissage automatique de Microsoft Defender a pris la version Portable de v3.5.7 pour un « cheval de Troie » – une fausse alerte. La cause est le bootloader PyInstaller tout fait (le petit décompresseur au début du .exe), partagé octet pour octet par des milliers de logiciels malveillants. Chaque version compile désormais son propre bootloader depuis le code source, et un contrôle arrête la publication si celui d'origine revient.
+- **Bootloader maison :** l'apprentissage automatique de Microsoft Defender a pris la version Portable de v1.1.4 pour un « cheval de Troie » – une fausse alerte. La cause est le bootloader PyInstaller tout fait (le petit décompresseur au début du .exe), partagé octet pour octet par des milliers de logiciels malveillants. Chaque version compile désormais son propre bootloader depuis le code source, et un contrôle arrête la publication si celui d'origine revient.
 - **Détails du fichier :** chaque .exe Windows indique maintenant l'éditeur (Rheinwolf), le produit, la version et le copyright (clic droit → *Propriétés* → *Détails*).
 - **FAQ :** que faire quand Defender ou un autre antivirus signale le programme.
 - **Tests:** +11 (`tests/test_defender_build.py`)
 
-## [3.5.7] – 2026-12-20
+## [1.1.4] – 2026-12-20
 
 ### Ajouté – Feuille de route complète, chaque version devient un déploiement
-- **Feuille de route de nouveau complète :** la feuille de route du README (anglais et les 16 traductions) liste de nouveau chaque version publiée, de 0.1.0 à 3.5.7. Un nouveau test garantit qu'aucune version ne peut sortir sans sa ligne.
+- **Feuille de route de nouveau complète :** la feuille de route du README (anglais et les 16 traductions) liste de nouveau chaque version publiée, de 0.0.2 à 1.1.4. Un nouveau test garantit qu'aucune version ne peut sortir sans sa ligne.
 - **Déploiements :** chaque version terminée est maintenant enregistrée comme déploiement GitHub (environnement *release*) avec un lien vers sa page de version – seulement une fois tous les fichiers envoyés. Les anciennes versions peuvent être ajoutées avec le nouveau workflow *Record a deployment*.
 - **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
 
-## [3.5.6] – 2026-12-20
+## [1.1.3] – 2026-12-20
 
 ### Ajouté – Vérification du profil Steam : expliquée dans les paramètres + recommencer
 - **Les paramètres montrent la vérification :** sous *Comme le profil Steam*, une ligne en direct indique où elle en est (p. ex. *1 514 jeux sur 2 600 vérifiés – en cours, environ 45 min au plus*; une fois finie : combien comptent, combien Steam exclut, combien n'ont pas de page de magasin), avec une explication simple de pourquoi le nombre commence par une estimation et devient exact jeu après jeu.
@@ -1154,7 +1160,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Corrigé – nombre du profil Steam trop élevé :** les raccourcis « plus de 100 succès » et « cartes à échanger Steam » valaient « compte pour le profil » – faux pour les anciens jeux (« 18+ » : 5 000 succès, « Deuterium Wars » : cartes, tous deux exclus par Steam). La page du magasin de chaque jeu est maintenant lue ; les anciens caches oublient une fois leurs réponses « compte » et les revérifient.
 - **Tests :** +8 (`tests/test_profile_features.py`)
 
-## [3.5.5] – 2026-12-20
+## [1.1.2] – 2026-12-20
 
 ### Ajouté – Continuer près de l'horloge + mémoire de la fenêtre
 - **Ce que fait le X :** *Paramètres → Extras → Bouton X de la fenêtre* : toujours demander, continuer près de l'horloge ou quitter. La question propose *Mémoriser mon choix*.
@@ -1163,7 +1169,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Démarrage auto *réduit*** va près de l'horloge quand l'icône est utilisée.
 - **Tests :** +19 (`tests/test_window_tray.py`)
 
-## [3.5.4] – 2026-12-20
+## [1.1.1] – 2026-12-20
 
 ### Corrigé – *Connecter Claude Desktop* avec les versions récentes de Claude Desktop
 - **De nouveau le bon fichier :** les versions récentes de Claude Desktop ont déplacé leurs données vers `%LOCALAPPDATA%\Claude-Data\claude_<id>\`. Le bouton écrivait encore dans l'ancien dossier, où il ne reste qu'une note « déménagé » ; Claude ne voyait donc jamais le programme. Il trouve maintenant le nouveau dossier (directement ou via la note) et y écrit ; après le déménagement, les anciens dossiers ne sont plus touchés.
@@ -1171,7 +1177,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - 🔒 Toujours uniquement des fichiers nommés `claude_desktop_config.json`, dans un dossier `Claude` ou dans un dossier `claude_<id>` directement dans `Claude-Data`. De la note, seul le nom du dossier est repris, jamais un chemin.
 - **Tests :** +8 (`tests/test_mcp.py`).
 
-## [3.5.3] – 2026-12-20
+## [1.1.0] – 2026-12-20
 
 ### Ajouté – Assistants IA (MCP)
 - **Assistants IA (MCP):** Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comprennent Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio et bien d'autres. Une seule interface pour toutes les IA – aucune n'a besoin de la sienne.
@@ -1181,14 +1187,14 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - 🔒 N'écoute que sur **127.0.0.1** – rien sur votre réseau ni sur Internet ne peut l'atteindre. Exige sa **propre clé** (pas le code du téléphone). 10 clés erronées le bloquent une minute. *Nouvelle clé* coupe les applis qui utilisent l'URL ; celles connectées via `--mcp` lisent la clé elles-mêmes. Ne divulgue jamais la clé Steam Web API, les cookies de connexion, le code du téléphone ni son secret. Les lignes du journal sont filtrées.
 - **Tests:** +34 (`tests/test_mcp.py`).
 
-## [3.5.2] – 2026-12-20
+## [1.0.9] – 2026-12-20
 
 ### Ajouté – Comptage des succès comme le profil Steam
 - **Deux comptages, chacun activable ou désactivable :** *Toute la bibliothèque* additionne chaque succès de chaque jeu que vous possédez (comme avant). *Comme le profil Steam* exclut les jeux dont la page du magasin indique « Steam is learning about this game » – Steam ne les compte pas dans les chiffres de succès et de jeux terminés du profil, c'est pourquoi le profil en affichait moins. Les deux interrupteurs se trouvent dans les Paramètres à côté de *Déblocage naturel* ; *Pourquoi deux chiffres ?* l'explique en détail.
 - **Comment l'application le détermine :** plus de 100 succès ou des cartes à échanger Steam comptent toujours ; sinon la page du magasin est lue une fois (une page toutes les 2 secondes, pour que Steam ne bloque jamais) et mémorisée dans `profile_features_cache.json` (partagé par les deux programmes).
 - **Tests :** 9 nouveaux tests (`test_profile_features.py`), 579 au total.
 
-## [3.5.1] – 2026-12-20
+## [1.0.8] – 2026-12-20
 
 ### Ajouté – Cible combinée : jeux payants selon le prix, le reste selon le temps de jeu
 - **Nouveau mode de cible *Combiné* :** les jeux avec un prix tournent jusqu'à leur objectif de prix par heure (par exemple 0,00 €/h), les jeux gratuits, licences gratuites, applications, outils et jeux sans prix jusqu'au temps de jeu cible fixe – les deux en une seule session.
@@ -1196,21 +1202,21 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Changer la cible pendant une session :** passer entre temps fixe, sans fin, prix par heure et combiné (ou changer les heures ou l'objectif €/h) pendant que Playtime tourne demande d'abord une confirmation. Après un oui, la file est reconstruite et les jeux en cours dont le temps restant change redémarrent aussitôt avec le nouveau temps restant – le temps déjà écoulé compte.
 - **Tests :** 6 nouveaux tests (`test_price_target.py`, `test_live_retarget.py`), 570 au total.
 
-## [3.5.0] – 2026-12-20
+## [1.0.7] – 2026-12-20
 
 ### Ajouté – Temps restant total pour les trois modes
 - **Une seule heure de fin pour tout :** Un nouveau bandeau *Temps restant total (tous les modes)* en haut de la vue d'ensemble indique combien de temps il faut pour que Free Packages ait tout récupéré, que tous les succès soient débloqués et que chaque jeu ait atteint ses heures cibles. Les modes tournent en parallèle : ce n'est donc pas la somme des trois ETA, mais le moment où le mode le plus lent a fini – le *goulot d'étranglement*, indiqué juste à côté de la date.
 - **Calculé en parallèle :** les jeux récupérés arrivent à la vitesse mesurée de Free Packages, un jeu avec succès est d'abord débloqué puis idlé, Succès et Temps de jeu gardent leurs propres limites et se partagent les 32 places de Steam. Ton rythme quotidien transforme le temps de fonctionnement en vraie date. Si rien ne tourne, il montre un aperçu des étapes Free Packages cochées. Survole-le pour voir le calcul étape par étape.
 - **Tests :** 13 nouveaux tests (`test_total_eta.py`, cas partagés avec le programme Flutter), 564 au total.
 
-## [3.4.9] – 2026-12-20
+## [1.0.6] – 2026-12-20
 
 ### Modifié – la page Paramètres exploite la largeur des grands écrans
 - **Jusqu'à trois colonnes :** dans une fenêtre large (à partir d'environ 2100 px, p. ex. un écran 32" en plein écran), l'onglet Paramètres affiche ses groupes sur trois colonnes, à partir d'environ 1300 px sur deux, en dessous sur une seule comme avant. La colonne de chaque groupe est fixe, rien ne saute d'un endroit à l'autre.
 - **Les lignes passent à la ligne au lieu d'être coupées :** les rangées de boutons et de champs qui ne tiennent plus dans une colonne plus étroite continuent sur la ligne suivante, et les longs textes d'aide s'adaptent à la largeur de la colonne.
 - **Tests :** 3 nouveaux tests (`test_settings_layout.py`), 551 au total.
 
-## [3.4.8] – 2026-12-19
+## [1.0.5] – 2026-12-19
 
 ### Corrigé – « session expirée » alors que tu étais connecté
 - **Fini les faux « session expirée » :** après environ 30 paquets en quelques minutes, Steam renvoyait les suivants vers sa page de connexion, alors que la connexion était valide (la vérification disait *connecté* à chaque fois). L’app y voyait une session expirée, la renouvelait encore et encore puis réclamait de nouveaux cookies. Désormais elle vérifie la connexion : connecté mais renvoyé vers la page de connexion = limite d’activations de Steam, le délai d’attente normal démarre et la session n’est pas touchée.
@@ -1219,19 +1225,19 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Fini la pipeline automatique :** *Démarrer* dans Free Packages ne fait plus qu’ajouter des paquets – avec le délai d’attente (cooldown) et, s’il est activé, la boucle continue qui récupère les paquets suivants après l’attente. Les interrupteurs *Recharger la bibliothèque*, *Débloquer les succès* et *Accumuler du temps de jeu* disparaissent : Succès et Temps de jeu se lancent dans leurs propres onglets, et Free Packages ne les prend plus en charge. Les anciens réglages sont désactivés automatiquement.
 - **Tests :** 7 nouveaux tests (`test_login_redirect_limit.py`, `test_claim_only.py`), 548 au total.
 
-## [3.4.7] – 2026-12-19
+## [1.0.4] – 2026-12-19
 
 ### Corrigé – Chaque release contient exactement sa propre version
-- **La release construit le bon commit :** chaque étape de build d'une release récupère désormais exactement le commit qui l'a lancée. Avant, elle prenait ce vers quoi `main` pointait au démarrage : une pull request fusionnée pendant un build pouvait se retrouver sous le numéro de version précédent, ou une version était sautée (v3.4.3 n'a ainsi reçu aucun téléchargement).
+- **La release construit le bon commit :** chaque étape de build d'une release récupère désormais exactement le commit qui l'a lancée. Avant, elle prenait ce vers quoi `main` pointait au démarrage : une pull request fusionnée pendant un build pouvait se retrouver sous le numéro de version précédent, ou une version était sautée (v1.0.0 n'a ainsi reçu aucun téléchargement).
 - **Tests :** 3 nouveaux tests (`test_release_workflow.py`), 541 au total.
 
-## [3.4.6] – 2026-12-19
+## [1.0.3] – 2026-12-19
 
 ### Corrigé – les paquets sont ajoutés dans l’ordre affiché par la liste
 - **Le haut visible passe en premier :** avec *recherche Store : les plus récents* et la liste triée par succès, l’app prenait les titres les plus récents (souvent sans nombre de succès connu, donc loin en bas) pendant que le haut de la liste ne bougeait pas. Elle prend maintenant les paquets exactement dans l’ordre affiché : le premier titre est vérifié, ajouté et quitte *En attente*, puis le suivant remonte.
 - **Tests :** 3 nouveaux tests (`test_claim_follows_view.py`), 538 au total.
 
-## [3.4.5] – 2026-12-19
+## [1.0.2] – 2026-12-19
 
 ### Corrigé – Enregistrement à l'épreuve des plantages, les deux programmes en même temps
 - **Plus de fichiers perdus ou à moitié écrits :** chaque fichier de données (réglages, jeux terminés, historique des paquets gratuits, caches, certificat de la télécommande …) est écrit dans un fichier temporaire au nom unique, vérifié, puis seulement remplacé. Un plantage, une coupure de courant ou un disque plein conservent la version précédente.
@@ -1243,21 +1249,21 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Docs :** introduction, bannière et titres du README corrigés dans les 17 langues ; la page wiki *Données et confidentialité* explique l'enregistrement sûr.
 - **Tests :** 35 nouveaux tests (enregistrement sûr, compatibilité des réglages avec le programme Flutter grâce à des données de test communes, textes de l'interface, AppId des Setups), 535 au total.
 
-## [3.4.4] – 2026-12-19
+## [1.0.1] – 2026-12-19
 
 ### Modifié – Design Alpha : liste des fichiers copiés au lieu de l'animation
 - **Setup Design Alpha – liste des fichiers en direct :** sur la page d'installation, le Setup Design Alpha affiche désormais chaque fichier qu'il vient de copier, dans une liste qui défile, avec un compteur (*123 fichiers copiés*). La comète qui tournait a disparu. Le Setup normal ne change pas.
 - **Tests :** tests du Setup adaptés, 500 au total.
 
-## [3.4.3] – 2026-12-19
+## [1.0.0] – 2026-12-19
 
 ### Corrigé – L'accès anticipé n'était pas reconnu, un faux cooldown
-- **L'accès anticipé est reconnu :** la 3.4.1 écrivait encore « pas de SubID gratuit » pour Idle Medieval Tavern. La raison : chaque page du magasin Steam contient une règle de style qui mentionne la zone d'achat, même quand la page n'en a pas, et la vérification la prenait pour une. Seule une vraie zone d'achat compte désormais, la liste affiche donc *Accès anticipé sans option d'achat – n'est plus vendu aux nouveaux joueurs*. Quand `/api/appdetails` ne sait rien d'une app (jeux retirés), la page du magasin elle-même est lue au lieu de « pas de page magasin pour ton compte ».
+- **L'accès anticipé est reconnu :** la 0.9.8 écrivait encore « pas de SubID gratuit » pour Idle Medieval Tavern. La raison : chaque page du magasin Steam contient une règle de style qui mentionne la zone d'achat, même quand la page n'en a pas, et la vérification la prenait pour une. Seule une vraie zone d'achat compte désormais, la liste affiche donc *Accès anticipé sans option d'achat – n'est plus vendu aux nouveaux joueurs*. Quand `/api/appdetails` ne sait rien d'une app (jeux retirés), la page du magasin elle-même est lue au lieu de « pas de page magasin pour ton compte ».
 - **Playtests fermés :** Gridiron, NightSpawn et pages similaires ne proposent que *Demander l'accès* – la liste affiche maintenant *playtest fermé – uniquement via « Demander l'accès » sur la page du magasin*.
 - **Steam décide de la limite, pas notre compteur :** notre compteur (environ 30 par 90 minutes) ne fait qu'estimer la limite de Steam ; les ajouts manuels et l'autre app peuvent le faire avancer trop vite (il affichait 32/30 alors que l'ajout manuel marchait encore). Quand il dit « plein », le paquet suivant est quand même essayé : si Steam l'accepte, c'est Steam qui décide ensuite jusqu'à ce qu'il signale lui-même la limite – seulement alors le cooldown commence.
 - **Tests :** 8 nouveaux tests (`test_store_page_reason_real.py`), 500 au total.
 
-## [3.4.2] – 2026-12-19
+## [0.9.9] – 2026-12-19
 
 ### Modifié – Setup plus malin, nouveau look en option
 - **Le programme en cours est fermé d'abord :** avant d'installer, le Setup Windows vérifie si le programme tourne depuis son dossier d'installation et demande s'il faut le fermer. Il le ferme d'abord en douceur (comme en cliquant sur le X, pour que l'idle s'arrête proprement), puis de force s'il tourne encore après 6 secondes. Les copies Portable ailleurs continuent de tourner.
@@ -1265,32 +1271,32 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Design Alpha :** un Setup supplémentaire `…-Setup-Design-Alpha.exe` avec un nouveau look sombre (image de fond, page d'accueil, fondu, animation pendant l'installation). Il installe exactement le même programme.
 - **Tests :** 5 nouveaux tests du Setup (`test_combo_installer.py`), 492 au total ; l'essai à blanc Windows vérifie aussi la fermeture et le raccourci.
 
-## [3.4.1] – 2026-12-19
+## [0.9.8] – 2026-12-19
 
 ### Modifié – Une raison claire pour chaque titre sans licence gratuite
 - **Des raisons claires au lieu de « pas de SubID gratuit » :** quand une page du magasin n'offre rien à ajouter, la liste dit maintenant pourquoi : *payant (17,49€, -75%)* pour les jeux seulement en promo ou en week-end gratuit, *Accès anticipé sans option d'achat – n'est plus vendu aux nouveaux joueurs*, *retiré de la vente*, *pas encore sorti (bientôt disponible)*, *free-to-play uniquement via le client Steam* ou *pas d'option d'achat sur la page – retiré ou non vendu dans ta région*. Les titres payants vont dans le groupe *payant* et sont revérifiés après une semaine. Les entrées ignorées auparavant gardent leur ancien texte jusqu'à ce que tu utilises *Réessayer les ignorés*.
 - **Tests :** 10 nouveaux tests (`test_no_free_sub_reason.py`), 487 au total.
 
-## [3.4.0] – 2026-12-19
+## [0.9.7] – 2026-12-19
 
 ### Corrigé – Compteurs pendant la recherche, fenêtres sur le bon écran
 - **Compteurs pendant la recherche :** *Chargés / Total* affiche le total de Steam avec un *~* tant que toutes les pages ne sont pas chargées (Steam ne fait que l'estimer), et *ouverts* ne compte que les titres déjà chargés – le même nombre que l'onglet *Ouverts*, p. ex. *10 530 ouverts · ~13 104 pas encore chargés*. Avant, les titres pas encore chargés comptaient comme ouverts (23 634 au lieu de 10 530). La ligne de progression indique *Chargés : 11 600 / ~24 704*.
 - **Les fenêtres s'ouvrent sur le bon écran :** les fenêtres supplémentaires (fenêtre Recharger, historique, nettoyage des licences …) et les messages s'ouvrent centrés sur la fenêtre du programme, sur le même écran. Avant, Windows les plaçait en haut à gauche de l'écran principal – avec le programme en plein écran sur un second écran, on aurait dit un plantage.
 - **Tests :** 8 nouveaux tests (`test_dialog_place_and_counts.py`), 477 au total.
 
-## [3.3.9] – 2026-12-19
+## [0.9.6] – 2026-12-19
 
 ### Modifié – Réessayer les succès protégés
 - **Bouton déplacé :** *Réessayer les protégés* n'est plus placé entre les onglets Succès comme un onglet de plus. Il n'apparaît que dans l'onglet *Vérifié – protégé*, à l'écart et sans nombre : *🔁 Réessayer ▾* ouvre un menu avec *Tous les titres protégés (n)*. Un seul titre retourne dans *Ouverts* par clic droit › *🔁 Réessayer ce titre protégé*.
 - **Tests :** 4 nouveaux tests (`test_retry_protected_menu.py`), 469 au total.
 
-## [3.3.8] – 2026-12-19
+## [0.9.5] – 2026-12-19
 
 ### Modifié – Le cache des Free Packages est lisible
 - **Fichiers de cache lisibles :** `free_cache.json` (recherche Free Packages) et `appdetails_cache.json` (prix, jeux de base) sont maintenant enregistrés comme une liste propre : indentée, une entrée par ligne, au lieu d'une ligne interminable. Vous pouvez les ouvrir dans n'importe quel éditeur de texte et faire défiler. Les fichiers existants deviennent lisibles au prochain enregistrement (toute recherche ou *🔄 Recharger*). Le programme lit les deux formats.
 - **Tests :** 3 nouveaux tests (`test_readable_json.py`), 465 au total.
 
-## [3.3.7] – 2026-12-19
+## [0.9.4] – 2026-12-19
 
 ### Ajouté – Réessayer les succès protégés, vrai rechargement des Free Packages, surlignage
 - **Réessayer les protégés :** les onglets Succès ont un nouveau bouton *🔁 Réessayer les protégés (n)*, comme *Réessayer les ignorés* dans Free Packages. Il renvoie chaque titre de *Vérifié – protégé* vers *Ouverts*, et le prochain passage Succès le revérifie avec la liste actuelle de Steam. Les succès que Steam marque comme protégés (serveur uniquement) restent impossibles à débloquer par un outil – réessayer aide si un jeu a été mis à jour ou si quelque chose a échoué avant.
@@ -1299,7 +1305,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Erreurs de mise à jour de nouveau affichées :** si le téléchargement d'une mise à jour échoue, la fenêtre affiche le message d'erreur au lieu de planter en silence.
 - **Tests :** 12 nouveaux tests (`test_retry_protected_reload.py`), 462 au total.
 
-## [3.3.6] – 2026-12-19
+## [0.9.3] – 2026-12-19
 
 ### Corrigé – Free Packages : jeux de base gratuits, jeux payants, bouton Réessayer
 - **Jeu de base gratuit d'abord :** quand un DLC exige un jeu de base lui-même gratuit (free-to-play ou offert à -100 %), le programme ajoute d'abord le jeu de base puis le DLC, au lieu d'ignorer le DLC pour toujours. Certains free-to-play (p. ex. *Simutrans*) ne s'ajoutent que dans le client Steam – le DLC l'indique alors, et clic droit › *Ajouter le jeu de base dans Steam (client)* ouvre la fenêtre d'installation de Steam (fermez-la, le jeu reste dans la bibliothèque).
@@ -1308,7 +1314,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Bouton Réessayer réparé :** *Réessayer les ignorés ▾* ouvre un menu : tous les paquets ignorés (sauf ceux déjà possédés et ignorés à la main) ou un type de motif, chacun avec son nombre. Avant, il ne reprenait que les paquets « refusés » et semblait ne rien faire. Les « payants » sont revérifiés après une semaine.
 - **Tests :** 13 nouveaux tests (`test_free_base_and_paid.py`).
 
-## [3.3.5] – 2026-12-19
+## [0.9.2] – 2026-12-19
 
 ### Corrigé – DLC et mods sans leur jeu de base
 - **Jeu de base bien détecté :** les mods communautaires (p. ex. *Turok 2: Rok Match*) sont maintenant vérifiés aussi – les données de la boutique Steam n'indiquent pas de jeu de base pour eux, le programme le lit donc sur la page de la boutique. Quand le service app-details de Steam est saturé (environ 200 requêtes par 5 minutes), la page de la boutique est consultée à la place : un DLC ne passe plus entre les mailles.
@@ -1316,20 +1322,20 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Ignoré reste ignoré :** les paquets enregistrés comme ignorés ne réapparaissent plus en haut de l'onglet *Ouverts* avec une ancienne étiquette *Erreur* après *Réessayer tous les refusés*. L'ajout manuel d'un seul paquet utilise les mêmes vérifications.
 - **Tests :** 13 nouveaux tests (`test_dlc_base_game.py`), 437 au total.
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### Ajouté – Démarrer avec le PC et reprendre après un redémarrage
 - **Démarrage automatique :** *Paramètres › Démarrer avec le PC* ajoute une entrée de connexion pour cette édition (registre Windows *Run*, dossier autostart Linux, LaunchAgent macOS ; sans droits administrateur). Options : *puis continuer l'idle* (activé) attend que Steam tourne plus un délai de grâce (60 s, réglable) et relance Temps de jeu et/ou Succès s'ils tournaient avant le redémarrage ; *réduit* (activé). Le bouton Arrêter efface la note (`resume.json`, partagé par les deux éditions) ; fermer la fenêtre non – une coupure de courant ou un redémarrage de Windows Update n'interrompt donc plus une longue session.
 - **Tests :** 13 nouveaux tests (`test_autostart.py`), 424 au total.
 
-## [3.3.3] – 2026-12-19
+## [0.9.0] – 2026-12-19
 
 ### Docs – Wiki complet
 - **12 pages de wiki en 17 langues :** installation, premiers pas, temps de jeu, succès, Free Packages, outils supplémentaires, télécommande mobile, référence des réglages (chaque réglage avec sa valeur par défaut), données et confidentialité, FAQ et dépannage, guide du développeur.
 - **Toujours à jour :** chaque modification d'une fonction ou d'un réglage met à jour le wiki dans la même pull request ; un nouveau test (`tests/test_wiki.py`) vérifie que chaque page existe dans toutes les langues et que les liens du wiki fonctionnent.
 - **Rien ne change dans le programme lui-même.**
 
-## [3.3.1] – 2026-12-19
+## [0.8.9] – 2026-12-19
 
 ### Corrigé – Free Packages continue après une coupure d'Internet
 - **Plus de fausses erreurs :** quand Internet tombe, les paquets ne sont plus marqués en échec (« store page network error »). Le programme voit que Steam est injoignable, affiche « 📡 Pas d'Internet 0:12:34 » et attend.
@@ -1337,7 +1343,20 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Analyse du Store :** une coupure n'épuise plus les tentatives de l'analyse – elle se met en pause et reprend là où elle s'était arrêtée.
 - **Tests :** 10 nouveaux tests (`test_offline_resume.py`), 406 au total.
 
-## [3.3.0] – 2026-12-19
+## [0.8.8] – 2026-12-19
+
+### Docs – Wiki retiré pour l'instant
+- **Arrivé trop tôt :** le wiki de la v0.8.7 est provisoirement retiré pour que la v0.8.9 puisse passer d'abord. Il revient au complet dans la v0.9.0.
+- **Rien ne change dans le programme lui-même.**
+
+## [0.8.7] – 2026-12-19
+
+### Docs – Wiki complet
+- **12 pages de wiki en 17 langues :** installation, premiers pas, temps de jeu, succès, Free Packages, outils supplémentaires, télécommande mobile, référence des réglages (chaque réglage avec sa valeur par défaut), données et confidentialité, FAQ et dépannage, guide du développeur.
+- **Toujours à jour :** chaque modification d'une fonction ou d'un réglage met à jour le wiki dans la même pull request ; un nouveau test (`tests/test_wiki.py`) vérifie que chaque page existe dans toutes les langues et que les liens du wiki fonctionnent.
+- **Rien ne change dans le programme lui-même.**
+
+## [0.8.6] – 2026-12-19
 
 ### Docs – Standards communautaires et wiki
 - **Fichiers communautaires :** nouveau code de conduite, guide de contribution, politique de sécurité (comment signaler une faille en privé), déclaration d'accessibilité et page d'assistance – tous en 17 langues.
@@ -1345,14 +1364,14 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Wiki :** accueil, installation et FAQ en 17 langues ; les pages sont dans `docs/wiki/` et sont copiées automatiquement dans le wiki GitHub à chaque push.
 - **Rien ne change dans le programme lui-même.**
 
-## [3.2.9] – 2026-12-19
+## [0.8.5] – 2026-12-19
 
 ### Ajouté – Tableau de bord des statistiques
 - **Nouvelle page Statistiques :** titres, joués vs. jamais lancés, temps de jeu total, moyenne et médiane par jeu joué, un graphique de répartition du temps de jeu et vos jeux les plus joués. Succès : débloqués sur le total, jeux parfaits, jeux commencés et progression moyenne.
 - **Valeur du compte comme SteamDB :** valeur de votre bibliothèque au prix normal, au prix actuel et au prix le plus bas de tous les temps (clé IsThereAnyDeal), valeur des jeux jamais joués, votre prix par heure global, le nombre de jeux déjà arrondis à 0,00 €/h et deux listes : heures les plus chères et jeux presque à 0,00 €/h. *Charger les prix* récupère les prix du magasin sans clé API ; les prix personnels l'emportent toujours.
 - **Tests :** 6 nouveaux tests (`test_stats_dashboard.py`), 396 au total.
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### Sécurité – Mises à jour et télécommande plus sûres
 - **Mises à jour vérifiées :** le système de mise à jour intégré ne télécharge plus que depuis GitHub en HTTPS, vérifie la somme de contrôle SHA-256 publiée par GitHub pour chaque fichier et refuse un fichier qui ne correspond pas – avant que le Setup ne démarre avec les droits administrateur. Les téléchargements vont dans un dossier temporaire neuf et privé, et un nom de fichier ne peut plus pointer en dehors.
@@ -1360,7 +1379,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Analyse de code vérifiée :** les 118 alertes du code scanning de GitHub (CodeQL) ont été examinées. Ce sont de fausses alertes : les chemins « non contrôlés » viennent de vos propres réglages, variables d'environnement, tests et scripts de build, et les programmes sont toujours lancés sans shell. Le seul point utile à renforcer est corrigé : l'emplacement de l'AppImage Linux n'est accepté que s'il désigne vraiment un fichier `.AppImage`.
 - **Tests :** 6 nouveaux tests pour le téléchargement des mises à jour (mauvaise somme de contrôle, hôtes étrangers, redirections, noms de fichier dangereux).
 
-## [3.2.7] – 2026-12-19
+## [0.8.3] – 2026-12-19
 
 ### Ajouté – Objectif d'idle « prix par heure »
 - **Nouvel objectif par jeu :** au lieu d'un temps de jeu cible fixe, chaque jeu peut tourner jusqu'à ce que son prix par heure atteigne un objectif (Paramètres › Objectif). Par défaut 0,00 € : le jeu tourne jusqu'à ce que prix ÷ heures s'arrondisse à 0,00 € (moins de 0,005 €), p. ex. 0,49 € → 98 h, 1,79 € → 358 h. Une limite haute facultative évite que les jeux chers demandent des milliers d'heures. Les jeux gratuits et sans prix sont exclus.
@@ -1368,7 +1387,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Prix personnels :** clic droit sur un jeu › *Saisir mon prix* ou import CSV (`AppID;prix` ou `nom;prix`). Un prix personnel l'emporte toujours et est enregistré dans `own_prices.json`, partagé par les deux applications. L'aperçu affiche l'objectif propre à chaque jeu (p. ex. 12,3 / 98).
 - **Tests :** 8 nouveaux tests (`test_price_target.py`), 384 au total.
 
-## [3.2.6] – 2026-12-19
+## [0.8.2] – 2026-12-19
 
 ### Sécurité – Certificats issus de bibliothèques éprouvées
 - **Plus de cryptographie maison :** la clé et le certificat de la télécommande mobile sont désormais créés par le paquet `cryptography` (OpenSSL) au lieu de nos propres calculs de courbe.
@@ -1376,7 +1395,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Lancement depuis les sources :** `start.bat` / `start.sh` installent `cryptography` s'il manque ; sans lui, la télécommande fonctionne sans chiffrement et le signale dans le journal.
 - **Tests :** tests de certificat réécrits (vérifiés avec OpenSSL), 376 au total.
 
-## [3.2.5] – 2026-12-19
+## [0.8.1] – 2026-12-19
 
 ### Modifié – Estimation du temps plus intelligente (ETA)
 - **Free Packages par étapes :** l'estimation sépare la liste ouverte en réclamations attendues et en sauts rapides (appris de vos exécutions) et part de la vraie limite de Steam d'environ 30 licences par 90 minutes (≈ 20 par heure) au lieu du réglage du compteur de l'appli. Ensuite, votre vitesse mesurée prend le relais ; les jours récents comptent davantage.
@@ -1386,7 +1405,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Fichier d'apprentissage commun :** les deux programmes lisent et écrivent le même `eta_stats.json` (version 2) et conservent les données de l'autre.
 - **Tests :** 5 nouveaux tests, 376 au total.
 
-## [3.2.4] – 2026-12-19
+## [0.8.0] – 2026-12-19
 
 ### Ajouté – Rangement facultatif de la bibliothèque, nettoyage plus malin des licences gratuites
 - **Ranger les collections (facultatif) :** un nouveau bouton dans les Paramètres crée des collections Steam supplémentaires selon les règles cochées : genre principal du magasin, temps de jeu (jamais / moins d'1 h / 1–10 h / plus de 10 h), installé sur ce PC, licences gratuites / applications et succès à 100 %. Rien ne se passe par défaut. Vos propres collections et tris ne sont jamais touchés : l'application n'écrit et ne supprime que les collections qu'elle a créées (repérées par un préfixe). Steam doit être fermé, chaque écriture fait d'abord une sauvegarde et *Restaurer la sauvegarde* la remet en place.
@@ -1394,21 +1413,21 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Les jeux avec succès sont protégés :** *Protéger les jeux avec succès* est activé par défaut. Ces licences sont grisées, ne peuvent pas être sélectionnées et sont exclues de la suppression : les jeux gratuits avec succès restent, les démos peuvent partir.
 - **Tests :** 12 nouveaux tests (`test_collections_tidy.py, test_license_cleanup.py`), 371 au total.
 
-## [3.2.3] – 2026-12-19
+## [0.7.9] – 2026-12-19
 
 ### Corrigé – Heures des jeux en cours affichées trop hautes
 - **Heures des jeux en cours :** pendant qu'un jeu tournait, l'aperçu ajoutait toute la durée d'exécution au chiffre de Steam. Or la bibliothèque est rechargée toutes les quelques minutes et le chiffre de Steam contient déjà une partie de la session – elle était donc comptée deux fois. Un jeu affichait par ex. 30,8 / 26 h alors qu'il avait en réalité 25,9 h, et l'arrêt à l'objectif semblait ne pas fonctionner. L'arrêt lui-même a toujours été correct (chaque jeu tourne seulement jusqu'à l'objectif + 6 min). La liste affiche maintenant *heures au démarrage + temps écoulé* (le chiffre de Steam l'emporte seulement s'il est plus élevé).
 - **Tests :** 3 nouveaux tests (`test_live_hours.py`), 348 au total.
 
-## [3.2.2] – 2026-12-19
+## [0.7.8] – 2026-12-19
 
 ### Ajouté – Gestionnaire de sauvegardes
 - **Sauvegardes de jeu :** un nouveau bouton dans les Paramètres liste chaque jeu ayant des sauvegardes Steam Cloud sur ce PC (fichiers, taille, dernière modification). Sauvegardez les jeux choisis ou tous en fichiers ZIP dans le dossier de votre choix, gardez les N plus récentes par jeu et restaurez n'importe quelle sauvegarde. Pour changer de PC, copiez le dossier, choisissez-le là-bas et restaurez. Les deux applications utilisent le même format ZIP.
 - **Restauration sûre :** avant chaque restauration, les fichiers actuels sont d'abord sauvegardés (ces copies de sécurité ne sont jamais supprimées), les fichiers absents de la sauvegarde restent en place, les chemins dangereux d'un ZIP sont refusés, et l'application avertit si Steam tourne encore.
-- **Corrigé :** le bouton *Ouvrir* à côté du dossier de données affichait depuis la v3.2.0 le texte du bouton d'espace disque.
+- **Corrigé :** le bouton *Ouvrir* à côté du dossier de données affichait depuis la v0.7.6 le texte du bouton d'espace disque.
 - **Tests :** 12 nouveaux tests (`test_savegames.py`), 345 au total.
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### Sécurité – Télécommande mobile chiffrée
 - **HTTPS avec le certificat du PC :** la télécommande mobile est désormais chiffrée (TLS). Le programme crée son propre certificat au premier démarrage ; les deux programmes le partagent (`remote_tls_cert.pem` à côté de `config.json`).
@@ -1417,70 +1436,70 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Navigateur :** la télécommande web avertit une fois par certificat (auto-signé) ; c'est normal. Le chiffrement peut être désactivé.
 - **Tests :** 11 nouveaux tests, 344 au total.
 
-## [3.2.0] – 2026-12-19
+## [0.7.6] – 2026-12-19
 
 ### Ajouté – Espace disque et installations
 - **Espace disque & installations :** un nouveau bouton dans les Paramètres ouvre une fenêtre avec chaque dossier de bibliothèque Steam (espace libre et barre de remplissage), chaque jeu installé par taille avec la date de dernière partie, un bouton *Ouvrir le dossier* et *Désinstaller dans Steam* (c'est Steam qui désinstalle).
 - **Restes :** cache de shaders et fichiers Workshop de jeux qui ne sont plus installés, ainsi que téléchargements abandonnés et dossiers temporaires, avec leur taille. Les restes sélectionnés vont uniquement à la corbeille (Windows, macOS, Linux) – jamais supprimés définitivement, et jamais un dossier de jeu.
 - **Tests :** 7 nouveaux tests (`test_storage.py`), 333 au total.
 
-## [3.1.9] – 2026-12-19
+## [0.7.5] – 2026-12-19
 
 ### Ajouté – Liste de souhaits et alerte promo
 - **Liste de souhaits :** un nouveau bouton *Liste de souhaits …* dans l'onglet Free Packages affiche votre liste de souhaits Steam avec les prix du jour, les réductions et la fin de chaque promo – la plus forte réduction en premier. Un double-clic ouvre la page du magasin.
 - **Alerte promo :** réglez une réduction minimale (50 % par défaut) et/ou un prix limite, et la fréquence de vérification (heures, 0 = désactivé). Les nouvelles promos sont écrites une fois par prix dans le journal ; quand une promo se termine, le jeu est oublié pour que la suivante soit signalée (`wishlist_alerts.json`). Fonctionne sans la connexion Free Packages – la liste doit être publique, ou une clé Web API saisie.
 - **Tests :** 8 nouveaux tests (`test_wishlist.py`), 326 au total.
 
-## [3.1.8] – 2026-12-19
+## [0.7.4] – 2026-12-19
 
 ### Ajouté – Activer plusieurs clés Steam d'un coup
 - **Activer des clés :** un nouveau bouton *Activer des clés …* dans l'onglet Free Packages ouvre une fenêtre. Collez n'importe quel texte (mail, page de bundle, liste) – l'application y trouve chaque clé Steam et les active une par une sur votre compte, à quelques secondes d'intervalle, avec la connexion Free Packages.
 - Chaque clé affiche son résultat (activée, déjà possédée, invalide, déjà utilisée, jeu de base manquant, bloquée par région …). Quand la limite horaire de Steam est atteinte, l'application s'arrête et le reste reste *en attente*. Le fichier d'historique `keys_redeemed.json` ne garde les clés que raccourcies (`ABCDE-*****-*****`).
 - **Tests :** 8 nouveaux tests (`test_key_redeem.py`), 318 au total.
 
-## [3.1.7] – 2026-12-19
+## [0.7.3] – 2026-12-19
 
 ### Ajouté – La steamclient64.dll de Steam
 - **La bibliothèque de Steam :** en plus du `steam_api64.dll` d'un jeu, l'application peut maintenant parler à Steam via le `steamclient64.dll` du client Steam lui-même (comme Steam Achievement Manager). Elle correspond toujours à ta version de Steam et ne demande aucun jeu installé.
 - *Automatique* (par défaut) continue d'utiliser le `steam_api64.dll` d'un jeu et ne passe à la bibliothèque de Steam que si aucun n'est trouvé. *Toujours celle de Steam* (Paramètres) l'utilise à chaque fois.
 - **Tests :** 8 nouveaux tests (`test_steamclient.py`), 310 au total.
 
-## [3.1.6] – 2026-12-19
+## [0.7.2] – 2026-12-19
 
 ### Ajouté – Pause quand tu joues toi-même
 - **Pause quand tu joues toi-même :** toutes les 10 secondes, l'application regarde quelles applications Steam tournent (registre Windows, registry.vdf sous Linux). Si un jeu tourne sans avoir été lancé par l'application, Temps de jeu, Succès et le farm de cartes se mettent en pause – leurs jeux s'arrêtent et ceux interrompus repartent en tête de file avec le temps déjà écoulé.
 - Une vingtaine de secondes après la fermeture de ton jeu, tout reprend tout seul. Les outils toujours actifs (Wallpaper Engine, SteamVR, redistribuables, runtimes Linux) ne comptent pas ; ajoute d'autres AppID sous *Ne compte pas comme jouer*. Activé par défaut, désactivable dans les paramètres.
 - **Tests :** 8 nouveaux tests (`test_play_detect.py`), 302 au total.
 
-## [3.1.5] – 2026-12-19
+## [0.7.1] – 2026-12-19
 
 ### Ajouté – Farmer les cartes à collectionner
 - **Farmer les cartes à collectionner :** un nouveau bouton *Cartes à collectionner* dans la vue Temps de jeu lit ta page de badges sur steamcommunity.com (avec la connexion de l'onglet Free Packages) et liste chaque jeu qui a encore des cartes à obtenir, ceux qui en ont le moins en premier.
 - *Lancer le farm* fait tourner jusqu'à N de ces jeux à la fois (4 par défaut), relit la page de badges toutes les quelques minutes (20 par défaut), arrête les jeux sans cartes restantes et lance les suivants jusqu'à ce qu'il n'en reste plus. Les jeux exclus sont ignorés ; le farm partage la limite Steam de 32 jeux avec les autres modes.
 - **Tests :** 10 nouveaux tests (`test_card_farming.py`), 294 au total.
 
-## [3.1.3] – 2026-12-19
+## [0.7.0] – 2026-12-19
 
 ### Ajouté – Nettoyer les licences gratuites
 - **Nettoyer les licences gratuites :** un nouveau bouton *Nettoyer les licences gratuites …* dans l'onglet Free Packages liste les licences gratuites de ton compte Steam que Steam permet de retirer – la même liste que Steam › Compte › Licences – avec une recherche et un filtre *seulement celles récupérées par cette application*.
 - Sélectionne des lignes, confirme, et elles sont retirées une par une avec une courte pause. Rien n'est retiré tout seul. Les paquets retirés ne sont plus récupérés par Free Packages ni par le veilleur ; on ne peut récupérer un paquet que tant qu'il est encore gratuit.
 - **Tests :** 6 nouveaux tests (`test_license_cleanup.py`), 289 au total.
 
-## [3.1.2] – 2026-12-19
+## [0.6.9] – 2026-12-19
 
 ### Ajouté – Veilleur pour les jeux offerts temporairement
 - **Veilleur :** une nouvelle ligne dans l'onglet Free Packages demande au Steam Store toutes les quelques heures (tu choisis la fréquence, 0 = désactivé) quels jeux payants sont à -100 % en ce moment – gratuits à conserver – et récupère seul les nouveaux tant que l'application est ouverte. Les jeux free-to-play sont exclus.
 - Il respecte ta limite d'activations, ignore ce que tu possèdes, as déjà récupéré ou ignoré, et se contente de signaler les trouvailles si la récupération automatique est désactivée ou si tu n'es pas connecté. *Vérifier maintenant* le lance tout de suite ; la ligne affiche la prochaine et la dernière vérification. Désactivé par défaut ; les deux applications partagent le fichier free_watch.json.
 - **Tests :** 7 nouveaux tests (`test_free_watch.py`), 283 au total.
 
-## [3.1.1] – 2026-12-19
+## [0.6.8] – 2026-12-19
 
 ### Ajouté – Déblocage naturel des succès
 - **Débloquer naturellement :** un nouvel interrupteur dans les paramètres débloque d'abord les succès les plus courants – triés selon le nombre de joueurs qui les ont dans le monde – pour que ton profil se remplisse comme celui d'un vrai joueur, et non dans l'ordre interne du jeu.
 - **Pauses aléatoires :** à côté de *Délai* il y a maintenant un champ *jusqu'à*. S'il est plus grand que le délai, chaque pause entre deux succès a une durée aléatoire entre les deux (p. ex. 5–30 minutes). L'aperçu et la confirmation l'indiquent. Les deux sont désactivés par défaut ; le comportement actuel ne change pas.
 - **Tests :** 4 nouveaux tests (`test_natural_unlock.py`), 276 au total.
 
-## [3.1.0] – 2026-12-19
+## [0.6.7] – 2026-12-19
 
 ### Ajouté – Vue des succès par jeu (débloquer ou rebloquer des succès précis)
 - **Clic droit sur un jeu → Afficher les succès :** une fenêtre liste tous les succès de ce jeu avec leur état, leur description, ta date de déblocage et le nombre de joueurs qui les ont dans le monde. Avec recherche et filtre *Tous / Débloqués / Verrouillés*. Les textes sont dans la langue de ton client Steam.
@@ -1488,28 +1507,28 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Fonctionnement :** le worker a deux nouveaux modes, `--list-achievements` et `--unlock` / `--lock` avec les noms des succès ; Steam affiche le jeu comme lancé quelques secondes pendant la lecture ou l'enregistrement.
 - **Tests :** 8 nouveaux tests (`test_achievement_view.py`), 272 au total.
 
-## [3.0.9] – 2026-12-19
+## [0.6.6] – 2026-12-19
 
 ### Ajouté – Free Packages : seulement les offres gratuites, démos vraiment exclues
 - **Offres gratuites uniquement (−100 %) :** un nouveau filtre exclut les jeux toujours gratuits (free to play) et ne garde que les offres gratuites limitées dans le temps – celles que tu gardes pour toujours une fois activées. L'application interroge le Steam Store juste avant l'activation (réponses gardées une semaine dans `appdetails_cache.json`).
 - **Démos vraiment exclues :** avec *Démos* désactivé, les démos qui passent à travers la recherche Steam sont maintenant reconnues grâce à leurs données boutique et exclues aussi. Les deux filtres masquent seulement des paquets sans rien enregistrer comme ignoré ; les désactiver ramène tout.
 - **Tests :** 5 nouveaux tests (`test_cost_filter.py`), 264 au total.
 
-## [3.0.7] – 2026-12-19
+## [0.6.4] – 2026-12-19
 
 ### Sécurité – Cookies de connexion Steam dans le Gestionnaire d'identification Windows
 - **Plus de cookies en clair :** sous Windows, les deux cookies Steam des Free Packages (`sessionid`, `steamLoginSecure`) sont désormais dans le Gestionnaire d'identification Windows (*Panneau de configuration › Gestionnaire d'identification › Informations d'identification Windows*, entrée `SteamIdleAutomation/FreePackagesCookies`), chiffrés avec ta session Windows. `config.json` ne contient plus que des champs vides, un dossier de données copié ou synchronisé n'emporte donc plus ta connexion Steam.
 - **Déplacés automatiquement :** les cookies laissés dans `config.json` par une ancienne version y sont déplacés au prochain démarrage et retirés du fichier. Les deux programmes partagent l'entrée, une seule connexion suffit. Désactiver *Enregistrer les cookies* la supprime. macOS et Linux gardent l'ancien comportement pour l'instant.
 - **Tests :** 7 nouveaux tests (`test_credstore.py`), 259 au total.
 
-## [3.0.6] – 2026-12-19
+## [0.6.3] – 2026-12-19
 
 ### Ajouté – Succès protégés et protection du remboursement
 - **Les succès protégés sont ignorés :** certains succès ne peuvent être accordés que par le serveur du jeu (Steam Achievement Manager les appelle *protégés*). L'application les lit dans le cache local de Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), n'essaie plus de les débloquer et considère un jeu comme terminé quand il ne reste que des succès protégés. La liste les affiche sous la forme `🔒 n`.
 - **Protection du remboursement :** Steam rembourse un jeu dans les 14 jours suivant l'achat s'il a été joué moins de 2 heures. Les jeux que l'application voit pour la première fois ne sont plus touchés tant que 14 jours ne sont pas passés ou que 2 heures ne sont pas atteintes, l'idle ne mange donc jamais ton droit au remboursement. L'application retient quand elle a vu chaque jeu pour la première fois (`first_seen.json`, partagé par les deux programmes) ; au tout premier démarrage, chaque jeu compte comme ancien, rien n'est donc retenu. Les licences gratuites ne comptent pas, et lancer un jeu à la main fonctionne toujours. Réglage : *Protection du remboursement* (activé), jours et heures réglables.
 - **Tests :** 8 nouveaux tests (`test_refund_protected.py`), 252 au total.
 
-## [3.0.5] – 2026-12-19
+## [0.6.2] – 2026-12-19
 
 ### Ajouté – Free Packages : vérifications avant l'activation
 - **Jeux possédés directement depuis ton compte Steam :** une seule requête à Steam (`/dynamicstore/userdata`) liste toutes les applications et tous les paquets que tu possèdes, ainsi que ta liste de souhaits et ta liste d'ignorés. Ce que tu as déjà n'est plus tenté. Réglage : *Possession depuis le compte Steam* (activé).
@@ -1517,7 +1536,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Nouveaux filtres :** *Exclure les jeux ignorés* (activé) et *Liste de souhaits uniquement* (désactivé). Ils masquent seulement des paquets sans rien enregistrer comme ignoré ; les désactiver ramène tout.
 - **Tests :** 9 nouveaux tests (`test_store_userdata.py`), 244 au total.
 
-## [3.0.4] – 2026-12-19
+## [0.6.1] – 2026-12-19
 
 ### Ajouté – versions portables pour Linux et macOS
 - **AppImage Linux :** chaque version contient maintenant `SteamIdleAutomation-v…-Python-Tkinter-linux-x86_64-Portable.AppImage` et `…-linux-arm64-Portable.AppImage` – un fichier, `chmod +x`, double-clic. Rien n'est installé ; le `.tar.gz` et le `.deb` restent inchangés.
@@ -1525,7 +1544,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Dossier de données à côté de l'AppImage :** une AppImage s'exécute depuis un dossier temporaire qui change à chaque lancement. Le programme utilise désormais le dossier contenant le fichier `.AppImage` comme son propre dossier : *Dossier de données → À côté du programme* et une `libsteam_api.so` placée à côté fonctionnent.
 - **Vérifié à chaque pull request :** un nouveau contrôle construit et teste l'AppImage (x86_64 + ARM64) et le ZIP macOS. 4 nouveaux tests (`test_portable_builds.py`).
 
-## [3.0.3] – 2026-12-19
+## [0.6.0] – 2026-12-19
 
 ### Corrigé – Free Packages : la vraie limite de Steam et des messages d'erreur clairs
 - **Fin de la boucle de reconnexion :** un HTTP 403 de Steam signifie désormais *ce paquet est bloqué pour votre compte* (blocage régional ou retiré), et non *déconnecté*. Avant, un seul paquet de ce type (p. ex. SubID 105502) faisait renouveler la connexion des milliers de fois. Un frein d'urgence arrête aussi le pipeline après 3 renouvellements de session en 10 minutes.
@@ -1535,7 +1554,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Limites du journal au choix (onglet Journal) :** découper le journal à la taille voulue ou jamais, garder autant d'anciennes parties que souhaité (0 = toutes, la plus ancienne part en premier). Une note explique que sans découpage rien n'est supprimé automatiquement et que seul « Vider le fichier » libère de la place. « Vider le fichier » supprime aussi les anciennes parties ; le niveau de journal passe des Paramètres à l'onglet Journal.
 - **Tests :** 21 nouveaux tests (`test_claim_limits.py`), 231 au total.
 
-## [3.0.2] – 2026-12-18
+## [0.5.9] – 2026-12-18
 
 ### Ajouté – un champ de recherche dans chaque colonne
 - **Recherche par colonne :** chaque tableau a maintenant une rangée de champs de recherche juste aux en-têtes de colonne – tapez dans *Nom*, *AppID*, *Temps de jeu*, *Statut* … et seules les lignes correspondantes restent. Plusieurs champs se combinent.
@@ -1543,16 +1562,16 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Où :** le tableau de la bibliothèque (⏱ Temps de jeu / 🏆 Succès) et le tableau 🎁 Free Packages. Les jeux en cours continuent de se mettre à jour avec un filtre actif ; la colonne *#* garde la position dans la liste complète.
 - **Tests :** 10 nouveaux tests (`test_column_filter.py`), 209 au total.
 
-## [3.0.1] – 2026-12-18
+## [0.5.8] – 2026-12-18
 
 ### Ajouté – Setup combiné pour Windows
 - **Un Setup pour les deux programmes :** le nouveau `SteamIdleAutomation-v…-Combo-Setup.exe` installe Python/Tkinter et Flutter/Dart en une fois. Chaque programme garde son nom, son dossier, son entrée du menu Démarrer, son désinstalleur et sa vérification des mises à jour – le Setup combiné lance simplement les deux Setups normaux l'un après l'autre, en silence.
-- **Aussi le programme de mise à jour :** relancé, il met à jour les programmes déjà installés, dans leur dossier actuel et pour le(s) même(s) utilisateur(s). La page *Prêt* indique ce qui va se passer, p. ex. *mise à jour 3.0.0 → 3.0.1* ou *nouvelle installation*.
+- **Aussi le programme de mise à jour :** relancé, il met à jour les programmes déjà installés, dans leur dossier actuel et pour le(s) même(s) utilisateur(s). La page *Prêt* indique ce qui va se passer, p. ex. *mise à jour 0.5.7 → 0.5.8* ou *nouvelle installation*.
 - **Au choix :** les deux sont cochés ; décochez celui que vous ne voulez pas. Icônes de bureau et *Lancer après l'installation* sont facultatifs.
-- **Chaque Setup est aussi le programme de mise à jour :** les Setups Python/Tkinter et Flutter/Dart détectent maintenant une installation existante et ne demandent que l'essentiel – plus de pages licence, dossier, menu Démarrer ou tâches. Ils gardent le dossier, les raccourcis et le mode d'installation, ferment le programme en cours et affichent *Mise à jour 3.0.0 → 3.0.1* avant de mettre à jour sur place. Paramètres et progression sont conservés.
+- **Chaque Setup est aussi le programme de mise à jour :** les Setups Python/Tkinter et Flutter/Dart détectent maintenant une installation existante et ne demandent que l'essentiel – plus de pages licence, dossier, menu Démarrer ou tâches. Ils gardent le dossier, les raccourcis et le mode d'installation, ferment le programme en cours et affichent *Mise à jour 0.5.7 → 0.5.8* avant de mettre à jour sur place. Paramètres et progression sont conservés.
 - **Vérifié à chaque pull request :** un test Windows construit le Setup combiné avec des Setups factices, l'exécute deux fois (installation, mise à jour) et vérifie deux programmes séparés dans deux dossiers.
 
-## [3.0.0] – 2026-12-18
+## [0.5.7] – 2026-12-18
 
 ### Ajouté – Télécommande mobile
 - **Pilotage depuis le téléphone :** *Paramètres → Télécommande mobile*. Activez-la, scannez le QR code et le navigateur du téléphone affiche la vue d'ensemble : progression, temps restant, jeux en cours et démarrer/arrêter pour ⏱ Temps de jeu, 🏆 Succès et 🎁 Free Packages.
@@ -1564,7 +1583,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Prêt pour une app native :** API documentée et versionnée (`docs/REMOTE_API.md`) avec liste des capacités, flux d'événements pour les notifications push et un format de QR lisible par une app.
 - **Tests :** 13 nouveaux tests (`test_remote_server.py`), 191 au total.
 
-## [2.9.1] – 2026-12-18
+## [0.5.6] – 2026-12-18
 
 ### Corrigé – Une seule liste dans l'ordre de démarrage, et onglets pour les succès
 - **Plus de jeux cachés au démarrage :** avec un objectif de temps de jeu, seules les vraies heures de Steam décident de ce qui est terminé. Les jeux listés dans `done.json` d'une exécution précédente apparaissaient ouverts mais étaient ignorés en silence au démarrage (par ex. 30 jeux à 25,x h sur 26 h).
@@ -1573,7 +1592,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Free Packages :** le lien *Ignorés* ouvre l'onglet *Ignorés* au lieu d'une fenêtre séparée ; *Réessayer les refusés* est à côté des onglets.
 - **Tests :** 178 au total.
 
-## [2.9.0] – 2026-12-18
+## [0.5.5] – 2026-12-18
 
 ### Ajouté & corrigé – Ordre du temps de jeu et arrêt fiable à l'objectif
 - **Ordre pour ⏱ Temps de jeu :** nouveau champ *Ordre* au-dessus du tableau : *moins de temps restant d'abord* (par défaut – les jeux les plus proches de l'objectif démarrent en premier), *plus de temps restant d'abord*, *nom A → Z / Z → A* et *aléatoire* (avec *Remélanger*). Il trie le tableau et la file de démarrage de la même façon et est enregistré sous `playtime_order`.
@@ -1582,23 +1601,23 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Jamais au-delà de l'objectif :** les jeux en attente reçoivent leur temps de jeu à jour à chaque actualisation ; un jeu qui a gagné du temps ailleurs ne redémarre plus avec son ancien temps restant, trop long. Les jeux ayant déjà atteint l'objectif sont retirés et jamais démarrés.
 - **Tests :** 12 nouveaux tests (`test_playtime_order.py`), 175 au total.
 
-## [2.8.1] – 2026-12-18
+## [0.5.4] – 2026-12-18
 
 ### Corrigé – toute la bibliothèque est de nouveau trouvée (plus de 1 500 titres au lieu d'environ 600)
 - **Nouveau format du cache Steam :** les clients Steam récents ne gardent plus la liste locale des applications dans un seul fichier (`appcache/appinfo.vdf`), mais dans 256 petits fichiers (`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`). L'application ne connaissait pas ce format, ne trouvait aucun titre local et n'affichait que ce que renvoie la Steam Web API (environ 600 jeux achetés et joués). Les licences gratuites, les free-to-play jamais lancés, les outils et logiciels du client Steam local sont de retour.
 - Les anciens clients Steam avec le fichier unique fonctionnent toujours.
 - **Tests :** 2 nouveaux tests, 163 au total.
 
-## [2.8.0] – 2026-12-18
+## [0.5.3] – 2026-12-18
 
 ### Ajouté – programme autonome avec son propre nom, son journal et sa vérification des mises à jour
-- **Nom clair partout :** titre de la fenêtre, *Applications et fonctionnalités* de Windows, menu Démarrer et raccourci du bureau affichent *Steam Idle Automation v2.8.0 (Python/Tkinter)*. Les anciens raccourcis « (Python) » sont remplacés lors de la mise à jour.
+- **Nom clair partout :** titre de la fenêtre, *Applications et fonctionnalités* de Windows, menu Démarrer et raccourci du bureau affichent *Steam Idle Automation v0.5.3 (Python/Tkinter)*. Les anciens raccourcis « (Python) » sont remplacés lors de la mise à jour.
 - **Journal propre :** ce fichier. Le programme Flutter/Dart a le sien (`CHANGELOG-Flutter.md`).
 - **Vérification des mises à jour :** au démarrage, l'application cherche une version plus récente et n'affiche que les changements de ce programme. *Mettre à jour* télécharge et lance son propre Setup ; les copies portables ouvrent la page de téléchargement. Paramètres : *Rechercher une nouvelle version au démarrage* et *Rechercher les mises à jour*.
 - **Nouveaux noms de fichiers :** `…-Python-Tkinter-Setup.exe`, `…-Python-Tkinter-Portable.exe`, `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb`.
 - **Tests :** 7 nouveaux tests (`test_updater.py`), 161 au total.
 
-## [2.7.2] – 2026-12-16
+## [0.5.2] – 2026-12-16
 
 ### Corrigé – paquets Windows propres, vrais nombres de succès et bon numéro de version
 - **Python et Flutter ne s'écrasent plus :** les deux installeurs Windows utilisaient le même AppId, le même dossier et le même nom de raccourci ; installer l'un remplaçait l'autre et le raccourci pouvait lancer la mauvaise app. L'édition Python a désormais son propre AppId, dossier et raccourci *Steam Idle Automation (Python)* ; l'édition Flutter s'installe en *Steam Idle Automation (Flutter)* et supprime les restes Python de son dossier.
@@ -1607,7 +1626,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Bonne version partout :** le titre de la fenêtre et la barre latérale affichaient *v2.2* / *v2.3* en dur ; la version vient désormais d'une seule constante.
 - **Tests :** 2 nouveaux tests Flutter (`ach_counts_test.dart`), 43 au total.
 
-## [2.7.0] – 2026-12-15
+## [0.5.0] – 2026-12-15
 
 ### Ajouté – App Python : ordre de la liste, onglets d'état et tuiles cliquables pour les Free Packages
 - **Ordre de la liste** avec les mêmes 8 choix que l'app Flutter : succès (le plus/le moins d'abord), nom A–Z / Z–A, AppID (plus récent/plus ancien d'abord), état et aléatoire. Il ne trie que ce qui est déjà chargé – aucun nouveau scan du Store.
@@ -1617,14 +1636,14 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **L'enregistrement conserve les réglages de l'autre app :** l'app Python ne supprime plus les clés que seule l'app Flutter connaît en enregistrant `config.json`.
 - **Tests :** 8 nouveaux tests (`test_free_view.py`), 154 tests Python au total.
 
-## [1.2.1] – 2026-12-14
+## [0.4.1] – 2026-12-14
 
 ### Corrections
 - **Clic traversant sur la fenêtre maximisée derrière lors de la fermeture (X) sous Windows 10/11 HiDPI et multi-écrans (`src/steam_idle/app.py`) :**
   - Activation de **Per-Monitor V2 DPI Awareness** natif de Windows avant `tk.Tk()` et mise à l'échelle de la géométrie et des hauteurs de lignes (`get_ui_scale()`), corrigeant le bug de hit-test Windows 10/11 en coin supérieur droit où le clic sur **X** pouvait fermer la fenêtre maximisée derrière (ex. le navigateur), tout en rendant l'interface nette en 4K.
   - Garde de réentrance (`_closing`) et `root.destroy()` différé de 50 ms dans `on_close()` afin que Windows termine proprement `WM_NCLBUTTONUP` avant de fermer la fenêtre.
 
-## [1.2.0] – 2026-12-14
+## [0.4.0] – 2026-12-14
 
 ### Ajouts et améliorations
 - **Transmission en temps réel des Paquets gratuits vers Temps de jeu et Succès (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`) :**
@@ -1632,14 +1651,14 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
   - Les planificateurs actifs reçoivent le jeu directement dans leurs files en direct (en respectant l'ordre actif des Succès), tandis que les planificateurs en **⏸ Standby** se réveillent automatiquement après un court délai de 2,5 s pour laisser le client Steam local enregistrer la licence.
   - `_merge_live_library()` préserve les jeux ajoutés en temps réel face aux retards de l'API Web Steam, et les imports par SubID uniquement planifient une synchronisation en arrière-plan.
 
-## [1.1.0] – 2026-12-14
+## [0.3.9] – 2026-12-14
 
 ### Ajouté & Amélioré
 - **Barre de titre Windows 10/11 sombre même sans focus (`src/steam_idle/app.py`) :** Attributs DWM natifs (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`) sur la fenêtre principale et tous les dialogues.
 - **Menus déroulants propres sans surlignage bleu persistant (`src/steam_idle/app.py`) :** Couleurs de sélection `TCombobox` harmonisées et désélection automatique après choix.
 - **Démarrage / ajout individuel par clic droit dans les 3 modes (`app.py`, `scheduler.py`) :** **⏱ Temps de jeu** (*Lancer ce jeu maintenant*), **🏆 Succès** (*Débloquer les succès de ce jeu maintenant*) et **🎁 Free Packages** (*Ajouter ce paquet maintenant*).
 
-## [1.0.0] – 2026-12-14
+## [0.3.8] – 2026-12-14
 
 ### Ajouté – Première version stable multiplateforme (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
 - **Prise en charge complète de macOS Apple Silicon (ARM64) et Linux (x86_64 + ARM64) :**
@@ -1648,7 +1667,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
   - **Finition UI macOS & Linux (`virtual_table.py`, `app.py`, `start.sh`) :** clic droit macOS (`<Button-2>` / `Ctrl+Clic`), défilement trackpad macOS & X11 Linux, icône PNG et lanceur `start.sh`.
 - **Empaquetage multiplateforme & CI 4 OS :** génération d'icônes `.ico`/`.png`/`.icns` et publication automatique de **8 fichiers** : Windows (`.exe` portable & installateur), macOS ARM64 (`.dmg`), Linux x86_64 & ARM64 (`.tar.gz` + `install.sh` et `.deb`), archive source et paquet GHCR.
 
-## [0.27.1] – 2026-12-14
+## [0.3.7] – 2026-12-14
 
 ### Corrigé
 - **Synchronisation exacte 1:1 entre le tableau Succès et la file de démarrage (plus de saut au lancement) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`) :**
@@ -1657,7 +1676,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Menu contextuel clic droit dans le tableau (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`) :**
   - Un clic droit sur un jeu vérifié/terminé dans **🏆 Succès** propose **↻ Revérifier les succès** (avec remise en file en direct), en plus d'ouvrir la page Steam et de copier l'AppID.
 
-## [0.27.0] – 2026-12-14
+## [0.3.6] – 2026-12-14
 
 ### Ajouté
 - **Ordre configurable pour l'aperçu et le déblocage des succès (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`) :**
@@ -1670,7 +1689,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
     - **🎲 Aléatoire** – ordre stable lors des rafraîchissements avec bouton **🔀 Remélanger**
   - **Réorganisation en direct et synchronisation exacte :** Changer l'ordre met immédiatement à jour le tableau, l'aperçu et toute file de succès **en cours d'exécution** (`Scheduler.reorder_pending`) sans interrompre les jeux actifs.
 
-## [0.26.2] – 2026-12-14
+## [0.3.5] – 2026-12-14
 
 ### Corrigé
 - **Les sondes aléatoires et de cooldown échouées retournent immédiatement à leur position d'origine (plus de lignes vertes bloquées) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`) :**
@@ -1680,25 +1699,25 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Couleurs d'état plus claires dans le tableau Free Packages (`src/steam_idle/app.py`) :**
   - **Ambre (`#f0b429`)** indique désormais les requêtes en cours (`⏳ Vérification…` / `▶ Ajout…`), tandis que le **Vert (`#a4d007`)** est réservé exclusivement aux paquets **réellement ajoutés** (`✔ Ajouté`).
 
-## [0.26.1] – 2026-12-14
+## [0.3.4] – 2026-12-14
 
 ### Amélioré
 - **Test aléatoire sur tout le catalogue contre les blocs de 3+ paquets bloqués (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`) :**
   - Avant de déclarer un cooldown après 3 rejets `HTTP 500` consécutifs, teste jusqu’à **2 nouveaux paquets tirés au hasard dans tout le catalogue** (si l’un réussit, aucun cooldown n’est actif et les 3 paquets bloqués avancent vers leur exclusion auto 3×) ; les sondes de cooldown piochent aussi au hasard.
 
-## [0.26.0] – 2026-12-14
+## [0.3.3] – 2026-12-14
 
 ### Ajouté
 - **Menu contextuel clic droit pour ignorer manuellement un paquet (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`) :**
   - Clic droit sur n’importe quelle ligne de **🎁 Free Packages** pour **⏭ Ignorer le paquet** (ou annuler), ouvrir la page Steam ou copier AppID/SubID ; prend effet en direct même pendant un cooldown et s’affiche sous **👤 Ignoré manuellement** dans **`X ignorés ↗`**.
 
-## [0.25.1] – 2026-12-14
+## [0.3.2] – 2026-12-14
 
 ### Amélioré
 - **Barres de défilement toujours visibles, plus grandes et très contrastées (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`) :**
   - Hauteur minimale de 10 % pour le curseur même sur 25 000–100 000+ lignes, largeur permanente d’environ 19 px bleu acier avec stries de préhension, ancrage prioritaire à droite sans rognage et remplacement de la barre masquable de l’onglet **📜 Journal**.
 
-## [0.25.0] – 2026-12-14
+## [0.3.1] – 2026-12-14
 
 ### Ajouté
 - **Ignorer automatiquement les paquets gratuits bloqués après 3 rejets confirmés (`src/steam_idle/freepackages.py`) :**
@@ -1706,7 +1725,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Lien cliquable « X ignorés ↗ » sous « Ajoutés » (`src/steam_idle/app.py`) :**
   - Ouvre la liste détaillée de tous les paquets ignorés avec raison, catégorie, recherche, double-clic vers Steam et boutons **↻ Réessayer**.
 
-## [0.24.0] – 2026-12-14
+## [0.3.0] – 2026-12-14
 
 ### Ajouté
 - **Journal de débogage continu configurable (`src/steam_idle/debug_log.py`) :**
@@ -1714,13 +1733,13 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
   - **Fichier unique continu avec lignes vides à chaque redémarrage :** Chaque lancement ajoute **3 lignes vides** suivies d’une bannière de session dans `steam_idle.log` sans jamais écraser l’historique.
   - **Masquage automatique des secrets** (clé API, `sessionid`, `steamLoginSecure`) et barre d’outils enrichie dans **📜 Journal** (ouvrir le fichier/dossier, afficher les détails debug en direct, taille du fichier, effacer).
 
-## [0.23.1] – 2026-12-14
+## [0.2.9] – 2026-12-14
 
 ### Corrigé
 - **Capture des cookies du Mini-Navigateur avec Microsoft Edge sous Windows 11 (`src/steam_idle/steam_login.py`) :**
   - Corrige l’annulation prématurée causée par le relanceur compat-layer d’Edge (`--edge-skip-compat-layer-relaunch`), suit l’état via CDP, ferme proprement avec `Browser.close` (zéro processus orphelin) et redirige vers l’accueil Steam Store plutôt que `/account/licenses/`.
 
-## [0.23.0] – 2026-12-14
+## [0.2.8] – 2026-12-14
 
 ### Ajouté
 - **Mini-navigateur de connexion Steam intégré & renouvellement auto 24 h (`src/steam_idle/steam_login.py`) :**
@@ -1728,7 +1747,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
   - Ouvre une fenêtre mini-navigateur sans barre d’outils (Edge/Chrome/Brave) sur `store.steampowered.com/login/` avec profil isolé (`steam_login_profile`), récupère et vérifie automatiquement les deux cookies puis ferme la fenêtre.
   - **Renouvellement automatique nocturne 24 h :** Avec « Se souvenir de moi » coché, la pipeline renouvelle silencieusement les cookies expirés en arrière-plan (`--headless=new`). Bouton **✖ Supprimer le profil de connexion** inclus.
 
-## [0.22.0] – 2026-12-14
+## [0.2.7] – 2026-12-14
 
 ### Ajouté
 - **Surlignage de ligne au clic et double-clic vers la page Steam (`VirtualTable`) :**
@@ -1740,14 +1759,14 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Couverture complète à 100 % du scan Free Packages :** Utilise le tri déterministe `Released_DESC` pour éviter les 15–35 % de doublons de pagination du tri Pertinence et met à niveau les anciens caches incomplets automatiquement.
 - **Expiration de session non bloquante la nuit & renouvellement auto de `sessionid` :** Re-vérifie `verify_session()` avant d’abandonner et affiche un avertissement intégré sans figer l’interface.
 
-## [0.21.0] – 2026-12-14
+## [0.2.6] – 2026-12-14
 
 ### Corrigé
 - **Le scan Free Packages ne s’arrête plus après quelques milliers d’éléments (`src/steam_idle/freepackages.py`) :**
   - **Reprise automatique après `HTTP 429` avec compte à rebours :** Sauvegarde immédiate du cache, cadence adaptative (`0,4 s` de base), attente patiente de la limite Steam (`15 s → 30 s → 60 s …`) avec compte à rebours en direct et reprise automatique jusqu’à 100 %.
   - **Récupération des erreurs `5xx`, `IncompleteRead` et pages vides :** Capture `http.client.HTTPException`, réessaie automatiquement les erreurs réseau/JSON transitoires ainsi que les pages vides en milieu de catalogue, sans jamais couper le scan silencieusement.
 
-## [0.20.0] – 2026-12-14
+## [0.2.5] – 2026-12-14
 
 ### Ajouté
 - **Actualisation automatique (au démarrage et en cours) + Mode Veille / Pause pour nouveaux jeux :**
@@ -1756,7 +1775,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
   - **Réveil instantané via Free Packages :** Lorsque **🎁 Free Packages** réclame de nouveaux jeux, une actualisation automatique réveille aussitôt **🏆 Succès** et **⏱ Temps de jeu**.
   - **Mode Veille / Pause (`watch_for_new_games`, activé par défaut) :** Une fois les jeux ouverts terminés, le mode passe en **⏸ Veille** (badge ambre + compte à rebours) en attendant de nouveaux jeux jusqu’à un **■ Stop** manuel. **Recharger** fonctionne aussi en direct.
 
-## [0.19.0] – 2026-12-14
+## [0.2.4] – 2026-12-14
 
 ### Ajouté
 - **Tableaux virtualisés complets (`src/steam_idle/virtual_table.py`) – TOUS les paquets défilables à 60 FPS :**
@@ -1764,7 +1783,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
   - **⏱ Temps de jeu & 🏆 Succès :** Le tableau principal de la bibliothèque utilise également `VirtualTable` pour rester fluide même au-delà de 10 000 titres.
   - **Mise en cache de la propriété locale :** La lecture de `packageinfo.vdf` est mise en cache 30 s afin que le streaming en direct de 66 000+ paquets ne bloque jamais l’interface.
 
-## [0.18.0] – 2026-12-14
+## [0.2.3] – 2026-12-14
 
 ### Ajouté
 - **ETA adaptative dans les 3 modes (`eta.py` + `eta_stats.json`) :**
@@ -1772,7 +1791,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
   - **🏆 Succès :** Calcule l'ETA à partir des succès restants, du délai configuré et du temps réel appris par jeu (`approx.` → `apprentissage` → `précis`).
   - **🎁 Free Packages :** Carte **ETA** dédiée avec estimation initiale, protection contre le pic des 90 premières secondes et apprentissage du rythme sur plusieurs jours enregistré dans `eta_stats.json` + ETA de scan en direct.
 
-## [0.17.0] – 2026-12-13
+## [0.2.2] – 2026-12-13
 
 ### Ajouté
 - **Pool partagé de 32 emplacements (`SteamSlotPool`) et démarrage/arrêt indépendants :** **⏱ Temps de jeu**, **🏆 Succès** et **🎁 Free Packages** se pilotent séparément, avec avertissement en direct à `32 / 32` indiquant que les jeux réels supplémentaires n'enregistreront plus de temps de jeu.
@@ -1782,7 +1801,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Modifié
 - **Suppression de l'ancienne case « Débloquer les succès » dans Extras :** Temps de jeu et Succès sont désormais totalement indépendants.
 
-## [0.16.0] – 2026-12-13
+## [0.2.1] – 2026-12-13
 
 ### Ajouté
 - **Test automatique de fin de cooldown (`free_cooldown_probe_enabled`, toutes les 60 s par défaut) :**
@@ -1792,7 +1811,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Modifié
 - **🎁 Free Packages intégré dans Vue d'ensemble (`⏱` / `🏆` / `🎁`) :** Vue globale et filtres plus compacts ; la session web et les réglages du pipeline sont déplacés dans **Paramètres** (avec raccourci **⚙ Session & Pipeline**).
 
-## [0.15.0] – 2026-12-13
+## [0.2.0] – 2026-12-13
 
 ### Ajouté
 - **Vue en direct détaillée dans 🎁 Free Packages :** tableau coloré de 6 colonnes avec raison/détail par jeu, barre de progression et bandeau de cooldown.
@@ -1803,7 +1822,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Session réelle avec `CookieJar` :** corrige la boucle de redirection 302 empêchant de résoudre `AddFreeLicense(subid)`.
 - **Détection fiable du cooldown (50/h) :** reconnaît HTTP 429, codes 53/84, messages de limite et 3 refus consécutifs sans bloquer les jeux dans `claimed_free.json`.
 
-## [0.14.0] – 2026-12-13
+## [0.1.9] – 2026-12-13
 
 ### Ajouté
 - **Onglet 🎁 Free Packages & Pipeline auto (tourne en arrière-plan sans jamais se mettre en pause comme un onglet navigateur) :**
@@ -1811,7 +1830,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
   - Import de listes/scripts **SteamDB** (`steamdb.info/freepackages/`) en ignorant instantanément les paquets déjà possédés via `packageinfo.vdf`.
   - Enchaîne **1. Ajout des Free Packages (limite 50/h + cooldown auto) → 2. Rechargement de la bibliothèque → 3. Succès → 4. Temps de jeu** avec boucle continue optionnelle ; cookies conservés uniquement en RAM par défaut.
 
-## [0.13.0] – 2026-12-13
+## [0.1.8] – 2026-12-13
 
 ### Ajouté
 - **Nettoyage automatique des résidus Steam (`cleanup_steam_leftovers`, activé par défaut) :** supprime après chaque jeu non installé le dossier vide `steamapps/shadercache/<appid>` (0 fichier) et la clé de registre orpheline `HKCU\Software\Valve\Steam\Apps\<appid>`, sans jamais toucher aux jeux réellement installés.
@@ -1821,7 +1840,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Modifié
 - Les workers ne définissent plus `SteamOverlayGameId` afin d'éviter le déclenchement inutile de l'overlay Steam.
 
-## [0.12.0] – 2026-12-13
+## [0.1.7] – 2026-12-13
 
 ### Ajouté
 - **Clé API et SteamID64 optionnels (prêt à l'emploi sans configuration) :**
@@ -1832,20 +1851,20 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Modifié
 - Le premier lancement ne force plus l'onglet Paramètres en l'absence de clé API : la bibliothèque locale se charge immédiatement.
 
-## [0.11.0] – 2026-12-13
+## [0.1.6] – 2026-12-13
 
 ### Ajouté
 - Réglage distinct **Jeux simultanés (1–32)** pour le mode succès (`achievements_max_parallel`, par défaut : **1**), totalement indépendant de la limite du mode temps de jeu.
 - L'aperçu en direct, la boîte de confirmation et la carte **En cours** reflètent désormais cette limite dédiée aux succès.
 
-## [0.10.1] – 2026-12-13
+## [0.1.5] – 2026-12-13
 
 ### Corrigé
 - Cliquer sur **Démarrer (Start)** dans la vue **🏆 Succès** lance désormais directement le mode succès (au lieu de revenir au temps de jeu) et le libellé du bouton s'adapte automatiquement.
 - Ajout d'un aperçu en direct sous **Paramètres → Cadence des succès** pour distinguer clairement `Max. par jeu (0 = tous)` et `Délai (sec.)`.
 - Le mode temps de jeu avec succès activés ignore désormais les jeux sans succès restants et les succès protégés côté serveur ne bloquent plus indéfiniment la complétion.
 
-## [0.10.0] – 2026-12-13
+## [0.1.4] – 2026-12-13
 
 ### Ajouté
 - **Vue d'ensemble complète des succès** aux côtés du temps de jeu, avec bascule directe (**⏱ Temps de jeu** | **🏆 Succès**) :
@@ -1856,7 +1875,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Modifié
 - **🏆 Succès uniquement** ignore automatiquement les jeux déjà à 100 % (et ceux avec 0 succès) sans lancer de processus inutiles et bascule la vue sur **🏆 Succès**.
 
-## [0.9.0] – 2026-12-13
+## [0.1.3] – 2026-12-13
 
 ### Ajouté
 - Cadence réglable des succès (en mode **Succès uniquement** comme en mode temps de jeu) :
@@ -1867,24 +1886,24 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Modifié
 - L'onglet Paramètres est désormais défilable afin que les boutons Enregistrer et Réinitialiser restent accessibles sur petit écran ou fort DPI.
 
-## [0.8.2] – 2026-12-13
+## [0.1.2] – 2026-12-13
 
 ### Corrigé
 - Les succès fonctionnent désormais aussi avec les `steam_api64.dll` du SDK 1.35–1.49 qui n'exportent ni `SteamAPI_SteamUserStats_v011` ni `SteamUserStats()` : le wrapper récupère `ISteamUserStats` via `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` avec la version d'ABI exacte déduite des exports de la DLL.
 - `load_stats()` attend désormais que l'état réel des succès de l'utilisateur soit reçu de Steam (et pas seulement le nombre), réessaie `StoreStats()` une fois si nécessaire et ignore les très anciennes DLL sans API plate lors de la détection automatique.
 
-## [0.8.1] – 2026-12-13
+## [0.1.1] – 2026-12-13
 
 ### Corrigé
 - Le workflow de publication Windows exécute désormais le test rapide des exécutables via `python packaging/build.py --smoke-test` (`subprocess.run`) au lieu de PowerShell, garantissant le téléversement fiable du `.exe` portable et de l'installateur `Setup.exe` dans les releases GitHub.
 
-## [0.8.0] – 2026-12-13
+## [0.1.0] – 2026-12-13
 
 ### Ajouté
 - Lecteur local du cache du client Steam (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` et `userdata/<id>/config/localconfig.vdf`) : détecte les licences gratuites, les jeux jamais lancés ou peu joués et les applications/outils possédés que l'API Web Steam omet, avec leur vrai temps de jeu local et leurs infos de succès.
 - Exécutables Windows prêts à l'emploi – plus besoin d'installer Python :
-  - **Portable** (`SteamIdleAutomation-v0.8.0-portable.exe`) : un seul `.exe` autonome qui enregistre réglages, progression et journal juste à côté de lui.
-  - **Installateur** (`SteamIdleAutomation-v0.8.0-setup.exe`) : installateur Inno Setup avec raccourci dans le menu Démarrer, icône Bureau optionnelle, désinstallateur et données utilisateur stockées dans `%APPDATA%\Steam Idle Automation`.
+  - **Portable** (`SteamIdleAutomation-v0.1.0-portable.exe`) : un seul `.exe` autonome qui enregistre réglages, progression et journal juste à côté de lui.
+  - **Installateur** (`SteamIdleAutomation-v0.1.0-setup.exe`) : installateur Inno Setup avec raccourci dans le menu Démarrer, icône Bureau optionnelle, désinstallateur et données utilisateur stockées dans `%APPDATA%\Steam Idle Automation`.
 - Détection automatique de `steam_api64.dll` dans vos jeux Steam installés (en privilégiant une DLL 64 bits moderne avec prise en charge des succès ; une DLL placée manuellement à côté du programme reste prioritaire).
 - Icône d'application (`assets/icon.ico`), script de compilation local (`packaging/build.py`) et builds Windows automatiques dans GitHub Actions.
 
@@ -1892,7 +1911,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - Les exécutables empaquetés lancent les processus d'arrière-plan via `--worker` au lieu de `python -m steam_idle.worker`.
 - Le résumé de la bibliothèque dans le journal compte désormais toutes les applications et outils détectés localement, pas uniquement ceux installés.
 
-## [0.7.0] – 2026-12-13
+## [0.0.9] – 2026-12-13
 
 ### Ajouté
 - Plus de sources : licences gratuites (`include_free_sub`), titres non encore vérifiés par Valve, toutes les applis/outils/logiciels installés dans un dossier de bibliothèque Steam et vos propres AppID.
@@ -1906,21 +1925,21 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Corrigé
 - Un message d'erreur lors du chargement de la bibliothèque pouvait faire planter la fenêtre au lieu de s'afficher.
 
-## [0.6.0] – 2026-12-13
+## [0.0.8] – 2026-12-13
 
 ### Ajouté
 - Bouton « 🏆 Succès uniquement » : débloque tous les succès de chaque jeu qui en possède, sans accumuler de temps de jeu. Chaque jeu n'est ouvert que quelques secondes, jusqu'au nombre choisi en parallèle. La liste d'exclusion reste active ; les jeux sans succès sont ignorés.
 - Fichier de progression séparé `achievements_done.json` ; la liste des jeux terminés affiche les succès débloqués par jeu et le journal le total de la session.
 - Option du worker `--achievements-only`.
 
-## [0.5.0] – 2026-12-13
+## [0.0.7] – 2026-12-13
 
 ### Modifié
 - « Ignorer au-delà de » devient le **temps de jeu cible** : chaque jeu ne tourne que jusqu'à dépasser légèrement la cible (+6 minutes de marge), p. ex. 12,5 h jouées et cible 13 h → 0,6 h. « Heures par jeu » est désormais la limite pour une session.
 - La file commence par les jeux les plus proches de la cible. La liste affiche la durée de chaque jeu, et l'estimation du temps restant utilise la durée propre à chaque jeu.
 - Un jeu interrompu par la limite n'est pas marqué comme terminé et reprend à la session suivante.
 
-## [0.4.0] – 2026-12-13
+## [0.0.6] – 2026-12-13
 
 ### Ajouté
 - Vue d'ensemble en direct : tableau des jeux en cours avec statut, durée écoulée, temps restant et barre de progression ; cartes pour en cours, en attente, terminés et temps restant total ; barre de progression globale ; listes « À suivre » et « Terminés pendant cette session ».
@@ -1929,7 +1948,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 ### Modifié
 - Les paramètres sont regroupés et expliqués ; le champ AppID de test est clairement réservé au bouton Test, et la vue d'ensemble indique que Démarrer charge automatiquement toute la bibliothèque.
 
-## [0.3.0] – 2026-12-13
+## [0.0.5] – 2026-12-13
 
 ### Ajouté
 - Interface graphique (`start.bat`) : champs pour la clé API (masquée), le SteamID64, les heures par jeu, les jeux simultanés, la limite de temps de jeu, la liste d'exclusion, les succès et la langue ; boutons Test, Afficher la liste, Démarrer, Arrêter et Réinitialiser la liste des jeux terminés ; journal en direct et ligne d'état.
@@ -1939,7 +1958,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - Arrêt propre de tous les jeux lors de l'arrêt et de la fermeture de la fenêtre.
 - Fichiers journaux `steam_idle.log` (interface) et `test_worker.log` (script de test).
 
-## [0.2.0] – 2026-12-13
+## [0.0.4] – 2026-12-13
 
 ### Ajouté
 - Processus d'arrière-plan `steam_idle.worker` : s'enregistre auprès de Steam avec l'AppID d'un jeu via `steam_api64.dll` (ctypes), tourne pendant une durée définie et s'arrête proprement.
@@ -1949,15 +1968,20 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - `test_worker.bat` : test par double-clic avec l'AppID 480 (Spacewar) pendant 2 minutes.
 - Tests automatisés avec de fausses bibliothèques Steam et un workflow de tests.
 
-## [0.1.1] – 2026-12-13
+## [0.0.3] – 2026-12-13
 
 ### Corrigé
 - Le workflow de publication récupère désormais le code avec git directement, car `actions/checkout` ne prend pas en charge les dépôts SHA-256.
 
-## [0.1.0] – 2026-12-13
+## [0.0.2] – 2026-12-13
 
 ### Ajouté
 - Structure du projet : README, licence MIT, `.gitignore`, journal des modifications.
 - Workflow automatique de publication et de paquet (GitHub Actions).
 - Guide d'installation et feuille de route.
 - Traductions du README et du journal des modifications en 16 langues (`docs/i18n/`).
+
+## [0.0.1] – 2026-12-13
+
+### Ajouté
+- Premier commit : le dépôt avec son README.

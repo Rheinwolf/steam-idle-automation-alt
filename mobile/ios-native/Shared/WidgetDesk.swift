@@ -3,7 +3,7 @@ import ImageIO
 import UniformTypeIdentifiers
 import WidgetKit
 
-/// What the app tells its widgets, so that they can ask the PCs by themselves (v5.5.0). It only ever goes this way:
+/// What the app tells its widgets, so that they can ask the PCs by themselves (v3.1.3). It only ever goes this way:
 /// the widgets never write about a PC, because the app's own list is the one that counts.
 struct WidgetShare: Codable, Equatable {
     var pcs: [PC] = []

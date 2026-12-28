@@ -1,4 +1,4 @@
-"""The card swaps on the Inventory page (v5.0.3), with a desk that never asks Steam."""
+"""The card swaps on the Inventory page (v2.6.5), with a desk that never asks Steam."""
 from unittest import mock
 
 from steam_idle import card_swap as cs

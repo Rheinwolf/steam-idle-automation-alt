@@ -4,7 +4,7 @@ Her şeyi metin komutlarıyla başlatın, durdurun ve izleyin ya da programı pe
 
 Pencereyi bir arabanın gösterge paneli gibi düşünün. Komut satırı uzaktan kumandalı anahtardır, sunucu modu ise gösterge paneli olmayan aynı motordur.
 
-> Yalnızca Python programı (3.9.8'den beri), Windows, macOS ve Linux. Ayarlar ve ilerleme penceredekiyle aynıdır.
+> Yalnızca Python programı (1.5.5'den beri), Windows, macOS ve Linux. Ayarlar ve ilerleme penceredekiyle aynıdır.
 
 ## Komut nerede?
 
@@ -33,7 +33,7 @@ Pencereyi bir arabanın gösterge paneli gibi düşünün. Komut satırı uzakta
 | `steam-idle log` | son günlük satırlarını gösterir |
 | `steam-idle remote on` | telefon kumandasını açar; adresi, kodu ve QR kodunu gösterir |
 | `steam-idle relay show` | dışarıdayken telefon kumandası: ayrıca `setup`, `test`, `on`, `off`, `remove` |
-| `steam-idle relay pair` (5.1.0) | telefonu her yerden eşleştiren QR kodu (`--no-qr`: yalnızca bağlantı) |
+| `steam-idle relay pair` (2.7.2) | telefonu her yerden eşleştiren QR kodu (`--no-qr`: yalnızca bağlantı) |
 | `steam-idle notify-test` | Discord, Telegram, Home Assistant veya kendi adresinize deneme iletisi (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | eşleştirilmiş telefonları listeler; tek bir telefon için `role`, `rename` ve `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | ayarları listeler veya birini değiştirir |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 Geri kalan her şey ayarlardan gelir; `steam-idle serve --help` tek bir çalıştırma için seçenekleri listeler. Steam kapanırsa veya oturumu kapanırsa sunucu duraklar, sonra kendiliğinden devam eder. *Ctrl+C* veya `steam-idle quit` onu düzgünce bitirir.
 
-`steam-idle serve playtime --playlist "Name"` bir listeyi adıyla başlatır. `paid` yalnızca ücretli oyunları, `library` tüm kütüphaneyi alır. (4.5.1) `free` yalnızca ücretsiz oyunları alır, `free-first` ve `paid-first` türleri art arda. `touch` her oyunu birkaç dakika çalıştırır. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` bir listeyi adıyla başlatır. `paid` yalnızca ücretli oyunları, `library` tüm kütüphaneyi alır. (2.0.8) `free` yalnızca ücretsiz oyunları alır, `free-first` ve `paid-first` türleri art arda. `touch` her oyunu birkaç dakika çalıştırır. (3.0.3)
 
 Linux'ta kendiliğinden başlatma: bunu `~/.config/systemd/user/steam-idle.service` olarak kaydedin, sonra `systemctl --user enable --now steam-idle` çalıştırın.
 

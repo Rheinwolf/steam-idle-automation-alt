@@ -1,4 +1,4 @@
-"""Settings block "Price alarm" (v4.9.9): what it is doing, how long a look at the whole list takes, a test message."""
+"""Settings block "Price alarm" (v2.6.1): what it is doing, how long a look at the whole list takes, a test message."""
 from __future__ import annotations
 
 import contextlib

@@ -1,4 +1,4 @@
-"""Texts of the dice "What do I play today?" (v5.1.8) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the dice "What do I play today?" (v2.8.0) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

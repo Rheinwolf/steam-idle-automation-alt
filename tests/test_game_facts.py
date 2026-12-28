@@ -1,4 +1,4 @@
-"""Playthrough time and ProtonDB in the store search and the collections (v4.3.3). Nobody is asked for real."""
+"""Playthrough time and ProtonDB in the store search and the collections (v1.9.0). Nobody is asked for real."""
 import json
 import tempfile
 import unittest

@@ -1,4 +1,4 @@
-"""Swapping spare trading cards one for one with friends (v5.0.3): the rules and what is read, no window.
+"""Swapping spare trading cards one for one with friends (v2.6.5): the rules and what is read, no window.
 
 A swap is always card for card out of the same set (same game, both normal or both foil), so it is fair by
 Steam's own measure. The app only reads: the friend list, and inventories that are open to everybody. It never

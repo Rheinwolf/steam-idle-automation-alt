@@ -1,4 +1,4 @@
-"""Write the texts of the trading card sweep into the phone apps (v5.4.2).
+"""Write the texts of the trading card sweep into the phone apps (v3.0.4).
 
     python packaging/cards_l10n.py && python packaging/relay_l10n.py && python packaging/gen_mobile_strings.py
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The settings of the program (v5.3.6): the same pages as in its window, with a search over all of them.
+/// The settings of the program (v2.9.8): the same pages as in its window, with a search over all of them.
 struct OptionsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -70,7 +70,7 @@ struct OptionsView: View {
     }
 }
 
-/// The Playtime page's way to its plan (v5.5.4): the same page as in the settings, on its own.
+/// The Playtime page's way to its plan (v3.1.7): the same page as in the settings, on its own.
 struct PlanView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -164,7 +164,7 @@ private struct OptionPageView: View {
     }
 }
 
-/// v5.5.3: below the page, as long as something is changed but not saved.
+/// v3.1.6: below the page, as long as something is changed but not saved.
 private struct OptionSaveBar: ViewModifier {
     @Environment(AppModel.self) private var model
     let desk: OptionDesk

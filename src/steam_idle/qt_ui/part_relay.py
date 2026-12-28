@@ -1,4 +1,4 @@
-"""Where the phone is to be used (v5.2.7): only at home or on the road as well, the letter box for it, and the Tailscale check."""
+"""Where the phone is to be used (v2.8.9): only at home or on the road as well, the letter box for it, and the Tailscale check."""
 from __future__ import annotations
 
 import contextlib

@@ -1,6 +1,6 @@
-"""The Playtime plan (v5.5.4): what a run is made of, block after block.
+"""The Playtime plan (v3.1.7): what a run is made of, block after block.
 
-Until v5.5.3 a run had one target for everything, chosen in the settings, plus a handful of special modes. Now it is a
+Until v3.1.6 a run had one target for everything, chosen in the settings, plus a handful of special modes. Now it is a
 **plan**: a list of blocks that build on each other. Every block answers four questions:
 
 * **Which games?** ``games``: ``all``, ``paid``, ``free`` or ``list:<id of a playlist>``; ``share`` takes only a part of them.
@@ -20,6 +20,8 @@ line, an older phone app) changes the blocks that use it (:func:`follow`).
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
 from . import beat_times, playlists as pl, price_target, playtime_dice as dice
@@ -200,7 +202,7 @@ def from_old(settings: Any, ident: str, name: str = "") -> dict[str, Any]:
 
 
 def adopt(settings: Any, name: Callable[[str], str] = lambda _ident: "") -> bool:
-    """Settings from before v5.5.4: what is chosen there becomes the first plan. ``True`` = there is something to save."""
+    """Settings from before v3.1.7: what is chosen there becomes the first plan. ``True`` = there is something to save."""
     if getattr(settings, "plan_active", "") and active(settings) is not None:
         return False
     ident = settings.playlist_active
@@ -222,10 +224,12 @@ def take_over(settings: Any) -> bool:
     if not adopt(settings, lambda ident: pl.label(t, settings, ident)):
         return False
     try:
-        if cfg.CONFIG_FILE.exists():
-            kept = cfg.CONFIG_FILE.with_name(BACKUP)
-            if not kept.exists():
-                safe_store.atomic_write_text(kept, cfg.CONFIG_FILE.read_text(encoding="utf-8"), keep_backup=False)
+        folder = cfg.CONFIG_FILE.parent
+        now, kept = safe_store.inside(folder, cfg.CONFIG_FILE.name), safe_store.inside(folder, BACKUP)
+        if os.path.exists(now):
+            if not os.path.exists(kept):
+                with open(now, encoding="utf-8") as file:
+                    safe_store.atomic_write_text(Path(kept), file.read(), keep_backup=False)
             cfg.save_settings(settings)
         dlog_info("config", f"Playtime settings are a plan now: {settings.plan_active}")
     except (OSError, RuntimeError, ValueError) as exc:

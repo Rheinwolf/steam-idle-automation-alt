@@ -1,4 +1,4 @@
-"""Move any folder of the program to another place without losing a file (v4.2.6).
+"""Move any folder of the program to another place without losing a file (v1.8.3).
 
 One table of places (:data:`PLACES`): settings and progress, cache database, store pictures,
 savegame backups, deleted screenshots, log. The rules are the same for all of them:
@@ -17,7 +17,7 @@ much as possible at once, writes down what it did (:func:`save_journal`) and sta
 program copies what changed meanwhile, switches and cleans up before it opens its window
 (:func:`resume`). Backups and logs move while the program runs (:func:`finish_now`).
 
-A folder with data of its own at the new place can also be *connected* (:data:`MERGE`, v4.5.8): both sides
+A folder with data of its own at the new place can also be *connected* (:data:`MERGE`, v2.1.5): both sides
 are put together by :mod:`folder_merge`.
 
 Analogy: a removal firm that carries every box over, ticks it off the list with you, and only hands
@@ -84,7 +84,7 @@ _CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("workshop_details.json", "market_prices
 _CACHE_FILE = re.compile(r"(?:" + "|".join(re.escape(n) for n in _CACHE_NAMES) + r")(?:-wal|" + _SIDE + r")",
                          re.IGNORECASE)
 _COVER = re.compile(r"\d+\.(?:jpg|png|webp)|pictures\.json", re.IGNORECASE)
-_TEMPLATE = re.compile(r"\d+\.json", re.IGNORECASE)               # v4.9.2: unlock pace of public profiles
+_TEMPLATE = re.compile(r"\d+\.json", re.IGNORECASE)               # v2.5.4: unlock pace of public profiles
 _PICTURE_FILE = re.compile(r"store_pictures\.db(?:-wal)?", re.IGNORECASE)
 _SHOT_FILE = re.compile(r"screenshots-[\w.-]+\.zip", re.IGNORECASE)
 _LOG_FILE = re.compile(r"steam_idle\.log(?:\.\d+)?", re.IGNORECASE)
@@ -397,7 +397,7 @@ class Progress:
     total_size: int = 0
     name: str = ""
     phase: str = "copy"                      # copy | finish | merge | delete
-    work: int = 0                            # v4.5.6: what the bar shows: bytes copied, bytes compared and files
+    work: int = 0                            # v2.1.3: what the bar shows: bytes copied, bytes compared and files
     total_work: int = 0
 
     @property
@@ -745,7 +745,7 @@ class Mover:
 
 
 def _drop_empty_trees(step: Step) -> None:
-    """v4.5.6: a browser profile has folders that never held a file; they stayed behind as an empty skeleton."""
+    """v2.1.3: a browser profile has folders that never held a file; they stayed behind as an empty skeleton."""
     if step.place == DATA:
         tops = [step.src / name for name in _DATA_DIRS]
     elif step.place == SAVES:

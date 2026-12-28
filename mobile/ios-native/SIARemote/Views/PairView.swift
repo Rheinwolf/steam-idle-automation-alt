@@ -108,7 +108,7 @@ struct QRScannerView: View {
     var body: some View {
         ZStack {
             ScannerRepresentable(onCode: onCode).ignoresSafeArea()
-            if blocked { // without this it would only be a black screen (v5.5.1, like on Android)
+            if blocked { // without this it would only be a black screen (v3.1.4, like on Android)
                 VStack(spacing: 16) {
                     Text(t("err_scan")).multilineTextAlignment(.center).foregroundStyle(.white)
                     if let url = URL(string: UIApplication.openSettingsURLString) { Link(t("allow"), destination: url).buttonStyle(.borderedProminent) }

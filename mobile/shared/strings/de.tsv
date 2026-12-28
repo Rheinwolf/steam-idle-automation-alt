@@ -365,7 +365,7 @@ say_stop	Stoppe die Spielzeit mit %1$s
 say_stop_all	Stoppe alles mit %1$s
 say_stop_all2	Stoppe %1$s
 say_game	Öffne ein Spiel in %1$s
-# v4.6.8
+# v2.2.6
 ping_title	Ping zum PC
 ping_go	Ping!
 ping_hint	Drücken, warten, und schon siehst du, wie viele Millisekunden dein PC für die Antwort braucht.
@@ -401,7 +401,7 @@ cl_preview	Vorschau
 cl_loading	Änderungsprotokoll wird geladen…
 cl_english	Ein Teil ist gerade nicht in deiner Sprache verfügbar und steht deshalb auf Englisch da.
 cl_empty	Nichts gefunden.
-# v4.7.2
+# v2.3.3
 ping_up	Handy zu PC
 ping_down	PC zu Handy
 ping_dir	Richtung
@@ -487,7 +487,7 @@ term_file	Logdatei: %1$s MB
 term_important	Der PC schreibt nur wichtige Zeilen hinein
 term_no_file	Der PC schreibt keine Logdatei, das sind die Zeilen aus seinem Fenster
 term_copied	Zeilen kopiert: %1$s
-# v4.8.8
+# v2.5.0
 back	Zurück
 allow	Erlauben
 pair_again	Diese App wurde von Grund auf neu gebaut. Bitte kopple deinen PC einmal neu: Öffne am PC Einstellungen → Handy-Fernbedienung und scanne den QR-Code. Am PC bleibt alles, wie es ist.
@@ -733,7 +733,7 @@ pcset_unset	Leer
 pcset_default	Empfohlen: %1$s
 pcset_back	Empfehlung nehmen
 pcset_more	Erweitert
-pcset_old	Dafür braucht der PC Version 5.3.6 oder neuer.
+pcset_old	Dafür braucht der PC Version 2.9.8 oder neuer.
 pcset_range	Von %1$s bis %2$s
 pcset_save	Speichern
 pcset_open	Noch nicht gespeichert: %1$s
@@ -743,6 +743,46 @@ pcset_sure	Ändern
 pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
 play_plan	Was wie lange laufen soll
 play_plan_sub	Welche Spiele, wie viele Stunden und in welcher Reihenfolge
+fc_title	Mit Freunden vergleichen
+fc_view_friends	Freunde
+fc_view_games	Spiel für Spiel
+fc_load	Neu einlesen
+fc_col_total	Gesamtstunden
+fc_col_recent	Letzte 2 Wochen
+fc_col_games	Spiele
+fc_col_shared	Gemeinsam
+fc_col_ahead	Verglichen mit dir
+fc_col_best	Meiste Stunden
+fc_me	Du
+fc_state_private	privat
+fc_state_no_hours	verbirgt die Stunden
+fc_line_place	Du bist auf Platz %1$s von %2$s.
+fc_line_above	%1$s liegt %2$s vor dir.
+fc_line_below	%1$s liegt %2$s hinter dir.
+fc_line_two	Gemeinsame Spiele: %1$s. Mehr Stunden hast du in %2$s, %3$s in %4$s.
+fc_reading	Lese %1$s von %2$s …
+fc_done	Freunde mit Stunden: %1$s. Ohne: %2$s.
+fc_never	Noch nichts gelesen. „Neu einlesen“ startet es.
+fc_err_key	Dafür braucht es deinen Steam-Web-API-Schlüssel (Einstellungen → Konto).
+fc_err_closed	Steam gibt deine Freundesliste nicht heraus. Ist sie öffentlich und der Web-API-Schlüssel richtig?
+fc_why_private	%1$s zeigt Spiele und Stunden nicht allen. Ändern kann das nur %1$s selbst, in den Privatsphäre-Einstellungen von Steam.
+fc_why_no_hours	%s zeigt die Spiele, verbirgt aber die Stunden.
+fc_by_total	alle Stunden
+fc_by_recent	die letzten zwei Wochen
+fc_played	Nur Spiele, die beide gespielt haben
+fc_search	Nach Namen suchen
+fc_show_ahead	Du hast mehr
+fc_show_behind	Der andere hat mehr
+fc_phone_note	Der PC liest das bei Steam, und Steam zeigt es allen. Dieses Handy zeigt es nur an und speichert nichts davon.
+fc_state_new	noch nicht gelesen
+fc_state_error	nicht lesbar
+fc_err_limit	Steam meldet: zu viele Anfragen. Bitte später noch einmal versuchen.
+fc_err_offline	Keine Verbindung zu Steam.
+fc_err_unknown	Steam hat keine brauchbare Antwort gegeben.
+fc_loading	Lade die Freundesliste …
+fc_checked	Zuletzt nachgeschaut: %s
+fc_profile	Steam-Profil öffnen
+fc_again	Neu lesen
 fleet_role_read	Nur lesen
 fleet_role_control	Steuern
 fleet_role_admin	Admin
@@ -973,7 +1013,7 @@ ch_safe_3	Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was h
 ch_safe_4	Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
 ch_safe_5	Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
 ch_off_pc	Der Messenger ist am PC ausgeschaltet.
-ch_missing	Der PC bietet den Messenger nicht an. Er braucht Version 4.9.6 oder neuer, eine verschlüsselte Verbindung und den eingeschalteten Messenger in den Einstellungen.
+ch_missing	Der PC bietet den Messenger nicht an. Er braucht Version 2.5.8 oder neuer, eine verschlüsselte Verbindung und den eingeschalteten Messenger in den Einstellungen.
 ch_note_one	Neue Nachricht
 ch_note_from	Neue Nachricht von %1$s
 ch_note_many	Neue Nachrichten: %1$s
@@ -991,7 +1031,7 @@ chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
 chat_key_days	Neuer Briefschlüssel nach
 chat_keep_days	Nachrichten auf diesem Gerät löschen nach
 ch_sync	Gleiche Einstellungen auf allen Geräten
-ch_sync_hint	Änderst du hier eine Einstellung, ändert sie sich auch auf den anderen: im Messenger und bei allem, was du unten auswählst. Design, Farben, Anmeldungen und Ordner bleiben immer bei jedem Gerät. Zwischen deinem PC und seinen Handys ist das ab Werk an (empfohlen), jedes andere Gerät fragt dich einmal. Am Anfang gelten die Einstellungen des Geräts, auf dem du das einschaltest. Braucht überall Version 5.3.5.
+ch_sync_hint	Änderst du hier eine Einstellung, ändert sie sich auch auf den anderen: im Messenger und bei allem, was du unten auswählst. Design, Farben, Anmeldungen und Ordner bleiben immer bei jedem Gerät. Zwischen deinem PC und seinen Handys ist das ab Werk an (empfohlen), jedes andere Gerät fragt dich einmal. Am Anfang gelten die Einstellungen des Geräts, auf dem du das einschaltest. Braucht überall Version 2.9.7.
 ch_sync_ask	„%1$s“ möchte auf allen Geräten die gleichen Einstellungen. Mit diesem Gerät mitmachen? Die Einstellungen hier können sich dabei ändern, das Design nicht.
 ch_sync_new	Dieses Handy hat jetzt die gleichen Einstellungen wie dein PC. Design und Farben bleiben hier, wie sie sind.
 ch_sync_ok	Gut, so lassen
@@ -1070,7 +1110,7 @@ net_ip_none	nicht gefunden
 net_ip_copied	Adresse kopiert
 net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
 net_ip_share	Adressen dieses Handys am PC zeigen
-net_old_pc	Dafür braucht das PC-Programm v5.2.3 oder neuer.
+net_old_pc	Dafür braucht das PC-Programm v2.8.5 oder neuer.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

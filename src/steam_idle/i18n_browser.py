@@ -1,4 +1,4 @@
-"""Texts of the browser extension's settings (v5.1.6), in all 17 languages.
+"""Texts of the browser extension's settings (v2.7.8), in all 17 languages.
 
 One row per key, in the order of ``LANGS``. What the extension itself says stands in ``packaging/browser_l10n.py``.
 """

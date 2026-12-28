@@ -4,7 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.roundToInt
 
-/** The last thing a PC said, boiled down to what a widget shows (v5.4.7). Kept on the phone, so that the widget also has something to say without the PC. */
+/** The last thing a PC said, boiled down to what a widget shows (v3.1.0). Kept on the phone, so that the widget also has something to say without the PC. */
 data class Glance(
     /** When the PC said so, and when it was last asked. 0 = never. */
     val time: Long, val tried: Long,

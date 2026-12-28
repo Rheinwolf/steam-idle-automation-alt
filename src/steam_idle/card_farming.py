@@ -10,7 +10,7 @@ badges page on steamcommunity.com, so this module
   page again every few minutes, stop the games whose drops are used up and
   start the next ones, until nothing is left or the person stops it.
 
-v5.4.2: all open cards in one sweep. Steam hands out next to nothing while several
+v3.0.4: all open cards in one sweep. Steam hands out next to nothing while several
 games run, and some accounts get no card at all before a game has a few hours. So
 the sweep lets all games below that mark run side by side first, then plays one
 game after the other. In between it looks at the page of the running game alone,
@@ -134,7 +134,7 @@ def looks_logged_out(page: str, final_url: str = "") -> bool:
     return "/login" in (final_url or "") or bool(_LOGIN_RE.search(page or ""))
 
 
-# v4.0.4: which game is farmed first
+# v1.6.1: which game is farmed first
 ORDERS = ("fewest_drops", "most_drops", "least_played", "most_played", "name", "appid", "random")
 WARMUP_MAX_HOURS = 10.0
 
@@ -173,7 +173,7 @@ def pick_round(todo: list[CardGame], parallel: int, warmup_hours: float = 0.0,
     return now[:max(1, warmup_parallel if cold else parallel)]
 
 
-# v5.4.2: how the games are worked through
+# v3.0.4: how the games are worked through
 SWEEP, ALL, OWN = MODES = ("sweep", "all", "own")
 MAX_GAMES = 32
 SWEEP_HOURS = 3.0
@@ -244,7 +244,7 @@ def normalize_check_minutes(value: object) -> int:
 
 
 class CommunitySession(SteamWebSession):
-    """The login cookies for steamcommunity.com, which has a ``steamLoginSecure`` of its own (v4.3.2)."""
+    """The login cookies for steamcommunity.com, which has a ``steamLoginSecure`` of its own (v1.8.9)."""
 
     def __init__(self, sessionid: str = "", steam_login_secure: str = "") -> None:
         super().__init__(sessionid, steam_login_secure)

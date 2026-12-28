@@ -4,7 +4,7 @@
 
 تخيّل النافذة كلوحة عدادات السيارة. سطر الأوامر هو مفتاح التحكم عن بُعد، ووضع الخادم هو المحرك نفسه من دون لوحة عدادات.
 
-> برنامج Python فقط (منذ 3.9.8)، على Windows وmacOS وLinux. الإعدادات والتقدم هي نفسها كما في النافذة.
+> برنامج Python فقط (منذ 1.5.5)، على Windows وmacOS وLinux. الإعدادات والتقدم هي نفسها كما في النافذة.
 
 ## أين الأمر؟
 
@@ -33,7 +33,7 @@
 | `steam-idle log` | يعرض أحدث أسطر السجل |
 | `steam-idle remote on` | يشغّل التحكم من الهاتف ويعرض العنوان والرمز ورمز QR |
 | `steam-idle relay show` | التحكم من الهاتف خارج المنزل: وكذلك `setup` و`test` و`on` و`off` و`remove` |
-| `steam-idle relay pair` (5.1.0) | رمز QR يقرن هاتفًا من أي مكان (`--no-qr`: الرابط فقط) |
+| `steam-idle relay pair` (2.7.2) | رمز QR يقرن هاتفًا من أي مكان (`--no-qr`: الرابط فقط) |
 | `steam-idle notify-test` | رسالة اختبار إلى Discord أو Telegram أو Home Assistant أو عنوانك الخاص (`discord` و`telegram` و`home` و`web`) |
 | `steam-idle phones` | يعرض الهواتف المقترنة؛ ولهاتف واحد أيضًا `role` و`rename` و`remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | يسرد الإعدادات أو يغيّر أحدها |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 كل ما عدا ذلك يأتي من الإعدادات؛ ويسرد `steam-idle serve --help` خيارات التشغيل لمرة واحدة. إذا أُغلق Steam أو سُجّل الخروج منه، يتوقف الخادم مؤقتًا ثم يتابع من تلقاء نفسه. ينهيه *Ctrl+C* أو `steam-idle quit` بشكل سليم.
 
-`steam-idle serve playtime --playlist "Name"` يشغّل قائمة باسمها. `paid` يأخذ الألعاب المدفوعة فقط و`library` المكتبة كلها. (4.5.1) `free` يأخذ الألعاب المجانية فقط، و`free-first` و`paid-first` نوعًا بعد الآخر. `touch` يشغّل كل لعبة بضع دقائق. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` يشغّل قائمة باسمها. `paid` يأخذ الألعاب المدفوعة فقط و`library` المكتبة كلها. (2.0.8) `free` يأخذ الألعاب المجانية فقط، و`free-first` و`paid-first` نوعًا بعد الآخر. `touch` يشغّل كل لعبة بضع دقائق. (3.0.3)
 
 التشغيل التلقائي على Linux: احفظ هذا باسم `~/.config/systemd/user/steam-idle.service` ثم نفّذ `systemctl --user enable --now steam-idle`.
 

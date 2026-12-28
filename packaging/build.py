@@ -57,8 +57,8 @@ EXCLUDES = [
     "doctest", "unittest", "pydoc", "pydoc_data", "pdb", "test", "idlelib",
     "turtledemo", "turtle", "xmlrpc", "ftplib", "imaplib", "poplib", "smtplib",
     "ensurepip", "venv", "pip", "setuptools", "wheel",
-    "tkinter", "_tkinter",      # v4.7.0: the window is Qt; Pillow would bring Tk along
-    # v3.7.5: NOT sqlite3 – the caches live in steam_cache.db since 3.7.4
+    "tkinter", "_tkinter",      # v2.2.8: the window is Qt; Pillow would bring Tk along
+    # v1.3.2: NOT sqlite3 – the caches live in steam_cache.db since 1.3.1
 ]
 
 
@@ -154,7 +154,7 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
     # Browser extension, unpacked into the user's folder by the settings page (read by steam_idle.browser_link)
     cmd += ["--add-data", f"{ROOT / 'integrations' / 'browser-extension'}{os.pathsep}browser-extension"]
-    cmd += ["--hidden-import", "steam_idle.cli"]  # v3.9.8: command line + server mode (pulls in headless)
+    cmd += ["--hidden-import", "steam_idle.cli"]  # v1.5.5: command line + server mode (pulls in headless)
     cmd += ["--hidden-import", "steam_idle.headless"]
     # The Qt window (requirements-qt.txt); its icons and styles are data files of qfluentwidgets
     cmd += ["--collect-data", "qfluentwidgets", "--collect-submodules", "steam_idle"]
@@ -176,7 +176,7 @@ REPO_URL = "https://github.com/rheinwolf/steam-idle-automation"
 
 
 def version_tuple(version: str) -> tuple[int, int, int, int]:
-    """``"3.5.8"`` -> ``(3, 5, 8, 0)`` (Windows wants exactly four numbers)."""
+    """``"1.1.5"`` -> ``(1, 1, 5, 0)`` (Windows wants exactly four numbers)."""
     parts = [int(p) for p in version.split(".") if p.isdigit()][:4]
     return tuple(parts + [0] * (4 - len(parts)))  # type: ignore[return-value]
 
@@ -275,7 +275,7 @@ def _pinned_sqlite() -> str:
 
 
 def _use_newest_sqlite_dll() -> None:
-    """v3.7.6 (Windows, CI only): swap the sqlite3.dll of the Python used for the build
+    """v1.3.3 (Windows, CI only): swap the sqlite3.dll of the Python used for the build
     for the official DLL of the pinned newest SQLite (third_party/sqlite/VERSION.json),
     so PyInstaller packs that one. Local builds leave the developer's Python alone."""
     if not os.environ.get("CI"):
@@ -306,7 +306,7 @@ def build_portable(version: str) -> Path:
     return DIST / f"{name}.exe"
 
 
-# v3.9.8: the command line next to the program. The .exe is a window program; inside a
+# v1.5.5: the command line next to the program. The .exe is a window program; inside a
 # batch file cmd.exe waits for it, so output and exit code arrive as from any other tool.
 STEAM_IDLE_CMD = '@"%~dp0SteamIdleAutomation.exe" --cli %*\r\n@exit /b %ERRORLEVEL%\r\n'
 
@@ -408,7 +408,7 @@ def build_macos_dmg(version: str, app_bundle: Path) -> Path:
     if dmg_path.exists():
         dmg_path.unlink()
     sys.path.insert(0, str(ROOT / "packaging"))
-    from macos_setup import hdiutil_create  # noqa: E402  (v3.7.6: retries "Resource busy")
+    from macos_setup import hdiutil_create  # noqa: E402  (v1.3.3: retries "Resource busy")
 
     hdiutil_create("-volname", f"Steam Idle Automation {version}", "-srcfolder", str(staging),
                    "-ov", "-format", "UDZO", str(dmg_path))
@@ -614,7 +614,7 @@ def build_linux_deb(version: str, onedir: Path) -> Path | None:
         encoding="utf-8", newline="\n",
     )
     wrapper.chmod(0o755)
-    short = bin_dir / "steam-idle"  # v3.9.8: command line + server mode
+    short = bin_dir / "steam-idle"  # v1.5.5: command line + server mode
     short.write_text("#!/usr/bin/env bash\nexec /opt/steam-idle-automation/SteamIdleAutomation --cli \"$@\"\n",
                      encoding="utf-8", newline="\n")
     short.chmod(0o755)
@@ -661,7 +661,7 @@ def build_linux_deb(version: str, onedir: Path) -> Path | None:
 
 # -- Smoke tests -------------------------------------------------------------
 
-# The newest C library a Linux package may ask for: that of Ubuntu 24.04. v4.7.0 was built on a newer system and
+# The newest C library a Linux package may ask for: that of Ubuntu 24.04. v2.2.8 was built on a newer system and
 # did not start on Ubuntu 24.04.
 OLDEST_GLIBC = (2, 39)
 
@@ -721,7 +721,7 @@ def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None
 
 
 def _smoke_cli(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
-    """v3.9.8: ``--cli`` prints and returns exit codes (also the windowed .exe, also through steam-idle.cmd),
+    """v1.5.5: ``--cli`` prints and returns exit codes (also the windowed .exe, also through steam-idle.cmd),
     and the server mode starts and ends by itself. Steam is not there on a build machine."""
     env = dict(os.environ, **(extra_env or {}))
 
@@ -749,7 +749,7 @@ def _smoke_cli(label: str, exe: Path, extra_env: dict[str, str] | None = None) -
 
 
 def _smoke_self_check(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
-    """v3.7.5: the packaged window's imports + one steam_cache.db round trip (3.7.4 lacked sqlite3)."""
+    """v1.3.2: the packaged window's imports + one steam_cache.db round trip (1.3.1 lacked sqlite3)."""
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1", **(extra_env or {}))
     proc = subprocess.run([str(exe), "--self-check"], env=env, capture_output=True, text=True, timeout=120)
     if proc.returncode != 0 or "SELF-CHECK OK" not in proc.stdout:
@@ -776,7 +776,7 @@ def _smoke_qt_window(label: str, exe: Path, extra_env: dict[str, str] | None = N
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         env = dict(os.environ, PYTHONIOENCODING="utf-8", **(extra_env or {}))
         env.update(dict.fromkeys(("HOME", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME"), tmp))  # an empty data folder
-        for turn in range(10 if os.environ.get("CI") else 1):    # a crash does not come every time (v4.7.0: 10, was 3)
+        for turn in range(10 if os.environ.get("CI") else 1):    # a crash does not come every time (v2.2.8: 10, was 3)
             proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                   timeout=180)
             if proc.returncode != 0 or "QT-SMOKE gpu=none" not in proc.stdout or "QT-SMOKE closed" not in proc.stdout:
@@ -892,7 +892,7 @@ def main() -> int:
                                     description=description, original_filename=os.path.basename(exe_name))
         print(target)
         return 0
-    # v3.9.9: the bundled Claude extension carries the version it is built with
+    # v1.5.6: the bundled Claude extension carries the version it is built with
     subprocess.run([sys.executable, str(ROOT / "packaging" / "gen_mcp_files.py")], check=True)
     do_portable = args.portable or not args.installer
     do_installer = args.installer or not args.portable

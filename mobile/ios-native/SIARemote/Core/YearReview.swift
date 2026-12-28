@@ -1,6 +1,6 @@
 import Foundation
 
-// The personnel file of the PC: `GET /api/v1/review` (PC v5.1.5+).
+// The personnel file of the PC: `GET /api/v1/review` (PC v2.7.7+).
 
 /// A day in the calendar of the PC, sent as `2026-12-14`. The phone may be in another time zone, so it never becomes a moment.
 struct CalendarDay: Hashable, Comparable {

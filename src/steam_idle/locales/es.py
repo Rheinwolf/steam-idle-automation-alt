@@ -1,4 +1,4 @@
-"""es interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""es interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "Código",
     "remote_new_code": "Nuevo código",
     "remote_otp_password": "Contraseña para códigos de un solo uso …",
-    "remote_otp_intro": "Desde la 3.6.5 la app del móvil envía un código de un solo uso con cada petición (como una app de autenticación, nuevo cada 30 segundos) en lugar del código de 8 caracteres. Los códigos se generan a partir de esta contraseña. Con cada nuevo código se crea una aleatoria; aquí puedes generar una nueva (128 caracteres) o escribir la tuya (de 16 a 128 caracteres visibles, sin espacios). Después, cada móvil tiene que volver a escanear el código QR.",
+    "remote_otp_intro": "Desde la 1.2.2 la app del móvil envía un código de un solo uso con cada petición (como una app de autenticación, nuevo cada 30 segundos) en lugar del código de 8 caracteres. Los códigos se generan a partir de esta contraseña. Con cada nuevo código se crea una aleatoria; aquí puedes generar una nueva (128 caracteres) o escribir la tuya (de 16 a 128 caracteres visibles, sin espacios). Después, cada móvil tiene que volver a escanear el código QR.",
     "remote_otp_current": "Contraseña actual: {n} caracteres (guardada cifrada en config.json en Windows).",
     "remote_otp_show": "Mostrar contraseña",
     "remote_otp_length": "{n} caracteres",

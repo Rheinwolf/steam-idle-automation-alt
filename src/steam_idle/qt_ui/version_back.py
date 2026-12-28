@@ -1,4 +1,4 @@
-"""Going back to an older version in the Qt window (v4.6.3); the rules are in :mod:`steam_idle.version_back`."""
+"""Going back to an older version in the Qt window (v2.2.0); the rules are in :mod:`steam_idle.version_back`."""
 from __future__ import annotations
 
 import contextlib

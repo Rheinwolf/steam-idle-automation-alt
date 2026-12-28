@@ -1,4 +1,4 @@
-"""Texts of the update window and its change log (v4.1.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the update window and its change log (v1.7.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """
@@ -7,7 +7,7 @@ from __future__ import annotations
 LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 _ROWS = {
-    # v4.7.9: the only two names of what we make
+    # v2.4.1: the only two names of what we make
     "app_desktop": (
         "Desktop app",
         "Desktop-App",
@@ -265,7 +265,7 @@ _ROWS = {
         "Değişiklik günlüğü: yeni testlerle ilgili satırları da göster", "変更履歴：新しいテストに関する行も表示", "更新日志：同时显示新测试的条目",
         "更新日誌：同時顯示新測試的項目", "변경 기록: 새 테스트에 관한 줄도 표시", "سجل التغييرات: عرض الأسطر الخاصة بالاختبارات الجديدة أيضًا",
         "बदलाव सूची: नए टेस्ट वाली पंक्तियाँ भी दिखाएँ"),
-    # v4.6.3: versions that are not finished yet, and the way back to an older one (version_back)
+    # v2.2.0: versions that are not finished yet, and the way back to an older one (version_back)
     "upd_log_preview": (
         "Preview", "Vorschau", "aperçu", "vista previa", "anteprima", "prévia", "voorvertoning", "podgląd", "предварительная",
         "попередня", "önizleme", "プレビュー", "预览", "預覽", "미리 보기", "معاينة", "पूर्वावलोकन"),

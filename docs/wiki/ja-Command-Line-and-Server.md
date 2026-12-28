@@ -4,7 +4,7 @@
 
 ウィンドウを車のダッシュボードと考えてください。コマンドラインはリモコンキー、サーバーモードはダッシュボードのない同じエンジンです。
 
-> Python版のみ（3.9.8以降）、Windows・macOS・Linux。設定と進行状況はウィンドウと共通です。
+> Python版のみ（1.5.5以降）、Windows・macOS・Linux。設定と進行状況はウィンドウと共通です。
 
 ## コマンドはどこ？
 
@@ -33,7 +33,7 @@
 | `steam-idle log` | 最新のログを表示 |
 | `steam-idle remote on` | スマホリモコンをオンにし、アドレス・コード・QRコードを表示 |
 | `steam-idle relay show` | 外出先のスマホリモコン。`setup`、`test`、`on`、`off`、`remove` も使えます |
-| `steam-idle relay pair` (5.1.0) | どこからでもスマホをペアリングする QR コード（`--no-qr`：リンクのみ） |
+| `steam-idle relay pair` (2.7.2) | どこからでもスマホをペアリングする QR コード（`--no-qr`：リンクのみ） |
 | `steam-idle notify-test` | Discord、Telegram、Home Assistant、自分のアドレスへのテストメッセージ（`discord`、`telegram`、`home`、`web`） |
 | `steam-idle phones` | ペアリング済みのスマホを一覧表示。1台には `role`、`rename`、`remove` も使えます |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 設定を一覧表示、または1つ変更 |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 その他はすべて設定から読み込まれます。1回だけのオプションは `steam-idle serve --help` で確認できます。Steamが閉じたりログアウトしたりすると、サーバーは一時停止し、その後自動で再開します。*Ctrl+C* または `steam-idle quit` できれいに終了します。
 
-`steam-idle serve playtime --playlist "Name"` 名前を指定してプレイリストを開始します。`paid` は有料ゲームのみ、`library` はライブラリ全体です。 (4.5.1) `free` は無料ゲームのみ、`free-first` と `paid-first` は片方ずつ順番に動かします。 `touch` はすべてのゲームを数分ずつ動かします。 (5.4.1)
+`steam-idle serve playtime --playlist "Name"` 名前を指定してプレイリストを開始します。`paid` は有料ゲームのみ、`library` はライブラリ全体です。 (2.0.8) `free` は無料ゲームのみ、`free-first` と `paid-first` は片方ずつ順番に動かします。 `touch` はすべてのゲームを数分ずつ動かします。 (3.0.3)
 
 Linuxで自動起動するには、これを `~/.config/systemd/user/steam-idle.service` として保存し、`systemctl --user enable --now steam-idle` を実行します。
 

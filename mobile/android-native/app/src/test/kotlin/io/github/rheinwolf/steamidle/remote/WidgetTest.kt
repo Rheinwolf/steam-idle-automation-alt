@@ -49,7 +49,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 import java.util.Locale
 
-/** The widget on the home screen (v5.4.7): what it shows, whom it is about, and when it asks. */
+/** The widget on the home screen (v3.1.0): what it shows, whom it is about, and when it asks. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class, qualifiers = "w412dp-h915dp-420dpi")
 class WidgetTest {

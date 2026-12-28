@@ -365,7 +365,7 @@ say_game	Ouvre un jeu dans %1$s
 lv_stop	Tout arrêter
 in_start	Démarrer
 in_stop	Arrêter
-# v4.6.8
+# v2.2.6
 ping_title	Ping vers le PC
 ping_go	Ping !
 ping_hint	Appuie, attends, et tu vois combien de millisecondes il faut à ton PC pour répondre.
@@ -401,7 +401,7 @@ cl_preview	aperçu
 cl_loading	Chargement des modifications…
 cl_english	Une partie n'est pas disponible dans votre langue pour le moment et s'affiche en anglais.
 cl_empty	Aucun résultat.
-# v4.7.2
+# v2.3.3
 ping_up	Téléphone vers PC
 ping_down	PC vers téléphone
 ping_dir	Sens
@@ -487,7 +487,7 @@ term_file	Fichier journal : %1$s Mo
 term_important	Le PC n'y écrit que les lignes importantes
 term_no_file	Le PC n'écrit pas de fichier journal, voici les lignes de sa fenêtre
 term_copied	Lignes copiées : %1$s
-# v4.8.8
+# v2.5.0
 back	Retour
 allow	Autoriser
 pair_again	Cette application a été entièrement refaite. Associe ton PC une nouvelle fois : sur le PC, ouvre Paramètres → Télécommande mobile et scanne le code QR. Rien ne change sur le PC.
@@ -733,7 +733,7 @@ pcset_unset	Vide
 pcset_default	Recommandé : %1$s
 pcset_back	Prendre la valeur conseillée
 pcset_more	Avancé
-pcset_old	Le PC a besoin de la version 5.3.6 ou plus récente.
+pcset_old	Le PC a besoin de la version 2.9.8 ou plus récente.
 pcset_range	De %1$s à %2$s
 pcset_save	Enregistrer
 pcset_open	Pas encore enregistré : %1$s
@@ -743,6 +743,46 @@ pcset_sure	Modifier
 pcset_many	Il y en a d'autres. Ajoutez un mot à la recherche.
 play_plan	Quels jeux, combien de temps
 play_plan_sub	Quels jeux, combien d’heures et dans quel ordre
+fc_title	Comparer avec les amis
+fc_view_friends	Amis
+fc_view_games	Jeu par jeu
+fc_load	Relire
+fc_col_total	Heures totales
+fc_col_recent	2 dernières semaines
+fc_col_games	Jeux
+fc_col_shared	En commun
+fc_col_ahead	Par rapport à vous
+fc_col_best	Le plus d'heures
+fc_me	Vous
+fc_state_private	privé
+fc_state_no_hours	masque les heures
+fc_line_place	Vous êtes à la place %1$s sur %2$s.
+fc_line_above	%1$s a %2$s d'avance sur vous.
+fc_line_below	%1$s a %2$s de retard sur vous.
+fc_line_two	Jeux en commun : %1$s. Vous avez plus d'heures dans %2$s, %3$s dans %4$s.
+fc_reading	Lecture de %1$s sur %2$s …
+fc_done	Amis avec heures : %1$s. Sans : %2$s.
+fc_never	Rien n'a encore été lu. « Relire » lance la lecture.
+fc_err_key	Il faut pour cela votre clé Steam Web API (Paramètres → Compte).
+fc_err_closed	Steam ne donne pas votre liste d'amis. Est-elle publique et la clé Web API est-elle correcte ?
+fc_why_private	%1$s ne montre pas ses jeux et ses heures à tout le monde. Seul %1$s peut le changer, dans les paramètres de confidentialité de Steam.
+fc_why_no_hours	%s montre ses jeux mais masque les heures.
+fc_by_total	toutes les heures
+fc_by_recent	les deux dernières semaines
+fc_played	Seulement les jeux joués par les deux
+fc_search	Rechercher un nom
+fc_show_ahead	Vous en avez plus
+fc_show_behind	L'ami en a plus
+fc_phone_note	Le PC lit ces données chez Steam, qui les montre à tout le monde. Ce téléphone ne fait que les afficher et n'en enregistre rien.
+fc_state_new	pas encore lu
+fc_state_error	illisible
+fc_err_limit	Steam signale : trop de requêtes. Réessaie plus tard.
+fc_err_offline	Pas de connexion à Steam.
+fc_err_unknown	Steam n'a pas donné de réponse exploitable.
+fc_loading	Chargement de la liste d'amis …
+fc_checked	Dernière vérification : %s
+fc_profile	Ouvrir le profil Steam
+fc_again	Relire
 fleet_role_read	Lecture seule
 fleet_role_control	Commande
 fleet_role_admin	Admin
@@ -973,7 +1013,7 @@ ch_safe_3	Les clés des lettres sont remplacées régulièrement puis jetées. C
 ch_safe_4	Non protégé : un appareil déverrouillé ou infecté, les captures d'écran, quelqu'un qui regarde par-dessus votre épaule. Tant que le numéro de sécurité n'est pas comparé, la première clé est crue sur parole. De futurs ordinateurs quantiques pourraient ouvrir des lettres enregistrées.
 ch_safe_5	Aucun expert externe n'a vérifié cette messagerie. Pour de vrais codes nucléaires, gardez le téléphone rouge.
 ch_off_pc	La messagerie est désactivée sur le PC.
-ch_missing	Le PC ne propose pas la messagerie. Il lui faut la version 4.9.6 ou plus récente, une connexion chiffrée et la messagerie activée dans ses réglages.
+ch_missing	Le PC ne propose pas la messagerie. Il lui faut la version 2.5.8 ou plus récente, une connexion chiffrée et la messagerie activée dans ses réglages.
 ch_note_one	Nouveau message
 ch_note_from	Nouveau message de %1$s
 ch_note_many	Nouveaux messages : %1$s
@@ -991,7 +1031,7 @@ chat_burn	Les nouveaux messages s'autodétruisent après lecture
 chat_key_days	Nouvelle clé de lettre après
 chat_keep_days	Supprimer les messages de cet appareil après
 ch_sync	Mêmes réglages sur tous les appareils
-ch_sync_hint	Modifiez un réglage ici et il change aussi sur les autres, dans la messagerie et dans tout ce que vous choisissez ci-dessous. Le design, les couleurs, les connexions et les dossiers restent toujours propres à chaque appareil. Entre votre PC et ses téléphones, c'est actif d'office (recommandé) ; tout autre appareil vous demande une fois. Au départ, les réglages de l'appareil où vous activez cette option s'appliquent. Version 5.3.5 requise partout.
+ch_sync_hint	Modifiez un réglage ici et il change aussi sur les autres, dans la messagerie et dans tout ce que vous choisissez ci-dessous. Le design, les couleurs, les connexions et les dossiers restent toujours propres à chaque appareil. Entre votre PC et ses téléphones, c'est actif d'office (recommandé) ; tout autre appareil vous demande une fois. Au départ, les réglages de l'appareil où vous activez cette option s'appliquent. Version 2.9.7 requise partout.
 ch_sync_ask	« %1$s » souhaite les mêmes réglages sur tous les appareils. Participer avec cet appareil ? Les réglages ici peuvent changer, mais pas le design.
 ch_sync_new	Ce téléphone a maintenant les mêmes réglages que votre PC. Le design et les couleurs restent ici tels quels.
 ch_sync_ok	Très bien, garder
@@ -1070,7 +1110,7 @@ net_ip_none	introuvable
 net_ip_copied	Adresse copiée
 net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
 net_ip_share	Afficher les adresses de ce téléphone sur le PC
-net_old_pc	Le programme PC doit être en v5.2.3 ou plus récent.
+net_old_pc	Le programme PC doit être en v2.8.5 ou plus récent.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

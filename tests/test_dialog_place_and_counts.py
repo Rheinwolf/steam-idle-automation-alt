@@ -1,4 +1,4 @@
-"""v3.4.0: extra windows open over the main window (same monitor), and the Free
+"""v0.9.7: extra windows open over the main window (same monitor), and the Free
 Packages counters only call loaded titles "open" while the search still runs.
 """
 
@@ -12,7 +12,7 @@ from steam_idle import window_memory  # noqa: E402
 
 
 class LastPlaceTests(unittest.TestCase):
-    """v4.5.6: the window that moves the folders, and everything while the program is next to the clock."""
+    """v2.1.3: the window that moves the folders, and everything while the program is next to the clock."""
     MAIN = window_memory.Monitor(0, 0, 3840, 2160, (0, 0, 3840, 2112), True, "MAIN")
     RIGHT = window_memory.Monitor(3840, 103, 2560, 1440, (3840, 103, 2560, 1392), False, "RIGHT")
 

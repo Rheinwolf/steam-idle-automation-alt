@@ -1,4 +1,4 @@
-"""The messenger behind a window or the server (v4.9.6): post office and the PC's own chats, kept in two sealed files.
+"""The messenger behind a window or the server (v2.5.8): post office and the PC's own chats, kept in two sealed files.
 
 :mod:`chat_post` carries letters nobody but their reader can open, :mod:`chat_client` is this PC as one of the
 readers. Letters of the phones come in on the web server's threads; the PC's own round runs on the engine's thread.
@@ -166,11 +166,11 @@ class ChatDesk:
         return bool(new)
 
     def _include(self) -> None:
-        """v5.5.2: ``remote_sync_phones`` and the circle say the same. The setting is on from the start: the phones that may
-        change settings are asked, and they agree by themselves. Who once said no here (before v5.5.2 as well) has said no."""
+        """v3.1.5: ``remote_sync_phones`` and the circle say the same. The setting is on from the start: the phones that may
+        change settings are asked, and they agree by themselves. Who once said no here (before v3.1.5 as well) has said no."""
         circle, s = self.client.circle, self._settings()
         want, seen = bool(getattr(s, "remote_sync_phones", True)), circle.s.get("pc")
-        if self._chose is not None or seen is None and not circle.on and circle.s["off"]:   # in this window, or before v5.5.2
+        if self._chose is not None or seen is None and not circle.on and circle.s["off"]:   # in this window, or before v3.1.5
             chose, self._chose = bool(self._chose), None
             if want != chose:
                 self._store(remote_sync_phones=chose)

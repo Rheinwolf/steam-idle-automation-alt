@@ -9,7 +9,7 @@
 
 Você pode fechar a janela a qualquer momento. Os jogos em andamento param de forma limpa, e a próxima vez continua de onde parou.
 
-## Assistente de configuração: as configurações mais importantes, passo a passo (5.2.9)
+## Assistente de configuração: as configurações mais importantes, passo a passo (2.9.1)
 
 - **Na primeira vez** ele faz uma pergunta por vez, em nove passos curtos: idioma, conta Steam, tempo de jogo, aparência, celular, IA, imagens e o que acontece ao fechar a janela. Boas sugestões já vêm escolhidas ou marcadas como “recomendado”.
 - **Nada é obrigatório:** “Pular” o fecha a qualquer momento, e tudo pode ser mudado depois nas configurações. Quem já usa o programa não é incomodado. Você o encontra de novo quando quiser nas configurações, em “Geral”.
@@ -45,7 +45,7 @@ Você pode fechar a janela a qualquer momento. Os jogos em andamento param de fo
 
 Detalhes de cada campo: [Referência de configurações](pt-BR-Settings-Reference).
 
-## A nova janela está fluida (4.5.0)
+## A nova janela está fluida (2.0.7)
 
 - **Temas e páginas:** um novo tema não congela mais a janela. O que você vê muda na hora, o resto vem em seguida. Páginas e menus abrem sem animação lenta, e grupos grandes de configurações se montam aos poucos.
 - **Luz giratória:** um cometa lento agora desliza de modo uniforme em vez de andar aos trancos.

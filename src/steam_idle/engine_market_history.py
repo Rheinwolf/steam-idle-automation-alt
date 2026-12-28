@@ -1,4 +1,4 @@
-"""The price history of the whole market as the window shows it (v4.8.2), and its place in the engine.
+"""The price history of the whole market as the window shows it (v2.4.4), and its place in the engine.
 
 The rules are in :mod:`market_history`; here is what it says and :class:`MarketHistoryMixin`.
 """

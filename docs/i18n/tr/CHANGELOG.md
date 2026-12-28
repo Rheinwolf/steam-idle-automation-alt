@@ -6,9 +6,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 
 - 🖥️ [Masaüstü uygulaması](CHANGELOG-Python.md)
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
-- 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
-## [5.5.4] – 2026-12-28
+## [3.2.1] – 2026-12-29
+
+### Yeni – Oyun süreni telefonda da arkadaşlarınla karşılaştır
+- **Android ve iPhone:** Steam arkadaşlarınla karşılaştırma artık uygulamanın istatistik sayfasından açılıyor: sıran, hemen üstünde ve altında kim olduğu, sırayla herkes ve her oyunun yanında onu en çok oynayan arkadaşın. Tüm saatler ya da son iki hafta, arama ile.
+- **Tek arkadaş:** Bir ada dokun, ikinizde de olan her oyunu yan yana gör: hepsini ya da yalnızca birinizin önde olduklarını. “Yeniden oku”, PC üzerinden Steam'e yeniden sorar.
+- **Adlar senin elinde kalır:** Yalnızca eşleştirilmiş telefonlara ve yalnızca şifreli hat üzerinden gider, telefon hiçbirini kaydetmez. Hangi telefonların görebileceğini PC'de seçersin: hepsi, kontrol edebilenler, yalnızca yönetici telefonları ya da hiçbiri (`remote_friends`).
+
+## [3.1.7] – 2026-12-28
 
 ### Yeni – Oynama süresi kendi sayfasında bloklardan kurulur
 - **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.
@@ -17,7 +24,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Ayarlarınız kendiliğinden taşınır:** ilk başlatma onları eskisiyle aynı şeyi yapan bir plana dönüştürür. Eski dosya `config.before-plans.json` adıyla yanında kalır. Her Steam hesabının kendi zarı vardır.
 - **Android ve iPhone:** aynı bloklar uygulamanın Oynama süresi sayfasından açılır.
 
-## [5.5.3] – 2026-12-27
+## [3.1.6] – 2026-12-27
 
 ### Yeni – Her şeyi anında değiştirmek yerine bir Kaydet düğmesi
 - **Kaydet düğmesi:** çalışan listeyi yeniden kuran ayarlar (oyun başına dakika, hedef, sıra, hariç tutulanlar ve daha fazlası) artık “Kaydet”e basana kadar bekler. Kaydetmek çalışan tüm oyunları durdurur ve yeni ayarlarla baştan başlar. Geçen süre sayılır.
@@ -25,7 +32,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Android ve iPhone:** aynı ayarların orada da aynı düğmesi var. Birden çok değişiklik PC'ye birlikte gider.
 - **Yeni seçenek:** Oyunlar çalışırken kaydedince: Tüm oyunları durdur, sonra yeniden başla / Yalnızca süresi değişen oyunları yeniden başlat (`run_save_restart`).
 
-## [5.5.2] – 2026-12-27
+## [3.1.5] – 2026-12-27
 
 ### Yeni – Telefon ayarları yeniden düzenlendi, baştan beri her yerde aynı
 - **Tüm bilgisayar ayarları tek yerde:** uygulamada bilgisayar sayfasının en altında artık “Tüm bilgisayar ayarları” girişi var. Bilgisayarın tasarım sayfası da orada ve birçok düğme oradan da çalışıyor, örneğin yeni bir denetim ya da deneme mesajı. Anahtar girme, oturum açma ve silme gibi yalnızca bilgisayarda yapılabilenler eksik kalmak yerine orada adıyla yazıyor.
@@ -33,7 +40,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Bilgisayarda yeni anahtar:** uzaktan kumanda ayarlarında “Telefonları da eşitle”, baştan açık. Ayar değiştiremeyen telefonlar dışarıda kalır.
 - **Yine hiç paylaşılmayanlar:** tasarım, renkler ve gizli olan her şey. Bir telefonun kendini dışarıda bırakabileceği ayarlar yine yalnızca bilgisayarda değişir.
 
-## [5.5.1] – 2026-12-27
+## [3.1.4] – 2026-12-27
 
 ### Yeni – Android ve iPhone uygulamaları aynı seviyede
 - **Android, uygulamayı açmadan:** canlı ilerleme oynama süresi, başarımlar veya ücretsiz paketlerle sınırlanabilir, tek düğmeyle her şeyi durdurur ve bir sonraki biten oyuna kadar geri sayım gösterir. Uygulama simgesine basılı tutunca durum, oynama süresi, ücretsiz paketler ve durdurma çıkar.
@@ -41,7 +48,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **iPhone:** listeler sona gelince kendiliğinden yüklenmeye devam eder. iOS kamerayı veya bildirimleri engellerse uygulama artık bunu söyler ve siyah bir görüntü ya da hiçbir şey göstermek yerine doğru ayara götürür.
 - **Aynı adımda:** bu ayarlar artık Android ile iPhone arasında dolaşır, sıralamada hangi saatlerin sayıldığı da. Renkler ve tasarım her cihazda ayrı kalır. Yalnızca bir sistemin izin verdiği şeyler orada kalır, örneğin Android'de kendini güncelleme.
 
-## [5.5.0] – 2026-12-27
+## [3.1.3] – 2026-12-27
 
 ### Yeni – iPhone: widget Android'e yetişiyor
 - **Büyük sürüm, kalan süre ve düğmeler:** widget artık büyük boyda, iPad'de ise ekstra büyük boyda da var; çalışan oyunların listesinde kapaklar renkle dolar. Kalan süreyi gösterir. Bir düğme yeniden sorar, diğeri başlatır ya da durdurur; uygulama açılmaz. Başarımlar orada yalnızca durdurulabilir, çünkü uygulama açmadan önce sorar.
@@ -49,7 +56,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Bilgisayara kendisi sorar:** 30 dakikada bir ya da seçtiğiniz gibi, Cloudflare posta kutunuz üzerinden de. Düşük Güç Modunda ara verir. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır.
 - **Boş widget nedenini söyler:** dokununca uygulamada nedeni, yönergeyi ve önizlemeyi gösteren yeni bir sayfa açılır. iPhone dosyası artık uygulama ile widget'ların ortak alanını belirtir; böylece AltStore ve SideStore onu oluşturabilir. Sideloadly ve ücretsiz Apple kimliğiyle widget büyük olasılıkla yine boş kalır.
 
-## [5.4.9] – 2026-12-27
+## [3.1.2] – 2026-12-27
 
 ### Yeni – Oyun süreni Steam arkadaşlarınınkiyle karşılaştır
 - Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta ve ortak olan her oyun. Uygulama yalnızca Steam'in herkese gösterdiğini görür; kapalı profiller gizli olarak listelenir. Okuduğu her şey bu PC'de kalır.
@@ -57,7 +64,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Herkes için aynı kural:** kendi saatlerin de arkadaşlarınınkiyle aynı şekilde sorulur, kimse önde başlamaz. Oyunlar çalıştıkça listedeki saatlerin artmaya devam eder.
 - **Nerede:** *İstatistikler* sayfasındaki “Arkadaşlarla karşılaştır” düğmesi. Uygulama arkadaşları tek tek sorar; sen daha erken istemedikçe günde en fazla bir kez. Tek tek kişiler ve oyunlar dışarıda bırakılabilir.
 
-## [5.4.8] – 2026-12-27
+## [3.1.1] – 2026-12-27
 
 ### Yeni – Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar
 - **Söyle veya yaz:** genel bakıştaki mikrofon düğmesi sayfayı açar. “Portal 2 başlat”, “Her şeyi durdur” ve “Aynı anda 12 oyun” çalışır; ad yarım anlaşılsa bile PC oyunu bulur.
@@ -65,7 +72,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yeni hizmet yok, masraf yok:** telefonun konuşma tanıması dinler, cümleyi PC'n anlar, 17 dilde. Android uygulaması mikrofona erişmez; iPhone bir kez sorar.
 - **iPhone: Siri ve Kestirmeler ile de:** “GAMING-PC için komut” cümleyi sorar, ne anladığını tekrarlar ve sonra uygular.
 
-## [5.4.7] – 2026-12-27
+## [3.1.0] – 2026-12-27
 
 ### Yeni – Android: ana ekran için widget
 - **Bilgisayarın ana ekranda:** widget ilerlemeyi, kalan süreyi ve çalışan oyunları kapaklarıyla gösterir; kapaklar hedefe yaklaştıkça renkle dolar. İnce bir şeritten tam bir listeye kadar boyutuna uyum sağlar. Dokununca ilgili sayfa ya da oyun açılır, bir düğme yeniden sorar, bir diğeri başlatır veya durdurur. Widget başarımları yalnızca durdurabilir, çünkü uygulama açmadan önce onay ister.
@@ -73,14 +80,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Pili korur, dışarıdayken de:** 30 dakikada bir sorar (ayarlanabilir ya da yalnızca dokununca), pil azaldığında ara verir ve Cloudflare posta kutun üzerinden de çalışır. Uygulama ya da “Hemen haber ver” açıkken yalnızca dinler. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır. Demoda yalnızca uydurma bilgisayarı gösterir.
 - **Android: “Oyun kapaklarını göster” kapatılabilir:** o zaman ne uygulama ne de widget Steam'den resim yükler. Gizlilik politikası bu anahtarı zaten vaat ediyordu, ama şimdiye kadar yalnızca iPhone uygulamasında vardı.
 
-## [5.4.6] – 2026-12-27
+## [3.0.9] – 2026-12-27
 
 ### Yeni – Idle'ın elektrik maliyeti
 - **Tahmin yürütmek yerine sade bir tutar:** PC'deki istatistik sayfası ve telefondaki oynama süresi sayfası, idle'ın bugün, 7 günde, bu ay, bu yıl ve toplamda ne kadara mal olduğunu gösterir. Önceden kaydedilen saatler de sayılır. Aynı anda birçok oyun yine tek bir PC'dir, bu yüzden elektriği yalnızca bir kez sayılır.
 - **Bu bir tahmindir ve öyle de yazılır:** program tüketimi ölçemez. Tipik değerlerle başlar (60 W, kWh başına 0,373 €) ve siz kendi değerlerinizi girene kadar bunu belirtir. Bir değeri değiştirirseniz geçmiş yeniden hesaplanır.
 - **PC zaten açıksa:** o zaman yalnızca idle'ın birkaç ek wattı sayılır, her zaman ya da seçtiğiniz saat ve günlerde. Gece tarifesi için ikinci bir fiyat girilebilir ve 30 para birimi vardır.
 
-## [5.4.5] – 2026-12-27
+## [3.0.8] – 2026-12-27
 
 ### Yeni – Bir oyunun oynama süresi sıralaması için yetişme hesaplayıcısı
 - **Kimi ne zaman geçersin:** diğer oyuncuların saatlerini yaz, istersen birkaçını birden. Uygulama ne kadar süreceğini ve hangi gün öne geçeceğini gösterir: diğeri durursa, böyle devam ederse ve 7/24 çalıştırırsa. Kendi saatlerin zaten yazılı.
@@ -88,7 +95,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **“Asla” da der:** bir oyun günde en fazla 24 saat sayar, bu yüzden durmadan çalıştırana yetişilemez. Hedef oynama süren oyunu daha önce durduracaksa uygulama seni uyarır.
 - **Nerede:** oynama süresi listesinde bir oyuna sağ tıkla → “Sıralamada yakala …” ya da istatistik sayfasındaki “Yakalama hesaplayıcısı” düğmesi. Telefon sonucu oyunun sayfasında gösterir. Uygulama steamladder.com'daki tek tek oyun sıralamalarını okumaz; bir bağlantı onları açar.
 
-## [5.4.4] – 2026-12-27
+## [3.0.7] – 2026-12-27
 
 ### Yeni – Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda
 - **20.000 saat yalnızca bir kez olur:** toplam oyun süren bir hedefe ulaşınca PC ve telefon uygulaması haber verir. Her hedef, yeniden başlatmadan sonra bile tam bir kez kutlanır. Hedefi bu güncellemeden en fazla 7 gün önce geçtiysen kutlama sonradan yapılır.
@@ -96,7 +103,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Paylaşılacak bir resim:** saatlerin, aralıksız gün sayısı, tarih ve oyun sayısı; geniş, kare veya dikey. PC'de kaydeder ya da kopyalarsın, telefonda paylaşırsın. O zamana kadar cihazında kalır. Ulaşılan tüm hedefler *Ulaşılan hedefler* altında durur.
 - **Kendi hedeflerin:** 20.000 saat yalnızca başlangıç. *Ayarlar → Sıralama avcısı → Hedef kutlaması* altında istediğin kadar hedef girebilir, onlara ad verebilir ya da geri sayımın etaplarını kutlayabilirsin. Konfeti, sessiz saatler, renkler ve resmin içeriği de ayarlanabilir.
 
-## [5.4.2] – 2026-12-27
+## [3.0.6] – 2026-12-27
+
+### Değiştirildi – Her değişiklik için bir numara ve bir yardım ve iletişim sayfası
+- **Baştan sayıldı:** her değişiklik artık boşluk olmadan ayrı bir sürüm. 3.0.6, 306. sürümdür. Eski sürümler yeni numaralar aldı, içerikleri aynı kaldı.
+- **Hiçbir şey kaybolmaz:** GitHub her gece her sürümün yayını, dağıtımı ve paketi olup olmadığını sayar.
+- **Yardım ve iletişim:** sorular, sorunlar ve fikirler [support@rheinwolf.net](mailto:support@rheinwolf.net) adresine gider. Programda önceden GitHub'a giden düğmeler bu sayfayı açar.
+
+## [3.0.4] – 2026-12-27
 
 ### Yeni – Kalan tüm kartlar tek seferde, kart gelince de bildirim
 - **Biri bitince diğeri:** oynama süresi listesinin yanındaki “Koleksiyon kartları” düğmesi, hâlâ kartı olan tüm oyunları sırayla bitirir. 3 saatin altındaki oyunlar önce birlikte ısınır, sonra her biri son kartına kadar tek başına çalışır, kapatılır ve sıradaki başlar. Aynı anda birkaç oyun çalışınca Steam neredeyse hiç kart vermez.
@@ -104,7 +118,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Oynama süresi ve başarımlar bu sırada bekler**, sonra kendiliğinden devam eder; yani o sürede saat toplamazlar. Bunu istemiyorsan “Bu sırada Oynama süresi ve Başarımları duraklat” seçeneğini kapat; kartlar o zaman daha yavaş gelir.
 - **Kendi sayıların kalır:** oyun sayısını ya da ısınmayı önceden değiştirdiysen “Kendi değerlerim” seçilidir. Diğer herkes aynı anda dört oyun yerine “Tek seferde (önerilen)” alır.
 
-## [5.4.1] – 2026-12-27
+## [3.0.3] – 2026-12-27
 
 ### Yeni – Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin
 - **Üst üste iki tablo:** “Ne çalışsın” altında artık “Önce ücretsiz, sonra ücretli oyunlar” ve “Önce ücretli, sonra ücretsiz oyunlar” var. Her türün kendi tablosu vardır, asla karışmazlar. Alttaki ancak üstteki bitince başlar. Seçtiğin sıra, örneğin hedefe en yakın olan önce, her tablonun içinde geçerlidir.
@@ -113,14 +127,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Hemen doğru liste:** Ayarlar → Genel → “Bir görünümün ilk listesi”, oynama süresine, başarımlara veya ücretsiz paketlere geçince hangi sekmenin seçili olduğunu belirler. Başlangıçta “Tümü”; “Açık” seçersen bir daha değiştirmen gerekmez. Her görünüm farklı olabilir, telefon uygulaması da uyar.
 - **Kendi kuralların:** fiyatı olmayan ve aileden ödünç alınan oyunların nereye ait olduğunu ve alttaki tablonun üsttekinin boş bıraktığı yerleri kullanıp kullanamayacağını seç. Tablolar arasındaki çizgi sürüklenebilir.
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 ### Yeni – Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz
 - **Artık gerçekten de:** “İmha türü” altında neyin başlayacağını seçersin: “Tüm kütüphane boşta çalışır” (eskisi gibi), “Yüklü tüm oyunlar, gerçekten” veya “İkisi de: yüklüler gerçekten, kalanı boşta”. Gerçek oyunlar pencere, grafik ve sesle açılır. Durdurunca kapatılırlar, gerekirse zorla: kaydedilmemiş ilerleme kaybolur.
 - **Hiçbir telefon başlatamaz, yönetici telefonu bile:** varsayılan böyledir. Telefon kırmızı uyarı yerine yeşil bir sayfa gösterir: “Oh be, şanslısın! Bu modu uzaktan başlatamazsınız. Bilgisayarınız yaşamaya devam ediyor.” Yalnızca PC izin verebilir, “Telefonlar bu modu başlatabilir” ile. Durdurmak her zaman çalışır.
 - **İzin verirsen ikisi de uyarır:** telefondaki kırmızı uyarı olduğu gibi kalır. PC de onu telefonun adı, sayaç ve “Etkisizleştir” düğmesiyle gösterir.
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 ### Yeni – Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de
 - **Sayıların hemen yanında bir düğme:** “Steam Ladder'a yeniden sor” telefonda toplam saatler sayfasında, PC penceresinde ise sıralarının altında. Telefon isteği PC'ye iletir, anahtar orada kalır.
@@ -128,13 +142,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Sabit saatlerde yeni saatler:** saat 0, 4, 8, 12, 16 ve 20'de uygulama Steam Ladder'dan profilini yeniden okumasını ister. Reddedilirse her dakika yeniden dener. İlk sefer bu saatlerin bir sonrakini bekler. İki aralık da ayarlanabilir.
 - **Sınır göz önünde:** altta, saatlik 1.000 istekten kaçını bu uygulamanın kullandığını ve Steam Ladder'ın yeni saatleri ne zamandan itibaren okuyabileceğini görürsün. Steam Ladder bunu söylemediği için uygulama kendi isteklerini sayar. “Çok fazla istek” yanıtından sonra bir saat ara verir.
 
-## [5.3.7] – 2026-12-27
+## [2.9.9] – 2026-12-27
 
 ### Düzeltildi – Telefon uygulaması: demo artık gerçek bilgisayarınla karışmıyor
 - **Demoda yalnızca demoyu görürsün:** demo açıkken bildirimler, kalıcı mesaj, kutucuk ve widget'lar yalnızca uydurma bilgisayarla ilgilidir. Gerçek bilgisayarın çalışmaya devam eder, ama telefon onun hakkında bir şey bildirmez. Demodan çıkınca kendiliğinden geri gelir ve demoda geçen süre kesinti sayılmaz. Demoyu açık bırakıp telefonu kenara koyarsan bilgisayarın yaklaşık bir saat sonra yeniden haber verir.
 - **Android: “Canlı ilerleme” hemen kapanır:** durum çubuğundaki ilerleme, kapattıktan sonra dört dakikaya kadar kalıyordu, çünkü telefon hâlâ bilgisayarın yanıtını bekliyordu. Artık hemen kayboluyor ve bildirimleri kapatıp açsan da geri gelmiyor. Küçük sessiz mesaj “Hemen haber ver” seçeneğine aittir; hat açık olduğu sürece Android bunu zorunlu tutar.
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 ### Yeni – Programın ayarları telefonda
 - **PC programının neredeyse her anahtarı, sayısı ve seçimi artık telefonda:** *Ayarlar → Program ayarları* altında, penceredekiyle aynı sayfalarla. Değiştirdiğiniz şey PC’de hemen geçerli olur, evde de yolda da.
@@ -142,14 +156,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Kimin yapabileceğine siz karar verirsiniz:** salt okunur telefonlar yalnızca bakar. *“Kumanda” hakkı olan telefonlar programın ayarlarını değiştirebilir* kapatılabilir. Erişim, oturum açma ve diğer hizmetlerle ilgili sayfalar her zaman yönetici telefonu ister.
 - **Şimdilik yalnızca PC’de:** tablolar, oturum açma, düğmeler, görünüm ve sizi dışarıda bırakabilecek birkaç şey. Parolalar ve anahtarlar asla taşınmaz, telefon yalnızca birinin kayıtlı olup olmadığını görür. Kalanı adım adım gelecek.
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 ### Yeni – Yalnızca mesajlaşmada değil, tüm cihazlarda aynı ayarlar
 - **Bir kez değiştir, her yerde geçerli olsun:** “Tüm cihazlarda aynı ayarlar” artık bilgisayarın ve telefonların ayarlarında kendi sayfasına sahip. Mesajlaşmanın yanında hangi konularda bildirim alacağın, günlük, ping, değişiklik geçmişi, güncellemeler, bilgisayara giden yol ve daha fazlası da dahil. Bilgisayar, telefonlarla ortak olan ayarlarıyla katılır.
 - **Her cihazda kalanlar:** görünüm, renkler, yazı boyutu, oturumlar, anahtarlar ve klasörler hiçbir zaman paylaşılmaz. “Diğer ayarlardan paylaşılanlar” altında her cihaz bütün konuları da dışarıda bırakabilir.
 - **Zaten açık mıydı?** O zaman her cihaz diğer ayarların da katılıp katılamayacağını bir kez daha sorar. Sen evet diyene kadar yalnızca mesajlaşma paylaşılır. Bütün cihazlarda bu sürüm gerekir.
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 ### Yeni – Bildirimler: 29 yerine tek ileti ve daha derli toplu ayarlar
 - **29 yerine tek ileti:** yeni ücretsiz paketler ve biten oyunlar toplanır ve birlikte gelir; örneğin “29 yeni ücretsiz paket 💸”, altında da ilk adlar. Programın ortaya çıkar çıkmaz kendiliğinden eklediği paketler artık sayılıyor.
@@ -157,7 +171,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Spam sevenler için:** her paket için ayrı ileti hâlâ var: “Hemen, her biri ayrı (çok sayıda ileti)”. Yalnızca artık varsayılan değil.
 - **ntfy arka plana geçti:** ek uygulama katlandı ve daha iyi açıklandı. Android’de kimsenin ona ihtiyacı yok, telefon uygulaması kendisi bildirir. Yalnızca iPhone’da, iletilerin hemen gelmesi gerekiyorsa işe yarar.
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 ### Yeni – Mesajlaşma: tüm cihazlarda aynı ayarlar
 - **Tek anahtar, bütün cihazlar aynı fikirde:** mesajlaşma ayarlarında “Tüm cihazlarda aynı ayarlar” seçeneğini aç. Bir cihazda bir şeyi değiştirdiğinde, örneğin mesajların ne kadar kalacağını, bilgisayarda ve katılan her telefonda da değişir; ikili sohbetlerde de gruplarda da.
@@ -165,40 +179,40 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Gruplar da:** bir grubun adını ve üyelerini yalnızca onu kuran cihazdan değil, katılan her cihazdan değiştirebilirsin.
 - **Neyin paylaşılacağına sen karar verirsin:** “Bu cihazın diğerleriyle paylaştıkları” altında her cihaz bazı ayarları kendine saklayabilir ya da istediği an ayrılabilir. Ayarlar her mesaj gibi mühürlü yolculuk eder. Bütün cihazlarda bu sürüm gerekir.
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 ### Yeni – Telefon listesi: Android güvenlik güncellemesi ne kadar eski?
 - **Bir Android telefonun gerçek yaşı:** Pixel, büyük güncellemelerden sonra bile yalnızca “Android 17” der. Bilgisayardaki eşleştirilmiş telefonlar listesi artık güvenlik güncellemesinin tarihini de gösteriyor. Telefon uygulaması bunu yalnızca sizin bilgisayarınıza, her güncellemeden sonra yeniden gönderir.
 - **Geride kalanlar göze çarpar:** güncelleme 90 günden eskiyse bir ⚠ görünür. Gün sayısını ayarlayabilir (“Bu kadar günden eski güvenlik güncellemelerini işaretle”) veya tarihi kapatabilirsiniz (“Android telefonlarda güvenlik güncellemesinin tarihini göster”); ikisi de uzaktan kumanda ayarlarının gelişmiş bölümünde. Telefondaki uygulamanın da bu sürüme ihtiyacı var.
 
-## [5.3.1] – 2026-12-26
+## [2.9.3] – 2026-12-26
 
 ### Düzeltildi – Telefon uygulaması: uzun değerler artık metni ezmiyor
 - **Android ayarları yeniden okunabilir:** uzun bir değerin yanında, önündeki metin her satırda tek harfle duruyordu. Böyle bir değer artık alta geçiyor; kısalar sağda kalıyor. Uygulama ve mesajlaşma ayarlarındaki her seçim, 17 dilin hepsinde, dar ekranda ve büyük yazıyla denetlendi.
 - **iPhone: üretici anahtarı göz önünde:** “Modelden önce üreticiyi göster” artık yalnızca “Bu cihazın adı” arkasında değil, doğrudan *Uygulama ayarları* içinde. Telefonun kendi adı varsa anahtar şu anda bir şey değiştirmediğini söyler. Android de bunu söyler.
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 ### Yeni – Sıralama avcısı: ilk 100’ün çok altında bile bir sonraki her sıra
 - **Her gün ilerleme:** uygulama her bakışta Steam Ladder’daki sıranı aklında tutar. Ülke, bölge ve dünyanın yanında bir önceki günden (ya da bir haftadan, bir aydan, ilk bakıştan) beri kaç sıra kazandığını görürsün.
 - **Sonraki sıralar:** bir tablo hemen üstündeki sıraları, kaç saat gerektirdiklerini ve oraya yaklaşık ne zaman varacağını gösterir. Adımlar, satır sayısı ve karşılaştırma ayarlanabilir, tek tek her sıraya kadar.
 - **İsim yerine numara:** Steam Ladder uygulamaya yalnızca en iyi 100 kişinin adını verir. Alttaki sıraların saatleri önce tahmindir, yaklaşık bir gün sonra gerçek yükselişine göre hesaplanır. Sıranın gerçekten değişmesi için uygulama bakmadan önce Steam Ladder’dan profilini yeniden okumasını ister, en fazla 4 saatte bir; bu kapatılabilir.
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 ### Yeni – Android uygulaması: PC olmadan deneyin
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.
 - **Uygulamanın ne yaptığı tek yerde:** Uygulama ayarlarının en altında artık uygulamanın ne işe yaradığı, Steam kurallarının ne dediği, gizlilik politikası ve kaynak kodu var.
 - **Google Play'e hazır:** Her sürüm artık mağaza dosyasını da içeriyor (`Google-Play.aab`). İçindeki uygulamanın kendi güncelleyicisi yoktur, çünkü orada bunu Google Play yapar. GitHub'daki uygulama kendini güncellemeye devam eder.
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 ### Eklendi – Bir telefon başka bir telefonu eşleyebilir
 - **PC başında kimsenin olması gerekmez:** yönetici olan bir telefon *Telefonları yönet → Başka bir telefon eşleştir* altında bir QR kodu gösterir. Diğer telefon onu tarar ya da ona bağlantı olarak gönderirsin. Kendi Cloudflare posta kutun üzerinden her yerden çalışır.
 - **Yeni telefonun ne yapabileceğine sen karar verirsin:** yalnızca bakmak mı yönetmek mi, QR kodunun ne kadar geçerli olduğu ve kaç telefonu içeri aldığı. Kimseyi yönetici yapmaz; bunu sonra listeden yaparsın. Davet eden telefon yönetici haklarını kaybederse QR kodu hemen geçersiz olur.
-- **Gerekenler:** PC’de ve yönetici telefonda bu sürüm, ayrıca posta kutusu. Yeni telefonda 5.1.0 veya daha yeni bir sürüm gerekir.
+- **Gerekenler:** PC’de ve yönetici telefonda bu sürüm, ayrıca posta kutusu. Yeni telefonda 2.7.2 veya daha yeni bir sürüm gerekir.
 
-## [5.2.5] – 2026-12-26
+## [2.8.7] – 2026-12-26
 
 ### Eklendi – Telefon uygulaması: Android telefonlar modelini gösteriyor
 - **“SM-S928B” yerine “Galaxy S24 Ultra”:** telefon listesinde bir Android telefon artık kendiliğinden satıldığı model adıyla görünür. Uygulama bunun için Google'ın herkese açık listesinden 12.000'den fazla telefon ve tablet içerir, internette hiçbir şey aranmaz.
@@ -207,14 +221,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yeniden eşleştirme yok:** eşleştirilmiş telefonlar bilgisayara bir sonraki ulaştıklarında bunu bildirir. Artık yeni bir adı ya da yeni bir Android sürümünü de bildirirler.
 - **İki metin yeniden sığıyor:** iPhone'da “İnternet ve IP adresleri” başlığı artık kesilmiyor, Android ayarlarında da bilgisayarın adı artık harf harf alt alta yazılmıyor.
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 ### Eklendi – Tuzak teli: ne kadar eksik, neden ve nasıl düzelir
 - **Artık “bir şeyler yanlış” yok:** tuzak teli, etkilenen her oyunu uygulamadaki saatleri, Steam'deki saatleri, aradaki farkı ve Steam'in ne zamandan beri saymadığını göstererek söyler. Altında olası neden yazar, örneğin saatleriyle birlikte bir internet kesintisi, hem PC'de hem telefonda.
 - **Tek dokunuşla onarım:** “Oyunu yeniden başlat” oyunu kapatır, yeniden başlatır ve eksik süreyi telafi eder. “Kendiliğinden onar” ile uygulama bunu kendisi yapar, oyun başına en çok iki kez; sonra başka neyin yardımcı olacağını söyler. İkisi de kapatılabilir; sayfa neyin onarıldığını ve Steam'in yeniden sayıp saymadığını gösterir.
 - **Daha erken alarm:** uygulamanın güncellenmesi beklemeyi artık baştan başlatmaz. Kapanmış bir oyunda uyarı için üç saat yerine 30 eksik dakika yeterlidir. Her iki sınır da ayarlardadır.
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 ### Eklendi – İnternet kesintilerini işaretleme, geçmişine bakma ve tüm IP adresleri
 - **İşaretle, kaybolsun:** kesinti bildiriminde bir “Okundu olarak işaretle” düğmesi var. Ardından bildirim genel bakıştan kaybolur, bilgisayarda ve her telefonda. Önceden bütün bir gün duruyordu.
@@ -224,19 +238,19 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 ### Düzeltildi – Telefon uygulaması: Doğru yol gösteriliyor
 - **Cloudflare, Cloudflare olarak kalır:** telefon uygulaması Cloudflare üzerinden bağlıyken bazen “ev ağı” yazıyordu. “Henüz bilinmiyor”u “evde” sanıyordu. Artık son yanıtın gerçekten geldiği yolu gösterir, yanıt yoksa hiçbir şey göstermez.
 
-## [5.2.1] – 2026-12-26
+## [2.8.3] – 2026-12-26
 
 ### Düzeltildi – Telefon uygulaması: Günlük artık yükleme sırasında kesilmiyor
 - **Gerçekten her şey geliyor:** “Tümü” seçiliyken günlük birkaç bin satırdan sonra durabiliyordu, çünkü kaybolan tek bir yanıt bütün yüklemeyi bitiriyordu. Mobil veride, VPN üzerinden ya da Cloudflare posta kutunuzla bu kolayca olur. Artık uygulama kendiliğinden yeniden soruyor ve tam aynı satırdan, eksiksiz ve tekrarsız devam ediyor.
 - **Bağlantıya uyum sağlıyor:** parçalar hızlı bağlantıda büyür, kötü bağlantıda küçülür. Bağlantı daha uzun süre gelmezse yüklenen her şey kalır ve bağlantı döner dönmez ya da “Yüklemeye devam et” ile sürer. Bunun için yalnızca telefon uygulamasının yeni olması gerekir.
 
-## [5.2.0] – 2026-12-26
+## [2.8.2] – 2026-12-26
 
 ### Düzeltildi – Telefon uygulaması: Android 7.0 GitHub'a yeniden ulaşıyor
 - **Güncellemeler, değişiklik listesi ve eski sürüme dönüş Android 7.0'da yeniden çalışıyor:** uygulama orada GitHub'a ulaşılamadığını söylüyordu, çünkü Android 7.0 GitHub'ın bugün kullandığı sertifikaları tanımıyor. Uygulama artık bunları yanında getiriyor. Daha yeni Android sürümleri ve iPhone etkilenmemişti.
 - **Bir kez elle:** uygulama Android 7.0'lı bir telefonda zaten kuruluysa bu sürümü bir kez tarayıcıda sürüm sayfasından indirip eskisinin üzerine kur. Eşleştirilmiş PC'lerin ve ayarların kalır. Sonrasında uygulama yine kendini günceller.
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 ### Eklendi – Çıkış takvimi, istek listendeki oyunların ne zaman çıkacağını gösterir
 - **Takvim olarak istek listen:** *Ücretsiz paketler → Çıkış takvimi* her oyunu resmiyle birlikte çıktığı günde gösterir; ay ay ya da geri sayımlı liste olarak. Tek tık mağaza sayfasını açar.
@@ -244,7 +258,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Asla gün uydurmaz:** Steam yalnızca ay, çeyrek ya da yıl söylüyorsa oyun uydurma bir günde değil, ayın altında durur.
 - **Yanında götür:** bütün kesin günler Google Takvim, Outlook ya da telefon için takvim dosyası olarak kaydedilebilir. Giriş gerekmez, ama liste herkese açık olmalı ya da bir Web API anahtarı girilmeli.
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 ### Eklendi – Bir zar, bugün ne oynayacağınızı kendi kütüphanenizden seçer
 - **Zar karar verir:** Oyun süresi sayfasındaki yeni düğme rastgele bir ila altı oyun çeker; resmi, saatlerinizi, bitirme süresini ve incelemeleri gösterir. Oradan oynar veya yükler, mağaza sayfasını açar, oyunu idle eder ya da listeye eklersiniz. “Bir daha asla” oyunu kalıcı olarak dışarıda tutar.
@@ -252,7 +266,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Zarı siz hileli yaparsınız:** yeni, başlanmış veya unutulmuş oyunlar, tek başına veya birlikte, tür, bitirme süresi, incelemeler, yüklü olup olmadığı. Gelişmiş bölümünde neyin daha sık çıkacağı, bir önerinin ne kadar tekrarlanmayacağı ve koleksiyon kurallarındaki gibi kendi koşullarınız vardır.
 - **Bilmekte fayda var:** bitirme süreleri için kendi ücretsiz IGDB anahtarınız gerekir. Bilgisi eksik oyunlar yalnızca isterseniz katılır. Yalnızca bu programın kaydettiği çalışmalar düşülebilir, başka araçlarınki değil.
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 ### Eklendi – Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir
 - **Artık uyuklamak yok:** oyun süresi, başarımlar, ücretsiz paketler veya kartlar çalıştığı sürece bilgisayar kendiliğinden uyumaz. Ekran yine kapanabilir; iş biter bitmez bilgisayar her zamanki gibi uyuyabilir. Pilde bu kapalıdır.
@@ -261,7 +275,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Düşünceli:** siz oynarken, başka bir program bilgisayarı uyanık tutarken (film, indirme) ve isterseniz belirli saatlere kadar bekler. Kendiniz durdurduklarınız bitmiş sayılmaz. Telefondaki “Her şeyi durdur” da iptal eder.
 - **Bilmekte fayda var:** kapağı kapatmak veya elle uykuya almak her zaman çalışır. Linux'ta kapatma yalnızca GNOME ve KDE'de çalışır, çünkü diğer masaüstleri açık programlara önce sormaz; macOS'ta hazırda bekletme yoktur.
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 ### Eklendi – Yılın özeti artık telefonda da var
 - **PC’nizin personel dosyası, parmakla çevirmek için:** kapak, puantaj kartı, vardiyalar, görevler, ödüller ve referans mektubu, masaüstü uygulamasındaki sayılarla aynı. Damga burada da iner ve onu hissedersiniz.
@@ -269,7 +283,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Nerede bulunur:** yıl boyunca “Kütüphane” sayfasında, yılbaşı civarında ise telefon uygulamasının ilk sayfasında. Önceki yıllara da bakabilirsiniz.
 - **PC’deki seçimleriniz burada da geçerli:** gizli adlar, sade mektup ve Steam Replay sayfası aynen alınır. PC ve telefon uygulaması bu sürümü veya daha yenisini gerektirir.
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 ### Eklendi – 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş
 - **20 ondalık basamağa kadar toplam oyun süresi:** dördüncü basamaktan itibaren saat, dakika, saniye, milisaniye ve attosaniyeye kadar bölünür. Bilgisayarda ve telefon uygulamalarında canlı sayar.
@@ -277,16 +291,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Kendi ayarı:** *Ayarlar → Sıralama avcısı → Toplam oyun süresinin ondalık basamakları* 3 ile başlar. Daha önce ikiden farklı bir sayı seçtiyseniz o kalır. Bölme kapatılabilir ve saniyede kaç kez sayacağını siz seçersiniz. İstatistik düzenleyici kendi ondalık basamaklarını korur.
 - **iPhone, bir sayısı:** bilgisayar tam olarak 1 gönderdiğinde uygulama bunu “hiçbir şey yok” sanabiliyordu. Örneğin tek bir oyun çalışırken oyun süresi yerinde sayıyordu. Artık 0 ve 1 diğer sayılar gibi okunuyor.
 
-## [5.1.3] – 2026-12-26
+## [2.7.5] – 2026-12-26
 
 ### Eklendi – Android uygulaması: eski bir sürüme dönüş ve yeni ad
 - **Eski bir sürüme dönüş:** Android uygulamasının değişiklik listesinde eski bir sürümü aç ve geri dönüş düğmesine dokun. Bir uyarı neyin ters gidebileceğini ve neyi kaybedeceğini söyler. “Devam” 10 saniye kilitli kalır. Uygulama GitHub'daki dosyayı kullanmadan önce denetler.
-- **v5.1.3 sürümünden itibaren her şey kalır:** bu sürümler eşlenen bilgisayarlar, ayarlar ve mesajlarla birlikte iki yönde de birbirinin yerine geçer. Uygulama önce ayarlarını not eder, döndüğünde eski sürümün unuttuklarını tamamlar.
-- **v5.1.3 öncesi:** Android buna yalnızca kaldırdıktan sonra izin verir; bu da telefondaki eşlenen bilgisayarları, ayarları ve mesajları siler. Uygulama denetlenen dosyayı “İndirilenler”e koyar ve kalan üç adımı gösterir. Bilgisayarda hiçbir şey değişmez.
+- **v2.7.5 sürümünden itibaren her şey kalır:** bu sürümler eşlenen bilgisayarlar, ayarlar ve mesajlarla birlikte iki yönde de birbirinin yerine geçer. Uygulama önce ayarlarını not eder, döndüğünde eski sürümün unuttuklarını tamamlar.
+- **v2.7.5 öncesi:** Android buna yalnızca kaldırdıktan sonra izin verir; bu da telefondaki eşlenen bilgisayarları, ayarları ve mesajları siler. Uygulama denetlenen dosyayı “İndirilenler”e koyar ve kalan üç adımı gösterir. Bilgisayarda hiçbir şey değişmez.
 - **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
 - **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 ### Eklendi – Telefondaki günlük canlı ve istediğiniz kadar uzun
 - **Gerçek zamanlı:** yeni bir satır, PC onu yazdığı anda telefonda görünür, yoldayken Cloudflare posta kutunuz üzerinden de. Şimdiye kadar birkaç saniyede bir toplu hâlde satırlar geliyordu.
@@ -294,7 +308,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Günlük dosyasının tamamı:** telefon artık yalnızca program penceresindeki satırları değil, PC’nin günlük dosyasına yazdıklarını gösterir. Eskisine dönebilir ve canlı, 3, 5 ya da 15 saniyede bir veya yalnızca elle seçebilirsiniz.
 - **Gerekenler:** bu sürümden itibaren PC ve telefon uygulaması. Daha eski bir PC’de sayfa yeni satırlara 3 saniyede bir bakar.
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 ### Eklendi – iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli
 - **Adsız “iPhone” dönemi bitti:** bilgisayar artık tam modeli kendiliğinden gösterir, örneğin “iPhone 17 Pro”. Zaten eşleştirilmiş telefonlar bunu bilgisayara bir sonraki ulaşmalarında bildirir, yeniden eşleştirme gerekmez.
@@ -305,7 +319,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Genel bakışta artık hiçbir şey kesilmiyor:** telefon uygulamasında *Mesajlaşma* kartındaki metin her dilde sonuna kadar okunabilir. Uzun sayılar son basamaklarını kaybetmek yerine küçülür.
 - **Mac'te daha hızlı eşleştirme:** bir Mac kendi adını bulmak için saniyeler harcayabilir. Dışarıda eşleşen bir telefon artık bunu beklemez.
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 ### Eklendi – Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken
 - **Ev ağı gerekmez:** *Ayarlar → Telefon kumandası → Telefonu her yerden eşleştir* bir QR kodu gösterir. Uygulamayla tarayın: mobil veriyle, başka bir Wi-Fi ağında veya VPN açıkken. Şimdiye kadar telefonun bir kez aynı Wi-Fi ağında olması gerekiyordu.
@@ -313,7 +327,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **VPN adıyla söyleniyor:** bilgisayar yanıt vermiyorsa ve VPN açıksa uygulama artık yalnızca “ulaşılamıyor” demek yerine bunu söyler ve neyin işe yarayacağını açıklar.
 - **Gereken:** kendi Cloudflare hesabınızdaki posta kutusu. Sizinki çok eskiyse ve bir kez daha kurulması gerekiyorsa bilgisayar bunu söyler.
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 ### Eklendi – Kendini imha modu
 - **Tüm kütüphane bir seferde, hem de gerçekten:** *Oyun süresi → Ne çalışsın → Kendini imha modu* ya da telefon uygulamasının ilk sayfasındaki kırmızı düğme. Ateş kırmızısı bir uyarı sizde kaç oyun olduğunu gösterir ve “Başlat” hem bilgisayarda hem telefonda en az 120 saniye kilitli kalır. Süreyi bilgisayarın kendisi ölçer.
@@ -321,7 +335,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Güvenlik ağı:** başlamadan önce uygulama ayarları, listeleri ve veritabanlarını kopyalar. “Her şeyi durdur” telefondan da her zaman çalışır. Mod bir çökme, yeniden başlatma veya güncellemeden sonra asla kendiliğinden başlamaz ya da devam etmez ve başarım açmaz.
 - Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın. Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 ### Eklendi – Diğer mağazalardaki ücretsiz oyunlar
 - **Üç mağaza için tek liste:** *Ücretsiz paketler → Epic, GOG, Prime*, Epic, GOG ve Prime Gaming'in şu anda neleri, ne zamana kadar ücretsiz verdiğini ve nelerin duyurulduğunu gösterir. Tek tık mağaza sayfasını açar.
@@ -329,14 +343,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Oturum açma yok, sizin yerinize alma yok:** uygulama yalnızca herkese açık sayfaları okur. Oyunu almak size kalır; o, “bedava pizza!” diye bağıran ama eve getirmeyen arkadaştır.
 - **Prime konusunda dürüst:** Amazon yalnızca başlangıç gününü belirtir, bitişi asla; bu yüzden listede “bitiş belirtilmemiş” yazar. Prime oyunları ücretli Amazon Prime üyeliği gerektirir.
 
-## [5.0.1] – 2026-12-25
+## [2.6.3] – 2026-12-25
 
 ### Düzeltildi – iPhone uygulamasının demosunda mesajlaşma
 - **Demo yeniden yazışıyor:** iPhone uygulamasının yerleşik demosu, uygulama anahtarını Anahtar Zinciri'ne kaydedemediğinde boş bir mesajlaşma gösteriyordu. Uydurma kişilerin anahtara ihtiyacı yok, bu yüzden demo artık anahtarsız çalışıyor.
 - **Sorunu söylüyor:** Anahtar Zinciri kendi sohbetlerinizin anahtarını vermezse mesajlaşma bunu söyler. Şimdiye kadar yazacak kimse olmadığını iddia ediyordu. Sohbetlerinize dokunulmaz.
 
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 ### Eklendi – Discord, Telegram ve daha fazlasına bildirim
 - **Bildirimler için dört yeni yer:** Discord, Telegram, Home Assistant ve kendi webhook'larınız (n8n, Node-RED, Slack …). Biten oyunlar, duruşlar, ücretsiz paketler, Steam etkinlikleri, internet kesintileri ve sabah raporu oraya ulaşır, telefon olmadan da.
@@ -344,7 +358,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Her yerin kendi kuralları var:** hangi bildirimler, oyun adlarıyla veya adsız, sessiz veya sesli. Sessiz saatler, toplama ve günlük sınır hepsi için geçerlidir. Home Assistant ve kendi adresiniz ayrıca düzenli yaşam belirtisi alabilir.
 - **Önce dene, sonra güven:** her yerin bir deneme düğmesi vardır ve neyin yanlış olduğunu açıkça söyler. Telegram sohbeti tek düğmeyle bulunur. Bir hizmet takılırsa diğerleri ve oyunlar devam eder.
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 ### Eklendi – PC ile telefonlar arasında uçtan uca şifreli mesajlaşma
 - **Birbirinize yazın:** Yeni *Mesajlaşma* sayfası PC'den telefona ve telefondan PC'ye mesaj gönderir. Birden fazla telefon varsa tekli sohbetler ve gruplar olur, telefondan telefona da. Evde Wi-Fi ile, dışarıda kendi Cloudflare posta kutunuz üzerinden.
@@ -353,7 +367,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Siz karar verirsiniz:** Bir bildirimin ne kadarını ele verdiği, okuduğunuzu başkalarının görüp görmediği, mesajların ne kadar kaldığı ve anahtarların ne sıklıkla değiştiği. Uygulamadaki “Neler korunuyor” neyin güvenli olup neyin olmadığını söyler.
 - **Dürüst olmak gerekirse:** Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 ### Eklendi – Telefonları yönet: her telefonun kendi anahtarı ve yetkileri var
 - **Her telefon ayrı ayrı:** *Ayarlar → Telefon kumandası* eşleştirilmiş tüm telefonları adı, cihazı, en son ne zaman ve hangi yoldan görüldüğüyle listeler. Her biri tek başına yeniden adlandırılabilir ve çıkarılabilir; diğerleri eşleştirilmiş kalır.
@@ -362,14 +376,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yeniden eşleştirme yok:** Zaten eşleştirilmiş telefonlar çalışmaya devam eder ve yeni uygulamayla anahtarlarını kendileri alır. Çıkarılan bir telefon bunu nazikçe söyler ve yeniden eşleştirmeyi önerir.
 - **Pencere olmadan da:** `steam-idle phones` aynısını komut satırında, yönetici telefon ise uygulamada yapar.
 
-## [4.9.4] – 2026-12-25
+## [2.5.6] – 2026-12-25
 
 ### Değişti – Yıldırım başlangıç ve büyük temizlik
 - **Pencere çok daha erken açılır:** Eskiden ilk sayfayı göstermeden önce dokuz sayfanın tümünü hazırlardı. Artık genel bakışla açılıyor. Test ortamımızda bu yaklaşık 3 yerine 0,9 saniye sürdü; sizin bilgisayarınızda bilgisayara bağlıdır.
 - **Diğer sayfalar sessizce gelir:** Fare ve klavye dinlenirken birbiri ardına hazırlanırlar. Tıkladığınız sayfa hemen gelir. Ayarlarda başka türlü seçebilirsiniz: yalnızca açılınca (bellek tasarrufu) ya da pencere görünmeden önce hepsi.
 - **Büyük temizlik:** Artık hiçbir şeyin kullanmadığı yaklaşık 50 işlev ve değer kaldırıldı. Ayarlarınız, verileriniz ve işlevleriniz olduğu gibi kalır.
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 ### Eklendi – Gerçek profillere göre açma temposu
 - **Birden çok profil:** En çok beş herkese açık profil şablon olabilir. Uygulama uyan ilk profili ya da en çok başarımı olanı alır. Gizli olan, çok az saat bilgisi bulunan veya başarımların çoğunu aynı anda almış profilleri atlar.
@@ -377,7 +391,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Oyuna özel önizleme:** Bir oyunun başarımlarındaki “Tempo şablonu”, daha hiçbir şey olmadan sırayı, arayı ve beklenen zamanı gösterir. Her oyunun kendi profili olabilir.
 - **Az şey saklanır:** Yalnızca başarım adları ve aralarındaki saniyeler; isim yok, SteamID yok, tarih yok. Duraklatılan oyun, çevrimdışıyken bile aynı şablonla devam eder (30 gün, ayarlanabilir, önbellek sayfasından silinebilir).
 
-## [4.9.0] – 2026-12-25
+## [2.5.2] – 2026-12-25
 
 ### Eklendi – Android uygulaması kendini günceller
 - **Kendiliğinden güncelleme (Android):** Uygulama GitHub'da yeni sürüm arar, indirir ve yükler. Ona bir kez uygulama yükleme izni ver; Android 12'den itibaren sonrasında sormaz. Eski telefonlarda Android her seferinde sorar. Hemen yapma düğmesi yenilikler sayfasının en üstündedir.
@@ -385,7 +399,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yüklemeden önce denetlenir:** Uygulama dosyanın sağlama toplamını GitHub'dakiyle, imzasını da kendi imzasıyla karşılaştırır. Uymayan dosya silinir.
 - **iPhone:** Apple, bilgisayardan yüklenen bir uygulamanın kendini değiştirmesine izin vermez. Uygulama yeni sürümü haber verir ve dosyaya götürür.
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 ### Eklendi – İnternet kesintisi: çalışmaya devam et, sonra karşılaştır
 - **Sakin kalır:** İnternet kesilince uygulama yakınmak yerine bunu fark eder. Oyunlar ve başarımlar devam eder, yalnızca Free Packages bekler. Dakikada bir (ayarlanabilir, 1–60) internetin geri gelip gelmediğine bakar.
@@ -393,15 +407,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
 - **Yanlış alarm yok:** Kesinti sırasında uygulama kendi deneme bağlantısını senin başlattığın bir oyun (“Spacewar”) sanıyor ve her dakika başka bir oyunu yeniden başlatıyordu.
 
-## [4.8.8] – 2026-12-25
+## [2.5.0] – 2026-12-25
 
 ### Değişti – Android uygulaması: Pixel görünümüyle sıfırdan yapıldı
 - **Google'ın kendi yapı taşları:** Android uygulaması artık Google'ın en yeni tasarımı Material 3 Expressive'i kullanıyor: duvar kâğıdının renkleri, büyük rakamlar, hareketli ilerleme dalgaları ve gerçek oyun görselleri. Bir Pixel'deki uygulamalar gibi görünüyor ve hareket ediyor.
 - **Her şey yine yerinde:** Her sayfa, bildirim ve ayar taşındı; ayrıca iki ondalıkla canlı toplam saat ve hızlı ayarlar için bir kutucuk geldi. İndirme 58 MB'tan 4 MB'ın altına iniyor.
 - **Bir kez daha eşleştir:** Eski uygulamanın üzerine kur ve bilgisayarının QR kodunu yeniden tara. Uygulama bunu hatırlatır. Bilgisayarda hiçbir şey değişmez. Android 17 ayrıca uygulamanın ev ağındaki cihazlarla konuşup konuşamayacağını sorar.
-- **İki gerçek uygulama:** Her iki telefon uygulaması da artık kendi telefonunun dilinde yazıldı, ortak Flutter kodu kalktı. Bu yüzden iOS 17'den eski iPhone'lar için ek dosya v4.8.7 ile sona eriyor.
+- **İki gerçek uygulama:** Her iki telefon uygulaması da artık kendi telefonunun dilinde yazıldı, ortak Flutter kodu kalktı. Bu yüzden iOS 17'den eski iPhone'lar için ek dosya v2.4.9 ile sona eriyor.
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 ### Eklendi – Sıralama avcısı: yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler
 - **Alt alta iki toplam:** Sıralama avcısı artık tüm kütüphaneyi ve yalnızca ücretli oyunları gösteren bir tablo sunuyor: saat, oyunlar, şu an çalışanlar, tempo ve sıradaki hedef. İkisi de her saniye ilerliyor.
@@ -409,7 +423,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Steam Ladder'a dürüst bakış:** Steam Ladder ücretsiz oyunları da sayıyor. Bu yüzden tablo, onun senden bildiği saatleri de gösteriyor; oradaki oyuncularla karşılaştırılacak sayı budur.
 - **iPhone uygulaması:** Toplam saat iki ondalık basamakla canlı ilerliyor, ücretli oyunlar için aynı anahtar da var.
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 ### Eklendi – Telefon uygulaması: mini terminal olarak günlük
 - **Hacker filmi gibi yükleme:** *Günlük* sayfasını aç, bilgisayarın gerçek günlüğü satır satır akıp geçsin. Her durum satırı ölçülmüştür: bilgisayara giden yol, şifreleme, bilgisayarın ne kadar hızlı yanıt verdiği ve kaç satırın geldiği, sayı ve yüzde olarak.
@@ -417,14 +431,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yanlışlıkla “boş” demek yok:** Sayfa, hâlâ yüklenirken veya bilgisayar yanıt vermezken bile “Günlük boş” diyordu. Artık ne olduğunu ve nedenini söylüyor. iPhone'da arka plan da yeniden tüm genişliği dolduruyor.
 - **Her şey ayarlanabilir:** Hız (ya da hiç gösteri yok), ziyaret başına bir kez veya her seferinde, yeşil, kehribar, beyaz ya da uygulamanın rengi, satır sayısı, yazı boyutu ve satır kaydırma.
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 ### Değişti – Masaüstü uygulaması ve telefon uygulaması, başka bir şey yok
 - **Sürümün yanında:** Telefon uygulaması, telefon için web sayfası ve güncelleme penceresi, eskimiş “Python/Tkinter” yerine “Masaüstü uygulaması” yazar. Eski telefon uygulamaları da bilgisayar bu sürüme geçince bunu gösterir (İngilizce).
-- **Bilgisayarın işletim sistemi:** Adın arkasında yazar, örneğin “Masaüstü uygulaması (Windows 11) v4.7.9”. Bilgisayar bunu gönderir, ama yalnızca kendisiyle eşleştirilmiş telefonlara.
+- **Bilgisayarın işletim sistemi:** Adın arkasında yazar, örneğin “Masaüstü uygulaması (Windows 11) v2.4.1”. Bilgisayar bunu gönderir, ama yalnızca kendisiyle eşleştirilmiş telefonlara.
 - **Her yerde aynı ayrım:** Sürüm sayfası ve değişiklik günlüğü yalnızca masaüstü uygulamasını ve telefon uygulamasını tanır. İkisini de ilgilendiren şeyler orada bir kez, iki adın altında yer alır.
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 ### Eklendi – Bildirimler – doğrudan telefon uygulamasından
 - **Android: anında, ikinci uygulama olmadan:** Telefon uygulaması PC ile kendi hattını açık tutar; evde doğrudan, dışarıda kendi posta kutunuz üzerinden. Android bunun için gizleyebileceğiniz küçük sessiz bir bildirim gösterir. Neyin bildirileceğini siz seçersiniz.
@@ -432,7 +446,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Test düğmesi:** PC'de ve telefon uygulamasında. ntfy uygulaması başka bir yol olarak kalır, ama artık gerekli değildir.
 - **Posta kutusunu kullanıyorsanız:** PC'de bir kez daha kurun; bildirimler dışarıda da anında gelir. Telefonlar eşleşmiş kalır.
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 ### Eklendi – Güncellemeler göz önünde
 - **Başlık çubuğunda iki düğme:** İlki güncelleme arar ve bir tane bulununca “v… sürümüne geç” olur; indirmeyi ve geri sayımı da gösterir. Yanındaki “Değişiklikler” nelerin değiştiğini gösterir. İkisi de her sayfada durur ve kapatılabilir.
@@ -440,45 +454,70 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Pencere artık sessizce kaybolmuyor:** Program yeni sürüme geçerken yerinde küçük bir kart durur ve oyunlarının çalışmaya devam ettiğini söyler.
 - **Sonrasında bilgi:** Kendi başlattığın dahil her güncellemeden sonra bir bildirim hangi sürümün çalıştığını söyler ve yenilikler için bir düğme sunar.
 
-## [4.7.2] – 2026-12-24
+## [2.3.4] – 2026-12-24
+
+### Değiştirildi – README’de yeni resimler
+- **PC için tek program:** README, v2.3.2 resimlerini gösterir ve PC için tek programı anlatır.
+
+## [2.3.3] – 2026-12-24
 
 ### Eklendi – Telefon uygulaması: ping geçmişi
 - **Her ping saklanır:** PC her ölçümü önbellek veritabanına yazar, telefon da geçmişi oradan yükler: bir gün, bir hafta ya da tümü. Yeni bir telefon veya yeniden kurulan uygulama eski ölçümleri hemen gösterir. PC'de bunu kapatabilir veya ping'lerin ne kadar kalacağını ayarlayabilirsiniz.
 - **İki yön:** Telefondan PC'ye olanı telefon, PC'den telefona olanı PC ölçer. İkisi de gidiş dönüştür, çünkü tek yön için milisaniyesine kadar aynı iki saat gerekir.
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 ### Değiştirildi – PC için tek program
-- **PC için Flutter programı sona erdi:** Son sürümü v4.7.0'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
+- **PC için Flutter programı sona erdi:** Son sürümü v2.2.8'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
 - **Daha basit kurulumlar:** Windows, Linux ve Mac kurulumları tek bir program içerir ve artık hangisini istediğini sormaz. Kurulu bir Flutter programına dokunulmaz; onu diğer programlar gibi kaldırabilirsin.
 
 ### Düzeltildi – Linux yeniden açılıyor
-- **Daha eski Linux sistemleri:** Linux (x86_64) için son sürümler, v4.6.9 ve v4.7.0 dahil, yalnızca Ubuntu 26.04 gibi çok yeni sistemlerde açılıyordu. Program artık Ubuntu 24.04'ten (glibc 2.39) itibaren çalışır ve bir dosya daha yenisini isterse derleme durur. Kopyan açılmıyorsa bu sürümü elle indir.
+- **Daha eski Linux sistemleri:** Linux (x86_64) için son sürümler, v2.2.7 ve v2.2.8 dahil, yalnızca Ubuntu 26.04 gibi çok yeni sistemlerde açılıyordu. Program artık Ubuntu 24.04'ten (glibc 2.39) itibaren çalışır ve bir dosya daha yenisini isterse derleme durur. Kopyan açılmıyorsa bu sürümü elle indir.
 
-## [4.7.0] – 2026-12-24
+## [2.3.1] – 2026-12-24
+
+### Değiştirildi – PC için tek program, bölüm 3
+- **Geri kalanı kaldırıldı:** Flutter programının son dosyaları kaldırıldı. Linux paketleri yeniden Ubuntu 24.04 üzerinde derleniyor.
+
+## [2.3.0] – 2026-12-24
+
+### Değiştirildi – PC için tek program, bölüm 2
+- **Kaynak kodu kaldırıldı:** PC için Flutter programının kaynak kodu kaldırıldı. Artık onu kullanan bir şey yoktu.
+
+## [2.2.9] – 2026-12-24
+
+### Değiştirildi – PC için tek program, bölüm 1
+- **Flutter programı artık derlenmiyor:** Telefon uygulaması, onunla paylaştığı bölümlerin kendi kopyasına sahiptir.
+
+## [2.2.8] – 2026-12-24
 
 ### Eklendi – Veda sürümleri
-- **Son sürümler için ayrı bir sayfa:** Son klasik pencere (v4.6.9) ve PC için son Flutter programı (v4.7.0) bir kez daha ayrı birer sürüm olarak yüklenir ve açıkça son sürüm diye işaretlenir. Hiçbir program bunları güncelleme olarak önermez.
+- **Son sürümler için ayrı bir sayfa:** Son klasik pencere (v2.2.7) ve PC için son Flutter programı (v2.2.8) bir kez daha ayrı birer sürüm olarak yüklenir ve açıkça son sürüm diye işaretlenir. Hiçbir program bunları güncelleme olarak önermez.
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 ### Düzeltildi – Başarımlara doğru oyun yer açıyor
 - **Neredeyse biten oyun artık beklemiyor:** Oynama süresi başarımlara yer ödünç verdiği sürece artık her zaman hedefine en uzak oyun duraklar. Örneğin bir güncelleme için yeniden başlatıldıktan sonra, birkaç dakikası kalan bir oyun beklerken saatlerce süresi kalan bir oyun çalışmaya devam edebiliyordu. Şimdi ikisi yer değiştirir ve duraklatılan oyun, bir yer boşalır boşalmaz ilk olarak devam eder. Elle başlattığın oyunlar yerini korur.
 - **Herkes için varsayılan:** Yer açan oyun için varsayılan, yeni kurulumlarda da *Hedefine en uzak olan* seçeneğidir. Ayarlarda başka bir oyun ya da başka bir sıra seçtiysen öyle kalır ve hiçbir şey yer değiştirmez.
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 ### Eklendi – Telefon uygulaması: ping ve yenilikler
 - **Ping düğmesi:** Genel bakışta, kartların altında. Dokunun, bekleyin; telefondan PC'ye ve geri giden tüm yolun milisaniyesi, kullanılan yolla birlikte görünür. Karta dokununca son ölçümler, neyin ölçüldüğü ve seçenekler açılır.
 - **Uygulamada yenilikler:** Ayarlarda uygulama sürümüne dokunun: tüm sürümler, en yenisi üstte, kendi dilinizde, arama ve telefondaki ile PC'deki sürüm için işaretlerle. Bir kopya telefonda kalır, internet olmadan da okunabilir.
 
-## [4.6.7] – 2026-12-24
+## [2.2.5] – 2026-12-24
+
+### Değiştirildi – Yeni README
+- **Rozetler, uygulama simgesi ve resimler:** README artık 17 dilin hepsinde rozetler, uygulama simgesi ve açıklamalı ekran görüntüleri içerir.
+
+## [2.2.4] – 2026-12-24
 
 ### Eklendi – Telefon uygulaması: doğrudan ana PC'ye
 - **PC listesi kapatılabilir:** Kapatıldığında uygulama her zaman ana PC'nle açılır ve sol üstteki ok kaybolur. Diğer PC'lerin ve PC ekleme seçeneği o zaman ayarlar sekmesindedir. Seçenek, uygulama ayarlarının en üstünde, başlangıç ekranı bölümündedir; ana PC de orada seçilir.
 - **Bağlantı yolu görünür:** PC adının altında artık telefonun nasıl bağlandığı yazıyor: ev ağı, Tailscale veya Cloudflare.
 
-## [4.6.6] – 2026-12-24
+## [2.2.3] – 2026-12-24
 
 ### Eklendi – Telefon kumandası tek kartta
 - **İki yerine tek kart:** evdeki Wi-Fi ile dışarıdaki Cloudflare artık bir arada ve açıklamalar daha basit. Posta kutusu kurulduktan sonra kurulum adımları kaybolur.
@@ -486,28 +525,28 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Şu anda hangi yol kullanılıyor?** Kart, telefonun Wi-Fi, Tailscale veya Cloudflare üzerinden bağlı olup olmadığını ya da en son ne zaman bağlandığını gösterir. Üç PC penceresinde de.
 - **Gerçek bir iPhone ile denendi:** Cloudflare yolu mobil veride çalışıyor, bilgisayar ve telefonun her biri kendi VPN'indeyken bile (Proton VPN). VPN her iki cihazda da açık kalabilir.
 
-## [4.6.5] – 2026-12-24
+## [2.2.2] – 2026-12-24
 
 ### Eklendi – Telefon adreslerinin yanında Cloudflare
 - **Artık Cloudflare'i aramak yok:** telefon kumandasının adres listesi yalnızca ev ağını ve Tailscale'i sunuyor, nedenini söylemiyordu. Şimdi altındaki bir not bu seçimin yalnızca QR koduyla ilgili olduğunu açıklıyor. İkinci satır Cloudflare yolunun kurulu ve bağlı olup olmadığını ve nereden kurulacağını gösteriyor. Üç PC penceresinde de.
 - **Gerçek bir hesapla denendi:** Gerçek bir Cloudflare hesabıyla kurulum başarılı oldu ve kredi kartı istenmedi. Mobil veri kullanan bir telefon henüz denenmedi.
 
-## [4.6.4] – 2026-12-24
+## [2.2.1] – 2026-12-24
 
 ### Yeni – Tablo: tüm Steam'de neler mümkün
 - **Her şey tek bakışta:** Başarımlar sekmesindeki küçük tabloda üç satır var: *Kütüphane*, *Tüm ücretsiz paketlerle* ve *Steam'deki tüm oyunlar*. Her biri oyunları, başarımlarını, sende olanları ve *Steam'in saydığı* altında profilinde görünen kısmı gösterir. Her satır üstündekini içerir.
 - **Uydurma sayı yok:** son satır için önbellekteki Steam kataloğu gerekir; o zamana kadar sıfır yerine bunu yazar. Denetlenmemiş oyun olduğu sürece *≥* "en az" demektir. Artık satılmayan oyunlar dışarıda kalır ve bir not bunun kaç başarım olduğunu söyler.
 - **Ayarlanabilir:** *Tablo* düğmesi tabloyu katlar; sütunlar, artık satılmayan oyunlar ve demolar ayarlardan değiştirilir. Alçak bir pencerede liste önceliklidir, düğmeye tıklamak tabloyu yine de gösterir.
 
-## [4.6.3] – 2026-12-24
+## [2.2.0] – 2026-12-24
 
 ### Yeni – Önizleme işareti ve her sürüme dönüş
 - **Önizleme işareti:** değişiklik günlüğü penceresinde henüz bitmemiş bir sürümün numarasının ardında *(önizleme)* yazar. Dosyaları gelir gelmez işaret kendiliğinden kaybolur, pencere açıkken bile.
-- **Her sürüme dönüş:** eski bir sürüme, ardından örneğin *v3.7.0 sürümüne dön* düğmesine tıklayın. Bir uyarı, yeni önbellek ve ayar verilerinin onunla uyumsuz olabileceğini söyler. *Devam* ancak 10 saniye sonra tıklanabilir.
+- **Her sürüme dönüş:** eski bir sürüme, ardından örneğin *v1.2.7 sürümüne dön* düğmesine tıklayın. Bir uyarı, yeni önbellek ve ayar verilerinin onunla uyumsuz olabileceğini söyler. *Devam* ancak 10 saniye sonra tıklanabilir.
 - **Hiçbir şey kaybolmaz:** önce ayarlarınız ve listeleriniz kopyalanır, program hemen yeniden yükselmesin diye otomatik güncellemeler kapatılır. Bu sürüme veya daha yenisine döndüğünüzde, eski sürümün attığı ayarlar yeniden tamamlanır. Bunların hepsi güncelleme ayarlarındaki *Gelişmiş* bölümünden değiştirilebilir.
-- **Çok eski sürümler:** 3.6.7'ye kadar programın kendiliğinden geçebileceği bir dosya yoktur. Bu durumda indirme sayfası açılır.
+- **Çok eski sürümler:** 1.2.4'ye kadar programın kendiliğinden geçebileceği bir dosya yoktur. Bu durumda indirme sayfası açılır.
 
-## [4.6.2] – 2026-12-24
+## [2.1.9] – 2026-12-24
 
 ### Yeni – Her Steam paketi önbellekte
 - **Paket kataloğu:** önbellek seçeneklerinde Steam kataloğunun altında yeni bir blok var. *Tüm paket kataloğunu önbelleğe al* Steam'e var olan her paket numarasını sorar ve yanıtları `steam_cache.db` içinde saklar: mağazadaki her şeyin adı, fiyatı, içeriği ve indirimi, ayrıca Steam'in mağaza dışındaki paketler hakkında açıkladıkları. Bunların çoğu için Steam yalnızca var olduklarını söyler.
@@ -515,14 +554,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Kendiliğinden güncel kalır:** Steam'in değişiklik listesinde adı geçen paketler birkaç dakika içinde yeniden sorulur. Buna ek olarak önbellek tablosundaki kurala göre kısa geçişler ve her 30 günde bir tam geçiş vardır. Yenilemek hiçbir şeyi silmez.
 - **Paket araması dahil:** katalog açık olduğu sürece paket araması onun listesini kullanır ve artık kendi listesini yüklemez.
 
-## [4.6.1] – 2026-12-24
+## [2.1.8] – 2026-12-24
 
 ### Düzeltildi – Oyun süresi ve başarım sayıları doğru ve artık takılmıyor
 - **Başarımlar yalnızca bir kez sayılır (Python pencereleri):** Kütüphane bir çalışma sırasında yenilenince o ana kadar açılan her şey ikinci kez ekleniyordu. Gerçek bir çalışmada 628 başarım açılmıştı, 1093 gösteriliyordu. Pencereler artık çalışmanın başından sayıyor; bir güncellemeden, durdurmadan veya duraklatmadan sonra da. Kalan süre de artık yanlışlıkla kısalmıyor.
 - **Birbirine uyan sayılar:** Başarımlar altında çalışan bir oyunun saatleri artık oyun süresi listesinde de artar. Steam’in geç gelen yanıtı sayıları geri almaz. Elle kilitledikten veya açtıktan sonra liste doğru sayıyı hemen gösterir. En alttaki satır açık olan görünüme aittir.
 - **Klasik pencerede daha az takılma:** Pencere saniyede bir yeniden çizilirken arka plan artık kenara çekilir ve kimsenin görmediği bir liste çizilmez. 3.955 oyunlu ve arka planı yoğun bir test bilgisayarında ölçüldü: çizim başına 0,4–1,2 saniye yerine yaklaşık 0,05 saniye.
 
-## [4.6.0] – 2026-12-24
+## [2.1.7] – 2026-12-24
 
 ### Düzeltildi – Kendin bir oyun başlatınca da 32 oyun kalır
 - **Yer kendiliğinden açılır:** 32 yerin tümü doluyken bir oyun başlatırsan hedefine en uzak bekleyen oyun artık kendiliğinden yer açar, genellikle birkaç saniye içinde. Senin oyunun ve bekleyen oyunlar birlikte yine 32 eder ve liste bunu gösterir. Oyununu kapatınca bekleyen oyun saatleriyle devam eder. “Ben oynarken duraklat” açıksa eskisi gibi bekleyen tüm oyunlar duraklar.
@@ -530,21 +569,21 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Güncellemeden sonra 33 yok:** güncelleme için yeniden başlatınca oyun süresi, hâlâ çalışan bir başarım oyununun yerini başka bir oyuna veriyordu ve bir süre 33 oyun çalışıyordu. Güncelleme boyunca çalışmaya devam eden oyunlar artık yerlerini korur.
 - **Yeni sürümler daha erken listede:** bir sürüm, birleştirildikten kısa süre sonra, programlarının hâlâ derlendiğini belirten bir notla sürüm sayfasında yer alır. Eskisi gibi, ancak dosyaları hazır olduğunda güncelleme olarak sunulur.
 
-## [4.5.9] – 2026-12-24
+## [2.1.6] – 2026-12-24
 
 ### Eklendi – Dışarıdayken telefon kumandası, VPN olmadan
 - **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.
 - **Kimse okuyamaz:** her mesaj, bilgisayardan veya telefondan çıkmadan önce AES-256 ile mühürlenir. Cloudflare yalnızca kapalı zarflar taşır. Yönlendiricinde port açılmaz ve dışarıdayken telefonun kumanda edip edemeyeceğine, Steam'e giriş yapıp günlüğü görüp göremeyeceğine ya da yalnızca bakacağına sen karar verirsin.
 - **Bilmekte yarar var:** sen kurana kadar kapalıdır ve herkes kendi hesabını kullanır. Tailscale hâlâ çalışır; artık adımları ve neyin eksik olduğunu söyleyen bir denetimi var. Posta kutusu şimdiye kadar bir bilgisayarda Cloudflare'in yazılımıyla denendi, henüz gerçek bir hesap ve mobil verideki bir telefonla denenmedi.
 
-## [4.5.8] – 2026-12-23
+## [2.1.5] – 2026-12-23
 
 ### Eklendi – Eski veri klasörünü bir Steam kitaplığı gibi bağlama
 - **Yeni Windows, her şey yerinde:** ayarlarda Klasörler grubunda *Var olan klasörü bağla* düğmesine basın ve daha önce kullandığınız klasörü seçin, örneğin harici bir diskte. Program ayarları, listeleri, önbellekleri ve mağaza resimlerini tanır, ne bulduğunu gösterir ve o andan sonra bu klasörü kullanır. İçinde zaten veri olan bir klasöre taşınırken de çalışır. Klasik pencere dahil tüm pencerelerde.
 - **Üzerine yazılmaz, birleştirilir:** yeni kurulan programın o ana kadar topladıkları eski verilere eklenir. Listeler birleştirilir, oynama süresi asla iki kez sayılmaz, fiyatlarda ve önbellekteki diğer yanıtlarda yenisi, resimlerde büyüğü geçerlidir. Değişen her listenin eski hâli `_before_merge …` klasöründe kalır ve bir şey ters giderse her şey eskisi gibi olur. *Gelişmiş* bölümünde kimin ayarlarının geçerli olacağını seçersiniz.
 - **Bilmekte fayda var:** anahtarlar ve oturumlar eski Windows'un anahtarıyla şifrelenmiştir. Program hangilerini yeniden girmeniz gerektiğini söyler; o zamandan kalma bir taşıma paketi (`.siapack`) onları geri getirir. Klasör başka bir Steam hesabına aitse listeleri o hesap için saklanır ve sizinkilerle asla karışmaz.
 
-## [4.5.7] – 2026-12-23
+## [2.1.4] – 2026-12-23
 
 ### İyileştirildi – Her şey için tek önbellek
 - **Tüm resimler için tek yer:** her pencere oyun resimlerini artık aynı dosyadan, `store_pictures.db` dosyasından alıyor ve hiçbir resim iki kez indirilmiyor. Eski `cover_cache` klasörü devralınıyor: her resim kopyalanıp karşılaştırılıyor, eski dosya ancak ondan sonra siliniyor. Hiçbir şey yeniden indirilmiyor.
@@ -552,19 +591,19 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Tüm önbellekler için tek tablo:** her biri kayıt sayısını, boyutunu ve yaşını gösterir; orada yenilenebilir veya silinebilir. *Yenile* hiçbir şeyi silmez. Oturumlar, çerezler ve anahtarlar asla önbelleğe girmez.
 - **Önceden resim indirmek sizin seçiminiz:** yalnızca kendi oyunlarınız ya da önce sizin oyunlarınız olmak üzere tüm mağaza. Tüm mağaza yaklaşık 12 GB'tır ve yalnızca siz açarsanız indirilir.
 
-## [4.5.6] – 2026-12-23
+## [2.1.3] – 2026-12-23
 
 ### Düzeltildi – Klasör taşımada ilerleme ve doğru yerde açılan pencereler
 - **Çubuk ilerliyor:** klasörler taşınırken çubuk ve yüzde artık kopyalamayı, karşılaştırmayı ve eski dosyaların silinmesini izliyor. Önceden her şey yolunda olduğu hâlde son bölümde %0'da duruyorlardı. Eski yerde kalan boş klasörler de kayboluyor.
 - **Pencereler baktığınız yerde:** açılan her pencere artık ana monitörde değil, programın bulunduğu ya da yeniden başlatmadan önce bulunduğu yerde ortalanmış olarak çıkar. O monitör artık yoksa ana monitör kullanılır. Küçük iletileri Windows kendisi yerleştirir; aynı monitörde çıkarlar.
 - **Değişiklik günlüğü hep hazır:** program tüm günlüğü arka planda yükler ve `steam_cache.db` önbellek veritabanında tutar. İnternet olmadan da hemen açılır.
 
-## [4.5.5] – 2026-12-23
+## [2.1.2] – 2026-12-23
 
 ### Eklendi – Steam Ladder'daki yerin
 - **Ülkedeki ve dünyadaki yerin (isteğe bağlı):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Klasik pencere dahil tüm pencerelerde. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
 
-## [4.5.4] – 2026-12-23
+## [2.1.1] – 2026-12-23
 
 ### Yeni – Ucuz oyun paketleri bulma ve Steam sepetini doldurma
 - **Mağaza aramasında Oyunlar yanında Paketler:** Steam'deki her bundle ve paket (yaklaşık 49.500), oyun sayısı, bunların kaçının senin için yeni olduğu ve yeni oyun başına fiyatıyla. *Oyun başına en ucuz* veya *1 € altındaki her şey* gibi hazır aramalar, filtreler ve sıralama da var. İlk yükleme yaklaşık on dakika sürer, sonra liste hemen gelir.
@@ -572,26 +611,26 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Program asla ödeme yapmaz:** yalnızca sepeti doldurur. Satın almayı Steam'in sayfasında kendin tamamlarsın.
 - **Dürüst not:** paketlerin ve fiyatların yüklenmesi gerçek Steam ile denendi. Oturum açılmış bir hesabın sepetini doldurmak şimdiye kadar yalnızca taklit bir Steam ile denendi.
 
-## [4.5.1] – 2026-12-23
+## [2.0.8] – 2026-12-23
 
 ### Yeni – Oynatma listeleri ve yalnızca ücretli oyunlar
 - **Oynatma listeleri:** en fazla 32 favori oyununu adını senin verdiğin bir listeye koy, tek düğmeye bas, sen durdurana kadar çalışsınlar. İstediğin kadar liste olabilir; bir oyuna sağ tıklayınca listeye eklenir.
 - **Yalnızca ücretli oyunlar:** oynama süresi o zaman yalnızca Steam'de veya senin girdiğin bir fiyatı olan oyunları alır. Ücretsiz oyunlar, fiyatı olmayan başlıklar ve aileden ödünç alınan oyunlar dışarıda kalır.
 - **Karar senin:** bir liste, sen durdurana kadar çalışmak yerine oyun başına belirli bir saate kadar da gidebilir. Sıra, aynı anda çalışan oyun sayısı ve hariç tutma listesi her liste için ayarlanır. Oyunlar çalışırken de geçiş yapabilirsin.
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 ### İyileştirildi – Yeni pencere akıcı çalışıyor
 - Python programının akıcı yeni penceresi: temalar, sayfalar ve listeler anında tepki verir, çalışan oyunlar yeşildir.
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 ### İyileştirildi – iPhone uygulaması: ad, demo ve AltStore
 - **iPhone'da yeni ad:** uygulamanın adı artık *Idle Remote*. Valve'ın resmî bir ürünü değildir. PC programı ve Android uygulaması adlarını korur, eşleştirilmiş PC'leriniz kalır.
 - **PC olmadan deneyin:** başlangıç ekranındaki veya *Hakkında* bölümündeki demo, tüm sayfaları uydurma bir PC ve oyunlarla açar. Bir şerit bunu belirtir, Steam'e hiçbir şey gitmez ve bir saniye bir dakika sayılır.
 - **TestFlight ve AltStore PAL hazırlandı ama henüz açık değil.** Ücretli bir Apple hesabı ve her sürümün Apple tarafından denetlenmesi gerekir. O zamana kadar önceki gibi Sideloadly ile kurun. AltStore PAL yalnızca AB, Japonya ve Brezilya'da vardır.
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 ### İyileştirildi – Tüm ayrıntılar ve yeni tasarımla iPhone uygulaması
 - **Her kart açılıyor:** Oynama süresi, başarımlar, Free Packages, kütüphane, toplam saat, tuzak teli ve Steam etkinliklerinin artık kendi sayfaları var. Her oyunun da: fiyat, bitirme süresi, ProtonDB ve başarımlar. Gizli olanlar siz dokunana kadar kapalı kalır. Android uygulamasında da aynı sayfalar var.
@@ -599,12 +638,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Uygulamanın dışında da:** Kilit ekranında ve Dynamic Island'da canlı etkinlik, araç takımları, Denetim Merkezi'nde düğmeler, Siri ve Kestirmeler, titreşim. Hepsi ayarlardan kapatılabilir veya değiştirilebilir.
 - **Dürüst olmak gerekirse:** Sideloadly ile kurulunca araç takımları muhtemelen sayılar yerine yalnızca bir ipucu gösterecek, çünkü imzasız dosyada Apple'ın ortak klasör izni yok. Ekler şimdiye kadar yalnızca Apple'ın simülatöründe çalıştı, gerçek bir iPhone'da değil.
 
-## [4.4.7] – 2026-12-23
+## [2.0.4] – 2026-12-23
 
 ### İyileştirildi – Önce pencere, sonra gerisi
 - Python programı daha hızlı başlıyor: önce pencere, genel bakış ve çalışan oyunlar, gerisi sırayla.
 
-## [4.4.6] – 2026-12-23
+## [2.0.3] – 2026-12-23
 
 ### Yeni – Telefonla Steam girişi
 - **Bilgisayara gitmek yerine tek dokunuş:** Steam girişinin süresi dolduğunda telefon uygulaması hangi bilgisayarın istediğini gösterir. Tek dokunuş resmi Steam uygulamasını açar, orada onaylarsınız ve Free Packages kaldığı yerden devam eder.
@@ -612,12 +651,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Kendini yeniler:** Bilgisayar onaylanan girişi AES-256 ile şifreli saklar ve tarayıcı olmadan yeniler. Bu kapatılabilir. Telefona bildirim, bekleme süresi ve Steam'in gösterdiği ad da ayarlanabilir.
 - **Dürüst olmak gerekirse:** Steam'den bağlantı alma gerçekten test edildi. Onaydan sonraki her şey şimdiye kadar yalnızca taklit bir Steam ile test edildi.
 
-## [4.4.5] – 2026-12-23
+## [2.0.2] – 2026-12-23
 
 ### İyileştirildi – Daha az bellek
 - **Büyük önbellekler RAM'de yalnızca bir kez durur:** iki program da tüm Steam kataloğunun ve tüm fiyatların metin olarak ikinci bir kopyasını tutuyordu. Artık yok; kaydederken yalnızca değişen yazılır.
 
-## [4.4.4] – 2026-12-23
+## [2.0.1] – 2026-12-23
 
 ### Eklendi – Sıralama avcısı klasik pencerede
 - **Klasik pencerenin istatistik sayfasında:** Toplam oynama süresi, tempo, saniyesine kadar geri sayım, unvan ve tüm hedefler artık orada da var; ayarlarda kendi grubu bulunuyor. Küçük pencerede sayfa her şeyi sıkıştırmak yerine kayıyor.
@@ -626,31 +665,31 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Tek bir toplam süre:** Toplam oynama süresi kutusu, sıralama avcısıyla aynı oyunları ve saatleri sayar; ikisi her zaman aynı sayıyı gösterir.
 - **Durum satırında tek dil:** Steam'in neden başka ücretsiz paket kabul etmediği hep İngilizce yazıyordu. Artık satırın tamamı senin dilinde, 17 dilin hepsinde.
 
-## [4.4.3] – 2026-12-23
+## [2.0.0] – 2026-12-23
 
 ### Düzeltildi – Steam girişi artık programı durdurmuyor
 - **Zamanında yenilenir:** Steam girişinin süresi dolmadan en fazla üç saat önce program, Free Packages'ı kesmeden arka planda yenisini alır. Bunun için giriş yaparken bir kez *Beni hatırla* seçeneğini işaretleyin. Küçük tarayıcı penceresi artık düzgün kapatılıyor, böylece giriş gerçekten korunuyor.
 - **Yalnızca Free Packages bekler:** yine de yeniden giriş yapmanız gerekirse oyun süresi ve başarımlar devam eder. Girişten sonra Free Packages aynı paketten sürer. Artık hiçbir mesaj programın tamamını durdurmuyor.
 
-## [4.4.2] – 2026-12-23
+## [1.9.9] – 2026-12-23
 
 ### Yeni – 33. oyunu kendin başlatıyorsun
 - **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.
 - **Yer açma (isteğe bağlı):** istersen hedefine en uzak olan bekleyen oyun yer açar. Saatlerini korur ve sen oyununu kapatınca devam eder. Hangi oyunun çekileceği, kaç oyundan sonra, ne kadar çabuk ve ne sıklıkta bildirileceği ayarlanabilir.
 
-## [4.4.1] – 2026-12-23
+## [1.9.8] – 2026-12-23
 
 ### Yeni – Her çalışma kaydedilir
 - **İki program da not tutar:** hangi oyunun ne zaman çalıştığı ve ücretsiz bir paketin ne zaman alındığı artık kalıcı olarak saklanır: veri klasöründe yıl başına küçük bir dosya (`play_history_2026.json`). Bilgisayarında kalır.
 
-## [4.4.0] – 2026-12-23
+## [1.9.7] – 2026-12-23
 
 ### Yeni – Tek düğme her şeyi durdurur
 - **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.
 - **Her şeyi durdur ve çık:** her şeyi düzgünce bitirir, kaydeder ve ardından arka plandakilerle birlikte programı gerçekten kapatır. X'in aksine asla yalnızca saatin yanına gizlenmez.
 - **Seçim senin:** neyin durdurulacağı, önce sorulup sorulmayacağı, otomatik başlatmaların ne kadar bekleyeceği ve oyunların kapanmak için ne kadar süresi olduğu. Her iki düğme de saatin yanındaki simgenin menüsünde bulunur.
 
-## [4.3.9] – 2026-12-23
+## [1.9.6] – 2026-12-23
 
 ### Yeni – Günaydın raporu
 - **Her sabah telefonunda:** son rapordan beri kaç saat eklendiği ve hangi oyunlarda, yeni ücretsiz oyunlar, başarımlar, hatalar ve şu anda ne çalıştığı. Rapor telefon uygulamasına gelir; push mesajları açıksa ntfy üzerinden de gelir.
@@ -658,20 +697,20 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Evinden çok az şey çıkar:** ntfy sunucusundan geçenler yalnızca sayı içerir. Oyun adları oraya yalnızca sen açarsan gider.
 - **Sen karar verirsin:** saat ve günler, içerik, kaç ad, PC kapalıysa ne kadar geç gelebileceği, hiçbir şey olmadıysa mesaj gelmemesi. Bir düğme raporu istediğin an gösterir.
 
-## [4.3.8] – 2026-12-23
+## [1.9.5] – 2026-12-23
 
 ### Yeni – Sıralama avcısı
 - **Canlı geri sayımla toplam oynama süresi:** istatistik sayfası tüm kütüphanenin saatlerini çevrimdışı toplar ve sonraki hedefe kalan süreyi saniyesine kadar sayar: 10.000, 20.000, 50.000 … ya da istersen her 2.000 saatte bir. Geri sayım yalnızca oyunlar çalışırken ilerler.
 - **Gerçek tempon:** program 32 oyunun gece gündüz çalıştığını varsaymak yerine günde gerçekten kaç saat biriktiğini ölçer. Oynama süresi hedefin sonraki dönüm noktasından önce doluyorsa bunu söyler. Yanında bir unvan da var: “Çaylak” ile “Saatlerin efendisi” arasında.
 
-## [4.3.7] – 2026-12-23
+## [1.9.4] – 2026-12-23
 
 ### Yeni – Uygulama kendi oyun süresini izliyor
 - **Kendisi fark eder:** uygulama her 10 dakikada bir Steam'e kendi saatlerini sorar. Oyunlar çalıştığı hâlde iki saat boyunca süre eklenmezse, tek tek oyunlar süre almazsa veya Steam ile fark 3 saati aşarsa haber verir. Mesaj günlüğe, bilgisayara ve telefona gelir, ardından her şeyin düzeldiği bildirilir.
 - **Neredeyse hiç yanlış alarm yok:** Steam çoğu zaman geç bildirir. Bu yüzden yalnızca gerçek çalışma süresi sayılır, uyarı için art arda birkaç şüpheli kontrol gerekir, duraklama, uyuyan bilgisayar veya Steam'den gelmeyen yanıtlar beklemeyi baştan başlatır ve uygulama Steam'in olağan gecikmesini öğrenir.
 - **Seçim sizin:** tüm sınırlar ayarlarda “Tuzak teli” altındadır. İsterseniz uygulama sessiz kalan bir oyunu bir kez yeniden başlatır. Steam Web API anahtarı gerekir; aileden ödünç alınan oyunlar kontrol edilemez.
 
-## [4.3.6] – 2026-12-23
+## [1.9.3] – 2026-12-23
 
 ### Yeni – Envanterin artık kendi sayfası var
 - **Hepsi tek listede:** ana penceredeki yeni *Envanter* sayfası bütün Steam envanterlerini bir arada gösterir: kartlar, arka planlar, ifadeler, kart paketleri ve oyunlarının eşyaları. Steam kesintilerinden sonraki değeriyle, liste olarak ya da oyuna göre toplanmış; oyun, tür, durum ve fiyat filtreleriyle.
@@ -680,7 +719,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Kendi kuralları:** en düşük fiyat, kalacak kopyalar, türler, günlük sınırlar, aralar, sütunlar ve çift tıklama doğrudan sayfada ayarlanır. Pazar penceresi kendi, daha temkinli kurallarını korur. Liste CSV dosyası olarak kaydedilebilir.
 - **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
 
-## [4.3.5] – 2026-12-23
+## [1.9.2] – 2026-12-23
 
 ### Yeni – Steam Deck'te idle durumu
 - **Doğrudan Oyun Modunda:** Decky Loader için bir eklenti, hızlı erişim menüsünde (… düğmesi) bilgisayarın ne yaptığını gösterir: oynama süresi, başarımlar, ücretsiz paketler, kalan süre ve çalışan oyunlar. Bunları başlatıp durdurabilir ve bir şey bittiğinde haber verir.
@@ -688,20 +727,20 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **İstediğin gibi:** neyin gösterileceği, hangi bildirimlerin geleceği, ne sıklıkla bakılacağı ve dil, önerilen değerlerle ayarlanabilir.
 - **Henüz gerçek bir Steam Deck'te denenmedi:** bilgisayar programının gerçek parçası ve taklit bir Steam ekranıyla test edildi. Deck'inde yanlış görünenleri lütfen bildir.
 
-## [4.3.4] – 2026-12-23
+## [1.9.1] – 2026-12-23
 
 ### Eklendi – Takas botundaki eksik kartlar
 - **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez.
 - **Siteyi yormaz:** tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`).
 
-## [4.3.3] – 2026-12-23
+## [1.9.0] – 2026-12-23
 
 ### Yeni – Bitirme süresi, Steam Deck ve ProtonDB filtre olarak
 - **Mağaza aramasında:** iki yeni sütun: bitirme süresi ve *ProtonDB* (bir oyunun Linux'ta ve Steam Deck'te ne kadar iyi çalıştığı). İkisi de sıralanabilir, formda süzülebilir ve arama satırına yazılabilir, örneğin `deck:verified beat<=10` veya `proton:gold`. *Bitirme sürelerini ve ProtonDB'yi yükle* düğmesi geçerli aramadaki oyunları sorgular.
 - **Koleksiyon kurallarında:** bitirme süresi, bunun oynanan kısmı, son oynamadan bu yana geçen günler ve ProtonDB yeni koşullardır; böylece “Steam Deck onaylı ve 10 saatten kısa” tek bir kuraldır. Yeni şablonlar arasında *Ustalaşılan* (%100 başarım ve bitirme süresinden uzun oynanmış) ve *Yarım bırakılan* (başlanmış, bitmemiş ve aylardır dokunulmamış) var.
 - **Diğer sitelere saygı:** ProtonDB'ye her seferinde tek oyun sorulur ve yalnızca diğer tüm koşulları sağlayan oyunlar için. Yanıtlar saklanır. Bir not eksik olduğu sürece koleksiyon yazma kilitli kalır, böylece hiçbir oyun yanlışlıkla çıkmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da elle girdiğin sürelerden gelir.
 
-## [4.3.2] – 2026-12-23
+## [1.8.9] – 2026-12-23
 
 ### Yeni – Kartlar ve pazar için daha fazlası
 - **En yüksek alım emri:** envanter, birinin bir eşyaya şu anda ne ödeyeceğini gösterir. *Alım emirlerine sat* hemen bu fiyattan satar, ama yalnızca en ucuz teklifin senin belirlediğin bir oranından itibaren (varsayılan %70).
@@ -712,7 +751,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 ### Düzeltildi – Envanter, kartlar ve pazar girişini yeniden tanıyor
 - **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 ### Yeni – Telefona anlık bildirimler
 - **Telefon uygulaması kapalıyken bile ulaşır:** bir oyun hedefine ulaştı, her şey bitti, bir şey durdu, yeni ücretsiz paketler eklendi. Mesaj artık dışarıdayken de, telefon uygulaması çalışmadan size ulaşır.
@@ -721,25 +760,25 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Telefondan da:** telefon uygulamalarında bildirimleri açan, kanalı gösterip kopyalayan ve deneme gönderen yeni bir bölüm var.
 - **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
 
-## [4.3.0] – 2026-12-23
+## [1.8.7] – 2026-12-23
 
 ### Düzeltildi – Saatin yanındaki simge
 - **Saatin yanındaki simge:** artık program çalıştığı sürece orada. Şimdiye kadar yalnızca pencere gizliyken ya da X veya küçült düğmesi pencereyi oraya gizleyecek şekilde ayarlıyken görünüyordu. Ayarlardan kapatılabilir (`tray_always`).
 - **Kendiliğinden geri gelir:** oturum açtıktan sonra görev çubuğu henüz hazır değilse ya da yeniden başlarsa program simgeyi geri koyar. Windows onu ^ okunun arkasına gizlerse yeni bir düğme doğru Windows sayfasını açar, çünkü bunu yalnızca sen değiştirebilirsin.
 
-## [4.2.9] – 2026-12-23
+## [1.8.6] – 2026-12-23
 
 ### Düzeltildi – Pencere eski hâliyle geri geliyor
 - **Simge durumundayken yapılan güncellemeden sonra:** bir güncelleme kurulurken pencere simge durumundaysa, ekranı kaplamak yerine küçük geri geliyordu. Program artık pencerenin simge durumuna küçültülmeden önceki hâlini hatırlıyor.
 
-## [4.2.8] – 2026-12-23
+## [1.8.5] – 2026-12-23
 
 ### Yeni – Güncellemeler kendini bildirir (push)
 - **Sormak yerine haber almak:** *Ayarlar → Güncellemeler → Çalışırken* altında yeni seçenek: “Yeni sürüm çıkar çıkmaz (push)”. Program, ücretsiz ntfy.sh hizmetine bir hat açık tutar ve bir sürüm hazır olunca haber alır. Bakma, indirme ve denetleme yine GitHub'da yapılır; bir ileti kaybolursa diye günde bir kez kendisi de bakar. ntfy.sh IP adresinizi gördüğü için siz seçene kadar kapalıdır.
 - **5 dakikada bir, 5 dakikada bir demektir:** gün, saat ve dakikalı sabit zaman kaldırıldı. Onu seçtiyseniz artık yanındaki aralık geçerlidir.
 - **Yalnızca işe yarayanlar:** klasik pencere, seçiminizle etkisi olmayan güncelleme seçeneklerini gizler.
 
-## [4.2.7] – 2026-12-23
+## [1.8.4] – 2026-12-23
 
 ### Yeni – Yeni ücretsiz paketler Steam'den canlı
 - **Bir sonraki arama yerine dakikalar:** Steam, mağazasında değişen her şeyin herkese açık bir listesini tutar. Program artık bu listeyi beş dakikada bir okur ve yeni bir ücretsiz paket, Free Packages'ta bekleyen binlercesinin önüne, sıranın başına geçer. Şimdiye kadar ancak bütün liste yeniden arandığında ortaya çıkıyordu.
@@ -748,54 +787,54 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Steam kataloğu da güncel kalır:** aynı liste az önce değişen her oyunu, DLC'yi ve demoyu bildirir. Steam kataloğu açıksa program bunlara mağazadan bakar ve yanıtları doğrudan önbelleğe yazar: fiyat, indirim, çıkış tarihi, incelemeler, yeni oyunlar. Normal katalog güncellemesi, Steam listesinin artık kapsamadıkları için çalışmaya devam eder.
 - **Karar senin:** Free Packages'taki yeni *Steam'den canlı* kutusunda dokuz seçenek: ne sıklıkta bakılacağı, neyin başa geçeceği, neyin bildirileceği, Free Packages çalışmıyorken bile bulguların hemen alınıp alınmayacağı (varsayılan olarak kapalı) ve her şeyin ne kadar süre hatırlanacağı.
 
-## [4.2.6] – 2026-12-22
+## [1.8.3] – 2026-12-22
 
 ### Yeni – Tüm klasörler için tek yer
 - **Her klasör kendi yerinde:** ayarlar ve ilerleme, önbellekler, mağaza resimleri, kayıt yedekleri, ekran görüntüleri ve günlükler tek bir genel bakışta durur. Her birinin kendi yeri olabilir ya da hepsi tek klasöre gider. *Varsayılan* her birini istediğiniz an geri getirir.
 - **Kopyala, karşılaştır, ancak ondan sonra sil:** yeni yerleri seçip onaylayın. Program her dosyayı kopyalar, kopyayı asılla karşılaştırır ve aslı ancak ondan sonra siler. Bir sorun çıkarsa her şey olduğu yerde kalır. Ayarlar ve önbellekler için program bir kez yeniden başlar; çalışan oyunlar devam eder.
 - **Yeni kuruluma hazır:** seçilen klasörde programın ayarları veya önbellekleri zaten varsa bunları kullanmayı mı yoksa kenara ayırmayı mı istediğinizi sorar. Böylece başka bir sürücüdeki önbellekler Windows yeniden kurulduktan sonra da kullanılabilir.
 
-## [4.2.5] – 2026-12-22
+## [1.8.2] – 2026-12-22
 
 ### Düzeltildi – Oynama süresi bir kez sayılıyor
 - **Güncellemeden sonra:** güncelleme sırasında çalışmaya devam eden oyunlar yeniden doğru saatleri gösteriyor. Önceden oynanmış süre iki kez sayılabiliyordu; bir oyun yalnızca 22 saati varken 29,5 saat gösteriyordu. Oyunlar her zaman doğru anda bitti, yalnızca gösterim yanlıştı. Flutter uygulamasında bu yalnızca 0 saatte başlatılan oyunlarda oluyordu.
 
-## [4.2.4] – 2026-12-22
+## [1.8.1] – 2026-12-22
 
 ### Düzeltildi – Güncellemeden sonra Free Packages
 - **Kayıtlı oturum olmadan da devam eder:** Steam oturumunu hatırlama kapalıysa Free Packages güncellemeden sonra kapalı kalabiliyordu, çünkü programın iki bölümü oturumu mini tarayıcıdan aynı anda okuyup birbirini engelliyordu. Artık biri diğerini bekliyor.
 - **Yavaş başlangıç sorun değil:** Flutter uygulaması Free Packages'ı sessizce atlamak yerine kütüphaneyi ve oturumu bekler.
 
-## [4.2.3] – 2026-12-22
+## [1.8.0] – 2026-12-22
 
 ### Düzeltildi – Otomatik güncellemeler ve Free Packages
 - **Free Packages artık güncellemeleri bekletmiyor:** çalışan Free Packages, yalnızca Steam'in molasının bitmesini beklerken bile meşgul sayılıyordu ve bu çoğu zaman saatler sürer. Bu yüzden otomatik güncellemeye hiç sıra gelmiyordu. Artık bu mola sırasında kurulur; o anda paket alınıyorsa en fazla on dakika bekler.
 - **Kaldığı yerden devam eder:** güncellemeden sonra Free Packages, molanın kalanı ve daha önce alınan paket sayısıyla kendiliğinden sürer.
 
-## [4.2.1] – 2026-12-22
+## [1.7.8] – 2026-12-22
 
 ### Düzeltildi – Mağaza resimleri: “Steam yanıt vermiyor”
 - **Steam taşındı:** Steam’in resim sunucusunun yeni bir adresi var ve eski adreste yalnızca “taşındı” yanıtını veriyor. Program bu yönlendirmeyi izlemiyordu, bu yüzden yükleme daha deneme resimlerinde başarısız oluyordu. Artık yeni adresi kullanıyor ve sonraki bir taşınmayı kendiliğinden izliyor, ama yalnızca Steam sunucularına.
 - **İleti gerçek nedeni söylüyor:** yalnızca “Steam yanıt vermiyor” yerine ne olduğunu gösteriyor, örneğin `HTTP 301` veya `TimeoutError`.
 - **Kaybolan tek bir resim artık her şeyi durdurmuyor:** başlangıçtan önceki ölçüm, tek tük başarısız deneme resimlerine dayanıyor.
 
-## [4.2.0] – 2026-12-22
+## [1.7.7] – 2026-12-22
 
 ### Yeni – Telefondaki gibi otomatik güncellemeler
 - **Üç düzey:** kapalı, yalnızca indirip haber ver (önceki gibi) veya kendiliğinden kur. Çalışan oyunlar devam eder; pencere birkaç saniye kaybolur ve aynı yere geri gelir, gizliyse gizli kalır.
 - **Uygun bir an:** kendiliğinden kurulum, programı bir süre kullanmamanı bekler. Şunları da seçebilirsin: bilgisayar başında kimse yokken, hiçbir oyun çalışmıyorken, yalnızca açılıştan hemen sonra veya hemen; ayrıca yalnızca belirli saatlerde. Önce *Sonra* düğmeli bir bildirim gelir ve başarısız olan bir sürüm asla kendiliğinden yeniden denenmez.
 - **Ne zaman ve ne sıklıkla arar:** her dakikadan birkaç ayda bire kadar ya da sabit bir gün ve saatte. Kısa aralıklarda yalnızca en yeni sürümün numarası okunur, böylece GitHub sınırına ulaşılmaz.
 - **Artık Windows sorusu yok:** program tüm kullanıcılar için kuruluysa güncellemelere ayarlardan bir kez izin verebilirsin. Windows Görev Zamanlayıcı'daki bir görev o zaman tek bir şey yapar: bu programın en yeni tamamlanmış sürümünü GitHub'dan indirir, denetler ve yerine koyar. İzni istediğin an geri alabilirsin; programın kendisi yine yönetici hakları olmadan çalışır.
-- **Son bir tıklama:** 4.2.0 adımı için hâlâ sana ihtiyaç var. Tüm seçenekler `config.json` içinde (`update_mode`, `update_check_*`, `update_install_when` ve diğerleri).
+- **Son bir tıklama:** 1.7.7 adımı için hâlâ sana ihtiyaç var. Tüm seçenekler `config.json` içinde (`update_mode`, `update_check_*`, `update_install_when` ve diğerleri).
 
-## [4.1.8] – 2026-12-22
+## [1.7.5] – 2026-12-22
 
 ### Düzeltildi – Lisansı olmayan oyunlar sonsuza dek “açık” kalıyordu
 - **Sonsuza dek açık yerine kontrol edildi:** ücretsiz hafta sonu, iade veya ödünç sonrasında oyun, Steam onu artık başlatmasa da listede kalır. Böyle oyunlar her turda hata verip *Açık* bölümüne dönüyordu, örneğin ücretsiz hafta sonundan sonra Palworld. Artık *Lisans yok* notuyla *Kontrol edildi* sayılıyorlar.
 - **Kendiliğinden geri gelirler:** oyun senin olur olmaz ya da 7 gün sonra Steam'e yeniden sorulduğunda. Gün sayısı ayarlanabilir, denetim kapatılabilir (`config.json` içinde `licence_check`, `licence_retry_days`). Bir oyunu elle başlatmak Steam'e her zaman yeniden sorar.
 - **Hiçbir şey aşılmaz:** program bu oyunları rahat bırakır. *Kontrol edildi – korumalı* sekmesinin adı artık yalnızca *Kontrol edildi*.
 
-## [4.1.7] – 2026-12-22
+## [1.7.4] – 2026-12-22
 
 ### Yeni – Tüm Steam mağazasının resimleri önceden
 - **Bütün mağaza diskinizde:** ayarlardaki bir seçenek, tüm Steam mağaza sayfalarının resimlerini tek bir dosyaya yükler. Mağaza araması ve Free Packages resimlerini böylece hemen, internet olmadan da gösterir. Varsayılan olarak kapalıdır.
@@ -804,20 +843,20 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Durdurun ve sürdürün:** istediğiniz an duraklatın, yeniden başlatınca kaldığı yerden devam eder. İki program aynı dosyayı kullanır ve hiçbir resmi iki kez yüklemez. Silmeden önce her zaman sorulur.
 - **Resimler için daha fazla bellek:** 64 yerine 256 MB, en fazla 8 GB (`qt_pic_memory_mb`). Klasik Python penceresi resim göstermez, ama diğerleri için yükleyebilir.
 
-## [4.1.6] – 2026-12-22
+## [1.7.3] – 2026-12-22
 
 ### Yeni – Kurulum, oyunlar çalışırken günceller
 - **Oyunlar sürer:** oyunlar çalışırken yeni bir Windows veya Linux kurulumu başlatabilirsiniz. Program oyunlarını devreder ve yalnızca penceresini kapatır, kurulum dosyaları değiştirir, program yeni sürümde kendiliğinden geri gelir ve oyunları yeniden devralır.
 - **Güvenli geri dönüş:** program yanıt vermezse veya iki pencere açıksa kurulum eskisi gibi sorar ve önce programı kapatır. Kurulum iptal edilir veya çökerse program yine de geri gelir.
 - **Ayarlanabilir:** kurulum penceresinde ve ayarlarda birer anahtar, ayrıca programın kurulumu ne kadar bekleyeceği (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
-- **Bir sonraki güncellemeden itibaren:** bunun için çalışan program 4.1.6 veya daha yeni olmalıdır. Kurulumla 4.1.6 sürümüne geçiş onu son bir kez kapatır.
+- **Bir sonraki güncellemeden itibaren:** bunun için çalışan program 1.7.3 veya daha yeni olmalıdır. Kurulumla 1.7.3 sürümüne geçiş onu son bir kez kapatır.
 
-## [4.1.5] – 2026-12-22
+## [1.7.2] – 2026-12-22
 
 ### Düzeltildi – Pencere değiştirince oyunlar çalışmaya devam eder
 - **Değişimden sonra yanlış alarm yok:** yeniden başlatma, güncelleme veya yeni ve klasik pencere arasında geçişten hemen sonra Steam önceki programın oyunlarını hâlâ gösterir. Sonraki program bunları başka bir cihazdaki oyunlar sanıp her şeyi durduruyordu. Artık iki program da kendi oyunlarını not eder (`own_games.json`) ve tanır.
 
-## [4.1.4] – 2026-12-22
+## [1.7.1] – 2026-12-22
 
 ### Yeni – Tüm değişiklik günlüğünü gösteren güncelleme penceresi
 - **Artık boş güncelleme yok:** yeni bir sürüm, Windows dosyalarından 10 ila 30 dakika önce GitHub'da görünür. Bu sürede program yalnızca indirme sayfasını sunabiliyordu. Artık en yeni tamamlanmış sürümü alıyor, daha yenisinin hazırlandığını söylüyor ve kendiliğinden yeniden bakıyor.
@@ -826,14 +865,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Ayarlanabilir:** tamamlanmış sürümü almak, en yenisini beklemek veya dosyası gelir gelmez almak, ne sıklıkla bakılacağı, günlüğün dili ve diğer programla yeni testlerin gösterilip gösterilmeyeceği (`config.json` içinde `update_*`).
 - **Sürümler hazır olunca görünür:** yeni bir sürüm, tüm Windows dosyaları eklenene kadar GitHub'da ön sürüm olarak işaretlenir. Böylece programın eski sürümleri de onu artık çok erken görmez.
 
-## [4.1.3] – 2026-12-22
+## [1.7.0] – 2026-12-22
 
 ### Düzeltildi – Birbirinin önüne geçen işlevler
 - **Takas kartları yine yerini alıyor:** *ortak yerler* açıkken oyun süresi tüm yerleri tutuyor, kart çalışması sonsuza dek bekliyordu. Artık bir oyun süresi oyunu yer açıyor.
 - ***Ortak yerleri* kapatmak hemen etkili:** fazla oyunlar durur. Önceden normal sınır daha düşük olsa da 32'ye kadar oyun çalışmaya devam ediyordu.
 - **Kütüphane yüklenirken değiştirilen hedef:** program yeni hedef için yeniden soruyor. Önceden oyunlar eski hedefle ya da hedefsiz çalışabiliyordu.
 
-## [4.1.2] – 2026-12-22
+## [1.6.9] – 2026-12-22
 
 ### Yeni – Steam ailesinden oyunlar
 - **Oyunun kime ait olduğu görünüyor:** Steam ailenin ödünç verdiği oyunlar artık sahipleriyle birlikte kütüphanede yer alıyor. Bir tablo kimin ne kadar oyuna sahip olduğunu, paylaştığını ve ödünç aldığını, ayrıca ailenin hangi oyunlarını neden oynayamadığını gösteriyor.
@@ -841,7 +880,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Değişen davranış:** yüklü ödünç oyunlar şimdiye kadar fark edilmeden çalışıyordu. Artık sen izin verene kadar bekliyorlar. Tek bir oyunu elle başlatmak her zaman mümkün.
 - **Yalnızca okur:** program kimseyi davet etmez, kimseyi çıkarmaz ve hiçbir şeyi onaylamaz. Steam girişi gerekir ve Steam şu anda kimin oynadığını söylemez. Şimdilik yalnızca taklit yanıtlarla denendi, gerçek bir aileyle değil.
 
-## [4.1.1] – 2026-12-22
+## [1.6.8] – 2026-12-22
 
 ### Yeni – Eksik oyun resimleri tamamlanıyor
 - **Resim olmayan yerlerde resim:** Steam yeni oyunların resimlerini yeni türde bir adreste tutuyor, bu yüzden Flutter'da boş kalıyorlardı. Artık iki program da adresi anahtarsız olarak Steam'den öğreniyor.
@@ -851,20 +890,20 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 ### Değişti – QR kodları
 - **Kopya yerine resmî paket:** telefon için QR kodu artık kaynak kodumuzdaki bir kopyadan değil, `qrcodegen` 1.8.0 paketinden (Project Nayuki, MIT) geliyor. Kod eskisiyle aynı görünür.
 
-## [4.0.9] – 2026-12-22
+## [1.6.6] – 2026-12-22
 
 ### Eklendi – Boş başarım yerlerini oyun süresi için kullan
 - **Ortak yerler (oyun süresi + başarımlar):** Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gereken sayıda oyun duraklatılır, başarımlar açılır ve yer geri verilir. Her iki mod da çalışıyor olmalıdır.
 - **Varsayılan olarak kapalı, her şey ayarlanabilir:** yer sayısı, hangi oyunun yer açacağı (varsayılan: hedefinden en uzak olan), kaç bekleyen oyundan itibaren, bitmek üzere olan oyunların korunması, yerin ne zaman geri verileceği ve yavaş açmalar için ayrı bir sınır. Aynı anda birden çok başarım oyunu o kadar yer ödünç alır. Duraklatılan oyunlar önce devam eder (`config.json` içinde `slot_share*`).
 
-## [4.0.8] – 2026-12-22
+## [1.6.5] – 2026-12-22
 
 ### Eklendi – En hızlı %100, rehber arama ve zaman içinde başarımlar
 - **Hangi oyun neredeyse bitti?** Genel bakıştaki ve istatistiklerdeki *En hızlı %100 …*, bitmemiş oyunlarını geriye ne kadar kaldığına göre sıralar; hesap, eksik başarımlarının dünya geneli açılma oranlarına dayanır. Çaba, oyunları karşılaştırmak için bir puandır, saat sayısı değildir.
 - **Her başarım için bir rehber:** *Rehber ara*, tam olarak bu başarımı Steam, Google, DuckDuckGo, Bing, YouTube veya kendi adresinde arar. Bu düğme klasik Python penceresinde de var; liste ve grafik yalnızca yeni pencerede ve Flutter'da bulunur.
 - **Zaman içinde başarımlar:** istatistiklerdeki çubuk grafik, açtığın başarımları gün, hafta, ay veya yıl olarak gösterir; en iyi gün ve art arda günler de yer alır. API anahtarı varsa tarihler Steam'den, yoksa bu bilgisayardaki Steam istemcisinin dosyalarından gelir. Tüm seçenekler ayarlardadır (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
-## [4.0.7] – 2026-12-22
+## [1.6.4] – 2026-12-22
 
 ### Eklendi – Oyunu bitirmek için gereken süre kadar idle
 - **Yeni hedef:** Her oyun, bitirmek için gereken süreye ulaşana kadar çalışır: hikâye, ekstralarla hikâye veya %100. Yüzde, ek saat, alt ve üst sınır ile ayarlanır.
@@ -872,7 +911,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yeni sütun:** Kütüphane bu süreyi, bilinir bilinmez oynanan saatlerin yanında gösterir. Sıralanabilir, aranabilir ve kapatılabilir.
 - **Bilmekte fayda var:** IGDB bölümü taklit yanıtlarla test edildi, henüz gerçek bir anahtarla değil. Süresi olmayan oyunlar atlanır ya da sabit hedef oynama süresini kullanır, nasıl istersen. Seçenekler: `config.json` içinde `beat_*`.
 
-## [4.0.6] – 2026-12-22
+## [1.6.3] – 2026-12-22
 
 ### Eklendi – Ekran görüntüleri ve Atölye dosyaları tek pencerede
 - **Bu bilgisayardaki tüm ekran görüntüleri:** oyuna göre sıralı, önizleme, arama, filtre ve boyutla. Oyun adları bilgisayarından gelir, yani çevrimdışı da çalışır.
@@ -884,7 +923,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 ### Düzeltildi
 - **Linux kurulumu:** animasyonlu pencere artık yalnızca derlendiği bilgisayarda değil, her bilgisayarda açılıyor.
 
-## [4.0.5] – 2026-12-22
+## [1.6.2] – 2026-12-22
 
 ### Eklendi – Steam etkinlik yardımcısı
 - **Ne var, ne kaldı:** *Ayarlar → Steam etkinlikleri* şu anki Steam indirimini, ücretsiz öğelerinden kaçına sahip olduğunu, bugün ne yapıldığını ve sonraki indirimlerin, festivallerin ve Next Fest'in tarihlerini gösterir.
@@ -892,7 +931,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Asla para, puan ya da oy yok:** hiçbir şey satın alınmaz, puan harcanmaz ve Steam Ödülleri'ndeki oyun sana kalır. Listedeki oyunlar sonrasında görüntülenmiş sayılır. Steam bir şeyi değiştirirse program bunu söyler ve tahmin etmek yerine durur.
 - **Çok sayıda seçenek** *Gelişmiş* altında: hangi liste, günde kaç tane, ara, saat, hangi mesajlar, kaç gün önce (`config.json` içinde `event_*`). İki program ilerlemeyi paylaşır, hiçbir şey iki kez yapılmaz. Taklit bir Steam ile denendi; giriş gerektiren adımlar henüz gerçek bir hesapta çalışmadı.
 
-## [4.0.4] – 2026-12-22
+## [1.6.1] – 2026-12-22
 
 ### Eklendi – Koleksiyon kartları, envanter ve Topluluk Pazarı tek pencerede
 - **Envanter ve pazar** (koleksiyon kartlarının yanında): tüm Steam eşyaların; en ucuz teklif, Steam kesintilerinden sonra eline geçen tutar, mücevher değeri ve satmanın mı yoksa mücevhere çevirmenin mi daha çok getirdiği. Rozetlerde hangi kartların eksik olduğu ve fiyatları görünür. Kendi ilanların en ucuz teklifle karşılaştırılır.
@@ -900,7 +939,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Kartları istediğin sırayla topla:** yedi sıralama (en az kart kalan, en az oynanan, rastgele …) ve isteğe bağlı ısınma: önce birçok oyun, kartları düşebilene kadar yan yana çalışır.
 - **Ayarlanabilir:** fiyat kuralı, en düşük fiyat, molalar, sınırlar ve daha fazlası (`config.json` içinde `market_*`, `cards_order`, `cards_warmup_*`). Örnek verilerle denendi, Steam'de gerçek bir satışla henüz denenmedi.
 
-## [4.0.3] – 2026-12-22
+## [1.6.0] – 2026-12-22
 
 ### Yeni – Linux için tek animasyonlu Setup
 - **İki yerine tek dosya:** `…-Linux-Setup.run` iki programı da x86_64 ve ARM64 için içerir ve doğru olanları kendisi seçer. Önceden her işlemci için ayrı bir indirme vardı.
@@ -908,7 +947,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Onsuz da çalışır:** masaüstü yoksa, GTK 3 yoksa veya pencere açılmazsa basit menü devreye girer. `--yes`, `--all`, `--python` ve `--flutter` eskisi gibi çalışır, `--classic` basit menüyü açar.
 - **Daha düzenli:** Linux'ta kaldırma artık masaüstü kısayolunu da siler ve Setup bir yapay zekâ asistanının bağlantısını artık kesmez.
 
-## [4.0.2] – 2026-12-21
+## [1.5.9] – 2026-12-21
 
 ### Eklendi – Kendi Steam hesapların arasında parolasız geçiş
 - **Giriş yapmak yerine tek tık:** *Ayarlar → Steam hesapları*, Steam'in bu bilgisayarda zaten hatırladığı hesapları gösterir. Program çalışanları durdurur, Steam'i kapatır, diğer hesabı ayarlar ve Steam'i yeniden başlatır. Parolalar asla okunmaz, sorulmaz veya kaydedilmez.
@@ -916,7 +955,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Hiçbir şey kaybolmaz:** iki Steam ayarı her geçişten önce yedeklenir ve hata olursa geri konur, çökme yüzünden yarım kalan geçiş sonraki başlatmada tamamlanır, ardından program gerçekte kimin giriş yaptığını denetler.
 - **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
 
-## [4.0.0] – 2026-12-21
+## [1.5.7] – 2026-12-21
 
 ### Yeni – Anlaşılır oyun kayıtları, hile menüsü ve modlar
 - **Anlamsız karakterler yerine para:** para, deneyim, kurabiye veya küreler sade değerler olarak görünür; hızlı düğmeler (+1.000.000, ×10, Maks.) ve “her şeyi onar” ya da “tüm beceriler” gibi hazır hileler vardır. İlk oyunlar: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
@@ -924,7 +963,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Kendi GitHub deposundan modlar:** tek tıkla kurulur, güncellenir ve kaldırılır, ilki Buckshot Mod Menu. Bir kurulum yalnızca sağlama toplamı GitHub'ın bildirdiğiyle aynıysa başlatılır.
 - **Yalnızca çevrimdışı:** çevrimiçi oyunlar ve hile korumalı oyunlar kilitli kalır. Her kayıt değişiklikten önce yedeklenir, sonra yeniden okunur. Kamyon değerleri gerçek kayıtlarla denendi, ama henüz çalışan oyunda denenmedi. Seçenekler: `config.json` içinde `cheats_*`, kendi oyun açıklamalarınız dahil.
 
-## [3.9.9] – 2026-12-21
+## [1.5.6] – 2026-12-21
 
 ### Yeni – Her iki programda yapay zekâ asistanları ve gerçek bir Claude eklentisi
 - **Flutter'da da:** Flutter programı artık Python programıyla aynı yapay zekâ arayüzüne ve aynı kurallara sahip: yalnızca bu bilgisayar, kendi anahtarı, denetim varsayılan olarak kapalı, başarımlar yalnızca siz *evet* dedikten sonra.
@@ -934,28 +973,28 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Durum satırı, `/sia-reload`, güncellemelere dayanıklı:** Claude Code küçük bir özetle *Steam Idle Automation yüklendi ve çalışıyor* gösterir (17 dil, seçenekler `/sia-bar` ile). `/sia-reload` programa seslenir ve Claude neyin çalıştığını canlı olarak senin dilinde anlatır. Eklenti ve uzantı güncellemeyi atlatır, kendiliğinden yeniden bağlanır ve programı tanımayan bir Claude'a onu açıklar.
 - **Daha anlaşılır sürüm sayfası:** indirme tablosunda her platformun yanında Setup ve Portable için birer kutu var; bağlantılar ve kısa açıklamayla. Her programın ve telefon uygulamasının yine kendi bölümü var; orada yeni bir şey yoksa bunu kısa bir cümle söylüyor.
 
-## [3.9.7] – 2026-12-21
+## [1.5.4] – 2026-12-21
 
 ### Eklendi – Gerçek bir oynanış gibi açma temposu
 - **Dünya geneli açılma oranlarına göre sıra ve aralar:** önce yaygın başarımlar gelir, sıradaki ne kadar nadirse ara o kadar uzun olur. Oyun başına saati veya başarım başına ortalama dakikayı sen belirlersin.
 - **Ya da bir arkadaşın herkese açık profili gibi:** arkadaşın açma zamanlarındaki sıra ve aralar aynen, istersen daha hızlı. Arkadaşta olmayan başarımlar ve profilin göstermediği oyunlar dünya oranlarını izler veya kilitli kalır – seçim senin.
 - **Varsayılan olarak kapalı, her değer ayarlanabilir:** ayarlarda rastgele sapma, en kısa ve en uzun ara ile canlı önizleme sunan yeni *Açma temposu (gerçek oynanış gibi)* grubu (`config.json` içinde `ach_pace_*`). Hariç tutma listesi geçerli kalır, durdurulan çalışma sonra devam eder ve Steam her zamanki gibi gerçek açılma tarihini gösterir.
 
-## [3.9.6] – 2026-12-21
+## [1.5.3] – 2026-12-21
 
 ### Eklendi – Kurallara göre kendiliğinden dolan koleksiyonlar
 - **“Tüm demolar”, “başarımları %100 olan tüm oyunlar”, “%90 ve üzeri puanlı her şey”:** *🏷 Koleksiyonları düzenle* bölümünde her kural bir Steam koleksiyonunu dolu tutar – ya da tür, ana etiket, değerlendirme, içerik türü, çıkış yılı veya geliştirici başına bir tane.
 - **Şablonlar ve kural düzenleyici:** *Şablondan* altında 11 hazır kural ya da 23 koşuldan kendi kuralların (içerik türü, tür, etiketler, değerlendirme, başarımlar, oynama süresi, fiyat, Steam Deck, kendi koleksiyonların …); “hepsi” veya “en az biri” ile birleştirilir. En küçük boyut, “yalnızca en iyi 20” ve istisnalar *Gelişmiş* altındadır; uyan oyun sayısı anında görünür.
 - **Önizleme ve yedek olmadan hiçbir şey yazılmaz:** önizleme giren (＋) ve çıkan (−) her oyunu gösterir, yalnızca değişen koleksiyonlar yazılır ve yedek önce aslıyla karşılaştırılır. Mağaza verileri eksik olduğu sürece yazma kilitlidir. Kendi koleksiyonlarına asla dokunulmaz.
 
-## [3.9.5] – 2026-12-21
+## [1.5.2] – 2026-12-21
 
 ### Eklendi – Başka bir cihazda oynarken duraklatma
 - **Steam Deck, dizüstü veya ikinci bilgisayarınızda bir oyun çalışınca idle duraklar** ve oyunu kapattıktan iki dakika sonra devam eder. Bu programın idle ettiği oyunlar, Steam onları da "oynuyor" gösterse bile asla sayılmaz.
 - **İki kaynak:** oturum açık Steam cihazlarınız (Steam girişi; cihazın adını verir ve Deck'te tam da burada idle edilen oyun çalışsa bile işler) ve Steam profiliniz (Web API anahtarı, herkese açık profil). Yanıt gelmemesi asla "oynamıyor" sayılmaz.
 - **Ayarlanabilir:** *Ayarlar → Başka bir cihazda oynama* altında duraklatma veya yalnızca günlüğe yazma, işlev başına (oynama süresi, başarımlar, kartlar), kontrol aralığı, bekleme süresi, Steam yanıt vermezse ne olacağı, Steam dışı oyunlar, sayılmayacak cihazlar. *Şimdi denetle* Steam'in ne bildirdiğini gösterir. Tüm seçenekler `config.json` içinde (`other_device_*`).
 
-## [3.9.4] – 2026-12-21
+## [1.5.1] – 2026-12-21
 
 ### Eklendi – Free Packages için ince filtre
 - **Puana, etiketlere ve dile göre filtreleme:** Free Packages en düşük puana (olumlu inceleme oranı, en az inceleme sayısı), istenen ve istenmeyen etiketlere ve dillere göre daraltılabilir, istenirse yalnızca tam seslendirmeli olanlar. Kendi incelemesi olmayan DLC ve demolarda ana oyunun puanı geçerlidir. Hiçbir şey atılmaz: filtreyi gevşetin, oyunlar hemen geri gelir.
@@ -964,16 +1003,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
 - **Daha düzenli sürüm sayfası:** her platformun bir Setup ve bir Portable kutusu olan tek bir satırı var. Yeni: her platform için iki programı da içeren bir `…-Portable.zip`. Mac ve iPhone dosyaları sürümden sonra eklenir.
 
-## [3.9.3] – 2026-12-21
+## [1.5.0] – 2026-12-21
 
 ### Düzeltildi – Güncelleme penceresi ve tek tıkla güncelleme
 - **Güncelleme penceresi tüm yenilikleri gösterir:** önce iki programı da ilgilendiren değişiklikler, sonra programın kendi değişiklikleri. Önceden yalnızca kendi bölümünü gösteriyordu – orada da çoğunlukla “Kendine ait değişiklik yok” yazıyordu.
 - **“Tüm kullanıcılar” kurulumlarında da tek tıkla güncelleme:** *Program Files* içinde program kendi dosyalarını değiştiremez; bu yüzden yerleşik güncelleyici vazgeçip yalnızca Setup'ı indiriyordu. Artık Windows bir kez değişikliklere izin verilip verilmediğini sorar (*Evet*), dosyalar saniyeler içinde değiştirilir ve program yeniden başlar – Setup olmadan, çalışan oyunlar sürer. *Hayır* hiçbir şeyi değiştirmez. Güncelleme dosyası değiştirmeden önce bir kez daha denetlenir (SHA-256).
 - **Artık “program çalışıyor, lütfen kapatın” yok:** hâlâ Setup gereken yerde program önce kapanır, sonra onu başlatır; Setup sormak yerine bekler. Güncelleme dosyası henüz yüklenmekte olan yepyeni bir sürüm, dosya hazır olur olmaz sunulur.
 - **Bağlı bir yapay zekâ uygulaması artık “program çalışıyor” sayılmaz:** Claude Desktop ve benzeri uygulamalar küçük, görünmez bir köprüyü (`SteamIdleAutomation.exe --mcp`) açık tutar. Setup bunu program sanıyordu ve kapatılınca yapay zekâ uygulaması şikâyet ediyordu. Artık tek tıkla güncelleme ve Setup sırasında bağlı kalır ve sonrasında çalışmaya devam eder.
-- **3.9.2 veya daha eskisinden gelirken:** eski sürüm hâlâ eski yolla güncellenir; “tüm kullanıcılar” kurulumu Setup'a son bir kez ihtiyaç duyar.
+- **1.4.9 veya daha eskisinden gelirken:** eski sürüm hâlâ eski yolla güncellenir; “tüm kullanıcılar” kurulumu Setup'a son bir kez ihtiyaç duyar.
 
-## [3.9.2] – 2026-12-21
+## [1.4.9] – 2026-12-21
 
 ### Eklendi – Mağaza araması sekmesi
 - **Tüm Steam kataloğunda arama:** yeni bir ana sekme önbellekteki tüm mağaza uygulamalarını çevrimdışı arar – tür, fiyat, indirim, başarım sayısı, inceleme puanı ve sayısı, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncı filtreleri ile bir arama satırı (`kupa>=5000 fiyat<=2`).
@@ -982,7 +1021,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Güncellemeden sonra:** katalog yeni alanları Steam'den bir kez ister (incelemeler, çıkış tarihi, platformlar, etiketler; arka planda yaklaşık 25 dakika). Etiket adları Steam'den gelir ve 7 gün önbellekte kalır.
 - **Testler:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
 
-## [3.9.0] – 2026-12-21
+## [1.4.7] – 2026-12-21
 
 ### Eklendi – Kayıtların kendi sekmesi var
 - **Yeni ana sekme *💾 Kayıtlar*:** kitaplığındaki her oyun tek listede, yanında bu bilgisayarda bulunan kayıtlar (Steam Cloud klasörleri ve Ludusavi konumları): kaynak, dosyalar, boyut, son değişiklik ve şimdiye kadarki yedekler. Ada veya AppID'ye göre ara, tüm oyunları, yalnızca kayıtlı ya da yalnızca kayıtsız olanları göster ve ada, son değişikliğe, boyuta veya AppID'ye göre sırala – o an ne idle'da olursa olsun.
@@ -990,7 +1029,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Oyun listesinde sağ tık:** *✏ Kaydı düzenle…* o oyunun düzenleyicisini hemen açar, *🗂 Kayıtlar …* yedek penceresini oyun seçili olarak açar.
 - **„Gelişmiş“ altında seçenekler, önerilen varsayılanlar:** sekme açılınca otomatik ara, kitaplıkta olmayan oyunların kayıtlarını da listele, yedekleri göster ve çift tıkın ne yapacağı (düzenle, konumlar, klasör, yedek; Flutter programında uzun basma). `config.json` içinde saklanır (`savetab_*`).
 
-## [3.8.9] – 2026-12-21
+## [1.4.6] – 2026-12-21
 
 ### Değişti – Önbellek ve Steam kataloğu tek yerde
 - **Her şey tek grupta:** *Temalar ve Ayarlar → Önbellek ve Steam kataloğu* artık önbellek klasörünü ve depolamayı, Steam kataloğunu (güncelle, yeniden oluştur, fiyatlar), Steam profil kontrolünü, katalog istatistiklerini (açılır, ayrı pencere yok) ve tüm önbelleklerin listesini içeriyor – ① ile ⑤ arasında numaralı, her biri kısa bir açıklamayla. Listede bir önbelleğe tıklamak neyi tuttuğunu ve ne zaman dolduğunu gösterir. Yenileme kuralları, tek tek önbellekler ve hız *Gelişmiş* altında.
@@ -998,7 +1037,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yeni seçenekler:** neyin kontrol edileceği (*yalnızca kütüphanem* veya *önce kütüphanem, sonra kataloğun geri kalanı* – önerilen) ve iki mağaza sayfası arasındaki bekleme (1–60 sn, önerilen 2). İkisi de `config.json` içinde tutulur (`profile_scan_scope`, `profile_page_delay`).
 - **"Uygulama ayrıntıları"nda az kayıt olması normal:** bu önbellek yalnızca ücretsiz paket alırken gerektiğinde ve yalnızca kataloğun yanıtlayamadığı uygulamalar için dolar (ör. bir modun ana oyunu). Açıklama artık bunu söylüyor.
 
-## [3.8.8] – 2026-12-21
+## [1.4.5] – 2026-12-21
 
 ### Düzeltildi – Free Packages çıkmamış oyunları listeliyordu
 - **Yaklaşık 4.600 ölü kayıt daha az:** tüm Steam kataloğu, Steam'in "ücretsiz" dediği her uygulamayı Free Packages listesine ekliyordu – *Çok yakında* olarak duyurulup hiç çıkmamış binlerce oyun dahil. Bunlar için hesaba eklenecek bir şey yok; bu yüzden demo filtresi kapalı olduğu halde liste yaklaşık 24.700'den 29.400'e çıktı (demo yoktu). Katalog artık çıkış durumunu da saklıyor; çıkmamış uygulamalar önbellekte kalır ve Steam onları yayımladığı gün kendiliğinden Free Packages'ta görünür – yeni tarama olmadan.
@@ -1006,73 +1045,73 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Güncellemeden sonra:** katalog ücretsiz uygulamalarının çıkış durumunu Steam'e bir kez sorar (arka planda birkaç dakika); o zamana kadar bu katalog eklemeleri dışarıda kalır.
 - **Testler:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 ### Eklendi – Liquid Glass'lı yeni yerel iPhone uygulaması
 - **Yerel iPhone uygulaması:** iPhone kumandası artık Flutter sürümü yerine gerçek bir SwiftUI uygulaması. iOS 26'da Apple'ın Liquid Glass'ını kullanır (birbirine karışan cam kartlar, cam düğmeler, kaydırırken küçülen sekme çubuğu, sekmelerin üstünde durum çubuğu); iOS 17 ve 18 buzlu cam görür. Eski uygulamanın üzerine kurulduğunda eşleşmiş PC'ler korunur. Ayrıntılar: [mobil uygulama değişiklik günlüğü](CHANGELOG-Mobile.md).
 - **Her görünümde yeni uygulama simgesi:** açık, koyu, renklendirilmiş ve iOS 26 cam simgeleri (şeffaf ve renklendirilmiş), Apple'ın Icon Composer biçiminde.
 - PC programları değişmedi. Klasik Flutter iPhone sürümü All-Files ZIP'inde kalır (`-iOS-Flutter-classic.ipa`); Android, Flutter uygulamasını kullanmaya devam eder.
 
-## [3.8.4] – 2026-12-21
+## [1.4.1] – 2026-12-21
 
 ### Eklendi – Kayıt dosyası düzenleyici
 - **Kayıtların içindeki değerleri değiştirme:** kayıt penceresinde bir oyun seçin → *✏ Kaydı düzenle…*. Düzenleyici oyunun kayıt dosyalarını (Steam Cloud ve Ludusavi konumları, Windows'ta kayıt defteri anahtarları) listeler ve JSON, INI/CFG, XML, plist (XML ve ikili), SQLite, kayıt defterindeki Unity PlayerPrefs ile gzip/zlib ile paketlenmiş kayıtları kendi biçimlerinde açar; geri kalan her şey sayı (8–64 bit, float, double) ve metin aramalı bir hex görünümünde açılır. Yalnızca değiştirilen değerlere dokunulur – dosyanın geri kalanı bayt bayt aynı kalır.
 - **Varsayılan olarak güvenli:** her dosya yazılmadan önce kopyalanır (*Geri al* son kopyayı geri getirir), oyun dosyayı bu arada değiştirdiyse düzenleyici durur, yazma atomiktir ve kaydetmeden önce değişiklikler listelenir. Bul ve değiştir adlar ve değerler üzerinde çalışır (büyük/küçük harf, düzenli ifadeler, tam değer).
 - **22 seçenek, önerilen varsayılanlar:** oyun başına yedek, tam ZIP yedeği, tür denetimi, boyut sınırları, hex genişliği, bayt sırası, JSON girintisi, metin kodlaması, kayıt defteri, kendi biçim kuralları (`sav=json; dat=hex`) – temel görünüm artı "Gelişmiş", hepsi `config.json` içinde.
 
-## [3.8.2] – 2026-12-21
+## [1.3.9] – 2026-12-21
 
 ### Eklendi – Steam Cloud dışındaki kayıtlar (Ludusavi veritabanı)
 - **Açık Ludusavi manifestinden kayıtlar:** kayıt penceresi artık Steam Cloud dışındaki kayıtları da bulur – AppData, Belgeler, oyun klasörü, ayar dosyaları ve (Windows'ta) kayıt defteri anahtarları. Yollar [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) dosyasından gelir (MIT, Matthew T. Kennerly; veriler PCGamingWiki, CC BY-NC-SA 3.0); gerektiğinde indirilir (yaklaşık 18 MB, ~34.000 Steam oyunu), önbellek veritabanında tutulur ve haftada bir yalnızca değiştiyse yenilenir (ETag).
 - **Yedekler PC'ler arasında taşınır:** bulunan her konum taşınabilir bir yolla kaydedilir (`<winAppData>/Oyun`, `<base>/saves` …); böylece başka bir PC'de, kullanıcı adında veya sürücüde geri yükleme doğru yere gider. Her geri yüklemeden önce mevcut durum yedeklenir; bulunmayan konumlar atlanır ve sayılır.
 - **Çok sayıda seçenek, önerilen varsayılanlar:** hangi oyunlar, save/config konumları, diğer sistemler, Proton önekleri, kayıt defteri, Steam'in kendi bulut klasörü, güvenlik frenleri, ek oyun klasörleri, kendi manifest adresi, çevrimdışı dosya yükleme. Temel görünüm artı „Gelişmiş”.
 
-## [3.8.1] – 2026-12-21
+## [1.3.8] – 2026-12-21
 
 ### Eklendi – Idle zamanlamaları: her işlevin ne zaman çalışacağına sen karar ver
 - **Her işlev için kurallar:** *Ayarlar → Idle zamanlamaları* istediğin kadar kural alır (en fazla 50). Her kuralın haftanın günleri, dakikası dakikasına bir zaman aralığı (gece yarısını aşan ya da tüm gün de olabilir), geçerli olduğu işlevler (oyun süresi, başarımlar, koleksiyon kartları, Free Packages), *izin ver* veya *engelle*, isteğe bağlı bir tarih aralığı (ör. `2026-12-22 20:00`'ye kadar) ve isteğe bağlı olarak aynı anda daha az oyun ayarı vardır. Engelleme kuralı her zaman kazanır. Şablonlar (geceler, iş günleri, hafta sonu, akşamları engelle) yalnızca öneridir – hiçbir şey sabit değildir.
 - **İşlev başına:** izin verilen zamanın dışında ne olacağı – duraklat ve sonra devam et (önerilen), tamamen durdur ya da çalışmaya devam et ve yalnızca planı göster – ve işlevin zamanı başladığında kendiliğinden başlayıp başlamayacağı. Canlı durum, her işlev için şu an çalışıp çalışamayacağını ve bunun ne zaman değişeceğini gösterir; her geçiş günlüğe yazılır.
 - İki program da `config.json` içinde aynı anahtarları okur (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): bir programda yapılan plan diğerinde de geçerlidir.
 
-## [3.8.0] – 2026-12-21
+## [1.3.7] – 2026-12-21
 
 ### Eklendi – İstatistik ve başarım düzenleyici
 - **İstatistikleri SAM / SGI gibi düzenleme:** bir oyuna sağ tık → *İstatistikleri düzenle*. Oyunun her istatistiği (tam sayılar, ondalıklar, ortalamalar) değeri, varsayılanı ve sınırlarıyla listelenir. Yeni değerler oyunun kendi kurallarına göre denetlenir (min./maks., “yalnızca artabilir”, kayıt başına en büyük sıçrama) ve çok büyük değişiklikler kaydetmeden önce işaretlenir. Her kayıt geri yüklenebilen bir yedek oluşturur; isteğe bağlı *Her şeyi sıfırla* düğmesi (varsayılan olarak kapalı) tüm istatistikleri, istenirse başarımları da sıfırlar.
 - **Başarım penceresi genişletildi:** tümünü seç / tersine çevir / hiçbiri, istatistiklere giden bir düğme ve yeni seçenekler: açmadan veya kilitlemeden önce sor, küresel yüzdeleri yükle, açılışta filtre, korumalı başarımları yine de değiştir.
 - **Her ayrıntı ayarlanabilir:** yeni *İstatistik ve başarım düzenleyici* kartında 20 ayar (günlük anahtarlar artı *Gelişmiş*), hepsi `config.json` içinde saklanır. Hiçbir şey zorunlu değil – varsayılanlar yalnızca önerilen olarak işaretlidir.
 
-## [3.7.9] – 2026-12-21
+## [1.3.6] – 2026-12-21
 
 ### Eklendi – Her sistemde AES-256 şifreleme + taşıma paketi
 - **Windows, macOS ve Linux'ta tüm gizli bilgiler AES-256-GCM:** Steam Web API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal anahtarı ve hatırlanan Steam girişi `sia1:` değerleri olarak saklanır (tek bir rastgele ana anahtarla AES-256-GCM). Sistemin kasasına yalnızca ana anahtar gider: Windows DPAPI, macOS anahtar zinciri, Linux Secret Service (GNOME anahtarlığı/KWallet); kasa yoksa yalnızca senin kullanıcının okuyabildiği bir anahtar dosyası (ayarlar bunu söyler). Günlük kullanımda kimse parola yazmaz. Eski `dpapi1:` değerleri sessizce dönüştürülür.
 - **Steam girişi şifreli olarak config.json'a taşınır:** Şimdiye kadar Windows Kimlik Bilgisi Yöneticisi'nde duran çerezler bir kez `sia1:` değerleri olarak `config.json`'a taşınır ve eski kayıt silinir – her sistemde aynı.
 - **Taşıma paketi:** *Ayarlar → Şifreleme ve taşıma*, tüm gizli bilgileri (ve telefon kumandasının sertifikasını) içeren, seçtiğin bir parolayla korunan bir `.siapack` dosyası oluşturur (Argon2id 64 MiB + AES-256-GCM, yalnızca kanıtlanmış kütüphaneler). Yeni PC'de veya Windows hesabında içe aktar; bir programın paketi diğerinde de açılır.
 
-## [3.7.8] – 2026-12-21
+## [1.3.5] – 2026-12-21
 
 ### Eklendi – Yeni bir sürümü yayımlanmadan önce deneme
 - **Her pull request için ön izleme kurulumu:** yeni bir workflow, bir pull request açılır ya da güncellenir güncellenmez iki programı da (x64) içeren Windows kurulumunu testlerle aynı anda derler. Yaklaşık 15 dakika sonra kurulup denenebilir; testler, birleştirme ve tüm yayın sürecinin bitmesi beklenmez. Yayının kendi kurulumu yine iki mimariyi de (x64 ve ARM64) içerir.
 
-## [3.7.7] – 2026-12-21
+## [1.3.4] – 2026-12-21
 
 ### Düzeltildi – Önbellek yönetimi doğru sayıları canlı gösteriyor
 - **Canlı önbellek tablosu:** *Ayarlar → Önbellek yönetimi* artık ekrandayken her 2 saniyede kendini günceller (girdiler, boyut, “çalışıyor …”); yalnızca açılırken değil. *Girdiler* Free Packages aramasında paketleri sayar (yanında saklanan başarım sayılarını değil), *Boyut* her satırı sayar. *Önbellekleri sakla* için seçilen seçenek koyu temada açıkça işaretlidir ve yazılan bir yenileme kuralı, hemen başka bir önbelleğe tıklansa bile yazıldığı önbellekte kalır.
 - **Free Packages önbelleği her türü tutar, DB Browser her şeyi görür:** Mağaza araması artık her tür için bir kez çalışır (oyunlar, DLC, yazılım, modlar, müzikler, demolar – gösterilenler önce); böylece önbellek her öğenin türünü bilir ve filtre yalnızca neyin gösterileceğini seçer: demoları açmak onları yeni tarama olmadan hemen gösterir. Eski sürümlerin kaydettiği (türleri karışık) aramalar bir kez yeniden taranır. İki program da SQLite'ın WAL günlüğünü her kayıttan sonra ve çıkışta `steam_cache.db` içine aktarır; böylece DB Browser for SQLite verileri dosyanın kendisinde bulur.
 - **Yenile asla silmez:** *Yenile* / *Tümünü yenile* her önbelleği korur – Free Packages listesi kalır ve yenileri eklemek için Mağaza yeniden taranır; kendini dolduran önbellekler (uygulama ayrıntıları, fiyatlar, etiketler, lisans türleri) girdilerini korur ve yalnızca eski sayılır. Bir önbelleği yalnızca *Sil* boşaltır, tek tek veya hepsini.
 
-## [3.7.6] – 2026-12-21
+## [1.3.3] – 2026-12-21
 
 ### Değiştirildi – İki program da her zaman en yeni SQLite ile geliyor
 - **Her yerde en yeni SQLite:** Flutter uygulaması artık hazır bir kitaplık yerine SQLite'ı resmî kaynaktan (`third_party/sqlite`, SQLite 3.55.0) derliyor; Windows Python uygulaması da Python'la gelen (3.49.1) yerine aynı sürümün resmî `sqlite3.dll` dosyasını getiriyor. Yeni bir denetim bunu her pull request'te sqlite.org ile karşılaştırıyor ve derleme daha eski SQLite içeren bir Windows programını reddediyor.
 - **Sürüm görünür, veritabanı formda:** *Ayarlar → Önbellek yönetimi* SQLite sürümünü ve veritabanı biçimini gösteriyor. Bir güncelleme daha yeni bir SQLite getirdiğinde iki program da `steam_cache.db` dosyasını bir kez denetliyor (`quick_check`) ve SQLite'ın onu iyileştirmesine izin veriyor (`optimize`); dosyanın dönüştürülmesi hiç gerekmiyor. macOS kurulum derlemesi, Mac “Resource busy” yanıtı verdiğinde yeniden deniyor.
 
-## [3.7.5] – 2026-12-21
+## [1.3.2] – 2026-12-21
 
-### Düzeltildi – 3.7.4'ün Windows indirmeleri yeniden eksiksiz
-- **Eksiksiz Windows sürümü:** 3.7.4, Windows kurulumu ve Windows için Flutter uygulaması olmadan yayımlandı; çünkü Windows'taki Flutter testleri, `steam_cache.db` açıkken geçici klasörlerini silemiyordu (Windows açık dosyaları kilitler). Testler artık önce veritabanını kapatıyor ve her pull request Flutter testlerini Windows'ta da çalıştırıyor; böylece bu bir sürümden önce fark ediliyor. Programların kendisi değişmedi: 3.7.5, tüm indirmeleriyle 3.7.4'tür.
-- **Python uygulaması yeniden açılıyor:** Paketlenmiş 3.7.4 Python uygulaması “No module named 'sqlite3'” hatasıyla hemen kapanıyordu; çünkü derleme, `steam_cache.db` öncesinden kalma şekilde SQLite'ı dışarıda bırakıyordu. SQLite yeniden dahil ve her derleme artık bir şey yayımlanmadan önce bitmiş programı `--self-check` ile (tüm modüller ve `steam_cache.db` üzerinden bir okuma/yazma) başlatıyor.
+### Düzeltildi – 1.3.1'ün Windows indirmeleri yeniden eksiksiz
+- **Eksiksiz Windows sürümü:** 1.3.1, Windows kurulumu ve Windows için Flutter uygulaması olmadan yayımlandı; çünkü Windows'taki Flutter testleri, `steam_cache.db` açıkken geçici klasörlerini silemiyordu (Windows açık dosyaları kilitler). Testler artık önce veritabanını kapatıyor ve her pull request Flutter testlerini Windows'ta da çalıştırıyor; böylece bu bir sürümden önce fark ediliyor. Programların kendisi değişmedi: 1.3.2, tüm indirmeleriyle 1.3.1'tür.
+- **Python uygulaması yeniden açılıyor:** Paketlenmiş 1.3.1 Python uygulaması “No module named 'sqlite3'” hatasıyla hemen kapanıyordu; çünkü derleme, `steam_cache.db` öncesinden kalma şekilde SQLite'ı dışarıda bırakıyordu. SQLite yeniden dahil ve her derleme artık bir şey yayımlanmadan önce bitmiş programı `--self-check` ile (tüm modüller ve `steam_cache.db` üzerinden bir okuma/yazma) başlatıyor.
 
-## [3.7.4] – 2026-12-21
+## [1.3.1] – 2026-12-21
 
 ### Eklendi – Tüm önbellekler tek bir SQLite dosyasında, ayarlardan yönetiliyor
 - **Tek dosya:** her önbellek (Steam kataloğu, Steam profil denetimi, Free Packages araması, mağaza ayrıntıları, fiyatlar, etiketler, lisans türleri) artık önbellek klasöründeki `steam_cache.db` (SQLite) dosyasında, iki program için de aynı biçimde. Kaydederken 30 MB'lık bir JSON dosyasını baştan yazmak yerine yalnızca değişen satırlar yazılır. Eski JSON önbellekleri bir kez devralınır ve sonra silinir.
@@ -1080,27 +1119,27 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Önbellek başına yenileme aralığı:** otomatik (eskisi gibi), asla (yalnızca elle) ya da önbellek tamamlandıktan sonra her N dakika, saat veya gün – Steam'i hiç yormamak için en az 60 dakika (katalog, profil denetimi, Free Packages) veya 15 dakika sınırıyla.
 - **Katalog filtreleri anında, fiyat seçeneği:** bir Free Packages taraması uyan katalog kayıtlarını (örneğin demolar) hemen gösterir, mağaza araması gerisini ekler. Yeni seçenek, varsayılan olarak kapalı: katalogdaki her ücretli uygulamanın güncel ve tarihsel en düşük fiyatını saklamak. Wiki, `steam_cache.db` dosyasına DB Browser for SQLite ile nasıl bakılacağını anlatıyor.
 
-## [3.7.3] – 2026-12-21
+## [1.3.0] – 2026-12-21
 
 ### Değişti – Her dağıtım kendi sürümünü gösterir
-- **Ayırt edilebilir:** GitHub sayfasındaki *Deployments* altındaki her kayıt artık kendi sürüm etiketini (ör. `v3.7.3`) ve açıklama olarak "Steam Idle Automation v3.7.3" metnini gösteriyor; hepsi "main" üzerinde "release" diye görünmüyor.
-- **Boşluk yok:** tek bir indirme dosyası derlenemezse sürüm yine de kaydedilir (başarısız olarak işaretlenir), eksik kalmaz. Dağıtımı olmayan v3.6.5 ve v3.6.7 sonradan eklendi.
+- **Ayırt edilebilir:** GitHub sayfasındaki *Deployments* altındaki her kayıt artık kendi sürüm etiketini (ör. `v1.3.0`) ve açıklama olarak "Steam Idle Automation v1.3.0" metnini gösteriyor; hepsi "main" üzerinde "release" diye görünmüyor.
+- **Boşluk yok:** tek bir indirme dosyası derlenemezse sürüm yine de kaydedilir (başarısız olarak işaretlenir), eksik kalmaz. Dağıtımı olmayan v1.2.2 ve v1.2.4 sonradan eklendi.
 
-## [3.7.2] – 2026-12-21
+## [1.2.9] – 2026-12-21
 
 ### Değişti – Steam'in kendi steamclient64.dll dosyası artık her yerde varsayılan
 - **Varsayılan:** iki program da artık Steam'in kendi `steamclient64.dll` dosyasını (`steamclient.so` / `steamclient.dylib`) kullanıyor. Kurulu bir oyuna ihtiyaç duymaz ve her oyun için aynıdır. Bir oyunun `steam_api64.dll` dosyası yalnızca Steam'in kendi kütüphanesi bulunamazsa kullanılır.
 - **Eski ayarlar da geçer:** eski "Otomatik" ayarı (önce bir oyunun DLL'si) ilk açılışta kendiliğinden yeni varsayılana dönüşür.
 - **Hata ayıklama seçeneği:** bir oyunun `steam_api64.dll` dosyası sorun gidermek için hâlâ seçilebilir – Python: Ayarlar → *Steam kütüphanesi* → "Debug: bir oyunun steam_api64.dll dosyası"; Flutter: testin yanındaki "Debug: bir oyunun steam_api64.dll dosyası …" düğmesi.
 
-## [3.7.1] – 2026-12-21
+## [1.2.8] – 2026-12-21
 
 ### Düzeltildi – Steam profil denetimi yine tüm kataloğu kapsıyor
 - **Önce başarım sayıları:** katalog artık başarım sayılarını uygulama listesinin hemen ardından, mağaza ayrıntılarından önce soruyor. Eskiden en sona kalıyorlardı; mağazadan gelen birkaç *HTTP 429* yanıtı ya da ~300.000 ayrıntının günlük yenilenmesi hiç gelmemelerine yol açıyordu. Profil denetimi de kendi kütüphanede kalıyordu.
 - **Sayı bilinmeden denetim:** mağazada *Steam Başarımları* işareti olan oyunlar, tam sayıları henüz bilinmese de denetlenir; denetim sayılar gelir gelmez mağaza ayrıntılarını beklemeden tüm kataloğu alır.
 - **HTTP 429 durdurmak yerine yavaşlatır:** ayrıntı aşaması beş retten sonra vazgeçmek yerine 1, 2, 3 … 5 dakikaya kadar bekler ve yalnızca saniyede bir sorar; hiç sorulmamış uygulamalar, ayrıntıları bir günlük olanlardan önce gelir.
 
-## [3.7.0] – 2026-12-21
+## [1.2.7] – 2026-12-21
 
 ### Düzeltildi – Steam girişi güncellemelerden ve yeniden başlatmalardan sonra da kalır
 - **Giriş kendiliğinden geri gelir:** program Steam çerezleri olmadan başlarsa ama mini tarayıcı hâlâ Steam'de oturum açıksa ("Beni hatırla"), çerezler arka planda sessizce oradan okunur. Bir güncelleme veya yeniden başlatma sizi artık Steam giriş sayfasına geri göndermez.
@@ -1108,16 +1147,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Daha açık metin:** kutunun adı artık *Steam girişini hatırla*. Windows'ta çerezler Kimlik Bilgisi Yöneticisi'nde şifreli durur, asla `config.json` içinde değil – eski metin hâlâ config.json diyordu.
 - **Günlük:** yapay zekâ anahtarı ve IsThereAnyDeal anahtarı artık `steam_idle.log` ayar satırında düz metin olarak görünmez.
 
-## [3.6.9] – 2026-12-20
+## [1.2.6] – 2026-12-20
 
 ### Eklendi – Sistem başına bir Setup: artık Linux ve macOS da
 - **Linux:** `…-Linux-x86_64-Setup.run` ve `…-Linux-arm64-Setup.run` iki programı da içerir. `sh <dosya>` ile başlatın (ya da çalıştırılabilir yapıp çift tıklayın). İşlemciyi denetler, her program için yeni kurulum mu güncelleme mi olduğunu gösterir (önceki sürüm → yeni sürüm), Python, Flutter veya ikisini seçmenizi sağlar (masaüstü çalışıyorsa küçük bir pencere, yoksa metin menüsü), çalışan programı önce kapatır ve root yetkisi gerektirmez. Seçenekler: `--python`, `--flutter`, `--all`, `--yes`.
 - **macOS (Apple Silicon):** `…-macOS-Setup.dmg` iki uygulamayı da içerir – istediğinizi *Uygulamalar*'a sürükleyin. Oradaki uygulamayı değiştirmek güncellemedir.
 - **Sürüm sayfası:** Windows Setup, Linux Setup'ları, macOS Setup, telefon uygulamaları, `…-All-Files.zip` (`SHA256SUMS.txt` ile tüm tekil dosyalar) ve yerleşik güncelleyici için dört `…-Update.zip`.
-- **Düzeltildi:** 3.6.8 sürümü `…-All-Files.zip` dosyasını yükleyemedi (paketleme adımı depoyu bilmiyordu); sonradan paketlenir ve artık her sürüm bunu güvenilir şekilde yapar.
+- **Düzeltildi:** 1.2.5 sürümü `…-All-Files.zip` dosyasını yükleyemedi (paketleme adımı depoyu bilmiyordu); sonradan paketlenir ve artık her sürüm bunu güvenilir şekilde yapar.
 - **Windows Setup:** tüm kullanıcılar için kurulu tüm programlar için tek bir yönetici sorusu (önceden program başına bir tane), karşılama sayfasında Deutsch / English dil seçimi (Windows dili önceden seçili, değilse İngilizce), kısayolun kalacağını, kaldırılacağını, oluşturulacağını ya da hiç olmadığını gösteren program başına masaüstü kısayolu anahtarı ve daha sağlam canlı dosya listesi.
 
-## [3.6.8] – 2026-12-20
+## [1.2.5] – 2026-12-20
 
 ### Eklendi – Yükleyici olmadan saniyeler içinde güncelleme, çalışan oyunlar devam eder
 - **Arka planda indirir:** yeni bir sürüm çıktığında uygulama, kendi sürümü ve işlemcisi (x64 veya ARM64) için küçük `…-Update.zip` dosyasını sessizce indirir, SHA-256 sağlama toplamını kontrol eder ve ardından **⟳ Update now** düğmesini gösterir (Python: üst çubuk, Flutter: kenar çubuğu). Başlangıçta ve her 6 saatte bir bakar; *Ayarlar → Güncellemeleri arka planda indir* bunu kapatır.
@@ -1125,15 +1164,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Oyunlar devam eder:** çalışan Oyun süresi ve Başarım işçileri durdurulmaz. Geçiş anında mesajlarını küçük bir dosyaya yazarlar; yeni sürüm onları süreleri ve sayaçlarıyla devralır ve çalışan modlara devam eder. Yeni sürüm başlamazsa işçiler 5 dakika sonra kendiliğinden sona erer.
 - **Taşınabilir kopyalar** ilk güncellemede eski EXE'nin yanındaki `Steam Idle Automation (Python)` veya `(Flutter)` klasörüne taşınır; eski EXE artık çalışmadığında silinir ve Windows otomatik başlatma da yeni yere geçer. Verilerini programın hemen yanında tutan bir kopya, tüm kullanıcılar için kurulmuş bir kopya ve kaynak koddan çalışan bir kopya eski yolu kullanmaya devam eder (Setup veya indirme sayfası).
 
-## [3.6.7] – 2026-12-20
+## [1.2.4] – 2026-12-20
 
 ### Eklendi – İki program için tek bir animasyonlu Windows kurulumu
 - **Çok dosya yerine tek dosya:** sürüm sayfası artık iki program için tek bir `…-Windows-Setup.exe` sunuyor. x64 ya da ARM64'ü kendisi seçer; Python programını, Flutter programını ya da ikisini işaretlersiniz ve her biri için yeni mi kurulacağını yoksa güncelleneceğini mi (önceki → sonraki sürüm), klasörü, çalışıp çalışmadığını (önce kapatılır) ve masaüstü kısayolunu gösterir.
 - **Animasyonlu:** dönen 3D para logosu, hareket eden bir 3D ızgaranın üzerinde yıldızlı kutup ışığı gökyüzü, fareye doğru eğilen cam kartlar, parlayan düğmeler, kopyalanan dosyaları canlı gösteren bir ilerleme halkası ve sonunda konfeti. Animasyonlu pencere açılamazsa klasik kurulum sihirbazı açılır; sessiz kurulumlar (`/VERYSILENT`) her zaman klasik olanı kullanır.
 - **Tek tek dosyalar tek ZIP'te:** her sistemin ayrı kurulumları ve Portable sürümleri `SHA256SUMS.txt` ile birlikte `…-All-Files.zip` içinde. Sürüm sayfasında Windows kurulumu, telefon uygulamaları, ZIP ve yerleşik güncelleyici için dört `…-Update.zip` dosyası kalır.
-- **Eski sürümler:** 3.6.6 ve öncesinin güncelleme denetimi artık ZIP içinde olan tek tek kurulumları arar – 3.6.7'yi yeni Windows kurulumuyla bir kez elle kurun.
+- **Eski sürümler:** 1.2.3 ve öncesinin güncelleme denetimi artık ZIP içinde olan tek tek kurulumları arar – 1.2.4'yi yeni Windows kurulumuyla bir kez elle kurun.
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 ### Güvenlik – Eşleşme şifreli saklanıyor, tek kullanımlık kodlar, PC yeniden bulunuyor
 - **Şifreli gizli bilgiler (Windows):** Steam Web API anahtarı, telefonun eşleşme kodu ve sırrı, yapay zekâ anahtarı ve IsThereAnyDeal anahtarı `config.json` içinde `dpapi1:…` olarak, Windows oturumunla (DPAPI, Edge ve Chrome'un parolalar için kullandığı kasa) şifrelenmiş saklanır. Eski sürümlerin düz metin değerleri ilk açılışta şifrelenir. Başka bir PC'deki veya Windows hesabındaki kopya açılamaz – orada yeniden eşleştir. Linux ve macOS düz metinde kalır.
@@ -1142,12 +1181,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **PC yeniden bulunuyor:** modem PC'ye yeni bir adres verirse uygulama ev ağına sorar (uzaktan kumanda bağlantı noktasında UDP yayını). PC yalnızca sırdan türetilmiş bir kimlikle yanıt verir ve uygulama yeni adresi kendisi kaydeder.
 - Eşleşme yeniden başlatmalardan zaten sağ çıkıyordu (`config.json` içindeydi); artık şifreli saklanıyor ve yeni bir IP adresinden de etkilenmiyor.
 
-## [3.6.4] – 2026-12-20
+## [1.2.1] – 2026-12-20
 
 ### Değişti – Tek ortak değişiklik günlüğü
 - Her iki programı ilgilendiren değişiklikler artık `CHANGELOG.md` içinde ve sürüm notlarının başında (*Her iki programda yenilikler*) **bir kez** yazılıyor. Python ve Flutter günlükleri yalnızca kendi değişikliklerini, yoksa *Kendine ait değişiklik yok* yazar.
 
-## [3.6.3] – 2026-12-20
+## [1.2.0] – 2026-12-20
 
 ### Eklendi – Katalog Steam'deki her şeyi dizinliyor, istatistik penceresiyle
 - **Her uygulama, her tür:** Steam kataloğu artık oyunları, demoları, DLC'leri, modları, yazılımları, film müziklerini, videoları ve donanımı listeliyor ve her birinin mağaza bilgilerini saklıyor – tür, ücretsiz mi, fiyat, indirim, paket, ana oyun, demo, başarımlar ve koleksiyon kartları (`IStoreBrowseService/GetItems`, anahtar gerekmez, istek başına 200 uygulama). Bir günden eski bilgiler yeniden alınır; bir oyun sayfasında bulunan demolar kataloğa eklenir.

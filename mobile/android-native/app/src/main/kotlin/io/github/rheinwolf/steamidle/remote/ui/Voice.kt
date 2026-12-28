@@ -56,7 +56,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Voice commands (v5.4.8). The phone's own speech recognition listens in its own window, so this app needs no permission for the
+ * Voice commands (v3.1.1). The phone's own speech recognition listens in its own window, so this app needs no permission for the
  * microphone; the PC says what the sentence means, and this page shows it before anything happens.
  */
 @Composable

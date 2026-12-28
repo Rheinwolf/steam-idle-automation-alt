@@ -1,4 +1,4 @@
-"""The package catalog in both windows (v4.6.2): cache options, "Stop everything", pack search. No network."""
+"""The package catalog in both windows (v2.1.9): cache options, "Stop everything", pack search. No network."""
 import time
 import unittest
 from unittest import mock

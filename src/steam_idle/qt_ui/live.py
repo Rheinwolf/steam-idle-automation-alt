@@ -57,7 +57,7 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 SERVER_KEYS = ("remote_", "ai_", "browser_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
 QUIET_KEYS = {"browser_control", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
-              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_relay_admin",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_friends", "remote_relay_admin",
               "remote_phone_note", "remote_away_days", "remote_relay_pair", "remote_invite_minutes", "remote_invite_phones",
               "remote_patch_show", "remote_patch_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
@@ -96,7 +96,7 @@ class Snapshot:
     ach_table: Any = None     # ach_reach.Table, only in the achievements view
     other_play: str = ""      # the game on another device that pauses the run
     total: EtaText = EtaText()   # all modes side by side
-    kept: float = 0.0         # v4.5.7: the list comes from the cache and is from then; Steam has not answered yet
+    kept: float = 0.0         # v2.1.4: the list comes from the cache and is from then; Steam has not answered yet
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
     used: int = 0             # places at Steam in use, whoever holds them
     cards_held: bool = False  # the runs wait until the trading cards are there
@@ -156,6 +156,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             blocked=lambda: self.account_busy)
         self._free_was = False
         self._stop_init()
+        self.stop_tools["friends"] = (self.friends.stop, lambda: self.friends.running)
 
     # The window has already opened the log file, so this is Engine.run() without that part.
     def run(self) -> int:
@@ -289,7 +290,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if not item.appid:       # only a SubID is known: Steam's library tells which game it is
             self._reload_at = self._reload_at or now + 12.0
             return
-        if item.dlc_of is not None:      # v4.8.4: not a game of its own, it opens achievements of one
+        if item.dlc_of is not None:      # v2.4.6: not a game of its own, it opens achievements of one
             dlc_sets.opened(item.appid)
             self._reload_at = self._reload_at or now + 20.0
             return
@@ -347,7 +348,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if action == "stop_all":
             self.stop_all()
             return {"ok": True, "message": self.t("stopall_btn")}
-        if action.startswith("cards_"):         # v5.4.2
+        if action.startswith("cards_"):         # v3.0.4
             return self._card_action(action)
         if action == "free_stop":
             self.free.stop_claiming()
@@ -378,13 +379,13 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             "ok": True, "message": t({"cards_start": "cards_msg_on", "cards_stop": "cards_msg_off"}.get(action, "cards_loading"))}
 
     def remote_set(self, key: str, value: Any, patience: float = 8.0) -> None:
-        """v5.3.6: a phone changes a setting. The window does it, the same way as its own settings page."""
+        """v2.9.8: a phone changes a setting. The window does it, the same way as its own settings page."""
         if self.account_busy:
             raise remote_settings.Refused(409, "busy", self.t("acc_busy"))
         self._to_window({key: value}, False, patience)
 
     def remote_save(self, values: dict[str, Any], patience: float = 8.0) -> None:
-        """v5.5.3: "Save" on a phone, all changes in one go."""
+        """v3.1.6: "Save" on a phone, all changes in one go."""
         if self.account_busy:
             raise remote_settings.Refused(409, "busy", self.t("acc_busy"))
         self._to_window(dict(values), True, patience)
@@ -431,7 +432,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._show_kept()
 
     def _show_kept(self) -> None:
-        """v4.5.7: the library of the last time stands in the lists until Steam has answered. Nothing runs from it."""
+        """v2.1.4: the library of the last time stands in the lists until Steam has answered. Nothing runs from it."""
         s, account = self.settings, self._account
 
         def work() -> None:
@@ -457,7 +458,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._beat_column()
         self.free.forget_owned()
         self.free._changed()
-        if not self._start_order.holds("profile"):    # v4.4.7: right after the start the overview comes first
+        if not self._start_order.holds("profile"):    # v2.0.4: right after the start the overview comes first
             self._catalog_library()
         self.store_pictures.refresh()
 
@@ -511,7 +512,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.begin_anew()
         if keys & {"playtime_order", "achievements_order"}:
             self.order_changed()
-        # v5.5.3: the list is built once, however many of these settings have changed
+        # v3.1.6: the list is built once, however many of these settings have changed
         rules = self.games is not None and any(k.startswith(("family_", "licence_", "dlc_")) and k != "family_owner_column" for k in keys)
         lists = bool(keys & {*playlists.KEYS, *plans.KEYS})
         if keys & LOAD_KEYS and self.games is not None:

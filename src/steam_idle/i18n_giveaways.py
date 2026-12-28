@@ -1,4 +1,4 @@
-"""Texts of the free games at Epic, GOG and Prime Gaming (v5.0.2), in all 17 languages.
+"""Texts of the free games at Epic, GOG and Prime Gaming (v2.6.4), in all 17 languages.
 
 One row per key, in the order of ``LANGS``.
 """

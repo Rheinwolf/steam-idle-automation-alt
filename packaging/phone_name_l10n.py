@@ -1,4 +1,4 @@
-"""Texts of v5.1.1: the name of the iPhone and the hours that count for Steam (phone app).
+"""Texts of v2.7.3: the name of the iPhone and the hours that count for Steam (phone app).
 
 Run it after a change here, then packaging/relay_l10n.py (its texts come last) and gen_mobile_strings.py. It writes mobile/shared/strings/*.tsv as well as
 i18n.py and locales/ of the PC program.

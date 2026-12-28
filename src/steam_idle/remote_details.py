@@ -1,4 +1,4 @@
-"""Everything the phone shows when somebody taps a card (v4.4.8): statistics, one game, its achievements.
+"""Everything the phone shows when somebody taps a card (v2.0.5): statistics, one game, its achievements.
 
 The window's thread only takes a :class:`Snapshot`; files and Steam are read on the thread of the phone
 server, so a slow disk or network never holds up the window. All values are language-neutral numbers;
@@ -39,7 +39,7 @@ class Snapshot:
     done: set = field(default_factory=set)
     keeper: Any = None                              # rank_hunter.Keeper
     playing: frozenset[int] = frozenset()           # AppIDs that collect playtime right now
-    busy: frozenset[int] = frozenset()              # AppIDs with a job, also while everything is paused (v5.4.8)
+    busy: frozenset[int] = frozenset()              # AppIDs with a job, also while everything is paused (v3.1.1)
     rows: dict[str, dict] = field(default_factory=dict)     # mode -> the row of the asked game
     runs: dict[str, dict] = field(default_factory=dict)     # mode -> its running job
     blocks: dict[str, dict] = field(default_factory=dict)   # tripwire, steam_events
@@ -131,7 +131,7 @@ def _next(p: rank_places.Places) -> dict:
 
 
 def _places(ladder: rank_hunter.Ladder, report: rank_hunter.Report) -> dict:
-    """The own places with what was gained, and the next ones (v5.3.0), for every area (v5.3.8)."""
+    """The own places with what was gained, and the next ones (v2.9.2), for every area (v3.0.0)."""
     p = report.places
     if p is None:
         return {}
@@ -217,7 +217,7 @@ def _beat(s: cfg.Settings, appid: int) -> Optional[dict]:
 
 
 def _chase(s: cfg.Settings, g: Any, hours: float) -> Optional[dict]:
-    """The players to catch up with (v5.4.5), typed in on the PC."""
+    """The players to catch up with (v3.0.8), typed in on the PC."""
     opts = chase.options_from(s)
     rivals = opts["chase_rivals"].get(str(g.appid))
     if not rivals:

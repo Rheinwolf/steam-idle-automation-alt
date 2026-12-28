@@ -4,7 +4,7 @@ Start, stop and watch everything by typing commands, or let the program run with
 
 Think of the window as the dashboard of a car. The command line is the remote key, and the server mode is the same engine without a dashboard.
 
-> Python program only (since 3.9.8), Windows, macOS and Linux. It uses the same settings and the same progress as the window.
+> Python program only (since 1.5.5), Windows, macOS and Linux. It uses the same settings and the same progress as the window.
 
 ## Where is the command?
 
@@ -33,7 +33,7 @@ Think of the window as the dashboard of a car. The command line is the remote ke
 | `steam-idle log` | shows the latest log lines |
 | `steam-idle remote on` | switches the phone remote on, shows address, code and QR code |
 | `steam-idle relay show` | phone remote on the road: also `setup`, `test`, `on`, `off`, `remove` |
-| `steam-idle relay pair` (5.1.0) | QR code that pairs a phone from anywhere (`--no-qr`: only the link) |
+| `steam-idle relay pair` (2.7.2) | QR code that pairs a phone from anywhere (`--no-qr`: only the link) |
 | `steam-idle notify-test` | test message to Discord, Telegram, Home Assistant or your own address (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | lists the paired phones; also `role`, `rename` and `remove` for a single one |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | lists settings, or changes one |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 Everything else comes from the settings; `steam-idle serve --help` lists the options for a single run. If Steam closes or signs out, the server pauses and carries on by itself afterwards. *Ctrl+C* or `steam-idle quit` ends it cleanly.
 
-`steam-idle serve playtime --playlist "Name"` starts a playlist by its name. `paid` takes only paid games, `library` the whole library. (4.5.1) `free` takes only free games, `free-first` and `paid-first` one kind after the other. `touch` plays every game for a few minutes. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` starts a playlist by its name. `paid` takes only paid games, `library` the whole library. (2.0.8) `free` takes only free games, `free-first` and `paid-first` one kind after the other. `touch` plays every game for a few minutes. (3.0.3)
 
 Start by itself on Linux: save this as `~/.config/systemd/user/steam-idle.service`, then run `systemctl --user enable --now steam-idle`.
 

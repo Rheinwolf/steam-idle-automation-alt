@@ -36,7 +36,7 @@ import org.xmlpull.v1.XmlPullParser
 import java.io.IOException
 import java.util.Locale
 
-/** The app updates itself (v4.9.0). The installation itself is proved on emulators (packaging/android_tour.sh). */
+/** The app updates itself (v2.5.2). The installation itself is proved on emulators (packaging/android_tour.sh). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class UpdateTest {
@@ -50,20 +50,20 @@ class UpdateTest {
         ),
     ).apply(change)
 
-    private fun newest(vararg all: JSONObject, own: String = "4.9.0") = Update.newest(JSONArray(all.toList()), own)?.version
+    private fun newest(vararg all: JSONObject, own: String = "2.5.2") = Update.newest(JSONArray(all.toList()), own)?.version
 
     @Test fun onlyAFinishedReleaseWithAGenuineFileCounts() {
-        assertEquals("4.9.2", newest(release("4.9.1"), release("4.9.2"), release("4.8.9")))
-        assertNull(newest(release("4.9.0"), release("4.8.9")))
-        assertEquals("4.9.1", newest(release("4.9.3", { put("prerelease", true) }), release("4.9.2", { put("assets", JSONArray()) }), release("4.9.1"))) // still being built
-        assertNull(newest(release("4.9.1", asset = { put("digest", JSONObject.NULL) })))
-        assertNull(newest(release("4.9.1", asset = { put("browser_download_url", "https://example.org/a.apk") })))
-        assertNull(newest(release("4.9.1", asset = { put("size", Update.MOST + 1) })))
-        assertNull(newest(release("4.9.1", { put("tag_name", "nightly") })))
+        assertEquals("2.5.4", newest(release("2.5.3"), release("2.5.4"), release("2.5.1")))
+        assertNull(newest(release("2.5.2"), release("2.5.1")))
+        assertEquals("2.5.3", newest(release("2.5.5", { put("prerelease", true) }), release("2.5.4", { put("assets", JSONArray()) }), release("2.5.3"))) // still being built
+        assertNull(newest(release("2.5.3", asset = { put("digest", JSONObject.NULL) })))
+        assertNull(newest(release("2.5.3", asset = { put("browser_download_url", "https://example.org/a.apk") })))
+        assertNull(newest(release("2.5.3", asset = { put("size", Update.MOST + 1) })))
+        assertNull(newest(release("2.5.3", { put("tag_name", "nightly") })))
     }
 
     private fun updates(list: () -> Answer = { Answer(200, JSONArray().put(release("99.0.1")).toString().toByteArray()) }, sent: ByteArray = file) =
-        Updates(temp.root, "4.9.0", { _, _ -> list() }) { _, to, _, progress -> to.writeBytes(sent); progress(sent.size / 2L); progress(sent.size.toLong()) }
+        Updates(temp.root, "2.5.2", { _, _ -> list() }) { _, to, _, progress -> to.writeBytes(sent); progress(sent.size / 2L); progress(sent.size.toLong()) }
 
     @Test fun loadsChecksAndRemembers() = runBlocking {
         val u = updates()
@@ -101,7 +101,7 @@ class UpdateTest {
     }
 
     @Test fun settingsSurviveAndNonsenseFallsBack() {
-        val p = Prefs(updateMode = "tell", updateHours = 24, updateWifi = false, updateWhen = "night", updateCharging = true, updateTellAfter = false, updateSkip = "4.9.1")
+        val p = Prefs(updateMode = "tell", updateHours = 24, updateWifi = false, updateWhen = "night", updateCharging = true, updateTellAfter = false, updateSkip = "2.5.3")
         assertEquals(p, Prefs.of(p.json()))
         assertEquals(Prefs(), Prefs.of(JSONObject("""{"updateMode":"x","updateHours":7,"updateWhen":"now"}""")))
     }

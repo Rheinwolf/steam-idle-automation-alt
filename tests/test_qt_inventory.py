@@ -60,7 +60,7 @@ class InventoryPageTest(unittest.TestCase):
         return desk
 
     def test_the_way_to_the_login_when_the_community_does_not_know_it(self):
-        """v4.7.4: signed in at the store only; the red line alone did not say where to click."""
+        """v2.3.6: signed in at the store only; the red line alone did not say where to click."""
         self.assertFalse(self.page.login_row.isVisible())
 
         def refuse():
@@ -112,7 +112,7 @@ class InventoryPageTest(unittest.TestCase):
         self.assertIn("EUR", self.page.card_value.value.text())
 
     def test_prices_stay_visible_when_they_are_old(self):
-        """v4.7.6: contents, prices and history stay; an old price is grey, not gone."""
+        """v2.3.8: contents, prices and history stay; an old price is grey, not gone."""
         self.price()
         self.page.desk.book.put(self.page.desk.items[0].market_key, self.page.desk.currency,
                                 mk.Price(70, 70, 1, time.time() - 90 * 86400))
@@ -121,7 +121,7 @@ class InventoryPageTest(unittest.TestCase):
         self.assertIn("EUR", self.page.card_value.value.text())
 
     def test_hidden_lists_are_not_filled_while_something_loads(self):
-        """v4.8.0: every answer of Steam filled all lists again, also behind another page."""
+        """v2.4.2: every answer of Steam filled all lists again, also behind another page."""
         page, desk = self.page, self.page.desk
         self.win.switchTo(self.win.settings_page)
         self.spin(0.3)
@@ -135,7 +135,7 @@ class InventoryPageTest(unittest.TestCase):
             self.assertTrue(page._soon.isActive())
             fill.assert_not_called()
 
-    # -- v4.7.8: the logbook ---------------------------------------------------------------------------
+    # -- v2.4.0: the logbook ---------------------------------------------------------------------------
     def test_the_logbook_is_switched_on_and_shows_what_changed(self):
         page = self.page
         page.set_view("log")
@@ -213,7 +213,7 @@ class InventoryPageTest(unittest.TestCase):
         self.assertEqual(self.s.inventory_log_keep, "30")
 
     def test_the_settings_lead_to_the_history(self):
-        """v4.8.1: its options stand among the cache settings, with buttons that go to the list itself."""
+        """v2.4.3: its options stand among the cache settings, with buttons that go to the list itself."""
         self.win.open_settings("cache", "inv_log")
         cache = self.win.settings_page.pages["cache"]
         part = cache.parts()["inventory_log"]

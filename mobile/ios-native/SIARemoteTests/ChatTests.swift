@@ -289,7 +289,7 @@ final class ChatTests: XCTestCase {
         }
     }
 
-    /// v5.5.2: the own PC needs no yes. What was set here is kept until somebody has read the notice, and a no counts for good.
+    /// v3.1.5: the own PC needs no yes. What was set here is kept until somebody has read the notice, and a no counts for good.
     func testThePcNeedsNoYes() throws {
         var s = ChatState(now: 0)
         s.me = "anna"
@@ -370,7 +370,7 @@ final class ChatTests: XCTestCase {
         XCTAssertEqual(prefs["bert"]?.logLines, 0)
     }
 
-    /// What v5.3.3 has stored knows neither `wide` nor `lag`. Not being able to read it would mean a new number for this phone.
+    /// What v2.9.5 has stored knows neither `wide` nor `lag`. Not being able to read it would mean a new number for this phone.
     func testCircleFromTheMessengerOnly() async throws {
         try await begin(); pc.startSync(); try await share(); anna.joinSync("pc"); try await share()
         var old = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(anna.state)) as? [String: Any])
@@ -390,7 +390,7 @@ final class ChatTests: XCTestCase {
             XCTAssertTrue(q.take(n, x), n); XCTAssertEqual(q, AppPrefs(), n)
         }
         XCTAssertEqual(Set(AppPrefs().shared.keys.filter { $0.contains("_") }.map { String($0.prefix { $0 != "_" }) }), Set(AppPrefs.topics))
-        // the same names as in Prefs.kt: what the phones share has to arrive on both (v5.5.1)
+        // the same names as in Prefs.kt: what the phones share has to arrive on both (v3.1.4)
         for name in ["island_on", "island_play", "island_ach", "island_free", "island_stop", "island_clock", "app_refresh", "app_confirm", "app_rank", "shade"] { XCTAssertNotNil(AppPrefs().shared[name], name) }
         var log = AppPrefs(); log.chatSyncMore.remove("log")
         XCTAssertEqual(log.kept, ["log_lines", "log_source", "log_every", "log_replay", "log_speed"])

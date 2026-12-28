@@ -226,7 +226,7 @@ class SteamClientSession(Steamworks):
                 self._dll_dir = None
 
     def logged_on(self) -> bool:
-        """v3.9.8: True when a user is signed in *and* connected (``ISteamUser::BLoggedOn``).
+        """v1.5.5: True when a user is signed in *and* connected (``ISteamUser::BLoggedOn``).
 
         Without an AppID ``ConnectToGlobalUser`` also works while nobody is signed in,
         so the plain connection proves nothing."""

@@ -1,4 +1,4 @@
-"""Texts of the Steam event helper (v4.0.5), merged into :data:`i18n.TEXTS` at import (all 17 languages)."""
+"""Texts of the Steam event helper (v1.6.2), merged into :data:`i18n.TEXTS` at import (all 17 languages)."""
 from __future__ import annotations
 
 TEXTS = {

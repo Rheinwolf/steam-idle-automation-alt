@@ -1,4 +1,4 @@
-"""v4.8.3: achievements of a DLC the account does not have are left alone, named and priced (dlc_sets.py)."""
+"""v2.4.5: achievements of a DLC the account does not have are left alone, named and priced (dlc_sets.py)."""
 from __future__ import annotations
 
 import importlib.util

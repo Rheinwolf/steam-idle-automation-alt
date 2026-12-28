@@ -1,4 +1,4 @@
-"""Steam sign-in handed to the phone (v4.4.6): Steam's messages, the kept login, what the phone may see. Never the real Steam."""
+"""Steam sign-in handed to the phone (v2.0.3): Steam's messages, the kept login, what the phone may see. Never the real Steam."""
 from __future__ import annotations
 
 import base64
@@ -322,7 +322,7 @@ class ServerTests(unittest.TestCase):
             rig = Rig(Path(folder))
             bridge = SimpleNamespace(remote_status=lambda: {}, remote_steam_login=rig.login.answer,
                                      remote_action=lambda a, b: rig.login.action(a, b.get("encrypted") is True))
-            server = remote_server.RemoteServer(bridge, version="4.4.6")
+            server = remote_server.RemoteServer(bridge, version="2.0.3")
             server.start(0, "ABCD2345", host="127.0.0.1")
             try:
                 def ask(path: str, body=None):

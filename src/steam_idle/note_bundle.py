@@ -1,11 +1,11 @@
-"""One message instead of twenty-nine (v5.3.4).
+"""One message instead of twenty-nine (v2.9.6).
 
 The phone app shows every event of the PC as a notification of its own. When 29 free packages arrive one after
 the other, that is 29 notifications. Like a letter carrier who waits at the door until the bag is full, this part
 holds such events back and hands them over as one.
 
 * Only news is held back, never letters of the messenger, events for single phones or the test message.
-* The combined event has the kind of the single ones, so phone apps from before v5.3.4 understand it as well.
+* The combined event has the kind of the single ones, so phone apps from before v2.9.6 understand it as well.
 * What waits is kept in a small file: a restart of the program in between loses nothing.
 * Whoever likes every single package as a message of its own chooses ``each``.
 * ntfy, Discord and the like collect on their own (``push_collect_minutes``, ``out_collect_minutes``).

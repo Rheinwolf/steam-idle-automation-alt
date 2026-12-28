@@ -365,7 +365,7 @@ say_game	在%1$s中打開遊戲
 lv_stop	全部停止
 in_start	開始
 in_stop	停止
-# v4.6.8
+# v2.2.6
 ping_title	到電腦的 Ping
 ping_go	Ping!
 ping_hint	按一下，等一等，就能看到電腦回應用了多少毫秒。
@@ -401,7 +401,7 @@ cl_preview	預覽
 cl_loading	正在載入更新日誌…
 cl_english	部分內容暫時沒有你所用語言的版本，因此以英文顯示。
 cl_empty	找不到任何內容。
-# v4.7.2
+# v2.3.3
 ping_up	手機到電腦
 ping_down	電腦到手機
 ping_dir	方向
@@ -487,7 +487,7 @@ term_file	記錄檔：%1$s MB
 term_important	電腦只寫入重要的行
 term_no_file	電腦沒有寫記錄檔，這些是其視窗中的行
 term_copied	已複製行數：%1$s
-# v4.8.8
+# v2.5.0
 back	返回
 allow	允許
 pair_again	此應用程式已全新重寫。請重新配對一次電腦：在電腦上開啟「設定 → 手機遙控」，然後掃描 QR 碼。電腦上的內容保持不變。
@@ -733,7 +733,7 @@ pcset_unset	空白
 pcset_default	建議：%1$s
 pcset_back	使用建議值
 pcset_more	進階
-pcset_old	電腦需要 5.3.6 或更新版本。
+pcset_old	電腦需要 2.9.8 或更新版本。
 pcset_range	%1$s 到 %2$s
 pcset_save	儲存
 pcset_open	尚未儲存：%1$s
@@ -743,6 +743,46 @@ pcset_sure	更改
 pcset_many	還有更多，請在搜尋中再加一個詞。
 play_plan	玩什麼，玩多久
 play_plan_sub	哪些遊戲、多少小時、依什麼順序
+fc_title	與好友比較
+fc_view_friends	好友
+fc_view_games	逐款遊戲
+fc_load	重新讀取
+fc_col_total	總時數
+fc_col_recent	最近 2 週
+fc_col_games	遊戲
+fc_col_shared	共同擁有
+fc_col_ahead	與你相比
+fc_col_best	最長時數
+fc_me	你
+fc_state_private	私人
+fc_state_no_hours	隱藏了時數
+fc_line_place	你在 %2$s 人中排第 %1$s。
+fc_line_above	%1$s 領先你 %2$s。
+fc_line_below	%1$s 落後你 %2$s。
+fc_line_two	共同的遊戲：%1$s。你時數較多的有 %2$s 款，%3$s 較多的有 %4$s 款。
+fc_reading	正在讀取 %1$s / %2$s …
+fc_done	看得到時數的好友：%1$s。看不到：%2$s。
+fc_never	尚未讀取任何內容。按「重新讀取」開始。
+fc_err_key	這需要你的 Steam Web API 金鑰（設定 → 帳戶）。
+fc_err_closed	Steam 沒有提供你的好友名單。名單是否公開，Web API 金鑰是否正確？
+fc_why_private	%1$s 沒有向所有人公開遊戲和時數。只有 %1$s 本人能在 Steam 隱私設定中變更。
+fc_why_no_hours	%s 公開了遊戲，但隱藏了時數。
+fc_by_total	全部時數
+fc_by_recent	最近兩週
+fc_played	僅雙方都玩過的遊戲
+fc_search	依名稱搜尋
+fc_show_ahead	您的較多
+fc_show_behind	好友的較多
+fc_phone_note	電腦從 Steam 讀取這些內容，而 Steam 對所有人公開它們。這支手機只負責顯示，不會儲存任何內容。
+fc_state_new	尚未讀取
+fc_state_error	無法讀取
+fc_err_limit	Steam 提示：請求過多。請稍後再試。
+fc_err_offline	無法連線到 Steam。
+fc_err_unknown	Steam 沒有給出可用的回覆。
+fc_loading	正在載入好友清單 …
+fc_checked	上次查看：%s
+fc_profile	開啟 Steam 個人檔案
+fc_again	重新讀取
 fleet_role_read	僅檢視
 fleet_role_control	控制
 fleet_role_admin	管理員
@@ -973,7 +1013,7 @@ ch_safe_3	信件金鑰會定期更換並丟棄。今天被截獲的內容，幾�
 ch_safe_4	不受保護的情況：已解鎖或中毒的裝置、螢幕截圖、在你背後偷看的人。在核對安全碼之前，首個金鑰只是憑信任接受。未來的量子電腦也許能開啟被截獲的信件。
 ch_safe_5	沒有外部專家審查過這個訊息功能。真正的核密碼請繼續使用紅色電話。
 ch_off_pc	電腦上的訊息功能已關閉。
-ch_missing	電腦未提供訊息功能。需要 4.9.6 或更新的版本、加密連線，並在設定中開啟訊息功能。
+ch_missing	電腦未提供訊息功能。需要 2.5.8 或更新的版本、加密連線，並在設定中開啟訊息功能。
 ch_note_one	新訊息
 ch_note_from	來自 %1$s 的新訊息
 ch_note_many	新訊息：%1$s 則
@@ -991,7 +1031,7 @@ chat_burn	新訊息閱後即焚
 chat_key_days	信件金鑰更換間隔
 chat_keep_days	此裝置上的訊息保留
 ch_sync	所有裝置使用相同設定
-ch_sync_hint	在這裡更改設定，其他裝置也會跟著更改：包括訊息功能以及你在下面選擇的所有內容。外觀、顏色、登入資訊和資料夾始終由每台裝置自己保留。你的電腦與其手機之間預設開啟（建議）；其他裝置會詢問你一次。一開始以你開啟此功能的裝置的設定為準。所有裝置都需要 5.3.5 版本。
+ch_sync_hint	在這裡更改設定，其他裝置也會跟著更改：包括訊息功能以及你在下面選擇的所有內容。外觀、顏色、登入資訊和資料夾始終由每台裝置自己保留。你的電腦與其手機之間預設開啟（建議）；其他裝置會詢問你一次。一開始以你開啟此功能的裝置的設定為準。所有裝置都需要 2.9.7 版本。
 ch_sync_ask	「%1$s」希望所有裝置使用相同設定。要讓此裝置加入嗎？這裡的設定可能會改變，但外觀不會。
 ch_sync_new	這支手機現在與你的電腦使用相同設定。外觀和顏色保持不變。
 ch_sync_ok	好，保持
@@ -1070,7 +1110,7 @@ net_ip_none	找不到
 net_ip_copied	位址已複製
 net_ip_ask	查詢網際網路上的位址（詢問 Cloudflare）
 net_ip_share	在電腦上顯示這支手機的位址
-net_old_pc	此功能需要電腦程式 v5.2.3 或更新版本。
+net_old_pc	此功能需要電腦程式 v2.8.5 或更新版本。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

@@ -104,7 +104,7 @@ def pretty_fingerprint(fp_hex: str, groups: int = 8) -> str:
     return " ".join(up[i:i + 4] for i in range(0, min(len(up), groups * 4), 4))
 
 
-# v3.6.5: the pairing secret is also the key of the one-time codes. Besides the generated
+# v1.2.2: the pairing secret is also the key of the one-time codes. Besides the generated
 # one, the user may set an own password (16 to 128 visible ASCII characters, no spaces).
 SECRET_MIN, SECRET_MAX = 16, 128
 PASSWORD_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789-_.~"  # URL-safe, no look-alikes
@@ -117,7 +117,7 @@ def generate_password(length: int = SECRET_MAX) -> str:
 
 
 def new_pair_secret() -> str:
-    """Secret for a new pairing. Since v3.6.5 a 128-character password (it is also the
+    """Secret for a new pairing. Since v1.2.2 a 128-character password (it is also the
     key of the one-time codes); older 43-character secrets stay valid."""
     return generate_password()
 
@@ -139,7 +139,7 @@ def cert_proof(secret: str, fp_hex: str) -> str:
                     hashlib.sha256).hexdigest()
 
 
-# -- one-time codes (v3.6.5) ------------------------------------------------
+# -- one-time codes (v1.2.2) ------------------------------------------------
 # TOTP as in RFC 6238 (the standard of authenticator apps) with HMAC-SHA256,
 # 30-second steps and 8 digits. The key is the 256-bit pairing secret: the paired
 # app sends a fresh code with every request instead of the 8-character pairing code.

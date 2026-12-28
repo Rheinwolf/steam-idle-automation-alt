@@ -1,7 +1,7 @@
-"""The Playtime plan in the Qt window (v5.5.4): its blocks one below the other, then what counts for the whole run.
+"""The Playtime plan in the Qt window (v3.1.7): its blocks one below the other, then what counts for the whole run.
 
 It replaces the page "Playtime" of the settings and stands on the Playtime page itself, in place of the list. What is in a
-block says :mod:`plan_fields`; here it becomes cards with the controls of the settings. Changes wait for "Save" (v5.5.3).
+block says :mod:`plan_fields`; here it becomes cards with the controls of the settings. Changes wait for "Save" (v3.1.6).
 """
 from __future__ import annotations
 

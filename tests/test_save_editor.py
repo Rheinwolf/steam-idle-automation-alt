@@ -1,4 +1,4 @@
-"""Savegame editor (v3.8.4): formats round-trip, types, backups/undo, search & replace, hex, GUI smoke test."""
+"""Savegame editor (v1.4.1): formats round-trip, types, backups/undo, search & replace, hex, GUI smoke test."""
 
 from __future__ import annotations
 

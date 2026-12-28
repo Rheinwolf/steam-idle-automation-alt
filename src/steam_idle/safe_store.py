@@ -1,6 +1,6 @@
 """Crash-safe, merge-aware JSON storage for every file in the data folder.
 
-Several windows, the server mode and an installed Flutter program (until v4.7.0) may read and write
+Several windows, the server mode and an installed Flutter program (until v2.2.8) may read and write
 the SAME files (``config.json``, ``done.json`` …) at the same time. This module makes those writes safe:
 
 * **Atomic replace** – data is written to a uniquely named temporary file in the same folder
@@ -327,7 +327,7 @@ def atomic_write_text(path: Path, text: str, *, validate: Optional[Callable[[str
 
 
 def dumps(data: Any, indent: Optional[int] = 2) -> str:
-    """Every JSON file of the app: readable, keys A to Z / 0 to infinity (v3.6.0, ``indent`` is ignored)."""
+    """Every JSON file of the app: readable, keys A to Z / 0 to infinity (v1.1.7, ``indent`` is ignored)."""
     return dumps_readable(data)
 
 

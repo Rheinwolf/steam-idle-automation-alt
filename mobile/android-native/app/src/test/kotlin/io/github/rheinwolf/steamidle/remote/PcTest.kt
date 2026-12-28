@@ -9,6 +9,7 @@ import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.ChatPost
 import io.github.rheinwolf.steamidle.remote.core.ChatState
+import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
@@ -106,6 +107,8 @@ class PcTest {
         assertEquals("ready", r.replay?.state)
         assertTrue(r.days.isNotEmpty() && r.top.isNotEmpty() && r.year == r.years.first() && r.sheets.last() == Sheet.Replay)
         assertEquals(r.year - 1, a.review(r.year - 1).year)
+        refuses<Refused> { a.friends(FriendAsk()) } // names of other people never travel over a line that is not encrypted
+        assertFalse(a.status().me?.friends == true)
         a.action("set_playtime_slots", mapOf("value" to 6))
         assertEquals(6, a.status().playtime.slots)
         refuses<Refused> { a.action("achievements_start") }
@@ -114,7 +117,20 @@ class PcTest {
         Unit
     }
 
-    /** v5.2.3: the outages and addresses, and a report marked as read. */
+    /** v3.2.1: the invented friends of the pretend PC, over the encrypted line. */
+    @Test fun friendsAndTheirHours() = runBlocking {
+        val a = joined("SIA_FAKE_PC_TLS").api
+        assertTrue(a.ping().has("friends") && a.status().me?.friends == true)
+        var p = a.friends(FriendAsk(), opened = true)
+        repeat(30) { if (p.reading.running || p.reading.at == 0) { delay(200); p = a.friends(FriendAsk()) } }
+        assertEquals(6, p.people.size); assertEquals("Captain Toast", p.people[0].name)
+        assertEquals(listOf("no_hours", "private"), p.people.takeLast(2).map { it.state })
+        val both = a.friends(FriendAsk(view = FriendAsk.TOGETHER, with = p.people[0].id))
+        assertEquals("ok", both.friend?.first); assertTrue(both.games.isNotEmpty() && both.common == both.games.size)
+        a.manage("leave")
+    }
+
+    /** v2.8.5: the outages and addresses, and a report marked as read. */
     @Test fun internetAndAddresses() = runBlocking {
         val phone = joined("SIA_FAKE_PC_TLS"); val a = phone.api
         assertTrue(a.ping().has("net"))
@@ -211,7 +227,7 @@ class PcTest {
         assertEquals(7, far.status().playtime.slots)
         assertEquals(403, refuses<Refused> { far.log(5) }.code) // held back on the PC
         assertTrue(far.timedPing().second)
-        // v5.2.3: not sure about the next call, but the last answer still came through the mailbox and not from "home"
+        // v2.8.5: not sure about the next call, but the last answer still came through the mailbox and not from "home"
         Api.forgetWays()
         assertEquals(true, Api.wayOf(gone))
         refuses<RoadError> { Api(gone.copy(relay = way.copy(access = "I".repeat(43)))).status() }
@@ -301,7 +317,7 @@ class PcTest {
         boss.api.manage("leave")
     }
 
-    /** v5.3.6: the PC describes its settings, the phone changes them, and the PC checks every change once more. */
+    /** v2.9.8: the PC describes its settings, the phone changes them, and the PC checks every change once more. */
     @Test fun settingsOfTheProgram() = runBlocking {
         val boss = joined("SIA_FAKE_PC_ADMIN"); val kid = joined("SIA_FAKE_PC_ADMIN")
         boss.api.manage("role", kid.pc.phone, "role" to "control")
@@ -327,7 +343,7 @@ class PcTest {
         assertEquals("", boss.api.setOption("mkt_days", 1L, true).ask)
         assertTrue(Option.same(1, reading().value))
         boss.api.setOption("mkt_days", before.value!!, true)
-        // v5.5.4: what is played stands on the Playtime page, not in the menu; its blocks move with buttons that carry a value
+        // v3.1.7: what is played stands on the Playtime page, not in the menu; its blocks move with buttons that carry a value
         assertTrue(all.areas.flatMap { it.second }.none { it.first == "run" || it.first == "boom" })
         val mix = boss.api.sendOptions(mapOf("plan_active" to "new:mix"), "run", false)
         val steps = mix.page!!.sections.flatMap { it.options }.filter { it.step.isNotEmpty() }
@@ -346,7 +362,7 @@ class PcTest {
         assertFalse(kid.api.optionMenu().change)
         assertEquals("look", option("max_parallel", kid).lock)
         assertEquals(403, refuses<Refused> { kid.api.setOption("max_parallel", 3L, false) }.code)
-        // v5.5.2: buttons, and what stays on the PC
+        // v3.1.5: buttons, and what stays on the PC
         val net = all.areas.flatMap { it.second }.map { it.first }.first { g -> boss.api.optionPage(g).sections.flatMap { it.options }.any { it.key == "net:net_check" } }
         val there = boss.api.optionPage(net).sections.flatMap { it.options }
         assertTrue(there.single { it.key == "net:net_check" }.button)
@@ -403,7 +419,7 @@ class PcTest {
 
     @Test fun messageRingsWhileTheAppIsClosed() = runBlocking {
         val phone = joined("SIA_FAKE_PC_TLS")
-        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full", chatSyncWhat = Prefs.chatShared - "note")) } // the PC shares its own from the start (v5.5.2)
+        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full", chatSyncWhat = Prefs.chatShared - "note")) } // the PC shares its own from the start (v3.1.5)
         val got = Collections.synchronizedList(ArrayList<Letter>())
         val line = Line(store, News(store, ring = { _, letter -> got += letter }) { _, _, _, _ -> }, phone.pc.id)
         val job = launch(Dispatchers.IO) { line.run() }
@@ -464,7 +480,7 @@ class PcTest {
         phone.api.manage("leave")
     }
 
-    /** v5.2.6: this phone lets another one in, and nobody sits at the PC. */
+    /** v2.8.8: this phone lets another one in, and nobody sits at the PC. */
     @Test fun aPhoneBringsInAnotherOne() = runBlocking {
         val boss = joined("SIA_FAKE_PC_ROAD")
         assertEquals(403, refuses<Refused> { boss.api.invite("control", 10, 1) }.code) // only an admin may

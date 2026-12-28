@@ -1,4 +1,4 @@
-"""Free Packages without a window (v4.0.1): list, scan, claiming, skips."""
+"""Free Packages without a window (v1.5.8): list, scan, claiming, skips."""
 from __future__ import annotations
 
 import tempfile
@@ -117,7 +117,7 @@ class ListTests(FreeEngineCase):
         self.assertTrue(self.engine.complete)
 
     def test_finds_outside_the_store_search_are_not_missing(self) -> None:
-        """v4.8.5: 19 finds of the listener stood there as "19 not loaded yet", and no click could load them."""
+        """v2.4.7: 19 finds of the listener stood there as "19 not loaded yet", and no click could load them."""
         self.fill(game(1), game(2))
         self.engine.imported = [77]
         with mock.patch.object(self.engine, "live_items", lambda: [game(3), game(2)]):
@@ -237,7 +237,7 @@ class ClaimTests(FreeEngineCase):
         self.patch(fc.login_pause, "LOOK_SECONDS", 0.02)
 
     def test_dead_login_only_pauses(self) -> None:
-        """v4.4.3: the run waits for the new sign-in and goes on by itself."""
+        """v2.0.0: the run waits for the new sign-in and goes on by itself."""
         self.dead_until("fresh")
         self.answers({})
         self.fill(game(1))
@@ -378,7 +378,7 @@ class CooldownTests(FreeEngineCase):
 
 
 class CarryOnTests(FreeEngineCase):
-    """v4.2.3: an update in the middle of a run, the next version goes on."""
+    """v1.8.0: an update in the middle of a run, the next version goes on."""
 
     def setUp(self) -> None:
         super().setUp()
@@ -468,7 +468,7 @@ class SingleTests(FreeEngineCase):
 
 
 class LiveTests(FreeEngineCase):
-    """Finds from Steam's list of changes (v4.2.7)."""
+    """Finds from Steam's list of changes (v1.8.4)."""
 
     def setUp(self) -> None:
         super().setUp()

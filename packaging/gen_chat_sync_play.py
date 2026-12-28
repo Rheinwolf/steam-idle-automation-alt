@@ -92,7 +92,7 @@ def play(seed: int, steps: int) -> list[dict[str, Any]]:
         elif c.circle.s.get("was") and x < 0.86:
             do = {"do": "seen"}
             c.circle.seen()
-        elif x < 0.863 and c.circle.on:                 # it agreed with v5.3.3
+        elif x < 0.863 and c.circle.on:                 # it agreed with v2.9.5
             do = {"do": "old"}
             c.circle.s["wide"] = chat_sync.OPEN
         else:

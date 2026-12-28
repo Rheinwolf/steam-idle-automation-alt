@@ -1,4 +1,4 @@
-"""v4.3.7: the tripwire notices missing or wrong playtime (tripwire.py, tripwire_desk.py) and hardly ever cries wolf."""
+"""v1.9.4: the tripwire notices missing or wrong playtime (tripwire.py, tripwire_desk.py) and hardly ever cries wolf."""
 from __future__ import annotations
 
 import importlib.util

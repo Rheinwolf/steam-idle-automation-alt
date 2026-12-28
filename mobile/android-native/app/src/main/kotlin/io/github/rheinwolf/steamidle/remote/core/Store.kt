@@ -55,7 +55,7 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
         }
     }
 
-    /** The app before v4.8.8 kept its PCs in a safe this one cannot open: they have to be paired once more. */
+    /** The app before v2.5.0 kept its PCs in a safe this one cannot open: they have to be paired once more. */
     val cameFromOldApp get() = old?.exists() == true && pcs().isEmpty()
 
     private val known = HashMap<String, JSONObject>()
@@ -83,7 +83,7 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
     private fun write(pcs: List<Pc>) = pcs.map { if (it.key.isEmpty()) it.copy(key = random(32).b64()) else it }.also { list -> write("pcs", JSONObject().put("pcs", JSONArray(list.map(Pc::json)))) }
     fun update(id: String, work: (Pc) -> Pc): List<Pc> = change { l -> l.map { if (it.id == id) work(it) else it } }
 
-    // ---- the demo (v5.3.7) ----
+    // ---- the demo (v2.9.9) ----
     /** When the user was last seen in the demo, 0 = it is not open. Never written down: a restart of the app always ends it. */
     @Volatile private var demoAt = 0L
     val demoOpen get() = demoAt > 0
@@ -97,7 +97,7 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
         return pcs.firstOrNull { it.id == prefs.startPc(pcs.map { p -> p.id }) } ?: pcs.firstOrNull { it.id == prefs.lastOpen } ?: pcs.firstOrNull()
     }
 
-    // ---- the widgets on the home screen (v5.4.7) ----
+    // ---- the widgets on the home screen (v3.1.0) ----
     @Synchronized fun glance(pc: String): Glance? = read("glance").optJSONObject(pc)?.let(::Glance)
     @Synchronized fun save(pc: String, g: Glance) { if (pcs().any { it.id == pc }) write("glance", read("glance").put(pc, g.json())) }
     @Synchronized fun look(widget: Int): WidgetLook = WidgetLook.of(read("widgets").obj("$widget"))
@@ -186,7 +186,7 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
     }
 
     /**
-     * Sets here what another device has changed (v5.3.3), after a round with the PC [id]. The settings count for the whole
+     * Sets here what another device has changed (v2.9.5), after a round with the PC [id]. The settings count for the whole
      * phone, so its other PCs hear of it too. Returns the settings when something is new.
      */
     @Synchronized fun follow(id: String): Prefs? {

@@ -43,7 +43,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 import java.util.Locale
 
-/** The settings of the program (v5.3.6) as the real server describes them, on a narrow phone. Needs SIA_FAKE_PC_ADMIN, see [PcTest]. */
+/** The settings of the program (v2.9.8) as the real server describes them, on a narrow phone. Needs SIA_FAKE_PC_ADMIN, see [PcTest]. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w360dp-h30000dp-420dpi")
 class OptionsTest {
@@ -85,7 +85,7 @@ class OptionsTest {
         for (language in listOf("de", "ru", "ja", "ar")) {
             rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)) }
             runBlocking { m.loadOptionMenu() }
-            for (group in m.optionMenu!!.areas.flatMap { it.second }.map { it.first } + "run") { // the Playtime page is not in the menu (v5.5.4)
+            for (group in m.optionMenu!!.areas.flatMap { it.second }.map { it.first } + "run") { // the Playtime page is not in the menu (v3.1.7)
                 runBlocking { m.loadOptions(group) }
                 rule.runOnIdle { now = "$language $group" }
                 draw()
@@ -96,7 +96,7 @@ class OptionsTest {
         assertEquals(emptyList<String>(), bad.distinct())
     }
 
-    /** v5.5.3: what builds the list anew waits here for "Save"; then all of it goes out in one go. */
+    /** v3.1.6: what builds the list anew waits here for "Save"; then all of it goes out in one go. */
     @Test fun theSaveButton() {
         val m = model()
         Texts.load(rule.activity, Locale.ENGLISH)
@@ -138,7 +138,7 @@ class OptionsTest {
         assertEquals(new, number(onPc().getValue(field).value), 0.0)
         assertEquals(new, number(here().getValue(field).value), 0.0)
 
-        // v5.5.4: another goal brings other fields before anything is saved, and the blocks move at the press of a button
+        // v3.1.7: another goal brings other fields before anything is saved, and the blocks move at the press of a button
         m.viewModelScope.launch { m.setOption(goal, "random") }
         wait { m.optionDrafts.size == 1 && here().keys.any { it.endsWith(".b1.low") } }
         m.viewModelScope.launch { m.setOption("plan_active", "new:mix") }

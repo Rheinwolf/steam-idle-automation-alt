@@ -34,43 +34,43 @@ data class Prefs(
     val notifyNews: Boolean = true, // ready-made messages of the PC: Steam events, prices, …
     /** how far the PC is, in the notification and as a chip in the status bar (Android 16+) */
     val liveUpdate: Boolean = true,
-    /** what it is about, and what else is on it (v5.5.1): the stop button and the running clock of the next game */
+    /** what it is about, and what else is on it (v3.1.4): the stop button and the running clock of the next game */
     val livePlaytime: Boolean = true, val liveAchievements: Boolean = true, val liveFree: Boolean = false,
     val liveButton: Boolean = true, val liveClock: Boolean = true,
     /** new numbers every so many seconds while the app is open; ask before anything is stopped; feel a tap */
     val refreshSeconds: Int = 3, val confirmStop: Boolean = false, val haptics: Boolean = true,
     /** `system`, `light` or `dark`; [wallpaper]: colours from the phone's wallpaper, else Google's blue */
     val scheme: String = "system", val wallpaper: Boolean = true,
-    /** pictures of the games from Steam (v5.4.7), in the app and in the widgets */
+    /** pictures of the games from Steam (v3.1.0), in the app and in the widgets */
     val covers: Boolean = true,
     /** The messenger. [chatNote]: `off`, `some`, `name` or `full`; [chatSecret] and [chatBurn] are what a new message starts with. */
     val chatNote: String = "name", val chatReceipts: Boolean = true, val chatSecret: Boolean = false, val chatBurn: Int = 0,
     val chatKeyDays: Int = 7, val chatKeepDays: Int = 0, val chatShots: Boolean = false,
     /** nothing of the chats to see in the list of recent apps (Android 13+) */
     val chatShade: Boolean = true,
-    /** what this phone has in common with the devices that share their messenger settings (v5.3.3) */
+    /** what this phone has in common with the devices that share their messenger settings (v2.9.5) */
     val chatSyncWhat: Set<String> = chatShared,
-    /** and beyond the messenger, by topic (v5.3.5) */
+    /** and beyond the messenger, by topic (v2.9.7) */
     val chatSyncMore: Set<String> = topics,
     /** the last outage of each PC (its id) whose report was seen here */
     val netSeen: Map<String, Long> = emptyMap(),
-    /** The newest reached goal that was looked at on this phone, for each PC (v5.4.4). */
+    /** The newest reached goal that was looked at on this phone, for each PC (v3.0.7). */
     val partySeen: Map<String, Long> = emptyMap(),
-    /** the last outage of each PC that was marked as read here (v5.2.3) */
+    /** the last outage of each PC that was marked as read here (v2.8.5) */
     val netRead: Map<String, Long> = emptyMap(),
     /** ask Cloudflare which address the internet sees; tell the PC which addresses this phone has */
     val netIpAsk: Boolean = true, val netIpShare: Boolean = true,
-    /** updates of this app (v4.9.0): `off`, `tell`, `load` (and tell) or `auto`; looked for every [updateHours] */
+    /** updates of this app (v2.5.2): `off`, `tell`, `load` (and tell) or `auto`; looked for every [updateHours] */
     val updateMode: String = "auto", val updateHours: Int = 6, val updateWifi: Boolean = true,
     /** by itself only when nobody uses the app (`unused`) or also only at `night`, and only on the charger */
     val updateWhen: String = "unused", val updateCharging: Boolean = false, val updateTellAfter: Boolean = true,
     /** the version the user does not want */
     val updateSkip: String = "",
-    /** updates after a downgrade (v5.1.3): `stay` off but tells, `quiet` or `keep` them as they are */
+    /** updates after a downgrade (v2.7.5): `stay` off but tells, `quiet` or `keep` them as they are */
     val updateBack: String = "stay",
-    /** what the PC calls this phone (v5.2.5): the `model` ([nameMaker]: with its maker), the name of the `system` or an `own` one */
+    /** what the PC calls this phone (v2.8.7): the `model` ([nameMaker]: with its maker), the name of the `system` or an `own` one */
     val nameFrom: String = "model", val nameOwn: String = "", val nameMaker: Boolean = false,
-    /** voice commands (v5.4.8): see [Voice.asks]; [voiceLang] is `app` or one of [Voice.languages]; [voiceLocal] keeps the voice on the phone if it can */
+    /** voice commands (v3.1.1): see [Voice.asks]; [voiceLang] is `app` or one of [Voice.languages]; [voiceLocal] keeps the voice on the phone if it can */
     val voiceButton: Boolean = true, val voiceAsk: String = "always", val voiceLang: String = "app", val voiceAuto: Boolean = true, val voiceLocal: Boolean = false,
 ) {
     fun json(): JSONObject = JSONObject()
@@ -132,7 +132,7 @@ data class Prefs(
             Common(name, { "${get(it)}" }) { p, text -> of.firstOrNull { "$it" == text }?.let { p.set(it) } }
 
         /**
-         * The same names and texts as in `AppPrefs.swift` and `chat_options.py` (v5.3.5). Before the underscore stands the topic the
+         * The same names and texts as in `AppPrefs.swift` and `chat_options.py` (v2.9.7). Before the underscore stands the topic the
          * user can leave out. Never in here: design, colours and sizes, what belongs to this phone or to one PC, and anything secret.
          */
         private val common: List<Common> by lazy {
@@ -215,7 +215,7 @@ data class Prefs(
         val chatShared = linkedSetOf("note", "receipts", "secret", "burn", "keep", "keys", "shots", "shade", Circle.GROUPS)
         val logChoices = listOf(100, 200, 500, 1000, 2000, 5000, 0)
         val logPaces = listOf(0, 3, 5, 15, -1)
-        /** Until v5.1.1 it was any number from 20 to 1000. */
+        /** Until v2.7.3 it was any number from 20 to 1000. */
         private fun lines(n: Int) = if (n <= 0) 0 else logChoices.firstOrNull { it >= n } ?: 5000
         val updateChoices = listOf(1, 6, 12, 24, 168)
 

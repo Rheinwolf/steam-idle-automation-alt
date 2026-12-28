@@ -1,4 +1,4 @@
-"""v5.5.4: the Playtime page with the blocks of a plan, with real worker processes."""
+"""v3.1.7: the Playtime page with the blocks of a plan, with real worker processes."""
 from __future__ import annotations
 
 import sys

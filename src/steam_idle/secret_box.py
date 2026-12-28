@@ -1,10 +1,10 @@
-"""Secrets as ``sia1:`` AES-256-GCM, on every system (v3.7.9).
+"""Secrets as ``sia1:`` AES-256-GCM, on every system (v1.3.6).
 
-Until v3.6.4 the secrets of ``config.json`` were plain text, v3.6.5–v3.7.8 sealed
+Until v1.2.1 the secrets of ``config.json`` were plain text, v1.2.2–v1.3.5 sealed
 them with Windows DPAPI only (``dpapi1:``, other systems kept plain text) and the
 Steam login cookies sat in the Windows Credential Manager.
 
-Since v3.7.9 every secret is ``sia1:<base64(nonce 12 bytes | ciphertext | tag 16 bytes)>``:
+Since v1.3.6 every secret is ``sia1:<base64(nonce 12 bytes | ciphertext | tag 16 bytes)>``:
 AES-256-GCM (``cryptography``, no own crypto) under the master key of
 :mod:`key_vault`, whose only copy is guarded by the vault of the system. Day to
 day nobody types a password. ``dpapi1:`` values and plain text of older versions
@@ -27,7 +27,7 @@ LEGACY_PREFIX = "dpapi1:"
 AAD = b"SteamIdleAutomation/sia1"
 NONCE_BYTES = 12
 ENTROPY = b"SteamIdleAutomation/config-secrets/v1"  # DPAPI extra entropy (dpapi1: values, master key)
-# Keys of config.json that hold secrets (v3.7.9: the Steam login cookies too).
+# Keys of config.json that hold secrets (v1.3.6: the Steam login cookies too).
 SECRET_KEYS = ("api_key", "itad_key", "igdb_client_secret", "remote_token", "remote_pair_secret", "ai_key", "browser_key", "sgdb_key",
                "free_sessionid", "free_steam_login_secure", "push_topic", "push_token", "ladder_key",
                "remote_relay_access", "remote_relay_key", "remote_phones",

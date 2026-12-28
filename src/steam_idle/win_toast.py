@@ -1,4 +1,4 @@
-"""Real notifications of Windows with buttons and a bar that counts down (v4.7.3).
+"""Real notifications of Windows with buttons and a bar that counts down (v2.3.5).
 
 The icon next to the clock can only show a text. Windows itself can do more, but wants to know who is
 speaking: a program without a Store package signs in under a name of its own in the registry of the user.

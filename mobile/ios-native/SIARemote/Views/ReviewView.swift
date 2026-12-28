@@ -24,7 +24,7 @@ private enum Desk {
 private func typed(_ style: Font.TextStyle) -> Font { .system(style, design: .monospaced).weight(.bold) }
 private func span(_ seconds: Int) -> String { fmtH(Double(seconds) / 3600) }
 
-/// The personnel file of the PC: a folder with registers on top, one sheet per page (PC v5.1.5+).
+/// The personnel file of the PC: a folder with registers on top, one sheet per page (PC v2.7.7+).
 struct ReviewView: View {
     @Environment(AppModel.self) private var model
     @State private var shown: YearReview?

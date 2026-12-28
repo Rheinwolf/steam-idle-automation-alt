@@ -1,4 +1,4 @@
-"""Playthrough times as the idle target: run each game as long as people need to finish it (v4.0.7).
+"""Playthrough times as the idle target: run each game as long as people need to finish it (v1.6.4).
 
 HowLongToBeat has no public interface and turns programs away, so this module does not read that
 site. The times come from two places instead:

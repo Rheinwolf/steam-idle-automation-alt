@@ -32,7 +32,7 @@ fun cardLine(c: Cards): String = when {
     else -> t("cards_title")
 }
 
-/** Every open trading card in one sweep (PC v5.4.2): what is left, when the next one comes and which have arrived. */
+/** Every open trading card in one sweep (PC v3.0.4): what is left, when the next one comes and which have arrived. */
 @Composable
 fun CardsPage(m: AppModel, padding: PaddingValues) {
     val c = m.cards ?: return

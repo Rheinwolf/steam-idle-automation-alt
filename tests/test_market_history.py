@@ -1,4 +1,4 @@
-"""The price history of the whole market (v4.8.2): the list, the run, its breaks, the file, its place in the program. No network."""
+"""The price history of the whole market (v2.4.4): the list, the run, its breaks, the file, its place in the program. No network."""
 import json
 import sqlite3
 import tempfile

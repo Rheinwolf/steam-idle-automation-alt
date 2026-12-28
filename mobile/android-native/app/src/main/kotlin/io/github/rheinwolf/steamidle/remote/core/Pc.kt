@@ -15,7 +15,7 @@ data class Pc(
     val offlineAlarm: Boolean = true, val offlineMinutes: Int = 30,
     /** The way to this PC on the road, learned from it at home. */
     val relay: RelayWay? = null,
-    /** This phone's own secret for this PC; the [Store] makes it. The PC gets it once and gives the number [phone] for it (v4.9.5). */
+    /** This phone's own secret for this PC; the [Store] makes it. The PC gets it once and gives the number [phone] for it (v2.5.7). */
     val key: String = "", val phone: String = "",
     /** The PC said that this phone was signed off: nobody asks it any more until it is paired again. */
     val gone: Boolean = false,
@@ -54,7 +54,7 @@ data class Pc(
     }
 }
 
-/** What a QR code or the typed fields say. [https] null = only an address was typed. [invite]: pair through the mailbox (v5.1.0). */
+/** What a QR code or the typed fields say. [https] null = only an address was typed. [invite]: pair through the mailbox (v2.7.2). */
 data class PairTarget(
     val host: String, val port: Int, val token: String, val https: Boolean? = null, val fp: String = "", val secret: String = "", val invite: RelayWay? = null,
 ) {

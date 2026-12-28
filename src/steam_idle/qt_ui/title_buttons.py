@@ -1,4 +1,4 @@
-"""Two boxes in the title bar (v4.7.3): look for an update, and the change log.
+"""Two boxes in the title bar (v2.3.5): look for an update, and the change log.
 
 The first one always says how things stand: look -> looking -> "Update to vX" -> loading -> the countdown.
 """

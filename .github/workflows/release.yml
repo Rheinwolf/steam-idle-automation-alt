@@ -3,24 +3,24 @@ name: Release and package
 # Every push to main becomes ONE GitHub release (tag v<VERSION>) with the PC program and
 # the phone apps. Release notes: what is new for both once at the top (CHANGELOG.md), then
 # one section per program (packaging/release_notes.py). The Flutter program for the PC ended
-# with v4.7.0; its last edition has a release of its own (farewell.yml).
-# - Source ZIP + GHCR Docker package (:X.Y.Z, :latest) and, since v3.9.8, the
+# with v2.2.8; its last edition has a release of its own (farewell.yml).
+# - Source ZIP + GHCR Docker package (:X.Y.Z, :latest) and, since v1.5.5, the
 #   server image with a Steam client (:X.Y.Z-server, :server)
-# - Windows: ONE animated Windows Setup (v3.6.7) for both architectures (x64/ARM64,
+# - Windows: ONE animated Windows Setup (v1.2.4) for both architectures (x64/ARM64,
 #   picked by itself), plus Portable .exe, Setup.exe and an Update ZIP (program folder,
 #   for the built-in updater) per architecture. On ARM64 the window is native; the
 #   per-game Steam worker stays x64 because Valve's Steam DLL is x64-only.
-# - Linux x86_64 + ARM64: ONE Setup.run (self-extracting, animated window, v4.0.3),
+# - Linux x86_64 + ARM64: ONE Setup.run (self-extracting, animated window, v1.6.0),
 #   Portable .AppImage, .tar.gz (+ install.sh) and .deb
 # - Phone app (mobile/android-native): Android .apk. Rebuilt for EVERY release, so the
 #   phone app always carries the same version number as the PC program.
-# - Claude extension (.mcpb, v3.9.9) and the Steam Deck plugin
-# - ONE Portable ZIP per platform (packaging/pack_portables.sh, v3.9.4)
-# Everything that needs a Mac (macOS and iPhone files) is NOT built here since v3.9.4: GitHub has too
+# - Claude extension (.mcpb, v1.5.6) and the Steam Deck plugin
+# - ONE Portable ZIP per platform (packaging/pack_portables.sh, v1.5.1)
+# Everything that needs a Mac (macOS and iPhone files) is NOT built here since v1.5.1: GitHub has too
 # few Macs. mac-files.yml adds those files to the finished release later.
 # On the release page itself stay only: the Setups, Portable ZIPs, phone apps, Claude extension, Update ZIPs
 # and source. Every other single file is packed into ONE "All-Files" ZIP by
-# the last job (pack-all-files, v3.6.7: shorter, clearer release page).
+# the last job (pack-all-files, v1.2.4: shorter, clearer release page).
 on:
   push:
     branches: [main]
@@ -31,30 +31,41 @@ permissions:
   packages: write
 
 jobs:
-  # v4.6.0: the version is on the release page right after the merge, as a pre-release that says its programs
-  # are still being built. Nothing waits for the tests here and nothing fails with it: job "release" does the
-  # same again if this did not work.
+  # v2.1.7: the version is on the release page right after the merge, as a pre-release that says its programs
+  # are still being built. Nothing waits for the tests here. Only a wrong version number stops the run: job
+  # "release" puts the version on the page again if that did not work here.
   announce:
     name: put the version on the release page (pre-release)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
+      deployments: write
     steps:
-      - name: Check out (SHA-256 repository)
+      - name: Check out (SHA-256 repository) with the list of all commits
         env:
           TOKEN: ${{ github.token }}
         run: |
           git init -q --object-format=sha256 .
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git fetch -q --filter=blob:none origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
+      # v3.0.6: commit 306 is version 3.0.6. A wrong number must not get a tag, everything else waits for this job.
+      - name: Is this the right number?
+        run: python3 packaging/count_versions.py check HEAD
       - name: Pre-release with its text
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: bash packaging/announce_release.sh
+      # v3.0.6: the one deployment of this version. Job "deploy" only writes down how it ended.
+      - name: Deployment (in progress)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash packaging/record_deployment.sh "$(tr -d '[:space:]' < VERSION)" in_progress
 
   # Gate: no release gets files or is finished unless the core checks pass on this exact commit
   # (the full matrix runs in tests.yml; this is the minimum that must be green).
@@ -78,13 +89,13 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q python3 python3-pip gcc
-          # v3.7.9: apt's python3-cryptography (41) has no Argon2id (transfer package) -> pip; the messenger needs 47 (HPKE).
+          # v1.3.6: apt's python3-cryptography (41) has no Argon2id (transfer package) -> pip; the messenger needs 47 (HPKE).
           python3 -m pip install --break-system-packages --user "cryptography>=47" qrcodegen==1.8.0
           # Same command as tests.yml (GUI tests skip themselves without a display).
           python3 -m unittest discover -s tests
 
   release:
-    needs: verify
+    needs: [announce, verify]
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.v.outputs.version }}
@@ -109,14 +120,14 @@ jobs:
           git archive --format=zip --prefix="steam-idle-automation-${{ steps.v.outputs.version }}/" \
             -o "steam-idle-automation-${{ steps.v.outputs.version }}.zip" HEAD
 
-      - name: Claude extension (.mcpb, v3.9.9)
+      - name: Claude extension (.mcpb, v1.5.6)
         # The newest plugin file goes into every release by itself, with its own link in the notes.
         run: python3 packaging/gen_mcp_files.py --mcpb
 
-      - name: Steam Deck plugin (Decky, v4.3.5)
+      - name: Steam Deck plugin (Decky, v1.9.2)
         run: python3 packaging/steam_deck.py
 
-      - name: Browser extension (Chrome and Firefox, v5.1.6)
+      - name: Browser extension (Chrome and Firefox, v2.7.8)
         run: python3 packaging/browser_extension.py
 
       - name: GitHub release (packaging/announce_release.sh) with the first files
@@ -147,7 +158,7 @@ jobs:
           fi
 
   server-image:
-    # v3.9.8: second package tag with a Steam client and the server mode (Linux x86-64).
+    # v1.5.5: second package tag with a Steam client and the server mode (Linux x86-64).
     # Steam itself is downloaded from Valve at the first start, it is not in the image.
     needs: release
     runs-on: ubuntu-latest
@@ -217,7 +228,7 @@ jobs:
         # The ready-made PyInstaller bootloader (the small "unpacker" at the start
         # of every .exe) is byte-for-byte the same one thousands of malware samples
         # use, so Microsoft Defender's machine learning often calls our .exe a
-        # "Trojan" (v3.5.7). Building it from source here gives our .exe its own
+        # "Trojan" (v1.1.4). Building it from source here gives our .exe its own
         # bootloader. Needs the C compiler (MSVC) that windows-latest already has.
         shell: pwsh
         run: |
@@ -241,7 +252,7 @@ jobs:
 
       - name: Update ZIP (program folder for the built-in updater)
         # Exactly what the Setup copies into the program folder, without the
-        # "installed.flag" marker (v3.6.7, read by the updater from v3.6.8).
+        # "installed.flag" marker (v1.2.4, read by the updater from v1.2.5).
         shell: pwsh
         run: |
           $ver = "${{ needs.release.outputs.version }}"
@@ -265,7 +276,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # v5.0.9: programs up to v5.0.8 look for "Python-Tkinter" in the name of their update, so that
+          # v2.7.1: programs up to v2.7.0 look for "Python-Tkinter" in the name of their update, so that
           # file keeps it. What stands after "#" is the name people see on the release page.
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
@@ -351,7 +362,7 @@ jobs:
             --clobber
 
   build-windows-setup:
-    # ONE Windows Setup for both architectures (v3.6.7): it carries the program
+    # ONE Windows Setup for both architectures (v1.2.4): it carries the program
     # Setups built above plus the animated Setup window (installer_ui/, written
     # with Flutter), picks x64 or ARM64 by itself and installs/updates the program.
     needs: [release, build-windows, build-windows-arm64]
@@ -442,7 +453,7 @@ jobs:
           gh release upload "v$v" "dist/SteamIdleAutomation-v$v-Windows-Setup.exe" --clobber
 
   publish:
-    # v4.1.4: the release becomes a finished one as soon as every Windows file is attached. If one of these
+    # v1.7.1: the release becomes a finished one as soon as every Windows file is attached. If one of these
     # jobs fails it stays a pre-release: run the failed jobs again and this one follows.
     needs: [release, build-windows, build-windows-arm64, build-windows-setup]
     runs-on: ubuntu-latest
@@ -457,7 +468,7 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
-      # Several releases may be built at the same time (v3.9.4): the highest version stays "Latest".
+      # Several releases may be built at the same time (v1.5.1): the highest version stays "Latest".
       - name: Finished release, and "Latest" on the highest version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -472,7 +483,7 @@ jobs:
           gh release edit "$newest" --latest
 
   ring:
-    # v4.2.8: tell running programs that a version is out (src/steam_idle/update_push.py). Only the number
+    # v1.8.5: tell running programs that a version is out (src/steam_idle/update_push.py). Only the number
     # goes out; they look at GitHub themselves. If this fails they find it with their daily look.
     needs: [release, publish]
     runs-on: ubuntu-latest
@@ -505,6 +516,8 @@ jobs:
   discord:
     # Posts the change log on the project's Discord server, without a sound. Without the secret nothing happens,
     # and a failure never harms the release: the next version makes up for it.
+    # Off until the repository variable DISCORD_CHANGELOG says "on".
+    if: vars.DISCORD_CHANGELOG == 'on'
     needs: [release, publish]
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -522,7 +535,7 @@ jobs:
           git checkout -q FETCH_HEAD
           # several releases may be built at the same time: the change logs of all of them
           git fetch -q --depth 1 origin main
-          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Mobile.md docs/i18n/de
+          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md docs/i18n
       - name: Post every finished version that is not there yet
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -586,7 +599,7 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-linux-${{ matrix.deb_arch }}.deb" \
             --clobber
 
-      # v4.0.3: the animated Setup window (written with Flutter); the job build-linux-setup
+      # v1.6.0: the animated Setup window (written with Flutter); the job build-linux-setup
       # joins both processors into ONE Setup .run.
       - name: Set up Flutter (stable)
         if: matrix.tar_arch == 'x86_64'
@@ -622,7 +635,7 @@ jobs:
           retention-days: 3
 
   build-linux-setup:
-    # v4.0.3: ONE Setup .run for Linux, both processors (x86_64 +
+    # v1.6.0: ONE Setup .run for Linux, both processors (x86_64 +
     # ARM64, detected by itself) and the animated window of the Windows Setup
     # (installer_ui/). Without a desktop, or if the window cannot start, the text menu.
     # The upload comes last, after the file was tried on this machine.
@@ -705,7 +718,7 @@ jobs:
             (umask 077; base64 -d <<< "$SIA_ANDROID_KEYSTORE_B64" > "$SIA_ANDROID_KEYSTORE")
             trap 'rm -f "$SIA_ANDROID_KEYSTORE"' EXIT
           fi
-          # v3.7.1: Maven Central / the Gradle plugin portal answer HTTP 429 now and then –
+          # v1.2.8: Maven Central / the Gradle plugin portal answer HTTP 429 now and then –
           # try again after a pause instead of failing the whole release
           build() {
             for try in 1 2 3; do
@@ -718,7 +731,7 @@ jobs:
           build :app:assembleRelease
           mkdir -p ../../dist
           cp app/build/outputs/apk/release/app-release.apk "../../dist/SteamIdleAutomation-v$v-Android.apk"
-          # v5.2.8: the same app for Google Play, without the updater of its own (docs/GOOGLE-PLAY.md). Google takes it only with a real key.
+          # v2.9.0: the same app for Google Play, without the updater of its own (docs/GOOGLE-PLAY.md). Google takes it only with a real key.
           if [ -n "$SIA_ANDROID_KEYSTORE_B64" ]; then
             build :app:bundleRelease -Psia.store=true
             cp app/build/outputs/bundle/release/app-release.aab "../../dist/SteamIdleAutomation-v$v-Google-Play.aab"
@@ -773,8 +786,8 @@ jobs:
         run: bash packaging/pack_portables.sh "${{ needs.release.outputs.version }}" linux
 
   pack-all-files:
-    # Keeps the release page short (v3.6.7, Tobias' wish): on top only the
-    # Setups for Windows, Linux and macOS (v3.6.9), the phone apps, the Update ZIPs for the built-in updater
+    # Keeps the release page short (v1.2.4, Tobias' wish): on top only the
+    # Setups for Windows, Linux and macOS (v1.2.6), the phone apps, the Update ZIPs for the built-in updater
     # and the source code. Every single file (each program's own Setups and
     # Portables for Windows x64/ARM64, Linux and macOS) still exists, updated
     # with every release, but packed into ONE "All-Files" ZIP.
@@ -794,21 +807,22 @@ jobs:
       - name: Pack every single file into the All-Files ZIP and take them off the page
         env:
           GH_TOKEN: ${{ github.token }}
-          # gh release upload needs the repo when there is no git checkout of it (v3.6.8 failed here)
+          # gh release upload needs the repo when there is no git checkout of it (v1.2.5 failed here)
           GH_REPO: ${{ github.repository }}
         run: bash packaging/pack_all_files.sh "${{ needs.release.outputs.version }}"
 
   # Every release is recorded as a GitHub deployment (environment "release",
   # listed under "Deployments" on the repository page) that links to its
-  # release page. It waits for every build job. Since v3.7.3 the deployment is
+  # release page. It waits for every build job. Since v1.3.0 the deployment is
   # created by packaging/record_deployment.sh with the tag (vX.Y.Z) as its ref
   # and the version in its description, so the entries can be told apart (the
   # job key `environment:` always showed "main" and no description). If a build
   # failed, the version is still recorded, as "failure" with a note, instead of
-  # leaving a gap (v3.6.5 and v3.6.7 had none). Older versions: deploy.yml.
+  # leaving a gap (v1.2.2 and v1.2.4 had none). Older versions: deploy.yml.
+  # Since v3.0.6 job "announce" creates it at the start, so failed tests are written down here as well.
   deploy:
-    needs: [release, build-windows, build-windows-arm64, build-windows-setup, publish, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    needs: [announce, release, build-windows, build-windows-arm64, build-windows-setup, publish, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
+    if: ${{ !cancelled() && needs.announce.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -822,13 +836,13 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
-      - name: Record the deployment (releases/tag/v${{ needs.release.outputs.version }})
+      - name: Write down how the deployment ended
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.release.outputs.version }}
           ALL_OK: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
           if [ "$ALL_OK" = "true" ]; then
             bash packaging/record_deployment.sh "$VERSION" success
           else

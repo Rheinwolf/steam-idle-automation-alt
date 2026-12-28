@@ -1,4 +1,4 @@
-"""Since 3.4.8 Free Packages only claims: the old pipeline steps are switched off for good."""
+"""Since 1.0.5 Free Packages only claims: the old pipeline steps are switched off for good."""
 import json
 import tempfile
 import unittest

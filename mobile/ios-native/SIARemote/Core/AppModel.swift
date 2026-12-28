@@ -21,7 +21,7 @@ final class AppModel {
     var ping: Ping?
     var push: PushInfo?
     var conn: Conn = .connecting
-    /// Why the letter box did not help either (v4.5.9), "" = not asked.
+    /// Why the letter box did not help either (v2.1.6), "" = not asked.
     var roadError = ""
     let terminal = Terminal()
     @ObservationIgnored private var termFor: TermWish?
@@ -31,7 +31,7 @@ final class AppModel {
     var wanted: Route?
     private var fails = 0
 
-    /// The report about an outage, opened again by hand (v4.8.9).
+    /// The report about an outage, opened again by hand (v2.5.1).
     private var again: NetReport?
     /// What lies over the app right now: a finished report comes up by itself exactly once.
     var board: NetReport? {
@@ -41,7 +41,7 @@ final class AppModel {
     }
     func showBoard(_ r: NetReport) { again = r }
     func isRead(_ r: NetReport) -> Bool { openId.map { prefs.netRead[$0] == r.id } ?? false }
-    /// Gone from the first page, here at once and on the PC as soon as it hears of it (v5.2.3).
+    /// Gone from the first page, here at once and on the PC as soon as it hears of it (v2.8.5).
     func markRead(_ r: NetReport) {
         guard let pc = current else { return }
         again = nil
@@ -55,7 +55,7 @@ final class AppModel {
         var p = prefs; p.netSeen[id] = r.id; setPrefs(p)
     }
 
-    /// A goal of the last two weeks whose picture was not looked at yet (v5.4.4).
+    /// A goal of the last two weeks whose picture was not looked at yet (v3.0.7).
     var freshGoal: Reached? { details?.party?.fresh(seen: openId.flatMap { prefs.partySeen[$0] } ?? 0) }
     func sawParty() {
         guard let id = openId, let goal = details?.party?.newest, goal.at > (prefs.partySeen[id] ?? 0) else { return }
@@ -75,9 +75,9 @@ final class AppModel {
     private var queryTask: Task<Void, Never>?
     private var placed = false // the first list of this PC got its filter
 
-    // ping (v4.6.8)
+    // ping (v2.2.6)
     var pings = PingLog()
-    /// What the PC wrote down (v4.7.2), nil = not loaded.
+    /// What the PC wrote down (v2.3.3), nil = not loaded.
     var pingHistory: PingHistory?
     /// Measurements the PC does not know yet, at most what fits into one call.
     @ObservationIgnored private var unsentPings: [JSON] = []
@@ -94,7 +94,7 @@ final class AppModel {
     var pairConfirmFp = ""
     var pairConfirmTarget: PairTarget?
 
-    // messenger (v4.9.6)
+    // messenger (v2.5.8)
     private(set) var chat: ChatClient?
     private(set) var chatError = ""
     /// It is on the screen: look for letters often.
@@ -222,7 +222,7 @@ final class AppModel {
 
     private func out() { status = nil; conn = .out }
 
-    // MARK: - the other phones, for an admin phone (v4.9.5)
+    // MARK: - the other phones, for an admin phone (v2.5.7)
 
     /// nil = not loaded
     var fleet: Fleet?
@@ -252,14 +252,14 @@ final class AppModel {
         await loadFleet()
     }
 
-    /// Lets another phone in (v5.2.6).
+    /// Lets another phone in (v2.8.8).
     func invite(role: String, minutes: Int, count: Int) async {
         await inviting { self.fleet?.invite = try await $0.invite(role: role, minutes: minutes, count: count) }
     }
 
     func endInvite() async { await inviting { try await $0.manage("invite_end") } }
 
-    // MARK: - the settings of the program (v5.3.6)
+    // MARK: - the settings of the program (v2.9.8)
 
     var optionMenu: OptionMenu?
     var optionPages: [String: OptionPage] = [:]
@@ -267,7 +267,7 @@ final class AppModel {
     var optionError = ""
     /// What is on its way to the PC: shown at once, because the answer takes a moment through the mailbox.
     var setting: [String: OptionValue] = [:]
-    /// v5.5.3: changed here, but not saved yet. The PC knows nothing of it before "Save".
+    /// v3.1.6: changed here, but not saved yet. The PC knows nothing of it before "Save".
     var optionDrafts: [String: OptionValue] = [:]
     @ObservationIgnored private var searched = ""
     /// The change before this one: they go out one after another, so that an older answer never comes last.
@@ -328,7 +328,7 @@ final class AppModel {
         await options { let got = try await $0.findOptions(words); if openId == id && !Task.isCancelled { optionHits = got } }
     }
 
-    /// Presses a button of the PC's settings page (v5.5.2). What comes back is something for the person.
+    /// Presses a button of the PC's settings page (v3.1.5). What comes back is something for the person.
     func pressOption(_ key: String) async -> String {
         guard let pc = current else { return "" }
         do {
@@ -385,7 +385,7 @@ final class AppModel {
         }
     }
 
-    /// The Save button (v5.5.3): all changes in one go. The PC then stops the games and begins again once.
+    /// The Save button (v3.1.6): all changes in one go. The PC then stops the games and begins again once.
     func saveOptions(_ group: String) async -> String {
         guard let pc = current else { return "" }
         let said = await inTurn { [self] in
@@ -495,7 +495,7 @@ final class AppModel {
         if let old = status, new.playtime.done > old.playtime.done, new.playtime.total >= old.playtime.total { Haptics.goal(prefs) }
     }
 
-    // MARK: - ping (v4.6.8)
+    // MARK: - ping (v2.2.6)
 
     /// Sends one round trip after the other and notes how long each took.
     func measure() async {
@@ -526,7 +526,7 @@ final class AppModel {
         Task { await loadPings() } // the button is free meanwhile
     }
 
-    /// Brings the measurements to the PC and lets it measure the other direction (v4.7.2): every mark goes straight back.
+    /// Brings the measurements to the PC and lets it measure the other direction (v2.3.3): every mark goes straight back.
     private func sharePings(_ pc: PC, _ client: API) async {
         if prefs.pingId.isEmpty {
             var p = prefs; p.pingId = String((0..<8).map { _ in "abcdefghijklmnopqrstuvwxyz".randomElement()! }); setPrefs(p)
@@ -557,7 +557,7 @@ final class AppModel {
         pingHistory = got
     }
 
-    // MARK: - internet and addresses (v5.2.3)
+    // MARK: - internet and addresses (v2.8.5)
 
     /// What the PC says about it, nil = not loaded.
     var netBook: NetBook?
@@ -601,7 +601,7 @@ final class AppModel {
         try? await api(pc).sendAddresses(prefs.netIpShare ? Addresses.letter(mine, publicAddress) : Addresses.letter([], nil))
     }
 
-    // MARK: - messenger (v4.9.6)
+    // MARK: - messenger (v2.5.8)
 
     /// The PC offers it, and knows this phone by its own key.
     var chatOn: Bool { ping?.canChat == true && current?.own == true }
@@ -671,7 +671,7 @@ final class AppModel {
         Background.readChat(pc, id)
     }
 
-    // MARK: - details (v4.4.8)
+    // MARK: - details (v2.0.5)
 
     func loadDetails() async {
         guard let pc = current, ping?.canDetails == true, let d = try? await api(pc).details(), openId == pc.id else { return }
@@ -728,6 +728,22 @@ final class AppModel {
         return r
     }
 
+    /// The PC hands the comparison with friends to this phone (v3.2.1).
+    var friendsOn: Bool { ping?.canFriends == true && status?.me?.friends == true }
+
+    func friends(_ ask: FriendAsk, offset: Int, limit: Int, opened: Bool) async -> FriendPage? {
+        guard let pc = current, friendsOn, let p = try? await api(pc).friends(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `friends_load` (everybody, or only `with`) or `friends_stop`; the page itself shows what happens.
+    func tellFriends(_ name: String, with: String) async -> Bool {
+        guard let pc = current else { return false }
+        do { _ = try await api(pc).action(name, with.isEmpty ? [:] : ["with": with]) } catch let e as ApiError { sorry(e); return false } catch { return false }
+        Haptics.success(prefs)
+        return true
+    }
+
     func gameDetails(_ appid: Int) async -> GameDetails? {
         guard let pc = current, ping?.canDetails == true else { return nil }
         return try? await api(pc).game(appid)
@@ -769,7 +785,7 @@ final class AppModel {
         }
     }
 
-    // MARK: - voice commands (v5.4.8)
+    // MARK: - voice commands (v3.1.1)
 
     /// The PC understands sentences, and this phone may do more than look.
     var voiceOn: Bool { ping?.canVoice == true && can("game_toggle") }
@@ -791,12 +807,12 @@ final class AppModel {
         return nil
     }
 
-    // MARK: - self-destruct mode (v5.0.4)
+    // MARK: - self-destruct mode (v2.6.6)
 
     /// Set while the timer runs and the red page lies over the app.
     private(set) var armed: Armed?
 
-    /// v5.4.0: the PC lets no phone start it. The green page lies over the app.
+    /// v3.0.2: the PC lets no phone start it. The green page lies over the app.
     var spared = false
 
     func arm() async {
@@ -817,7 +833,7 @@ final class AppModel {
         else if let pc = current { Task { _ = try? await api(pc).action("boom_cancel", ["token": key.token]) } }
     }
 
-    // MARK: - push messages through ntfy (v4.3.1)
+    // MARK: - push messages through ntfy (v1.8.8)
 
     func loadPush() async {
         guard let pc = current, let p = try? await api(pc).push(), openId == pc.id else { return }
@@ -837,7 +853,7 @@ final class AppModel {
         }
     }
 
-    // MARK: - Steam sign-in handed to this phone (v4.4.6)
+    // MARK: - Steam sign-in handed to this phone (v2.0.3)
 
     func steamLogin() async -> LoginInfo? {
         guard let pc = current, let got = try? await api(pc).steamLogin(), openId == pc.id else { return nil }
@@ -962,7 +978,7 @@ final class AppModel {
     /// The invitation tried last and the key made for it.
     @ObservationIgnored private var invited: (way: RelayWay, key: String)?
 
-    /// Through the letter box, from anywhere (v5.1.0). The PC hands out no shared code this way: the phone has a key of its own at once.
+    /// Through the letter box, from anywhere (v2.7.2). The PC hands out no shared code this way: the phone has a key of its own at once.
     private func join(_ invite: RelayWay) async throws -> PC {
         let known = pcs.first { $0.relay?.url == invite.url && !$0.gone }
         // when the answer gets lost, the same phone asks again and not a second one

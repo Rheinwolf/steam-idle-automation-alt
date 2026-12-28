@@ -6,10 +6,10 @@ import 'package:sia_setup/backend_linux.dart';
 
 void main() {
   test('status lines of setup.sh', () {
-    final a = parseStatusLine('python|4.0.2|/home/a/.local/share/steam-idle-automation|1|0|52428800|930|1')!;
-    final b0 = parseStatusLine('python|4.0.2|/x|1|0|1|2|0')!;
+    final a = parseStatusLine('python|1.5.9|/home/a/.local/share/steam-idle-automation|1|0|52428800|930|1')!;
+    final b0 = parseStatusLine('python|1.5.9|/x|1|0|1|2|0')!;
     expect(a.kind, AppKind.python);
-    expect(a.installedVersion, '4.0.2');
+    expect(a.installedVersion, '1.5.9');
     expect(a.running, isTrue);
     expect(a.live, isTrue);
     expect(b0.live, isFalse);
@@ -20,7 +20,7 @@ void main() {
     expect(b.location, isNull);
     expect(b.target, '/home/a/x');
     expect(parseStatusLine('Steam Idle Automation'), isNull);
-    expect(parseStatusLine('flutter|4.7.0|/x|0|0|1|2|0'), isNull); // gone since v4.7.1
+    expect(parseStatusLine('flutter|2.2.8|/x|0|0|1|2|0'), isNull); // gone since v2.3.2
     expect(parseStatusLine('other|1|/x|0|0|1|2|0'), isNull);
   });
 
@@ -44,7 +44,7 @@ echo "'b' -> '/x/data/two'"
 echo "@phase register"
 exit \${SIA_RC:-0}
 ''');
-    final backend = LinuxBackend(SetupInfo(version: '1.0.0', arch: 'x64', osName: 'L', german: false, payload: dir.path));
+    final backend = LinuxBackend(SetupInfo(version: '0.3.8', arch: 'x64', osName: 'L', german: false, payload: dir.path));
     final app = AppState(kind: AppKind.python, expectedFiles: 2);
     final events = await backend.install(app, desktopIcon: true).toList();
     final phases = <Phase>[];

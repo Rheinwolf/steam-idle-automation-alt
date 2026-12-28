@@ -1,4 +1,4 @@
-"""v3.7.7: the Free Packages cache holds every kind; the filter only picks what is shown."""
+"""v1.3.4: the Free Packages cache holds every kind; the filter only picks what is shown."""
 
 import unittest
 
@@ -41,7 +41,7 @@ class FreeAllKindsTests(unittest.TestCase):
         self.assertTrue(all(301 not in p for p in pages))
 
     def test_waits_of_the_hidden_demo_scan_report_the_shown_list(self) -> None:
-        """v3.8.8: "Rate limit at 35,425 / 35,425" with demos off – those were the demos."""
+        """v1.4.5: "Rate limit at 35,425 / 35,425" with demos off – those were the demos."""
         waits: list[tuple[str, int, int]] = []
 
         def stream(sub, cache, *, on_page=None, stop_event=None, on_wait=None, **_kw):

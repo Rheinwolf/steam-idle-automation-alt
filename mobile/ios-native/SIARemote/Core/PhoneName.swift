@@ -1,6 +1,6 @@
 import UIKit
 
-/// What this phone is called on the PC (v5.1.1). Since iOS 16 an app only hears "iPhone" when it asks for the name in
+/// What this phone is called on the PC (v2.7.3). Since iOS 16 an app only hears "iPhone" when it asks for the name in
 /// Settings, unless Apple gives it a special right. So the exact model stands in, until a Shortcut brings the real name.
 enum PhoneName {
     /// `auto` (the name from Settings, else the model) · `model` · `own`
@@ -25,7 +25,7 @@ enum PhoneName {
         return shown(p, model)
     }
 
-    /// The model, with its maker in front if the user wants that (v5.2.5): "Apple iPhone 17 Pro".
+    /// The model, with its maker in front if the user wants that (v2.8.7): "Apple iPhone 17 Pro".
     static func shown(_ p: AppPrefs, _ model: String) -> String { p.nameMaker ? "Apple \(model)" : model }
 
     @MainActor static func now(_ p: AppPrefs = Store.shared.loadPrefs()) -> String { of(p, system: UIDevice.current.name, model: model) }

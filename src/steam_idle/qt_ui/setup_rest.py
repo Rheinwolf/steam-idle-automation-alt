@@ -1,4 +1,4 @@
-"""What the setup assistant leaves for afterwards (v5.2.9): one point after the other, as a small message.
+"""What the setup assistant leaves for afterwards (v2.9.1): one point after the other, as a small message.
 
 Moving the caches and loading the pictures of the whole store need their own questions, so they wait in the setting
 ``setup_todo`` until the assistant is closed. "Open" leads to the place in the settings that exists for it and starts

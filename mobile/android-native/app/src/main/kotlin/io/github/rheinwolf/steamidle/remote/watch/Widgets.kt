@@ -62,7 +62,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 
-/** The widget on the home screen (v5.4.7): Android asks it for a picture, a tap on its buttons arrives here. */
+/** The widget on the home screen (v3.1.0): Android asks it for a picture, a tap on its buttons arrives here. */
 class Widget : AppWidgetProvider() {
     /** The work is short: anything that asks the PC goes to [LookWork], which may take its time. */
     private fun soon(work: suspend () -> Unit) {

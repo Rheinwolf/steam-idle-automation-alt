@@ -78,7 +78,7 @@ enum Remote {
         for part in [Part.playtime, .achievements, .free] where part.running(s) { try await turn(part, on: false) }
     }
 
-    /// What the PC makes of a sentence (v5.4.8); an older PC does not know the question.
+    /// What the PC makes of a sentence (v3.1.1); an older PC does not know the question.
     static func voice(_ text: String) async throws -> Heard {
         do { return try await api(pc()).voice(String(text.prefix(200)), Voice.language(Store.shared.loadPrefs())) } catch { throw plain(error) }
     }
@@ -105,7 +105,7 @@ struct StopEverything: LiveActivityIntent {
     }
 }
 
-/// The buttons of a widget (v5.5.0): `act` is one of `WidgetDesk.acts`, or empty = only fresh numbers.
+/// The buttons of a widget (v3.1.3): `act` is one of `WidgetDesk.acts`, or empty = only fresh numbers.
 /// iOS starts the app for it without showing it, paints the widget anew afterwards and lets nobody press it on a locked phone.
 struct PressWidget: LiveActivityIntent {
     static let title = LocalizedStringResource("wg_now", defaultValue: "Refresh now")

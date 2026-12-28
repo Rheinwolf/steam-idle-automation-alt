@@ -4,7 +4,7 @@ Start, stop en volg alles met tekstopdrachten, of laat het programma zonder vens
 
 Zie het venster als het dashboard van een auto. De opdrachtregel is de afstandsbediening, en de servermodus is dezelfde motor zonder dashboard.
 
-> Alleen het Python-programma (sinds 3.9.8), Windows, macOS en Linux. Instellingen en voortgang zijn dezelfde als in het venster.
+> Alleen het Python-programma (sinds 1.5.5), Windows, macOS en Linux. Instellingen en voortgang zijn dezelfde als in het venster.
 
 ## Waar is de opdracht?
 
@@ -33,7 +33,7 @@ Zie het venster als het dashboard van een auto. De opdrachtregel is de afstandsb
 | `steam-idle log` | toont de laatste logregels |
 | `steam-idle remote on` | zet de telefoonbediening aan, toont adres, code en QR-code |
 | `steam-idle relay show` | telefoonbediening onderweg: ook `setup`, `test`, `on`, `off`, `remove` |
-| `steam-idle relay pair` (5.1.0) | QR-code die een telefoon vanaf elke plek koppelt (`--no-qr`: alleen de link) |
+| `steam-idle relay pair` (2.7.2) | QR-code die een telefoon vanaf elke plek koppelt (`--no-qr`: alleen de link) |
 | `steam-idle notify-test` | testbericht naar Discord, Telegram, Home Assistant of je eigen adres (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | toont de gekoppelde telefoons; voor één telefoon ook `role`, `rename` en `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | toont instellingen of wijzigt er één |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 De rest komt uit de instellingen; `steam-idle serve --help` toont de opties voor één keer. Sluit Steam of meldt het zich af, dan pauzeert de server en gaat hij daarna vanzelf verder. *Ctrl+C* of `steam-idle quit` stopt hem netjes.
 
-`steam-idle serve playtime --playlist "Name"` start een playlist op naam. `paid` neemt alleen betaalde games, `library` de hele bibliotheek. (4.5.1) `free` neemt alleen gratis games, `free-first` en `paid-first` de ene soort na de andere. `touch` speelt elke game kort. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` start een playlist op naam. `paid` neemt alleen betaalde games, `library` de hele bibliotheek. (2.0.8) `free` neemt alleen gratis games, `free-first` en `paid-first` de ene soort na de andere. `touch` speelt elke game kort. (3.0.3)
 
 Vanzelf starten op Linux: bewaar dit als `~/.config/systemd/user/steam-idle.service` en voer `systemctl --user enable --now steam-idle` uit.
 

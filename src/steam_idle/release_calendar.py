@@ -1,4 +1,4 @@
-"""When the games of the Steam wishlist come out (v5.1.9) – no window in here.
+"""When the games of the Steam wishlist come out (v2.8.1) – no window in here.
 
 Steam knows a planned day for some games, only a month, a quarter or a year for others, and for the rest just
 "coming soon". The calendar never makes a day out of less: such games stand below the month or in the list.

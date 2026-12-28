@@ -365,7 +365,7 @@ say_game	%1$s içinde bir oyun aç
 lv_stop	Her şeyi durdur
 in_start	Başlat
 in_stop	Durdur
-# v4.6.8
+# v2.2.6
 ping_title	PC'ye ping
 ping_go	Ping!
 ping_hint	Dokun, bekle ve PC'nin kaç milisaniyede yanıt verdiğini gör.
@@ -401,7 +401,7 @@ cl_preview	önizleme
 cl_loading	Değişiklikler yükleniyor…
 cl_english	Bir bölümü şu anda dilinizde yok ve İngilizce gösteriliyor.
 cl_empty	Hiçbir şey bulunamadı.
-# v4.7.2
+# v2.3.3
 ping_up	Telefondan PC'ye
 ping_down	PC'den telefona
 ping_dir	Yön
@@ -487,7 +487,7 @@ term_file	Günlük dosyası: %1$s MB
 term_important	PC dosyaya yalnızca önemli satırları yazıyor
 term_no_file	PC günlük dosyası yazmıyor, bunlar penceresindeki satırlar
 term_copied	Kopyalanan satır: %1$s
-# v4.8.8
+# v2.5.0
 back	Geri
 allow	İzin ver
 pair_again	Bu uygulama baştan yazıldı. Lütfen bilgisayarını bir kez daha eşleştir: bilgisayarda Ayarlar → Telefon kumandası'nı aç ve QR kodunu tara. Bilgisayarda her şey olduğu gibi kalır.
@@ -733,7 +733,7 @@ pcset_unset	Boş
 pcset_default	Önerilen: %1$s
 pcset_back	Önerileni kullan
 pcset_more	Gelişmiş
-pcset_old	Bunun için bilgisayarda 5.3.6 veya daha yeni sürüm gerekir.
+pcset_old	Bunun için bilgisayarda 2.9.8 veya daha yeni sürüm gerekir.
 pcset_range	%1$s ile %2$s arası
 pcset_save	Kaydet
 pcset_open	Henüz kaydedilmedi: %1$s
@@ -743,6 +743,46 @@ pcset_sure	Değiştir
 pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
 play_plan	Ne, ne kadar süre çalışsın
 play_plan_sub	Hangi oyunlar, kaç saat ve hangi sırayla
+fc_title	Arkadaşlarla karşılaştır
+fc_view_friends	Arkadaşlar
+fc_view_games	Oyun oyun
+fc_load	Yeniden oku
+fc_col_total	Toplam saat
+fc_col_recent	Son 2 hafta
+fc_col_games	Oyunlar
+fc_col_shared	Ortak
+fc_col_ahead	Sana göre
+fc_col_best	En çok saat
+fc_me	Sen
+fc_state_private	gizli
+fc_state_no_hours	saatleri gizliyor
+fc_line_place	%2$s kişi arasında %1$s. sıradasın.
+fc_line_above	%1$s senden %2$s önde.
+fc_line_below	%1$s senden %2$s geride.
+fc_line_two	Ortak oyunlar: %1$s. Senin saatin %2$s oyunda, %3$s adlı kişininki %4$s oyunda daha fazla.
+fc_reading	Okunuyor: %1$s / %2$s …
+fc_done	Saatleri görünen arkadaşlar: %1$s. Görünmeyen: %2$s.
+fc_never	Henüz hiçbir şey okunmadı. “Yeniden oku” başlatır.
+fc_err_key	Bunun için Steam Web API anahtarın gerekir (Ayarlar → Hesap).
+fc_err_closed	Steam arkadaş listeni vermiyor. Liste herkese açık mı, Web API anahtarı doğru mu?
+fc_why_private	%1$s oyunlarını ve saatlerini herkese göstermiyor. Bunu yalnızca %1$s, Steam'in gizlilik ayarlarından değiştirebilir.
+fc_why_no_hours	%s oyunlarını gösteriyor ama saatlerini gizliyor.
+fc_by_total	tüm saatler
+fc_by_recent	son iki hafta
+fc_played	Yalnızca ikisinin de oynadığı oyunlar
+fc_search	Ada göre ara
+fc_show_ahead	Sende daha fazla
+fc_show_behind	Arkadaşta daha fazla
+fc_phone_note	PC bunu Steam'den okur, Steam de herkese gösterir. Bu telefon yalnızca gösterir, hiçbirini kaydetmez.
+fc_state_new	henüz okunmadı
+fc_state_error	okunamadı
+fc_err_limit	Steam diyor ki: çok fazla istek. Lütfen daha sonra dene.
+fc_err_offline	Steam'e bağlantı yok.
+fc_err_unknown	Steam kullanılabilir bir yanıt vermedi.
+fc_loading	Arkadaş listesi yükleniyor …
+fc_checked	Son bakış: %s
+fc_profile	Steam profilini aç
+fc_again	Yeniden oku
 fleet_role_read	Yalnızca bakma
 fleet_role_control	Kumanda
 fleet_role_admin	Yönetici
@@ -973,7 +1013,7 @@ ch_safe_3	Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün
 ch_safe_4	Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
 ch_safe_5	Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
 ch_off_pc	Mesajlaşma PC'de kapalı.
-ch_missing	PC mesajlaşmayı sunmuyor. 4.9.6 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
+ch_missing	PC mesajlaşmayı sunmuyor. 2.5.8 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
 ch_note_one	Yeni mesaj
 ch_note_from	Yeni mesaj: %1$s
 ch_note_many	Yeni mesajlar: %1$s
@@ -991,7 +1031,7 @@ chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
 chat_key_days	Yeni mektup anahtarı
 chat_keep_days	Bu cihazdaki mesajları silme süresi
 ch_sync	Tüm cihazlarda aynı ayarlar
-ch_sync_hint	Burada bir ayarı değiştirdiğinizde diğerlerinde de değişir: mesajlaşmada ve aşağıda seçtiğiniz her şeyde. Tasarım, renkler, oturumlar ve klasörler her zaman her cihazın kendisinde kalır. Bilgisayarınız ile telefonları arasında bu baştan açıktır (önerilir); diğer her cihaz size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 5.3.5 sürümü gerekir.
+ch_sync_hint	Burada bir ayarı değiştirdiğinizde diğerlerinde de değişir: mesajlaşmada ve aşağıda seçtiğiniz her şeyde. Tasarım, renkler, oturumlar ve klasörler her zaman her cihazın kendisinde kalır. Bilgisayarınız ile telefonları arasında bu baştan açıktır (önerilir); diğer her cihaz size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 2.9.7 sürümü gerekir.
 ch_sync_ask	“%1$s” tüm cihazlarda aynı ayarları istiyor. Bu cihazla katılmak ister misiniz? Buradaki ayarlar değişebilir, tasarım değişmez.
 ch_sync_new	Bu telefon artık bilgisayarınızla aynı ayarlara sahip. Tasarım ve renkler burada olduğu gibi kalır.
 ch_sync_ok	Tamam, böyle kalsın
@@ -1070,7 +1110,7 @@ net_ip_none	bulunamadı
 net_ip_copied	Adres kopyalandı
 net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
 net_ip_share	Bu telefonun adreslerini PC'de göster
-net_old_pc	Bunun için PC programı v5.2.3 veya daha yeni olmalı.
+net_old_pc	Bunun için PC programı v2.8.5 veya daha yeni olmalı.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

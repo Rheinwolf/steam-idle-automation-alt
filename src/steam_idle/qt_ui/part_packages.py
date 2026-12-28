@@ -1,4 +1,4 @@
-"""Settings block "Package catalog" among the cache options (v4.6.2): start, pause, progress, stock, delete."""
+"""Settings block "Package catalog" among the cache options (v2.1.9): start, pause, progress, stock, delete."""
 from __future__ import annotations
 
 import contextlib

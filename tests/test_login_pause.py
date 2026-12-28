@@ -1,4 +1,4 @@
-"""An expired Steam sign-in only pauses Free Packages (v4.4.3), and the quiet renewal can work."""
+"""An expired Steam sign-in only pauses Free Packages (v2.0.0), and the quiet renewal can work."""
 from __future__ import annotations
 
 import base64
@@ -86,7 +86,7 @@ class EarlyTests(unittest.TestCase):
 
 
 class BrowserEndTests(unittest.TestCase):
-    """Before v4.4.3 the Mini-Browser was ended before it had saved the sign-in."""
+    """Before v2.0.0 the Mini-Browser was ended before it had saved the sign-in."""
 
     class Proc:
         def __init__(self, ends_after: float) -> None:

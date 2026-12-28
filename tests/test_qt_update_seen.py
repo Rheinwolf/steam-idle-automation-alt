@@ -1,4 +1,4 @@
-"""v4.7.3: updates in plain sight - boxes in the title bar, notifications, the card while the window is away."""
+"""v2.3.5: updates in plain sight - boxes in the title bar, notifications, the card while the window is away."""
 import os
 import sys
 import tempfile
@@ -205,8 +205,8 @@ class SeenTest(unittest.TestCase):
             self.assertIsNone(self.u.count_bar)
 
     def test_told_afterwards_with_the_way_to_the_changes(self):
-        self.u.tell_installed("1.0.0")
-        self.assertIn("1.0.0", self.toasts.shown["done"][1])
+        self.u.tell_installed("0.3.8")
+        self.assertIn("0.3.8", self.toasts.shown["done"][1])
         with mock.patch.object(self.u, "show_log") as log:
             self.u.notices.answered.emit("done", "log")
         log.assert_called_once_with()
@@ -248,7 +248,7 @@ class SeenTest(unittest.TestCase):
         self.assertFalse(update_card.is_up())
 
     def test_no_waiting_for_a_version_without_a_card(self):
-        old, seen = self.old_card("front", "4.7.2"), []
+        old, seen = self.old_card("front", "2.3.3"), []
         begin = time.monotonic()
         old.pass_on(lambda: seen.append("SIA_UPDATE_CARD" in os.environ))
         self.assertEqual(seen, [False])

@@ -1,4 +1,4 @@
-"""One shortcut called "Steam Idle Automation", also for copies installed long ago (v5.0.8).
+"""One shortcut called "Steam Idle Automation", also for copies installed long ago (v2.7.0).
 
 The Setup used to make a Start menu folder "Steam Idle Automation (Python-Tkinter)" with two entries, and
 "Installed apps" showed "(Python/Tkinter)". A new Setup cleans that up, but most copies never see one again:

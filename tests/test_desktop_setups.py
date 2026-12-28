@@ -1,5 +1,5 @@
-"""Linux and macOS Setups (v3.6.9): packaging/linux_setup.py builds a
-self-extracting ``…-Linux-Setup.run`` (v4.0.3: one file for both processors), packaging/macos_setup.py a
+"""Linux and macOS Setups (v1.2.6): packaging/linux_setup.py builds a
+self-extracting ``…-Linux-Setup.run`` (v1.6.0: one file for both processors), packaging/macos_setup.py a
 ``…-macOS-Setup.dmg``. The .run is built and run here for real (into a
 temporary HOME); the .dmg needs macOS and is checked by the workflows."""
 
@@ -74,7 +74,7 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         out = self.tmp / "out"
         py = _fake_python_tar(self.tmp, "9.9.9")
-        # v4.0.3: one file for both processors; the other one gets a marker to tell them apart
+        # v1.6.0: one file for both processors; the other one gets a marker to tell them apart
         other = self.tmp / "other"
         other.mkdir()
         py2 = _fake_python_tar(other, "9.9.9", marker="other processor")
@@ -112,13 +112,13 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.assertTrue((self.home / ".local/share/applications/steam-idle-automation.desktop").is_file())
 
     def test_options_of_the_time_with_two_programs(self):
-        """v4.7.1: scripts with --all or --python keep working, --flutter says what happened to it."""
+        """v2.3.2: scripts with --all or --python keep working, --flutter says what happened to it."""
         flutter = self.home / ".local/share/steam-idle-automation-flutter"
         flutter.mkdir(parents=True)
         (flutter / "steam_idle_preview").write_text("installed earlier")
         self._run("--yes", "--all")
         self._run("--python")
-        self.assertIn("ended with v4.7.0", self._run("--yes", "--flutter", rc=2))
+        self.assertIn("ended with v2.2.8", self._run("--yes", "--flutter", rc=2))
         self.assertEqual([f.name for f in flutter.iterdir()], ["steam_idle_preview"])  # left alone
 
     def _fake_path(self, **tools) -> str:
@@ -239,8 +239,8 @@ class MacSetupNamesTest(unittest.TestCase):
 
     def test_release_ships_desktop_setups(self):
         wf = ((ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-              + (ROOT / ".github/workflows/mac-files.yml").read_text(encoding="utf-8")  # v3.9.4: Macs come later
-              + (ROOT / "packaging/release_notes.py").read_text(encoding="utf-8"))  # v3.9.4: the links
+              + (ROOT / ".github/workflows/mac-files.yml").read_text(encoding="utf-8")  # v1.5.1: Macs come later
+              + (ROOT / "packaging/release_notes.py").read_text(encoding="utf-8"))  # v1.5.1: the links
         for needle in ("macos_setup.py --version", "linux_setup.py setup", "macOS-Setup.dmg",
                        "Linux-Setup.run", "installer_ui"):
             with self.subTest(needle=needle):

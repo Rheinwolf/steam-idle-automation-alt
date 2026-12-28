@@ -1,4 +1,4 @@
-"""v3.7.6: the SQLite the Windows program ships is pinned in third_party/sqlite (offline checks)."""
+"""v1.3.3: the SQLite the Windows program ships is pinned in third_party/sqlite (offline checks)."""
 
 import json
 import re

@@ -1,4 +1,4 @@
-"""The messenger in the program (v4.9.6): sealed files, the web server, rights, the mailbox, notifications."""
+"""The messenger in the program (v2.5.8): sealed files, the web server, rights, the mailbox, notifications."""
 from __future__ import annotations
 
 import dataclasses
@@ -288,7 +288,7 @@ class DeskTest(Base):
 
 
 class SyncFromTheStart(Base):
-    """v5.5.2: the PC takes its phones into the sync, and a phone agrees by itself, but only to its own PC."""
+    """v3.1.5: the PC takes its phones into the sync, and a phone agrees by itself, but only to its own PC."""
 
     def setUp(self) -> None:
         super().setUp()
@@ -366,7 +366,7 @@ class SyncFromTheStart(Base):
         self.p.s.remote_sync_phones = False
         self.join("Pixel")
         self.desk.client.circle.stop()
-        self.desk.client.circle.s.pop("pc", None)                                  # said before v5.5.2
+        self.desk.client.circle.s.pop("pc", None)                                  # said before v3.1.5
         self.p.s.remote_sync_phones = True                                         # what a new setting starts with
         self.rounds()
         self.assertEqual((self.desk.client.circle.on, self.p.s.remote_sync_phones), (False, False))

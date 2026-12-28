@@ -4,7 +4,7 @@ The worker does the Steam part (``--list-achievements`` / ``--unlock`` / ``--loc
 machine-readable lines; this module builds its command, reads those lines and adds how many players
 worldwide own each achievement (Steam Web API, no key needed).
 
-v4.9.7: the worker also says which set an achievement belongs to and whether it is out of reach (its DLC is not
+v2.5.9: the worker also says which set an achievement belongs to and whether it is out of reach (its DLC is not
 on the account, or it is archived). Those are left out when unlocking by hand, as the automatic run does.
 """
 

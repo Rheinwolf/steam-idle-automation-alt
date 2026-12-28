@@ -1,4 +1,4 @@
-"""Texts of "which list is chosen first" (v5.4.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "which list is chosen first" (v3.0.3) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

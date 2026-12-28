@@ -1,4 +1,4 @@
-"""v5.0.8: one entry in the taskbar settings of Windows, and it stays switched on."""
+"""v2.7.0: one entry in the taskbar settings of Windows, and it stays switched on."""
 import sys
 import unittest
 from pathlib import Path

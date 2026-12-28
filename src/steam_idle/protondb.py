@@ -1,4 +1,4 @@
-"""ProtonDB ratings: how well does a Windows game run on Linux and the Steam Deck (v4.3.3)?
+"""ProtonDB ratings: how well does a Windows game run on Linux and the Steam Deck (v1.9.0)?
 
 ProtonDB (protondb.com) collects reports of players and sums them up as platinum, gold, silver,
 bronze or borked. Its pages read one small file per game, which needs no key; there is no list with

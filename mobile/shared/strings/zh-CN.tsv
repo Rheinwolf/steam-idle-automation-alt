@@ -365,7 +365,7 @@ say_game	在%1$s中打开游戏
 lv_stop	全部停止
 in_start	开始
 in_stop	停止
-# v4.6.8
+# v2.2.6
 ping_title	到电脑的 Ping
 ping_go	Ping!
 ping_hint	按一下，等一等，就能看到电脑回应用了多少毫秒。
@@ -401,7 +401,7 @@ cl_preview	预览
 cl_loading	正在加载更新日志…
 cl_english	部分内容暂时没有你所用语言的版本，因此以英文显示。
 cl_empty	未找到任何内容。
-# v4.7.2
+# v2.3.3
 ping_up	手机到电脑
 ping_down	电脑到手机
 ping_dir	方向
@@ -487,7 +487,7 @@ term_file	日志文件：%1$s MB
 term_important	电脑只写入重要的行
 term_no_file	电脑没有写日志文件，这些是其窗口中的行
 term_copied	已复制行数：%1$s
-# v4.8.8
+# v2.5.0
 back	返回
 allow	允许
 pair_again	此应用已全新重写。请重新配对一次电脑：在电脑上打开“设置 → 手机遥控”，然后扫描二维码。电脑上的内容保持不变。
@@ -733,7 +733,7 @@ pcset_unset	空
 pcset_default	推荐：%1$s
 pcset_back	使用推荐值
 pcset_more	高级
-pcset_old	电脑需要 5.3.6 或更高版本。
+pcset_old	电脑需要 2.9.8 或更高版本。
 pcset_range	%1$s 到 %2$s
 pcset_save	保存
 pcset_open	尚未保存：%1$s
@@ -743,6 +743,46 @@ pcset_sure	更改
 pcset_many	还有更多，请在搜索中再加一个词。
 play_plan	玩什么，玩多久
 play_plan_sub	哪些游戏、多少小时、按什么顺序
+fc_title	与好友比较
+fc_view_friends	好友
+fc_view_games	逐个游戏
+fc_load	重新读取
+fc_col_total	总时长
+fc_col_recent	最近 2 周
+fc_col_games	游戏
+fc_col_shared	共同拥有
+fc_col_ahead	与你相比
+fc_col_best	最长时长
+fc_me	你
+fc_state_private	私密
+fc_state_no_hours	隐藏了时长
+fc_line_place	你在 %2$s 人中排第 %1$s。
+fc_line_above	%1$s 领先你 %2$s。
+fc_line_below	%1$s 落后你 %2$s。
+fc_line_two	共同的游戏：%1$s。你时长更多的有 %2$s 个，%3$s 更多的有 %4$s 个。
+fc_reading	正在读取 %1$s / %2$s …
+fc_done	可见时长的好友：%1$s。不可见：%2$s。
+fc_never	尚未读取任何内容。点击“重新读取”开始。
+fc_err_key	这需要你的 Steam Web API 密钥（设置 → 账户）。
+fc_err_closed	Steam 没有提供你的好友列表。列表是否公开，Web API 密钥是否正确？
+fc_why_private	%1$s 没有向所有人公开游戏和时长。只有 %1$s 本人能在 Steam 隐私设置中更改。
+fc_why_no_hours	%s 公开了游戏，但隐藏了时长。
+fc_by_total	全部时长
+fc_by_recent	最近两周
+fc_played	仅双方都玩过的游戏
+fc_search	按名称搜索
+fc_show_ahead	您的更多
+fc_show_behind	好友的更多
+fc_phone_note	电脑从 Steam 读取这些内容，而 Steam 对所有人公开它们。这部手机只负责显示，不会保存任何内容。
+fc_state_new	尚未读取
+fc_state_error	无法读取
+fc_err_limit	Steam 提示：请求过多。请稍后再试。
+fc_err_offline	无法连接 Steam。
+fc_err_unknown	Steam 没有给出可用的答复。
+fc_loading	正在加载好友列表 …
+fc_checked	上次查看：%s
+fc_profile	打开 Steam 个人资料
+fc_again	重新读取
 fleet_role_read	仅查看
 fleet_role_control	控制
 fleet_role_admin	管理员
@@ -973,7 +1013,7 @@ ch_safe_3	信件密钥会定期更换并丢弃。今天被截获的内容，几�
 ch_safe_4	不受保护的情况：已解锁或中毒的设备、截屏、在你背后偷看的人。在核对安全码之前，首个密钥只是凭信任接受。未来的量子计算机也许能打开被截获的信件。
 ch_safe_5	没有外部专家审查过这个消息功能。真正的核密码请继续使用红色电话。
 ch_off_pc	电脑上的消息功能已关闭。
-ch_missing	电脑未提供消息功能。需要 4.9.6 或更新的版本、加密连接，并在设置中开启消息功能。
+ch_missing	电脑未提供消息功能。需要 2.5.8 或更新的版本、加密连接，并在设置中开启消息功能。
 ch_note_one	新消息
 ch_note_from	来自 %1$s 的新消息
 ch_note_many	新消息：%1$s 条
@@ -991,7 +1031,7 @@ chat_burn	新消息阅后即焚
 chat_key_days	信件密钥更换间隔
 chat_keep_days	此设备上的消息保留
 ch_sync	所有设备使用相同设置
-ch_sync_hint	在这里更改设置，其他设备也会随之更改：包括消息功能以及你在下面选择的所有内容。外观、颜色、登录信息和文件夹始终由每台设备自己保留。你的电脑与其手机之间默认开启（推荐）；其他设备会询问你一次。开始时以你开启此功能的设备的设置为准。所有设备都需要 5.3.5 版本。
+ch_sync_hint	在这里更改设置，其他设备也会随之更改：包括消息功能以及你在下面选择的所有内容。外观、颜色、登录信息和文件夹始终由每台设备自己保留。你的电脑与其手机之间默认开启（推荐）；其他设备会询问你一次。开始时以你开启此功能的设备的设置为准。所有设备都需要 2.9.7 版本。
 ch_sync_ask	“%1$s”希望所有设备使用相同设置。要让此设备加入吗？这里的设置可能会改变，但外观不会。
 ch_sync_new	这部手机现在与你的电脑使用相同设置。外观和颜色保持不变。
 ch_sync_ok	好，保持
@@ -1070,7 +1110,7 @@ net_ip_none	未找到
 net_ip_copied	地址已复制
 net_ip_ask	查询互联网上的地址（询问 Cloudflare）
 net_ip_share	在电脑上显示这部手机的地址
-net_old_pc	此功能需要电脑程序 v5.2.3 或更新版本。
+net_old_pc	此功能需要电脑程序 v2.8.5 或更新版本。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

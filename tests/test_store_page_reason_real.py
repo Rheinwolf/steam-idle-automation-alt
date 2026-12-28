@@ -1,4 +1,4 @@
-"""v3.4.3: reasons read from real store page layouts (CSS trap, playtest, delisted app)."""
+"""v1.0.0: reasons read from real store page layouts (CSS trap, playtest, delisted app)."""
 import io
 import os
 import sys

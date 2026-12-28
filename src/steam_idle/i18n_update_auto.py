@@ -1,4 +1,4 @@
-"""Texts of the automatic updates (v4.2.0) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the automatic updates (v1.7.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

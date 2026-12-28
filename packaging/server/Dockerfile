@@ -1,4 +1,4 @@
-# Steam Idle Automation without a window, together with a Steam client (v3.9.8).
+# Steam Idle Automation without a window, together with a Steam client (v1.5.5).
 #
 #   docker build -f packaging/server/Dockerfile -t steam-idle-server .
 #

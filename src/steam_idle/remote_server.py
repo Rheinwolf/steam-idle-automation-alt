@@ -3,8 +3,8 @@
 The API is documented in ``docs/REMOTE_API.md``.
 
 Security: every API call needs the 8-character pairing code (``Authorization:
-Bearer <code>``) or, from v3.6.5, a one-time code made from the pairing secret
-(``Authorization: SIA-OTP <8 digits>``, TOTP/RFC 6238, see ``remote_tls``). From v4.9.5 a phone app has a
+Bearer <code>``) or, from v1.2.2, a one-time code made from the pairing secret
+(``Authorization: SIA-OTP <8 digits>``, TOTP/RFC 6238, see ``remote_tls``). From v2.5.7 a phone app has a
 secret of its own (``Authorization: SIA-PHONE <id> <8 digits>``) and rights of its own, see ``phones``; they are
 checked here for every request. After ``max_failures`` wrong codes an address is locked out
 for ``lockout_seconds``. With encryption on (the default) the server speaks
@@ -50,15 +50,16 @@ CAPABILITIES = (
     "action:ladder_ask",
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
+    "friends", "action:friends_load", "action:friends_stop",
 )
 EVENT_POLL_SECONDS = 5.0
-EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.5)
+EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v2.3.7)
 READ_POSTS = {"pings", "net", "phones"}       # what a phone that may only look can post; "phones" checks for itself
-CHAT = "chat/"                          # so does the messenger (v4.9.6)
+CHAT = "chat/"                          # so does the messenger (v2.5.8)
 CHAT_MAX = 16384                        # bytes of one of its requests
 EVENT_WAITERS = 48                      # requests that wait at the same time; one more is answered at once
 EVENT_WAIT_STEP = 30.0
-LOG_WAITERS = 16                        # phones that wait for the next line of the log (v5.1.2)
+LOG_WAITERS = 16                        # phones that wait for the next line of the log (v2.7.4)
 DEFAULT_PORT = 8765
 DISCOVER_MAGIC = b"SIA-DISCOVER/1"
 DISCOVER_MIN_BYTES = 64     # a request must be at least as big as the answer (no amplification)
@@ -188,7 +189,7 @@ def page(rows: list[dict], offset: int, limit: int) -> dict:
 
 def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule: Collection[str],
                  steam_down: bool = False, cards: Collection[str] = ()) -> str:
-    """``paused`` of a mode in the status (v4.3.5): why its games wait, "" when they do not."""
+    """``paused`` of a mode in the status (v1.9.2): why its games wait, "" when they do not."""
     if steam_down:
         return "steam"
     if own_play:
@@ -201,7 +202,7 @@ def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule:
 
 
 def app_label() -> str:
-    """The name for the status answer. Phone apps up to v4.7.8 show it as it is (they only turn "python"
+    """The name for the status answer. Phone apps up to v2.4.0 show it as it is (they only turn "python"
     into "Python/Tkinter"), newer ones make their own from ``os``. The ping keeps "python": programs look for it."""
     system = os_name.os_name()
     return f"{APP_NAME} ({system})" if system else APP_NAME
@@ -220,7 +221,7 @@ def discover_answer(request: bytes, port: int, pair_secret: str, tls: bool,
                     secrets_: Collection[str] = ()) -> Optional[bytes]:
     """Answer to a UDP broadcast of the phone app looking for its PC at a new address.
     Only the port and a secret-derived ID (``remote_tls.pc_id``) – no name, no code.
-    v4.9.5: a phone with a secret of its own (one of ``secrets_``) names the ID it is looking for."""
+    v2.5.7: a phone with a secret of its own (one of ``secrets_``) names the ID it is looking for."""
     if not pair_secret or len(request) < DISCOVER_MIN_BYTES or not request.startswith(DISCOVER_MAGIC):
         return None
     wanted = re.match(rb" ([0-9a-f]{16})(?![0-9a-f])", request[len(DISCOVER_MAGIC):])
@@ -542,11 +543,11 @@ class RemoteServer:
         return self.tr(key) if self.tr is not None else plain
 
     def chat_on(self) -> bool:
-        """v4.9.6: the messenger. Only over the encrypted line and for phones with a key of their own."""
+        """v2.5.8: the messenger. Only over the encrypted line and for phones with a key of their own."""
         on = getattr(self.bridge, "remote_chat_on", None)
         return bool(self.encrypted and self.phones is not None and on is not None and on())
 
-    # -- rights (v4.9.5) --------------------------------------------------------
+    # -- rights (v2.5.7) --------------------------------------------------------
     def _option(self, key: str) -> bool:
         return self.phones is None or bool(self.phones.options()[key])
 
@@ -559,11 +560,17 @@ class RemoteServer:
     def may_log(self, who: ph.Who) -> bool:
         return ph.may(who.role, ph.CONTROL) or self._option("remote_read_log")
 
+    def may_friends(self, who: ph.Who) -> bool:
+        """v3.2.1: names and hours of other people, so never over an open line and only for whom the PC allows it."""
+        allowed = self.phones.options()["remote_friends"] if self.phones is not None else "all"
+        return self.encrypted and hasattr(self.bridge, "remote_friends") and allowed != "off" \
+            and ph.may(who.role, ph.READ if allowed == "all" else allowed)
+
     def me(self, who: ph.Who) -> dict:
         """What this phone may do, so the app can show only that. ``road`` changes with its key to the mailbox."""
         road = getattr(self.bridge, "remote_road", None)
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
-                "settings": self.may_set(who),                 "road": road(who.id) if road is not None else ""}
+                "settings": self.may_set(who), "friends": self.may_friends(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -736,9 +743,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             self._json(403, {"ok": False, "error": server.say(key, plain), "role": who.role, "denied": key[3:]})
 
         def _phones(self, method: str, who: ph.Who, phones: ph.Phones) -> None:
-            """v4.9.5: a phone brings its own key ("join") or goes ("leave"); an admin phone manages the others."""
+            """v2.5.7: a phone brings its own key ("join") or goes ("leave"); an admin phone manages the others."""
             admin = ph.may(who.role, ph.ADMIN)
-            inviting = server.encrypted and bool(who.id) and hasattr(server.bridge, "remote_invitation")   # v5.2.6
+            inviting = server.encrypted and bool(who.id) and hasattr(server.bridge, "remote_invitation")   # v2.8.8
             if method == "GET":
                 if not admin:
                     self._denied(who, "ph_only_admin", "only an admin phone may do that")
@@ -779,7 +786,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._json(exc.status, {"ok": False, "error": server.say("ph_err_" + exc.code, exc.code), "code": exc.code})
 
         def _settings(self, method: str, query: dict, who: ph.Who, way: str) -> None:
-            """v5.3.6: the settings of the program, described by ``remote_settings``."""
+            """v2.9.8: the settings of the program, described by ``remote_settings``."""
             length = _int(self.headers.get("Content-Length", "0"), 0) if method == "POST" else 0
             if not 0 <= length <= remote_settings.BODY_MAX:
                 if 0 < length <= 4 * remote_settings.BODY_MAX:
@@ -795,8 +802,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             if way and not server._option("remote_relay_admin"):
                 who = who._replace(role=min(who.role, ph.CONTROL, key=ph.ROLES.index))     # no admin on the road
             parts = body.get("parts") is True if body is not None else (query.get("parts") or [""])[0] == "1"
-            saves = body.get("saves") is True if body is not None else (query.get("saves") or [""])[0] == "1"     # v5.5.3
-            steps = body.get("steps") is True if body is not None else (query.get("steps") or [""])[0] == "1"     # v5.5.4
+            saves = body.get("saves") is True if body is not None else (query.get("saves") or [""])[0] == "1"     # v3.1.6
+            steps = body.get("steps") is True if body is not None else (query.get("steps") or [""])[0] == "1"     # v3.1.7
             asker = remote_settings.Asker(who.role, server.may_set(who), who.name, parts, saves, steps)
             try:
                 desk = server.bridge.remote_settings(str(body.get("lang") or "") if body is not None else lang)
@@ -806,11 +813,11 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                                         **({"role": who.role, "denied": exc.code} if exc.status == 403 else {})})
 
         def _chat(self, method: str, what: str, who: ph.Who) -> None:
-            """v4.9.6: sealed letters. Who may write is decided by the post office (``chat_post``)."""
+            """v2.5.8: sealed letters. Who may write is decided by the post office (``chat_post``)."""
             length = _int(self.headers.get("Content-Length", "0"), 0) if method == "POST" else 0
             if not 0 <= length <= CHAT_MAX:
                 if 0 < length <= 4 * CHAT_MAX:
-                    self.rfile.read(length)     # else the phone may see a broken line instead of the answer (v5.0.1)
+                    self.rfile.read(length)     # else the phone may see a broken line instead of the answer (v2.6.3)
                 self.ends = True
                 self._json(413, {"error": "too large"})
             elif not server.encrypted:
@@ -868,29 +875,33 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._json(200, {"fingerprint": server.tls.fingerprint if server.tls else "",
                                  "secret": server.pair_secret if server.tls else ""})
             elif method == "GET" and endpoint == "push" and hasattr(bridge, "remote_push"):
-                # v4.3.1: the channel name of the push messages is a secret, so it needs the encrypted line.
+                # v1.8.8: the channel name of the push messages is a secret, so it needs the encrypted line.
                 self._json(200, bridge.remote_push(server.encrypted))
             elif method == "GET" and endpoint == "relay" and hasattr(bridge, "remote_relay"):
-                # v4.5.9: the way on the road, with its keys: encrypted line only
+                # v2.1.6: the way on the road, with its keys: encrypted line only
                 self._json(200, bridge.remote_relay(server.encrypted, who.id))
             elif method == "GET" and endpoint == "details" and hasattr(bridge, "remote_details"):
                 self._json(200, bridge.remote_details())
             elif method == "GET" and endpoint == "review" and hasattr(bridge, "remote_review"):
-                self._json(200, bridge.remote_review(_int(q("year"), 0)))       # v5.1.5
+                self._json(200, bridge.remote_review(_int(q("year"), 0)))       # v2.7.7
             elif method == "GET" and endpoint in ("game", "achievements") and hasattr(bridge, "remote_details"):
-                # v4.4.8: what the phone shows when a game is tapped
+                # v2.0.5: what the phone shows when a game is tapped
                 appid = _int(q("appid"), 0)
                 found = bridge.remote_game(appid) if endpoint == "game" else bridge.remote_achievements(appid)
                 self._json(200 if found is not None else 404, found or {"error": "unknown game"})
+            elif endpoint == "friends" and not server.may_friends(who):
+                self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
+            elif method == "GET" and endpoint == "friends":
+                self._json(200, bridge.remote_friends({k: v[0][:200] for k, v in query.items() if v}))     # v3.2.1
             elif method == "GET" and endpoint == "voice" and hasattr(bridge, "remote_voice"):
-                self._json(200, bridge.remote_voice(q("q")[:1000], q("lang")[:20]))     # v5.4.8: only understands, starts nothing
+                self._json(200, bridge.remote_voice(q("q")[:1000], q("lang")[:20]))     # v3.1.1: only understands, starts nothing
             elif endpoint == "steam_login" and not server.may_login(who):
                 self._denied(who, "ph_no_login", "this phone may not sign in to Steam")
             elif method == "GET" and endpoint == "steam_login" and hasattr(bridge, "remote_steam_login"):
-                # v4.4.6: whoever has this address could offer their own login to the PC, so encrypted only.
+                # v2.0.3: whoever has this address could offer their own login to the PC, so encrypted only.
                 self._json(200, bridge.remote_steam_login(server.encrypted))
             elif method == "GET" and endpoint == "events":
-                # v4.7.5: with "wait" the answer comes as soon as there is news, so the phone hears it at once.
+                # v2.3.7: with "wait" the answer comes as soon as there is news, so the phone hears it at once.
                 since, wait = max(0, _int(q("since"), 0)), min(EVENT_WAIT_MAX, max(0, _int(q("wait"), 0)))
                 waited = bool(wait) and server.feed.wait(since, wait, lambda: server.note_phone(ip, who.id, way))
                 if waited and who.id and server.phones is not None and not server.phones.known(who.id):
@@ -902,12 +913,12 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             elif method == "GET" and endpoint == "log":
                 n = max(1, _int(q("n"), 100))
                 if q("page") == "1" and hasattr(bridge, "remote_log_page"):
-                    # v4.8.6: numbered, so a phone can load it in pieces and then only ask for what is new
+                    # v2.4.8: numbered, so a phone can load it in pieces and then only ask for what is new
                     after, src = max(0, _int(q("after"), 0)) if q("after") else None, q("src")
                     wait = min(log_feed.WAIT_MAX, max(0, _int(q("wait"), 0)))
                     if wait and after is not None and hasattr(bridge, "remote_log_wait") \
                             and server.log_waiters.acquire(blocking=False):
-                        # v5.1.2: the answer comes with the next line, so the phone shows it at once
+                        # v2.7.4: the answer comes with the next line, so the phone shows it at once
                         try:
                             bridge.remote_log_wait(after, src, wait, lambda: server.running)
                         finally:
@@ -922,7 +933,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 self._json(200, {"lines": bridge.remote_log(min(1000, n))})
             elif endpoint == "pings" and method in ("GET", "POST") and hasattr(bridge, "remote_pings"):
-                # v4.7.2: straight to the history, the window's thread would only add its own waiting time
+                # v2.3.3: straight to the history, the window's thread would only add its own waiting time
                 if method == "GET":
                     self._json(200, bridge.remote_pings().read(phone=q("phone"), since=max(0, _int(q("since"), 0)),
                                                                limit=_int(q("limit"), 200)))
@@ -934,7 +945,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 res = bridge.remote_pings().post(self._body(length))
                 self._json(200 if res["ok"] else 400, res)
             elif endpoint == "net" and method in ("GET", "POST") and hasattr(bridge, "remote_net"):
-                # v5.2.3: outages and addresses; the history has its own lock and the public address may take a moment
+                # v2.8.5: outages and addresses; the history has its own lock and the public address may take a moment
                 if method == "GET":
                     self._json(200, bridge.remote_net().answer(_int(q("limit"), 100), max(0, _int(q("since"), 0))))
                     return
@@ -956,6 +967,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 if action.startswith("steam_login") and not server.may_login(who):
                     self._denied(who, "ph_no_login", "this phone may not sign in to Steam")
+                    return
+                if action.startswith("friends_") and not server.may_friends(who):
+                    self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
                     return
                 if action.startswith("steam_login"):
                     body = {**body, "encrypted": server.encrypted}      # ours to say, not the phone's
@@ -1058,7 +1072,7 @@ class UiThreadBridge:
     def remote_net(self) -> net_history.NetHistory:
         return self.inner.remote_net()  # type: ignore[attr-defined]    # it has its own lock
 
-    # v4.4.8: the window's thread only copies what it knows, the reading happens here
+    # v2.0.5: the window's thread only copies what it knows, the reading happens here
     def _snapshot(self, appid: int = 0) -> remote_details.Snapshot:
         return self._call(lambda: self.inner.remote_snapshot(appid))  # type: ignore[attr-defined]
 
@@ -1067,6 +1081,9 @@ class UiThreadBridge:
 
     def remote_review(self, year: int) -> dict:
         return remote_review.answer(self._snapshot(), year)
+
+    def remote_friends(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_friends(ask)  # type: ignore[attr-defined]    # its desk may be used from any thread
 
     def remote_game(self, appid: int) -> Optional[dict]:
         return remote_details.game(self._snapshot(appid), appid)

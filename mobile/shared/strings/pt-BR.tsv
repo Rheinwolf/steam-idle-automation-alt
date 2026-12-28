@@ -365,7 +365,7 @@ say_game	Abra um jogo em %1$s
 lv_stop	Parar tudo
 in_start	Iniciar
 in_stop	Parar
-# v4.6.8
+# v2.2.6
 ping_title	Ping para o PC
 ping_go	Ping!
 ping_hint	Toque, espere e veja quantos milissegundos o seu PC leva para responder.
@@ -401,7 +401,7 @@ cl_preview	prévia
 cl_loading	Carregando as alterações…
 cl_english	Uma parte não está disponível no seu idioma no momento e aparece em inglês.
 cl_empty	Nada encontrado.
-# v4.7.2
+# v2.3.3
 ping_up	Celular para PC
 ping_down	PC para celular
 ping_dir	Direção
@@ -487,7 +487,7 @@ term_file	Arquivo de log: %1$s MB
 term_important	O PC grava nele só as linhas importantes
 term_no_file	O PC não grava um arquivo de log, estas são as linhas da janela dele
 term_copied	Linhas copiadas: %1$s
-# v4.8.8
+# v2.5.0
 back	Voltar
 allow	Permitir
 pair_again	Este app foi refeito do zero. Pareie seu PC mais uma vez: no PC, abra Configurações → Controle pelo celular e escaneie o código QR. No PC tudo continua como está.
@@ -733,7 +733,7 @@ pcset_unset	Vazio
 pcset_default	Recomendado: %1$s
 pcset_back	Usar o recomendado
 pcset_more	Avançado
-pcset_old	Para isso o PC precisa da versão 5.3.6 ou mais nova.
+pcset_old	Para isso o PC precisa da versão 2.9.8 ou mais nova.
 pcset_range	De %1$s a %2$s
 pcset_save	Salvar
 pcset_open	Ainda não salvo: %1$s
@@ -743,6 +743,46 @@ pcset_sure	Mudar
 pcset_many	Há mais. Acrescente uma palavra à busca.
 play_plan	O que jogar e por quanto tempo
 play_plan_sub	Quais jogos, por quantas horas e em que ordem
+fc_title	Comparar com amigos
+fc_view_friends	Amigos
+fc_view_games	Jogo a jogo
+fc_load	Ler de novo
+fc_col_total	Horas totais
+fc_col_recent	Últimas 2 semanas
+fc_col_games	Jogos
+fc_col_shared	Em comum
+fc_col_ahead	Comparado a você
+fc_col_best	Mais horas
+fc_me	Você
+fc_state_private	privado
+fc_state_no_hours	oculta as horas
+fc_line_place	Você está na posição %1$s de %2$s.
+fc_line_above	%1$s está %2$s à sua frente.
+fc_line_below	%1$s está %2$s atrás de você.
+fc_line_two	Jogos em comum: %1$s. Você tem mais horas em %2$s, %3$s em %4$s.
+fc_reading	Lendo %1$s de %2$s …
+fc_done	Amigos com horas: %1$s. Sem horas: %2$s.
+fc_never	Nada foi lido ainda. “Ler de novo” inicia a leitura.
+fc_err_key	Para isso é preciso sua chave da Web API do Steam (Configurações → Conta).
+fc_err_closed	O Steam não fornece sua lista de amigos. Ela é pública e a chave da Web API está correta?
+fc_why_private	%1$s não mostra jogos e horas a todos. Só %1$s pode mudar isso, nas configurações de privacidade do Steam.
+fc_why_no_hours	%s mostra os jogos, mas oculta as horas.
+fc_by_total	todas as horas
+fc_by_recent	as últimas duas semanas
+fc_played	Só jogos que os dois jogaram
+fc_search	Buscar por nome
+fc_show_ahead	Você tem mais
+fc_show_behind	O amigo tem mais
+fc_phone_note	O PC lê isto na Steam, e a Steam mostra a todos. Este celular só exibe e não guarda nada.
+fc_state_new	ainda não lido
+fc_state_error	não foi possível ler
+fc_err_limit	O Steam diz: solicitações demais. Tente mais tarde.
+fc_err_offline	Sem conexão com o Steam.
+fc_err_unknown	O Steam não deu uma resposta utilizável.
+fc_loading	Carregando lista de amigos …
+fc_checked	Última verificação: %s
+fc_profile	Abrir perfil do Steam
+fc_again	Ler de novo
 fleet_role_read	Só ver
 fleet_role_control	Controlar
 fleet_role_admin	Admin
@@ -973,7 +1013,7 @@ ch_safe_3	As chaves das cartas são trocadas regularmente e jogadas fora. O que 
 ch_safe_4	Não protegido: um aparelho desbloqueado ou infectado, capturas de tela, alguém olhando por cima do ombro. Até você comparar o número de segurança, a primeira chave vale na confiança. Futuros computadores quânticos poderiam abrir cartas gravadas.
 ch_safe_5	Nenhum especialista externo verificou este mensageiro. Para códigos nucleares de verdade, continue usando o telefone vermelho.
 ch_off_pc	O mensageiro está desligado no PC.
-ch_missing	O PC não oferece o mensageiro. Ele precisa da versão 4.9.6 ou mais nova, de uma conexão criptografada e do mensageiro ligado nas configurações.
+ch_missing	O PC não oferece o mensageiro. Ele precisa da versão 2.5.8 ou mais nova, de uma conexão criptografada e do mensageiro ligado nas configurações.
 ch_note_one	Nova mensagem
 ch_note_from	Nova mensagem de %1$s
 ch_note_many	Novas mensagens: %1$s
@@ -991,7 +1031,7 @@ chat_burn	Novas mensagens se autodestroem após a leitura
 chat_key_days	Nova chave de cartas após
 chat_keep_days	Apagar mensagens deste aparelho após
 ch_sync	Mesmas configurações em todos os aparelhos
-ch_sync_hint	Mude aqui uma configuração e ela muda também nos outros: no mensageiro e em tudo o que você escolher abaixo. Design, cores, logins e pastas ficam sempre em cada aparelho. Entre o seu PC e os celulares dele isto já vem ativado (recomendado); qualquer outro aparelho pergunta uma vez. No início valem as configurações do aparelho em que você ativa isto. Requer a versão 5.3.5 em todos.
+ch_sync_hint	Mude aqui uma configuração e ela muda também nos outros: no mensageiro e em tudo o que você escolher abaixo. Design, cores, logins e pastas ficam sempre em cada aparelho. Entre o seu PC e os celulares dele isto já vem ativado (recomendado); qualquer outro aparelho pergunta uma vez. No início valem as configurações do aparelho em que você ativa isto. Requer a versão 2.9.7 em todos.
 ch_sync_ask	“%1$s” quer as mesmas configurações em todos os aparelhos. Participar com este aparelho? As configurações daqui podem mudar, o design não.
 ch_sync_new	Este celular agora tem as mesmas configurações do seu PC. O design e as cores continuam como estão aqui.
 ch_sync_ok	Tudo bem, manter
@@ -1070,7 +1110,7 @@ net_ip_none	não encontrado
 net_ip_copied	Endereço copiado
 net_ip_ask	Descobrir o endereço na internet (pergunta à Cloudflare)
 net_ip_share	Mostrar os endereços deste celular no PC
-net_old_pc	Para isso, o programa do PC precisa da v5.2.3 ou mais nova.
+net_old_pc	Para isso, o programa do PC precisa da v2.8.5 ou mais nova.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

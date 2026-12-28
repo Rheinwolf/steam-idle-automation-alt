@@ -1,4 +1,4 @@
-"""Texts of the release calendar of the wishlist (v5.1.9), in all 17 languages.
+"""Texts of the release calendar of the wishlist (v2.8.1), in all 17 languages.
 
 One row per key, in the order of ``LANGS``.
 """

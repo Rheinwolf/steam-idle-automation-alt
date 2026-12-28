@@ -1,6 +1,6 @@
 # AI assistants – MCP server
 
-The program is an **MCP server** ([Model Context Protocol](https://modelcontextprotocol.io/)), the open standard AI apps use to talk to tools, since 3.5.3. Any MCP client – Claude Desktop, Claude Code, ChatGPT/Codex CLI, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, your own script – gets the same tools. There is no AI-specific interface to build: an AI that speaks MCP can use the program.
+The program is an **MCP server** ([Model Context Protocol](https://modelcontextprotocol.io/)), the open standard AI apps use to talk to tools, since 1.1.0. Any MCP client – Claude Desktop, Claude Code, ChatGPT/Codex CLI, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, your own script – gets the same tools. There is no AI-specific interface to build: an AI that speaks MCP can use the program.
 
 User guide: [wiki → AI assistants](https://github.com/Rheinwolf/steam-idle-automation/wiki/AI-Assistants). Phone remote API (a different, older interface): [REMOTE_API.md](REMOTE_API.md).
 
@@ -57,7 +57,7 @@ The program uses only the standard library here, the bridge only Node's own modu
 
 **stdio** – `SteamIdleAutomation.exe --mcp` (packaged; also works in the windowed `.exe`, which gets its pipes as Windows standard handles) or `python -m steam_idle.mcp_stdio` with `PYTHONPATH=src`. One JSON message per line. `SIA_DATA_DIR` overrides the data folder (tests, build smoke test), but only for a folder inside the system temp folder; a `config.json` that links out of the data folder is ignored. The bridge reads only `ai_enabled`, `ai_port` and `ai_key` from `config.json`, at every message.
 
-**Older direct entry of Claude Desktop** – up to 3.9.8 *Connect Claude Desktop* wrote the `--mcp` command into `claude_desktop_config.json`. That entry keeps working; the connect window removes it as soon as Claude has come in through the extension, so nothing appears twice.
+**Older direct entry of Claude Desktop** – up to 1.5.5 *Connect Claude Desktop* wrote the `--mcp` command into `claude_desktop_config.json`. That entry keeps working; the connect window removes it as soon as Claude has come in through the extension, so nothing appears twice.
 
 Protocol versions: `2026-07-28` (stateless: version and client in `_meta` of every request, matching `MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name` headers, `server/discover`) and with `initialize` `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` (the client's version is echoed when known). An unknown version answers `-32022` and a header that does not match `-32020`, both with HTTP `400`; an unknown method `-32601` with `404`.
 

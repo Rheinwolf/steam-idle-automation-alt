@@ -4,294 +4,294 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.7.0] – 2026-12-24
+## [2.2.8] – 2026-12-24
 
 ### Alterado – Última versão para PC
 - **O programa Flutter para PC termina com esta versão:** ele continua funcionando, mas não oferece mais versões que não o contenham. Os apps de celular continuam.
 - **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`)
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.6.6] – 2026-12-24
+## [2.2.3] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.6.5] – 2026-12-24
+## [2.2.2] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.6.4] – 2026-12-24
+## [2.2.1] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +3 (`flutter_preview/test/ach_reach_test.dart`)
 
-## [4.6.3] – 2026-12-24
+## [2.2.0] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +10 (`flutter_preview/test/version_back_test.dart`)
 
-## [4.6.2] – 2026-12-24
+## [2.1.9] – 2026-12-24
 
 ### Corrigido
 - **Busca de pacotes:** depois de esvaziar o cache dela uma vez, o carregamento parava na hora até o próximo início. Corrigido.
 
 - **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
 
-## [4.6.1] – 2026-12-24
+## [2.1.8] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
 
-## [4.6.0] – 2026-12-24
+## [2.1.7] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
 
-## [4.5.9] – 2026-12-24
+## [2.1.6] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +8 (`flutter_preview/test/remote_relay_test.dart`)
 
-## [4.5.8] – 2026-12-23
+## [2.1.5] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +23 (`flutter_preview/test/folder_merge_test.dart`)
 
-## [4.5.7] – 2026-12-23
+## [2.1.4] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** `flutter_preview/test/kept_test.dart`, `flutter_preview/test/picture_finder_test.dart`, `flutter_preview/test/store_pictures_test.dart`
 
-## [4.5.6] – 2026-12-23
+## [2.1.3] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +2 (`flutter_preview/test/folder_move_test.dart`, `flutter_preview/test/changelog_test.dart`)
 
-## [4.5.5] – 2026-12-23
+## [2.1.2] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.5.4] – 2026-12-23
+## [2.1.1] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +10 (`flutter_preview/test/bundles_test.dart`)
 
-## [4.5.1] – 2026-12-23
+## [2.0.8] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +6 (`test/playlists_test.dart`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +5 (`flutter_preview/test/remote_details_test.dart`)
 
-## [4.4.7] – 2026-12-23
+## [2.0.4] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.4.6] – 2026-12-23
+## [2.0.3] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
 
-## [4.4.5] – 2026-12-23
+## [2.0.2] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +1 (`test/cache_store_test.dart`)
 
-## [4.4.4] – 2026-12-23
+## [2.0.1] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.4.3] – 2026-12-23
+## [2.0.0] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +6 (`test/login_pause_test.dart`)
 
-## [4.4.2] – 2026-12-23
+## [1.9.9] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +6 (`test/limit_watch_test.dart`)
 
-## [4.4.1] – 2026-12-23
+## [1.9.8] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +4 (`flutter_preview/test/play_history_test.dart`)
 
-## [4.4.0] – 2026-12-23
+## [1.9.7] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +10 (`flutter_preview/test/stop_all_test.dart`, `free_live_test.dart`, `collections_dialog_test.dart`)
 
-## [4.3.9] – 2026-12-23
+## [1.9.6] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +6 (`flutter_preview/test/morning_report_test.dart`)
 
-## [4.3.8] – 2026-12-23
+## [1.9.5] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +13 (`flutter_preview/test/rank_hunter_test.dart`)
 
-## [4.3.7] – 2026-12-23
+## [1.9.4] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +27 (`flutter_preview/test/tripwire_test.dart`)
 
-## [4.3.6] – 2026-12-23
+## [1.9.3] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +13 (`test/inventory_test.dart`)
 
-## [4.3.5] – 2026-12-23
+## [1.9.2] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +1 (`test/remote_server_test.dart`)
 
-## [4.3.4] – 2026-12-23
+## [1.9.1] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +4 (`flutter_preview/test/trade_stock_test.dart`)
 
-## [4.3.3] – 2026-12-23
+## [1.9.0] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
 
-## [4.3.2] – 2026-12-23
+## [1.8.9] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +24 (`flutter_preview/test/phone_push_test.dart`)
 
-## [4.3.0] – 2026-12-23
+## [1.8.7] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.2.9] – 2026-12-23
+## [1.8.6] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
 
-## [4.2.8] – 2026-12-23
+## [1.8.5] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +5 (`flutter_preview/test/update_auto_test.dart`)
 
-## [4.2.7] – 2026-12-23
+## [1.8.4] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
-## [4.2.6] – 2026-12-22
+## [1.8.3] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +15 (`test/folder_move_test.dart`)
 
-## [4.2.5] – 2026-12-22
+## [1.8.2] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +1 (`flutter_preview/test/playtime_order_test.dart`)
 
-## [4.2.4] – 2026-12-22
+## [1.8.1] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [4.2.3] – 2026-12-22
+## [1.8.0] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +2 (`flutter_preview/test/update_auto_test.dart`)
 
-## [4.2.0] – 2026-12-22
+## [1.7.7] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +18 (`flutter_preview/test/update_auto_test.dart`)
 
-## [4.1.8] – 2026-12-22
+## [1.7.5] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Testes:** +7 (`flutter_preview/test/licence_test.dart`)
 
-## [4.1.7] – 2026-12-22
+## [1.7.4] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +16 (`test/store_pictures_test.dart`, `test/store_pictures_card_test.dart`)
 
-## [4.1.6] – 2026-12-22
+## [1.7.3] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +6 (`test/setup_live_test.dart`)
 
-## [4.1.5] – 2026-12-22
+## [1.7.2] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +1 (`flutter_preview/test/other_device_test.dart`)
 
-## [4.1.4] – 2026-12-22
+## [1.7.1] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +12 (`flutter_preview/test/changelog_test.dart`)
 
-## [4.1.3] – 2026-12-22
+## [1.7.0] – 2026-12-22
 
 ### Corrigido – Restos de textos em alemão e janelas pequenas
 - **Tudo no seu idioma:** alguns filtros, blocos de números, descrições de temas e linhas do registro ainda estavam em alemão nos outros 16 idiomas.
@@ -299,17 +299,17 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Abrir links e pastas:** se o sistema não tiver um programa para isso, uma linha no registro avisa em vez de um erro.
 - **Testes:** +1 (`flutter_preview/test/slot_share_test.dart`), +1 (`flutter_preview/test/l10n_test.dart`)
 
-## [4.1.2] – 2026-12-22
+## [1.6.9] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +18 (`flutter_preview/test/family_test.dart`)
 
-## [4.1.1] – 2026-12-22
+## [1.6.8] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +9 (`flutter_preview/test/picture_finder_test.dart`)
 
-## [4.1.0] – 2026-12-22
+## [1.6.7] – 2026-12-22
 
 ### Corrigido – Reinício após uma atualização
 - **A janela pode ser usada na hora:** o catálogo da loja e a lista de preços são lidos em segundo plano. Antes, o programa podia mostrar “não está respondendo” por cerca de dez segundos após o início.
@@ -317,170 +317,170 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Monitor certo:** uma janela maximizada abre no monitor em que estava, não no principal. Isso também funciona quando os monitores usam escalas diferentes.
 - **Testes:** +17 (`flutter_preview/test/restart_responsive_test.dart`)
 
-## [4.0.9] – 2026-12-22
+## [1.6.6] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +8 (`flutter_preview/test/slot_share_test.dart`, `flutter_preview/test/pairing_v365_test.dart`)
 
-## [4.0.8] – 2026-12-22
+## [1.6.5] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +12 (`flutter_preview/test/ach_extras_test.dart`)
 
-## [4.0.7] – 2026-12-22
+## [1.6.4] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +8 (`flutter_preview/test/beat_times_test.dart`)
 
-## [4.0.6] – 2026-12-22
+## [1.6.3] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +17 (`flutter_preview/test/media_library_test.dart`, `flutter_preview/test/media_dialog_test.dart`)
 
-## [4.0.5] – 2026-12-22
+## [1.6.2] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +12 (`flutter_preview/test/event_helper_test.dart`)
 
-## [4.0.4] – 2026-12-22
+## [1.6.1] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +12 (`flutter_preview/test/market_test.dart`)
 
-## [4.0.3] – 2026-12-22
+## [1.6.0] – 2026-12-22
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +3 (`installer_ui/test/linux_test.dart`)
 
-## [4.0.2] – 2026-12-21
+## [1.5.9] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +9 (`flutter_preview/test/account_switch_test.dart`)
 
-## [4.0.0] – 2026-12-21
+## [1.5.7] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +12 (`flutter_preview/test/game_cheats_test.dart`)
 
-## [3.9.9] – 2026-12-21
+## [1.5.6] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +13 (`flutter_preview/test/mcp_test.dart`)
 
-## [3.9.7] – 2026-12-21
+## [1.5.4] – 2026-12-21
 
 ### Corrigido
 - **Uma execução de conquistas parada não conta mais como concluída:** jogos parados no meio continuam abertos e seguem no próximo início.
 - **Testes:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
 
-## [3.9.6] – 2026-12-21
+## [1.5.3] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
 
-## [3.9.5] – 2026-12-21
+## [1.5.2] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +17 (`flutter_preview/test/other_device_test.dart`)
 
-## [3.9.4] – 2026-12-21
+## [1.5.1] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +16 (`flutter_preview/test/free_filter_test.dart`)
 
-## [3.9.3] – 2026-12-21
+## [1.5.0] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
-## [3.9.0] – 2026-12-21
+## [1.4.7] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +4 (`flutter_preview/test/save_browser_test.dart`)
 
-## [3.8.9] – 2026-12-21
+## [1.4.6] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Tests:** +3 (`flutter_preview/test/cache_central_v389_test.dart`)
 
-## [3.8.6] – 2026-12-21
+## [1.4.3] – 2026-12-21
 
 ### Adicionado – O programa Flutter fala 17 idiomas
-- **15 idiomas novos:** como no programa Python (3.8.3), francês, espanhol, italiano, português (Brasil), holandês, polonês, russo, ucraniano, turco, japonês, chinês (simplificado), chinês (tradicional), coreano, árabe e hindi se juntam ao inglês e ao alemão – todos os cerca de 1.400 textos do programa, com os mesmos marcadores (um teste confere cada um). Onde o programa Python já tinha um texto, a tradução dele é reaproveitada, para os dois programas usarem as mesmas palavras.
+- **15 idiomas novos:** como no programa Python (1.4.0), francês, espanhol, italiano, português (Brasil), holandês, polonês, russo, ucraniano, turco, japonês, chinês (simplificado), chinês (tradicional), coreano, árabe e hindi se juntam ao inglês e ao alemão – todos os cerca de 1.400 textos do programa, com os mesmos marcadores (um teste confere cada um). Onde o programa Python já tinha um texto, a tradução dele é reaproveitada, para os dois programas usarem as mesmas palavras.
 - **Segue o idioma do sistema:** *Temas e configurações → Idioma* começa em *Auto / System* (recomendado) e usa inglês se o idioma do sistema não for um dos 17. Uma troca vale na hora, sem reiniciar.
 - **Avançado:** o idioma reserva dos textos ainda não traduzidos (inglês, recomendado, ou o original em alemão), a direção do texto (automática: árabe da direita para a esquerda), o formato de números (como o idioma, 1.234,5 ou 1,234.5) e o idioma dos dados da loja Steam (idioma do app, recomendado, ou sempre inglês). Tudo fica em `config.json`.
 - **Testes:** +19 (`flutter_preview/test/l10n_test.dart`, cada idioma abre cada aba sem estouro)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [3.8.4] – 2026-12-21
+## [1.4.1] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +18 (`flutter_preview/test/save_editor_test.dart`)
 
-## [3.8.2] – 2026-12-21
+## [1.3.9] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +10 (`flutter_preview/test/ludusavi_test.dart`)
 
-## [3.8.1] – 2026-12-21
+## [1.3.8] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +11 (`test/schedule_test.dart`)
 
-## [3.8.0] – 2026-12-21
+## [1.3.7] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +8 (`flutter_preview/test/stats_editor_test.dart`)
 
-## [3.7.9] – 2026-12-21
+## [1.3.6] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +10 (`flutter_preview/test/transfer_pack_test.dart`, `flutter_preview/test/pairing_v365_test.dart`, `flutter_preview/test/credential_store_test.dart`)
 
-## [3.7.8] – 2026-12-21
+## [1.3.5] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [3.7.7] – 2026-12-21
+## [1.3.4] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +4 (`flutter_preview/test/free_all_kinds_test.dart`, `flutter_preview/test/cache_store_test.dart`)
 
-## [3.7.6] – 2026-12-21
+## [1.3.3] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +1 (`flutter_preview/test/cache_store_test.dart`)
 
-## [3.7.5] – 2026-12-21
+## [1.3.2] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [3.7.4] – 2026-12-21
+## [1.3.1] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +10 (`flutter_preview/test/cache_store_test.dart`, `flutter_preview/test/cache_manager_test.dart`)
 
-## [3.7.3] – 2026-12-21
+## [1.3.0] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [3.7.2] – 2026-12-21
+## [1.2.9] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [3.7.1] – 2026-12-21
+## [1.2.8] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +2 (`test/catalog_test.dart`)
 
-## [3.7.0] – 2026-12-21
+## [1.2.7] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [3.6.9] – 2026-12-20
+## [1.2.6] – 2026-12-20
 
 ### Adicionado – Roda no Linux e no macOS
 - O programa Flutter agora também roda no **Linux** (x86_64, ARM64) e no **macOS** (Apple Silicon): encontra o Steam lá (Linux incl. Flatpak e Snap, macOS em *Application Support*), carrega `libsteam_api` / `steamclient` do sistema certo, inicia o worker do Steam, abre Chrome, Edge, Brave ou Chromium para o login e pode iniciar junto com a sessão (LaunchAgent no macOS, autostart no Linux).
@@ -488,36 +488,36 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - Continuam só no Windows: o ícone da bandeja e o atualizador embutido (no Linux e no macOS instale atualizações com o novo Setup).
 - **Testes:** +8 (`test/desktop_platforms_test.dart`), +4 (`installer_ui/test/setup_test.dart`)
 
-## [3.6.8] – 2026-12-20
+## [1.2.5] – 2026-12-20
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +11 (`test/self_update_test.dart`)
 
-## [3.6.7] – 2026-12-20
+## [1.2.4] – 2026-12-20
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
 
-## [3.6.6] – 2026-12-20
+## [1.2.3] – 2026-12-20
 
 ### Corrigido – Criptografia de configurações antigas no Windows
 - Ao iniciar, o app Flutter criptografava em segundo plano os segredos em texto puro de uma versão antiga; no Windows, a próxima leitura ou gravação de `config.json` podia encontrar o arquivo ainda aberto ("usado por outro processo"). Agora o app espera essa etapa única terminar.
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +12 (`test/pairing_v365_test.dart`)
 
-## [3.6.4] – 2026-12-20
+## [1.2.1] – 2026-12-20
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
-## [3.6.3] – 2026-12-20
+## [1.2.0] – 2026-12-20
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +2 (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
 
-## [3.6.2] – 2026-12-20
+## [1.1.9] – 2026-12-20
 
 ### Adicionado – Cache de todo o catálogo da Steam, caches em pasta própria
 - **Catálogo completo da Steam (opcional, desligado por padrão):** *Configurações → Fazer cache de todo o catálogo da Steam* carrega a lista de apps e a contagem de conquistas de **todos os apps da Steam** (chave Web API + SteamID64) e faz a verificação do perfil Steam ("Steam is learning about this game") para cada jogo com conquistas – seus jogos primeiro. Um jogo novo já é conhecido quando chega. Salvo, ordenado de 0 a ∞, em `steam_catalog.json`.
@@ -526,7 +526,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Pasta de cache:** todos os caches agora ficam em uma pasta própria, separados das configurações e do progresso – padrão `<pasta de dados>\cache`, qualquer outra pasta pode ser escolhida nas configurações. Caches existentes são movidos para lá uma vez, nada é sobrescrito nem baixado de novo; atualizações nunca mexem neles. Os dois programas usam a mesma pasta (chave `cache_dir` do `config.json`).
 - **Testes:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
 
-## [3.6.1] – 2026-12-20
+## [1.1.8] – 2026-12-20
 
 ### Adicionado – Downloads nativos para Windows ARM64
 - **Windows ARM64:** novos downloads para notebooks ARM (ex.: Snapdragon X): `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip`. A janela roda como código ARM64 nativo em vez da emulação x64 do Windows.
@@ -534,7 +534,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Atualizações continuam ARM64:** a versão ARM64 só se atualiza com arquivos ARM64; a versão x64 nunca os escolhe.
 - **Tests:** +1 (`updater_test.dart`), CI builds the ARM64 window on a real Windows ARM64 machine
 
-## [3.6.0] – 2026-12-20
+## [1.1.7] – 2026-12-20
 
 ### Alterado – Todo arquivo JSON é legível e ordenado
 - **Ordenado de A a Z e de 0 ao infinito:** todo arquivo de dados que o programa grava (configurações, listas de jogos concluídos, verificação do perfil Steam, caches da loja, preços …) agora lista as entradas em ordem de leitura: nomes em ordem alfabética, AppIDs pelo valor (9 antes de 10 antes de 100). Um jogo recém-verificado é colocado no seu lugar em vez de ir para o final.
@@ -543,14 +543,14 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Igual nos dois apps:** Python e Flutter gravam exatamente o mesmo arquivo. Arquivos existentes são ordenados na próxima vez que forem salvos.
 - **Tests:** +4 (`flutter_preview/test/readable_json_test.dart`)
 
-## [3.5.8] – 2026-12-20
+## [1.1.5] – 2026-12-20
 
 ### Alterado – Os .exe do Windows não parecem mais malware para o Microsoft Defender
-- **Bootloader próprio:** o aprendizado de máquina do Microsoft Defender tomou o Portable da v3.5.7 por um "cavalo de Troia" – um alarme falso. A causa é o bootloader pronto do PyInstaller (o pequeno descompactador no início do .exe), idêntico byte a byte em milhares de malwares. Cada release agora compila o próprio bootloader a partir do código-fonte, e uma verificação interrompe o release se o original voltar.
+- **Bootloader próprio:** o aprendizado de máquina do Microsoft Defender tomou o Portable da v1.1.4 por um "cavalo de Troia" – um alarme falso. A causa é o bootloader pronto do PyInstaller (o pequeno descompactador no início do .exe), idêntico byte a byte em milhares de malwares. Cada release agora compila o próprio bootloader a partir do código-fonte, e uma verificação interrompe o release se o original voltar.
 - **Detalhes do arquivo:** cada .exe do Windows agora mostra editor (Rheinwolf), produto, versão e copyright (clique direito → *Propriedades* → *Detalhes*).
 - **FAQ:** o que fazer quando o Defender ou outro antivírus acusa o programa.
 
-## [3.5.6] – 2026-12-20
+## [1.1.3] – 2026-12-20
 
 ### Adicionado – Verificação do perfil Steam: explicada nas configurações + recomeçar
 - **As configurações mostram a verificação:** abaixo de *Como o perfil Steam*, uma linha ao vivo diz o andamento (ex.: *1.514 de 2.600 jogos verificados – em andamento, no máximo cerca de 45 min*; ao terminar: quantos contam, quantos a Steam deixa de fora, quantos não têm página na loja), com uma explicação simples de por que o número começa como estimativa e fica exato jogo a jogo.
@@ -558,7 +558,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Corrigido – número do perfil Steam alto demais:** os atalhos "mais de 100 conquistas" e "cartas colecionáveis Steam" valiam como "conta para o perfil" – errado em jogos antigos ("18+": 5.000 conquistas, "Deuterium Wars": cartas, ambos excluídos pela Steam). Agora a página da loja de cada jogo é lida; caches antigos esquecem uma vez as respostas "conta" e verificam de novo.
 - **Testes:** +2, 2 updated (`profile_features_test.dart`)
 
-## [3.5.5] – 2026-12-20
+## [1.1.2] – 2026-12-20
 
 ### Adicionado – Continuar ao lado do relógio + memória da janela
 - **O que o X faz:** *Configurações → Extras → Botão X da janela*: perguntar sempre, continuar ao lado do relógio ou sair. A pergunta tem *Lembrar minha escolha*.
@@ -567,14 +567,14 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - Novos plugins: `window_manager`, `tray_manager`, `screen_retriever`.
 - **Testes:** +6 (`window_memory_test.dart`)
 
-## [3.5.2] – 2026-12-20
+## [1.0.9] – 2026-12-20
 
 ### Adicionado – Contagem de conquistas como o perfil Steam
 - **Duas contagens, cada uma pode ser ligada ou desligada:** *Biblioteca inteira* soma cada conquista de cada jogo que você possui (como antes). *Como o perfil Steam* deixa de fora os jogos cuja página na loja diz "Steam is learning about this game" – a Steam não os conta nos números de conquistas e jogos concluídos do perfil, por isso o perfil mostrava menos. Os dois interruptores ficam nas Configurações ao lado de *Desbloqueio natural*; *Por que dois números?* explica em detalhes.
 - **Como o app descobre:** mais de 100 conquistas ou cartas colecionáveis Steam sempre contam; caso contrário, a página da loja é lida uma vez (uma página a cada 2 segundos, para a Steam nunca bloquear) e guardada em `profile_features_cache.json` (compartilhado pelos dois programas).
 - **Testes:** 4 testes novos (`profile_features_test.dart`), 226 no total.
 
-## [3.5.1] – 2026-12-20
+## [1.0.8] – 2026-12-20
 
 ### Adicionado – Alvo combinado: jogos pagos pelo preço, o resto pelo tempo de jogo
 - **Novo modo de alvo *Combinado*:** jogos com preço rodam até a meta de preço por hora (por exemplo 0,00 €/h); jogos gratuitos, licenças gratuitas, apps, ferramentas e jogos sem preço, até o tempo de jogo alvo fixo – os dois na mesma execução.
@@ -582,21 +582,21 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Mudar o alvo durante a execução:** trocar entre tempo fixo, infinito, preço por hora e combinado (ou mudar as horas ou a meta €/h) com o Playtime rodando agora pede confirmação. Depois de um sim, a fila é refeita e os jogos em execução cujo tempo restante muda reiniciam na hora com o novo tempo restante – o tempo já rodado conta.
 - **Testes:** 4 testes novos (`price_target_test.dart`, `live_target_test.dart`), 222 no total.
 
-## [3.5.0] – 2026-12-20
+## [1.0.7] – 2026-12-20
 
 ### Adicionado – Tempo restante total para os três modos
 - **Um só horário de término para tudo:** Um novo bloco *Total (todos os modos)* nas visões Tempo de jogo, Conquistas e Free Packages diz quanto tempo falta até o Free Packages resgatar tudo, todas as conquistas serem desbloqueadas e cada jogo atingir suas horas-alvo. Os modos rodam lado a lado, então não é a soma dos três ETAs, e sim o momento em que o modo mais lento termina – o *gargalo*, mostrado ao lado da data.
 - **Calculado em paralelo:** os jogos resgatados chegam na velocidade medida do Free Packages, um jogo com conquistas é desbloqueado primeiro e depois idlado, Conquistas e Tempo de jogo mantêm seus próprios limites e dividem as 32 vagas da Steam. Seu ritmo diário transforma o tempo de execução numa data real. Sem nada rodando, mostra uma prévia das etapas do Free Packages marcadas. Passe o mouse por cima para ver o cálculo passo a passo.
 - **Testes:** 12 testes novos (`total_eta_test.dart`, os mesmos casos do programa Python), 218 no total.
 
-## [3.4.9] – 2026-12-20
+## [1.0.6] – 2026-12-20
 
 ### Alterado – a página de Configurações aproveita a largura de telas grandes
 - **Até três colunas:** a partir de cerca de 1900 px de largura de página (por ex. um monitor de 32" em tela cheia) os cartões de configuração ficam em três colunas, a partir de cerca de 1150 px em duas e abaixo disso em uma, como antes. Em telas altas a página agora fica no topo em vez de flutuar no meio.
 - **Meta de preço:** os dois menus suspensos têm largura fixa, então uma entrada longa não deixa mais o cartão mais largo que sua coluna.
 - **Testes:** 2 testes novos (`settings_layout_test.dart`), 206 no total.
 
-## [3.4.8] – 2026-12-19
+## [1.0.5] – 2026-12-19
 
 ### Corrigido – “sessão expirada” mesmo com você logado
 - **Chega de falso “sessão expirada”:** depois de uns 30 pacotes em poucos minutos, a Steam passava a mandar os seguintes para a página de login, embora o login estivesse certo (a verificação dizia *logado* toda vez). O app achava que a sessão tinha expirado, renovava de novo e de novo e no fim pedia cookies novos. Agora ele confere o login: logado, mas mandado para a página de login = limite de ativações da Steam, então começa a espera normal e a sessão fica como está.
@@ -605,12 +605,12 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Chega de pipeline automática:** *Iniciar* em Free Packages agora só adiciona pacotes – com a espera (cooldown) e, se ligado, o loop contínuo que busca os próximos pacotes depois da espera. Os botões *Recarregar biblioteca*, *Desbloquear conquistas* e *Acumular tempo de jogo* saíram: Conquistas e Tempo de jogo são iniciados nas próprias abas, e Free Packages não assume mais esse trabalho. Configurações antigas são desligadas automaticamente.
 - **Testes:** 204 no total.
 
-## [3.4.7] – 2026-12-19
+## [1.0.4] – 2026-12-19
 
 ### Corrigido – Cada release contém exatamente a sua própria versão
-- **A release compila o commit certo:** cada etapa de build de uma release agora pega exatamente o commit que a iniciou. Antes ela pegava o que `main` apontava no início, então um pull request mesclado durante o build podia sair com o número de versão anterior, ou uma versão era pulada (a v3.4.3 ficou assim sem downloads).
+- **A release compila o commit certo:** cada etapa de build de uma release agora pega exatamente o commit que a iniciou. Antes ela pegava o que `main` apontava no início, então um pull request mesclado durante o build podia sair com o número de versão anterior, ou uma versão era pulada (a v1.0.0 ficou assim sem downloads).
 
-## [3.4.5] – 2026-12-19
+## [1.0.2] – 2026-12-19
 
 ### Corrigido – Salvamento à prova de falhas, os dois programas ao mesmo tempo
 - **Chega de arquivos perdidos ou gravados pela metade:** cada arquivo de dados (configurações, jogos concluídos, histórico de pacotes grátis, caches, certificado do controle remoto …) é gravado num arquivo temporário com nome único, verificado e só então substituído. Uma falha, queda de energia ou disco cheio mantêm a versão anterior.
@@ -623,20 +623,20 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Controle remoto:** comandos grandes demais são recusados antes de serem lidos por completo, como no programa Python.
 - **Testes:** 20 testes novos (`safe_store_test.dart` com um vaivém real com o programa Python, `remote_limits_test.dart`), 202 no total.
 
-## [3.4.4] – 2026-12-19
+## [1.0.1] – 2026-12-19
 
 ### Alterado – Design Alpha: lista de arquivos copiados no lugar da animação
 - **Setup Design Alpha – lista de arquivos ao vivo:** na página de instalação, o Setup Design Alpha agora mostra cada arquivo que acabou de copiar, em uma lista que rola sozinha, com um contador (*123 arquivos copiados*). O cometa girando saiu. O Setup normal não muda.
 
-## [3.4.3] – 2026-12-19
+## [1.0.0] – 2026-12-19
 
 ### Corrigido – Acesso Antecipado não era reconhecido, um cooldown errado
-- **Acesso Antecipado agora é reconhecido:** a 3.4.1 ainda escrevia "sem SubID gratuito" para Idle Medieval Tavern. O motivo: toda página da loja Steam tem uma regra de estilo que cita a caixa de compra, mesmo quando a página não tem nenhuma, e a verificação achava que era uma. Agora só conta uma caixa de compra de verdade, então a lista diz *Acesso Antecipado sem opção de compra – não é mais vendido a novos jogadores*. Quando `/api/appdetails` não sabe nada de um app (jogos retirados), a própria página da loja também é lida em vez de "sem página da loja para sua conta".
+- **Acesso Antecipado agora é reconhecido:** a 0.9.8 ainda escrevia "sem SubID gratuito" para Idle Medieval Tavern. O motivo: toda página da loja Steam tem uma regra de estilo que cita a caixa de compra, mesmo quando a página não tem nenhuma, e a verificação achava que era uma. Agora só conta uma caixa de compra de verdade, então a lista diz *Acesso Antecipado sem opção de compra – não é mais vendido a novos jogadores*. Quando `/api/appdetails` não sabe nada de um app (jogos retirados), a própria página da loja também é lida em vez de "sem página da loja para sua conta".
 - **Playtests fechados:** Gridiron, NightSpawn e páginas parecidas só oferecem *Solicitar acesso* – a lista agora diz *playtest fechado – só por "Solicitar acesso" na página da loja*.
 - **A Steam decide o limite, não nosso contador:** o contador próprio (cerca de 30 a cada 90 minutos) só estima o limite da Steam; adições manuais e o outro app podem adiantá-lo (mostrava 32/30 enquanto adicionar à mão ainda funcionava). Quando ele diz "cheio", o próximo pacote é tentado mesmo assim: se a Steam aceitar, a Steam decide a partir daí até ela mesma informar o limite – só então começa o cooldown.
 - **Testes:** 182 no total.
 
-## [3.4.2] – 2026-12-19
+## [0.9.9] – 2026-12-19
 
 ### Alterado – Setup mais esperto, visual novo opcional
 - **O programa em execução é fechado primeiro:** antes de instalar, o Setup do Windows verifica se o programa está rodando a partir da pasta de instalação e pergunta se deve fechá-lo. Primeiro ele fecha com suavidade (como clicar no X, para o idle parar de forma limpa) e à força se ainda estiver aberto após 6 segundos. Cópias Portable em outros lugares continuam rodando.
@@ -644,32 +644,32 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Design Alpha:** um Setup extra `…-Setup-Design-Alpha.exe` com um novo visual escuro (imagem de fundo, página de boas-vindas, fade-in, animação durante a instalação). Ele instala exatamente o mesmo programa.
 - **Testes:** o teste a seco no Windows agora também verifica o fechamento e o atalho; 181 testes Flutter.
 
-## [3.4.1] – 2026-12-19
+## [0.9.8] – 2026-12-19
 
 ### Alterado – Um motivo claro para cada título sem licença gratuita
 - **Motivos claros em vez de "sem SubID gratuito":** quando uma página da loja não oferece nada para adicionar, a lista agora diz por quê: *custa dinheiro (17,49€, -75%)* para jogos só em promoção ou em fim de semana grátis, *Acesso Antecipado sem opção de compra – não é mais vendido a novos jogadores*, *retirado da venda*, *ainda não lançado (em breve)*, *free-to-play só pelo cliente Steam* ou *sem opção de compra na página – removido ou não vendido na sua região*. Títulos pagos vão para o grupo *custa dinheiro* e são verificados de novo após uma semana. Entradas puladas antes mantêm o texto antigo até você usar *Tentar pulados de novo*.
 - **Testes:** 181 no total.
 
-## [3.3.9] – 2026-12-19
+## [0.9.6] – 2026-12-19
 
 ### Alterado – Tentar de novo conquistas protegidas
 - **Botão mudou de lugar:** *Tentar protegidas de novo* não fica mais entre as abas de Conquistas como se fosse outra aba. Ele só aparece na aba *Verificado – protegido*, afastado e sem número: *🔁 Tentar de novo ▾* abre um menu com *Todos os títulos protegidos (n)*. Um único título volta para *Abertos* com clique direito › *Voltar para a lista de conquistas*.
 - **Testes:** 178 no total.
 
-## [3.3.8] – 2026-12-19
+## [0.9.5] – 2026-12-19
 
 ### Alterado – O cache dos Free Packages é legível
 - **Arquivos de cache legíveis:** `free_cache.json` (busca de Free Packages) e `appdetails_cache.json` (preços, jogos base) agora são salvos como uma lista organizada: recuada, um item por linha, em vez de uma linha sem fim. Você pode abri-los em qualquer editor de texto e rolar para baixo. Arquivos existentes ficam legíveis na próxima vez que forem salvos (qualquer busca ou *🔄 Recarregar*). O programa lê os dois formatos.
 - **Testes:** 178 no total.
 
-## [3.3.7] – 2026-12-19
+## [0.9.4] – 2026-12-19
 
 ### Adicionado – Tentar de novo conquistas protegidas, recarga real dos Free Packages, destaque
 - **Tentar protegidas de novo:** as abas de Conquistas têm um botão novo *🔁 Tentar protegidas de novo (n)*, como *Tentar ignorados de novo* em Free Packages. Ele manda cada título de *Verificado – protegido* de volta para *Abertos*, e a próxima rodada de Conquistas o verifica de novo com a lista atual da Steam. Conquistas que a Steam marca como protegidas (só servidor) continuam impossíveis de desbloquear por qualquer ferramenta – tentar de novo ajuda quando um jogo foi atualizado ou algo falhou antes.
 - **🔄 Recarregar começa mesmo do zero:** uma pequena janela pergunta o que apagar: cache de busca (lista, total, número de conquistas), cache de detalhes do app (preços, jogos base), ignorados automáticos (custa dinheiro, falta o jogo base, sem pacote grátis …) e, se quiser, seus próprios ignorados. A escolha é lembrada. Títulos já adicionados sempre ficam. Os contadores começam em 0 e crescem de novo enquanto toda a Loja é percorrida. *⚡ Carregar TUDO*, ao contrário, mantém tudo e só continua de onde a última busca parou.
 - **Testes:** 177 no total.
 
-## [3.3.6] – 2026-12-19
+## [0.9.3] – 2026-12-19
 
 ### Corrigido – Free Packages: jogos base gratuitos, jogos pagos, botão Tentar de novo
 - **Primeiro o jogo base gratuito:** quando um DLC precisa de um jogo base que é gratuito (free-to-play ou brinde a -100 %), o programa adiciona primeiro o jogo base e depois o DLC, em vez de pular o DLC para sempre. Alguns free-to-play (ex.: *Simutrans*) só podem ser adicionados no cliente Steam – aí o DLC avisa, e clique direito › *Adicionar jogo base no Steam (cliente)* abre a janela de instalação do Steam (feche-a, o jogo fica na biblioteca).
@@ -678,27 +678,27 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Botão Tentar de novo consertado:** *Tentar pulados de novo* agora recupera todo pacote pulado, exceto os já seus e os pulados à mão. Antes só os "recusados" – parecia não fazer nada.
 - **Testes:** 1 teste novo (`store_userdata_test.dart`), 177 no total.
 
-## [3.3.5] – 2026-12-19
+## [0.9.2] – 2026-12-19
 
 ### Corrigido – DLC e mods sem o jogo base
 - **Jogo base detectado corretamente:** mods da comunidade (ex.: *Turok 2: Rok Match*) agora também são verificados – os dados da loja Steam não informam jogo base para eles, então o programa o lê na página da loja. Quando o serviço app-details da Steam está ocupado (cerca de 200 consultas a cada 5 minutos), a página da loja é consultada no lugar: um DLC não escapa mais.
 - **Um HTTP 500 vazio não é mais um "possível cooldown":** a Steam recusa um DLC sem jogo base com um HTTP 500 vazio. O programa verifica a loja na hora; se faltar o jogo base, o pacote é pulado de vez (*needs the base game … – Steam refused the claim*) e não conta para a suspeita de cooldown. Se a Steam enviar uma frase própria, ela é mostrada palavra por palavra.
 - **Testes:** 3 testes novos (`store_userdata_test.dart`), 176 no total.
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### Adicionado – Iniciar com o PC e continuar após reiniciar
 - **Início automático:** *Configurações › Iniciar com o PC* cria uma entrada de login para esta edição (registro do Windows *Run*, pasta autostart do Linux, LaunchAgent do macOS; sem direitos de administrador). Opções: *depois continuar o idle* (ligado) espera o Steam rodar mais uma folga (60 s, ajustável) e reinicia Tempo de jogo e/ou Conquistas se estavam rodando antes do reinício; *minimizado* (ligado). O botão Parar apaga o lembrete (`resume.json`, compartilhado pelas duas edições); fechar a janela não, então uma queda de energia ou um reinício do Windows Update não encerra mais uma sessão longa.
 - **Testes:** 7 testes novos (`autostart_test.dart`), 173 no total.
 
-## [3.3.3] – 2026-12-19
+## [0.9.0] – 2026-12-19
 
 ### Docs – Wiki completa
 - **12 páginas de wiki em 17 idiomas:** instalação, primeiros passos, tempo de jogo, conquistas, Free Packages, ferramentas extras, controle pelo celular, referência de configurações (cada configuração com seu padrão), dados e privacidade, perguntas frequentes e solução de problemas, guia do desenvolvedor.
 - **Sempre atual:** cada mudança em um recurso ou configuração atualiza a wiki no mesmo pull request; um novo teste (`tests/test_wiki.py`) verifica que cada página existe em todos os idiomas e que os links da wiki funcionam.
 - **Nada muda no programa em si.**
 
-## [3.3.1] – 2026-12-19
+## [0.8.9] – 2026-12-19
 
 ### Corrigido – Free Packages continua após uma queda de internet
 - **Sem erros falsos:** quando a internet cai, os pacotes não são mais marcados como falha ("store page network error"). O programa percebe que a Steam está inacessível, mostra "📡 Sem internet 0:12:34" e espera.
@@ -706,7 +706,20 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Antes**, uma queda marcava o pacote como "pulado – Netzwerkfehler" e ele não era tentado de novo naquela execução.
 - **Testes:** 2 testes novos (`offline_resume_test.dart`), 166 no total.
 
-## [3.3.0] – 2026-12-19
+## [0.8.8] – 2026-12-19
+
+### Docs – Wiki retirado por enquanto
+- **Chegou cedo demais:** o wiki da v0.8.7 saiu por enquanto, para que a v0.8.9 possa vir primeiro. Ele volta completo na v0.9.0.
+- **Nada muda no programa em si.**
+
+## [0.8.7] – 2026-12-19
+
+### Docs – Wiki completa
+- **12 páginas de wiki em 17 idiomas:** instalação, primeiros passos, tempo de jogo, conquistas, Free Packages, ferramentas extras, controle pelo celular, referência de configurações (cada configuração com seu padrão), dados e privacidade, perguntas frequentes e solução de problemas, guia do desenvolvedor.
+- **Sempre atual:** cada mudança em um recurso ou configuração atualiza a wiki no mesmo pull request; um novo teste (`tests/test_wiki.py`) verifica que cada página existe em todos os idiomas e que os links da wiki funcionam.
+- **Nada muda no programa em si.**
+
+## [0.8.6] – 2026-12-19
 
 ### Documentação – Padrões da comunidade e wiki
 - **Arquivos da comunidade:** novo código de conduta, guia de contribuição, política de segurança (como relatar uma vulnerabilidade em particular), declaração de acessibilidade e página de suporte – todos em 17 idiomas.
@@ -714,21 +727,21 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Wiki:** início, instalação e perguntas frequentes em 17 idiomas; as páginas ficam em `docs/wiki/` e são copiadas automaticamente para o wiki do GitHub a cada push.
 - **Nada muda no programa em si.**
 
-## [3.2.9] – 2026-12-19
+## [0.8.5] – 2026-12-19
 
 ### Adicionado – Painel de estatísticas
 - **Nova página Estatísticas:** títulos, jogados vs. nunca iniciados, tempo total, média e mediana por jogo jogado, um gráfico da distribuição do tempo de jogo e seus jogos mais jogados. Conquistas: desbloqueadas do total, jogos perfeitos, jogos iniciados e progresso médio.
 - **Valor da conta como no SteamDB:** valor da biblioteca pelo preço normal, preço atual e menor preço de todos os tempos (chave IsThereAnyDeal), valor dos jogos nunca jogados, seu preço por hora geral, quantos jogos já arredondam para 0,00 €/h e duas listas: horas mais caras e jogos quase em 0,00 €/h. *Carregar preços* busca preços da loja sem chave de API; preços próprios sempre vencem.
 - **Testes:** 5 testes novos (`stats_dashboard_test.dart`), 164 no total.
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### Segurança – Atualizações e controle pelo celular mais seguros
 - **Atualizações verificadas:** o atualizador integrado só baixa do GitHub via HTTPS, confere o checksum SHA-256 que o GitHub publica para cada arquivo e recusa um arquivo que não bate, antes de o Setup iniciar com direitos de administrador. Os downloads vão para uma pasta temporária nova e privada, e um nome de arquivo não consegue mais apontar para fora dela.
 - **Controle pelo celular:** respostas de erro não trazem mais o texto interno do erro (podia revelar nomes de pastas do PC), e a lista de tentativas com código errado é limitada para que muitos endereços não encham a memória.
 - **Testes:** 2 novos testes para o download de atualizações (servidores estranhos, nomes de arquivo inseguros, checksums).
 
-## [3.2.7] – 2026-12-19
+## [0.8.3] – 2026-12-19
 
 ### Adicionado – Meta de idle "preço por hora"
 - **Nova meta por jogo:** em vez de um tempo-alvo fixo, cada jogo pode rodar até seu preço por hora atingir uma meta (Configurações › Meta). Padrão 0,00 €: o jogo roda até preço ÷ horas arredondar para 0,00 € (abaixo de 0,005 €), ex.: 0,49 € → 98 h, 1,79 € → 358 h. Um limite máximo opcional impede que jogos caros precisem de milhares de horas. Jogos grátis e sem preço ficam de fora.
@@ -736,14 +749,14 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Preços próprios:** clique direito num jogo › *Informar meu preço* ou importar um CSV (`AppID;preço` ou `nome;preço`). Um preço próprio sempre vence e fica em `own_prices.json`, compartilhado pelos dois apps. A visão geral mostra a meta de cada jogo (ex.: 12,3 / 98).
 - **Testes:** 5 testes novos (`price_target_test.dart`), 157 no total.
 
-## [3.2.6] – 2026-12-19
+## [0.8.2] – 2026-12-19
 
 ### Segurança – Certificados de bibliotecas comprovadas
 - **Sem criptografia própria:** a chave e a assinatura do controle remoto pelo celular agora são criadas pelo `pointycastle` em vez dos nossos próprios cálculos de curva. O certificado também ficou mais rigoroso (sem campo vazio no algoritmo de assinatura), então até bibliotecas TLS rigorosas o aceitam.
 - **Nada muda para você:** os mesmos arquivos, celulares pareados continuam funcionando, a impressão digital só muda quando um novo certificado já estava previsto.
 - **Testes:** testes de certificado reescritos (verificados com OpenSSL), 152 no total.
 
-## [3.2.5] – 2026-12-19
+## [0.8.1] – 2026-12-19
 
 ### Alterado – Estimativa de tempo mais inteligente (ETA)
 - **Free Packages em etapas:** substitui o palpite fixo de 45 por hora. Separa resgates esperados e pulos rápidos, começa pelo limite real da Steam (≈ 20 por hora) e depois usa a sua velocidade medida.
@@ -753,7 +766,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Arquivo de aprendizado compartilhado:** o mesmo `eta_stats.json` (versão 2) do programa Python; pulos e tempo registrados a cada poucos segundos.
 - **Testes:** 6 testes novos, 152 no total.
 
-## [3.2.4] – 2026-12-19
+## [0.8.0] – 2026-12-19
 
 ### Adicionado – Organização opcional da biblioteca, limpeza de licenças grátis mais esperta
 - **Organizar coleções (opcional):** um novo botão nas Configurações cria coleções extras da Steam pelas regras que você marcar: gênero principal da loja, tempo de jogo (nunca / menos de 1 h / 1–10 h / mais de 10 h), instalado neste PC, licenças grátis / apps e 100 % das conquistas. Por padrão nada acontece. Suas próprias coleções e ordenações nunca são tocadas: o app só grava e remove coleções que ele mesmo criou (marcadas por um prefixo). A Steam precisa estar fechada, cada gravação faz um backup antes e *Restaurar backup* o devolve.
@@ -761,14 +774,14 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Jogos com conquistas ficam protegidos:** *Proteger jogos com conquistas* vem ligado. Essas licenças aparecem em cinza, não podem ser marcadas e ficam de fora da remoção: jogos grátis com conquistas ficam, demos podem sair.
 - **Testes:** 4 testes novos (`collections_tidy_test.dart, license_cleanup_test.dart`), 146 no total.
 
-## [3.2.2] – 2026-12-19
+## [0.7.8] – 2026-12-19
 
 ### Adicionado – Gerenciador de saves
 - **Saves:** um novo botão nas Configurações lista cada jogo com saves do Steam Cloud neste PC (arquivos, tamanho, última alteração). Faça backup dos jogos escolhidos ou de todos como arquivos ZIP numa pasta à sua escolha, mantenha os N mais recentes por jogo e restaure qualquer backup. Para levar a outro PC, copie a pasta, escolha-a lá e restaure. Os dois apps usam o mesmo formato ZIP.
 - **Restauração segura:** antes de cada restauração os arquivos atuais são salvos primeiro (essas cópias de segurança nunca são apagadas), arquivos que não estão no backup ficam onde estão, caminhos inseguros num ZIP são recusados e o app avisa se a Steam ainda estiver aberta.
 - **Testes:** 5 testes novos (`savegames_test.dart`), 134 no total.
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### Segurança – Controle remoto pelo celular criptografado
 - **HTTPS com certificado próprio do PC:** o controle remoto pelo celular agora é criptografado (TLS). O programa cria o próprio certificado na primeira execução; os dois programas o compartilham (`remote_tls_cert.pem` ao lado de `config.json`).
@@ -777,70 +790,70 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Navegador:** o controle web avisa uma vez por certificado (autoassinado); é esperado. A criptografia pode ser desligada.
 - **Testes:** 8 testes novos, 137 no total.
 
-## [3.2.0] – 2026-12-19
+## [0.7.6] – 2026-12-19
 
 ### Adicionado – Espaço em disco e instalações
 - **Espaço e instalações:** um novo botão nas Configurações abre uma janela com cada pasta de biblioteca da Steam (espaço livre e barra de ocupação), cada jogo instalado por tamanho com a data da última vez jogado, e os botões *Abrir pasta* e *Desinstalar na Steam* (quem desinstala é a Steam).
 - **Restos:** cache de shaders e arquivos do Workshop de jogos que não estão mais instalados, além de downloads abandonados e pastas temporárias, com o tamanho. Os restos marcados vão só para a lixeira (Windows, macOS, Linux) – nunca apagados de vez e nunca uma pasta de jogo.
 - **Testes:** 5 testes novos (`storage_test.dart`), 129 no total.
 
-## [3.1.9] – 2026-12-19
+## [0.7.5] – 2026-12-19
 
 ### Adicionado – Lista de desejos e alarme de ofertas
 - **Lista de desejos:** um novo botão *Lista de desejos …* na aba Free Packages mostra sua lista de desejos da Steam com os preços de hoje, os descontos e quando cada oferta termina – maior desconto primeiro. Clique duplo abre a página da loja.
 - **Alarme de ofertas:** defina um desconto mínimo (padrão 50 %) e/ou um preço limite e de quanto em quanto tempo verificar (horas, 0 = desligado). Novas ofertas vão para o log uma vez por preço; quando uma oferta acaba o jogo é esquecido, para a próxima ser avisada de novo (`wishlist_alerts.json`). Funciona sem o login do Free Packages – a lista precisa ser pública ou uma chave Web API informada.
 - **Testes:** 5 testes novos (`wishlist_test.dart`), 124 no total.
 
-## [3.1.8] – 2026-12-19
+## [0.7.4] – 2026-12-19
 
 ### Adicionado – Resgatar muitas chaves Steam de uma vez
 - **Resgatar chaves:** um novo botão *Resgatar chaves …* na aba Free Packages abre uma janela. Cole qualquer texto (e-mail, página de bundle, lista) – o app encontra cada chave Steam e as resgata uma após a outra na sua conta, com alguns segundos de intervalo, usando o login do Free Packages.
 - Cada chave mostra seu resultado (resgatada, já possuída, inválida, já usada, falta o jogo base, bloqueada por região …). Ao atingir o limite por hora da Steam o app para e o resto fica *aguardando*. O histórico `keys_redeemed.json` guarda as chaves só abreviadas (`ABCDE-*****-*****`).
 - **Testes:** 5 testes novos (`key_redeem_test.dart`), 119 no total.
 
-## [3.1.7] – 2026-12-19
+## [0.7.3] – 2026-12-19
 
 ### Adicionado – A steamclient64.dll da própria Steam
 - **A biblioteca da própria Steam:** além do `steam_api64.dll` de um jogo, o app agora pode falar com a Steam pelo `steamclient64.dll` do próprio cliente Steam (como o Steam Achievement Manager). Ela sempre combina com a sua versão da Steam e não precisa de nenhum jogo instalado.
 - *Automático* (padrão) continua usando o `steam_api64.dll` de um jogo e só muda para a biblioteca da Steam quando não encontra nenhum. *Sempre a da Steam* (Configurações) a usa toda vez.
 - **Testes:** 2 testes novos (`steam_ffi_test.dart`), 114 no total.
 
-## [3.1.6] – 2026-12-19
+## [0.7.2] – 2026-12-19
 
 ### Adicionado – Pausa quando você mesmo joga
 - **Pausa quando você mesmo joga:** a cada 10 segundos o app verifica quais apps da Steam estão rodando (registro do Windows, registry.vdf no Linux). Se roda um jogo que o app não iniciou, Tempo de jogo, Conquistas e o farm de cartas pausam – os jogos param e os interrompidos voltam ao início da fila com o tempo já rodado.
 - Cerca de 20 segundos depois de você fechar o jogo, tudo continua sozinho. Ferramentas que sempre rodam (Wallpaper Engine, SteamVR, redistribuíveis, runtimes do Linux) não contam; adicione mais AppIDs em *Não conta como jogar*. Ligado por padrão, pode ser desligado nas configurações.
 - **Testes:** 3 testes novos (`play_detect_test.dart`), 112 no total.
 
-## [3.1.5] – 2026-12-19
+## [0.7.1] – 2026-12-19
 
 ### Adicionado – Farmar cartas colecionáveis
 - **Farmar cartas colecionáveis:** um novo botão *Cartas colecionáveis* na visão Tempo de jogo lê sua página de insígnias no steamcommunity.com (com o login da aba Free Packages) e lista cada jogo que ainda tem cartas a receber, primeiro os que têm menos.
 - *Iniciar farm* roda até N desses jogos ao mesmo tempo (padrão 4), lê a página de insígnias de novo a cada poucos minutos (padrão 20), para os jogos sem cartas restantes e inicia os próximos até não sobrar nenhuma. Jogos excluídos ficam de fora; o farm divide o limite de 32 jogos do Steam com os outros modos.
 - **Testes:** 5 testes novos (`card_farming_test.dart`), 109 no total.
 
-## [3.1.3] – 2026-12-19
+## [0.7.0] – 2026-12-19
 
 ### Adicionado – Limpar licenças gratuitas
 - **Limpar licenças gratuitas:** um novo botão *Limpar licenças gratuitas …* na aba Free Packages lista as licenças gratuitas da sua conta Steam que a Steam deixa remover – a mesma lista de Steam › Conta › Licenças – com busca e o filtro *só as resgatadas por este app*.
 - Marque linhas, confirme, e elas são removidas uma a uma com uma pequena pausa. Nada é removido sozinho. Pacotes removidos não são resgatados de novo pelo Free Packages nem pelo vigia; recuperar um só funciona enquanto ele ainda for grátis.
 - **Testes:** 4 testes novos (`license_cleanup_test.dart`), 104 no total.
 
-## [3.1.2] – 2026-12-19
+## [0.6.9] – 2026-12-19
 
 ### Adicionado – Vigia de jogos grátis por tempo limitado
 - **Vigia:** uma nova linha na aba Free Packages pergunta à Steam Store a cada poucas horas (você escolhe de quanto em quanto, 0 = desligado) quais jogos pagos estão com 100 % de desconto agora – grátis para sempre – e resgata os novos sozinho enquanto o app está aberto. Jogos free-to-play ficam de fora.
 - Ele respeita seu limite de ativações, pula o que você já tem, já resgatou ou pulou, e só informa o que encontrou se o resgate automático estiver desligado ou você não estiver conectado. *Verificar agora* executa na hora; a linha mostra a próxima e a última verificação. Desligado por padrão; os dois apps compartilham o arquivo free_watch.json.
 - **Testes:** 5 testes novos (`free_watch_test.dart`), 100 no total.
 
-## [3.1.1] – 2026-12-19
+## [0.6.8] – 2026-12-19
 
 ### Adicionado – Desbloqueio natural de conquistas
 - **Desbloquear naturalmente:** um novo botão nas configurações desbloqueia primeiro as conquistas mais comuns – ordenadas por quantos jogadores no mundo as têm – para que seu perfil se preencha como o de um jogador de verdade, e não na ordem interna do jogo.
 - **Pausas aleatórias:** ao lado de *Intervalo* agora há um campo *até*. Se for maior que o intervalo, cada pausa entre duas conquistas tem uma duração aleatória entre os dois (ex.: 5–30 minutos). A prévia e a confirmação mostram isso. Ambos ficam desligados por padrão; o comportamento antigo continua igual.
 - **Testes:** 1 testes novos (`achievement_view_test.dart`), 95 no total.
 
-## [3.1.0] – 2026-12-19
+## [0.6.7] – 2026-12-19
 
 ### Adicionado – Visão de conquistas por jogo (desbloquear ou bloquear conquistas específicas)
 - **Clique direito num jogo → Mostrar conquistas:** uma janela lista todas as conquistas desse jogo com estado, descrição, a data em que você desbloqueou e quantos jogadores no mundo a têm. Com busca e filtro *Todas / Desbloqueadas / Bloqueadas*. Os textos vêm no idioma do seu cliente Steam.
@@ -848,28 +861,28 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Como funciona:** o worker tem dois modos novos, `--list-achievements` e `--unlock` / `--lock` com nomes de conquistas; a Steam mostra o jogo em execução por alguns segundos enquanto lê ou salva.
 - **Testes:** 2 testes novos (`achievement_view_test.dart`), 94 no total.
 
-## [3.0.9] – 2026-12-19
+## [0.6.6] – 2026-12-19
 
 ### Adicionado – Free Packages: só promoções grátis, demos realmente fora
 - **Só promoções grátis (−100 %):** um novo filtro deixa de fora jogos que são sempre gratuitos (free to play) e mantém só as promoções gratuitas por tempo limitado, as que você guarda para sempre depois de ativar. O app consulta a Steam Store logo antes de ativar (respostas guardadas por uma semana em `appdetails_cache.json`).
 - **Demos realmente fora:** com *Demos* desligado, demos que escapam da busca do Steam agora são reconhecidas pelos dados da loja e também ficam de fora. Os dois filtros só escondem pacotes e não salvam nada como pulado; desligar traz tudo de volta.
 - **Testes:** 2 testes novos (`cost_filter_test.dart`), 92 no total.
 
-## [3.0.7] – 2026-12-19
+## [0.6.4] – 2026-12-19
 
 ### Segurança – Cookies de login do Steam no Gerenciador de Credenciais do Windows
 - **Chega de cookies em texto puro:** no Windows, os dois cookies do Steam para Free Packages (`sessionid`, `steamLoginSecure`) agora ficam no Gerenciador de Credenciais do Windows (*Painel de Controle › Gerenciador de Credenciais › Credenciais do Windows*, entrada `SteamIdleAutomation/FreePackagesCookies`), criptografados com o seu login do Windows. O `config.json` guarda só campos vazios, então uma pasta de dados copiada ou sincronizada não leva mais o seu login do Steam.
 - **Movidos automaticamente:** cookies que uma versão antiga deixou no `config.json` são levados para lá no próximo início e apagados do arquivo. Os dois programas compartilham a entrada, basta entrar uma vez. Desligar *Salvar cookies* a apaga. macOS e Linux mantêm o comportamento antigo por enquanto.
 - **Testes:** 4 testes novos (`credential_store_test.dart`), 90 no total.
 
-## [3.0.6] – 2026-12-19
+## [0.6.3] – 2026-12-19
 
 ### Adicionado – Conquistas protegidas e proteção de reembolso
 - **Conquistas protegidas são puladas:** algumas conquistas só podem ser concedidas pelo servidor do próprio jogo (o Steam Achievement Manager as chama de *protegidas*). O app as lê do cache local do Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), não tenta mais desbloqueá-las e considera um jogo concluído quando só restam protegidas. A lista as mostra como `🔒 n`.
 - **Proteção de reembolso:** o Steam reembolsa um jogo em até 14 dias após a compra se ele foi jogado por menos de 2 horas. Jogos que o app vê pela primeira vez agora ficam intocados até passarem 14 dias ou chegarem a 2 horas, então o idle nunca come seu prazo de reembolso. O app lembra quando viu cada jogo pela primeira vez (`first_seen.json`, compartilhado pelos dois programas); no primeiríssimo início todo jogo conta como antigo, então nada é retido. Licenças gratuitas não contam, e iniciar um jogo manualmente continua funcionando. Opção: *Proteção de reembolso* (ligada), dias e horas ajustáveis.
 - **Testes:** 6 testes novos (`refund_protected_test.dart`), 86 no total.
 
-## [3.0.5] – 2026-12-19
+## [0.6.2] – 2026-12-19
 
 ### Adicionado – Free Packages: verificações antes de ativar
 - **Jogos possuídos direto da sua conta Steam:** uma única consulta ao Steam (`/dynamicstore/userdata`) lista todos os apps e pacotes que você possui, além da lista de desejos e da lista de ignorados. O que você já tem não é mais tentado. Opção: *Posse pela conta Steam* (ligada).
@@ -877,7 +890,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Novos filtros:** *Deixar de fora jogos ignorados* (ligado) e *Só lista de desejos* (desligado). Eles só escondem pacotes e não salvam nada como pulado; desligar traz tudo de volta.
 - **Testes:** 4 testes novos (`store_userdata_test.dart`), 80 no total.
 
-## [3.0.3] – 2026-12-19
+## [0.6.0] – 2026-12-19
 
 ### Corrigido – Free Packages: o limite real da Steam e mensagens de erro claras
 - **Fim do loop de novo login:** um HTTP 403 da Steam agora significa *este pacote está bloqueado para sua conta* (bloqueio regional ou descontinuado), e não *deslogado*. Antes, um único pacote assim (ex.: SubID 105502) fazia o app renovar o login milhares de vezes. Além disso, um freio de emergência para o pipeline após 3 renovações de sessão em 10 minutos.
@@ -887,7 +900,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Limites do log à sua escolha (aba Log):** dividir o log em qualquer tamanho ou nunca, manter quantas partes antigas quiser (0 = todas, a mais antiga sai primeiro). Um aviso explica que sem dividir nada é apagado automaticamente e só "Limpar arquivo" libera espaço. "Limpar arquivo" agora também apaga as partes antigas; o nível de log saiu das Configurações para a aba Log.
 - **Testes:** 9 testes novos (`claim_limits_test.dart`), 76 no total.
 
-## [3.0.2] – 2026-12-18
+## [0.5.9] – 2026-12-18
 
 ### Adicionado – uma caixa de busca em cada coluna
 - **Busca por coluna:** cada tabela agora tem uma fileira de caixas de busca junto aos cabeçalhos – digite em *Nome*, *AppID*, *Tempo de jogo*, *Status* … e só ficam as linhas que combinam. Várias caixas funcionam juntas.
@@ -895,16 +908,16 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Onde:** as tabelas ⏱ Tempo de jogo, 🏆 Conquistas e 🎁 Free Packages; *✕ Filtro* limpa todas as caixas de uma tabela de uma vez.
 - **Testes:** 3 testes novos (`column_filter_test.dart`), 67 no total.
 
-## [3.0.1] – 2026-12-18
+## [0.5.8] – 2026-12-18
 
 ### Adicionado – Setup combinado para Windows
 - **Um Setup para os dois programas:** o novo `SteamIdleAutomation-v…-Combo-Setup.exe` instala Python/Tkinter e Flutter/Dart de uma vez. Cada programa mantém nome, pasta, entrada no menu Iniciar, desinstalador e verificação de atualizações próprios – o Setup combinado apenas executa os dois Setups normais um após o outro, em silêncio.
-- **Também atualizador:** executado de novo, atualiza os programas já instalados na pasta atual e para o(s) mesmo(s) usuário(s). A página *Pronto* mostra o que vai acontecer, p. ex. *atualizar 3.0.0 → 3.0.1* ou *nova instalação*.
+- **Também atualizador:** executado de novo, atualiza os programas já instalados na pasta atual e para o(s) mesmo(s) usuário(s). A página *Pronto* mostra o que vai acontecer, p. ex. *atualizar 0.5.7 → 0.5.8* ou *nova instalação*.
 - **Escolha:** os dois vêm marcados; desmarque o que não quiser. Ícones na área de trabalho e *Iniciar após instalar* são opcionais.
-- **Todo Setup também é o atualizador:** os Setups Python/Tkinter e Flutter/Dart agora reconhecem uma instalação existente e só perguntam o necessário – sem páginas de licença, pasta, menu Iniciar ou tarefas. Mantêm a pasta, os atalhos e o modo de instalação, fecham o programa em execução e mostram *Atualização 3.0.0 → 3.0.1* antes de atualizar no mesmo lugar. Configurações e progresso permanecem.
+- **Todo Setup também é o atualizador:** os Setups Python/Tkinter e Flutter/Dart agora reconhecem uma instalação existente e só perguntam o necessário – sem páginas de licença, pasta, menu Iniciar ou tarefas. Mantêm a pasta, os atalhos e o modo de instalação, fecham o programa em execução e mostram *Atualização 0.5.7 → 0.5.8* antes de atualizar no mesmo lugar. Configurações e progresso permanecem.
 - **Verificado em todo pull request:** um teste no Windows cria o Setup combinado com Setups substitutos, executa-o duas vezes (instalação, atualização) e confere dois programas separados em duas pastas.
 
-## [3.0.0] – 2026-12-18
+## [0.5.7] – 2026-12-18
 
 ### Adicionado – Controle remoto pelo celular
 - **Controle pelo celular:** *Configurações → Controle remoto pelo celular*. Ative, escaneie o QR code e o navegador do celular mostra a visão geral: progresso, tempo restante, jogos em execução e iniciar/parar para ⏱ Tempo de jogo, 🏆 Conquistas e 🎁 Free Packages.
@@ -916,7 +929,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Pronto para um app nativo:** API documentada e versionada (`docs/REMOTE_API.md`) com lista de recursos, feed de eventos para notificações push e um formato de QR que um app pode ler.
 - **Testes:** 7 testes novos (`remote_server_test.dart`), 64 no total.
 
-## [2.9.1] – 2026-12-18
+## [0.5.6] – 2026-12-18
 
 ### Corrigido – Uma lista na ordem de início, abas de conquistas e Portable em um só exe
 - **Só as horas reais contam:** com uma meta, uma entrada antiga em `done.json` não marca mais como concluído um jogo abaixo da meta.
@@ -926,7 +939,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Portable em um só exe:** o novo `…-Flutter-Dart-Portable.exe` contém o app inteiro em um arquivo e se descompacta ao iniciar. Dados "ao lado do programa" ficam ao lado do exe. O ZIP continua disponível.
 - **Testes:** 57 no total.
 
-## [2.9.0] – 2026-12-18
+## [0.5.5] – 2026-12-18
 
 ### Corrigido – O tempo de jogo começa pelos jogos mais perto da meta e para na meta
 - **Ordem de início:** o tempo de jogo iniciava os jogos na ordem da biblioteca, o que parecia aleatório. Agora inicia primeiro os jogos com **menos tempo restante até a meta**, para que as primeiras vagas terminem mais rápido.
@@ -935,23 +948,23 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Parado não é concluído:** um jogo parado com *Parar* era marcado como concluído e nunca terminava. Agora continua em aberto.
 - **Testes:** 6 testes novos (`playtime_order_test.dart`), 55 no total.
 
-## [2.8.1] – 2026-12-18
+## [0.5.4] – 2026-12-18
 
 ### Corrigido – toda a biblioteca volta a ser encontrada (mais de 1.500 títulos em vez de ~600)
 - **Novo formato do cache da Steam:** clientes recentes da Steam não guardam mais a lista local de apps em um único arquivo (`appcache/appinfo.vdf`), mas em 256 arquivos pequenos (`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`). O app não conhecia esse formato, não encontrava títulos locais e mostrava apenas o que a Steam Web API retorna (cerca de 600 jogos comprados e jogados). Licenças gratuitas, free-to-play nunca jogados, ferramentas e softwares do cliente Steam local estão de volta.
 - Clientes Steam antigos com o arquivo único continuam funcionando.
 - **Testes:** 1 teste novo (`appinfo_shards_test.dart`), 49 no total.
 
-## [2.8.0] – 2026-12-18
+## [0.5.3] – 2026-12-18
 
 ### Adicionado – programa próprio com nome, registro e verificação de atualizações
-- **Nome claro em todo lugar:** título da janela, barra lateral, *Aplicativos e recursos* do Windows, menu Iniciar e atalho da área de trabalho mostram *Steam Idle Automation v2.8.0 (Flutter/Dart)*. Atalhos antigos "(Flutter)" são substituídos na atualização.
+- **Nome claro em todo lugar:** título da janela, barra lateral, *Aplicativos e recursos* do Windows, menu Iniciar e atalho da área de trabalho mostram *Steam Idle Automation v0.5.3 (Flutter/Dart)*. Atalhos antigos "(Flutter)" são substituídos na atualização.
 - **Registro próprio:** este arquivo. O programa Python/Tkinter tem o seu (`CHANGELOG-Python.md`).
 - **Verificação de atualizações:** ao iniciar, o app procura um release mais novo e mostra só as mudanças deste programa. *Atualizar agora* baixa e inicia o próprio Setup; o ZIP portátil abre a página de download. Configurações › Temas: chave e botão *Procurar atualizações agora*.
 - **Novos nomes de arquivo:** `…-Flutter-Dart-Setup.exe`, `…-Flutter-Dart-Portable.zip`.
 - **Testes:** 5 testes novos (`updater_test.dart`), 48 no total.
 
-## [2.7.2] – 2026-12-16
+## [0.5.2] – 2026-12-16
 
 ### Corrigido – pacotes Windows limpos, contagens reais de conquistas e número de versão certo
 - **Python e Flutter não se sobrescrevem mais:** os dois instaladores usavam o mesmo AppId, pasta e nome de atalho; instalar um substituía o outro e o atalho podia abrir o app errado. A edição Python agora tem AppId, pasta e atalho próprios *Steam Idle Automation (Python)*; a edição Flutter instala como *Steam Idle Automation (Flutter)* e remove restos do Python da sua pasta.
@@ -960,12 +973,12 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Versão certa em todo lugar:** título da janela e barra lateral mostravam *v2.2* / *v2.3* fixos; a versão agora vem de uma única constante.
 - **Testes:** 2 novos testes Flutter (`ach_counts_test.dart`), 43 no total.
 
-## [2.7.1] – 2026-12-16
+## [0.5.1] – 2026-12-16
 
 ### Corrigido – a execução de conquistas travava em um jogo recusado pela Steam
 - Se a Steam recusar iniciar um jogo para conquistas (ex.: *SteamAPI_InitFlat failed (code=1)*), o app Flutter não tenta mais esse jogo sem parar. Ele é ignorado no resto da execução, a fila segue para o próximo jogo e uma mensagem clara explica os motivos comuns (jogo aberto, emprestado pelo Compartilhamento Familiar ou licença não possuída).
 
-## [2.6.0] – 2026-12-15
+## [0.4.9] – 2026-12-15
 
 ### Adicionado – app Flutter em inglês e alemão com seleção de idioma
 - **Seleção de idioma** em Configurações › Temas: *Automático (sistema)*, *Deutsch* ou *English*. A troca vale na hora, sem reiniciar, e é salva como `language` no `config.json` (mesma chave do app Python).
@@ -973,7 +986,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Tudo traduzido:** cerca de 430 textos – menus, botões, tabelas, diálogos, mensagens, linhas de status, textos explicativos e a janela de prós e contras. Status de pacotes salvos em alemão e as mensagens do scan da loja também aparecem no idioma escolhido.
 - **Testes:** 6 testes novos (`l10n_test.dart`), incluindo o app inteiro em inglês em todas as abas sem estouro de layout e a volta para o alemão nas configurações.
 
-## [2.5.0] – 2026-12-15
+## [0.4.8] – 2026-12-15
 
 ### Adicionado – Flutter: menus de clique direito, lista completa de ignorados, textos explicativos, pasta de dados própria e ordem do scan da loja
 - **Menus de clique direito** nas tabelas de tempo de jogo, conquistas e Free Packages: idlear agora / parar, desbloquear conquistas agora (com confirmação), voltar para a fila, resgatar agora, ignorar / deixar de ignorar, abrir página da Steam, copiar AppID/SubID.
@@ -983,7 +996,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Scan da loja:** ordem separada (relevância, mais novos, mais bem avaliados) e termo de busca opcional (`free_search_term`, mesma chave do app Python).
 - **Testes:** 8 testes novos (`stage2_test.dart`) mais verificações de interface para o menu de clique direito, a lista de ignorados e a janela de prós e contras.
 
-## [2.4.0] – 2026-12-15
+## [0.4.7] – 2026-12-15
 
 ### Corrigido – Flutter: configurações que só eram salvas agora funcionam de verdade (pipeline, lote, pausas, espera, atualização automática, limpeza) + confirmações, "Mostrar lista" e "Testar sessão"
 - **A fila de tempo de jogo continua:** quando jogos terminam, os próximos da fila começam automaticamente até a fila esvaziar (antes a execução podia parar após a primeira rodada). Jogos que já atingiram a meta são marcados como concluídos em vez de rodar sem fim.
@@ -996,7 +1009,7 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **"Testar sessão"** nas configurações de Free Packages verifica se os cookies de login da Steam ainda são válidos.
 - **Testes:** 10 testes novos (`run_control_test.dart`) mais verificações de interface para a lista e a confirmação.
 
-## [2.3.1] – 2026-12-15
+## [0.4.6] – 2026-12-15
 
 ### Corrigido – lista de Free Packages: conquistas, ordenação, motivo da pausa, nomes, AppID e seleção
 - **Número de conquistas em vez de traços:** números desconhecidos são preenchidos automaticamente em segundo plano – com chave de API pela consulta em lote rápida, sem chave pelo endpoint público da Steam por jogo. Jogos sem resposta são verificados de novo em vez de serem salvos com um `0` falso. `…` = carregando, `—` = realmente sem conquistas.
@@ -1006,28 +1019,28 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Coluna AppID e seleção:** nova coluna AppID (SubID como dica); um clique destaca a linha na hora, clique duplo abre a página da Steam Store e um clique na barra lateral, barra superior ou configurações remove o destaque.
 - **CI:** os testes Flutter agora também rodam em cada pull request (finais de linha dos fontes Flutter de volta para LF).
 
-## [2.3.0] – 2026-12-15
+## [0.4.5] – 2026-12-15
 
 ### Adicionado – Estatísticas ao vivo de Free Packages, filtros de varredura acima da lista e 8 ordenações
 - **Configurações de varredura e presets acima da lista (`main.dart`, `free_packages.dart`):** Presets rápidos, 6 tipos de conteúdo e 3 filtros de recursos em uma barra recolhível salva em tempo real e usada diretamente na busca da Steam Store.
 - **Visão geral e estatísticas ao vivo:** Cartões KPI clicáveis (**Carregados**, **Abertos**, **Adicionados**, **Pulados**, **ETA**), barra de progresso global (`%` + fase) e abas de status.
 - **8 opções de ordenação + destaque de linha:** Ordenação ao vivo (Conquistas ↓/↑, Nome A–Z/Z–A, AppID ↓/↑, Status, Aleatório + embaralhar), salva em `free_sort_by`.
 
-## [2.2.0] – 2026-12-15
+## [0.4.4] – 2026-12-15
 
 ### Adicionado – Cache de capas em Documentos, log de depuração completo, todas as configurações e instalador Windows Flutter
 - **Cache persistente de capas em `Documents/Steam Idle Automation/cover_cache/`:** 3 modos (**Desativado** · **Apenas jogos próprios** · **Todos incl. Pacotes Grátis**), estatísticas ao vivo e botão **🔄 Atualizar imagens travadas**.
 - **Log de depuração completo de 3 níveis (`debug_log.dart`):** captura global de falhas com ocultação de segredos, resumo das configurações no cabeçalho, opção **DEBUG na janela**, abrir pasta e copiar.
 - **100 % das configurações clássicas + instalador Windows (`flutter-setup.exe`) e ZIP portátil automatizados no GitHub Releases.**
 
-## [2.1.0] – 2026-12-15
+## [0.4.3] – 2026-12-15
 
 ### 100 % de paridade de recursos e suíte completa de testes de regressão para Flutter + Dart
 - **Parada independente + ⏸ Standby + aviso de pool 32/32:** `stopOwner()` isola Tempo de jogo e Conquistas, acordando automaticamente após 2,5 s.
 - **Suporte VDF local completo sem chave de API (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`):** nomes reais e tempos locais.
 - **Todas as 7 ordenações de Conquistas + motor completo de Pacotes Grátis + ETA adaptativo + Log de 3 níveis + Limpeza/Reinício do Steam + Barra de título sempre escura no Win11:** sonda aleatória profunda + auto-skip 3×, importação de SubIDs do SteamDB, desbloqueio de pulados, renovação headless 24h, ocultação de segredos e 12 testes de regressão automatizados.
 
-## [2.0.0] – 2026-12-15
+## [0.4.2] – 2026-12-15
 
 ### Adicionado – Edição Desktop nativa 100 % Flutter + Dart (`flutter_preview/`)
 - **Interface Flutter moderna com 3 temas alternáveis ao vivo:** **Steam Neon**, **Arcade Trophy** e **Minimal Studio**, tabelas compactas de 38 px com cache em disco de capas Steam (`cover_cache.dart`), **MSI Afterburner OSD-Safe-Zone** e animações sutis pausadas automaticamente em segundo plano.
