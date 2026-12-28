@@ -34,4 +34,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONUNBUFFERED: '1'
         run: python3 packaging/discord_desk.py changelog --redo --only announcements && python3 packaging/discord_desk.py check
-# run 17
+# run 18
