@@ -135,7 +135,7 @@ class PcTest {
         a.action("sale_pace", mapOf("seconds" to 15)); assertEquals(15.0, a.status().sale!!.pause, 0.0)
         refuses<Refused> { a.action("sale_pace", mapOf("seconds" to 1)) }
         refuses<Refused> { a.action("sale_start") }
-        a.action("sale_pace", mapOf("seconds" to 10))
+        a.action("sale_pace", mapOf("seconds" to 10)); assertEquals(10.0, a.status().sale!!.pause, 0.0)
     }
 
     @Test fun nobodySkipsTheTimer() = runBlocking {
