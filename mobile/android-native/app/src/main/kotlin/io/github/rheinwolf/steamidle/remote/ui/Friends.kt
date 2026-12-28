@@ -183,7 +183,7 @@ private fun Person(r: FriendRow, by: String, index: Int, count: Int, open: () ->
     val place: @Composable () -> Unit = { Text(if (r.place > 0) number(r.place) else "–", Modifier.width(32.dp), style = MaterialTheme.typography.titleLarge, color = c.primary, maxLines = 1) }
     val title: @Composable () -> Unit = { Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     if (r.me) Surface(side.fillMaxWidth(), shapes.shape, c.secondaryContainer) { // nothing to open behind yourself
-        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             place()
             Column(Modifier.weight(1f)) { title(); Text(below, style = MaterialTheme.typography.bodyMedium) }
             end()
