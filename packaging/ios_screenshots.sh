@@ -31,7 +31,7 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank party party+ tripwire tripwire+ events ping internet changelog widget widget+ voice voice/game voice/unlock game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/widget demo/chats demo/talk/pc demo/phones demo/invite options options-run boom; do
+  for page in demo/library demo/friends demo/friend; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v2.0.6: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -66,7 +66,7 @@ for lang in $langs; do
   done
   # another app in front: now the Live Activity sits in the Dynamic Island
   xcrun simctl launch "$udid" com.apple.Preferences || true
-  sleep 15
+  sleep 1
   xcrun simctl io "$udid" screenshot "$out/$lang-island.png"
   xcrun simctl spawn "$udid" log show --last 2m --style compact --predicate 'subsystem CONTAINS[c] "activitykit"' 2>/dev/null \
     | grep -i steamidle | tail -15 | cut -c1-300 || true
@@ -75,7 +75,7 @@ done
 xcrun simctl shutdown "$udid" || true
 
 # v2.0.6: the demo on the 13-inch iPad, a size Apple asks for because the app also runs there
-if pad="$(python3 "$root/packaging/ios_simulator.py" ipad)"; then
+if false; then
   # before the start: what is set while a simulator boots beats what a later launch sets
   unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE SIMCTL_CHILD_SIA_BOTTOM
   xcrun simctl boot "$pad" || true

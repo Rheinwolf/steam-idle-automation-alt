@@ -8,7 +8,8 @@ private func gap(_ minutes: Int) -> String { minutes == 0 ? "=" : (minutes > 0 ?
 /// What the PC said about the friends, as long as the page is open.
 @MainActor @Observable final class FriendTable {
     private(set) var page: FriendPage?
-    private(set) var people: [FriendRow] = [], games: [FriendGame] = []
+    private(set) var people: [FriendRow] = []
+    private(set) var games: [FriendGame] = []
     /// Counts the taps on "Read again" and "Stop": the page looks at once.
     private(set) var round = 0
     @ObservationIgnored private var asked: FriendAsk?
@@ -20,8 +21,8 @@ private func gap(_ minutes: Int) -> String { minutes == 0 ? "=" : (minutes > 0 ?
     func load(_ model: AppModel, _ ask: FriendAsk, offset: Int = 0) async -> FriendPage? {
         asked = ask
         let same = shown == ask
-        let got = await model.friends(ask, offset: offset, limit: offset == 0 && same ? min(200, max(50, size)) : 50, opened: !opened)
-        guard let got, asked == ask else { return nil } // something else is wanted by now
+        let answer = await model.friends(ask, offset: offset, limit: offset == 0 && same ? min(200, max(50, size)) : 50, opened: !opened)
+        guard let got = answer, asked == ask else { return nil } // something else is wanted by now
         opened = true; shown = ask; page = got
         people = joined(same ? people : [], got.people, offset: offset, total: got.total)
         games = joined(same ? games : [], got.games, offset: offset, total: got.total)
