@@ -33,5 +33,5 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           PYTHONUNBUFFERED: '1'
-        run: python3 packaging/discord_desk.py changelog --redo --only announcements && python3 packaging/discord_desk.py check
-# run 18
+        run: python3 packaging/discord_desk.py changelog && python3 packaging/discord_desk.py check
+# run 19
