@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.7] – 2026-12-29
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +36 (`tests/test_card_buy.py`, `tests/test_qt_card_buy.py`)
+
 ## [3.2.6] – 2026-12-29
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
