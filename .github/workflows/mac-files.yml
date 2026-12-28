@@ -103,10 +103,18 @@ jobs:
       - name: Try the signed build without keys and without an upload (v2.0.6)
         run: bash packaging/build_ios_signed.sh "$(tr -d '[:space:]' < VERSION)" --no-upload
 
+      - name: Pictures of the new pages
+        if: ${{ !cancelled() }}
+        timeout-minutes: 30
+        run: |
+          python3 -m venv .venv && .venv/bin/pip install -q "cryptography>=47" qrcodegen==1.8.0
+          PATH="$PWD/.venv/bin:$PATH" bash packaging/ios_screenshots.sh dist/pictures
+
       - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
         with:
-          name: preview-ios-native-ipa
-          path: dist/SteamIdleAutomation-iOS-preview-unsigned.ipa
+          name: iphone-pictures
+          path: dist/pictures
           retention-days: 7
 
   iphone-pictures:
