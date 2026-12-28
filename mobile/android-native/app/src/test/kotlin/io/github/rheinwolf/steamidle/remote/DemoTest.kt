@@ -8,6 +8,7 @@ import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Refused
+import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.num
@@ -81,7 +82,6 @@ class DemoTest {
         assertFalse(ping.can("steam_login")); assertFalse(ping.can("push_on"))
     }
 
-    /** The catch-up calculator (v3.0.8): the page of a game leaves out what it does not know, so the demo must send known words. */
     /** The invented sale counts, waits, changes its speed and ends; nobody can start one. */
     @Test fun saleOfTheInventory() = runBlocking {
         val api = Api(Demo.pc())
@@ -98,6 +98,7 @@ class DemoTest {
         assertEquals(400, refused { tell("action", "action" to "sale_start") })
     }
 
+    /** The catch-up calculator (v3.0.8): the page of a game leaves out what it does not know, so the demo must send known words. */
     @Test fun playersToCatchUpWith() {
         val players = ask("game", "appid" to "900000001").obj("chase").list("players")
         assertEquals(2, players.size)
