@@ -1,4 +1,4 @@
-"""v3.4.1: a store page without a free licence names its real reason (price, Early Access …)."""
+"""v0.9.8: a store page without a free licence names its real reason (price, Early Access …)."""
 import io
 import json
 import os

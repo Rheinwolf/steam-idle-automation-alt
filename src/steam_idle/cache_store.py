@@ -1,4 +1,4 @@
-"""v3.7.4: every cache in ONE SQLite file, the same format for all.
+"""v1.3.1: every cache in ONE SQLite file, the same format for all.
 
 Before, each cache was a JSON file of its own (``steam_catalog.json`` alone ~50 MB, rewritten
 completely at every save). Now they all live in ``steam_cache.db`` next to where the JSON files
@@ -45,7 +45,7 @@ SCHEMA_VERSION = 1
 MAP_MARK = '{"__map__":true}'   # stands at the top level where a map is stored one entry per row
 SPLIT_MIN = 32            # maps with more entries are stored one entry per row
 BUSY_TIMEOUT_MS = 10000
-# v4.4.5: only documents up to this size keep their written text in RAM to find changed rows. The whole
+# v2.0.2: only documents up to this size keep their written text in RAM to find changed rows. The whole
 # Steam catalog (317,000 rows) took several hundred MB that way; big ones are compared with the file.
 KEEP_ROWS = 5000
 PAGE_ROWS = 1000          # rows read at once by iter_map
@@ -144,7 +144,7 @@ def _open(folder: Path, memory: bool) -> sqlite3.Connection:
 
 
 def _maintain(conn: sqlite3.Connection) -> None:
-    """v3.7.6: once per SQLite version (an app update brings a newer one): check the file
+    """v1.3.3: once per SQLite version (an app update brings a newer one): check the file
     (``quick_check``), let SQLite tune it (``optimize``) and remember the version. The file
     format itself never needs converting – SQLite stays compatible with files from 2004 on."""
     try:
@@ -160,7 +160,7 @@ def _maintain(conn: sqlite3.Connection) -> None:
 
 
 def versions() -> dict[str, str]:
-    """The SQLite library in use and the format version of steam_cache.db (settings, v3.7.6)."""
+    """The SQLite library in use and the format version of steam_cache.db (settings, v1.3.3)."""
     return {"sqlite": sqlite3.sqlite_version, "schema": str(SCHEMA_VERSION)}
 
 
@@ -257,7 +257,7 @@ def _rows_to_doc(rows: Iterable[tuple[str, str, str]], gentle: bool = False) -> 
 
 
 def _reader(folder: Path) -> Optional[sqlite3.Connection]:
-    """A second connection just for a long read, so nobody waits for the lock meanwhile (v3.9.9).
+    """A second connection just for a long read, so nobody waits for the lock meanwhile (v1.5.6).
 
     The write-ahead log lets it read while the main connection writes. ``None`` in RAM-only
     mode: that database exists only inside the main connection.
@@ -271,7 +271,7 @@ def _reader(folder: Path) -> Optional[sqlite3.Connection]:
 
 @contextmanager
 def _reading(folder: Path) -> Iterator[sqlite3.Connection]:
-    """A connection to read with, without queueing behind somebody who is writing (v4.7.7).
+    """A connection to read with, without queueing behind somebody who is writing (v2.3.9).
 
     A big save holds the lock for seconds, and the window stood still behind it when it only wanted
     the change log. Is the lock taken, the read gets a short connection of its own: it sees what was
@@ -307,8 +307,8 @@ def exists(path: Path) -> bool:
 def load(path: Path, default: Any = None, *, gentle: bool = False) -> Any:
     """The document for the cache file ``path`` (``…/steam_catalog.json``), or ``default``.
 
-    A JSON file left from before v3.7.4 is taken over once and then deleted.
-    ``gentle`` (v3.9.9, for background threads): read with a connection of its own and pause
+    A JSON file left from before v1.3.1 is taken over once and then deleted.
+    ``gentle`` (v1.5.6, for background threads): read with a connection of its own and pause
     briefly again and again. The whole Steam catalog is more than 300,000 rows; read in one
     go it froze the window for seconds.
     """
@@ -334,7 +334,7 @@ def load(path: Path, default: Any = None, *, gentle: bool = False) -> Any:
         if reader is not None:
             return _load_gently(reader, folder, doc, default)
     try:
-        return _rows_to_doc(rows)       # after the lock: nobody has to wait for the parsing (v4.7.7)
+        return _rows_to_doc(rows)       # after the lock: nobody has to wait for the parsing (v2.3.9)
     except ValueError:
         return default
 
@@ -390,12 +390,12 @@ def _is_map(conn: sqlite3.Connection, doc: str, part: str) -> bool:
 
 
 def iter_map(path: Path, part: str) -> Iterator[tuple[str, str]]:
-    """v4.4.5: ``(key, JSON text)`` of a big map, page by page: nobody waits long for the lock and
+    """v2.0.2: ``(key, JSON text)`` of a big map, page by page: nobody waits long for the lock and
     never more than a page lies in memory. A map that is still small comes at once."""
     folder, doc = _split(path)
     with _reading(folder) as conn:
         split = _is_map(conn, doc, part)
-    if not split:   # one row, nothing at all, or a JSON file from before v3.7.4
+    if not split:   # one row, nothing at all, or a JSON file from before v1.3.1
         raw = load(path, {})
         entries = raw.get(part) if isinstance(raw, dict) else None
         yield from ((k, _dumps(v)) for k, v in (entries.items() if isinstance(entries, dict) else ()))
@@ -414,7 +414,7 @@ def iter_map(path: Path, part: str) -> Iterator[tuple[str, str]]:
 
 def load_map(path: Path, part: str, make: Callable[[Any], Any], *, key_of: Callable[[str], Any] = str,
              gentle: bool = False) -> tuple[dict, dict]:
-    """v4.4.5: a big map row by row: ``(the other top-level values, {key_of(key): make(value)})``.
+    """v2.0.2: a big map row by row: ``(the other top-level values, {key_of(key): make(value)})``.
 
     :func:`load` builds the whole document first. For the Steam catalog that was a million
     small objects which were thrown away again right after, and Python kept their RAM.
@@ -450,7 +450,7 @@ def load_entries(path: Path, part: str, keys: Iterable[Any]) -> dict[str, Any]:
                         (doc, part, *chunk)):
                     out[key] = json.loads(value)
             return out
-    whole = load(path, {})   # a small document (one row), or a JSON file from before v3.7.4
+    whole = load(path, {})   # a small document (one row), or a JSON file from before v1.3.1
     entries = whole.get(part) if isinstance(whole, dict) else None
     return {k: entries[k] for k in wanted if k in entries} if isinstance(entries, dict) else {}
 
@@ -482,7 +482,7 @@ def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict,
     rows = ((p, k, v) for (p, k), v in old.items()) if old is not None else \
         conn.execute("SELECT part, key, value FROM docs WHERE doc=?", (doc,))
     gone, same = [], set()
-    for p, k, v in rows:   # one row at a time: the old text of a big document never lies in RAM (v4.4.5)
+    for p, k, v in rows:   # one row at a time: the old text of a big document never lies in RAM (v2.0.2)
         text = new.get((p, k))
         if text is None:
             gone.append((doc, p, k))
@@ -507,9 +507,9 @@ def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict,
 
 
 def save_entries(path: Path, part: str, entries: dict[Any, Any], head: Optional[dict[str, Any]] = None) -> bool:
-    """v4.2.7: write only these ``entries`` of the big map ``part``; everything else stays.
+    """v1.8.4: write only these ``entries`` of the big map ``part``; everything else stays.
 
-    ``head`` (v4.4.5): plain top-level values to write along with them, in the same step.
+    ``head`` (v2.0.2): plain top-level values to write along with them, in the same step.
     False when the document is not stored that way (missing or still small): then :func:`save` all of it.
     """
     folder, doc = _split(path)
@@ -542,7 +542,7 @@ def save_entries(path: Path, part: str, entries: dict[Any, Any], head: Optional[
 
 def write_rows(path: Path, parts: dict[str, dict[Any, Any]], gone: Optional[dict[str, Iterable[Any]]] = None,
                head: Optional[dict[str, Any]] = None) -> None:
-    """v4.6.2: write and remove single entries of big maps without ever reading the document.
+    """v2.1.9: write and remove single entries of big maps without ever reading the document.
 
     The document and its maps come into being with the first row, however few there are.
     """
@@ -575,7 +575,7 @@ def write_rows(path: Path, parts: dict[str, dict[Any, Any]], gone: Optional[dict
 
 
 def load_head(path: Path) -> dict[str, Any]:
-    """v4.6.2: the plain top-level values of a document, without its maps."""
+    """v2.1.9: the plain top-level values of a document, without its maps."""
     folder, doc = _split(path)
     with _lock:
         rows = _connect(folder).execute("SELECT key, value FROM docs WHERE doc=? AND part=''", (doc,)).fetchall()
@@ -583,7 +583,7 @@ def load_head(path: Path) -> dict[str, Any]:
 
 
 def iter_keys(path: Path, part: str) -> Iterator[str]:
-    """v4.6.2: only the keys of a big map, page by page."""
+    """v2.1.9: only the keys of a big map, page by page."""
     folder, doc = _split(path)
     last = ""
     while True:
@@ -598,7 +598,7 @@ def iter_keys(path: Path, part: str) -> Iterator[str]:
 
 def find_rows(path: Path, part: str, words: Iterable[str], order: str, limit: int, *, prefix: bool = False,
               ) -> tuple[list[tuple[str, str, str]], int]:
-    """v4.7.6: ``(part, key, JSON text)`` of the entries that have every word in their key or value, and how
+    """v2.3.8: ``(part, key, JSON text)`` of the entries that have every word in their key or value, and how
     many there are. ``prefix``: in every map whose name begins with ``part``. ``order`` is SQL of the program's
     own, never something typed. Goes through every row: call it from a thread."""
     folder, doc = _split(path)
@@ -636,7 +636,7 @@ def count_rows(path: Path, part: str) -> int:
 
 
 def _checkpoint(conn: sqlite3.Connection, mode: str) -> None:
-    """v3.7.7: move the write-ahead log into steam_cache.db right away, so other programs
+    """v1.3.4: move the write-ahead log into steam_cache.db right away, so other programs
     (DB Browser for SQLite …) see the data in the file itself, not only in steam_cache.db-wal."""
     if _memory_only:
         return
@@ -650,14 +650,14 @@ def save(path: Path, payload: dict) -> int:
     """Store ``payload`` as the document of the cache file ``path``. Returns how many rows changed."""
     folder, doc = _split(path)
     try:
-        new = _doc_rows(payload)   # seconds for the whole catalog: before the lock (v3.9.9)
+        new = _doc_rows(payload)   # seconds for the whole catalog: before the lock (v1.5.6)
         with _lock:
             return _write(_connect(folder), folder, doc, payload, new)
     except sqlite3.Error as exc:
         raise OSError(f"cache database: {exc}") from exc
 
 
-# v3.7.7: "refresh" keeps a cache and only makes every entry old, so its next use asks Steam
+# v1.3.4: "refresh" keeps a cache and only makes every entry old, so its next use asks Steam
 # again entry by entry (Tobias: refresh goes over what is there, only "delete" empties).
 STAMP_KEYS = ("t", "checked_at", "fetched", "fetched_at", "details_at", "names_time", "time", "orders_time")
 
@@ -692,14 +692,14 @@ def _wipe(path: Path) -> None:
 
 
 def generation(path: Path) -> int:
-    """v4.5.7: changes when the cache was refreshed or deleted by hand. An object that keeps the document in
+    """v2.1.4: changes when the cache was refreshed or deleted by hand. An object that keeps the document in
     memory reads it again then, instead of writing its old state back."""
     return _wiped.get(_doc_key(os.fspath(path)), 0) if _wiped else 0
 
 
 @functools.lru_cache(maxsize=256)
 def _doc_key(path: str) -> tuple[str, str]:
-    """v4.8.0: lists ask for the generation once per line, and looking up the real folder means asking the disk."""
+    """v2.4.2: lists ask for the generation once per line, and looking up the real folder means asking the disk."""
     folder, doc = _split(Path(path))
     return _folder_key(folder), doc
 
@@ -780,7 +780,7 @@ def _info(conn: sqlite3.Connection) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for doc, updated in conn.execute("SELECT doc, updated_at FROM doc_info").fetchall():
         out[doc] = {"rows": 0, "bytes": 0, "updated_at": float(updated)}
-    # v3.7.7: size = every row of the document; entries = the rows of its main list
+    # v1.3.4: size = every row of the document; entries = the rows of its main list
     # ("items" where there is one), not e.g. the achievement counts next to it.
     main: set[str] = set()
     for doc, part, rows, size in conn.execute(
@@ -795,7 +795,7 @@ def _info(conn: sqlite3.Connection) -> dict[str, dict]:
             main.add(doc)
         elif doc not in main:
             out[doc]["rows"] += int(rows)
-    # v4.5.7: a list that is still small lies in one row; its entries count all the same
+    # v2.1.4: a list that is still small lies in one row; its entries count all the same
     for doc, row in out.items():
         if row["rows"] == 0:
             row["rows"] = _small_entries(v for (v,) in conn.execute(

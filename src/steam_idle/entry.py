@@ -17,8 +17,8 @@ def _configure_utf8_stdio() -> None:
 
 
 def _self_check() -> int:
-    """v3.7.5: build smoke test – import every module the window needs and use
-    steam_cache.db once, without opening a window. 3.7.4 shipped an EXE that
+    """v1.3.2: build smoke test – import every module the window needs and use
+    steam_cache.db once, without opening a window. 1.3.1 shipped an EXE that
     could not import sqlite3 (PyInstaller excluded it); this catches that."""
     import importlib
     import pkgutil
@@ -54,7 +54,7 @@ def main() -> None:
         _configure_utf8_stdio()
         sys.exit(_self_check())
     if len(sys.argv) > 1 and sys.argv[1] == "--apply-update":
-        # v3.9.3: the built-in updater's helper with admin rights (no window).
+        # v1.5.0: the built-in updater's helper with admin rights (no window).
         # Exit without Python's usual tidy-up: this .exe has just been replaced.
         import os
 
@@ -66,7 +66,7 @@ def main() -> None:
             code = self_update.HELPER_FAILED
         os._exit(code)
     if len(sys.argv) > 1 and sys.argv[1] in ("--update-permission", "--update-task"):
-        # v4.2.0: the all-users installation may update itself (task of the Windows Task Scheduler, no window)
+        # v1.7.7: the all-users installation may update itself (task of the Windows Task Scheduler, no window)
         import os
 
         from steam_idle import update_permission
@@ -83,7 +83,7 @@ def main() -> None:
 
         sys.exit(mcp_main())
     if len(sys.argv) > 1 and sys.argv[1] == "--cli":
-        # v3.9.8: command line and server mode, no window
+        # v1.5.5: command line and server mode, no window
         from steam_idle.cli import main as cli_main
 
         code = cli_main(sys.argv[2:])

@@ -376,7 +376,7 @@ struct Toast: View {
 struct ConnBanner: View {
     @Environment(\.design) private var d
     var conn: Conn
-    /// Why the letter box did not help either (v4.5.9).
+    /// Why the letter box did not help either (v2.1.6).
     var road = ""
     var body: some View {
         let key: String? = {

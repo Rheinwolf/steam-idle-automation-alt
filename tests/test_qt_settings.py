@@ -1,5 +1,6 @@
 """Settings of the Qt window: the list of options, and the real page with every block built."""
 import importlib.util
+import copy
 import os
 import re
 import sys
@@ -11,6 +12,7 @@ from unittest import mock
 
 from qt_box import on_a_box
 from steam_idle import inventory, schedule
+from steam_idle import plans  # noqa: E402
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.qt_ui import schedule_text, settings_fields as sf
@@ -51,12 +53,13 @@ class FieldListTest(unittest.TestCase):
 
     def test_the_menu_has_every_group_once(self):
         listed = [key for _heading, keys in sf.AREAS for key in keys]
-        self.assertEqual(sorted(listed), sorted([g.key for g in sf.GROUPS] + ["look"]))
+        from steam_idle.qt_ui import plan_fields
+        self.assertEqual(sorted([*listed, *plan_fields.PAGES]), sorted([g.key for g in sf.GROUPS] + ["look"]))     # v3.1.7: two are on the Playtime page
         for heading, _keys in sf.AREAS:
             self.assertTrue(all(Translator(lang)(heading) for lang in LANGS), heading)
 
     def test_every_cache_option_stands_on_the_cache_page(self):
-        """v4.8.1: they were spread over eight places."""
+        """v2.4.3: they were spread over eight places."""
         here = {i.key for _s, i in sf.group("cache").items() if isinstance(i, sf.Field)}
         wanted = {"beat_cache_days", "proton_cache_days", "proton_pause_ms", "ach_rates_days", "family_refresh_hours",
                   "ach_pace_keep_days", "rank_history_days", "ping_keep", "ping_keep_days", "net_keep", "net_keep_days", "net_keep_short", "bundles_auto",
@@ -81,6 +84,11 @@ class FieldListTest(unittest.TestCase):
         self.assertEqual(len(text.splitlines()), len(schedule.MODES))
 
 
+def look_zoom():
+    from steam_idle.qt_ui import designs
+    return list(designs.UI_ZOOM)
+
+
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")
 class SettingsPageTest(unittest.TestCase):
     @classmethod
@@ -98,11 +106,21 @@ class SettingsPageTest(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
         self.s = Settings(language="en")
+        plans.adopt(self.s)                 # as at every start of the program
         self.win = qw.MainWindow(self.s, Translator("en"))
         self.page = self.win.settings_page
+        self.before = copy.deepcopy(self.s)
         self.win.show()
         self.win.switchTo(self.page)
         self.app.processEvents()
+
+    def panel(self):
+        """v3.1.7: the Playtime options stand on the Playtime page."""
+        self.win.open_settings("run")
+        self.app.processEvents()
+        panel = self.win.overview.panel
+        panel.finish()
+        return panel
 
     def tearDown(self):
         self.win._leaving = True     # no questions
@@ -118,6 +136,16 @@ class SettingsPageTest(unittest.TestCase):
                 return
             time.sleep(0.005)
 
+    def test_the_design_page_follows_the_phone(self):
+        """v3.1.5: a phone may manage the look of the PC, and the open page shows it."""
+        look = self.win.look
+        for key, _control, _put in look._shows:
+            self.assertTrue(hasattr(self.s, key), key)
+        self.s.qt_ui_zoom, self.s.qt_list_zoom = 125, 110
+        look.sync()
+        self.assertEqual((look.ui_zoom.currentIndex(), look.list_zoom.value()), (look_zoom().index(125), 110))
+        self.assertEqual((self.s.qt_ui_zoom, self.s.qt_list_zoom), (125, 110))
+
     def engine_jobs(self) -> bool:
         """The engine's thread does not run here: do what the window asked for."""
         jobs = self.win.live.engine.events
@@ -126,7 +154,7 @@ class SettingsPageTest(unittest.TestCase):
         return False
 
     def test_settings_stand_together_in_the_middle(self):
-        """v4.2.2: on a wide screen a name stood far left and its switch far right."""
+        """v1.7.9: on a wide screen a name stood far left and its switch far right."""
         from PySide6.QtCore import QPoint, QPointF, Qt
         from PySide6.QtGui import QWheelEvent
         page = self.page
@@ -136,7 +164,7 @@ class SettingsPageTest(unittest.TestCase):
         left, right = page.block.x(), page.width() - page.block.geometry().right()
         self.assertGreater(min(left, right), 300)
         self.assertLess(abs(left - right), 20)
-        page.open("run")
+        page.open("achievements")
         shown = page.stack.currentWidget()
         self.pump(3, lambda: shown.unmade is None)
         self.pump(0.1)
@@ -168,25 +196,32 @@ class SettingsPageTest(unittest.TestCase):
                 group.set_open(True)
                 self.app.processEvents()
                 self.assertLessEqual(group.widget().minimumSizeHint().width(), 640, f"{key} is too wide")
+        page = self.panel().page
+        seen |= set(page.rows())
+        parts |= set(page.parts())
         self.assertEqual(seen, {f.key for f in FIELDS})
         self.assertEqual(parts, set(settings_parts.PARTS))
         self.assertEqual(self.win._changed, set(), "only looking must not change anything")
-        self.assertEqual(self.s, Settings(language="en"))
+        self.assertEqual(self.s, self.before)
 
     def test_a_change_counts_at_once_and_can_be_taken_back(self):
-        self.page.open("run")
-        rows = self.page.pages["run"].rows()
+        page, block = self.panel(), "plan.old.b1."
+        rows = page.rows()
         rows["max_parallel"].control.setValue(7)
         self.assertEqual(self.s.max_parallel, 7)
         self.assertFalse(rows["max_parallel"].back.isHidden())
         rows["max_parallel"].back.click()
         self.assertEqual(self.s.max_parallel, Settings().max_parallel)
         self.assertTrue(rows["max_parallel"].back.isHidden())
-        self.assertTrue(rows["price_goal"].isHidden())
-        rows["target_mode"].control.setCurrentIndex(1)
-        self.assertFalse(rows["price_goal"].isHidden(), "price options appear with the price target")
-        rows["price_goal"].control.setValue(0.25)
-        self.assertEqual(self.s.price_goal, 0.25)
+        self.assertNotIn(block + "price_goal", rows)
+        page.change(block + "goal", "price")
+        rows = page.rows()                              # price options appear with the price target
+        rows[block + "price_goal"].control.setValue(0.25)
+        self.assertEqual(self.s, self.before)           # v3.1.6: these wait for "Save"
+        self.assertFalse(page.bar.isHidden())
+        page.save_btn.click()
+        self.assertEqual([(b["goal"], b["price_goal"]) for b in self.s.plans[0]["blocks"]], [("price", 0.25)])
+        self.assertTrue(page.bar.isHidden())
         self.pump(2, lambda: self.saved)
         self.assertTrue(self.saved)
 
@@ -204,33 +239,93 @@ class SettingsPageTest(unittest.TestCase):
         row = self.page.pages["library"].rows()["extra_appids"]
         row.control.setText("440, 730")
         row.control.editingFinished.emit()
+        self.page.save()
         self.assertEqual(sorted(self.s.extra_appids), [440, 730])
 
     def test_search(self):
-        self.page.search.setText("price hour")
+        self.page.search.setText("own appids")
         self.pump(1, lambda: self.page.results is not None)
-        self.assertIn("price_goal", self.page.results.rows())
-        self.page.results.rows()["target_mode"].control.setCurrentIndex(1)
-        self.assertEqual(self.s.target_mode, "price")
+        self.page.results.rows()["extra_appids"].control.setText("440")
+        self.page.results.rows()["extra_appids"].control.editingFinished.emit()
+        self.assertEqual((list(self.s.extra_appids), list(self.page.shown().extra_appids)), ([], [440]))
+        self.page.save()
+        self.assertEqual(list(self.s.extra_appids), [440])
         self.page.search.setText("qwertzuiop")
         self.pump(0.4)
         self.assertEqual(self.page.results.rows(), {})
-        self.page.open("run")
+        self.page.open("library")
         self.assertEqual(self.page.search.text(), "")
-        self.assertIs(self.page.stack.currentWidget(), self.page.pages["run"])
+        self.assertIs(self.page.stack.currentWidget(), self.page.pages["library"])
 
-    def test_ai_control_and_running_target_ask_first(self):
+    def test_search_leads_to_the_playtime_page(self):
+        """v3.1.7: what moved there is still found here."""
+        self.page.search.setText("how long")
+        self.pump(1, lambda: self.page.results is not None and "Playtime" in self.page.results.heads)
+        self.assertFalse([k for k in self.page.results.rows() if k.startswith("plan")])
+        self.page.results.heads["Playtime"].click()
+        self.assertIs(self.win.stackedWidget.currentWidget(), self.win.overview)
+        self.assertTrue(self.win.overview.panel.isVisible())
+
+    def test_ai_control_asks_first(self):
         from steam_idle.qt_ui import settings_page as sp
         with mock.patch.object(sp, "ask", return_value=False) as ask:
             self.page.change("ai_control", True)
             self.assertFalse(self.s.ai_control)
-            with mock.patch.object(self.win.live, "playtime_running", return_value=True):
-                before = self.s.skip_above_hours
-                self.page.change("skip_above_hours", 7.0)
-                self.assertEqual(self.s.skip_above_hours, before)
-            self.assertEqual(ask.call_count, 2)
-        self.page.change("skip_above_hours", 7.0)   # nothing runs: no question
-        self.assertEqual(self.s.skip_above_hours, 7.0)
+            self.assertEqual(ask.call_count, 1)
+
+    def test_what_builds_the_list_waits_for_the_save_button(self):
+        """v3.1.6: all changes go to the engine in one go, and the run begins again once."""
+        block = "plan.old.b1."
+        self.panel().change(block + "goal", "touch")
+        page = self.panel()
+        page.save()
+        rows = page.rows()
+
+        def saved():
+            b = self.s.plans[0]["blocks"][0]
+            return b["minutes"], b["share"]
+        with mock.patch.object(self.win.live, "options_changed") as told, \
+                mock.patch.object(self.win.live, "playtime_running", return_value=True):
+            for minutes in (4, 3, 2, 1):
+                rows[block + "minutes"].control.setValue(minutes)
+            rows[block + "share"].control.setValue(70)
+            self.pump(0.8)                                              # longer than the timer that saves
+            self.assertEqual((saved(), [c for c in told.call_args_list if not c.args[1]]), ((5, 100), []))
+            told.reset_mock()
+            self.assertIn("2", page.bar_count.text())
+            self.assertIn("stops all running games", page.bar_text.text())
+            self.win.set_option("max_parallel", 3)                      # another setting does not take them along
+            self.pump(2, lambda: told.call_count)
+            told.assert_called_once_with({"max_parallel"}, False)
+            minutes = rows[block + "minutes"].control
+            self.assertEqual(minutes.value(), 1)
+            page.save_btn.click()
+            self.assertEqual(saved(), (1, 70))
+            self.assertEqual(told.call_args_list[1:], [mock.call({"plans"}, True)])
+            minutes.setValue(9)
+            page.drop_btn.click()
+            self.assertEqual((saved(), minutes.value(), page.drafts), ((1, 70), 1, {}))
+            minutes.setValue(9)
+            minutes.setValue(1)                                         # put back by hand: nothing waits any more
+            self.assertTrue(page.bar.isHidden())
+            minutes.setValue(9)
+            from steam_idle.qt_ui import settings_page as sp
+            with mock.patch.object(sp, "tell") as tell:
+                self.win.switchTo(self.page)
+                self.pump(1, lambda: tell.called)
+                self.assertTrue(tell.called)
+            self.assertIs(self.panel(), page)
+            self.assertEqual(minutes.value(), 9)                        # it waits there
+
+    def test_every_page_follows_what_is_not_saved(self):
+        self.page.drafts = {"target_mode": "combo", "family_enabled": not self.s.family_enabled, "beat_factor": 90}
+        for g in sf.GROUPS:
+            if g.key not in ("run", "boom") and any(getattr(i, "key", "") in sf.SAVE_KEYS for _s, i in g.items()):
+                self.page.open(g.key)
+                self.page.pages[g.key].rows()
+        self.assertEqual(self.s.target_mode, "hours")
+        fields = {i.key for g in sf.GROUPS for _s, i in g.items() if isinstance(i, sf.Field)}
+        self.assertEqual(sf.SAVE_KEYS - fields - plans.OLD_KEYS - set(plans.KEYS), set())
 
     def from_the_phone(self, **body):
         """A phone changes a setting: its answer. The server asks from a thread of its own, the window works in this one."""
@@ -245,19 +340,25 @@ class SettingsPageTest(unittest.TestCase):
         return got[0]
 
     def test_a_change_from_the_phone_reaches_the_open_page(self):
-        """v5.3.6: the same way as by hand, and the row on the screen shows it."""
-        self.page.open("run")
-        rows = self.page.pages["run"].rows()
+        """v2.9.8: the same way as by hand, and the row on the screen shows it."""
+        panel = self.panel()
+        rows = panel.rows()
         page = self.from_the_phone(key="max_parallel", value=9)
         self.assertTrue(page["ok"])
         self.assertEqual(self.s.max_parallel, 9)
         self.assertEqual(rows["max_parallel"].control.value(), 9)
-        self.from_the_phone(key="target_mode", value="price")
-        self.assertFalse(rows["price_goal"].isHidden())
+        self.from_the_phone(key="plan.old.b1.goal", value="price")
+        self.assertIn("plan.old.b1.price_goal", panel.rows())
         self.from_the_phone(key="inventory_autoprice", value=not self.s.inventory_autoprice)
         self.assertEqual(self.s.inventory_autoprice, not Settings().inventory_autoprice)
         self.pump(2, lambda: self.saved)
         self.assertTrue(self.saved)
+
+    def test_the_save_button_of_the_phone(self):
+        with mock.patch.object(self.win.live, "options_changed") as told:
+            page = self.from_the_phone(values={"plan.old.b1.goal": "touch", "plan.old.b1.minutes": 1}, group="run", saves=True)
+            self.assertEqual((self.s.plans[0]["blocks"][0]["minutes"], page["open"]), (1, []))
+            told.assert_called_once_with({"plans"}, True)
 
     def test_no_change_from_the_phone_while_the_account_changes(self):
         with mock.patch.object(self.win.live.engine, "account_busy", True, create=True):
@@ -322,7 +423,7 @@ class SettingsPageTest(unittest.TestCase):
             cache_store.close_all()
 
     def test_folders(self):
-        """v4.2.6: every folder in one group; backups move at once, the rest with a restart."""
+        """v1.8.3: every folder in one group; backups move at once, the rest with a restart."""
         from steam_idle import config as cfg, folder_desk, folder_move as fm, window_choice
         from steam_idle.qt_ui import part_cache as pc, part_folders as pf
         for lang in LANGS:
@@ -373,7 +474,7 @@ class SettingsPageTest(unittest.TestCase):
                 start.assert_not_called()
 
     def test_connect_an_old_folder(self):
-        """v4.5.8: the old folder after a reinstall; the question says what is in it, then both sides are merged."""
+        """v2.1.5: the old folder after a reinstall; the question says what is in it, then both sides are merged."""
         import json
         from steam_idle import config as cfg, folder_desk, folder_merge, folder_move as fm
         from steam_idle.qt_ui import part_cache as pc, part_folders as pf

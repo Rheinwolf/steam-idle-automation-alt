@@ -6,7 +6,7 @@
 
 MCPは万能コンセントのようなもの：プログラムがコンセントで、どのAIアプリも同じプラグを持ってきます。
 
-> 3.5.3 以降。
+> 1.1.0 以降。
 
 ## 有効にする（2クリック）
 
@@ -16,7 +16,7 @@ MCPは万能コンセントのようなもの：プログラムがコンセン�
 
 プログラムは起動したままにしてください：AIは起動中のプログラムと話します。閉じていると、AIには「プログラムを起動してください」という明確な返事が返ります。
 
-3.9.9以降、Claudeは専用の小さな拡張機能で接続します。プログラムを起動したりロックしたりしないため、更新の妨げになりません。最新ファイルは毎回のリリースに含まれます（*Claude extension*、`.mcpb`）。
+1.5.6以降、Claudeは専用の小さな拡張機能で接続します。プログラムを起動したりロックしたりしないため、更新の妨げになりません。最新ファイルは毎回のリリースに含まれます（*Claude extension*、`.mcpb`）。
 
 **別の方法：プラグインとして（Claude Code、Code タブ）:** Claude で + → Plugins → Add marketplace を選び、`Rheinwolf/steam-idle-automation` を貼り付けて Install。またはターミナルで：`claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 

@@ -1,4 +1,4 @@
-"""Self-destruct mode (v5.0.4): the whole library at once. This is not a simulation.
+"""Self-destruct mode (v2.6.6): the whole library at once. This is not a simulation.
 
 The mode starts one worker for EVERY game, far beyond the 32 Steam is known to count. The PC may run
 out of memory and crash. So three things live here, all without a window and without an engine:
@@ -38,7 +38,7 @@ from .scheduler import MODE_IDLE, Job, JobView, Scheduler, Snapshot, SteamSlotPo
 
 MIN_TIMER = 120                 # seconds nobody can get around
 OPEN_SECONDS = 600              # so long may "Start" be clicked afterwards, then the timer has to run again
-WHATS = ("idle", "real", "both")   # the whole library idles | the installed games really start | both (v5.4.0)
+WHATS = ("idle", "real", "both")   # the whole library idles | the installed games really start | both (v3.0.2)
 KINDS = ("game", "free", "app", "extra", "family")
 WORKER_MB = 42                  # memory one worker asks for, measured on a real Windows PC (38 to 45 MB)
 
@@ -169,7 +169,7 @@ class _PerformanceInfo(ctypes.Structure):
 
 
 class _Mac:
-    """The numbers of macOS (v5.0.7), asked straight from the system library. No helper program is started:
+    """The numbers of macOS (v2.6.9), asked straight from the system library. No helper program is started:
     when the memory runs out, a new process would be the first thing to fail. Raises OSError without an answer."""
     CPU_LOAD, MEMORY = 3, 4                 # HOST_CPU_LOAD_INFO, HOST_VM_INFO64
     MEMORY_WORDS = 38                       # size of vm_statistics64 in 32-bit words; word 0 = free pages, 2 = inactive

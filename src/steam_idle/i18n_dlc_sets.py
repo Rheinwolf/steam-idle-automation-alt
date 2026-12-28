@@ -1,4 +1,4 @@
-"""Texts for achievements of missing DLCs (v4.8.3) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts for achievements of missing DLCs (v2.4.5) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

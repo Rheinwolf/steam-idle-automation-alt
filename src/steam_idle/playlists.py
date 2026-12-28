@@ -1,14 +1,14 @@
-"""Playlists and "paid games only" (v4.5.1): what a Playtime run is made of.
+"""Playlists and "paid games only" (v2.0.8): what a Playtime run is made of.
 
 A run normally takes every game the library filters let through. Now something else can be chosen:
 
 * a **playlist**: up to 32 favourites (Steam runs no more at once) that start with one button and by
   default run without any target until somebody stops them,
 * **paid games only** (:data:`PAID`): the whole library, but only games that cost money,
-* **free games only** (:data:`FREE`), and both kinds one after the other (v5.4.1): free games first
+* **free games only** (:data:`FREE`), and both kinds one after the other (v3.0.3): free games first
   (:data:`FREE_FIRST`) or paid games first (:data:`PAID_FIRST`). The two kinds are never mixed: each has its
   own table, the second one begins when the first is through, and inside each the chosen order counts.
-* **every game for a few minutes** (:data:`TOUCH`, v5.4.1): no game of the library stays "never played". Games
+* **every game for a few minutes** (:data:`TOUCH`, v3.0.3): no game of the library stays "never played". Games
   that have the minutes already are left out; ``touch_games`` says which games and in which order.
 
 It stays one and the same Playtime run, so stopping, pausing, schedules, the phone, the hand-over
@@ -224,7 +224,7 @@ def paid() -> Optional[frozenset[int]]:
     return _paid
 
 
-# -- free or paid: every game belongs to one side (v5.4.1) ------------------------------------------
+# -- free or paid: every game belongs to one side (v3.0.3) ------------------------------------------
 _groups: Optional[dict[int, str]] = None    # AppID -> one of GROUPS, None = the prices have not been looked at yet
 
 
@@ -257,25 +257,44 @@ def groups() -> Optional[dict[int, str]]:
 
 def games_of(settings: Any) -> str:
     """Which of :data:`MODES` says what games run and in which tables, "" = all of them, together."""
-    ident = getattr(settings, "playlist_active", "")
+    ident = "" if has_plan(settings) else getattr(settings, "playlist_active", "")
     return TOUCH_GAMES[touch_options(settings)["touch_games"]] if ident == TOUCH else ident if ident in MODES else ""
 
 
+def plan(settings: Any) -> Any:
+    """v3.1.7: the plan (``plans.Compiled``) this run follows. None = none; the plain settings know no such thing."""
+    return settings.plan() if isinstance(settings, RunView) else None
+
+
+def has_plan(settings: Any) -> bool:
+    from . import plans
+    return plans.active(settings) is not None
+
+
+def chosen(settings: Any) -> bool:
+    """Does a plan, a playlist or a mode say what runs?"""
+    return has_plan(settings) or active(settings) is not None
+
+
 def needs_prices(settings: Any) -> bool:
-    return bool(games_of(settings))
+    from . import plans
+    return plans.needs_prices(settings) or bool(games_of(settings))
 
 
 def waits_for_prices(settings: Any) -> bool:
     """Nobody knows yet which games cost money: nothing may be thrown out of a run now."""
+    from . import plans
+    if plans.waits(settings):
+        return True
     ident = games_of(settings)
     return bool(ident) and (_paid if ident == PAID else _groups) is None
 
 
 # -- the settings as a run sees them -----------------------------------------------------------------
 def active(settings: Any) -> Optional[Mapping[str, Any]]:
-    """The chosen playlist (or the options of "paid games only"), None = the whole library."""
+    """The chosen playlist (or the options of "paid games only"), None = the whole library, or a plan says what runs."""
     ident = getattr(settings, "playlist_active", "")
-    if not ident:
+    if not ident or has_plan(settings):
         return None
     if ident == PAID:
         return {**PAID_DEFAULTS, **(getattr(settings, "playlist_paid", None) or {}), "id": PAID}
@@ -302,9 +321,25 @@ class RunView:
     def __setattr__(self, name: str, value: Any) -> None:
         setattr(self._base, name, value)
 
+    def chosen(self) -> Optional[Mapping[str, Any]]:
+        return active(self._base)
+
+    def plan(self) -> Any:
+        from . import plans
+        return plans.compiled(self._base)
+
     def __getattr__(self, name: str) -> Any:      # only for names the class itself does not have
         base = object.__getattribute__(self, "_base")
-        chosen = active(base)
+        plan = self.plan()
+        if plan is not None:                      # who runs, and how long, is asked from the plan itself
+            if name == "max_parallel":
+                return plan.max_parallel
+            if name == "slot_share_total" and plan.most:
+                return min(getattr(base, name), plan.most)
+            if name in self._ALL_KINDS:
+                return True
+            return "" if name == "name_filter" else getattr(base, name)
+        chosen = self.chosen()
         if chosen is None:
             return getattr(base, name)
         goal = chosen["goal"]
@@ -334,6 +369,35 @@ def view(settings: Any) -> RunView:
     return RunView(settings)
 
 
+class _StillView(RunView):
+    """:class:`RunView` for one walk over the library (v3.1.6): every value is worked out once.
+
+    With a playlist or a mode chosen, a single value costs a look at all of its options. Asked a dozen times for each of
+    5,000 games, that kept the window from answering for up to a minute. Never keep one: it does not see later changes."""
+    __slots__ = ("__dict__",)
+
+    def __getattr__(self, name: str) -> Any:
+        value = self.__dict__[name] = super().__getattr__(name)
+        return value
+
+    def chosen(self) -> Optional[Mapping[str, Any]]:
+        found = self.__dict__.get(" chosen", self)
+        if found is self:
+            found = self.__dict__[" chosen"] = active(self._base)
+        return found
+
+    def plan(self) -> Any:
+        found = self.__dict__.get(" plan", self)
+        if found is self:
+            found = self.__dict__[" plan"] = super().plan()
+        return found
+
+
+def still(settings: Any) -> Any:
+    """The settings for one pass over many games; the plain settings are quick as they are."""
+    return _StillView(settings) if type(settings) is RunView else settings
+
+
 class _AllBut:
     """Every game except these. A game that is new to the library belongs to the run at once."""
     __slots__ = ("out",)
@@ -343,6 +407,17 @@ class _AllBut:
 
     def __contains__(self, appid: object) -> bool:
         return appid not in self.out
+
+
+class _Planned:
+    """The games some block of the plan takes."""
+    __slots__ = ("plan",)
+
+    def __init__(self, found: Any) -> None:
+        self.plan = found
+
+    def __contains__(self, appid: object) -> bool:
+        return self.plan.contains(appid)
 
 
 def _allowed(chosen: Optional[Mapping[str, Any]]) -> Optional[Container[int]]:
@@ -363,17 +438,23 @@ def _allowed(chosen: Optional[Mapping[str, Any]]) -> Optional[Container[int]]:
 
 def pool(settings: Any) -> Optional[Container[int]]:
     """The only games this run may take, None = every game. The plain settings know no such limit."""
-    return _allowed(active(settings._base) if isinstance(settings, RunView) else None)
+    found = plan(settings)
+    if found is not None:
+        return _Planned(found)
+    return _allowed(settings.chosen() if isinstance(settings, RunView) else None)
 
 
 def shown_pool(settings: Any) -> Optional[Container[int]]:
-    """The games the overview counts as part of the run (v5.4.1), None = every game.
+    """The games the overview counts as part of the run (v3.0.3), None = every game.
 
     Only for :data:`MODES`: with a playlist the table keeps the whole library, it is where games are picked."""
+    if has_plan(settings):
+        found = plan(settings if isinstance(settings, RunView) else RunView(settings))
+        return None if waits_for_prices(settings) or all(s.games is not None for s in found.stages) else _Planned(found)
     return _allowed(active(settings)) if needs_prices(settings) and not waits_for_prices(settings) else None
 
 
-# -- one table after the other (v5.4.1) ----------------------------------------------------------------
+# -- one table after the other (v3.0.3) ----------------------------------------------------------------
 def split(settings: Any) -> tuple[str, ...]:
     """The groups in the order they run, () = one table. Takes the plain settings or a :class:`RunView`."""
     if _groups is None:
@@ -402,6 +483,23 @@ def phase(settings: Any) -> Optional[Callable[[int], int]]:
     return lambda appid: 0 if known.get(appid, unknown) == first else 1
 
 
+def phases(settings: Any) -> Optional[Callable[[int, float], int]]:
+    """(AppID, hours) -> the number of the block or table the game belongs to now, None = everything together (v3.1.7)."""
+    found = plan(settings)
+    if found is not None:
+        return found.place if len(found.stages) > 1 else None
+    old = phase(settings)
+    return None if old is None else lambda appid, _hours: old(appid)
+
+
+def barrier(settings: Any, index: int) -> int:
+    """Block ``index`` waits until every block before this number is through."""
+    found = plan(settings)
+    if found is not None:
+        return found.barriers[min(index, len(found.barriers) - 1)]
+    return index if strict(settings) else 0
+
+
 def strict(settings: Any) -> bool:
     """The second table waits until the first is through, even while places are empty."""
     return bool(split(settings)) and not normalize_split(getattr(settings, "playlist_split", None))["fill"]
@@ -415,20 +513,22 @@ def extra_hours(settings: Any, usual: float) -> float:
 
 
 def table_view(settings: Any) -> Any:
-    """The settings the table is drawn with: a mode with a target of its own shows that one (v5.4.1)."""
+    """The settings the table is drawn with: a mode with a target of its own shows that one (v3.0.3)."""
+    if has_plan(settings):
+        return still(settings if isinstance(settings, RunView) else RunView(settings))
     chosen = active(settings) if getattr(settings, "playlist_active", "") in MODES else None
-    return RunView(settings) if chosen is not None and chosen["goal"] == GOAL_TOTAL else settings
+    return still(RunView(settings)) if chosen is not None and chosen["goal"] == GOAL_TOTAL else settings
 
 
 def ignores_done(settings: Any) -> bool:
     """A list with its own goal neither asks nor writes the list of finished games."""
-    chosen = active(settings._base) if isinstance(settings, RunView) else None
+    chosen = settings.chosen() if isinstance(settings, RunView) else None
     return chosen is not None and chosen["goal"] != GOAL_APP
 
 
 def ranks(settings: Any) -> Optional[dict[int, int]]:
     """AppID -> place, when the run follows the order of the playlist."""
-    chosen = active(settings._base) if isinstance(settings, RunView) else None
+    chosen = settings.chosen() if isinstance(settings, RunView) else None
     if chosen is None or chosen.get("order") != ORDER_LIST:
         return None
     return {appid: i for i, appid in enumerate(chosen["games"])}
@@ -437,6 +537,9 @@ def ranks(settings: Any) -> Optional[dict[int, int]]:
 # -- words for the windows ---------------------------------------------------------------------------
 def label(t, settings: Any, ident: Optional[str] = None) -> str:
     """The name of what is chosen, as the boxes and the log show it."""
+    if ident is None and has_plan(settings):
+        from . import plans
+        return plans.name(t, plans.active(settings), settings)
     ident = getattr(settings, "playlist_active", "") if ident is None else ident
     if ident in MODES:
         return t("pl_" + ident[1:])
@@ -466,6 +569,11 @@ def goal_text(t, chosen: Mapping[str, Any]) -> str:
 
 def start_text(t, settings: Any, count: int, slots: int) -> str:
     """The line in the log when a run with a playlist begins (or changes to one)."""
+    if has_plan(settings):
+        from . import plans
+        now = plans.active(settings)
+        return t("plan_started", name=label(t, settings), count=count, slots=min(slots, max(1, count)),
+                 blocks=" · ".join(plans.block_text(t, b, settings) for b in now["blocks"]))
     chosen = active(settings._base if isinstance(settings, RunView) else settings)
     if chosen is None:
         return ""
@@ -492,7 +600,7 @@ class Preview:
     """The settings as if ``ident`` were chosen, for looking at a list that is not running."""
 
     def __init__(self, base: Any, ident: str) -> None:
-        self.__dict__.update(_base=base, playlist_active=ident)
+        self.__dict__.update(_base=base, playlist_active=ident, plan_active="")
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self.__dict__["_base"], name)

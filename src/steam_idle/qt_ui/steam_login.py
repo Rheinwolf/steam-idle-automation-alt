@@ -81,7 +81,7 @@ class SteamLogin(QObject):
         if self.busy or self.configured or not engine.free.saved_login() or engine.account_busy:
             return
         if engine.free.claiming:
-            return      # Free Packages went on after an update and gets the login itself (v4.2.4)
+            return      # Free Packages went on after an update and gets the login itself (v1.8.1)
         self._stop.clear()
         self._set_busy(True)
 

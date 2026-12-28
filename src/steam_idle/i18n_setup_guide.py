@@ -1,4 +1,4 @@
-"""Texts of the setup assistant (v5.2.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the setup assistant (v2.9.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

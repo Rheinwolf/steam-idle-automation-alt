@@ -1,4 +1,4 @@
-"""v3.9.2: Store search over the cached Steam catalog (engine, catalog fields, options)."""
+"""v1.4.9: Store search over the cached Steam catalog (engine, catalog fields, options)."""
 
 from __future__ import annotations
 
@@ -378,7 +378,7 @@ class CatalogFieldsTest(unittest.TestCase):
         self.assertEqual(nostore.kind, catalog.KIND_NO_STORE)
         cat.apps = {5: nostore}
         self.assertEqual(cat.needs_details(NOW), [])
-        # old entries (before v3.9.2) read with the defaults
+        # old entries (before v1.4.9) read with the defaults
         old = catalog._app_from_json({"name": "x", "price": 100, "da": NOW, "kind": 0})
         self.assertEqual((old.dv, old.orig, old.rv_pct, old.tags), (0, -1, -1, ()))
 

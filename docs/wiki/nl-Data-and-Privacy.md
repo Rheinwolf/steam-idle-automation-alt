@@ -11,55 +11,56 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `config.json` | alle instellingen |
 | `done.json` / `achievements_done.json` | voltooide games (zodat je kunt stoppen en verdergaan) |
 | `claimed_free.json` | geclaimde en overgeslagen gratis pakketten, activatieteller |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches van Steam-winkelgegevens; `free_cache.json` en `appdetails_cache.json` worden leesbaar opgeslagen, één item per regel (3.3.8) |
-| `steam_catalog.json` (3.6.2) | alle caches, in een eigen map (standaard `<gegevensmap>\cache`, te wijzigen in de instellingen); nieuw in 3.6.2: `steam_catalog.json` = elke app op Steam met zijn aantal prestaties |
-| `steam_cache.db` (3.7.4) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
-| `store_pictures.db` (4.5.7) | Spelafbeeldingen (Steam, SteamGridDB) |
-| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Spellenlijst, Steam-gezin, Verlanglijst, Inventaris, Marktprijzen, Voorraad van de ruilbot, Nieuwste modversies |
-| `ping_history` / `steam_cache.db` (4.7.2) | Pinggeschiedenis. Hoelang telefoon en pc nodig hadden om elkaar te antwoorden. De telefoon-app toont het. Het bestaat alleen hier: 'Vernieuwen' verandert niets en verwijderen is definitief. |
-| `net_history` / `steam_cache.db` (5.2.3) | Internetstoringen: begin, einde, duur en de uitkomst van de vergelijking met Steam. Ze bestaan alleen hier, verwijderen is dus definitief. |
-| `store_pictures.db` (4.1.7) | Afbeeldingen van de hele Steam-winkel, alleen als je ze hebt ingeschakeld |
-| `family.json` (4.1.2) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
-| `changelog_cache` / `steam_cache.db` (4.5.6) | Wijzigingen, geladen van GitHub |
-| `steam_packages` / `steam_cache.db` (4.6.2) | Pakkettencatalogus: elk pakket van Steam: naam, prijs, inhoud, ook buiten de winkel. Verversen vraagt prijzen en wijzigingen op en verwijdert niets. |
-| `price_history` / `steam_cache.db` (4.7.6) | Prijsverlopen: wat voorwerpen vroeger kostten en wat je inventaris waard was. Vernieuwen markeert ze als oud, bij de volgende blik wordt Steam opnieuw gevraagd; er gaat niets verloren. |
-| `inventory_log` / `steam_cache.db` (4.7.8) | Verloop van de inventaris: Hoeveel je van elk item had en wanneer, met prijzen. Het bestaat alleen hier: ‘Vernieuwen’ verandert niets en verwijderen is definitief. |
-| `market_catalog` / `steam_cache.db` (4.7.6) | Steam-markt: elk voorwerp van de Steam-markt met prijs en aanbiedingen. Vernieuwen loopt de markt opnieuw door en verwijdert niets. |
-| `market_history.db` (4.8.2) | Prijsverlopen van de markt: Wat elk voorwerp op de Steam-markt vroeger kostte, in een eigen bestand (market_history.db). Vernieuwen laadt verder wat nog ontbreekt. |
-| `card_swaps` / `steam_cache.db` (5.0.3) | Je vriendenlijst en de ruilkaarten van de mensen met wie je hebt vergeleken. |
-| `market_watch.json` (4.9.9) | Volglijst / Prijsalarm |
-| `own_games.json` (4.1.5) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches van Steam-winkelgegevens; `free_cache.json` en `appdetails_cache.json` worden leesbaar opgeslagen, één item per regel (0.9.5) |
+| `steam_catalog.json` (1.1.9) | alle caches, in een eigen map (standaard `<gegevensmap>\cache`, te wijzigen in de instellingen); nieuw in 1.1.9: `steam_catalog.json` = elke app op Steam met zijn aantal prestaties |
+| `steam_cache.db` (1.3.1) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
+| `store_pictures.db` (2.1.4) | Spelafbeeldingen (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | Spellenlijst, Steam-gezin, Verlanglijst, Inventaris, Marktprijzen, Voorraad van de ruilbot, Nieuwste modversies |
+| `ping_history` / `steam_cache.db` (2.3.3) | Pinggeschiedenis. Hoelang telefoon en pc nodig hadden om elkaar te antwoorden. De telefoon-app toont het. Het bestaat alleen hier: 'Vernieuwen' verandert niets en verwijderen is definitief. |
+| `net_history` / `steam_cache.db` (2.8.5) | Internetstoringen: begin, einde, duur en de uitkomst van de vergelijking met Steam. Ze bestaan alleen hier, verwijderen is dus definitief. |
+| `store_pictures.db` (1.7.4) | Afbeeldingen van de hele Steam-winkel, alleen als je ze hebt ingeschakeld |
+| `family.json` (1.6.9) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
+| `changelog_cache` / `steam_cache.db` (2.1.3) | Wijzigingen, geladen van GitHub |
+| `steam_packages` / `steam_cache.db` (2.1.9) | Pakkettencatalogus: elk pakket van Steam: naam, prijs, inhoud, ook buiten de winkel. Verversen vraagt prijzen en wijzigingen op en verwijdert niets. |
+| `price_history` / `steam_cache.db` (2.3.8) | Prijsverlopen: wat voorwerpen vroeger kostten en wat je inventaris waard was. Vernieuwen markeert ze als oud, bij de volgende blik wordt Steam opnieuw gevraagd; er gaat niets verloren. |
+| `inventory_log` / `steam_cache.db` (2.4.0) | Verloop van de inventaris: Hoeveel je van elk item had en wanneer, met prijzen. Het bestaat alleen hier: ‘Vernieuwen’ verandert niets en verwijderen is definitief. |
+| `market_catalog` / `steam_cache.db` (2.3.8) | Steam-markt: elk voorwerp van de Steam-markt met prijs en aanbiedingen. Vernieuwen loopt de markt opnieuw door en verwijdert niets. |
+| `market_history.db` (2.4.4) | Prijsverlopen van de markt: Wat elk voorwerp op de Steam-markt vroeger kostte, in een eigen bestand (market_history.db). Vernieuwen laadt verder wat nog ontbreekt. |
+| `card_swaps` / `steam_cache.db` (2.6.5) | Je vriendenlijst en de ruilkaarten van de mensen met wie je hebt vergeleken. |
+| `friend_hours` / `steam_cache.db` (3.1.2) | Je vriendenlijst en de uren van je vrienden in hun spellen, zoals Steam ze aan iedereen toont. |
+| `market_watch.json` (2.6.1) | Volglijst / Prijsalarm |
+| `own_games.json` (1.7.2) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
 | `own_prices.json` | je eigen prijzen (doel prijs per uur) |
-| `own_times.json` (4.0.7) | je eigen uitspeeltijden |
-| `rank_hunter.json` (4.3.8) | gemeten totale speeltijd en het laatste antwoord van Steam Ladder; je plaats bij elke blik (5.3.0) |
+| `own_times.json` (1.6.4) | je eigen uitspeeltijden |
+| `rank_hunter.json` (1.9.5) | gemeten totale speeltijd en het laatste antwoord van Steam Ladder; je plaats bij elke blik (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
-| `release_calendar.json` (5.1.9) | datums van de releasekalender, wat al gemeld is, gedempte games |
-| `free_live.json` (4.2.7) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
-| `phone_push.json` (4.3.1) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
-| `morning_report.json` (4.3.9) | Foto van je bibliotheek voor het goedemorgenrapport, en het laatste rapport |
-| `messenger.json`, `messenger_post.json` (4.9.6) | Messenger: sleutels en chats van deze pc, versleuteld, en verzegelde brieven die nog op hun lezer wachten |
-| `rgb_restore.json` (4.5.2) | De oude pc-verlichting, zodat die terug kan komen; alleen aanwezig zolang het programma haar bestuurt |
-| `steam_login_profile/phone_login.json` (4.4.6) | Bij Steam aanmelden met de telefoon: Deze aanmelding versleuteld bewaren en zelf vernieuwen |
+| `release_calendar.json` (2.8.1) | datums van de releasekalender, wat al gemeld is, gedempte games |
+| `free_live.json` (1.8.4) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
+| `phone_push.json` (1.8.8) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
+| `morning_report.json` (1.9.6) | Foto van je bibliotheek voor het goedemorgenrapport, en het laatste rapport |
+| `messenger.json`, `messenger_post.json` (2.5.8) | Messenger: sleutels en chats van deze pc, versleuteld, en verzegelde brieven die nog op hun lezer wachten |
+| `rgb_restore.json` (2.0.9) | De oude pc-verlichting, zodat die terug kan komen; alleen aanwezig zolang het programma haar bestuurt |
+| `steam_login_profile/phone_login.json` (2.0.3) | Bij Steam aanmelden met de telefoon: Deze aanmelding versleuteld bewaren en zelf vernieuwen |
 | `keys_redeemed.json` | geactiveerde keys, **gemaskeerd** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificaat van de telefoonbediening |
 | `steam_idle.log` (+ delen) | logbestand |
-| `self_destruct_….log` (5.0.4) | Zelfvernietigingsmodus: crashlogs, één per keer |
-| `self_destruct_backup/` (5.0.4) | Zelfvernietigingsmodus: kopieën van instellingen, lijsten en databases van vóór de laatste drie starts |
-| `accounts/` (4.0.2) | lijsten en instellingen van de accounts die niet in gebruik zijn, één map per account, geheimen versleuteld; in `steam_backup/` staan de back-ups van de Steam-instellingen. Het verhuispakket bevat alleen de inloggegevens van het account in gebruik |
-| `version_backups/`, `version_back_*.json` (4.6.3) | Terug naar een oudere versie: Instellingen en lijsten kopiëren vóór een downgrade |
-| `screenshots/` (4.0.6) | back-ups van verwijderde screenshots (`shots_backup_dir` wijzigt de map). Namen van Workshop-items worden zonder je account bij Steam opgevraagd en in de cache bewaard |
-| `control_….json` (3.9.8) | hoe de opdrachtregel het draaiende programma vindt (poort en eenmalige sleutel, alleen voor jou leesbaar, wordt bij afsluiten verwijderd) |
+| `self_destruct_….log` (2.6.6) | Zelfvernietigingsmodus: crashlogs, één per keer |
+| `self_destruct_backup/` (2.6.6) | Zelfvernietigingsmodus: kopieën van instellingen, lijsten en databases van vóór de laatste drie starts |
+| `accounts/` (1.5.9) | lijsten en instellingen van de accounts die niet in gebruik zijn, één map per account, geheimen versleuteld; in `steam_backup/` staan de back-ups van de Steam-instellingen. Het verhuispakket bevat alleen de inloggegevens van het account in gebruik |
+| `version_backups/`, `version_back_*.json` (2.2.0) | Terug naar een oudere versie: Instellingen en lijsten kopiëren vóór een downgrade |
+| `screenshots/` (1.6.3) | back-ups van verwijderde screenshots (`shots_backup_dir` wijzigt de map). Namen van Workshop-items worden zonder je account bij Steam opgevraagd en in de cache bewaard |
+| `control_….json` (1.5.5) | hoe de opdrachtregel het draaiende programma vindt (poort en eenmalige sleutel, alleen voor jou leesbaar, wordt bij afsluiten verwijderd) |
 | `savegames/`, `collections_backup/` | back-ups |
 | `location.json` (per gebruiker) | welke gegevensmap actief is |
 
-## Leesbare, gesorteerde bestanden (3.6.0)
+## Leesbare, gesorteerde bestanden (1.1.7)
 
 Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd van A tot Z en van 0 tot oneindig (AppID's op waarde: 9, 10, 100). Een nieuw item, bijvoorbeeld een nieuw gecontroleerde game, komt op zijn plek in plaats van aan het eind. Lijsten waarvan de volgorde ertoe doet (collectieregels, zoekresultaten, tijdlijnen) houden hun volgorde. Het logbestand wordt niet gewijzigd.
 
-## Veilig opslaan en herstellen (3.4.5)
+## Veilig opslaan en herstellen (1.0.2)
 
 - Elk bestand wordt eerst naar een tijdelijk bestand met een unieke naam geschreven, gecontroleerd en pas dan omgewisseld. Een crash, stroomuitval of volle schijf laat de vorige versie ongemoeid.
 - Vóór elke keer opslaan blijft de laatste goede versie bewaard als `<bestand>.bak` (één kopie per bestand). Is een bestand bij het starten beschadigd, dan herstelt het programma het automatisch uit `.bak`, bewaart het beschadigde als `<bestand>.corrupt` en laat je dat weten.
@@ -68,31 +69,31 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 ## Wat gaat waarheen
 
 - Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder en GitHub (updatecontrole).
-- Als je push kiest voor updates (4.2.8), ook met ntfy.sh: dat ziet je IP-adres en de versie van het programma. Meer krijgt het niet van het programma.
+- Als je push kiest voor updates (1.8.5), ook met ntfy.sh: dat ziet je IP-adres en de versie van het programma. Meer krijgt het niet van het programma.
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.
-- Telefoonbediening onderweg (4.5.9, alleen als je het instelt): verzegelde berichten gaan via je eigen Cloudflare-account. Cloudflare ziet internetadressen, tijd en grootte, maar niet de inhoud.
-- Internet en IP-adressen (5.2.3): Vraagt Cloudflare vanaf welk adres deze pc komt, alleen als iemand het overzicht op de pc of telefoon bekijkt. Verder wordt niets verzonden.
-- Meldingen – rechtstreeks uit de telefoonapp (4.7.5): Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
-- Messenger (4.9.6): Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen. De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
-- De instellingen van het programma op de telefoon (5.3.6): **Nog alleen op de pc:** tabellen, aanmeldingen, knoppen, het uiterlijk en een paar dingen waarmee je jezelf zou kunnen buitensluiten. Wachtwoorden en sleutels reizen nooit mee, de telefoon ziet alleen of er een is opgeslagen. De rest volgt stap voor stap.
-- Messenger (5.3.3): Bij dezelfde instellingen op alle apparaten geven de deelnemende apparaten hun instellingen aan elkaar door, verzegeld zoals elk bericht. Geen enkel apparaat doet mee zonder een ja op het apparaat zelf. Wie meedoet, kan ook voor de andere iets wijzigen, bijvoorbeeld wanneer oude berichten worden verwijderd.
-- Berichten naar Discord, Telegram, Home Assistant of een eigen adres (4.9.8, alleen als je ze instelt): het bericht gaat rechtstreeks vanaf je pc. Discord en Telegram kunnen het lezen en zien je IP-adres. Spelnamen kun je weglaten.
-- Gratis games bij Epic, GOG en Prime Gaming (5.0.2, uit te zetten): de app leest openbare pagina's van Epic, GOG en Amazon, zonder aanmelding en zonder cookies. De winkels zien je IP-adres; Epic en GOG krijgen ook de twee letters van je land.
-- Steam Replay (5.0.6, uit te schakelen): open je het jaaroverzicht, dan vraagt de app Steam om je Replay, met je Steam-aanmelding of je Web API-sleutel. De aanvraag gaat alleen naar Steam en van het antwoord wordt niets opgeslagen.
+- Telefoonbediening onderweg (2.1.6, alleen als je het instelt): verzegelde berichten gaan via je eigen Cloudflare-account. Cloudflare ziet internetadressen, tijd en grootte, maar niet de inhoud.
+- Internet en IP-adressen (2.8.5): Vraagt Cloudflare vanaf welk adres deze pc komt, alleen als iemand het overzicht op de pc of telefoon bekijkt. Verder wordt niets verzonden.
+- Meldingen – rechtstreeks uit de telefoonapp (2.3.7): Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
+- Messenger (2.5.8): Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen. De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
+- De instellingen van het programma op de telefoon (2.9.8): **Nog alleen op de pc:** tabellen, aanmeldingen, knoppen, het uiterlijk en een paar dingen waarmee je jezelf zou kunnen buitensluiten. Wachtwoorden en sleutels reizen nooit mee, de telefoon ziet alleen of er een is opgeslagen. De rest volgt stap voor stap.
+- Messenger (2.9.5): Bij dezelfde instellingen op alle apparaten geven de deelnemende apparaten hun instellingen aan elkaar door, verzegeld zoals elk bericht. Geen enkel apparaat doet mee zonder een ja op het apparaat zelf. Wie meedoet, kan ook voor de andere iets wijzigen, bijvoorbeeld wanneer oude berichten worden verwijderd.
+- Berichten naar Discord, Telegram, Home Assistant of een eigen adres (2.6.0, alleen als je ze instelt): het bericht gaat rechtstreeks vanaf je pc. Discord en Telegram kunnen het lezen en zien je IP-adres. Spelnamen kun je weglaten.
+- Gratis games bij Epic, GOG en Prime Gaming (2.6.4, uit te zetten): de app leest openbare pagina's van Epic, GOG en Amazon, zonder aanmelding en zonder cookies. De winkels zien je IP-adres; Epic en GOG krijgen ook de twee letters van je land.
+- Steam Replay (2.6.8, uit te schakelen): open je het jaaroverzicht, dan vraagt de app Steam om je Replay, met je Steam-aanmelding of je Web API-sleutel. De aanvraag gaat alleen naar Steam en van het antwoord wordt niets opgeslagen.
 
 ## Geheimen
 
 - **Steam-wachtwoord:** nooit nodig, nooit opgeslagen.
 - **Alle andere geheimen** (API-sleutel, telefoonkoppeling, AI-sleutel, IsThereAnyDeal/SteamGridDB-sleutel, onthouden Steam-aanmelding): in `config.json`, versleuteld met AES-256-GCM (`sia1:…`). De hoofdsleutel staat in de kluis van het systeem (Windows DPAPI, macOS-sleutelhanger, Linux Secret Service) of, zonder kluis, in een sleutelbestand dat alleen jij kunt lezen (`master_key.json`). Het logboek verbergt sleutels, cookies en codes automatisch.
-- **Nieuwe pc of account (3.7.9):** *Instellingen → Versleuteling & verhuizing → Verhuispakket maken*, kies een wachtwoord, kopieer de gegevensmap en het pakket en kies daarna op de nieuwe pc *Verhuispakket importeren*.
+- **Nieuwe pc of account (1.3.6):** *Instellingen → Versleuteling & verhuizing → Verhuispakket maken*, kies een wachtwoord, kopieer de gegevensmap en het pakket en kies daarna op de nieuwe pc *Verhuispakket importeren*.
 - Deel `config.json` of schermafbeeldingen van de instellingen niet.
 
 ## Alles verwijderen
 
 Verwijder het programma en daarna `Documenten/Steam Idle Automation` en de map van de hoofdsleutel: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (plus het sleutelhanger-item `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
-## In steam_cache.db kijken (3.7.4)
+## In steam_cache.db kijken (1.3.1)
 
 `steam_cache.db` is een gewoon SQLite-bestand dat elke SQLite-viewer kan openen. De gratis [DB Browser for SQLite](https://sqlitebrowser.org) werkt goed:
 

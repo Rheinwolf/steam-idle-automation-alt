@@ -109,9 +109,18 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             Rows(t("ios_look")) {
                 choice(t("ios_scheme"), p.scheme, listOf("system" to t("scheme_system"), "light" to t("ios_scheme_light"), "dark" to t("ios_scheme_dark"))) { put(p.copy(scheme = it)) }
                 if (Build.VERSION.SDK_INT >= 31) switch(t("wallpaper"), p.wallpaper) { put(p.copy(wallpaper = it)) }
+                switch(t("ios_covers"), p.covers) { put(p.copy(covers = it)) }
             }
         }
+        item { WidgetRows() }
         item { val shares = shares(m); Rows { same(shares, open) } }
+        item {
+            Rows(t("ios_advanced")) {
+                slider(t("ios_refresh"), p.refreshSeconds.toFloat(), 1f..60f, 1f, { t("ios_seconds_n", it.toInt()) }) { put(p.copy(refreshSeconds = it.toInt())) }
+                switch(t("ios_confirm_stop"), p.confirmStop) { put(p.copy(confirmStop = it)) }
+                switch(t("ios_haptics"), p.haptics) { put(p.copy(haptics = it)) }
+            }
+        }
         item {
             Rows(t("start_title")) {
                 switch(t("ov_show"), p.overview, t("ov_hint"), m::setOverview)
@@ -147,11 +156,12 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 radio("${t("name_model")}: $phone ${t("ios_recommended")}", p.nameFrom == "model") { put(p.copy(nameFrom = "model")) }
                 radio("${t("name_sys")}: ${system.ifEmpty { t("name_none") }}", p.nameFrom == "system") { put(p.copy(nameFrom = "system")) }
                 radio(t("name_own") + if (p.nameOwn.isEmpty()) "" else ": ${p.nameOwn}", p.nameFrom == "own") { naming = true }
-                // it only counts for the model, not for a name (v5.3.1)
+                // it only counts for the model, not for a name (v2.9.3)
                 val named = ThisPhone.of(p.nameFrom, p.nameOwn, system, "").isNotEmpty()
                 switch(t("name_maker"), p.nameMaker, if (named) t("name_maker_off") else ThisPhone.full) { put(p.copy(nameMaker = it)) }
             }
         }
+        item { VoiceSettings(p, ::put) }
         if (m.pcs.size > 1 && p.overview) item {
             Rows(t("shown_title")) {
                 note(t("shown_hint"))
@@ -161,7 +171,7 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         item { if (BuildConfig.UPDATER) UpdateSettings(m, open) else Rows { version(open) } }
         item {
             Rows(t("about")) {
-                note(t("ios_what_text")); note(t("ios_terms_text")); note(t("ios_not_valve"))
+                about(t("ios_what_title"), t("ios_what_text")); note(t("ios_terms_text")); note(t("ios_not_valve"))
                 row(t("ios_demo_start"), t("ios_demo_hint"), R.drawable.ic_play_arrow) { m.openDemo() }
                 row(t("ios_privacy"), icon = R.drawable.ic_verified_user) { context.go(PRIVACY) }
                 row(t("ios_source"), icon = R.drawable.ic_terminal) { context.go(SOURCE) }
@@ -186,12 +196,12 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         confirmButton = { TextButton({ forget = false; m.forget(pc.id) }) { Text(t("remove"), color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton({ forget = false }) { Text(t("cancel")) } },
     )
+    val told = syncNews(m)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
         if (st != null && m.can("set_playtime_slots")) item {
             Rows { slider(t("slots"), st.playtime.slots.coerceIn(1, 32).toFloat(), 1f..32f, 1f, { "${it.toInt()}" }) { m.act("set_playtime_slots", mapOf("value" to it.toInt())) } }
         }
-        if (m.has("settings")) item { Rows { row(t("pcset_title"), t("pcset_sub"), R.drawable.ic_tune) { open(Page.Options) } } }
-        else if (m.ping != null && pc.encrypted && !pc.demo) item { Rows(t("pcset_title")) { note(t("pcset_old")) } }
+        if (told) item { SyncNews(m) }
         item { Notify(m, pc) }
         st?.me?.let { me ->
             item {
@@ -225,6 +235,10 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         item { Rows { row(t("forget_pc"), icon = R.drawable.ic_delete, warn = true, end = 0) { forget = true } } }
+        // v3.1.5: at the bottom everything that can be set on the PC, and right above it whether all devices share their settings
+        item { SyncHere(m, open) }
+        if (m.has("settings")) item { Rows { row(t("pcset_title"), t("pcset_sub"), R.drawable.ic_tune) { open(Page.Options) } } }
+        else if (m.ping != null && pc.encrypted && !pc.demo) item { Rows(t("pcset_title")) { note(t("pcset_old")) } }
     }
 }
 
@@ -277,7 +291,14 @@ private fun Notify(m: AppModel, pc: Pc) = Column(verticalArrangement = Arrangeme
     Rows {
         row(t("ios_advanced"), end = if (more) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { more = !more }
         if (!more) return@Rows
-        if (Build.VERSION.SDK_INT >= 36) switch(t("live_update"), p.liveUpdate, t("live_update_hint")) { put(p.copy(liveUpdate = it)) }
+        switch(t("live_update"), p.liveUpdate, t("live_update_hint")) { put(p.copy(liveUpdate = it)) }
+        if (p.liveUpdate) {
+            switch(t("sec_playtime"), p.livePlaytime) { put(p.copy(livePlaytime = it)) }
+            switch(t("sec_achievements"), p.liveAchievements) { put(p.copy(liveAchievements = it)) }
+            switch(t("sec_free"), p.liveFree) { put(p.copy(liveFree = it)) }
+            switch(t("lv_button"), p.liveButton) { put(p.copy(liveButton = it)) }
+            switch(t("lv_clock"), p.liveClock) { put(p.copy(liveClock = it)) }
+        }
         switch(t("push_live"), p.live, t("push_live_hint")) { put(p.copy(live = it)) }
         if (p.live) {
             switch(t("push_live_road"), p.liveRoad) { put(p.copy(liveRoad = it)) }

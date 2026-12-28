@@ -1,4 +1,4 @@
-"""What something cost over time (v4.7.6): the chart, and the page with it for one thing of the Steam market."""
+"""What something cost over time (v2.3.8): the chart, and the page with it for one thing of the Steam market."""
 from __future__ import annotations
 
 import contextlib
@@ -193,7 +193,7 @@ class PriceDialog(ToolDialog):
             in_background(self.win, lambda: mh.look(cfg.CACHE_DIR, key), self._looked)
 
     def _looked(self, found: Any) -> None:
-        """v4.8.2: the history of the whole market may know it. Young enough saves Steam a question."""
+        """v2.4.4: the history of the whole market may know it. Young enough saves Steam a question."""
         if self.closed:
             return
         known = isinstance(found, ph.History) and bool(found.days)

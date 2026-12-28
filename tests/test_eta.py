@@ -88,7 +88,7 @@ class EtaTests(unittest.TestCase):
         self.assertAlmostEqual(est.rate_per_hour, 20.0 * 0.92, places=3)
 
     def test_free_packages_eta_burst_guard_and_two_day_rhythm_convergence(self) -> None:
-        # Legacy install (pre-v3.0.3 config): the app may try 50 per 60 minutes, but Steam
+        # Legacy install (pre-v0.6.0 config): the app may try 50 per 60 minutes, but Steam
         # itself only lets ~30 per 90 minutes through -> the starting guess uses Steam's pace.
         s = Settings(free_cooldown_minutes=61, pipeline_achievements=False, pipeline_playtime=False,
                      free_window_limit=50, free_window_minutes=60)

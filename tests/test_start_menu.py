@@ -1,4 +1,4 @@
-"""v5.0.8: old copies get the new names for shortcuts and "Installed apps" without a new Setup."""
+"""v2.7.0: old copies get the new names for shortcuts and "Installed apps" without a new Setup."""
 import sys
 import tempfile
 import unittest
@@ -24,7 +24,7 @@ class NamesTests(unittest.TestCase):
         for f in (self.group / f"{OLD}.lnk", self.group / f"{OLD} entfernen.lnk", self.desktop / f"{OLD}.lnk",
                   self.desktop / "Other.lnk"):
             f.write_text(f.name)
-        self.name, self.everybody = f"{sm.OLD_TITLE} 5.0.7", True
+        self.name, self.everybody = f"{sm.OLD_TITLE} 2.6.9", True
 
     def system(self, _folder):
         test = self
@@ -45,7 +45,7 @@ class NamesTests(unittest.TestCase):
     def test_one_shortcut_and_the_short_name(self):
         self.assertIs(sm.outdated(Path("x"), self.system), True)
         self.assertEqual(sm.tidy(Path("x"), self.system), 4)
-        self.assertEqual(self.name, "Steam Idle Automation 5.0.7")
+        self.assertEqual(self.name, "Steam Idle Automation 2.6.9")
         self.assertEqual(self.names(self.programs), ["Steam Idle Automation.lnk"])
         self.assertEqual(self.names(self.desktop), ["Other.lnk", "Steam Idle Automation.lnk"])
         self.assertIsNone(sm.outdated(Path("x"), self.system))

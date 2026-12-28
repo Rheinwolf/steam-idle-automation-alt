@@ -1,4 +1,4 @@
-"""Shared places (v4.0.9): Playtime fills every place and lends some to Achievements.
+"""Shared places (v1.6.6): Playtime fills every place and lends some to Achievements.
 
 Steam runs at most 32 games at once. Without this option Playtime and Achievements each keep a
 fixed number of places, so the achievement places stay empty while there is nothing to unlock.
@@ -136,7 +136,7 @@ def pick_to_pause(games: Iterable[Running], count: int, opts: dict,
 
 
 def pick_swap(games: Iterable[Running], waiting: Iterable[tuple[int, float]], opts: dict) -> Optional[tuple[int, int]]:
-    """v4.6.9: (AppID that makes room, AppID that starts instead), or None when the places are right.
+    """v2.2.7: (AppID that makes room, AppID that starts instead), or None when the places are right.
 
     While Playtime lends places, the game furthest from its target is the one that has to wait. After
     a restart or a new game in the list that is not always so: then a nearly finished game waits while

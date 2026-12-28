@@ -1,4 +1,4 @@
-"""Settings block of the card swaps (v5.0.3): the way to the list, and the people who are never asked."""
+"""Settings block of the card swaps (v2.6.5): the way to the list, and the people who are never asked."""
 from __future__ import annotations
 
 import contextlib

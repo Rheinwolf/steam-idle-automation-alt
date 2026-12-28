@@ -1,11 +1,11 @@
-; Inno Setup script for the Steam Idle Automation Windows Setup (v3.6.7).
+; Inno Setup script for the Steam Idle Automation Windows Setup (v1.2.4).
 ;
 ; ONE Setup for Windows: both architectures (x64 and ARM64) in one file. It
 ; picks the build that fits this PC by itself. It does not install anything
 ; itself: it carries the normal Setups of the program and runs the right one
 ; silently. So the program keeps its name, folder, Start menu entry, uninstaller
 ; and update check - exactly as if its own Setup had been run. Started again
-; later, it updates the installed program in place. (Until v4.7.0 it also
+; later, it updates the installed program in place. (Until v2.2.8 it also
 ; carried the Flutter program for the PC; an installed one is left alone.)
 ;
 ; The look: a separate, animated Setup window (Flutter, installer_ui/) is
@@ -18,12 +18,12 @@
 ;
 ; Compile (the program Setups must already be in ..\dist, the Setup window in
 ; ..\installer_ui\build\windows\x64\runner\Release):
-;   iscc /DAppVersion=3.6.7 packaging\installer_combo.iss
+;   iscc /DAppVersion=1.2.4 packaging\installer_combo.iss
 ; Optional: /DPyFilesX64=N /DPyFilesArm64=N
 ; (number of program files, for the percentage on the Installing page).
 
 #ifndef AppVersion
-  #define AppVersion "3.0.1"
+  #define AppVersion "0.5.8"
 #endif
 #define Base "SteamIdleAutomation-v" + AppVersion
 #define PySetupX64 Base + "-Setup.exe"
@@ -62,7 +62,7 @@ AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
-AppSupportURL={#AppURL}/issues
+AppSupportURL={#AppURL}/blob/main/SUPPORT.md
 AppUpdatesURL={#AppURL}/releases
 VersionInfoCompany={#AppPublisher}
 VersionInfoDescription=Steam Idle Automation Setup (Windows x64 + ARM64)
@@ -216,7 +216,7 @@ begin
   Result := SiaSplit('{#PyExe},steam_worker_x64.exe');
 end;
 
-{ v4.1.6: updated while it ran, it came back by itself: no "start" checkbox. }
+{ v1.7.3: updated while it ran, it came back by itself: no "start" checkbox. }
 function RunsAlready(): Boolean;
 var
   Dirs: TArrayOfString;
@@ -414,7 +414,7 @@ begin
 #endif
   SetArrayLength(Dirs, 1);
   Dirs[0] := SiaInstallDir('{#PyAppId}_is1');
-  { v4.1.6: a program that can be updated while it runs is left to its own Setup }
+  { v1.7.3: a program that can be updated while it runs is left to its own Setup }
   if SiaLiveWindow(Dirs[0], CloseExes()) <> '' then Dirs[0] := '';
   Result := SiaAskAndClose('Steam Idle Automation', Dirs, CloseExes(), not WizardSilent);
 end;
@@ -435,7 +435,7 @@ procedure ComboCurPageChanged(CurPageID: Integer);
 begin
   if (CurPageID <> wpSelectTasks) or ComboTasksPrepared or WizardSilent then exit;
   ComboTasksPrepared := True;
-  { the second name: until v5.0.7 }
+  { the second name: until v2.6.9 }
   if ShortcutOnDesktop('Steam Idle Automation') or ShortcutOnDesktop('Steam Idle Automation (Python-Tkinter)') then
     WizardSelectTasks('desktopicon');
 end;

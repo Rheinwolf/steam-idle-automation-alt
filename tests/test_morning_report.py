@@ -1,4 +1,4 @@
-"""Good-morning report (v4.3.9): when it comes, what it counts, and what leaves the house."""
+"""Good-morning report (v1.9.6): when it comes, what it counts, and what leaves the house."""
 from __future__ import annotations
 
 import datetime as dt

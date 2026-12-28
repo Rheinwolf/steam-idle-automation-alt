@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One Portable ZIP per platform (v3.9.4, Tobias' wish):
+# One Portable ZIP per platform (v1.5.1, Tobias' wish):
 #   SteamIdleAutomation-v<version>-<platform>-Portable.zip
 # Takes the finished Portables from the release and uploads the ZIPs to it.
 # Usage: pack_portables.sh <version> windows|linux|macos

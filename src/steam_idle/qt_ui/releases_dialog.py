@@ -1,4 +1,4 @@
-"""The release calendar of the wishlist (v5.1.9): a month at a glance, and the same games as a list."""
+"""The release calendar of the wishlist (v2.8.1): a month at a glance, and the same games as a list."""
 from __future__ import annotations
 
 import contextlib

@@ -1,4 +1,4 @@
-"""The price alarm as the window and the messages show it (v4.9.9), and its place in the engine.
+"""The price alarm as the window and the messages show it (v2.6.1), and its place in the engine.
 
 The rules are in :mod:`market_watch`; here is what it says and :class:`MarketWatchMixin`. An alarm only tells.
 """

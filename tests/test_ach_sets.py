@@ -1,4 +1,4 @@
-"""v4.9.7: achievement sets with goals, and nothing out of reach is unlocked by hand (ach_sets.py)."""
+"""v2.5.9: achievement sets with goals, and nothing out of reach is unlocked by hand (ach_sets.py)."""
 from __future__ import annotations
 
 import contextlib

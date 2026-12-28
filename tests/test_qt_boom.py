@@ -1,4 +1,4 @@
-"""v5.0.4: self-destruct mode in the Qt window and its engine, with real worker processes and a stand-in for Steam."""
+"""v2.6.6: self-destruct mode in the Qt window and its engine, with real worker processes and a stand-in for Steam."""
 from __future__ import annotations
 
 import os

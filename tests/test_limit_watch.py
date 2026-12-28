@@ -1,4 +1,4 @@
-"""v4.4.2: a game started by hand while Steam's 32 places are full (limit_watch.py)."""
+"""v1.9.9: a game started by hand while Steam's 32 places are full (limit_watch.py)."""
 
 from __future__ import annotations
 
@@ -172,7 +172,7 @@ class RoomTests(shared_places.PlacesCase):
         self.assertEqual(self.ids(pt), {3, 4})
 
     def test_32_stay_32(self) -> None:
-        """31 playtime games and one achievement run, then the person starts a game (v4.6.0)."""
+        """31 playtime games and one achievement run, then the person starts a game (v2.1.7)."""
         self.s.slot_share_total, self.s.achievements_max_parallel, self.s.pause_when_playing = 32, 1, False
         pt = self.runner(MODE_IDLE, [shared_places.idle_game(i, 90 - i) for i in range(1, 41)])
         ach = self.runner(MODE_ACHIEVEMENTS, [shared_places.ach_game(101)])

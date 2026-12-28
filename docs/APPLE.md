@@ -1,9 +1,9 @@
-# iPhone app: TestFlight and AltStore PAL (v4.4.9)
+# iPhone app: TestFlight and AltStore PAL (v2.0.6)
 
-For the owner of the Apple developer account. Without keys everything here is off and the unsigned `.ipa` for Sideloadly is built as before.
+For the owner of the Apple developer account. Without keys everything here is off and the unsigned `.ipa` for Sideloadly is built as before. Since v3.1.3 that file carries an empty signature that names the App Group of the widgets, so that AltStore and SideStore can ask Apple for it; it is still nobody's signature.
 
 ## Why not the App Store
-Apple checks App Store apps against all rules, also 3.2.2 (vii), "artificially increasing the visibility, status, or rank". For notarization (AltStore PAL) that rule is not marked as applying. TestFlight without outside testers has no review, but Apple's contract still expects test apps to follow the rules. The app, its description and the notes for the reviewers say openly what the PC program does.
+Apple checks App Store apps against all rules, also 0.7.8 (vii), "artificially increasing the visibility, status, or rank". For notarization (AltStore PAL) that rule is not marked as applying. TestFlight without outside testers has no review, but Apple's contract still expects test apps to follow the rules. The app, its description and the notes for the reviewers say openly what the PC program does.
 
 ## Once, by hand
 1. Join the Apple Developer Program, accept the current contracts, declare the trader status.
@@ -13,7 +13,7 @@ Apple checks App Store apps against all rules, also 3.2.2 (vii), "artificially i
 5. **Last:** GitHub > Settings > Secrets and variables > Actions > Variables: `APPLE_TEAM_ID`. This is the main switch; deleting it switches everything off. Optional: `APPLE_DEVELOPER_NAME`, the name shown in AltStore.
 6. For AltStore: register at AltStore, enter its token under Integrations > Marketplace, GitHub > Settings > Pages > Source: *GitHub Actions*.
 
-## Push to your own iPhone (v4.7.5)
+## Push to your own iPhone (v2.3.7)
 The key belongs in your **own** Cloudflare mailbox and nowhere else: not in the app, not in this repository, not in a chat. Whoever has it can send messages in the app's name. It works only for the person who owns the Apple account; there is no shared service for other users.
 
 1. Apple Developer > Identifiers > `io.github.rheinwolf.steamidle.remote`: switch on *Push Notifications*.

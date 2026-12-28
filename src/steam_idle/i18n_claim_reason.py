@@ -1,4 +1,4 @@
-"""Why Steam takes no more free packages right now (v4.4.4), in all 17 languages.
+"""Why Steam takes no more free packages right now (v2.0.1), in all 17 languages.
 
 Merged into :data:`i18n.TEXTS`, used by :mod:`claim_reason`. One row per text, languages in the order of ``LANGS``.
 """

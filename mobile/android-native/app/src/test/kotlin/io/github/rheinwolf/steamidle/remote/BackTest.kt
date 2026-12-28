@@ -36,27 +36,27 @@ import org.robolectric.annotation.Config
 import java.io.IOException
 import java.util.Locale
 
-/** Back to an older version (v5.1.3). That Android really does it is proved on emulators (packaging/android_tour.sh). */
+/** Back to an older version (v2.7.5). That Android really does it is proved on emulators (packaging/android_tour.sh). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class BackTest {
     @get:Rule val temp = TemporaryFolder()
 
     @Test fun onlyOlderAndFinishedVersionsWithAnAndroidApp() {
-        fun possible(v: String) = Back.possible(v, "5.1.4", setOf("5.1.1"))
-        assertEquals(listOf("5.1.3", "5.1.0", "3.0.8"), listOf("9.0.0", "5.1.4", "5.1.3", "5.1.1", "5.1.0", "3.0.8", "3.0.7").filter(::possible))
+        fun possible(v: String) = Back.possible(v, "2.7.6", setOf("2.7.3"))
+        assertEquals(listOf("2.7.5", "2.7.2", "0.6.5"), listOf("9.0.0", "2.7.6", "2.7.5", "2.7.3", "2.7.2", "0.6.5", "0.6.4").filter(::possible))
     }
 
     @Test fun theWarningNamesWhatIsLost() {
-        assertEquals(listOf("back_data", "back_swap", "back_note"), Back.warnings("5.1.3"))
-        assertEquals(listOf("back_gone", "back_again", "back_climb"), Back.warnings("5.1.2"))
-        assertEquals(listOf("back_gone", "back_again"), Back.warnings("4.8.9")) // it does not update itself
+        assertEquals(listOf("back_data", "back_swap", "back_note"), Back.warnings("2.7.5"))
+        assertEquals(listOf("back_gone", "back_again", "back_climb"), Back.warnings("2.7.4"))
+        assertEquals(listOf("back_gone", "back_again"), Back.warnings("2.5.1")) // it does not update itself
     }
 
     /** Android replaces an app only by one whose inner number is not lower. If this ever rises, nobody can go back any more. */
     @Test fun theInnerNumberStaysTheSame() {
-        if (!Versions.isNewer(Back.FREE, BuildConfig.VERSION_NAME)) assertEquals(50103, BuildConfig.VERSION_CODE)
-        assertEquals("5.1.3", Back.FREE)
+        if (!Versions.isNewer(Back.FREE, BuildConfig.VERSION_NAME)) assertEquals(1, BuildConfig.VERSION_CODE)
+        assertEquals("2.7.5", Back.FREE)
     }
 
     @Test fun updatesAfterwardsAsTheUserWants() {
@@ -71,18 +71,18 @@ class BackTest {
         val s = store(temp.root)
         s.change { listOf(Pc("a", "10.0.0.2", 8765, "CODE", secret = "secret")) }
         s.save(Prefs(updateMode = "auto", updateHours = 24))
-        s.goBack("5.1.3", "5.1.9")
-        assertEquals("tell", s.prefs().updateMode); assertEquals("5.1.3", s.wentBackTo)
-        assertFalse("the old version must leave the note alone", store(temp.root).comeBack("5.1.3"))
-        assertTrue(store(temp.root).comeBack("5.2.0"))
+        s.goBack("2.7.5", "2.8.1")
+        assertEquals("tell", s.prefs().updateMode); assertEquals("2.7.5", s.wentBackTo)
+        assertFalse("the old version must leave the note alone", store(temp.root).comeBack("2.7.5"))
+        assertTrue(store(temp.root).comeBack("2.8.2"))
         val again = store(temp.root)
         assertEquals("auto" to 24, again.prefs().let { it.updateMode to it.updateHours })
         assertEquals("secret", again.pcs().single().secret)
-        assertEquals("", again.wentBackTo); assertFalse(again.comeBack("5.2.0"))
+        assertEquals("", again.wentBackTo); assertFalse(again.comeBack("2.8.2"))
     }
 
     @Test fun whatTheOldVersionDroppedIsFilledIn() {
-        val note = Back.note(JSONObject("""{"updateMode":"auto","new":1,"both":1}"""), JSONArray("""[{"id":"a","new":1,"relay":"r"},{"id":"gone"}]"""), "5.1.3", "stay", "5.1.9")
+        val note = Back.note(JSONObject("""{"updateMode":"auto","new":1,"both":1}"""), JSONArray("""[{"id":"a","new":1,"relay":"r"},{"id":"gone"}]"""), "2.7.5", "stay", "2.8.1")
         assertEquals("""{"both":2,"new":1,"updateMode":"auto"}""", sorted(Back.restored(JSONObject("""{"updateMode":"tell","both":2}"""), note)))
         assertEquals("the user chose this in the old version", "off", Back.restored(JSONObject("""{"updateMode":"off"}"""), note).getString("updateMode"))
         val pcs = Back.filled(JSONArray("""[{"id":"a"},{"id":"b"}]"""), note.getJSONArray("pcs"))
@@ -90,10 +90,10 @@ class BackTest {
     }
 
     @Test fun twoStepsDownRememberTheFirst() {
-        val first = Back.note(JSONObject("""{"updateMode":"auto","new":1}"""), JSONArray(), "5.1.5", "stay", "5.1.9")
-        val second = Back.note(JSONObject("""{"updateMode":"tell"}"""), JSONArray(), "5.1.3", "stay", "5.1.5", first)
-        assertEquals("5.1.9", second.getString("from")); assertEquals("auto", second.getString("mode")); assertEquals(1, second.getJSONObject("prefs").getInt("new"))
-        assertFalse(Back.due(second, "5.1.5")); assertTrue(Back.due(second, "5.1.9"))
+        val first = Back.note(JSONObject("""{"updateMode":"auto","new":1}"""), JSONArray(), "2.7.7", "stay", "2.8.1")
+        val second = Back.note(JSONObject("""{"updateMode":"tell"}"""), JSONArray(), "2.7.5", "stay", "2.7.7", first)
+        assertEquals("2.8.1", second.getString("from")); assertEquals("auto", second.getString("mode")); assertEquals(1, second.getJSONObject("prefs").getInt("new"))
+        assertFalse(Back.due(second, "2.7.7")); assertTrue(Back.due(second, "2.8.1"))
     }
 
     /** The pairs in the order of their names. */
@@ -103,16 +103,16 @@ class BackTest {
         val file = ByteArray(1000) { it.toByte() }; val asked = ArrayList<String>()
         fun release(v: String, pre: Boolean = false) = JSONObject().put("tag_name", "v$v").put("prerelease", pre).put("assets", JSONArray().put(JSONObject().put("name", Update.file(v)).put("size", file.size)
             .put("digest", "sha256:" + sha256(file).hex()).put("browser_download_url", "${BuildConfig.UPDATE_FILES}v$v/${Update.file(v)}")))
-        fun updates(answer: Answer) = Updates(temp.root, "5.1.9", { url, _ -> asked += url; answer }) { _, to, _, _ -> to.writeBytes(file) }
+        fun updates(answer: Answer) = Updates(temp.root, "2.8.1", { url, _ -> asked += url; answer }) { _, to, _, _ -> to.writeBytes(file) }
         fun ok(j: JSONObject) = Answer(200, j.toString().toByteArray())
-        val u = updates(ok(release("5.1.3")))
-        val found = u.find("5.1.3")
-        assertEquals("5.1.3", found?.version); assertTrue(asked.single().endsWith("/releases/tags/v5.1.3"))
+        val u = updates(ok(release("2.7.5")))
+        val found = u.find("2.7.5")
+        assertEquals("2.7.5", found?.version); assertTrue(asked.single().endsWith("/releases/tags/v2.7.5"))
         assertTrue(u.load(found, u.old) { }); assertTrue(u.old.exists()); assertFalse(u.apk.exists())
-        assertNull(updates(ok(release("5.1.3", pre = true))).find("5.1.3")) // still being built
-        assertNull(updates(ok(release("5.1.4"))).find("5.1.3"))
-        assertNull(updates(Answer(404, ByteArray(0))).find("4.0.3")) // never had an Android file
-        assertThrows(IOException::class.java) { runBlocking { updates(Answer(403, ByteArray(0))).find("5.1.3") } }
+        assertNull(updates(ok(release("2.7.5", pre = true))).find("2.7.5")) // still being built
+        assertNull(updates(ok(release("2.7.6"))).find("2.7.5"))
+        assertNull(updates(Answer(404, ByteArray(0))).find("1.6.0")) // never had an Android file
+        assertThrows(IOException::class.java) { runBlocking { updates(Answer(403, ByteArray(0))).find("2.7.5") } }
         Unit
     }
 
@@ -120,20 +120,20 @@ class BackTest {
     @Test fun unfinishedVersionsComeFromTheListOfUpdates() = runBlocking {
         val asked = ArrayList<String>()
         fun loader(list: Answer) = LogLoader(temp.root) { url, _ -> asked += url; if (url.startsWith(BuildConfig.LOG_FILES)) Answer(404, ByteArray(0)) else list }
-        val list = JSONArray().put(JSONObject().put("tag_name", "v5.1.8").put("prerelease", true)).put(JSONObject().put("tag_name", "v5.1.7").put("prerelease", false))
+        val list = JSONArray().put(JSONObject().put("tag_name", "v2.8.0").put("prerelease", true)).put(JSONObject().put("tag_name", "v2.7.9").put("prerelease", false))
         val (cache, offline) = loader(Answer(200, list.toString().toByteArray())).load("en", others = false)
-        assertFalse(offline); assertEquals(setOf("5.1.8"), cache.unfinished)
+        assertFalse(offline); assertEquals(setOf("2.8.0"), cache.unfinished)
         assertEquals(listOf(BuildConfig.UPDATE_LIST), asked.filterNot { it.startsWith(BuildConfig.LOG_FILES) })
-        assertFalse(Back.possible("5.1.8", "5.1.9", cache.unfinished)); assertTrue(Back.possible("5.1.7", "5.1.9", cache.unfinished))
-        assertEquals("without an answer the marks stay", setOf("5.1.8"), loader(Answer(403, ByteArray(0))).load("en", others = false).first.unfinished)
+        assertFalse(Back.possible("2.8.0", "2.8.1", cache.unfinished)); assertTrue(Back.possible("2.7.9", "2.8.1", cache.unfinished))
+        assertEquals("without an answer the marks stay", setOf("2.8.0"), loader(Answer(403, ByteArray(0))).load("en", others = false).first.unfinished)
     }
 
     @Test fun androidsAnswerIsShown() {
         val app = ApplicationProvider.getApplicationContext<Context>()
         Texts.load(app, Locale.ENGLISH)
-        fun answer(status: Int) = InstallAnswer().onReceive(app, Intent().putExtra("back", "5.1.3").putExtra(PackageInstaller.EXTRA_STATUS, status).putExtra(PackageInstaller.EXTRA_STATUS_MESSAGE, "blocked by X"))
+        fun answer(status: Int) = InstallAnswer().onReceive(app, Intent().putExtra("back", "2.7.5").putExtra(PackageInstaller.EXTRA_STATUS, status).putExtra(PackageInstaller.EXTRA_STATUS_MESSAGE, "blocked by X"))
         answer(PackageInstaller.STATUS_FAILURE_BLOCKED)
-        assertEquals(BackView("5.1.3", Step.Rest, error = "Android did not install the update. blocked by X"), Updater.back.value)
+        assertEquals(BackView("2.7.5", Step.Rest, error = "Android did not install the update. blocked by X"), Updater.back.value)
         answer(PackageInstaller.STATUS_FAILURE_ABORTED) // the user said no: the dialog closes
         assertNull(Updater.back.value)
         assertEquals("", Updater.view.value.error)
@@ -144,8 +144,8 @@ class BackTest {
         val app = ApplicationProvider.getApplicationContext<Context>()
         for (tag in listOf("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")) {
             Texts.load(app, Locale.forLanguageTag(tag))
-            assertTrue(tag, io.github.rheinwolf.steamidle.remote.core.t("back_gone", "5.1.0", Back.FREE).let { "5.1.0" in it && "5.1.3" in it })
-            assertTrue(tag, io.github.rheinwolf.steamidle.remote.core.t("back_head", "5.1.9", "5.1.3").let { it.indexOf("5.1.9") >= 0 && "5.1.3" in it })
+            assertTrue(tag, io.github.rheinwolf.steamidle.remote.core.t("back_gone", "2.7.2", Back.FREE).let { "2.7.2" in it && "2.7.5" in it })
+            assertTrue(tag, io.github.rheinwolf.steamidle.remote.core.t("back_head", "2.8.1", "2.7.5").let { it.indexOf("2.8.1") >= 0 && "2.7.5" in it })
         }
     }
 }

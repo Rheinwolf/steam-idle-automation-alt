@@ -1,4 +1,4 @@
-"""Fetches which Android phone hides behind which model number, for the name of the phone on the PC (v5.2.5).
+"""Fetches which Android phone hides behind which model number, for the name of the phone on the PC (v2.8.7).
 
 Source: Google's public list of all devices with Google Play. Writes mobile/android-native/app/src/main/assets/phones.txt, one name per line
 with its model numbers behind it. Where several phones share a number, Android's code name decides ("A101/a101").

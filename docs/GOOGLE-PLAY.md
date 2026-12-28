@@ -1,4 +1,4 @@
-# Android app: Google Play (v5.2.8)
+# Android app: Google Play (v2.9.0)
 
 For the owner of the Google developer account. The app on GitHub stays as it is; Google Play gets a file of its own.
 
@@ -7,7 +7,7 @@ For the owner of the Google developer account. The app on GitHub stays as it is;
 |---|---|---|
 | Gradle | `:app:assembleRelease` | `:app:bundleRelease -Psia.store=true` |
 | Updates | the app asks GitHub and installs them | Google Play |
-| `versionCode` | always 50103, so that going back works | counts up (5.2.8 = 50208), Google takes every number only once |
+| `versionCode` | always 1, so that going back works | counts up (2.9.0 = 290), Google takes every number only once |
 | Left out | – | `src/updater/AndroidManifest.xml`: installing and removing apps, asking directly to run in the background |
 
 `release.yml` builds and signs both with the project's key and attaches them to the release. Uploading to Google Play is done by hand in the Play Console, nothing here does it.

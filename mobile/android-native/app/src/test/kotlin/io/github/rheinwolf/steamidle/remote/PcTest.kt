@@ -13,6 +13,7 @@ import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.Option
+import io.github.rheinwolf.steamidle.remote.core.OptionAnswer
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
@@ -113,7 +114,7 @@ class PcTest {
         Unit
     }
 
-    /** v5.2.3: the outages and addresses, and a report marked as read. */
+    /** v2.8.5: the outages and addresses, and a report marked as read. */
     @Test fun internetAndAddresses() = runBlocking {
         val phone = joined("SIA_FAKE_PC_TLS"); val a = phone.api
         assertTrue(a.ping().has("net"))
@@ -124,6 +125,17 @@ class PcTest {
         val r = a.status().net!!.report ?: return@runBlocking // only with --outage good
         a.readNet(r.id)
         assertNull(a.status().net!!.report)
+    }
+
+    @Test fun saleOfTheInventory() = runBlocking {
+        val a = Api(pc("SIA_FAKE_PC"))
+        assertTrue(a.ping().can("sale_hold"))
+        a.action("sale_hold"); assertTrue(a.status().sale!!.held)
+        a.action("sale_go_on"); assertFalse(a.status().sale!!.held)
+        a.action("sale_pace", mapOf("seconds" to 15)); assertEquals(15.0, a.status().sale!!.pause, 0.0)
+        refuses<Refused> { a.action("sale_pace", mapOf("seconds" to 1)) }
+        refuses<Refused> { a.action("sale_start") }
+        a.action("sale_pace", mapOf("seconds" to 10))
     }
 
     @Test fun nobodySkipsTheTimer() = runBlocking {
@@ -210,7 +222,7 @@ class PcTest {
         assertEquals(7, far.status().playtime.slots)
         assertEquals(403, refuses<Refused> { far.log(5) }.code) // held back on the PC
         assertTrue(far.timedPing().second)
-        // v5.2.3: not sure about the next call, but the last answer still came through the mailbox and not from "home"
+        // v2.8.5: not sure about the next call, but the last answer still came through the mailbox and not from "home"
         Api.forgetWays()
         assertEquals(true, Api.wayOf(gone))
         refuses<RoadError> { Api(gone.copy(relay = way.copy(access = "I".repeat(43)))).status() }
@@ -300,7 +312,7 @@ class PcTest {
         boss.api.manage("leave")
     }
 
-    /** v5.3.6: the PC describes its settings, the phone changes them, and the PC checks every change once more. */
+    /** v2.9.8: the PC describes its settings, the phone changes them, and the PC checks every change once more. */
     @Test fun settingsOfTheProgram() = runBlocking {
         val boss = joined("SIA_FAKE_PC_ADMIN"); val kid = joined("SIA_FAKE_PC_ADMIN")
         boss.api.manage("role", kid.pc.phone, "role" to "control")
@@ -317,13 +329,26 @@ class PcTest {
         assertEquals("", seven.ask)
         assertTrue(Option.same(7, seven.page!!.sections.flatMap { it.options }.single { it.key == "max_parallel" }.value))
         assertEquals(400, refuses<Refused> { kid.api.setOption("max_parallel", 100_000L, false) }.code)
-        // a playtime run is on: the PC asks before it gets another target, and nothing changes without a yes
-        val before = option("skip_above_hours")
-        val ask = boss.api.setOption("skip_above_hours", 9.0, false)
+        // before some changes the PC asks, and nothing changes without a yes
+        suspend fun reading() = all.areas.flatMap { it.second }.flatMap { boss.api.optionPage(it.first).sections }.flatMap { it.options }.first { it.key == "mkt_days" }
+        val before = reading()
+        val ask = boss.api.setOption("mkt_days", 1L, false)
         assertTrue(ask.ask.isNotEmpty() && ask.page == null)
-        assertTrue(Option.same(before.value, option("skip_above_hours").value))
-        assertEquals("", boss.api.setOption("skip_above_hours", 9.0, true).ask)
-        assertTrue(Option.same(9, option("skip_above_hours").value))
+        assertTrue(!Option.same(1, before.value) && Option.same(before.value, reading().value))
+        assertEquals("", boss.api.setOption("mkt_days", 1L, true).ask)
+        assertTrue(Option.same(1, reading().value))
+        boss.api.setOption("mkt_days", before.value!!, true)
+        // v3.1.7: what is played stands on the Playtime page, not in the menu; its blocks move with buttons that carry a value
+        assertTrue(all.areas.flatMap { it.second }.none { it.first == "run" || it.first == "boom" })
+        val mix = boss.api.sendOptions(mapOf("plan_active" to "new:mix"), "run", false)
+        val steps = mix.page!!.sections.flatMap { it.options }.filter { it.step.isNotEmpty() }
+        assertTrue(steps.all { it.save && it.button && it.value != null } && steps.map { it.step }.containsAll(listOf("up", "down", "drop", "add", "gone")))
+        val down = steps.first { it.step == "down" }
+        val turned = boss.api.sendOptions(mapOf("plan_active" to "new:mix", down.key to down.value!!), "run", false)
+        assertEquals(setOf("plan_active", down.key), turned.open)
+        fun games(a: OptionAnswer) = a.page!!.sections.flatMap { it.options }.filter { it.key.endsWith(".games") }.map { it.value }
+        assertEquals(games(mix).reversed(), games(turned))
+        assertTrue(boss.api.optionPage("run").sections.flatMap { it.options }.none { it.step == "down" }) // nothing is saved yet
         // rights: the page about the phones is for admins, and a phone that may only read changes nothing
         assertEquals(403, refuses<Refused> { kid.api.optionPage("remote") }.code)
         assertTrue(boss.api.optionPage("remote").sections.flatMap { it.options }.single { it.key == "remote_port" }.lock == "pc")
@@ -332,6 +357,15 @@ class PcTest {
         assertFalse(kid.api.optionMenu().change)
         assertEquals("look", option("max_parallel", kid).lock)
         assertEquals(403, refuses<Refused> { kid.api.setOption("max_parallel", 3L, false) }.code)
+        // v3.1.5: buttons, and what stays on the PC
+        val net = all.areas.flatMap { it.second }.map { it.first }.first { g -> boss.api.optionPage(g).sections.flatMap { it.options }.any { it.key == "net:net_check" } }
+        val there = boss.api.optionPage(net).sections.flatMap { it.options }
+        assertTrue(there.single { it.key == "net:net_check" }.button)
+        assertTrue(there.filter { it.kind == "pc" }.all { it.name.isNotEmpty() && it.hint.isNotEmpty() })
+        val pressed = boss.api.pressOption("net:net_check")
+        assertTrue(pressed.message.isNotEmpty() && pressed.page!!.key == net)
+        assertEquals(403, refuses<Refused> { kid.api.pressOption("net:net_check") }.code)
+        assertEquals(404, refuses<Refused> { boss.api.pressOption("net:net_hist_clear") }.code)
         listOf(kid, boss).forEach { it.api.manage("leave") }
     }
 
@@ -380,13 +414,15 @@ class PcTest {
 
     @Test fun messageRingsWhileTheAppIsClosed() = runBlocking {
         val phone = joined("SIA_FAKE_PC_TLS")
-        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full")) }
+        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full", chatSyncWhat = Prefs.chatShared - "note")) } // the PC shares its own from the start (v3.1.5)
         val got = Collections.synchronizedList(ArrayList<Letter>())
         val line = Line(store, News(store, ring = { _, letter -> got += letter }) { _, _, _, _ -> }, phone.pc.id)
         val job = launch(Dispatchers.IO) { line.run() }
         try {
             val chat = store.chat(phone.pc.id)
             withTimeout(15_000) { while (!chat.now.canWrite("pc")) delay(50) } // the service opens the messenger by itself
+            withTimeout(15_000) { while (line.ok != true || chat.now.out.isNotEmpty()) delay(50) }
+            delay(1000) // the settings have gone back and forth: otherwise the answer comes to the sync below, which does not ring
             assertTrue(chat.write("pc", "moo"))
             chat.sync(phone.api.post)
             withTimeout(15_000) { while (got.isEmpty()) delay(20) }
@@ -439,7 +475,7 @@ class PcTest {
         phone.api.manage("leave")
     }
 
-    /** v5.2.6: this phone lets another one in, and nobody sits at the PC. */
+    /** v2.8.8: this phone lets another one in, and nobody sits at the PC. */
     @Test fun aPhoneBringsInAnotherOne() = runBlocking {
         val boss = joined("SIA_FAKE_PC_ROAD")
         assertEquals(403, refuses<Refused> { boss.api.invite("control", 10, 1) }.code) // only an admin may
@@ -496,7 +532,7 @@ class PcTest {
         val line = Line(store, News(store) { _, _, body, _ -> got += body }, pc.id)
         val job = launch(Dispatchers.IO) { line.run() }
         try {
-            withTimeout(15_000) { while (store.watch(pc.id).lastSeq < 0) delay(20) }
+            withTimeout(15_000) { while (store.watch(pc.id).lastSeq < 0 || line.ok == null) delay(20) } // the line says so a moment after it has saved the news
             assertTrue(got.isEmpty()) // old news stay old
             assertEquals(true, line.ok)
             delay(1000)

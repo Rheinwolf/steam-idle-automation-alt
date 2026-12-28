@@ -1,4 +1,4 @@
-"""Internet outage (v4.8.9): what ran meanwhile, and whether it arrived at Steam afterwards.
+"""Internet outage (v2.5.1): what ran meanwhile, and whether it arrived at Steam afterwards.
 
 Games keep running without the internet and Steam's client keeps achievements on the disk. Whether Steam's
 server really counts the time is not documented, so nothing is taken for granted here: it is measured.
@@ -191,7 +191,7 @@ class Report:
     caught_up: bool = False
     nudged: bool = False            # achievements Steam does not know yet were sent once more
     deadline: float = 0.0
-    seen: bool = False              # marked as read: nobody needs to be told any more (v5.2.3)
+    seen: bool = False              # marked as read: nobody needs to be told any more (v2.8.5)
     parts: list[int] = field(default_factory=list)      # starts of its outages in net_history
     games: dict[int, GameLine] = field(default_factory=dict)
     ach: dict[int, AchLine] = field(default_factory=dict)

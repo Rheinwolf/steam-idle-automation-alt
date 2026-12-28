@@ -1,4 +1,4 @@
-"""Mods that live in their own GitHub repository (v4.0.0).
+"""Mods that live in their own GitHub repository (v1.5.7).
 
 Every mod is developed, versioned and released on its own; this app only connects them. A game in
 ``game_cheats.json`` lists its mods under ``mods``:
@@ -133,7 +133,7 @@ def fetch_latest(mod: dict, timeout: float = 10.0,
 
 
 def latest(mod: dict, settings: object = None, fetch: Callable[[dict], ModRelease] = fetch_latest) -> ModRelease:
-    """v4.5.7: :func:`fetch_latest`, but GitHub is only asked again when the kept answer is too old.
+    """v2.1.4: :func:`fetch_latest`, but GitHub is only asked again when the kept answer is too old.
 
     For the display. An installation asks GitHub itself, so that name and checksum are the ones of this moment.
     """

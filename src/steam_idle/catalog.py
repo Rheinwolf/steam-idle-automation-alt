@@ -1,6 +1,6 @@
-"""The whole Steam catalog, cached ahead of time (v3.6.2).
+"""The whole Steam catalog, cached ahead of time (v1.1.9).
 
-Until v3.6.1 the caches only knew the games of the own library: which game the Steam
+Until v1.1.8 the caches only knew the games of the own library: which game the Steam
 profile counts ("Steam is learning about this game", see :mod:`profile_features`) and how
 many achievements a free package has (``free_cache.json``). Every new game – a new purchase,
 a free package that was just claimed – had to be looked up first.
@@ -18,7 +18,7 @@ app on Steam once, in the background:
 Everything lands in ``steam_catalog.json`` next to the other files (``Documents\\Steam Idle
 Automation``), sorted 0 to infinity. A new game is then already known when it arrives.
 
-v3.6.3: the catalog indexes EVERYTHING – games, demos, DLC, software, videos, soundtracks,
+v1.2.0: the catalog indexes EVERYTHING – games, demos, DLC, software, videos, soundtracks,
 hardware – and knows the store details of every app from ``IStoreBrowseService/GetItems``
 (no key, 200 apps per request): its kind, free or not, price and discount with the package,
 the base game of a DLC / demo, the demos of a game, achievements and trading cards. Demos the
@@ -57,15 +57,15 @@ PAGE_SIZE = 50000
 COUNT_BATCH = 100
 COUNT_DELAY_SECONDS = 0.3       # ~3 requests a second: far below the Web API's daily limit
 DETAILS_BATCH = 200             # GetItems answers 200 apps in well under a second
-DETAILS_DELAY_SECONDS = 1.0     # v3.7.1: 0.5 s drew an HTTP 429 every two minutes
+DETAILS_DELAY_SECONDS = 1.0     # v1.2.8: 0.5 s drew an HTTP 429 every two minutes
 DETAILS_MAX_FAILURES = 8        # failed requests in a row before the details phase gives up
 DETAILS_TTL_SECONDS = 24 * 3600  # store details (price, discount …) are asked again once a day
 DETAILS_FRESH_FOR_FREE = 48 * 3600   # Free Packages trusts catalog prices this long
 STORE_COUNTRY = "DE"
-# v3.9.2: store details carry everything the Store search filters on (reviews, release date,
+# v1.4.9: store details carry everything the Store search filters on (reviews, release date,
 # platforms, tags, categories, developer/publisher). Apps answered before have version 0/1 and
 # are asked once more – about 25 minutes for the whole catalog.
-# v3.9.4: version 3 adds the supported languages (Free Packages fine filter).
+# v1.5.1: version 3 adds the supported languages (Free Packages fine filter).
 DETAILS_VERSION = 3
 TAGS_KEPT = 20                  # the store page shows 20 tags per app, ordered by votes
 PLATFORM_WINDOWS, PLATFORM_MAC, PLATFORM_LINUX, PLATFORM_VR = 1, 2, 4, 8
@@ -97,12 +97,12 @@ class CatalogError(Exception):
     """Steam could not be asked (network error, invalid key …)."""
 
 
-@dataclass(slots=True)   # 300,000 of them stay in memory (v4.4.5)
+@dataclass(slots=True)   # 300,000 of them stay in memory (v2.0.2)
 class CatalogApp(catalog_part.Facts):
     name: str = ""
     modified: int = 0
     achievements: Optional[int] = None   # None = not asked yet, 0 = no achievements
-    # store details (v3.6.3) – details_at 0 = not asked yet
+    # store details (v1.2.0) – details_at 0 = not asked yet
     kind: Optional[int] = None           # EStoreAppType, KIND_NO_STORE = no store entry
     free: bool = False                   # free to play / always free
     price: int = -1                      # cheapest purchase option in cents (-1 = none shown)
@@ -112,10 +112,10 @@ class CatalogApp(catalog_part.Facts):
     store_ach: Optional[bool] = None     # the store page lists "Steam Achievements"
     cards: bool = False                  # the store page lists "Steam Trading Cards"
     details_at: float = 0.0
-    # v3.8.8: "Coming soon" (None = details from before v3.8.8, not asked yet). Steam calls
+    # v1.4.5: "Coming soon" (None = details from before v1.4.5, not asked yet). Steam calls
     # thousands of never-released games "free" – there is nothing to add to an account yet.
     coming_soon: Optional[bool] = None
-    # v3.9.2: what the Store search filters on (dv = DETAILS_VERSION of the answer)
+    # v1.4.9: what the Store search filters on (dv = DETAILS_VERSION of the answer)
     orig: int = -1                       # price before the discount in cents (-1 = none shown)
     released: int = 0                    # Steam release date (Unix time, 0 = unknown)
     rv_pct: int = -1                     # positive reviews in percent (-1 = no reviews)
@@ -126,7 +126,7 @@ class CatalogApp(catalog_part.Facts):
     cats: tuple = ()                     # store category IDs (players, features, controller)
     dev: str = ""                        # developers, comma separated
     pub: str = ""                        # publishers, comma separated
-    langs: tuple = ()                    # v3.9.4: ELanguage numbers the app supports at all
+    langs: tuple = ()                    # v1.5.1: ELanguage numbers the app supports at all
     audio: tuple = ()                    # … and those with full audio
     dv: int = 0
 
@@ -207,7 +207,7 @@ _SHARED_FIELDS = ("modified", "price", "orig", "package", "parent", "released", 
 
 
 def _share(entry: CatalogApp, pool: dict) -> CatalogApp:
-    """v4.4.5: equal values lie in memory once, not once per app (saves about 200 MB for all of Steam)."""
+    """v2.0.2: equal values lie in memory once, not once per app (saves about 200 MB for all of Steam)."""
     for name in _SHARED_FIELDS:
         value = getattr(entry, name)
         if type(value) is tuple:
@@ -266,7 +266,7 @@ class SteamCatalog:
         self.complete = False         # the app list was read to the end at least once
         self.resume_appid = 0         # where an interrupted app-list run goes on
         self._dirty = False
-        self._touched: set[int] = set()   # v4.4.5: entries changed since the last save
+        self._touched: set[int] = set()   # v2.0.2: entries changed since the last save
         self._read_as: Optional[tuple] = None     # how much of it lies in memory; None: nothing was read
         if path is None:
             return
@@ -331,11 +331,11 @@ class SteamCatalog:
     def needs_details(self, now: Optional[float] = None) -> list[int]:
         """Apps whose store details are missing (first) or older than a day (after them, oldest first)."""
         stamp = time.time() if now is None else now
-        # v3.8.8: free apps whose release state is unknown (details from before v3.8.8) count
+        # v1.4.5: free apps whose release state is unknown (details from before v1.4.5) count
         # as never asked – Free Packages leaves them out until it is known.
         never = sorted(a for a, e in list(self.core.items())
                        if not e.details_at or (e.free_now and e.coming_soon is None))
-        # v3.9.2 / v3.9.4: store apps answered by an older version lack some fields
+        # v1.4.9 / v1.5.1: store apps answered by an older version lack some fields
         upgrade = sorted(a for a, e in list(self.core.items())
                          if e.details_at and e.kind is not None and e.kind >= 0 and e.dv < DETAILS_VERSION
                          and not (e.free_now and e.coming_soon is None)
@@ -348,7 +348,7 @@ class SteamCatalog:
     def profile_candidates(self) -> dict[int, int]:
         """Apps the Steam-profile check should visit -> their achievement count.
 
-        v3.7.1: also apps the store says have achievements whose count is not known yet
+        v1.2.8: also apps the store says have achievements whose count is not known yet
         (value 1 = "some"); before, the check stayed on the own library until every count
         was in. Store apps without achievements are left out.
         """
@@ -380,7 +380,7 @@ class SteamCatalog:
     def is_due(self, now: Optional[float] = None, refresh_after: Optional[float] = REFRESH_AFTER_SECONDS) -> bool:
         """True when the catalog was never finished, something is still missing or the last update is a day old.
 
-        v3.7.4: ``refresh_after`` comes from the cache rule in the settings (``None`` = "never": a
+        v1.3.1: ``refresh_after`` comes from the cache rule in the settings (``None`` = "never": a
         finished catalog is only updated by hand, an unfinished one is still completed).
         """
         stamp = time.time() if now is None else now
@@ -421,7 +421,7 @@ class SteamCatalog:
         entry = self.apps.setdefault(appid, CatalogApp())
         before = {name: getattr(entry, name) for name in _SHARED_FIELDS}
         demos = self._take_details(entry, item, now)
-        for name, old in before.items():   # unchanged: keep the shared value, not a copy of it (v4.4.5)
+        for name, old in before.items():   # unchanged: keep the shared value, not a copy of it (v2.0.2)
             if getattr(entry, name) == old:
                 setattr(entry, name, old)
         self._touch(appid, entry)
@@ -483,7 +483,7 @@ class SteamCatalog:
 
     @staticmethod
     def _set_search_fields(entry: CatalogApp, item: dict, release: dict) -> None:
-        """v3.9.2: reviews, release date, platforms, tags, categories, developer and publisher."""
+        """v1.4.9: reviews, release date, platforms, tags, categories, developer and publisher."""
         entry.dv = DETAILS_VERSION
         try:
             entry.released = int(release.get("steam_release_date") or release.get("original_release_date") or 0)
@@ -533,7 +533,7 @@ class SteamCatalog:
             return ", ".join(seen)
 
         entry.dev, entry.pub = names("developers"), names("publishers")
-        # v3.9.4: interface, full audio or subtitles in a language count as "supported"
+        # v1.5.1: interface, full audio or subtitles in a language count as "supported"
         langs: set[int] = set()
         audio: set[int] = set()
         for row in item.get("supported_languages") or []:
@@ -554,7 +554,7 @@ class SteamCatalog:
         return True
 
     def take_live(self, items: dict[int, dict], now: float) -> tuple[list[int], bool]:
-        """v4.2.7: store answers about apps Steam has just changed (:mod:`free_live`).
+        """v1.8.4: store answers about apps Steam has just changed (:mod:`free_live`).
 
         Returns the entries to write with :meth:`save_apps`, and whether the list of free apps is another one now.
         """
@@ -597,7 +597,7 @@ class SteamCatalog:
     def save(self, force: bool = False) -> None:
         """Write what changed since the last save; ``force`` compares and writes the whole catalog.
 
-        v4.4.5: before, every save wrote all 300,000 entries as text into RAM first.
+        v2.0.2: before, every save wrote all 300,000 entries as text into RAM first.
         """
         if (not self._dirty and not force) or self.path is None:
             return
@@ -808,8 +808,8 @@ def update(catalog: SteamCatalog, api_key: str, steam_id: str, *,
         catalog.save()
         prog.with_achievements = len(catalog.achievement_totals())
 
-    # 2. v3.7.1: achievement counts FIRST – the Steam-profile check waits for them. Before
-    #    v3.7.1 they came after the store details of all ~300,000 apps, which a few HTTP 429
+    # 2. v1.2.8: achievement counts FIRST – the Steam-profile check waits for them. Before
+    #    v1.2.8 they came after the store details of all ~300,000 apps, which a few HTTP 429
     #    (or the daily refresh of those details) kept from ever finishing.
     run_counts()
     if should_stop():
@@ -835,7 +835,7 @@ def update(catalog: SteamCatalog, api_key: str, steam_id: str, *,
             if failures >= DETAILS_MAX_FAILURES:
                 prog.error = ERR_NETWORK
                 break
-            # v3.7.1: a 429 slows down (1, 2, 3 … minutes) instead of ending the run after five
+            # v1.2.8: a 429 slows down (1, 2, 3 … minutes) instead of ending the run after five
             sleep(min(300.0, 60.0 * failures) if "429" in str(exc) else 10.0 * failures)
             continue
         failures = 0
@@ -888,7 +888,7 @@ def list_seconds_left(prog: CatalogProgress) -> float:
     return 60.0 if prog.phase == PHASE_LIST else 0.0
 
 
-# -- other tabs reading from the catalog (v3.6.3) ------------------------------------------
+# -- other tabs reading from the catalog (v1.2.0) ------------------------------------------
 
 FREE_KINDS = {"games": 0, "demos": 1, "mods": 2, "dlc": 4, "software": 6, "soundtracks": 11}
 
@@ -900,7 +900,7 @@ def free_candidates(catalog: SteamCatalog, kinds: set[int], *, only_achievements
 
     Free Packages adds them to its list next to the store search (free DLC that the search
     hides, -100 % giveaways …). Only fresh store details count – prices change.
-    v3.8.8: unreleased apps ("Coming soon") and apps whose release state is not known yet are
+    v1.4.5: unreleased apps ("Coming soon") and apps whose release state is not known yet are
     left out – Steam calls them free, but there is no licence to add (4,600+ in Tobias' catalog).
     """
     stamp = time.time() if now is None else now
@@ -949,7 +949,7 @@ def stats(catalog: SteamCatalog, owned: Optional[set[int]] = None) -> CatalogSta
         st.by_kind[name] = st.by_kind.get(name, 0) + 1
         if e.details_at:
             st.with_details += 1
-        if e.free_now and e.coming_soon is not True:   # v3.8.8: unreleased apps are not "free now"
+        if e.free_now and e.coming_soon is not True:   # v1.4.5: unreleased apps are not "free now"
             st.free_now += 1
         if e.free and e.kind is not None and e.kind >= 0:
             st.free_to_play += 1

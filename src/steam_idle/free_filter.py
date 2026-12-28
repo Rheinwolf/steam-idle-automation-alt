@@ -1,4 +1,4 @@
-"""Fine filter for Free Packages (v3.9.4): rating, tags and languages, plus the pause while you play.
+"""Fine filter for Free Packages (v1.5.1): rating, tags and languages, plus the pause while you play.
 
 The Store search only knows content kinds and two features. Everything here looks at the app's
 store details instead: positive reviews in percent, number of reviews, tag IDs and supported

@@ -1,4 +1,4 @@
-"""Switching between own Steam accounts (v4.0.2): files, order, rollback, crash recovery, window."""
+"""Switching between own Steam accounts (v1.5.9): files, order, rollback, crash recovery, window."""
 
 import json
 import os

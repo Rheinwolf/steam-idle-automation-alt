@@ -11,14 +11,14 @@
 ; else keeps running. In a silent Setup (the Windows Setup runs the normal
 ; Setup silently) there is nobody to ask: the program is closed directly.
 ;
-; v3.9.3: the bridge of an AI app ("SteamIdleAutomation.exe --mcp", started and
+; v1.5.0: the bridge of an AI app ("SteamIdleAutomation.exe --mcp", started and
 ; kept running by Claude Desktop & co.) is NOT "the program is running". It has
 ; no window, the user cannot see it, and closing it makes the AI app complain.
 ; It stays alive: SiaSetAside renames the files it uses to <name>.sia-old
 ; (Windows allows that for files in use), so the new ones can take their place.
 ; The AI app starts the new version by itself the next time.
 ;
-; v4.1.6: a running window that shows the sign "Global\SiaLive-<pid>" does not have
+; v1.7.3: a running window that shows the sign "Global\SiaLive-<pid>" does not have
 ; to be closed at all. Setup writes a request file into the program folder, the
 ; program lets go of its games, closes its window and waits; the games keep running.
 ; Setup swaps the files (those in use are set aside), deletes the request, and the
@@ -26,7 +26,7 @@
 ; as before. The other side: src/steam_idle/setup_live.py
 ; (same names!).
 ;
-; v5.0.9: a program that has ended can stay in the list of Windows, when a driver never lets
+; v2.7.1: a program that has ended can stay in the list of Windows, when a driver never lets
 ; go of its last thread. Nobody can close it, only a restart of Windows removes it. Windows
 ; knows its exit code already (SiaEnded): it does not count as running, and files it still
 ; holds are set aside like those of an AI bridge.
@@ -85,7 +85,7 @@ function SiaExitCodeOf(Process: THandle; var Code: Cardinal): BOOL;
 function SiaCloseHandle(Handle: THandle): BOOL;
   external 'CloseHandle@kernel32.dll stdcall';
 
-{ v5.0.9: has this process ended, although Windows still lists it? In doubt: no. }
+{ v2.7.1: has this process ended, although Windows still lists it? In doubt: no. }
 function SiaEnded(const Id: String): Boolean;
 var
   Process: THandle;
@@ -187,7 +187,7 @@ begin
             if (Pos('steam_worker', Lowercase(Exes[I])) = 1) or (Pos(' --worker', CommandLine) > 0) then
               SiaWorkerPids := SiaWorkerPids + Id + ' '
             else if (CommandLine = '') or (Pos(' --cli', CommandLine) > 0) or (Pos(' --apply-update', CommandLine) > 0)
-                    or (Pos(' --update-', CommandLine) > 0) then  { v4.2.0: --update-task, --update-permission }
+                    or (Pos(' --update-', CommandLine) > 0) then  { v1.7.7: --update-task, --update-permission }
               SiaOtherPids := SiaOtherPids + Id + ' '
             else
               SiaWindowPids := SiaWindowPids + Id + ' ';
@@ -292,7 +292,7 @@ begin
   end;
 end;
 
-{ v5.0.9: a program that has just ended needs a moment to disappear. One that stays
+{ v2.7.1: a program that has just ended needs a moment to disappear. One that stays
   does not stop the Setup: SiaSetAside takes care of its files. }
 procedure SiaWaitEnded(const Dirs, Exes: TArrayOfString);
 var
@@ -429,14 +429,14 @@ begin
     if CompareText(ParamStr(I), Name) = 0 then Result := True;
 end;
 
-{ v3.9.3: started by the program's own update window (/SIAUPDATE). The program
+{ v1.5.0: started by the program's own update window (/SIAUPDATE). The program
   is closing itself right now and the user already agreed: do not ask again. }
 function SiaFromUpdater(): Boolean;
 begin
   Result := SiaHasParam('/SIAUPDATE');
 end;
 
-{ ---- v4.1.6: update while the program runs ------------------------------- }
+{ ---- v1.7.3: update while the program runs ------------------------------- }
 
 { Exactly one window runs from Dir and it knows this conversation: its process
   id. A second window, the server mode or an older version: '' (close it). }

@@ -29,6 +29,8 @@ import io.github.rheinwolf.steamidle.remote.core.startSync
 import io.github.rheinwolf.steamidle.remote.core.stopSync
 import io.github.rheinwolf.steamidle.remote.core.strings
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.core.seenSync
+import io.github.rheinwolf.steamidle.remote.core.trustSync
 import io.github.rheinwolf.steamidle.remote.core.widenSync
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
@@ -61,6 +63,7 @@ class ChatSyncTest {
     private fun view(s: ChatState) = JSONObject().put("on", s.sync.on).put("since", s.sync.since).put("asks", JSONArray(s.asking)).put("wanted", JSONObject(s.sync.wanted))
         .put("v", JSONObject(s.sync.values.mapValues { it.value.text })).put("w", JSONObject(s.sync.values.mapValues { it.value.at }))
         .put("pals", JSONObject(s.sync.pals.mapValues { (_, p) -> JSONArray(listOf(p.part.ordinal, p.due, p.told, p.groups, p.lag)) })).put("wide", s.sync.wide.ordinal).put("more", s.sync.offersMore)
+        .put("was", s.sync.was?.let { JSONObject(it) } ?: JSONObject.NULL)
 
     @Test fun playsLikeThePc() {
         val v = JSONObject(File("../../../tests/fixtures/shared/chat_sync_play.json").readText())
@@ -78,6 +81,8 @@ class ChatSyncTest {
                     "hear" -> s.hearSync(step.text("from"), step.obj("c"), t)
                     "own" -> s.own(step.obj("set").let { o -> o.keys().asSequence().associateWith { o.getString(it) } }, step.strings("skip").toSet(), step.getBoolean("groups"), t)
                     "join" -> s.joinSync(who, t)
+                    "trust" -> s.trustSync(who, t)
+                    "seen" -> s.seenSync()
                     "refuse" -> s.refuseSync(who, t)
                     "start" -> s.startSync(t)
                     "invite" -> s.inviteSync(who)
@@ -168,6 +173,21 @@ class ChatSyncTest {
         assertFalse(bert.now.canChange(g))
     }
 
+    /** v3.1.5: the own PC needs no yes. What was set here is kept until somebody has read the notice, and a no counts for good. */
+    @Test fun thePcNeedsNoYes() {
+        val anna = all.getValue("anna"); val bert = all.getValue("bert")
+        anna.trusts = true
+        prefs["anna"] = Prefs(chatKeepDays = 90); prefs["pc"] = Prefs(chatKeepDays = 7)
+        round(); all.getValue("pc").startSync(); round()
+        assertEquals(listOf(true, false), listOf(anna.now.sync.on, bert.now.sync.on))
+        assertEquals(7, prefs.getValue("anna").chatKeepDays)
+        assertEquals("90", anna.now.sync.was!!["keep"])
+        anna.seenSync()
+        assertEquals(null, anna.now.sync.was)
+        anna.stopSync(); all.getValue("pc").inviteSync("anna"); time += 5; round()
+        assertFalse(anna.now.sync.on)
+    }
+
     @Test fun everythingElseToo() {
         prefs["bert"] = Prefs(chatSyncMore = Prefs.topics - "ping")
         together(); time += 5
@@ -178,7 +198,7 @@ class ChatSyncTest {
         assertEquals(listOf(true, -1, 1), listOf(bert.notifyStarted, bert.logEvery, bert.pingCount))
     }
 
-    /** Whoever agreed to v5.3.3 agreed to the messenger, not to more. */
+    /** Whoever agreed to v2.9.5 agreed to the messenger, not to more. */
     @Test fun askedOnceMore() {
         together()
         for (c in all.values) c.widenSync(false)
@@ -200,16 +220,23 @@ class ChatSyncTest {
             assertEquals(name, Prefs(), Prefs().with(name, text))
         }
         assertEquals(setOf("log_lines", "log_source", "log_every", "log_replay", "log_speed"), Prefs(chatSyncMore = Prefs.topics - "log").kept())
-        val q = Prefs(road = "only", pingCount = 3, logSource = "app", termSpeed = 0, updateMode = "off", updateBack = "keep", roadMinutes = 60, nameMaker = true, netIpAsk = false, chatSyncMore = setOf("log"))
+        // the same names as in AppPrefs.swift: what the phones share has to arrive on both (v3.1.4)
+        for (name in listOf("island_on", "island_play", "island_ach", "island_free", "island_stop", "island_clock", "app_refresh", "app_confirm", "app_rank", "shade")) assertTrue(name, name in Prefs().shared())
+        // the topic that came with an update joins in where everything was shared, and only there
+        fun before(topics: Set<String>) = Prefs.of(JSONObject().put("chatSyncMore", org.json.JSONArray(topics)))
+        assertEquals(Prefs.topics, before(Prefs.topics - "island").chatSyncMore)
+        assertEquals(setOf("log"), before(setOf("log")).chatSyncMore)
+        assertEquals(Prefs.topics - "island", Prefs.of(Prefs(chatSyncMore = Prefs.topics - "island").json()).chatSyncMore)
+        val q = Prefs(liveUpdate = false, livePlaytime = false, liveAchievements = false, liveFree = true, liveButton = false, liveClock = false, refreshSeconds = 60, confirmStop = true, rankView = "known", chatShade = false, road = "only", pingCount = 3, logSource = "app", termSpeed = 0, updateMode = "off", updateBack = "keep", roadMinutes = 60, nameMaker = true, netIpAsk = false, chatSyncMore = setOf("log"))
         assertEquals(q, Prefs.of(q.json()))
         assertEquals(q.copy(chatSyncMore = Prefs.topics), Prefs().sharing(q))
-        for ((name, text) in listOf("road_way" to "never", "log_lines" to "7", "log_speed" to "", "news_tests" to "yes", "island_on" to "1")) assertNull(Prefs().with(name, text))
+        for ((name, text) in listOf("road_way" to "never", "log_lines" to "7", "log_speed" to "", "news_tests" to "yes", "island_on" to "yes")) assertNull(Prefs().with(name, text))
         val p = Prefs(chatNote = "full", chatReceipts = false, chatSecret = true, chatBurn = 3600, chatKeepDays = 90, chatKeyDays = 1, chatShots = true)
         assertEquals(p, Prefs().sharing(p))
         assertEquals(p, Prefs.of(p.json()))
         assertEquals(Prefs.chatShared, Prefs.of(JSONObject()).chatSyncWhat)
         assertEquals(emptySet<String>(), Prefs.of(Prefs(chatSyncWhat = emptySet()).json()).chatSyncWhat)
-        for ((name, text) in listOf("note" to "loud", "burn" to "7", "burn" to "060", "receipts" to "yes", "shade" to "1")) assertNull(Prefs().with(name, text))
+        for ((name, text) in listOf("note" to "loud", "burn" to "7", "burn" to "060", "receipts" to "yes", "shade" to "yes")) assertNull(Prefs().with(name, text))
     }
 
     @Test fun onePhoneWithTwoPcs() {

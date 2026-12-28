@@ -1,4 +1,4 @@
-"""News about updates (v4.7.3): as a notification of Windows, in the window, or both.
+"""News about updates (v2.3.5): as a notification of Windows, in the window, or both.
 
 Windows can keep notifications to itself (switched off, focus session). Then the notice appears in the
 window as well, so that nothing gets lost.

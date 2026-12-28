@@ -1,4 +1,4 @@
-"""Python's clean-up of reference circles, only in the window's thread (v4.7.0).
+"""Python's clean-up of reference circles, only in the window's thread (v2.2.8).
 
 By itself Python cleans up in whichever thread happens to create the next object. If that was the engine's thread
 while the window was just building something, it could take a half-made Qt object apart: Qt objects belong to
@@ -6,7 +6,7 @@ the window's thread, and now and then the program crashed right after the start 
 
 So ``main()`` switches the automatic clean-up off before the first window, and a timer in the window's thread does it
 instead: the new objects often (a millisecond or so), everything only while nobody is using the window. It stays off
-until the process has ended (v5.0.0): while the program closes, other threads are still at work next to dead windows.
+until the process has ended (v2.6.2): while the program closes, other threads are still at work next to dead windows.
 
 Analogy: the cleaner no longer walks in whenever somebody drops a sheet of paper, but comes round between two scenes.
 """

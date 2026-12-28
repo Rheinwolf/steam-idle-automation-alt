@@ -1,4 +1,4 @@
-"""v4.4.9: talks to App Store Connect and AltStore PAL for the iPhone app (guide: docs/APPLE.md).
+"""v2.0.6: talks to App Store Connect and AltStore PAL for the iPhone app (guide: docs/APPLE.md).
 
   apple_connect.py has-build <version>        exit 0 when this version is already uploaded
   apple_connect.py look                       what Apple knows about the app right now
@@ -191,7 +191,7 @@ class Connect:
     def _texts(self, version: str, news: str) -> None:
         for loc in self.call("GET", f"/v1/appStoreVersions/{version}/appStoreVersionLocalizations")["data"]:
             german = loc["attributes"]["locale"].startswith("de")
-            texts = {"description": ABOUT_DE if german else ABOUT, "supportUrl": REPO + "/issues"}
+            texts = {"description": ABOUT_DE if german else ABOUT, "supportUrl": REPO + "/blob/main/SUPPORT.md"}
             entry = {"type": "appStoreVersionLocalizations", "id": loc["id"]}
             path = f"/v1/appStoreVersionLocalizations/{loc['id']}"
             try:
@@ -344,7 +344,7 @@ def site(connect: Connect, version: str, out: Path, developer: str) -> None:
 
 
 def clean_version(text: str) -> str:
-    """"4.4.9" built again from its three numbers, or "" when it is anything else."""
+    """"2.0.6" built again from its three numbers, or "" when it is anything else."""
     parts = text.split(".")
     if len(parts) != 3 or not all(p.isascii() and p.isdigit() and len(p) <= 3 for p in parts):
         return ""
@@ -357,7 +357,7 @@ def main(argv: list[str]) -> int:
         return 2
     version = clean_version(argv[1]) if len(argv) > 1 else ""
     if argv[0] != "look" and not version:
-        print("::error::version must look like 4.4.9")
+        print("::error::version must look like 2.0.6")
         return 2
     connect = Connect()
     try:

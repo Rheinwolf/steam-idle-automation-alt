@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// v4.8.9: the PC lost its internet. While that lasts, and for a day after it, the first page says so.
+/// v2.5.1: the PC lost its internet. While that lasts, and for a day after it, the first page says so.
 struct NetCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d

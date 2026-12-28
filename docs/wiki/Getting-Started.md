@@ -9,7 +9,7 @@
 
 You can close the window at any time. Running games stop cleanly, and the next start continues where you left off.
 
-## Setup assistant: step by step through the most important settings (5.2.9)
+## Setup assistant: step by step through the most important settings (2.9.1)
 
 - **At the first start** it asks one question at a time, in nine short steps: language, Steam account, playtime, look, phone, AI, pictures and what closing the window does. Good suggestions are already chosen or marked “recommended”.
 - **Nothing is a must:** “Skip” closes it at any time, and everything can be changed later in the settings. Those who already use the program are not bothered. You find it again at any time in the settings under “General”.
@@ -45,7 +45,7 @@ You can close the window at any time. Running games stop cleanly, and the next s
 
 Details for every field: [Settings reference](Settings-Reference).
 
-## The new window runs smoothly (4.5.0)
+## The new window runs smoothly (2.0.7)
 
 - **Designs and pages:** a new design no longer freezes the window. What you see changes at once, the rest follows. Pages and menus open without a slow animation, and large groups of settings build up bit by bit.
 - **Running light:** a slow comet now glides evenly instead of moving in jerks.

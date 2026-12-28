@@ -1,4 +1,4 @@
-"""Every phone by itself (v4.9.5): own key, own rights, signing off at home and on the road."""
+"""Every phone by itself (v2.5.7): own key, own rights, signing off at home and on the road."""
 from __future__ import annotations
 
 import contextlib
@@ -42,7 +42,7 @@ class Program:
         self.saves = 0
         self.phones = ph.Phones(lambda: self.s, self.save, self.renew, clock=lambda: self.now)
         self.bridge = FakeBridge()
-        self.server = rs.RemoteServer(self.bridge, version="4.9.5", phones=self.phones)
+        self.server = rs.RemoteServer(self.bridge, version="2.5.7", phones=self.phones)
         info = None
         if tls:
             tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
@@ -85,7 +85,7 @@ class Phone:
 
     def join(self, header: str):
         return self.p.ask(header, "POST", "phones", {"do": "join", "secret": self.secret, "name": self.name, "model": "Pixel 10",
-                                                     "os": "Android 17", "app": "4.9.5"})
+                                                     "os": "Android 17", "app": "2.5.7"})
 
     @property
     def header(self) -> str:
@@ -196,7 +196,7 @@ class ListTest(unittest.TestCase):
     def test_the_key_to_the_box(self):
         access = rr.new_key()
         key = ph.road_access(access, "abcdefgh1234")
-        self.assertTrue(rr._key_bytes(key))                 # phone apps before v4.9.5 take it as well
+        self.assertTrue(rr._key_bytes(key))                 # phone apps before v2.5.7 take it as well
         self.assertNotEqual(key, ph.road_access(access, "abcdefgh1235"))
         self.assertEqual(rr._key_bytes(key)[:8].hex(), ph.road_name("abcdefgh1234"))
 
@@ -224,7 +224,7 @@ class HomeTest(unittest.TestCase):
         self.assertEqual(phone.join("Bearer " + CODE)[1]["phone"]["id"], phone.id)
         self.assertEqual(len(self.list.rows()), 1)
         self.assertEqual(row["patch"], "")
-        body = {"do": "join", "secret": phone.secret, "patch": "2026-12-05"}            # it says so since v5.3.2, and after every update
+        body = {"do": "join", "secret": phone.secret, "patch": "2026-12-05"}            # it says so since v2.9.4, and after every update
         self.assertEqual(self.p.ask(phone.header, "POST", "phones", body)[1]["phone"]["patch"], "2026-12-05")
         self.p.ask(phone.header, "POST", "phones", {**body, "patch": "yesterday"})
         self.list.tick()
@@ -513,7 +513,7 @@ class RoadTest(unittest.TestCase):
         news = []
         self.p.phones.on_new.append(news.append)
         way, secret = self.link(), rr.new_key()
-        me = {"do": "join", "secret": secret, "name": "Far away", "model": "Pixel", "os": "Android", "app": "5.1.0"}
+        me = {"do": "join", "secret": secret, "name": "Far away", "model": "Pixel", "os": "Android", "app": "2.7.2"}
         for method, path, body in (("GET", "status", None), ("POST", "action", {"action": "idle_start"}), ("GET", "relay", None),
                                    ("POST", "phones", {"do": "remove", "id": ph.SHARED}), ("POST", "phones", {"do": "leave"}),
                                    ("POST", "phones", ["join"])):
@@ -537,7 +537,7 @@ class RoadTest(unittest.TestCase):
         self.assertEqual(self.p.phones.rows()[0]["way"], "cloudflare")
 
     def test_a_phone_brings_in_another_one(self):
-        """v5.2.6: both are far away, nobody sits at the PC."""
+        """v2.8.8: both are far away, nobody sits at the PC."""
         self.on()
         boss, kid = Phone(self.p, "Boss", "admin"), Phone(self.p, "Kid")
         self.told()

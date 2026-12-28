@@ -1,4 +1,4 @@
-"""The rank hunter inside the engine (v4.3.8): hourly samples of the total and the daily look at the ladder."""
+"""The rank hunter inside the engine (v1.9.5): hourly samples of the total and the daily look at the ladder."""
 from __future__ import annotations
 
 import dataclasses
@@ -179,7 +179,7 @@ def ask_ladder(keeper: rh.Keeper, s: cfg.Settings, by_hand: bool = True) -> bool
 
 @dataclass(frozen=True)
 class Asking:
-    """What the button of Steam Ladder can do right now (v5.3.8)."""
+    """What the button of Steam Ladder can do right now (v3.0.0)."""
 
     busy: bool
     error: str          # code of the last look, "" = it worked

@@ -139,7 +139,7 @@ class FilterPanel(SidePanel):
 
     # -- values ----------------------------------------------------------------------------------------
     def _by_hand(self, look: Callable[[], Any]) -> None:
-        """v4.4.0: a look asked for by hand ends the rest after "Stop everything"."""
+        """v1.9.7: a look asked for by hand ends the rest after "Stop everything"."""
         self.win.live.post(lambda: self.win.live.engine.by_hand("free"))
         look()
 

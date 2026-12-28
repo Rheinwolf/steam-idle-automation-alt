@@ -61,7 +61,7 @@ private class Way(val far: Boolean, val until: Long)
  * With a secret every call carries a one-time code instead of the pairing code. A PC that does not answer is looked for
  * in the home network, or asked through the mailbox. A command is never sent twice.
  *
- * Since v4.9.5 the shared pairing code only opens the door: the phone brings a secret of its own ([settle]) and signs
+ * Since v2.5.7 the shared pairing code only opens the door: the phone brings a secret of its own ([settle]) and signs
  * with that from then on, so the PC can give it rights of its own and sign off this phone alone.
  *
  * [keep] stores what the PC taught about itself.
@@ -112,11 +112,11 @@ class Api(
         /** What a new phone brings to the PC: the [key] it signs with from now on, and how it is shown there. */
         private fun joining(key: String) = facts().put("do", "join").put("secret", key)
         private fun facts() = JSONObject().put("name", ThisPhone.name).put("model", ThisPhone.shown).put("os", "Android ${Build.VERSION.RELEASE}")
-            .put("patch", Build.VERSION.SECURITY_PATCH.orEmpty()).put("app", BuildConfig.VERSION_NAME) // the patch since v5.3.2: Pixels only say "17", this day tells how new it is
+            .put("patch", Build.VERSION.SECURITY_PATCH.orEmpty()).put("app", BuildConfig.VERSION_NAME) // the patch since v2.9.4: Pixels only say "17", this day tells how new it is
         /** The same as one line, to notice that something of it changed. */
         fun line() = facts().let { f -> listOf("name", "model", "os", "patch", "app").joinToString("\n") { f.text(it) } }
 
-        /** Pairs through the mailbox (v5.1.0): the PC lets this phone in with its own [key] and tells what it would have learned at home. */
+        /** Pairs through the mailbox (v2.7.2): the PC lets this phone in with its own [key] and tells what it would have learned at home. */
         suspend fun join(invite: RelayWay, key: String): JSONObject {
             val (code, json) = try {
                 Relay.call(invite, invite.access, "POST", "/api/v1/phones", joining(key), clocks[invite.url] ?: 0) { clocks[invite.url] = it }
@@ -177,11 +177,15 @@ class Api(
             if (wait > 0) put("wait", "$wait")
         }, wait = wait),
     )
+    /** What the PC makes of a spoken sentence (v3.1.1). It only answers, nothing happens yet. */
+    suspend fun voice(heard: String, lang: String) = Heard(call("GET", "voice", mapOf("q" to heard, "lang" to lang)))
+    /** Names of games, so that the speech recognition expects them. */
+    suspend fun voiceHints() = call("GET", "voice").strings("hints")
     suspend fun push() = PushInfo(call("GET", "push"))
     suspend fun steamLogin() = LoginInfo(call("GET", "steam_login"))
     suspend fun road(): RelayWay? = RelayWay.of(call("GET", "relay"))
     suspend fun pairingSecret() = call("GET", "pairing").text("secret")
-    /** The PC's addresses and its outages, the newest [limit] of them (PC v5.2.3+). */
+    /** The PC's addresses and its outages, the newest [limit] of them (PC v2.8.5+). */
     suspend fun net(limit: Int) = NetBook(call("GET", "net", mapOf("limit" to "$limit")))
     /** The report about an outage was read here. */
     suspend fun readNet(id: Long) { call("POST", "net", body = JSONObject().put("do", "read").put("id", id)) }
@@ -190,20 +194,26 @@ class Api(
     /** All paired phones and the shared code (null while nobody uses it); only an admin phone gets them. */
     suspend fun phones() = Fleet(call("GET", "phones"))
 
-    // the settings of the program (v5.3.6), in the language of this phone
-    private suspend fun options(vararg more: Pair<String, String>) = call("GET", "settings", mapOf("lang" to Texts.language, *more))
+    // the settings of the program (v2.9.8), in the language of this phone
+    private suspend fun options(vararg more: Pair<String, String>) = call("GET", "settings", mapOf("lang" to Texts.language, "parts" to "1", "saves" to "1", "steps" to "1", *more)) // this app knows buttons and what is only on the PC (v3.1.5), the Save button (v3.1.6) and the blocks of Playtime (v3.1.7)
     suspend fun optionMenu() = OptionMenu(options())
     suspend fun optionPage(key: String) = OptionPage(options("group" to key))
     suspend fun findOptions(words: String) = OptionHits(options("q" to words))
     suspend fun setOption(key: String, value: Any, sure: Boolean) = OptionAnswer(call("POST", "settings", body = JSONObject()
-        .put("key", key).put("value", if (value is List<*>) JSONArray(value) else value).put("lang", Texts.language).put("sure", sure)))
-    /** A QR code that lets another phone in, only for an admin phone (PC v5.2.6+). The one before is void. */
+        .put("key", key).put("value", if (value is List<*>) JSONArray(value) else value).put("lang", Texts.language).put("sure", sure).put("parts", true).put("saves", true).put("steps", true)))
+    /** v3.1.6: the page as it would look with these values ([save] = false: the PC keeps nothing), or all of them saved in one go. */
+    suspend fun sendOptions(values: Map<String, Any>, group: String, save: Boolean) = OptionAnswer(call("POST", "settings", body = JSONObject()
+        .put(if (save) "values" else "try", JSONObject().apply { values.forEach { (k, v) -> put(k, if (v is List<*>) JSONArray(v) else v) } })
+        .put("group", group).put("lang", Texts.language).put("parts", true).put("saves", true).put("steps", true)))
+    /** Presses a button of the settings on the PC (v3.1.5). */
+    suspend fun pressOption(key: String) = OptionAnswer(call("POST", "settings", body = JSONObject().put("action", key).put("lang", Texts.language).put("parts", true).put("saves", true).put("steps", true)))
+    /** A QR code that lets another phone in, only for an admin phone (PC v2.8.8+). The one before is void. */
     suspend fun invite(role: String, minutes: Int, count: Int) =
         Invitation(call("POST", "phones", body = JSONObject().put("do", "invite").put("role", role).put("minutes", minutes).put("count", count)).obj("invite"))
     /** `rename`, `role` or `remove` another phone, `leave` with this one. */
     suspend fun manage(what: String, id: String = "", vararg more: Pair<String, String>) { call("POST", "phones", body = JSONObject(mapOf("do" to what, "id" to id, *more))) }
 
-    /** Gets this phone a key of its own, tells the PC when its name or Android changed (v5.2.5), and gets the way to the mailbox that belongs to it. [p] and [s]: what the PC just said. */
+    /** Gets this phone a key of its own, tells the PC when its name or Android changed (v2.8.7), and gets the way to the mailbox that belongs to it. [p] and [s]: what the PC just said. */
     suspend fun settle(p: Ping, s: Status) {
         var me = s.me
         val told = line(); val first = !pc.own
@@ -225,7 +235,7 @@ class Api(
     suspend fun action(name: String, extra: Map<String, Any> = emptyMap()): String =
         call("POST", "action", body = JSONObject(extra).put("action", name)).text("message")
 
-    /** Asks the PC for a key of the self-destruct mode; its timer starts there, right now (v5.0.4). [clock] is read after the answer. */
+    /** Asks the PC for a key of the self-destruct mode; its timer starts there, right now (v2.6.6). [clock] is read after the answer. */
     suspend fun arm(clock: () -> Long): Armed = call("POST", "action", body = JSONObject().put("action", "boom_arm")).let { Armed(it, clock()) }
 
     /** The messenger: the PC is the post office and only sees sealed letters. */

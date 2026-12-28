@@ -197,7 +197,7 @@ class CatalogMixin:
         self._status_changed()
 
     def _catalog_memory(self) -> None:
-        """v4.4.5: read the catalog again if it lies in memory another way than chosen (not during its update)."""
+        """v2.0.2: read the catalog again if it lies in memory another way than chosen (not during its update)."""
         catalog_part.configure(self.settings)
         cat = self.catalog
         if cat is None or self._cat_running or self._cat_loading or cat.fits_memory():
@@ -725,7 +725,7 @@ class CatalogMixin:
         return found
 
     def achievement_table(self, view: Any) -> Optional[ach_reach.Table]:
-        """v4.6.4: library, with every free package, all of Steam. The last two come from a thread of their own."""
+        """v2.2.1: library, with every free package, all of Steam. The last two come from a thread of their own."""
         s, cat = self.settings, self.catalog
         if not s.ach_table_on:
             return None

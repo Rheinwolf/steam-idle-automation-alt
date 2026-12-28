@@ -1,6 +1,6 @@
 """QR codes for pairing the phone, made by the package ``qrcodegen`` (Project Nayuki, MIT).
 
-Until v4.1.0 a copy of that file lay in this folder. The package is a normal dependency now
+Until v1.6.7 a copy of that file lay in this folder. The package is a normal dependency now
 (requirements.txt); its licence text is in ``third_party/qrcodegen/LICENSE.md``. The program files
 always contain it. A source start without it still works: the code can be typed by hand.
 """

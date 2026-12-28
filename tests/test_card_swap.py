@@ -1,4 +1,4 @@
-"""Swapping spare cards with friends (v5.0.3): the rules, the people, what is read and that nothing is ever sent."""
+"""Swapping spare cards with friends (v2.6.5): the rules, the people, what is read and that nothing is ever sent."""
 import io
 import json
 import re

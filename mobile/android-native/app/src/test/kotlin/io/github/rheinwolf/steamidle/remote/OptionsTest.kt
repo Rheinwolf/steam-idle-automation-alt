@@ -18,8 +18,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
+import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.Option
+import io.github.rheinwolf.steamidle.remote.core.OptionPage
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.t
@@ -27,8 +29,10 @@ import io.github.rheinwolf.steamidle.remote.ui.AppTheme
 import io.github.rheinwolf.steamidle.remote.ui.OptionGroupPage
 import io.github.rheinwolf.steamidle.remote.ui.OptionMenuPage
 import io.github.rheinwolf.steamidle.remote.ui.Page
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeNotNull
 import org.junit.Rule
 import org.junit.Test
@@ -39,7 +43,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 import java.util.Locale
 
-/** The settings of the program (v5.3.6) as the real server describes them, on a narrow phone. Needs SIA_FAKE_PC_ADMIN, see [PcTest]. */
+/** The settings of the program (v2.9.8) as the real server describes them, on a narrow phone. Needs SIA_FAKE_PC_ADMIN, see [PcTest]. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w360dp-h30000dp-420dpi")
 class OptionsTest {
@@ -81,7 +85,7 @@ class OptionsTest {
         for (language in listOf("de", "ru", "ja", "ar")) {
             rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)) }
             runBlocking { m.loadOptionMenu() }
-            for ((group, _) in m.optionMenu!!.areas.flatMap { it.second }) {
+            for (group in m.optionMenu!!.areas.flatMap { it.second }.map { it.first } + "run") { // the Playtime page is not in the menu (v3.1.7)
                 runBlocking { m.loadOptions(group) }
                 rule.runOnIdle { now = "$language $group" }
                 draw()
@@ -90,6 +94,63 @@ class OptionsTest {
             }
         }
         assertEquals(emptyList<String>(), bad.distinct())
+    }
+
+    /** v3.1.6: what builds the list anew waits here for "Save"; then all of it goes out in one go. */
+    @Test fun theSaveButton() {
+        val m = model()
+        Texts.load(rule.activity, Locale.ENGLISH)
+        fun on(page: OptionPage) = page.sections.flatMap { it.options }.associateBy { it.key }
+        fun here() = on(m.optionPages.getValue("run"))
+        fun onPc() = runBlocking { on(Api(m.current!!).optionPage("run")) }
+        fun number(v: Any?) = (v as Number).toDouble()
+        rule.setContent { AppTheme(false) { OptionGroupPage(m, "run", PaddingValues()) } }
+        wait { m.optionPages["run"] != null }
+        val before = onPc()
+        fun Map<String, Option>.at(end: String) = entries.first { it.key.startsWith("plan.") && it.key.endsWith(".b1.$end") }.value
+        val field = before.at("hours").key; val goal = before.at("goal").key
+        val minutes = number(before.getValue(field).value); val new = minutes + 3
+        assertTrue(before.getValue(field).save && !before.getValue("max_parallel").save)
+        rule.onNodeWithText(t("pcset_drop")).assertDoesNotExist()
+
+        listOf(new + 2, new + 1, new).forEach { v -> m.viewModelScope.launch { m.setOption(field, v.toLong()) } } // three quick taps
+        wait { m.optionDrafts.size == 1 && number(here().getValue(field).value) == new }
+        m.viewModelScope.launch { m.setOption(before.at("order").key, "random") }
+        wait { m.optionDrafts.size == 2 && here().at("order").value == "random" }
+        assertEquals(minutes, number(onPc().getValue(field).value), 0.0)
+        rule.onNodeWithText(t("pcset_open", "2")).assertExists()
+
+        rule.onNodeWithText(t("pcset_drop")).performClick()
+        wait { m.optionDrafts.isEmpty() && number(here().getValue(field).value) == minutes }
+        rule.onNodeWithText(t("pcset_drop")).assertDoesNotExist()
+
+        m.viewModelScope.launch { m.setOption(field, new.toLong()) }
+        wait { m.optionDrafts.size == 1 && number(here().getValue(field).value) == new }
+        m.viewModelScope.launch { m.setOption(field, minutes.toLong()) } // back by hand: nothing waits
+        wait { m.optionDrafts.isEmpty() }
+        m.viewModelScope.launch { m.setOption(field, -4L) } // the PC refuses it
+        wait { m.message != null && m.optionDrafts.isEmpty() }
+
+        m.viewModelScope.launch { m.setOption(field, new.toLong()) }
+        wait { m.optionDrafts.size == 1 && number(here().getValue(field).value) == new }
+        rule.onNodeWithText(t("pcset_save")).performClick()
+        wait { m.optionDrafts.isEmpty() }
+        assertEquals(new, number(onPc().getValue(field).value), 0.0)
+        assertEquals(new, number(here().getValue(field).value), 0.0)
+
+        // v3.1.7: another goal brings other fields before anything is saved, and the blocks move at the press of a button
+        m.viewModelScope.launch { m.setOption(goal, "random") }
+        wait { m.optionDrafts.size == 1 && here().keys.any { it.endsWith(".b1.low") } }
+        m.viewModelScope.launch { m.setOption("plan_active", "new:mix") }
+        fun games() = m.optionPages.getValue("run").sections.flatMap { it.options }.filter { it.key.endsWith(".games") }.map { it.value }
+        wait { games() == listOf("paid", "free") }
+        rule.onNodeWithText(m.optionPages.getValue("run").sections.flatMap { it.options }.first { it.step == "down" }.name).performClick()
+        wait { games() == listOf("free", "paid") && m.optionDrafts.keys.any { it.endsWith(".blocks") } }
+        m.viewModelScope.launch { m.setOption("plan_active", "new:random") } // another new plan starts from its beginning
+        wait { games() == listOf("all") && m.optionDrafts.keys.none { it.endsWith(".blocks") } }
+        rule.onNodeWithText(t("pcset_drop")).performClick()
+        wait { m.optionDrafts.isEmpty() }
+        assertEquals(1, runBlocking { Api(m.current!!).optionPage("run") }.sections.count { s -> s.options.any { it.key.endsWith(".games") } })
     }
 
     /** From the menu over the search to a changed value: a switch, a number that is too large, and the question of the PC. */

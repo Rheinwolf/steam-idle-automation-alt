@@ -1,5 +1,5 @@
 ; Inno Setup script for Steam Idle Automation – Python/Tkinter edition (Windows Installer)
-; Compile with: iscc /DAppVersion=0.8.0 packaging\installer.iss
+; Compile with: iscc /DAppVersion=0.1.0 packaging\installer.iss
 
 ; /DDesignAlpha builds the "Design Alpha" look (design.isi, needs Inno Setup 6.7+).
 #ifdef DesignAlpha
@@ -21,14 +21,14 @@
 #endif
 
 #ifndef AppVersion
-  #define AppVersion "0.8.0"
+  #define AppVersion "0.1.0"
 #endif
 
 ; Shown in "Apps & Features" and in the setup wizard.
 #define AppName "Steam Idle Automation"
 ; The one shortcut in the Start menu and the one on the desktop.
 #define ShortName AppName
-; Name of the shortcuts until v5.0.7 and of the program folder until v5.0.8. Installations keep
+; Name of the shortcuts until v2.6.9 and of the program folder until v2.7.0. Installations keep
 ; that folder: the update task and the taskbar know the program by its path (src/steam_idle/start_menu.py).
 #define OldName "Steam Idle Automation (Python-Tkinter)"
 #define AppExeName "SteamIdleAutomation.exe"
@@ -40,7 +40,7 @@
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
 [Setup]
-; Own AppId since v2.7.2, so an installed Flutter edition (until v4.7.0)
+; Own AppId since v0.5.2, so an installed Flutter edition (until v2.2.8)
 ; and this program never overwrite each other (same folder, same shortcut).
 AppId={{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}
 AppName={#AppName}
@@ -48,11 +48,11 @@ AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
-AppSupportURL={#AppURL}/issues
+AppSupportURL={#AppURL}/blob/main/SUPPORT.md
 AppUpdatesURL={#AppURL}/releases
-; Only for a new installation (v5.0.9); an update stays in its folder (UsePreviousAppDir).
+; Only for a new installation (v2.7.1); an update stays in its folder (UsePreviousAppDir).
 DefaultDirName={code:NewProgramDir}
-; v5.0.8: one shortcut right in the Start menu, no folder of its own. Uninstalling: "Installed apps".
+; v2.7.0: one shortcut right in the Start menu, no folder of its own. Uninstalling: "Installed apps".
 DefaultGroupName={#ShortName}
 UsePreviousGroup=no
 DisableProgramGroupPage=yes
@@ -88,15 +88,15 @@ Source: "..\dist\SteamIdleAutomation\*"; DestDir: "{app}"; Flags: ignoreversion 
 Source: "..\dist\installed.flag"; DestDir: "{app}"; Flags: ignoreversion{#DesignFileHook}
 
 [InstallDelete]
-; Shortcuts of v2.7.2 and older used the name "Steam Idle Automation (Python)".
+; Shortcuts of v0.5.2 and older used the name "Steam Idle Automation (Python)".
 Type: filesandordirs; Name: "{autoprograms}\Steam Idle Automation (Python)"
 Type: files; Name: "{autodesktop}\Steam Idle Automation (Python).lnk"
-; v2.7.3 to v5.0.7: a Start menu folder with two entries.
+; v2.7.3 to v2.6.9: a Start menu folder with two entries.
 Type: files; Name: "{autoprograms}\{#OldName}\*{#OldName}*.lnk"
 Type: dirifempty; Name: "{autoprograms}\{#OldName}"
 Type: files; Name: "{autodesktop}\{#OldName}.lnk"
 
-; Tk of the classic window (until v4.6.9), nothing loads it any more.
+; Tk of the classic window (until v2.2.7), nothing loads it any more.
 Type: filesandordirs; Name: "{app}\_internal\_tcl_data"
 Type: filesandordirs; Name: "{app}\_internal\_tk_data"
 Type: files; Name: "{app}\_internal\_tkinter.pyd"
@@ -108,7 +108,7 @@ Name: "{autodesktop}\{#ShortName}"; Filename: "{app}\{#AppExeName}"; Tasks: desk
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Check: not SiaWasLive; Flags: nowait postinstall skipifsilent
 
-; v4.2.0: the permission to update without a question of Windows (update_permission.*)
+; v1.7.7: the permission to update without a question of Windows (update_permission.*)
 [UninstallRun]
 Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""\Steam Idle Automation\Update Python"" /F"; Check: IsAdminInstallMode; Flags: runhidden; RunOnceId: "UpdateTask"
 
@@ -120,7 +120,7 @@ Type: files; Name: "{app}\installed.flag"
 #include "design.isi"
 
 [Code]
-{ v5.0.9: "Steam Idle Automation", without "Python". The Flutter program (until v4.7.0) used that
+{ v2.7.1: "Steam Idle Automation", without "Python". The Flutter program (until v2.2.8) used that
   folder and has an .exe of the same name: where it is still installed, take another one. }
 function NewProgramDir(Param: String): String;
 begin

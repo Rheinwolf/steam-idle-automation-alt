@@ -1,4 +1,4 @@
-"""Texts of the "Shared places" settings (v4.0.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the "Shared places" settings (v1.6.6) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

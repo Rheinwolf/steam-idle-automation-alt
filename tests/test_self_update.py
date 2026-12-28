@@ -1,4 +1,4 @@
-"""Built-in updater without a Setup + games that keep running through the update (v3.6.8)."""
+"""Built-in updater without a Setup + games that keep running through the update (v1.2.5)."""
 
 import json
 import os
@@ -69,7 +69,7 @@ class WorkerOwnerTests(unittest.TestCase):
         path = handoff.app_handoff_file(self.tmp, "python")
         job = handoff.HandoffJob(mode="idle", appid=10, name="Ten", pid=4242, created="77", stop_file=str(self.stop),
                                  seconds=3600, started_wall=100.0, achievements_total=5)
-        handoff.save_app_handoff(path, handoff.Handoff("python", 1, 1000.0, "3.6.7", [job], ["playtime"]))
+        handoff.save_app_handoff(path, handoff.Handoff("python", 1, 1000.0, "1.2.4", [job], ["playtime"]))
         self.assertEqual(json.loads(path.read_text())["jobs"][0]["appid"], 10)
         self.assertIsNone(handoff.load_app_handoff(path, "flutter", now=1001.0, consume=False))
         self.assertIsNone(handoff.load_app_handoff(path, "python", now=1000.0 + 3600, consume=False))
@@ -80,7 +80,7 @@ class WorkerOwnerTests(unittest.TestCase):
 
     def test_app_handoff_read_in_the_same_blink(self):
         path = handoff.app_handoff_file(self.tmp, "python")
-        handoff.save_app_handoff(path, handoff.Handoff("python", 1, 1000.06, "3.6.7"))   # written as 1000.1
+        handoff.save_app_handoff(path, handoff.Handoff("python", 1, 1000.06, "1.2.4"))   # written as 1000.1
         self.assertIsNone(handoff.load_app_handoff(path, "python", now=990.0, consume=False))
         self.assertIsNotNone(handoff.load_app_handoff(path, "python", now=1000.06))
 
@@ -211,10 +211,10 @@ class SelfUpdateFileTests(unittest.TestCase):
         folder.mkdir(parents=True)
         exe = folder / self_update.APP_EXE_NAME
         exe.write_text("x")
-        old = base / "SteamIdleAutomation-v3.6.7-Python-Tkinter-Portable.exe"
+        old = base / "SteamIdleAutomation-v1.2.4-Python-Tkinter-Portable.exe"
         old.write_text("x")
         self.assertEqual(self_update.old_onefile_beside(old, exe), Path(os.path.realpath(old)))
-        elsewhere = self.tmp / "SteamIdleAutomation-v3.6.7-Python-Tkinter-Portable.exe"
+        elsewhere = self.tmp / "SteamIdleAutomation-v1.2.4-Python-Tkinter-Portable.exe"
         self.assertIsNone(self_update.old_onefile_beside(elsewhere, exe))
         self.assertIsNone(self_update.old_onefile_beside(base / "notes.exe", exe))
 
@@ -222,9 +222,9 @@ class SelfUpdateFileTests(unittest.TestCase):
         cmd = self_update.restart_command(Path("C:/x/SteamIdleAutomation.exe"), 99, Path("C:/x/old.exe"))
         self.assertEqual(self_update.parse_after_update(cmd[1:]), (99, Path("C:/x/old.exe")))
         self.assertEqual(self_update.parse_after_update(["--autostart"]), (None, None))
-        self.assertTrue(self_update.is_old_onefile(Path("SteamIdleAutomation-v3.6.5-Python-Tkinter-Portable.exe")))
+        self.assertTrue(self_update.is_old_onefile(Path("SteamIdleAutomation-v1.2.2-Python-Tkinter-Portable.exe")))
         self.assertFalse(self_update.is_old_onefile(Path("C:/Windows/notepad.exe")))
-        self.assertFalse(self_update.is_old_onefile(Path("SteamIdleAutomation-v3.6.5-Portable.zip")))
+        self.assertFalse(self_update.is_old_onefile(Path("SteamIdleAutomation-v1.2.2-Portable.zip")))
 
     def test_data_next_to_the_program(self):
         self.assertTrue(self_update.data_next_to(self.tmp / "data", self.tmp))
@@ -232,19 +232,19 @@ class SelfUpdateFileTests(unittest.TestCase):
         self.assertFalse(self_update.data_next_to(self.tmp.parent / "elsewhere", self.tmp))
 
     def test_update_asset_follows_the_architecture(self):
-        info = updater.parse_release({"tag_name": "v3.6.9", "assets": [
-            {"name": f"SteamIdleAutomation-v3.6.9-{ed}-windows-{arch}-Update.zip",
+        info = updater.parse_release({"tag_name": "v1.2.6", "assets": [
+            {"name": f"SteamIdleAutomation-v1.2.6-{ed}-windows-{arch}-Update.zip",
              "browser_download_url": f"https://github.com/x/{ed}-{arch}.zip"}
             for ed in ("Python-Tkinter", "Flutter-Dart") for arch in ("x64", "arm64")]})
         self.assertEqual(info.asset_for("Update", arm64=False)[0],
-                         "SteamIdleAutomation-v3.6.9-Python-Tkinter-windows-x64-Update.zip")
+                         "SteamIdleAutomation-v1.2.6-Python-Tkinter-windows-x64-Update.zip")
         self.assertEqual(info.asset_for("Update", arm64=True)[0],
-                         "SteamIdleAutomation-v3.6.9-Python-Tkinter-windows-arm64-Update.zip")
+                         "SteamIdleAutomation-v1.2.6-Python-Tkinter-windows-arm64-Update.zip")
         self.assertIsNone(info.asset_for("Setup", arm64=False))
 
 
 class AllUsersUpdateTests(unittest.TestCase):
-    """v3.9.3: Program Files is locked, a helper with admin rights swaps the files."""
+    """v1.5.0: Program Files is locked, a helper with admin rights swaps the files."""
 
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -265,36 +265,36 @@ class AllUsersUpdateTests(unittest.TestCase):
         return self_update.helper_main(list(argv), self.info)
 
     def test_helper_swaps_the_files_and_tidies_up(self):
-        self.assertEqual(self._helper(str(self.zip), self.sha.upper(), "3.9.4"), self_update.HELPER_OK)
+        self.assertEqual(self._helper(str(self.zip), self.sha.upper(), "1.5.1"), self_update.HELPER_OK)
         self.assertEqual(self.info.exe.read_text(), "new")
         self.assertFalse((self.folder / self_update.STAGE_ZIP_NAME).exists())
         self.assertTrue(self.zip.is_file())
 
     def test_helper_refuses_a_changed_file(self):
-        self.assertEqual(self._helper(str(self.zip), "0" * 64, "3.9.4"), self_update.HELPER_CHECKSUM)
+        self.assertEqual(self._helper(str(self.zip), "0" * 64, "1.5.1"), self_update.HELPER_CHECKSUM)
         self.assertEqual(self.info.exe.read_text(), "old")
         self.assertFalse((self.folder / self_update.STAGE_ZIP_NAME).exists())
 
     def test_helper_refuses_wrong_calls(self):
         source = self_update.CopyInfo(self_update.KIND_SOURCE, None, None)
-        for argv in ([], [str(self.zip)], [str(self.zip), "abc", "3.9.4"], [str(self.zip), self.sha, "3.9.4; x"],
-                     [str(self.zip), self.sha, "3.9.4", "C:/Windows"]):
+        for argv in ([], [str(self.zip)], [str(self.zip), "abc", "1.5.1"], [str(self.zip), self.sha, "1.5.1; x"],
+                     [str(self.zip), self.sha, "1.5.1", "C:/Windows"]):
             self.assertEqual(self._helper(*argv), self_update.HELPER_BAD_CALL, argv)
-        self.assertEqual(self_update.helper_main([str(self.zip), self.sha, "3.9.4"], source),
+        self.assertEqual(self_update.helper_main([str(self.zip), self.sha, "1.5.1"], source),
                          self_update.HELPER_BAD_CALL)
-        self.assertEqual(self._helper(str(self.tmp / "gone.zip"), self.sha, "3.9.4"), self_update.HELPER_FAILED)
+        self.assertEqual(self._helper(str(self.tmp / "gone.zip"), self.sha, "1.5.1"), self_update.HELPER_FAILED)
         self.assertEqual(self.info.exe.read_text(), "old")
 
     def test_helper_only_opens_files_of_the_temp_and_user_folders(self):
         home = self.tmp / "users" / "me"
         with unittest.mock.patch.object(self_update.tempfile, "gettempdir", return_value=str(self.tmp / "t")), \
                 unittest.mock.patch.object(self_update.os.path, "expanduser", return_value=str(home)):
-            self.assertEqual(self._helper(str(self.zip), self.sha, "3.9.4"), self_update.HELPER_FAILED)
+            self.assertEqual(self._helper(str(self.zip), self.sha, "1.5.1"), self_update.HELPER_FAILED)
             self.assertEqual(self.info.exe.read_text(), "old")
             other = self.tmp / "users" / "other" / "u.zip"  # the admin account is not the one at the PC
             other.parent.mkdir(parents=True)
             shutil.copyfile(self.zip, other)
-            self.assertEqual(self._helper(str(other), self.sha, "3.9.4"), self_update.HELPER_OK)
+            self.assertEqual(self._helper(str(other), self.sha, "1.5.1"), self_update.HELPER_OK)
         self.assertEqual(self.info.exe.read_text(), "new")
 
     def test_window_side_asks_and_reports(self):
@@ -304,17 +304,17 @@ class AllUsersUpdateTests(unittest.TestCase):
             calls.append((exe, args))
             return self_update.helper_main(args[1:], self.info)
 
-        self.assertEqual(self_update.install_elevated(self.zip, self.info, "3.9.4", run=run), self.info.exe)
-        self.assertEqual(calls, [(self.info.exe, ["--apply-update", str(self.zip), self.sha, "3.9.4"])])
+        self.assertEqual(self_update.install_elevated(self.zip, self.info, "1.5.1", run=run), self.info.exe)
+        self.assertEqual(calls, [(self.info.exe, ["--apply-update", str(self.zip), self.sha, "1.5.1"])])
         self.assertEqual(self.info.exe.read_text(), "new")
         with self.assertRaisesRegex(self_update.SelfUpdateError, "checksum"):
-            self_update.install_elevated(self.zip, self.info, "3.9.4", "0" * 64, run=run)
+            self_update.install_elevated(self.zip, self.info, "1.5.1", "0" * 64, run=run)
 
         def declined(exe, args):
             raise self_update.ElevationDeclined("no")
 
         with self.assertRaises(self_update.ElevationDeclined):
-            self_update.install_elevated(self.zip, self.info, "3.9.4", run=declined)
+            self_update.install_elevated(self.zip, self.info, "1.5.1", run=declined)
 
     def test_only_a_locked_program_folder_needs_the_question(self):
         self.assertFalse(self_update.needs_elevation(self.info))
@@ -331,7 +331,7 @@ class AllUsersUpdateTests(unittest.TestCase):
 
 
 class FreeNoteTests(unittest.TestCase):
-    """v4.2.3: Free Packages goes on in the next version."""
+    """v1.8.0: Free Packages goes on in the next version."""
 
     def read(self, free):
         return handoff.read_free_note({"free": free}, now=1000.0)
@@ -376,7 +376,7 @@ OLD_APP = textwrap.dedent("""
 
 
 class FolderWritableTests(unittest.TestCase):
-    """v3.8.7: "Check for updates" froze the window with an all-users installation."""
+    """v1.4.4: "Check for updates" froze the window with an all-users installation."""
 
     def test_writable_folder_and_no_probe_left(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

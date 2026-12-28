@@ -41,6 +41,7 @@ import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,9 +86,12 @@ fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     }
     val c = MaterialTheme.colorScheme
     val pt = st.playtime; val ach = st.achievements; val fr = st.free
+    val told = syncNews(m)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (told) item { SyncNews(m) }
         st.net?.let { net -> netCard(net, read = net.report?.let(m::isRead) == true)?.let { shown -> item { NetCard(net, shown, m::showBoard, m::markRead) { open(Page.Internet) } } } }
         st.boom?.takeIf { it.on || it.before?.crashed == true }?.let { boom -> item { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { BoomNews(m, boom) } } }
+        st.sale?.let { sale -> item { SaleCard(m, sale) } }
         item { Running(st.active) { open(Page.GameInfo(it.appid, it.name)) } }
         item {
             Surface({ open(Page.Playtime) }, Modifier.padding(horizontal = 16.dp).fillMaxWidth(), shape = MaterialTheme.shapes.extraLargeIncreased, color = c.primaryContainer) {
@@ -161,14 +165,23 @@ private fun Running(games: List<Game>, open: (Game) -> Unit) = Column(verticalAr
     }
 }
 
+/** The user wants to be asked before something is stopped (v3.1.4). */
+val LocalAsksToStop = compositionLocalOf { false }
+
 /** Start and stop: round while it waits, square while it runs. */
 @Composable
 fun Run(running: Boolean, what: String, big: Boolean = false, can: Boolean = true, enabled: Boolean = true, act: () -> Unit) {
     if (!can) return // the PC does not offer it
-    val feel = LocalHapticFeedback.current
+    val feel = LocalHapticFeedback.current; val asks = LocalAsksToStop.current
     val label = "${t(if (running) "stop" else "start")} $what"
+    var sure by remember { mutableStateOf(false) }
+    if (sure) AlertDialog(
+        onDismissRequest = { sure = false }, icon = { Sym(R.drawable.ic_stop) }, title = { Text(t("ios_stop_confirm", what)) },
+        confirmButton = { TextButton({ sure = false; act() }) { Text(t("stop"), color = MaterialTheme.colorScheme.error) } },
+        dismissButton = { TextButton({ sure = false }) { Text(t("cancel")) } },
+    )
     FilledIconToggleButton(
-        running, { feel.performHapticFeedback(if (running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn); act() }, modifier = Modifier.size(if (big) 64.dp else 48.dp).semantics { contentDescription = label }, enabled = enabled,
+        running, { feel.performHapticFeedback(if (running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn); if (running && asks) sure = true else act() }, modifier = Modifier.size(if (big) 64.dp else 48.dp).semantics { contentDescription = label }, enabled = enabled,
         shapes = IconButtonDefaults.toggleableShapes(),
     ) { Sym(if (running) R.drawable.ic_stop else R.drawable.ic_play_arrow, Modifier.size(if (big) 32.dp else 24.dp)) }
 }
@@ -205,6 +218,8 @@ private fun Strips(m: AppModel, st: Status, open: (Page) -> Unit) {
     val rows = listOfNotNull(
         if (!m.chatOn && talks?.chats.isNullOrEmpty()) null else Strip(Page.Chats, R.drawable.ic_chat, MaterialShapes.Cookie4Sided, t("ch_title"),
             (talks?.unread ?: 0).let { if (it > 1) t("ch_note_many", it) else if (it == 1) t("ch_note_one") else t("ch_hint") }, c.secondaryContainer, c.onSecondaryContainer),
+        // a goal was reached, until the person has seen the picture on this phone
+        m.freshGoal?.let { Strip(Page.Party, R.drawable.ic_flag, MaterialShapes.Sunny, t("pty_title", goalText(it)), t("pty_show"), c.tertiaryContainer, c.onTertiaryContainer) },
         // only around New Year, the PC says when and for which year
         m.details?.optInt("review")?.takeIf { it > 0 && m.has("review") }?.let { year ->
             Strip(Page.Review(), R.drawable.ic_history, MaterialShapes.Cookie12Sided, t("rv_title", year), t("rv_button"), c.tertiaryContainer, c.onTertiaryContainer)

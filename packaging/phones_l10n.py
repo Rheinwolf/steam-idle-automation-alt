@@ -1,4 +1,4 @@
-"""Write the texts of the phone list into the phone apps (v4.9.5).
+"""Write the texts of the phone list into the phone apps (v2.5.7).
 
     python packaging/phones_l10n.py && python packaging/gen_mobile_strings.py
 

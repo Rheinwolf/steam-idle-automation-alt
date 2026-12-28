@@ -1,4 +1,4 @@
-"""The browser extension in the settings (v5.1.6). On its own, so that the Qt job on GitHub runs it."""
+"""The browser extension in the settings (v2.7.8). On its own, so that the Qt job on GitHub runs it."""
 from __future__ import annotations
 
 import importlib.util
@@ -78,10 +78,10 @@ class BrowserSettingsTest(unittest.TestCase):
                     self.assertTrue(dialog.page.text().startswith("about:debugging"))
                     self.assertEqual(Path(dialog.path.text()).name, "firefox")
                     dialog.copy("x")
-                    dialog.win.live.engine._browser.last_client = "firefox/5.1.6"
+                    dialog.win.live.engine._browser.last_client = "firefox/2.7.8"
                     dialog.win.live.engine._browser.last_seen = 1.0
                     dialog.refresh()
-                    self.assertIn("Firefox 5.1.6", dialog.lamp.text())
+                    self.assertIn("Firefox 2.7.8", dialog.lamp.text())
                 dialog.timer.stop()
                 dialog.deleteLater()
 

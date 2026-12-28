@@ -1,4 +1,4 @@
-"""Which missing trading cards the exchange bot of SteamCardExchange has in stock (v4.3.4).
+"""Which missing trading cards the exchange bot of SteamCardExchange has in stock (v1.9.1).
 
 Only shown and linked: this module never sends a trade offer and never touches Steam. The site's
 own inventory page reads one public list with every game; the app asks for the same list when the

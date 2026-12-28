@@ -1,4 +1,4 @@
-"""The messenger (v4.9.6): chats on the left, the open one on the right. Its keys and letters live in :mod:`chat_desk`.
+"""The messenger (v2.5.8): chats on the left, the open one on the right. Its keys and letters live in :mod:`chat_desk`.
 
 This page only shows and asks. It holds the desk's lock while it reads, and everything it changes goes through
 ``desk.do``, which also sends the letters.
@@ -121,7 +121,7 @@ class SyncAsk(QWidget):
 
 
 class MoreAsk(QWidget):
-    """This device agreed when only the messenger was shared (v5.3.3): the other settings too? ``always``: also after a no."""
+    """This device agreed when only the messenger was shared (v2.9.5): the other settings too? ``always``: also after a no."""
 
     def __init__(self, win, desk: Callable[[], Any], parent=None, always: bool = False) -> None:
         super().__init__(parent)

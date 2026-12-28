@@ -375,7 +375,7 @@ class WishlistDialog(ToolDialog):
         last = win.last_wishlist
         if last is not None:
             self.show_result(last)
-        else:       # v4.5.7: the list of the last time, until "Check now" is pressed
+        else:       # v2.1.4: the list of the last time, until "Check now" is pressed
             in_background(self, win.live.engine.kept_wishlist, self._show_kept)
 
     def _show_kept(self, res) -> None:

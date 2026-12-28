@@ -1,4 +1,4 @@
-"""The countdown before the PC goes to sleep (v5.1.7): a window of its own in front of everything.
+"""The countdown before the PC goes to sleep (v2.7.9): a window of its own in front of everything.
 
 It does not hang on the main window, which often sits in the tray at night. The rules live in
 :mod:`steam_idle.pc_power`; the countdown there only begins when this window reports that it is on the screen.

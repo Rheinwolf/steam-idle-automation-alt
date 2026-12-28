@@ -110,7 +110,7 @@ class FreePage(QWidget):
                     self._button(FIF.PASTE, "free_import_btn",
                                  lambda: tools.show(tools.ImportDialog(win, self.free.imported)))):
             run.addWidget(btn)
-        self.stores_btn = PushButton(FIF.TAG, "", self)         # v5.0.2: what other stores give away
+        self.stores_btn = PushButton(FIF.TAG, "", self)         # v2.6.4: what other stores give away
         self.stores_btn.clicked.connect(lambda: giveaways_dialog.open_giveaways(win))
         run.addWidget(self.stores_btn)
         self.more_btn = DropDownPushButton(FIF.MORE, t("qt_more"), self)
@@ -316,7 +316,7 @@ class FreePage(QWidget):
 
     # -- list ----------------------------------------------------------------------------------------------
     def start_tab(self) -> None:
-        """The page is about to be opened: with the list the settings name (v5.4.1)."""
+        """The page is about to be opened: with the list the settings name (v3.0.3)."""
         tab = list_start.tab(self.win.settings, "free")
         if list_start.every_time(self.win.settings) and tab != self.tab:
             self.set_tab(tab)

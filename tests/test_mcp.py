@@ -364,7 +364,7 @@ class StdioTests(unittest.TestCase):
             self.assertEqual(mcp_stdio.read_connection(self.folder), (False, 8766, ""))
 
     def test_bridge_needs_no_further_import_after_the_start(self):
-        """v3.9.3: an update swaps the program files while the AI app keeps the bridge running."""
+        """v1.5.0: an update swaps the program files while the AI app keeps the bridge running."""
         code = textwrap.dedent("""
             import json, sys
             from pathlib import Path
@@ -477,7 +477,7 @@ class SetupTests(unittest.TestCase):
 
 
 class ClaudeDataMoveTests(unittest.TestCase):
-    """Newer Claude Desktop versions live in %LOCALAPPDATA%\\Claude-Data\\claude_<id>\\ (v3.5.4 fix)."""
+    """Newer Claude Desktop versions live in %LOCALAPPDATA%\\Claude-Data\\claude_<id>\\ (v1.1.1 fix)."""
 
     def _layout(self, tmp: str, note: str = "", new_config: bool = True):
         roaming = Path(tmp) / "Roaming"

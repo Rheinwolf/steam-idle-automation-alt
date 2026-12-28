@@ -204,6 +204,8 @@ ios_reset_design	Design auf Empfehlung zurücksetzen
 ios_preview	Vorschau
 ios_done	Fertig
 d_store	Store-Seite
+d_share	Store-Link teilen
+notify_blocked_ios	iOS blockiert die Mitteilungen dieser App. Bitte erlaube sie in den Einstellungen.
 d_old_pc	Dein PC läuft noch mit Version %1$s. Nach einem Update siehst du hier alle Details.
 d_done_of	%1$d von %2$d fertig
 d_of_n	von %1$s
@@ -330,7 +332,7 @@ w_text	Wie weit dein PC ist und welche Spiele laufen.
 w_choice	Was angezeigt wird
 w_covers	Cover zeigen
 w_open_once	Öffne die App einmal, dann füllt sich das Widget.
-w_no_group	Widgets auf dem Home-Bildschirm bleiben auf diesem iPhone leer: Diese Kopie der App wurde ohne gemeinsamen Ordner signiert. Live-Aktivität, Siri und Kontrollzentrum gehen trotzdem.
+w_no_group	Diese Kopie der App wurde ohne gemeinsames Fach für App und Widgets signiert, ein Widget bleibt deshalb wahrscheinlich leer. Das ist bei Sideloadly mit kostenloser Apple-ID normal. Mit AltStore oder SideStore installiert sollte das Fach da sein, über TestFlight ist es das immer. Live-Aktivität, Siri und Kontrollzentrum gehen trotzdem.
 w_group_ok	Widgets sind bereit: Halte eine freie Stelle auf dem Home-Bildschirm gedrückt und suche nach dieser App.
 in_part	Bereich
 in_on	An
@@ -363,7 +365,7 @@ say_stop	Stoppe die Spielzeit mit %1$s
 say_stop_all	Stoppe alles mit %1$s
 say_stop_all2	Stoppe %1$s
 say_game	Öffne ein Spiel in %1$s
-# v4.6.8
+# v2.2.6
 ping_title	Ping zum PC
 ping_go	Ping!
 ping_hint	Drücken, warten, und schon siehst du, wie viele Millisekunden dein PC für die Antwort braucht.
@@ -399,7 +401,7 @@ cl_preview	Vorschau
 cl_loading	Änderungsprotokoll wird geladen…
 cl_english	Ein Teil ist gerade nicht in deiner Sprache verfügbar und steht deshalb auf Englisch da.
 cl_empty	Nichts gefunden.
-# v4.7.2
+# v2.3.3
 ping_up	Handy zu PC
 ping_down	PC zu Handy
 ping_dir	Richtung
@@ -485,7 +487,7 @@ term_file	Logdatei: %1$s MB
 term_important	Der PC schreibt nur wichtige Zeilen hinein
 term_no_file	Der PC schreibt keine Logdatei, das sind die Zeilen aus seinem Fenster
 term_copied	Zeilen kopiert: %1$s
-# v4.8.8
+# v2.5.0
 back	Zurück
 allow	Erlauben
 pair_again	Diese App wurde von Grund auf neu gebaut. Bitte kopple deinen PC einmal neu: Öffne am PC Einstellungen → Handy-Fernbedienung und scanne den QR-Code. Am PC bleibt alles, wie es ist.
@@ -668,7 +670,55 @@ tw_fixed_wait	wartet auf Steam
 tw_unknown	Nicht prüfbar, Steam nennt keine Zahl: %s
 tw_wait_hint	Steam meldet verspätet und in Schüben. Darum kommt ein Alarm erst nach %s ohne neue Minute.
 tw_check	Jetzt prüfen
-pcset_title	Einstellungen des Programms
+vo_title	Sprachbefehl
+vo_say	Sag, was der PC tun soll
+vo_examples	Zum Beispiel
+vo_ex_start	Starte %1$s
+vo_ex_stop	Stoppe %1$s
+vo_ex_all	Stopp alles
+vo_ex_part	Starte die Spielzeit
+vo_ex_slots	12 Spiele gleichzeitig
+vo_ex_open	Zeig mir %1$s
+vo_ex_status	Wie lange noch?
+vo_speak	Sprechen
+vo_again	Noch mal sprechen
+vo_type	Oder eintippen
+vo_heard	Gehört
+vo_listening	Ich höre zu …
+vo_slots	Spiele gleichzeitig: %1$s
+vo_open	%1$s anzeigen
+vo_unknown	Das habe ich nicht verstanden.
+vo_else	Oder meintest du
+vo_running	Läuft schon.
+vo_idle	Läuft gerade nicht.
+vo_excluded	Dieses Spiel ist ausgeschlossen. Es startet erst, wenn du es am PC wieder erlaubst.
+vo_go	Ausführen
+vo_in	Startet in %1$s s
+vo_none	Dieses Handy hat keine Spracherkennung. Du kannst den Befehl eintippen.
+vo_nothing	Ich habe nichts gehört. Versuch es noch mal.
+vo_denied	Die App darf das Mikrofon oder die Spracherkennung nicht benutzen. Beides kannst du in den iPhone-Einstellungen erlauben, oder du tippst den Befehl ein.
+vo_button	Mikrofon-Knopf in der Übersicht
+vo_ask	Bevor ein Befehl läuft
+vo_ask_always	Immer fragen
+vo_ask_soon	3 Sekunden warten, dann ausführen
+vo_ask_unsure	Nur fragen, wenn unsicher
+vo_ask_hint	Beim Freischalten von Erfolgen wird immer gefragt, denn das lässt sich nicht rückgängig machen.
+vo_auto	Beim Öffnen sofort zuhören
+vo_lang	Sprache, die du sprichst
+vo_lang_app	Wie die App
+vo_local	Wenn möglich auf dem Handy erkennen
+vo_local_hint	Dann bleibt deine Stimme auf dem Handy. Es versteht vielleicht etwas weniger, und die Sprache muss dort geladen sein.
+vo_privacy	Zuhören tut die Spracherkennung deines Handys. Diese App hat keinen Zugriff auf das Mikrofon: Sie bekommt nur den Text und schickt ihn an deinen PC.
+vo_privacy_ios	Apples Spracherkennung macht aus deiner Stimme Text, auf dem iPhone oder bei Apple. Diese App behält keine Aufnahme und schickt nur den Text an deinen PC.
+vo_mic	Die App hört zu, während du einen Befehl für deinen PC sagst. Sie behält keine Aufnahme.
+vo_speech	Dein gesprochener Befehl wird zu Text, damit dein PC ihn versteht.
+in_voice	Sprachbefehl
+in_voice_text	Sag oder tippe, was der PC tun soll, zum Beispiel „Starte Portal 2“. Vor dem Ausführen wird gefragt.
+in_voice_say	Befehl
+in_voice_ask	Was soll der PC tun?
+in_voice_no	„%1$s“ habe ich nicht verstanden.
+say_voice	Befehl für %1$s
+pcset_title	Alle PC-Einstellungen
 pcset_sub	Die Einstellungen des PC-Programms von hier aus ändern
 pcset_search	Einstellungen durchsuchen
 pcset_none	Keine Einstellung gefunden.
@@ -683,11 +733,16 @@ pcset_unset	Leer
 pcset_default	Empfohlen: %1$s
 pcset_back	Empfehlung nehmen
 pcset_more	Erweitert
-pcset_old	Dafür braucht der PC Version 5.3.6 oder neuer.
+pcset_old	Dafür braucht der PC Version 2.9.8 oder neuer.
 pcset_range	Von %1$s bis %2$s
 pcset_save	Speichern
+pcset_open	Noch nicht gespeichert: %1$s
+pcset_open_hint	Bis zum Speichern ändert sich am PC nichts.
+pcset_drop	Verwerfen
 pcset_sure	Ändern
 pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
+play_plan	Was wie lange laufen soll
+play_plan_sub	Welche Spiele, wie viele Stunden und in welcher Reihenfolge
 fleet_role_read	Nur lesen
 fleet_role_control	Steuern
 fleet_role_admin	Admin
@@ -720,6 +775,154 @@ fleet_add_minutes	Gültig für (Minuten)
 fleet_add_count	So viele Handys lässt er herein
 fleet_add_go	QR-Code erstellen
 fleet_add_send	Link senden
+d_places	Nächste Plätze
+d_place_up	▲ %1$s seit %2$s
+d_place_down	▼ %1$s seit %2$s
+d_place_same	unverändert seit %1$s
+d_place_estimated	Geschätzt aus deinem Platz, deinen Stunden und den Spielern an der Spitze. Sobald du einen Tag lang geklettert bist, zählt dein echtes Tempo.
+d_place_measured	Berechnet aus deinem echten Aufstieg seit %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Welt
+d_rank_ladder	Steam Ladder am %1$s: kennt %2$s von dir.
+d_ladder_ask	Steam Ladder neu abfragen
+d_ladder_fresh	Neue Stunden liest Steam Ladder erst ab %1$s wieder ein.
+d_ladder_wait	Abfragen geht wieder ab %1$s.
+d_ladder_asking	Steam Ladder wird gefragt …
+d_ladder_limit	Limit: %1$s von %2$s Anfragen in der letzten Stunde.
+d_ladder_key	Steam Ladder nimmt den Schlüssel nicht an.
+d_ladder_unknown	Steam Ladder kennt dieses Profil nicht. Öffne es einmal auf steamladder.com.
+d_ladder_throttled	Steam Ladder bittet um eine Pause. Die App versucht es später noch einmal.
+d_ladder_network	Steam Ladder ist gerade nicht erreichbar.
+boom_name	Selbstzerstörungsmodus
+boom_warning	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
+boom_warning_real	ACHTUNG! Dieser Modus startet ALLE INSTALLIERTEN SPIELE IN ECHT, ALLE GLEICHZEITIG!! (Bei dir: %1$s Spiele)
+boom_warning_both	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps, davon %2$s IN ECHT)
+boom_real_note	Echte Spiele öffnen sich mit Fenster, Grafik und Ton. Beim Stoppen werden sie geschlossen, notfalls mit Gewalt: Nicht gespeicherter Fortschritt ist weg.
+boom_safe_title	Puh, Glück gehabt!
+boom_safe_text	Du kannst diesen Modus nicht aus der Ferne starten. Dein PC lebt weiter.
+boom_safe_how	Wer es wirklich will, muss es am PC erlauben: Einstellungen → Spielzeit → Selbstzerstörungsmodus.
+boom_safe_ok	Leben lassen
+boom_text	Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest.
+boom_unproven	Bekannt ist, dass Steam 32 Spiele gleichzeitig zählt. Ob es mehr zählt, ist nicht bewiesen. Ausgeschlossene, geliehene und noch erstattbare Spiele bleiben draußen.
+boom_ram	Benötigter Arbeitsspeicher: ungefähr %1$s GB. Gerade frei: %2$s von %3$s GB.
+boom_wait	„Starten“ wird in %1$s freigegeben. Nutze die Zeit und speichere alles.
+boom_open	„Starten“ ist freigegeben. Ist wirklich alles gespeichert?
+boom_go	Alles starten
+boom_stop	Selbstzerstörung beenden
+boom_live	%1$s von %2$s laufen, %3$s gescheitert, %4$s GB Arbeitsspeicher frei
+boom_clearing	Vorbereitung: Laufende Spiele enden, Einstellungen werden gesichert …
+boom_stopping	Die Selbstzerstörung endet. Alle Spiele schließen …
+boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
+boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
+boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
+boom_seen	Verstanden
+cards_open	Sammelkarten
+cards_start	Farmen starten
+cards_stop	Farmen stoppen
+cards_title	Alle offenen Sammelkarten holen
+cards_loading	Lese deine Abzeichen-Seite …
+cards_stopping	Karten-Farmen wird gestoppt …
+cards_hint	Arbeitet alle Spiele ab, bei denen noch Sammelkarten offen sind, schließt jedes mit seiner letzten Karte und startet das nächste. Solange mehrere Spiele laufen, rückt Steam kaum Karten heraus, deshalb kommt eins nach dem anderen dran.
+cards_hold_note	Spielzeit und Achievements pausieren, solange Karten gesammelt werden, und laufen danach von selbst weiter.
+cards_state_warm	läuft sich warm, noch %1$s
+cards_state_next	nächste Karte in etwa %1$s
+cards_state_soon	nächste Karte jeden Moment
+cards_state_wait	wartet
+cards_sum	Spiele: %1$s · Karten offen: %2$s
+cards_sum_time	alles fertig in etwa %1$s
+cards_sum_now	in diesem Lauf angekommen: %1$s
+cards_sum_paused	pausiert
+cards_came	Angekommene Karten
+cards_came_none	Noch ist keine Karte angekommen.
+cards_none	Keine Sammelkarten offen.
+cards_paused	Pausiert, solange Sammelkarten geholt werden
+cards_login	Der PC ist noch nicht bei Steam im Web angemeldet. Das geht unter Gratis-Pakete.
+cards_col_drops	Drops übrig
+pty_title	%1$s geschafft!
+pty_joke_0	Der PC hat gearbeitet. Den Ruhm bekommst du.
+pty_joke_1	Die Stromrechnung wurde dazu nicht befragt.
+pty_joke_2	Irgendwo beantragt gerade eine Grafikkarte Urlaub.
+pty_line	%1$s erreicht am %2$s
+pty_line_old	%1$s erreicht
+pty_show	Bild zeigen
+pty_window	Erreichte Ziele
+pty_hint	Jedes Ziel wird genau einmal gefeiert. Das Bild bleibt auf diesem Gerät, bis du es speicherst oder teilst.
+pty_share	Bild teilen
+pty_none	Noch kein Ziel erreicht. Die erste Feier steht noch bevor.
+pty_pic_total	Gesamtspielzeit auf Steam
+pty_pic_days	%1$s am Stück
+pty_pic_games	%1$s Spiele gespielt
+pty_form_wide	breit
+pty_form_square	quadratisch
+pty_form_story	hochkant
+pty_day	1 Tag
+pty_days	%1$s Tage
+d_chase	Aufholrechner
+d_chase_pace	Meine Stunden am Tag
+d_chase_still	Wenn er aufhört
+d_chase_same	Wenn er so weitermacht
+d_chase_nonstop	Wenn er 24/7 läuft
+d_chase_passed	schon überholt
+d_chase_keeps	nie, der Abstand bleibt
+d_chase_grows	nie, der Abstand wächst
+d_chase_unknown	Tempo unbekannt
+d_cost	Stromkosten
+d_cost_today	Heute
+d_cost_week	Letzte 7 Tage
+d_cost_month	Dieser Monat
+d_cost_year	Dieses Jahr
+d_cost_all	Alles Erfasste
+d_cost_estimate	Geschätzt mit %1$s W und %2$s pro kWh.
+d_cost_typical	Das sind typische Werte, nicht deine. Trag deine eigenen in den Einstellungen ein.
+d_cost_since	Erfasst seit %1$s.
+d_cost_none	Noch keine Laufzeit erfasst.
+d_cost_around	Tag und Nacht wären das etwa %1$s in 30 Tagen.
+d_cost_thousand	1.000 Spielstunden kosten etwa %1$s.
+d_cost_extra	Solange der PC sowieso an wäre, zählen nur %1$s W.
+wg_title	Widget für den Startbildschirm
+wg_hint	Zeigt auf dem Startbildschirm, was dein PC gerade macht, ohne die App zu öffnen. Du kannst dort auch eine freie Stelle gedrückt halten, auf Widgets tippen und nach SIA Remote suchen.
+wg_add	Widget hinzufügen
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Alles auf einen Blick
+wg_main	Haupt-PC
+wg_button	Knopf zum Starten und Stoppen
+wg_button_ach	Erfolge kann das Widget nur stoppen. Gestartet werden sie in der App, weil sie vorher nachfragt.
+wg_clear	Durchsichtigkeit
+wg_size	Schriftgröße
+wg_games	Höchstens so viele Spiele
+wg_order	Reihenfolge der Spiele
+wg_order_soon	Fast fertige zuerst
+wg_order_far	Wenig Fortschritt zuerst
+wg_order_pc	Wie am PC
+wg_value	Zahl neben jedem Spiel
+wg_value_share	Prozent
+wg_value_hours	Stunden und Ziel
+wg_value_left	Stunden übrig
+wg_fill	Cover füllen sich mit dem Fortschritt
+wg_name	Name des PCs
+wg_time	Uhrzeit der Zahlen
+wg_refresh	Knopf zum Aktualisieren
+wg_now	Jetzt aktualisieren
+wg_tap	Antippen öffnet
+wg_tap_page	Die passende Seite
+wg_tap_home	Die Startseite
+wg_every	Neue Zahlen holen
+wg_every_hint	Android verschiebt das manchmal etwas, um Akku zu sparen. Sind Sofort-Meldungen an, halten auch sie das Widget aktuell.
+wg_never	Nur beim Antippen
+wg_spare	Pause bei schwachem Akku
+wg_off	PC nicht erreichbar
+wg_as_of	Stand: %1$s
+wg_loading	Wird geladen …
+wi_closed	Kein Zugriff auf die Daten der App. Antippen zeigt den Grund.
+wi_like_app	Wie die App
+wi_spare	Pause im Stromsparmodus
+wi_how	Halte eine freie Stelle auf dem Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und suche nach SIA Remote. Später das Widget gedrückt halten und „Widget bearbeiten“ wählen: Jedes Widget hat eigene Einstellungen.
+wi_buttons	Die Knöpfe gehen, ohne die App zu öffnen. Erfolge kann das Widget nur stoppen. Gestartet werden sie in der App, weil sie vorher nachfragt.
+wi_every_hint	Das Widget fragt deinen PC selbst, alle 30 Minuten oder wie du es einstellst. Den genauen Moment bestimmt iOS. Ist die App offen, gibt sie ihre Zahlen weiter.
+wi_ready	Bereit
+wi_unsure	Bleibt evtl. leer
 ch_title	Messenger
 ch_hint	Vom PC ans Handy schreiben und zurück, einzeln oder als Gruppe. Braucht kein Mensch. Ist trotzdem da.
 ch_empty	Noch niemand da. Kopple ein Handy und öffne dort einmal den Messenger.
@@ -770,7 +973,7 @@ ch_safe_3	Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was h
 ch_safe_4	Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
 ch_safe_5	Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
 ch_off_pc	Der Messenger ist am PC ausgeschaltet.
-ch_missing	Der PC bietet den Messenger nicht an. Er braucht Version 4.9.6 oder neuer, eine verschlüsselte Verbindung und den eingeschalteten Messenger in den Einstellungen.
+ch_missing	Der PC bietet den Messenger nicht an. Er braucht Version 2.5.8 oder neuer, eine verschlüsselte Verbindung und den eingeschalteten Messenger in den Einstellungen.
 ch_note_one	Neue Nachricht
 ch_note_from	Neue Nachricht von %1$s
 ch_note_many	Neue Nachrichten: %1$s
@@ -788,8 +991,13 @@ chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
 chat_key_days	Neuer Briefschlüssel nach
 chat_keep_days	Nachrichten auf diesem Gerät löschen nach
 ch_sync	Gleiche Einstellungen auf allen Geräten
-ch_sync_hint	Änderst du hier eine Einstellung, ändert sie sich auch auf den anderen: im Messenger und bei allem, was du unten auswählst. Design, Farben, Anmeldungen und Ordner bleiben immer bei jedem Gerät. Jedes Gerät fragt dich einmal, ob es mitmachen darf. Am Anfang gelten die Einstellungen des Geräts, auf dem du das einschaltest. Braucht überall Version 5.3.5.
+ch_sync_hint	Änderst du hier eine Einstellung, ändert sie sich auch auf den anderen: im Messenger und bei allem, was du unten auswählst. Design, Farben, Anmeldungen und Ordner bleiben immer bei jedem Gerät. Zwischen deinem PC und seinen Handys ist das ab Werk an (empfohlen), jedes andere Gerät fragt dich einmal. Am Anfang gelten die Einstellungen des Geräts, auf dem du das einschaltest. Braucht überall Version 2.9.7.
 ch_sync_ask	„%1$s“ möchte auf allen Geräten die gleichen Einstellungen. Mit diesem Gerät mitmachen? Die Einstellungen hier können sich dabei ändern, das Design nicht.
+ch_sync_new	Dieses Handy hat jetzt die gleichen Einstellungen wie dein PC. Design und Farben bleiben hier, wie sie sind.
+ch_sync_ok	Gut, so lassen
+ch_sync_undo	Rückgängig, nicht mitmachen
+chat_sync_pick	Auswählen, was geteilt wird
+chat_sync_pick_sub	Und sehen, welche Geräte mitmachen
 ch_sync_yes	Mitmachen
 ch_sync_no	Nein, danke
 ch_sync_in	Macht mit
@@ -862,71 +1070,18 @@ net_ip_none	nicht gefunden
 net_ip_copied	Adresse kopiert
 net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
 net_ip_share	Adressen dieses Handys am PC zeigen
-net_old_pc	Dafür braucht das PC-Programm v5.2.3 oder neuer.
-d_places	Nächste Plätze
-d_place_up	▲ %1$s seit %2$s
-d_place_down	▼ %1$s seit %2$s
-d_place_same	unverändert seit %1$s
-d_place_estimated	Geschätzt aus deinem Platz, deinen Stunden und den Spielern an der Spitze. Sobald du einen Tag lang geklettert bist, zählt dein echtes Tempo.
-d_place_measured	Berechnet aus deinem echten Aufstieg seit %1$s.
-d_area_country	Land
-d_area_region	Region
-d_area_world	Welt
-d_rank_ladder	Steam Ladder am %1$s: kennt %2$s von dir.
-d_ladder_ask	Steam Ladder neu abfragen
-d_ladder_fresh	Neue Stunden liest Steam Ladder erst ab %1$s wieder ein.
-d_ladder_wait	Abfragen geht wieder ab %1$s.
-d_ladder_asking	Steam Ladder wird gefragt …
-d_ladder_limit	Limit: %1$s von %2$s Anfragen in der letzten Stunde.
-d_ladder_key	Steam Ladder nimmt den Schlüssel nicht an.
-d_ladder_unknown	Steam Ladder kennt dieses Profil nicht. Öffne es einmal auf steamladder.com.
-d_ladder_throttled	Steam Ladder bittet um eine Pause. Die App versucht es später noch einmal.
-d_ladder_network	Steam Ladder ist gerade nicht erreichbar.
-boom_name	Selbstzerstörungsmodus
-boom_warning	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
-boom_warning_real	ACHTUNG! Dieser Modus startet ALLE INSTALLIERTEN SPIELE IN ECHT, ALLE GLEICHZEITIG!! (Bei dir: %1$s Spiele)
-boom_warning_both	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps, davon %2$s IN ECHT)
-boom_real_note	Echte Spiele öffnen sich mit Fenster, Grafik und Ton. Beim Stoppen werden sie geschlossen, notfalls mit Gewalt: Nicht gespeicherter Fortschritt ist weg.
-boom_safe_title	Puh, Glück gehabt!
-boom_safe_text	Du kannst diesen Modus nicht aus der Ferne starten. Dein PC lebt weiter.
-boom_safe_how	Wer es wirklich will, muss es am PC erlauben: Einstellungen → Spielzeit → Selbstzerstörungsmodus.
-boom_safe_ok	Leben lassen
-boom_text	Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest.
-boom_unproven	Bekannt ist, dass Steam 32 Spiele gleichzeitig zählt. Ob es mehr zählt, ist nicht bewiesen. Ausgeschlossene, geliehene und noch erstattbare Spiele bleiben draußen.
-boom_ram	Benötigter Arbeitsspeicher: ungefähr %1$s GB. Gerade frei: %2$s von %3$s GB.
-boom_wait	„Starten“ wird in %1$s freigegeben. Nutze die Zeit und speichere alles.
-boom_open	„Starten“ ist freigegeben. Ist wirklich alles gespeichert?
-boom_go	Alles starten
-boom_stop	Selbstzerstörung beenden
-boom_live	%1$s von %2$s laufen, %3$s gescheitert, %4$s GB Arbeitsspeicher frei
-boom_clearing	Vorbereitung: Laufende Spiele enden, Einstellungen werden gesichert …
-boom_stopping	Die Selbstzerstörung endet. Alle Spiele schließen …
-boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
-boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
-boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
-boom_seen	Verstanden
-cards_open	Sammelkarten
-cards_start	Farmen starten
-cards_stop	Farmen stoppen
-cards_title	Alle offenen Sammelkarten holen
-cards_loading	Lese deine Abzeichen-Seite …
-cards_stopping	Karten-Farmen wird gestoppt …
-cards_hint	Arbeitet alle Spiele ab, bei denen noch Sammelkarten offen sind, schließt jedes mit seiner letzten Karte und startet das nächste. Solange mehrere Spiele laufen, rückt Steam kaum Karten heraus, deshalb kommt eins nach dem anderen dran.
-cards_hold_note	Spielzeit und Achievements pausieren, solange Karten gesammelt werden, und laufen danach von selbst weiter.
-cards_state_warm	läuft sich warm, noch %1$s
-cards_state_next	nächste Karte in etwa %1$s
-cards_state_soon	nächste Karte jeden Moment
-cards_state_wait	wartet
-cards_sum	Spiele: %1$s · Karten offen: %2$s
-cards_sum_time	alles fertig in etwa %1$s
-cards_sum_now	in diesem Lauf angekommen: %1$s
-cards_sum_paused	pausiert
-cards_came	Angekommene Karten
-cards_came_none	Noch ist keine Karte angekommen.
-cards_none	Keine Sammelkarten offen.
-cards_paused	Pausiert, solange Sammelkarten geholt werden
-cards_login	Der PC ist noch nicht bei Steam im Web angemeldet. Das geht unter Gratis-Pakete.
-cards_col_drops	Drops übrig
+net_old_pc	Dafür braucht das PC-Programm v2.8.5 oder neuer.
+sp_sale	Inventar verkaufen
+sp_state	%1$s von %2$s eingestellt
+sp_next	nächstes in %1$s
+sp_rest	macht Pause, weiter in %1$s
+sp_full	wartet auf dich: %1$s Angebote in der Steam-App bestätigen, weiter geht es unter %2$s
+sp_held	pausiert
+sp_left	noch etwa %1$s
+sp_hold	Pausieren
+sp_go_on	Weiter
+sp_every	eins alle %1$s s
+sp_title	Tempo
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

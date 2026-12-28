@@ -6,9 +6,112 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 
 - 🖥️ [Desktop-App](CHANGELOG-Python.md)
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
-- 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
-## [5.4.2] – 2026-12-27
+## [3.2.5] – 2026-12-28
+
+### Neu – Das ganze Inventar im eigenen Tempo verkaufen
+- **Du bestimmst das Tempo:** Vor dem Verkauf fragt die Vorschau, wie oft ein Teil eingestellt wird: alle 5, 10, 15, 30 oder 60 Sekunden oder jede Zahl von 2 Sekunden bis 1 Stunde (Standard 10). Du siehst sofort, wie lange alles dauert und wann es fertig ist.
+- **Damit Steam Guard hinterherkommt:** Auf Wunsch gibt es nach einer Anzahl Teile eine längere Pause, das Programm wartet, solange zu viele Angebote unbestätigt sind, und du wählst die Reihenfolge (wie in der Liste, Teuerstes oder Billigstes zuerst, Spiel für Spiel). Bestätigen tust weiter du, in der Steam-App.
+- **Jederzeit pausieren:** Eine Leiste zeigt, was eingestellt ist, wann das nächste Teil folgt und wie lange es noch dauert. Du kannst mittendrin pausieren, weitermachen, anhalten oder das Tempo ändern. Was schon eingestellt ist, bleibt eingestellt.
+- **Android und iPhone:** Während der PC verkauft, zeigt die Startseite dasselbe mit Pause, Stopp und Tempo. Das Handy startet nie einen Verkauf und bestätigt auch keinen.
+
+## [3.1.7] – 2026-12-28
+
+### Neu – Spielzeit aus Bausteinen, auf ihrer eigenen Seite
+- **Blöcke statt einer langen Einstellungsliste:** Was läuft, wie lange und in welcher Reihenfolge, stellst du jetzt direkt auf der Spielzeit-Seite ein. Ein Plan besteht aus Blöcken, die nacheinander laufen, zum Beispiel: erst gekaufte Spiele auf 36 bis 384 Stunden, dann alle Gratis-Spiele bis 10 Stunden. Du kannst mehrere Pläne behalten und zwischen ihnen wechseln.
+- **Zufällige Stunden, die echt aussehen:** Jedes Spiel bekommt sein eigenes Ziel zwischen zwei Zahlen, die du wählst, von 1 Minute bis 1 Million Stunden. Gewürfelt wird von einem kleinen neuronalen Netz, das echte Spielzeiten gelernt hat: Die meisten Spiele bleiben nahe am unteren Ende, wenige werden Lieblingsspiele. Es kennt auch die übliche Spielzeit von 4.623 Spielen. Alles steckt im Programm, im Internet wird nichts gefragt.
+- **Neue Reihenfolge:** meister Fortschritt zuerst, gerechnet in Prozent vom Ziel.
+- **Deine Einstellungen ziehen von selbst um:** Der erste Start macht daraus einen Plan, der dasselbe tut wie vorher. Die alte Datei bleibt als `config.before-plans.json` daneben liegen. Jedes Steam-Konto würfelt für sich.
+- **Android und iPhone:** Dieselben Blöcke öffnest du dort auf der Spielzeit-Seite der App.
+
+## [3.1.6] – 2026-12-27
+
+### Neu – Ein Speichern-Knopf, statt alles sofort zu ändern
+- **Speichern-Knopf:** Einstellungen, die die laufende Liste neu aufbauen (Minuten je Spiel, Ziel, Reihenfolge, Ausschlüsse und mehr), warten jetzt, bis du „Speichern“ drückst. Speichern stoppt alle laufenden Spiele und fängt mit den neuen Einstellungen neu an. Die gelaufene Zeit zählt.
+- **Kein Hängen mehr:** Bei rund 5.000 Spielen zählte jeder Klick auf die Minuten und jede Meldung der laufenden Spiele die ganze Bibliothek neu durch und konnte das Fenster über eine Minute anhalten. Jetzt wird nur noch einmal gezählt, und das etwa 20-mal so schnell.
+- **Android und iPhone:** Dieselben Einstellungen haben dort denselben Knopf. Mehrere Änderungen gehen zusammen an den PC.
+- **Neue Option:** Wenn du speicherst, während Spiele laufen: Alle Spiele stoppen, dann neu anfangen / Nur Spiele neu starten, deren Zeit sich ändert (`run_save_restart`).
+
+## [3.1.5] – 2026-12-27
+
+### Neu – Handy-Einstellungen neu geordnet, ab Werk überall gleich
+- **Alle PC-Einstellungen an einem Ort:** Ganz unten auf der Seite des PCs in der Handy-App steht jetzt der Eintrag „Alle PC-Einstellungen“. Dort liegt auch die Design-Seite des PCs, und viele Knöpfe gehen ebenfalls von dort, zum Beispiel eine neue Prüfung oder eine Testnachricht. Was nur am PC geht, etwa Schlüssel eintragen, anmelden und löschen, steht dort mit Namen, statt einfach zu fehlen.
+- **Überall die gleichen Einstellungen, ab Werk an:** Direkt darüber wählst du, ob und was geteilt wird. Dein PC und seine Handys sind sich jetzt von selbst einig. Das Handy sagt es einmal, und ein Tipp macht es rückgängig und holt seine eigenen Einstellungen zurück. Wer früher Nein gesagt hat, bleibt in Ruhe.
+- **Neuer Schalter am PC:** „Handys mit synchronisieren“ in den Einstellungen der Handy-Fernbedienung, ab Werk an. Handys, die keine Einstellungen ändern dürfen, bleiben außen vor.
+- **Weiterhin nie geteilt:** Design, Farben und alles Geheime. Womit sich ein Handy selbst aussperren könnte, wird weiterhin nur am PC geändert.
+
+## [3.1.4] – 2026-12-27
+
+### Neu – Android- und iPhone-App auf demselben Stand
+- **Android, ohne die App zu öffnen:** Der Live-Fortschritt lässt sich auf Spielzeit, Erfolge oder Gratis-Pakete eingrenzen, stoppt alles mit einem Knopf und zeigt einen Countdown bis zum nächsten fertigen Spiel. Langes Drücken auf das App-Symbol bietet Status, Spielzeit, Gratis-Pakete und Stoppen an.
+- **Android, in der App:** ein Spiel direkt aus der Liste starten und stoppen, seine Shop-Seite teilen, seine Erfolge filtern und sehen, wann du sie freigeschaltet hast. Neue Einstellungen: wie oft sich die Zahlen erneuern, Rückfrage vor dem Stoppen, Vibration und eine verdeckte Vorschau in der App-Übersicht (ab Android 13).
+- **iPhone:** Listen laden am Ende von selbst weiter. Sperrt iOS die Kamera oder die Mitteilungen, sagt die App das jetzt und führt zur richtigen Einstellung, statt ein schwarzes Bild oder gar nichts zu zeigen.
+- **Im Gleichschritt:** Diese Einstellungen wandern jetzt zwischen Android und iPhone, auch die Wahl, welche Stunden für die Rangliste zählen. Farben und Design bleiben auf jedem Gerät eigen. Was nur ein System erlaubt, bleibt dort, zum Beispiel das Selbst-Update auf Android.
+
+## [3.1.3] – 2026-12-27
+
+### Neu – iPhone: Das Widget zieht mit Android gleich
+- **Große Fassung, Restzeit und Knöpfe:** Das Widget gibt es jetzt auch in Groß, auf dem iPad sogar extragroß, mit einer Liste der laufenden Spiele, deren Cover sich mit Farbe füllen. Es zeigt die Restzeit. Ein Knopf fragt neu nach, ein anderer startet oder stoppt, beide ohne die App zu öffnen. Erfolge lassen sich dort nur stoppen, weil die App vor dem Freischalten nachfragt.
+- **Jedes Widget mit eigenen Einstellungen:** gedrückt halten und „Widget bearbeiten“ wählen. Welcher PC, welcher Bereich oder alles auf einen Blick, hell oder dunkel, Farbe, Schriftgröße, Zahl und Reihenfolge der Spiele, wie oft es nachfragt und vieles mehr.
+- **Es fragt den PC selbst:** alle 30 Minuten oder wie du es einstellst, auch über dein Cloudflare-Postfach. Im Stromsparmodus macht es Pause. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen.
+- **Ein leeres Widget sagt, warum:** Antippen führt zu einer neuen Seite in der App mit dem Grund, einer Anleitung und einer Vorschau. Die iPhone-Datei nennt jetzt das gemeinsame Fach von App und Widgets, damit AltStore und SideStore es einrichten können. Mit Sideloadly und kostenloser Apple-ID bleibt das Widget wahrscheinlich weiter leer.
+
+## [3.1.2] – 2026-12-27
+
+### Neu – Deine Spielzeit mit der deiner Steam-Freunde vergleichen
+- Deine Spielzeit neben der deiner Steam-Freunde: alle Stunden, die letzten zwei Wochen und jedes gemeinsame Spiel. Die App sieht nur, was Steam allen zeigt; geschlossene Profile stehen als privat in der Liste. Was sie liest, bleibt auf diesem PC.
+- **Drei Ansichten:** „Freunde“ sortiert alle nach Stunden, mit deinem Platz und den Leuten direkt vor und hinter dir. „Ein Freund“ stellt dich Spiel für Spiel neben eine Person. „Spiel für Spiel“ zeigt deinen Platz unter allen Freunden, die dasselbe Spiel besitzen.
+- **Gleiches Maß für alle:** Deine eigenen Stunden werden genauso abgefragt wie die deiner Freunde, niemand bekommt einen Vorsprung geschenkt. Solange Spiele laufen, wachsen deine Stunden in der Liste mit.
+- **Wo du es findest:** Knopf „Mit Freunden vergleichen“ auf der Seite *Statistik*. Die App fragt einen Freund nach dem anderen ab, höchstens einmal am Tag, außer du willst es früher. Einzelne Leute und einzelne Spiele lassen sich ausnehmen.
+
+## [3.1.1] – 2026-12-27
+
+### Neu – Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App
+- **Sagen oder tippen:** Ein Mikrofon-Knopf in der Übersicht öffnet die Seite. „Starte Portal 2“, „Stopp alles“ und „12 Spiele gleichzeitig“ klappen, und der PC findet das Spiel auch, wenn der Name nur halb verstanden wurde.
+- **Erst zeigen, dann ausführen:** Du siehst, was gehört wurde und was der PC tun würde, und erst dein Tipp führt es aus. Auf Wunsch läuft es nach 3 Sekunden oder es wird nur bei Zweifeln gefragt. Erfolge freischalten braucht immer einen eigenen Tipp.
+- **Kein neuer Dienst, keine Kosten:** Zuhören tut die Spracherkennung des Handys, den Satz versteht dein PC, in 17 Sprachen. Die Android-App bekommt keinen Zugriff auf das Mikrofon, das iPhone fragt einmal.
+- **iPhone: auch mit Siri und Kurzbefehlen:** „Befehl für GAMING-PC“ fragt nach dem Satz, wiederholt, was verstanden wurde, und führt es dann aus.
+
+## [3.1.0] – 2026-12-27
+
+### Neu – Android: Widget für den Startbildschirm
+- **Dein PC auf dem Startbildschirm:** Das Widget zeigt Fortschritt, Restzeit und die laufenden Spiele mit Cover, das sich mit Farbe füllt, je näher das Ziel rückt. Es passt sich seiner Größe an, vom schmalen Streifen bis zur ganzen Liste. Antippen öffnet die passende Seite oder das Spiel, ein Knopf fragt neu nach, ein anderer startet oder stoppt. Erfolge kann das Widget nur stoppen, weil die App vor dem Freischalten nachfragt.
+- **Jedes Widget mit eigenen Einstellungen:** welcher PC, Spielzeit, Erfolge, Gratis-Pakete oder alles auf einen Blick, hell oder dunkel, Durchsichtigkeit, Schriftgröße, Anzahl und Reihenfolge der Spiele und vieles mehr. Hinzufügen kannst du es in den App-Einstellungen oder indem du eine freie Stelle auf dem Startbildschirm gedrückt hältst; ab Android 12 änderst du es, indem du das Widget gedrückt hältst.
+- **Schont den Akku, auch unterwegs:** Es fragt alle 30 Minuten (einstellbar, oder nur beim Antippen), pausiert bei schwachem Akku und geht auch über dein Cloudflare-Postfach. Solange die App oder „Sofort melden“ an ist, hört es einfach mit. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen. In der Demo zeigt es nur den erfundenen PC.
+- **Android: „Spielbilder zeigen“ lässt sich abschalten:** Dann laden weder App noch Widget Bilder von Steam. Die Datenschutzerklärung versprach diesen Schalter schon, bisher hatte ihn aber nur die iPhone-App.
+
+## [3.0.9] – 2026-12-27
+
+### Neu – Was das Idlen an Strom kostet
+- **Ein schlichter Betrag statt Bauchgefühl:** Die Statistik-Seite am PC und die Seite *Spielzeit* am Handy zeigen, was das Idlen heute, in 7 Tagen, diesen Monat, dieses Jahr und insgesamt kostet. Schon erfasste Stunden zählen mit. Viele Spiele gleichzeitig sind trotzdem nur ein PC, sein Strom wird also nur einmal gezählt.
+- **Eine Schätzung, und so steht es auch da:** Das Programm kann den Verbrauch nicht messen. Es beginnt mit typischen Werten (60 W, 0,373 € pro kWh) und sagt das dazu, bis du deine eigenen einträgst. Änderst du einen Wert, wird die Vergangenheit neu gerechnet.
+- **Wenn der PC sowieso an ist:** Dann zählen nur die paar Watt, die das Idlen zusätzlich braucht, immer oder zu den Uhrzeiten und Tagen, die du auswählst. Ein zweiter Preis für Nachtstrom geht auch, dazu 30 Währungen.
+
+## [3.0.8] – 2026-12-27
+
+### Neu – Aufholrechner für die Spielzeit-Rangliste eines Spiels
+- **Wann überholst du wen:** Trag die Stunden anderer Spieler ein, gern mehrere auf einmal. Die App zeigt, wie lange es dauert und an welchem Tag du vorn liegst: wenn der andere aufhört, wenn er so weitermacht und wenn er 24/7 läuft. Deine eigenen Stunden stehen schon da.
+- **Link statt Tippen:** Füg den Link zu einem öffentlichen Steam-Profil ein, dann holt der PC die Stunden und das Tempo der letzten zwei Wochen direkt von Steam. Bei eingetippten Stunden rechnet die App das Tempo aus, sobald du sie einen Tag später noch einmal einträgst.
+- **Sie sagt auch „nie“:** Ein Spiel zählt höchstens 24 Stunden am Tag, wer rund um die Uhr läuft, ist also nicht einzuholen. Die App warnt auch, wenn deine Ziel-Spielzeit das Spiel vorher stoppen würde.
+- **Wo du ihn findest:** Rechtsklick auf ein Spiel in der Spielzeit-Liste → „In der Rangliste aufholen …“, oder der Knopf „Aufholrechner“ auf der Statistikseite. Das Handy zeigt das Ergebnis auf der Seite des Spiels. Die Ranglisten einzelner Spiele auf steamladder.com liest die App nicht aus, ein Link öffnet sie.
+
+## [3.0.7] – 2026-12-27
+
+### Neu – Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy
+- **20.000 Stunden gibt es nur einmal:** Erreicht deine Gesamtspielzeit ein Ziel, sagen PC und Handy-App Bescheid. Jedes Ziel wird genau einmal gefeiert, auch nach einem Neustart. Lag es bis zu 7 Tage vor diesem Update, wird die Feier nachgeholt.
+- **Sie stört nicht:** ein kleiner Hinweis mit dem Knopf „Bild zeigen“, mehr nicht. Er wartet, solange du selbst spielst, und nachts bis zum Morgen.
+- **Ein Bild zum Teilen:** deine Stunden, die Tage am Stück, das Datum und die Zahl der Spiele, breit, quadratisch oder hochkant. Am PC speicherst oder kopierst du es, am Handy teilst du es. Bis dahin bleibt es auf deinem Gerät. Alle geschafften Ziele stehen unter *Erreichte Ziele*.
+- **Deine Ziele:** 20.000 Stunden sind nur der Anfang. Unter *Einstellungen → Ranglisten-Jäger → Feier bei einem Ziel* trägst du beliebig viele ein, auch mit Namen, oder feierst die Etappen des Countdowns. Konfetti, Ruhezeit, Farben und der Inhalt des Bildes sind ebenfalls einstellbar.
+
+## [3.0.6] – 2026-12-27
+
+### Geändert – Eine Nummer für jede Änderung und eine Seite für Hilfe und Kontakt
+- **Von Anfang an gezählt:** Jede Änderung ist jetzt eine eigene Version, ohne Lücke. 3.0.6 ist die 306. Ältere Versionen haben neue Nummern bekommen, ihr Inhalt ist gleich geblieben.
+- **Nichts geht verloren:** GitHub zählt jede Nacht nach, ob jede Version ihr Release, ihr Deployment und ihr Paket hat.
+- **Hilfe und Kontakt:** Fragen, Probleme und Ideen gehen an [support@rheinwolf.net](mailto:support@rheinwolf.net). Die Knöpfe im Programm, die bisher zu GitHub führten, öffnen diese Seite.
+
+## [3.0.4] – 2026-12-27
 
 ### Neu – Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist
 - **Eins nach dem anderen:** Der Knopf „Sammelkarten“ neben der Spielzeit-Liste arbeitet alle Spiele ab, die noch Karten haben. Spiele unter 3 Stunden laufen sich erst gemeinsam warm, dann läuft jedes allein bis zu seiner letzten Karte, wird geschlossen, und das nächste startet. Bei mehreren Spielen gleichzeitig rückt Steam kaum Karten heraus.
@@ -16,7 +119,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Spielzeit und Achievements pausieren so lange** und laufen danach von selbst weiter, in dieser Zeit sammeln sie also keine Stunden. Wer das nicht möchte, schaltet „Spielzeit und Achievements so lange pausieren“ aus; die Karten kommen dann langsamer.
 - **Deine eigenen Zahlen bleiben:** Hattest du die Anzahl der Spiele oder das Aufwärmen schon geändert, ist „Eigene Zahlen“ ausgewählt. Alle anderen bekommen „In einem Rutsch (empfohlen)“ statt vier Spielen gleichzeitig.
 
-## [5.4.1] – 2026-12-27
+## [3.0.3] – 2026-12-27
 
 ### Neu – Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste
 - **Zwei Tabellen übereinander:** Unter „Was läuft“ gibt es jetzt „Erst kostenlose, dann bezahlte Spiele“ und „Erst bezahlte, dann kostenlose Spiele“. Jede Sorte hat ihre eigene Tabelle, gemischt wird nie. Die untere startet erst, wenn die obere durch ist. Die gewählte Reihenfolge, zum Beispiel am nächsten am Ziel zuerst, gilt in jeder Tabelle.
@@ -25,14 +128,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Gleich die richtige Liste:** Einstellungen → Allgemein → „Welche Liste zuerst“ legt fest, welcher Reiter beim Wechsel zu Spielzeit, Achievements oder Gratis-Paketen ausgewählt ist. Ab Werk ist es „Alle“, mit „Offen“ entfällt das ewige Umschalten. Jede Ansicht darf abweichen, und die Handy-App macht mit.
 - **Eigene Regeln:** Du bestimmst, wohin Spiele ohne Preis und aus der Familie geliehene Spiele gehören und ob die untere Tabelle Plätze nutzen darf, die die obere frei lässt. Die Linie zwischen den Tabellen lässt sich ziehen.
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 ### Neu – Selbstzerstörungsmodus: installierte Spiele in echt, und kein Handy darf ihn starten
 - **Jetzt auch in echt:** Unter „Art der Selbstzerstörung“ wählst du, was startet: „Die ganze Bibliothek im Idle“ (wie bisher), „Alle installierten Spiele in echt“ oder „Beides: Installierte in echt, der Rest im Idle“. Echte Spiele öffnen sich mit Fenster, Grafik und Ton. Beim Stoppen werden sie geschlossen, notfalls mit Gewalt: Nicht gespeicherter Fortschritt ist weg.
 - **Kein Handy darf ihn starten, auch kein Admin-Handy:** So ist es ab Werk. Statt der roten Warnung zeigt das Handy eine grüne Seite: „Puh, Glück gehabt! Du kannst diesen Modus nicht aus der Ferne starten. Dein PC lebt weiter.“ Erlauben kann es nur der PC, mit „Handys dürfen diesen Modus starten“. Stoppen geht immer.
 - **Wenn du es erlaubst, warnen beide:** Die rote Warnung am Handy bleibt, wie sie war. Auch der PC zeigt sie, mit dem Namen des Handys, dem Timer und dem Knopf „Entschärfen“.
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 ### Neu – Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC
 - **Ein Knopf direkt bei den Zahlen:** „Steam Ladder neu abfragen“ steht am Handy unter *Gesamtstunden* und im PC-Fenster unter deinen Plätzen. Das Handy reicht den Auftrag an den PC weiter, der Schlüssel bleibt dort.
@@ -40,13 +143,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Neue Stunden zu festen Uhrzeiten:** Um 0, 4, 8, 12, 16 und 20 Uhr bittet die App Steam Ladder, dein Profil neu einzulesen. Lehnt es ab, versucht sie es jede Minute erneut. Das erste Mal wartet auf die nächste dieser Uhrzeiten. Beide Abstände sind einstellbar.
 - **Das Limit im Blick:** Unten steht, wie viele der 1.000 Anfragen pro Stunde diese App verbraucht hat und ab wann Steam Ladder neue Stunden einlesen kann. Die App zählt ihre eigenen Anfragen, weil Steam Ladder nichts dazu sagt. Nach „zu viele Anfragen“ macht sie eine Stunde Pause.
 
-## [5.3.7] – 2026-12-27
+## [2.9.9] – 2026-12-27
 
 ### Behoben – Handy-App: Die Demo mischt sich nicht mehr mit deinem echten PC
 - **In der Demo siehst du nur die Demo:** Solange sie offen ist, drehen sich Benachrichtigungen, die dauerhafte Meldung, die Kachel und die Widgets nur um den erfundenen PC. Dein echter PC idlet weiter, das Handy meldet nur nichts von ihm. Verlässt du die Demo, ist er von selbst wieder da, und die Zeit in der Demo zählt nicht als Ausfall. Lässt du die Demo offen und legst das Handy weg, meldet sich dein PC nach etwa einer Stunde wieder.
 - **Android: „Fortschritt live“ geht sofort aus:** Der Fortschritt in der Statusleiste blieb nach dem Ausschalten bis zu vier Minuten stehen, weil das Handy noch auf eine Antwort des PCs wartete. Jetzt verschwindet er gleich und bleibt weg, auch wenn du die Benachrichtigungen aus- und wieder einschaltest. Die kleine stumme Meldung gehört zu „Sofort melden“; Android verlangt sie, solange die Leitung offen ist.
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 ### Neu – Die Einstellungen des Programms auf dem Handy
 - **Fast jeder Schalter, jede Zahl und jede Auswahl des PC-Programms ist jetzt auf dem Handy:** unter *Einstellungen → Einstellungen des Programms*, mit denselben Seiten wie im Fenster. Was du änderst, gilt am PC sofort, zu Hause und unterwegs.
@@ -54,14 +157,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Du bestimmst, wer darf:** Handys mit „Nur lesen“ schauen nur zu. *Handys mit „Steuern“ dürfen die Einstellungen des Programms ändern* lässt sich ausschalten. Seiten zu Zugriff, Anmeldungen und anderen Diensten brauchen immer ein Admin-Handy.
 - **Noch nur am PC:** Tabellen, Anmeldungen, Knöpfe, das Design und ein paar Dinge, mit denen du dich aussperren könntest. Passwörter und Schlüssel reisen nie mit, das Handy sieht nur, ob einer hinterlegt ist. Der Rest folgt nach und nach.
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 ### Neu – Gleiche Einstellungen auf allen Geräten, nicht nur im Messenger
 - **Einmal ändern, überall gilt es:** „Gleiche Einstellungen auf allen Geräten“ hat jetzt eine eigene Seite in den Einstellungen am PC und auf den Handys. Neben dem Messenger gehören dazu, worüber du benachrichtigt wirst, das Protokoll, der Ping, der Änderungsverlauf, Updates, der Weg zum PC und mehr. Der PC macht bei den Einstellungen mit, die er mit den Handys gemeinsam hat.
 - **Was bei jedem Gerät bleibt:** Design, Farben, Schriftgrößen, Anmeldungen, Schlüssel und Ordner werden nie geteilt. Unter „Aus den übrigen Einstellungen geteilt“ kann jedes Gerät außerdem ganze Themen auslassen.
 - **Schon eingeschaltet?** Dann fragt jedes Gerät noch einmal, ob auch die übrigen Einstellungen mitmachen dürfen. Bis zu deinem Ja wird nur der Messenger geteilt. Alle Geräte brauchen diese Version.
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 ### Neu – Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen
 - **Eine Meldung statt 29:** Neue Gratis-Pakete und fertige Spiele werden gesammelt und kommen zusammen, zum Beispiel „29 neue Gratis-Pakete sind da 💸“, darunter die ersten Namen. Pakete, die das Programm von selbst holt, sobald sie auftauchen, werden jetzt auch mitgezählt.
@@ -69,7 +172,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Für Freunde von Spam:** Jedes Paket als eigene Meldung gibt es weiterhin, als „Sofort, jedes einzeln (viele Meldungen)“. Es ist nur nicht mehr der Standard.
 - **ntfy ist nach hinten gerückt:** Die Zusatz-App ist eingeklappt und besser erklärt. Auf Android braucht sie niemand, die Handy-App meldet sich selbst. Sie hilft nur auf dem iPhone, wenn Meldungen sofort kommen müssen.
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 ### Neu – Messenger: gleiche Einstellungen auf allen Geräten
 - **Ein Schalter, und alle Geräte sind sich einig:** Schalte in den Messenger-Einstellungen „Gleiche Einstellungen auf allen Geräten“ ein. Änderst du auf einem Gerät etwas, zum Beispiel wie lange Nachrichten bleiben, ändert es sich auch am PC und auf jedem Handy, das mitmacht, bei Einzelchats genauso wie bei Gruppen.
@@ -77,40 +180,40 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Auch Gruppen:** Du kannst eine Gruppe von jedem beteiligten Gerät aus umbenennen und ändern, wer darin ist, nicht nur von dem, das sie angelegt hat.
 - **Du entscheidest, was geteilt wird:** Unter „Was dieses Gerät mit den anderen teilt“ kann jedes Gerät einzelne Einstellungen für sich behalten oder jederzeit wieder aussteigen. Die Einstellungen reisen versiegelt wie jede Nachricht. Alle Geräte brauchen diese Version.
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 ### Neu – Handy-Liste: Wie alt ist das Android-Sicherheitsupdate?
 - **Das wahre Alter eines Android-Handys:** Ein Pixel sagt immer nur „Android 17“, auch nach großen Updates. Die Liste der gekoppelten Handys am PC zeigt jetzt auch das Datum des Sicherheitsupdates. Die Handy-App schickt es nur an deinen PC, und nach jedem Update neu.
 - **Update-Schlafmützen fallen auf:** Ist das Update älter als 90 Tage, steht ein ⚠ davor. Die Zahl der Tage kannst du einstellen („Sicherheitsupdates markieren, die älter als so viele Tage sind“) oder das Datum ganz ausschalten („Bei Android-Handys das Datum des Sicherheitsupdates anzeigen“), beides unter *Handy-Fernbedienung → Erweitert*. Auch die App auf dem Handy braucht diese Version.
 
-## [5.3.1] – 2026-12-26
+## [2.9.3] – 2026-12-26
 
 ### Behoben – Handy-App: Lange Werte zerquetschen den Text nicht mehr
 - **Android-Einstellungen wieder lesbar:** Neben einem langen Wert wie „Aus, aber über neue Versionen Bescheid sagen“ stand der Text davor Buchstabe für Buchstabe untereinander. So ein Wert rutscht jetzt darunter, kurze bleiben rechts. Geprüft für jede Auswahl in den App- und Messenger-Einstellungen in allen 17 Sprachen, auf schmalem Bildschirm mit großer Schrift.
 - **iPhone: Hersteller-Schalter ohne Versteckspiel:** „Hersteller vor dem Modell anzeigen“ steht jetzt direkt in den *App-Einstellungen*, nicht nur hinter „Name dieses Geräts“. Hat dein Handy einen eigenen Namen, sagt der Schalter dazu, dass er gerade nichts ändert. Android sagt das jetzt auch.
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 ### Neu – Ranglisten-Jäger: jeder nächste Platz, auch weit unter den Top 100
 - **Jeden Tag ein Fortschritt:** Die App merkt sich bei jedem Blick deinen Platz bei Steam Ladder. Neben Land, Region und Welt steht, wie viele Plätze du seit dem Vortag gewonnen hast (oder seit einer Woche, einem Monat, dem allerersten Blick).
 - **Die nächsten Plätze:** Eine Tabelle zeigt die Plätze direkt über dir, wie viele Stunden sie kosten und wann du ungefähr dort bist. Schritte, Zeilenzahl und Vergleich sind einstellbar, bis hin zu jedem einzelnen Platz.
 - **Nummern statt Namen:** Steam Ladder nennt der App nur die besten 100 beim Namen. Die Stunden für die Plätze darunter sind anfangs geschätzt und richten sich nach etwa einem Tag nach deinem echten Aufstieg. Damit sich dein Platz wirklich bewegt, bittet die App Steam Ladder vor einem Blick, dein Profil neu einzulesen, höchstens alle 4 Stunden; das lässt sich abschalten.
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 ### Neu – Android-App: ohne PC ausprobieren
 - **Demo:** *Demo ausprobieren* auf der leeren Startseite (oder ganz unten in den App-Einstellungen) öffnet einen erfundenen PC mit erfundenen Spielen. Jede Seite lässt sich öffnen und bedienen, gesendet wird nichts. Die iPhone-App kann das schon länger.
 - **Was die App tut, an einem Ort:** Ganz unten in den App-Einstellungen steht jetzt, wofür die App da ist, was Steams Regeln dazu sagen, dazu die Datenschutzerklärung und der Quellcode.
 - **Bereit für Google Play:** Jedes Release enthält jetzt auch die Datei für den Store (`Google-Play.aab`). Die App darin hat keine eigene Update-Funktion, weil das dort Google Play übernimmt. Die App von GitHub aktualisiert sich weiter selbst.
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 ### Neu – Ein Handy kann ein weiteres Handy koppeln
 - **Am PC muss niemand sitzen:** Ein Handy mit Admin-Rechten zeigt unter *Handys verwalten → Weiteres Handy koppeln* einen QR-Code. Das andere Handy scannt ihn, oder du schickst ihn als Link. Das geht von überall, über dein eigenes Cloudflare-Postfach.
 - **Du bestimmst, was das neue darf:** nur lesen oder steuern, wie lange der QR-Code gilt und wie viele Handys er hereinlässt. Zum Admin macht er nie jemanden; das geht danach in der Liste. Verliert das einladende Handy seine Admin-Rechte, ist sein QR-Code sofort ungültig.
-- **Was es braucht:** diese Version auf dem PC und auf dem Admin-Handy, dazu das Postfach. Das neue Handy braucht Version 5.1.0 oder neuer.
+- **Was es braucht:** diese Version auf dem PC und auf dem Admin-Handy, dazu das Postfach. Das neue Handy braucht Version 2.7.2 oder neuer.
 
-## [5.2.5] – 2026-12-26
+## [2.8.7] – 2026-12-26
 
 ### Neu – Handy-App: Android-Handys zeigen ihr Modell
 - **„Galaxy S24 Ultra“ statt „SM-S928B“:** Ein Android-Handy steht in der Handy-Liste jetzt von selbst unter dem Modellnamen, unter dem es verkauft wird. Die App bringt dafür über 12.000 Handys und Tablets aus Googles öffentlicher Geräteliste mit, online nachgeschlagen wird nichts.
@@ -119,14 +222,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Kein neues Koppeln:** Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen. Ab jetzt melden sie auch einen neuen Namen oder eine neue Android-Version.
 - **Zwei Texte haben wieder Platz:** Auf dem iPhone wird der Titel „Internet und IP-Adressen“ nicht mehr abgeschnitten, und in den Android-Einstellungen steht der Name des PCs nicht mehr Buchstabe für Buchstabe untereinander.
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 ### Neu – Stolperdraht: wie viel fehlt, warum, und was hilft
 - **Schluss mit „irgendwas stimmt nicht“:** Der Stolperdraht nennt jedes betroffene Spiel, mit den Stunden in der App, den Stunden bei Steam, dem Versatz dazwischen und dem Zeitpunkt, seit dem Steam nicht mehr zählt. Darunter steht die wahrscheinliche Ursache, zum Beispiel ein Internet-Ausfall mit Uhrzeit, am PC und am Handy.
 - **Reparieren mit einem Tipp:** „Spiel neu starten“ beendet das Spiel, startet es neu und holt die fehlende Zeit nach. Mit „Von selbst reparieren“ macht die App das allein, höchstens zweimal je Spiel; danach sagt sie, was sonst noch hilft. Beides lässt sich abschalten, und die Seite zeigt, was repariert wurde und ob Steam wieder zählt.
 - **Früher Alarm:** Ein Update der App lässt das Warten nicht mehr von vorn beginnen. Bei einem schon beendeten Spiel reichen 30 fehlende Minuten für eine Meldung statt drei Stunden. Beide Grenzen stehen in den Einstellungen.
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 ### Neu – Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen
 - **Abgehakt heißt weg:** Die Meldung über einen Ausfall hat einen Knopf „Als gelesen markieren“. Danach verschwindet sie aus der Übersicht, am PC und auf jedem Handy. Vorher blieb sie einen ganzen Tag stehen.
@@ -136,19 +239,19 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 ### Behoben – Handy-App: Der richtige Weg wird angezeigt
 - **Cloudflare bleibt Cloudflare:** Die Handy-App zeigte manchmal „Heimnetz“, obwohl sie über Cloudflare verbunden war. Sie hielt „noch nicht bekannt“ für „zu Hause“. Jetzt zeigt sie den Weg, den die letzte Antwort wirklich genommen hat, und gar nichts, solange es noch keine gab.
 
-## [5.2.1] – 2026-12-26
+## [2.8.3] – 2026-12-26
 
 ### Behoben – Handy-App: Das Protokoll bricht beim Laden nicht mehr ab
 - **Es kommt wirklich alles an:** Bei „Alle“ konnte das Protokoll nach ein paar tausend Zeilen stehen bleiben, weil eine einzige verlorene Antwort das ganze Laden beendete. Über Mobilfunk, ein VPN oder dein Cloudflare-Postfach passiert das leicht. Jetzt fragt die App von selbst noch einmal und macht an genau derselben Zeile weiter, ohne Lücke und ohne Doppeltes.
 - **Es passt sich der Leitung an:** Bei schneller Verbindung werden die Stücke größer, bei schlechter kleiner. Bleibt die Verbindung länger weg, bleibt alles schon Geladene stehen, und es geht von selbst weiter, sobald sie wieder da ist, oder mit „Weiterladen“. Neu sein muss dafür nur die Handy-App.
 
-## [5.2.0] – 2026-12-26
+## [2.8.2] – 2026-12-26
 
 ### Behoben – Handy-App: Android 7.0 erreicht GitHub wieder
 - **Updates, Änderungsliste und Downgrade gehen auf Android 7.0 wieder:** Die App meldete dort „GitHub ist gerade nicht erreichbar“, weil Android 7.0 die Zertifikate nicht kennt, die GitHub heute benutzt. Die App bringt sie jetzt selbst mit. Neuere Android-Versionen und das iPhone waren nicht betroffen.
 - **Einmal von Hand:** Ist die App schon auf einem Handy mit Android 7.0, lade diese Version einmal im Browser von der Release-Seite und installiere sie über die alte. Gekoppelte PCs und Einstellungen bleiben. Danach aktualisiert sich die App wieder selbst.
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 ### Neu – Ein Erscheinungskalender zeigt, wann die Spiele deiner Wunschliste herauskommen
 - **Die Wunschliste als Kalender:** *Free Packages → Erscheinungskalender* zeigt jedes Spiel mit Bild an dem Tag, an dem es erscheint, Monat für Monat oder als Liste mit Countdown. Ein Klick öffnet die Store-Seite.
@@ -156,7 +259,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Erfindet keinen Tag:** Nennt Steam nur Monat, Quartal oder Jahr, steht das Spiel unter dem Monat und nicht an einem ausgedachten Datum.
 - **Zum Mitnehmen:** Alle genauen Termine lassen sich als Kalenderdatei für Google Kalender, Outlook oder das Handy speichern. Eine Anmeldung ist nicht nötig, aber die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen.
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 ### Neu – Ein Würfel sucht aus deiner eigenen Bibliothek aus, was du heute spielst
 - **Der Würfel entscheidet:** Der neue Knopf auf der Spielzeit-Seite zieht zufällig ein bis sechs Spiele und zeigt Bild, eigene Stunden, Durchspielzeit und Bewertungen. Von dort aus spielst oder installierst du, öffnest die Shop-Seite, idlest das Spiel oder legst es auf eine Playlist. „Nie wieder“ hält ein Spiel dauerhaft draußen.
@@ -164,7 +267,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Du zinkst den Würfel:** neue, angefangene oder vergessene Spiele, allein oder zusammen, Genre, Durchspielzeit, Bewertungen, installiert oder nicht. Unter „Erweitert“ stehen dazu, was öfter fällt, wie lange ein Vorschlag nicht wiederkommt, und eigene Bedingungen wie bei den Sammlungs-Regeln.
 - **Gut zu wissen:** Durchspielzeiten brauchen deinen eigenen kostenlosen IGDB-Schlüssel. Spiele, zu denen Angaben fehlen, machen nur auf Wunsch mit. Abziehen lassen sich nur Idle-Läufe, die dieses Programm aufgezeichnet hat, nicht die anderer Werkzeuge.
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 ### Neu – Der PC bleibt beim Idlen wach und kann schlafen gehen, wenn alles fertig ist
 - **Kein Einnicken mehr:** Solange Spielzeit, Achievements, Free Packages oder Sammelkarten laufen, schläft der PC nicht von allein ein. Der Bildschirm darf trotzdem ausgehen, und sobald die Arbeit endet, darf der PC wie gewohnt schlafen. Im Akkubetrieb ist das aus.
@@ -173,7 +276,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.
 - **Gut zu wissen:** Deckel zu oder selbst auf Energie sparen klicken geht immer. Unter Linux klappt das Herunterfahren nur mit GNOME und KDE, weil andere Oberflächen offene Programme vorher nicht fragen; macOS kennt keinen Ruhezustand.
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 ### Neu – Den Jahresrückblick gibt es jetzt auch am Handy
 - **Die Personalakte deines PCs zum Durchwischen:** Deckblatt, Stechkarte, Schichten, Einsätze, Ehrungen und Arbeitszeugnis, mit denselben Zahlen wie in der Desktop-App. Auch der Stempel saust herunter, und du spürst ihn.
@@ -181,7 +284,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Wo du ihn findest:** das ganze Jahr auf der Seite „Bibliothek“ und rund um Silvester gleich auf der ersten Seite der Handy-App. Auch frühere Jahre kannst du dir ansehen.
 - **Was du am PC eingestellt hast, gilt auch hier:** versteckte Spielnamen, das nüchterne Zeugnis und die Seite mit Steam Replay werden übernommen. PC und Handy-App brauchen diese oder eine neuere Version.
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 ### Neu – Gesamtspielzeit mit bis zu 20 Nachkommastellen, aufgeteilt bis zur Attosekunde
 - **Gesamtspielzeit mit bis zu 20 Nachkommastellen:** Ab der vierten wird sie in Stunden, Minuten, Sekunden, Millisekunden usw. bis zur Attosekunde aufgeteilt. Sie zählt live, am PC und in den Handy-Apps.
@@ -189,16 +292,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Eine eigene Einstellung:** *Einstellungen → Ranglisten-Jäger → Nachkommastellen der Gesamtspielzeit* beginnt bei 3. Wer vorher etwas anderes als zwei gewählt hatte, behält es. Die Aufteilung lässt sich abschalten, und du wählst, wie oft pro Sekunde gezählt wird. Der Statistik-Editor behält seine eigenen Nachkommastellen.
 - **iPhone, die Zahl Eins:** Schickte der PC genau 1, konnte die App das für „nichts da“ halten. Lief nur ein einziges Spiel, stand zum Beispiel die Spielzeit still. Jetzt werden 0 und 1 gelesen wie jede andere Zahl.
 
-## [5.1.3] – 2026-12-26
+## [2.7.5] – 2026-12-26
 
 ### Neu – Android-App: zurück zu einer älteren Version, und ein neuer Name
 - **Zurück zu einer älteren Version:** Öffne in der Änderungsliste der Android-App eine ältere Version und tippe auf „Downgrade auf …“. Eine Warnung sagt dir, was schiefgehen kann und was du verlierst. „Weiter“ bleibt 10 Sekunden gesperrt. Die App prüft die Datei von GitHub, bevor sie sie benutzt.
-- **Ab v5.1.3 bleibt alles da:** Diese Versionen ersetzen sich in beide Richtungen, mit gekoppelten PCs, Einstellungen und Nachrichten. Die App schreibt sich deine Einstellungen vorher auf und ergänzt bei der Rückkehr, was die alte Version vergessen hat.
-- **Älter als v5.1.3:** Das erlaubt Android nur nach dem Deinstallieren, und das löscht die gekoppelten PCs, Einstellungen und Nachrichten auf dem Handy. Die App legt die geprüfte Datei in „Downloads“ und zeigt die drei Schritte, die noch fehlen. Am PC ändert sich nichts.
+- **Ab v2.7.5 bleibt alles da:** Diese Versionen ersetzen sich in beide Richtungen, mit gekoppelten PCs, Einstellungen und Nachrichten. Die App schreibt sich deine Einstellungen vorher auf und ergänzt bei der Rückkehr, was die alte Version vergessen hat.
+- **Älter als v2.7.5:** Das erlaubt Android nur nach dem Deinstallieren, und das löscht die gekoppelten PCs, Einstellungen und Nachrichten auf dem Handy. Die App legt die geprüfte Datei in „Downloads“ und zeigt die drei Schritte, die noch fehlen. Am PC ändert sich nichts.
 - **Automatische Updates danach:** Von Haus aus sagt die App nur noch Bescheid, wenn es eine neue Version gibt, und klettert nicht von selbst wieder hoch. Einstellbar unter *App-Einstellungen → App-Updates → Erweitert*.
 - **Neuer Name:** Die Handy-App heißt jetzt auf Android und iPhone *SIA: Remote Control*, unter dem Symbol kurz *SIA Remote*. SIA steht für Steam Idle Automation. Deine gekoppelten PCs bleiben. Auf dem iPhone gibt es den Weg zurück nicht, weil Apple ihn nicht erlaubt.
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 ### Neu – Das Protokoll am Handy ist live und so lang, wie du willst
 - **In Echtzeit:** Eine neue Zeile steht in dem Moment auf dem Handy, in dem der PC sie schreibt, auch unterwegs über dein Cloudflare-Postfach. Bisher kamen alle paar Sekunden ganze Pakete von Zeilen auf einmal.
@@ -206,7 +309,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Die ganze Logdatei:** Das Handy zeigt jetzt, was der PC in seine Logdatei schreibt, nicht nur die Zeilen im Programmfenster. Du kannst zurückschalten und zwischen live, alle 3, 5 oder 15 Sekunden und nur von Hand wählen.
 - **Was es braucht:** PC und Handy-App ab dieser Version. Bei einem älteren PC sieht die Seite alle 3 Sekunden nach neuen Zeilen.
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 ### Neu – Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall
 - **Schluss mit dem namenlosen „iPhone“:** Der PC zeigt jetzt von selbst das genaue Modell, zum Beispiel „iPhone 17 Pro“. Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen, niemand muss neu koppeln.
@@ -217,7 +320,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Auf der Übersicht wird nichts mehr abgeschnitten:** In der Handy-App ist der Text auf der Karte *Messenger* bis zum Ende zu lesen, in jeder Sprache. Lange Zahlen werden kleiner, statt ihre letzten Stellen zu verlieren.
 - **Schnelleres Koppeln am Mac:** Ein Mac braucht manchmal Sekunden, um seinen eigenen Namen nachzuschlagen. Ein Handy, das unterwegs koppelt, wartet darauf nicht mehr.
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 ### Neu – Handy von überall koppeln, über mobile Daten und mit VPN
 - **Kein Heimnetz nötig:** *Einstellungen → Handy-Fernbedienung → Handy von überall koppeln* zeigt einen QR-Code. Scanne ihn mit der Handy-App, über mobile Daten, in einem anderen WLAN oder mit eingeschaltetem VPN. Bisher musste ein Handy einmal im selben WLAN sein.
@@ -225,7 +328,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Das VPN wird beim Namen genannt:** Antwortet der PC nicht und ist ein VPN an, sagt die Handy-App das jetzt und erklärt, was hilft, statt nur „nicht erreichbar“.
 - **Was es braucht:** das Postfach in deinem eigenen Cloudflare-Konto. Ist deines zu alt und muss einmal neu eingerichtet werden, sagt es dir der PC.
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 ### Neu – Selbstzerstörungsmodus
 - **Die ganze Bibliothek auf einmal, und zwar in echt:** *Spielzeit → Was läuft → Selbstzerstörungsmodus* oder der rote Knopf auf der ersten Seite der Handy-App. Eine feuerrote Warnung zeigt, wie viele Spiele das bei dir sind, und „Starten“ bleibt mindestens 120 Sekunden gesperrt, am PC und am Handy. Die Zeit misst der PC selbst.
@@ -233,7 +336,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Das Sicherheitsnetz:** Vor dem Start kopiert die App Einstellungen, Listen und Datenbanken. „Alles stoppen“ geht immer, auch vom Handy. Nach einem Absturz, Neustart oder Update startet der Modus nie von selbst und macht auch nicht weiter. Achievements schaltet er keine frei.
 - Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest. Bekannt ist, dass Steam 32 Spiele gleichzeitig zählt. Ob es mehr zählt, ist nicht bewiesen. Ausgeschlossene, geliehene und noch erstattbare Spiele bleiben draußen.
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 ### Neu – Gratis-Spiele anderer Läden
 - **Eine Liste für drei Läden:** *Free Packages → Epic, GOG, Prime* zeigt, was Epic, GOG und Prime Gaming gerade verschenken, bis wann, und was angekündigt ist. Ein Klick öffnet die Laden-Seite.
@@ -241,14 +344,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Keine Anmeldung, kein Abholen:** Die App liest nur öffentliche Seiten der Läden. Das Spiel holst du selbst; sie ist der Kumpel, der „Gratis-Pizza!“ ruft, sie dir aber nicht nach Hause trägt.
 - **Ehrlich bei Prime:** Amazon nennt nur den Tag, an dem ein Spiel beginnt, nie das Ende. Deshalb steht dort „Ende nicht genannt“. Prime-Spiele brauchen eine bezahlte Amazon-Prime-Mitgliedschaft.
 
-## [5.0.1] – 2026-12-25
+## [2.6.3] – 2026-12-25
 
 ### Behoben – Messenger in der Demo der iPhone-App
 - **Die Demo chattet wieder:** Die eingebaute Demo der iPhone-App zeigte einen leeren Messenger, wenn die App ihren Schlüssel nicht im Schlüsselbund ablegen konnte. Die erfundenen Leute brauchen keinen Schlüssel, deshalb geht die Demo jetzt ohne.
 - **Sagt, was los ist:** Gibt der Schlüsselbund den Schlüssel für deine eigenen Chats nicht heraus, sagt der Messenger das. Bisher behauptete er, es sei niemand da. Deine Chats bleiben dabei unangetastet.
 
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 ### Neu – Meldungen an Discord, Telegram und mehr
 - **Vier neue Orte für Meldungen:** Discord, Telegram, Home Assistant und jeder eigene Webhook (n8n, Node-RED, Slack …). Fertige Spiele, Stopps, Gratis-Pakete, Steam-Events, Internet-Ausfälle und der Guten-Morgen-Bericht kommen dort an, auch ohne Handy.
@@ -256,7 +359,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Jeder Ort hat eigene Regeln:** welche Meldungen, mit oder ohne Spielnamen, lautlos oder nicht. Ruhezeit, Sammeln und Tageslimit gelten für alle. Home Assistant und die eigene Adresse können zusätzlich regelmäßig ein Lebenszeichen bekommen.
 - **Erst testen, dann vertrauen:** Jeder Ort hat einen Testknopf und sagt in klaren Worten, was nicht stimmt. Den Telegram-Chat findet die App auf Knopfdruck. Hängt ein Dienst, laufen die anderen und die Spiele weiter.
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 ### Neu – Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt
 - **Schreibt euch:** Die neue Seite *Messenger* schickt Nachrichten vom PC zum Handy und zurück. Bei mehreren Handys gibt es Einzelchats und Gruppen, auch von Handy zu Handy. Zuhause übers WLAN, unterwegs über dein eigenes Cloudflare-Postfach.
@@ -265,7 +368,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Du entscheidest:** Was eine Meldung verrät, ob andere sehen, dass du etwas gelesen hast, wie lange Nachrichten bleiben und wie oft die Schlüssel wechseln. „Was geschützt ist“ sagt in der App, was sicher ist und was nicht.
 - **Ehrlicher Hinweis:** Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 ### Neu – Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten
 - **Jedes Handy für sich:** *Einstellungen → Handy-Fernbedienung* listet alle gekoppelten Handys mit Name, Gerät, wann sie zuletzt da waren und auf welchem Weg. Jedes lässt sich einzeln umbenennen und abmelden, die anderen bleiben gekoppelt.
@@ -274,14 +377,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
 - **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
 
-## [4.9.4] – 2026-12-25
+## [2.5.6] – 2026-12-25
 
 ### Geändert – Blitzstart und Großputz
 - **Das Fenster geht viel früher auf:** Bisher baute es alle neun Seiten, bevor es die erste zeigte. Jetzt öffnet es sich mit der Übersicht. In unserer Testumgebung dauerte das 0,9 statt rund 3 Sekunden; wie viel es auf deinem PC ist, hängt vom PC ab.
 - **Die anderen Seiten folgen leise:** Sie werden nacheinander vorbereitet, während Maus und Tastatur ruhen. Eine angeklickte Seite ist sofort da. In den Einstellungen geht es auch anders: erst beim Öffnen (spart Arbeitsspeicher) oder alle, bevor das Fenster erscheint.
 - **Großputz:** Rund 50 Funktionen und Werte, die nichts mehr benutzte, sind weg. Deine Einstellungen, Daten und Funktionen bleiben, wie sie sind.
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 ### Neu – Freischalt-Tempo nach echten Profilen
 - **Mehrere Profile:** Bis zu fünf öffentliche Profile können als Vorlage dienen. Die App nimmt das erste, das passt, oder das mit den meisten Achievements. Sie übergeht Profile, die privat sind, zu wenige Uhrzeiten haben oder die meisten Achievements im selben Moment bekamen.
@@ -289,7 +392,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Vorschau je Spiel:** „Tempo-Vorlage“ in den Achievements eines Spiels zeigt Reihenfolge, Pause und voraussichtliche Zeit, bevor etwas passiert. Jedes Spiel kann sein eigenes Profil haben.
 - **Wenig wird gespeichert:** Nur die Achievement-Namen und die Sekunden dazwischen, kein Name, keine SteamID, kein Datum. Ein pausiertes Spiel macht mit derselben Vorlage weiter, auch offline (30 Tage, einstellbar, auf der Cache-Seite löschbar).
 
-## [4.9.0] – 2026-12-25
+## [2.5.2] – 2026-12-25
 
 ### Neu – Die Android-App aktualisiert sich selbst
 - **Updates von selbst (Android):** Die App sucht auf GitHub nach einer neuen Version, lädt sie und installiert sie. Erlaube ihr einmal, Apps zu installieren; ab Android 12 fragt sie danach nicht mehr. Auf älteren Handys fragt Android jedes Mal. Der Knopf für sofort steht ganz oben unter „Was ist neu“.
@@ -297,7 +400,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Geprüft, bevor sie installiert:** Die App vergleicht die Prüfsumme der Datei mit der von GitHub und die Signatur mit ihrer eigenen. Passt etwas nicht, wird die Datei gelöscht.
 - **iPhone:** Apple lässt nicht zu, dass sich eine vom Computer installierte App selbst ersetzt. Die App sagt, wenn es eine neue Version gibt, und führt zur Datei.
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 ### Neu – Internet-Ausfall: weiterlaufen, danach vergleichen
 - **Bleibt ruhig:** Fällt das Internet aus, erkennt die App das, statt zu meckern. Spiele und Achievements laufen weiter, nur Free Packages wartet. Einmal pro Minute (einstellbar, 1–60) schaut sie nach, ob das Internet wieder da ist.
@@ -305,15 +408,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Info-Tafel auf dem Handy:** Beim nächsten Öffnen der Handy-App liegt einmal eine Tafel darüber: wie lange der PC weg war, was weiterlief und was angekommen ist. Eine Meldung sagt dir, wenn der PC zurück ist und wie der Vergleich ausging.
 - **Fehlalarm weg:** Während eines Ausfalls hielt die App ihre eigene Testverbindung für ein Spiel, das du gestartet hast („Spacewar“), und startete jede Minute ein anderes Spiel neu.
 
-## [4.8.8] – 2026-12-25
+## [2.5.0] – 2026-12-25
 
 ### Geändert – Android-App: von Grund auf neu im Pixel-Look
 - **Googles eigene Bausteine:** Die Android-App nutzt jetzt Googles neuestes Design, Material 3 Expressive: die Farben deines Hintergrundbilds, große Zahlen, bewegte Fortschrittswellen und echte Spielbilder. Sie sieht aus und bewegt sich wie die Apps auf einem Pixel.
 - **Alles ist wieder da:** Jede Seite, Meldung und Einstellung ist mitgekommen, dazu die Gesamtstunden live mit zwei Nachkommastellen und eine Kachel für die Schnelleinstellungen. Der Download schrumpft von 58 MB auf unter 4 MB.
 - **Einmal neu koppeln:** Installiere sie über die alte App und scanne den QR-Code deines PCs noch einmal. Die App erinnert dich daran. Am PC ändert sich nichts. Android 17 fragt außerdem, ob die App mit Geräten in deinem Heimnetz sprechen darf.
-- **Zwei echte Apps:** Beide Handy-Apps sind jetzt in der Sprache ihres Handys geschrieben, der gemeinsame Flutter-Code ist weg. Die zusätzliche iPhone-Datei für iOS unter 17 endet deshalb mit v4.8.7.
+- **Zwei echte Apps:** Beide Handy-Apps sind jetzt in der Sprache ihres Handys geschrieben, der gemeinsame Flutter-Code ist weg. Die zusätzliche iPhone-Datei für iOS unter 17 endet deshalb mit v2.4.9.
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 ### Neu – Ranglisten-Jäger: nur bezahlte Spiele vergleichen, Stunden live auf dem iPhone
 - **Zwei Summen untereinander:** Der Ranglisten-Jäger zeigt jetzt eine Tabelle mit der ganzen Bibliothek und mit nur den bezahlten Spielen: Stunden, Spiele, was gerade läuft, Tempo und die nächste Etappe. Beide zählen jede Sekunde mit.
@@ -321,7 +424,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Ehrlicher Blick auf Steam Ladder:** Steam Ladder zählt auch kostenlose Spiele. Darum zeigt die Tabelle zusätzlich die Stunden, die es von dir kennt, und das ist die Zahl für den Vergleich mit den Spielern dort.
 - **iPhone-App:** Die Gesamtstunden haben zwei Nachkommastellen und zählen live, mit demselben Umschalter für bezahlte Spiele.
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 ### Neu – Handy-App: das Protokoll als Mini-Terminal
 - **Laden wie im Hackerfilm:** Öffne *Protokoll*, und das echte Protokoll des PCs rauscht Zeile für Zeile durch. Jede Statuszeile ist gemessen: der Weg zum PC, die Verschlüsselung, wie schnell der PC geantwortet hat und wie viele Zeilen schon da sind, als Zahl und in Prozent.
@@ -329,14 +432,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Kein falsches „leer“ mehr:** Die Seite sagte „Das Protokoll ist leer“, auch wenn sie noch lud oder der PC nicht antwortete. Jetzt steht da, was gerade passiert und woran es liegt. Auf dem iPhone füllt der Hintergrund außerdem wieder die ganze Breite.
 - **Alles einstellbar:** Tempo (oder ganz ohne Show), einmal je Besuch oder jedes Mal, Grün, Bernstein, Weiß oder die Farbe der App, Zeilenzahl, Schriftgröße und Zeilenumbruch.
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 ### Geändert – Desktop-App und Handy-App, sonst nichts
 - **Neben der Version:** Die Handy-App, die Webseite fürs Handy und das Update-Fenster sagen „Desktop-App“ statt des veralteten „Python/Tkinter“. Ältere Handy-Apps zeigen das auch, sobald der PC diese Version hat (dort auf Englisch).
-- **Das Betriebssystem des PCs:** Es steht hinter dem Namen, zum Beispiel „Desktop-App (Windows 11) v4.7.9“. Der PC schickt es mit, aber nur an Handys, die mit ihm verbunden sind.
+- **Das Betriebssystem des PCs:** Es steht hinter dem Namen, zum Beispiel „Desktop-App (Windows 11) v2.4.1“. Der PC schickt es mit, aber nur an Handys, die mit ihm verbunden sind.
 - **Überall dieselbe Einteilung:** Die Release-Seite und das Änderungsprotokoll kennen nur noch die Desktop-App und die Handy-App. Was beide betrifft, steht dort einmal, unter beiden Namen.
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 ### Neu – Benachrichtigungen – direkt aus der Handy-App
 - **Android: sofort und ohne zweite App:** Die Handy-App hält ihre eigene Leitung zum PC, zu Hause direkt und unterwegs über dein eigenes Postfach. Android zeigt dafür eine kleine stumme Meldung, die du ausblenden kannst. Du wählst, was gemeldet wird.
@@ -344,7 +447,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Testknopf:** Am PC und in der Handy-App. Die App ntfy bleibt als anderer Weg, wird aber nicht mehr gebraucht.
 - **Wenn du das Postfach benutzt:** Richte es am PC einmal neu ein, dann kommen Meldungen auch unterwegs sofort. Die Handys bleiben gekoppelt.
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 ### Neu – Updates gut sichtbar
 - **Zwei Knöpfe in der Titelleiste:** Der erste sucht ein Update und wird zu „Update auf v…“, sobald es eins gibt; er zeigt auch das Laden und den Countdown. Daneben zeigt „Changelog“, was sich geändert hat. Beide sind auf jeder Seite da und lassen sich abschalten.
@@ -352,45 +455,70 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Das Fenster verschwindet nicht mehr wortlos:** Während das Programm auf die neue Version wechselt, steht an seiner Stelle eine kleine Karte und sagt, dass deine Spiele weiterlaufen.
 - **Danach Bescheid:** Nach jedem Update, auch einem selbst gestarteten, sagt eine Benachrichtigung, welche Version jetzt läuft, mit einem Knopf zu den Neuerungen.
 
-## [4.7.2] – 2026-12-24
+## [2.3.4] – 2026-12-24
+
+### Geändert – Neue Bilder in der README
+- **Ein Programm für den PC:** Die README zeigt die Bilder von v2.3.2 und beschreibt das eine Programm für den PC.
+
+## [2.3.3] – 2026-12-24
 
 ### Neu – Handy-App: Ping-Verlauf
 - **Jeder Ping wird aufgehoben:** Der PC schreibt jede Messung in seine Cache-Datenbank, und das Handy lädt den Verlauf von dort, für einen Tag, eine Woche oder alles. Ein neues Handy oder eine neu installierte App zeigt die alten Messungen sofort. Am PC lässt sich das abschalten oder einstellen, wie lange Pings bleiben.
 - **Zwei Richtungen:** Handy zu PC stoppt das Handy, PC zu Handy stoppt der PC. Beides sind Hin- und Rückwege, denn für einen einzelnen Weg müssten zwei Uhren auf die Millisekunde gleich gehen.
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 ### Geändert – Ein Programm für den PC
-- **Das Flutter-Programm für den PC ist eingestellt:** Seine letzte Version ist v4.7.0 und bleibt auf [einer eigenen Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) verfügbar. Eine installierte Kopie läuft weiter, bekommt aber keine Updates mehr. Einstellungen und Fortschritt sind gemeinsam: Installiere das Programm aus diesem Release und mach einfach weiter. Die Handy-Apps bleiben und kommen mit jedem Release.
+- **Das Flutter-Programm für den PC ist eingestellt:** Seine letzte Version ist v2.2.8 und bleibt auf [einer eigenen Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8) verfügbar. Eine installierte Kopie läuft weiter, bekommt aber keine Updates mehr. Einstellungen und Fortschritt sind gemeinsam: Installiere das Programm aus diesem Release und mach einfach weiter. Die Handy-Apps bleiben und kommen mit jedem Release.
 - **Einfachere Setups:** Die Setups für Windows, Linux und Mac enthalten ein Programm und fragen nicht mehr, welches du willst. Ein installiertes Flutter-Programm bleibt unangetastet; du kannst es wie jedes andere Programm deinstallieren.
 
 ### Behoben – Linux startet wieder
-- **Ältere Linux-Systeme:** Die letzten Releases für Linux (x86_64), darunter v4.6.9 und v4.7.0, starteten nur auf ganz neuen Systemen wie Ubuntu 26.04. Das Programm läuft jetzt ab Ubuntu 24.04 (glibc 2.39), und der Bau bricht ab, wenn eine Datei etwas Neueres verlangt. Startet deine Kopie nicht, lade diese Version von Hand herunter.
+- **Ältere Linux-Systeme:** Die letzten Releases für Linux (x86_64), darunter v2.2.7 und v2.2.8, starteten nur auf ganz neuen Systemen wie Ubuntu 26.04. Das Programm läuft jetzt ab Ubuntu 24.04 (glibc 2.39), und der Bau bricht ab, wenn eine Datei etwas Neueres verlangt. Startet deine Kopie nicht, lade diese Version von Hand herunter.
 
-## [4.7.0] – 2026-12-24
+## [2.3.1] – 2026-12-24
+
+### Geändert – Ein Programm für den PC, Teil 3
+- **Der Rest ist entfernt:** Die letzten Dateien des Flutter-Programms sind weg. Die Linux-Pakete werden wieder auf Ubuntu 24.04 gebaut.
+
+## [2.3.0] – 2026-12-24
+
+### Geändert – Ein Programm für den PC, Teil 2
+- **Quellcode entfernt:** Der Quellcode des Flutter-Programms für den PC ist weg. Nichts hat ihn mehr benutzt.
+
+## [2.2.9] – 2026-12-24
+
+### Geändert – Ein Programm für den PC, Teil 1
+- **Das Flutter-Programm wird nicht mehr gebaut:** Die Handy-App hat eine eigene Kopie der Teile, die sie mit ihm gemeinsam hatte.
+
+## [2.2.8] – 2026-12-24
 
 ### Neu – Abschieds-Releases
-- **Eine eigene Seite für die letzten Versionen:** Das letzte klassische Fenster (v4.6.9) und das letzte Flutter-Programm für den PC (v4.7.0) werden noch einmal als eigenes Release hochgeladen, klar als letzte Version gekennzeichnet. Kein Programm bietet sie als Update an.
+- **Eine eigene Seite für die letzten Versionen:** Das letzte klassische Fenster (v2.2.7) und das letzte Flutter-Programm für den PC (v2.2.8) werden noch einmal als eigenes Release hochgeladen, klar als letzte Version gekennzeichnet. Kein Programm bietet sie als Update an.
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 ### Behoben – Das richtige Spiel macht Platz für Achievements
 - **Ein fast fertiges Spiel wartet nicht mehr:** Solange Spielzeit Plätze an Achievements verleiht, pausiert jetzt immer das Spiel, das am weitesten vom Ziel entfernt ist. Nach einem Neustart, zum Beispiel für ein Update, konnte ein Spiel mit wenigen Minuten Rest warten, während eins mit vielen Stunden Rest weiterlief. Jetzt tauschen die beiden, und das pausierte Spiel läuft als erstes weiter, sobald ein Platz frei ist. Von Hand gestartete Spiele behalten ihren Platz.
 - **Der Standard für alle:** *Am weitesten vom Ziel entfernt* ist der Standard für das Spiel, das Platz macht, auch bei neuen Installationen. Hast du in den Einstellungen ein anderes Spiel oder eine andere Reihenfolge gewählt, bleibt das so, und es wird nichts getauscht.
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 ### Neu – Handy-App: Ping und Änderungsliste
 - **Ping-Knopf:** In der Übersicht, unter den Karten. Drücken, warten, und schon stehen die Millisekunden für den ganzen Weg vom Handy zum PC und zurück da, samt dem Weg, den es genommen hat. Ein Tipp auf die Karte zeigt die letzten Messungen, was gemessen wird und die Optionen.
 - **Änderungsliste in der App:** In den Einstellungen auf die App-Version tippen: alle Versionen, die neueste zuerst, in deiner Sprache, mit Suche und Markierung für die Version auf dem Handy und auf dem PC. Eine Kopie bleibt auf dem Handy, du kannst sie also auch ohne Internet lesen.
 
-## [4.6.7] – 2026-12-24
+## [2.2.5] – 2026-12-24
+
+### Geändert – Neue README
+- **Abzeichen, App-Symbol und Bilder:** Die README hat jetzt Abzeichen, das App-Symbol und erklärte Bilder in allen 17 Sprachen.
+
+## [2.2.4] – 2026-12-24
 
 ### Neu – Handy-App: direkt zum Haupt-PC
 - **Die Übersicht lässt sich abschalten:** Ausgeschaltet öffnet die App immer direkt deinen Haupt-PC, und der Pfeil oben links verschwindet. Deine anderen PCs und „PC hinzufügen“ stehen dann im Reiter „Einstellungen“. Der Schalter steht ganz oben in den App-Einstellungen unter *Startbildschirm*, dort wählst du auch den Haupt-PC.
 - **Der Weg wird angezeigt:** Unter dem Namen des PCs steht jetzt, worüber das Handy verbunden ist: Heimnetz, Tailscale oder Cloudflare.
 
-## [4.6.6] – 2026-12-24
+## [2.2.3] – 2026-12-24
 
 ### Neu – Die Handy-Fernbedienung in einer Karte
 - **Eine Karte statt zwei:** WLAN zu Hause und Cloudflare unterwegs stehen jetzt zusammen, mit einfacheren Erklärungen. Ist das Postfach eingerichtet, verschwinden die Schritte zum Einrichten.
@@ -398,28 +526,28 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Worüber läuft es gerade?** Die Karte zeigt, ob dein Handy gerade über WLAN, Tailscale oder Cloudflare verbunden ist oder wann es zuletzt da war. In allen drei PC-Fenstern.
 - **Mit echtem iPhone getestet:** Der Weg über Cloudflare klappt im Mobilfunknetz, sogar wenn PC und Handy jeweils in ihrem eigenen VPN stecken (Proton VPN). Ein VPN darf also auf beiden Geräten anbleiben.
 
-## [4.6.5] – 2026-12-24
+## [2.2.2] – 2026-12-24
 
 ### Neu – Cloudflare bei den Handy-Adressen
 - **Kein Suchen mehr nach Cloudflare:** In der Adressliste der Handy-Fernbedienung standen nur Heimnetz und Tailscale, und nirgends stand, warum. Jetzt erklärt ein Hinweis darunter, dass es bei dieser Auswahl nur um den QR-Code geht. Eine zweite Zeile zeigt, ob der Weg über Cloudflare eingerichtet und verbunden ist und wo man ihn einrichtet. In allen drei PC-Fenstern.
 - **Mit echtem Konto getestet:** Das Einrichten mit einem echten Cloudflare-Konto hat geklappt, eine Kreditkarte wurde nicht verlangt. Ein Handy im Mobilfunknetz ist noch nicht getestet.
 
-## [4.6.4] – 2026-12-24
+## [2.2.1] – 2026-12-24
 
 ### Neu – Tabelle: was auf ganz Steam möglich ist
 - **Alles auf einen Blick:** Eine kleine Tabelle im Achievements-Reiter hat drei Zeilen: *Bibliothek*, *Mit allen Free Packages* und *Alle Spiele auf Steam*. Jede zeigt die Spiele, ihre Achievements, was du davon schon hast, und unter *Zählt für Steam* den Teil, der in deinem Profil auftaucht. Jede Zeile enthält die darüber.
 - **Keine erfundenen Zahlen:** Die letzte Zeile braucht den gecachten Steam-Katalog; bis dahin steht das dort, statt einer Null. Solange Spiele ungeprüft sind, heißt *≥* „mindestens“. Spiele, die es nicht mehr zu kaufen gibt, bleiben draußen, und ein Hinweis nennt, wie viele Achievements das sind.
 - **Einstellbar:** Der Knopf *Tabelle* klappt sie weg; Spalten, nicht mehr verkaufte Spiele und Demos lassen sich in den Einstellungen umschalten. In einem niedrigen Fenster geht die Liste vor, ein Klick auf den Knopf zeigt die Tabelle trotzdem.
 
-## [4.6.3] – 2026-12-24
+## [2.2.0] – 2026-12-24
 
 ### Neu – Vorschau-Hinweis und der Weg zurück zu jeder Version
 - **Vorschau-Hinweis:** Im Fenster mit dem Änderungsprotokoll steht hinter einer Version, die noch nicht fertig ist, *(Vorschau)*. Der Hinweis verschwindet von selbst, sobald ihre Dateien da sind, auch bei offenem Fenster.
-- **Zurück zu jeder Version:** Eine ältere Version anklicken, dann zum Beispiel *Downgrade auf v3.7.0*. Eine Warnung sagt, dass neuere Cache- und Einstellungsdaten möglicherweise nicht zu ihr passen. *Weiter* lässt sich erst nach 10 Sekunden anklicken.
+- **Zurück zu jeder Version:** Eine ältere Version anklicken, dann zum Beispiel *Downgrade auf v1.2.7*. Eine Warnung sagt, dass neuere Cache- und Einstellungsdaten möglicherweise nicht zu ihr passen. *Weiter* lässt sich erst nach 10 Sekunden anklicken.
 - **Nichts geht verloren:** Vorher werden Einstellungen und Listen kopiert, und automatische Updates werden ausgeschaltet, damit das Programm nicht sofort wieder hochklettert. Kehrst du zu dieser oder einer neueren Version zurück, werden Einstellungen, die die alte weggelassen hat, wieder ergänzt. Alles davon lässt sich in den Update-Einstellungen unter *Erweitert* ändern.
-- **Sehr alte Versionen:** Bis 3.6.7 gibt es keine Datei, auf die das Programm von selbst wechseln kann. Dort öffnet sich die Download-Seite.
+- **Sehr alte Versionen:** Bis 1.2.4 gibt es keine Datei, auf die das Programm von selbst wechseln kann. Dort öffnet sich die Download-Seite.
 
-## [4.6.2] – 2026-12-24
+## [2.1.9] – 2026-12-24
 
 ### Neu – Jedes Steam-Paket im Cache
 - **Paket-Katalog:** In den Cache-Optionen gibt es unter dem Steam-Katalog einen neuen Block. *Gesamten Paket-Katalog cachen* fragt Steam nach jeder Paketnummer, die es gibt, und legt die Antworten in `steam_cache.db`: Name, Preis, Inhalt und Rabatt von allem im Store, dazu das, was Steam über Pakete außerhalb des Stores verrät. Bei vielen davon sagt Steam nur, dass es sie gibt.
@@ -427,14 +555,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Bleibt von selbst frisch:** Pakete, die Steams Änderungsliste nennt, werden innerhalb von Minuten neu abgefragt. Dazu kommen kurze Durchläufe nach der Regel in der Cache-Tabelle und alle 30 Tage ein kompletter. Aktualisieren löscht nie etwas.
 - **Paketsuche inklusive:** Solange der Katalog an ist, nimmt die Paketsuche seine Liste und lädt keine eigene mehr.
 
-## [4.6.1] – 2026-12-24
+## [2.1.8] – 2026-12-24
 
 ### Behoben – Spielzeit- und Achievement-Zahlen stimmen und ruckeln nicht mehr
 - **Achievements zählen nur einmal (Python-Fenster):** Wurde die Bibliothek während eines Laufs aktualisiert, kam alles bis dahin Freigeschaltete ein zweites Mal dazu. In einem echten Lauf waren 628 freigeschaltet und 1093 wurden angezeigt. Die Fenster zählen jetzt ab dem Start des Laufs, auch nach einem Update, einem Stopp oder einer Pause. Auch die Restzeit schrumpft nicht mehr fälschlich.
 - **Zahlen, die zusammenpassen:** Ein Spiel, das unter Achievements läuft, bekommt seine Stunden jetzt auch in der Spielzeit-Liste. Eine verspätete Antwort von Steam nimmt keine Zahlen mehr zurück. Nach dem Sperren oder Freischalten von Hand zeigt die Liste sofort die richtige Zahl. Die Zeile ganz unten gehört zu der Ansicht, die du offen hast.
 - **Weniger Ruckeln im klassischen Fenster:** Der Hintergrund macht jetzt Platz, während das Fenster einmal pro Sekunde neu zeichnet, und eine Liste, die niemand sieht, wird nicht gezeichnet. Gemessen auf einem Testrechner mit 3.955 Spielen und viel Arbeit im Hintergrund: etwa 0,05 statt 0,4 bis 1,2 Sekunden pro Neuzeichnen.
 
-## [4.6.0] – 2026-12-24
+## [2.1.7] – 2026-12-24
 
 ### Behoben – Es bleibt bei 32 Spielen, wenn du selbst eins startest
 - **Platz ganz von selbst:** Startest du ein Spiel, während alle 32 Plätze belegt sind, macht das am weitesten vom Ziel entfernte Idle-Spiel jetzt von selbst Platz, meist nach wenigen Sekunden. Dein Spiel und die Idle-Spiele sind zusammen wieder 32, und die Liste zeigt es. Schließt du dein Spiel, läuft das Idle-Spiel mit seinen Stunden weiter. Ist „Pausieren, während ich selbst spiele“ an, pausieren wie bisher alle Idle-Spiele.
@@ -442,21 +570,21 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Keine 33 nach einem Update:** Nach dem Neustart für ein Update vergab Spielzeit den Platz eines noch laufenden Achievement-Spiels an ein anderes Spiel, eine Zeit lang liefen 33. Spiele, die ein Update überdauern, behalten jetzt ihren Platz.
 - **Neue Versionen stehen früher in der Liste:** Eine Version steht jetzt schon bald nach dem Zusammenführen auf der Release-Seite, mit dem Hinweis, dass die Programme noch gebaut werden. Als Update angeboten wird sie wie bisher erst, wenn die Dateien da sind.
 
-## [4.5.9] – 2026-12-24
+## [2.1.6] – 2026-12-24
 
 ### Neu – Handy-Fernbedienung unterwegs, ohne VPN
 - **Deinen PC von überall erreichen:** Handy und PC treffen sich an einem kleinen Postfach in deinem eigenen kostenlosen Cloudflare-Konto. Einmal mit wenigen Klicks einrichten, in den Einstellungen in der Gruppe Handy-Fernbedienung. Die Handy-Apps lernen den Weg von selbst, sobald du sie das nächste Mal zu Hause öffnest, ohne neuen QR-Code. Zu Hause reden sie weiter direkt mit dem PC.
 - **Niemand liest mit:** Jede Nachricht wird mit AES-256 versiegelt, bevor sie PC oder Handy verlässt. Cloudflare trägt nur verschlossene Umschläge. In deinem Router wird kein Port geöffnet, und du entscheidest, ob das Handy unterwegs steuern, sich bei Steam anmelden und das Protokoll sehen darf oder nur zuschaut.
 - **Gut zu wissen:** Es ist aus, bis du es einrichtest, und jeder benutzt sein eigenes Konto. Tailscale geht weiterhin, jetzt mit Anleitung und einer Prüfung, die sagt, was fehlt. Bisher wurde das Postfach mit Cloudflares Software auf einem Rechner getestet, noch nicht mit einem echten Konto und einem Handy im Mobilfunknetz.
 
-## [4.5.8] – 2026-12-23
+## [2.1.5] – 2026-12-23
 
 ### Neu – Alten Datenordner verbinden, wie eine Steam-Bibliothek
 - **Neues Windows, alles noch da:** In den Einstellungen in der Gruppe Ordner auf *Vorhandenen Ordner verbinden* drücken und den bisherigen Ordner wählen, zum Beispiel auf einer externen Festplatte. Das Programm erkennt Einstellungen, Listen, Caches und Store-Bilder, zeigt, was es gefunden hat, und benutzt den Ordner ab dann. Das geht auch, wenn du in einen Ordner umziehst, in dem schon Daten liegen. In allen Fenstern, auch im klassischen.
 - **Zusammengeführt statt überschrieben:** Was das frische Programm bis dahin gesammelt hat, kommt zu den alten Daten dazu. Listen werden vereint, Spielzeit zählt nie doppelt, bei Preisen und anderen gemerkten Antworten gilt die neuere, bei Bildern das größere. Die alte Fassung jeder geänderten Liste bleibt im Ordner `_before_merge …`, und wenn etwas schiefgeht, ist alles wie vorher. Unter *Erweitert* wählst du, wessen Einstellungen zählen.
 - **Gut zu wissen:** Schlüssel und Anmeldungen sind mit dem Schlüssel des alten Windows verschlüsselt. Das Programm sagt dir, welche du neu eingeben musst; ein Umzugspaket (`.siapack`) von damals bringt sie zurück. Gehört der Ordner zu einem anderen Steam-Konto, werden dessen Listen für dieses Konto abgelegt und nie mit deinen vermischt.
 
-## [4.5.7] – 2026-12-23
+## [2.1.4] – 2026-12-23
 
 ### Verbessert – Ein Cache für alles
 - **Ein Platz für alle Bilder:** Jedes Fenster holt seine Spielbilder jetzt aus derselben Datei, `store_pictures.db`, und kein Bild wird doppelt geladen. Der alte Ordner `cover_cache` wird übernommen: Jedes Bild wird kopiert und verglichen, erst dann wird die alte Datei gelöscht. Nichts wird neu heruntergeladen.
@@ -464,19 +592,19 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Eine Tabelle für alle Caches:** Jeder zeigt Einträge, Größe und Alter und lässt sich dort aktualisieren oder löschen. *Aktualisieren* löscht nie etwas. Anmeldungen, Cookies und Schlüssel kommen nie in den Cache.
 - **Deine Wahl bei Bildern im Voraus:** nur eigene Spiele oder der ganze Store mit deinen Spielen zuerst. Der ganze Store hat etwa 12 GB und lädt nur, wenn du ihn einschaltest.
 
-## [4.5.6] – 2026-12-23
+## [2.1.3] – 2026-12-23
 
 ### Behoben – Fortschritt beim Ordner-Umzug, Pop-ups am richtigen Platz
 - **Der Balken läuft mit:** Beim Verschieben der Ordner folgen Balken und Prozentzahl jetzt dem Kopieren, dem Vergleichen und dem Löschen der alten Dateien. Vorher standen sie im letzten Teil auf 0 %, obwohl alles in Ordnung war. Leere Ordner am alten Ort verschwinden auch.
 - **Pop-ups dort, wo du hinschaust:** Jedes Fenster, das aufgeht, erscheint mittig dort, wo das Programm ist oder vor einem Neustart war, nicht mehr auf dem Hauptmonitor. Fehlt dieser Monitor, wird der Hauptmonitor genommen. Kleine Meldungen platziert Windows selbst; sie kommen auf denselben Monitor.
 - **Änderungsprotokoll immer da:** Das Programm lädt das ganze Änderungsprotokoll im Hintergrund und behält es in der Cache-Datenbank `steam_cache.db`. Es öffnet sich sofort, auch ohne Internet.
 
-## [4.5.5] – 2026-12-23
+## [2.1.2] – 2026-12-23
 
 ### Neu – Dein Platz bei Steam Ladder
 - **Platz im Land und in der Welt (freiwillig):** Mit einem eigenen Steam-Ladder-Schlüssel siehst du auch deinen Rang in Welt, Region und Land und wen du als Nächstes wann überholst. Ohne Schlüssel funktioniert alles andere genauso. In allen Fenstern, auch im klassischen. Der Schlüssel kommt aus deinem Konto auf steamladder.com, wird verschlüsselt gespeichert und geht sonst nirgendwohin. Von selbst fragt das Programm einmal am Tag (einstellbar), öfter nur per Knopf, und neben den Zahlen steht ein Link zu steamladder.com.
 
-## [4.5.4] – 2026-12-23
+## [2.1.1] – 2026-12-23
 
 ### Neu – Günstige Spielepakete finden und den Steam-Warenkorb füllen
 - **Pakete neben Spiele in der Store-Suche:** jedes Bundle und Paket auf Steam (rund 49.500) mit der Zahl der Spiele, wie viele davon für dich neu sind, und dem Preis pro neuem Spiel. Dazu fertige Suchen wie *Am billigsten pro Spiel* oder *Alles bis 1 €*, Filter und Sortierung. Das erste Laden dauert ungefähr zehn Minuten, danach ist die Liste sofort da.
@@ -484,26 +612,26 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Das Programm bezahlt nie:** Es füllt nur den Warenkorb. Den Kauf schließt du selbst auf der Seite von Steam ab.
 - **Ehrlicher Hinweis:** Das Laden der Pakete und Preise ist mit dem echten Steam getestet. Das Füllen des Warenkorbs mit einem angemeldeten Konto ist bisher nur mit einem nachgebauten Steam getestet.
 
-## [4.5.1] – 2026-12-23
+## [2.0.8] – 2026-12-23
 
 ### Neu – Playlists und nur bezahlte Spiele
 - **Playlists:** Pack bis zu 32 Lieblingsspiele in eine Liste mit eigenem Namen, drück einen Knopf, und sie laufen, bis du sie stoppst. So viele Listen, wie du willst; ein Rechtsklick auf ein Spiel legt es in eine hinein.
 - **Nur bezahlte Spiele:** Die Spielzeit nimmt dann nur Spiele, die einen Preis haben, bei Steam oder von dir eingetragen. Gratis-Spiele, Titel ohne Preis und aus der Familie geliehene Spiele bleiben draußen.
 - **Du entscheidest:** Statt zu laufen, bis du stoppst, kann eine Liste auch bis zu einer Stundenzahl je Spiel gehen. Reihenfolge, Spiele gleichzeitig und Ausschlussliste sind je Liste einstellbar. Umschalten geht auch, während Spiele laufen.
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 ### Verbessert – Das neue Fenster läuft flüssig
 - Flüssiges neues Fenster des Python-Programms: Designs, Seiten und Listen reagieren sofort, laufende Spiele sind grün.
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 ### Verbessert – iPhone-App: Name, Demo und AltStore
 - **Neuer Name auf dem iPhone:** Die App heißt jetzt *Idle Remote*. Sie ist kein offizielles Produkt von Valve. PC-Programm und Android-App behalten ihre Namen, deine gekoppelten PCs bleiben.
 - **Ausprobieren ohne PC:** *Demo ausprobieren* auf dem Startbildschirm oder unter *Über* öffnet alle Seiten mit einem ausgedachten PC und erfundenen Spielen. Ein Banner sagt das dazu, nichts geht an Steam, und eine Sekunde zählt als eine Minute.
 - **TestFlight und AltStore PAL sind vorbereitet, aber noch nicht offen.** Dafür braucht es ein bezahltes Apple-Konto und Apples Prüfung jeder Version. Bis dahin wie bisher mit Sideloadly installieren. AltStore PAL gibt es nur in der EU, in Japan und Brasilien.
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 ### Verbessert – iPhone-App mit allen Details und neuem Design
 - **Jede Karte lässt sich öffnen:** Spielzeit, Erfolge, Gratis-Pakete, Bibliothek, Gesamtstunden, Stolperdraht und Steam-Events haben jetzt je eine eigene Seite. Jedes Spiel auch, mit Preis, Durchspielzeit, ProtonDB und seinen Erfolgen. Geheime bleiben verdeckt, bis du sie antippst. Die Android-App hat dieselben Seiten.
@@ -511,12 +639,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Auch außerhalb der App:** Live-Aktivität auf dem Sperrbildschirm und in der Dynamic Island, Widgets, Schalter im Kontrollzentrum, Siri und Kurzbefehle sowie Vibration. Alles lässt sich in den Einstellungen abschalten oder anpassen.
 - **Ehrlich gesagt:** Mit Sideloadly installiert zeigen die Widgets voraussichtlich nur einen Hinweis statt Zahlen, weil der unsignierten Datei Apples Freigabe für einen gemeinsamen Ordner fehlt. Die Extras liefen bisher nur in Apples Simulator, nicht auf einem echten iPhone.
 
-## [4.4.7] – 2026-12-23
+## [2.0.4] – 2026-12-23
 
 ### Verbessert – Erst das Fenster, dann der Rest
 - Schnellerer Start des Python-Programms: erst Fenster, Übersicht und laufende Spiele, der Rest nacheinander.
 
-## [4.4.6] – 2026-12-23
+## [2.0.3] – 2026-12-23
 
 ### Neu – Steam-Anmeldung übers Handy
 - **Ein Tipp statt einem Gang zum PC:** Ist die Steam-Anmeldung abgelaufen, zeigt die Handy-App, welcher PC fragt. Ein Tipp öffnet die offizielle Steam-App, du bestätigst dort, und Free Packages macht da weiter, wo es stehen geblieben ist.
@@ -524,12 +652,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Erneuert sich selbst:** Der PC merkt sich die bestätigte Anmeldung verschlüsselt mit AES-256 und erneuert sie ohne Browser. Das lässt sich abschalten. Einstellbar sind auch die Meldung ans Handy, die Wartezeit und der Name, den Steam anzeigt.
 - **Ehrlich gesagt:** Den Link bei Steam zu holen wurde echt getestet. Alles nach der Bestätigung lief bisher nur gegen ein nachgebautes Steam.
 
-## [4.4.5] – 2026-12-23
+## [2.0.2] – 2026-12-23
 
 ### Verbessert – Weniger Arbeitsspeicher
 - **Große Caches liegen nur noch einmal im RAM:** Beide Programme hielten den ganzen Steam-Katalog und alle Preise zusätzlich noch einmal als Text vor. Diese Kopie ist weg, und beim Speichern wird nur geschrieben, was sich geändert hat.
 
-## [4.4.4] – 2026-12-23
+## [2.0.1] – 2026-12-23
 
 ### Neu – Der Ranglisten-Jäger im klassischen Fenster
 - **Auf der Statistikseite des klassischen Fensters:** Gesamtspielzeit, Tempo, Countdown auf die Sekunde, Rang-Titel und alle Etappen gibt es jetzt auch dort, mit eigener Gruppe in den Einstellungen. In kleinen Fenstern lässt sich die Seite scrollen, statt alles zu quetschen.
@@ -538,31 +666,31 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Eine einzige Gesamtspielzeit:** Die Kachel „Gesamtspielzeit“ zählt dieselben Spiele und Stunden wie der Ranglisten-Jäger, beide zeigen also immer dieselbe Zahl.
 - **Eine Sprache in der Statuszeile:** Warum Steam keine weiteren Gratis-Pakete annimmt, stand immer auf Englisch da. Jetzt ist die ganze Zeile in deiner Sprache, in allen 17.
 
-## [4.4.3] – 2026-12-23
+## [2.0.0] – 2026-12-23
 
 ### Behoben – Die Steam-Anmeldung hält das Programm nicht mehr an
 - **Rechtzeitig erneuert:** Bis zu drei Stunden, bevor die Steam-Anmeldung abläuft, holt das Programm im Hintergrund eine frische, ohne Free Packages zu unterbrechen. Dafür beim Anmelden einmal *Angemeldet bleiben* anhaken. Das kleine Browserfenster wird jetzt sauber geschlossen, damit die Anmeldung wirklich erhalten bleibt.
 - **Nur Free Packages wartet:** Musst du dich doch neu anmelden, laufen Spielzeit und Achievements weiter. Nach der Anmeldung macht Free Packages beim selben Paket weiter. Keine Meldung hält mehr das ganze Programm an.
 
-## [4.4.2] – 2026-12-23
+## [1.9.9] – 2026-12-23
 
 ### Neu – Du startest selbst ein 33. Spiel
 - **Du startest selbst ein 33. Spiel:** Steam zählt höchstens 32 Spiele gleichzeitig. Belegt das Idlen alle und du startest noch eins, sagen dir das jetzt eine Windows-Benachrichtigung, die Handy-App und das Protokoll, denn dein eigenes Spiel bekommt dann womöglich keine Spielzeit.
 - **Platz machen (optional):** Auf Wunsch macht das Idle-Spiel Platz, das am weitesten von seinem Ziel entfernt ist. Es behält seine Stunden und läuft weiter, sobald du dein Spiel schließt. Welches Spiel geht, ab wie vielen Spielen, wie schnell und wie oft du Bescheid bekommst: alles einstellbar.
 
-## [4.4.1] – 2026-12-23
+## [1.9.8] – 2026-12-23
 
 ### Neu – Jeder Lauf wird festgehalten
 - **Beide Programme schreiben mit:** Welches Spiel wann lief und wann ein Gratis-Paket abgeholt wurde, bleibt jetzt dauerhaft erhalten: eine kleine Datei pro Jahr im Datenordner (`play_history_2026.json`). Sie bleibt auf deinem Computer.
 
-## [4.4.0] – 2026-12-23
+## [1.9.7] – 2026-12-23
 
 ### Neu – Ein Knopf stoppt alles
 - **Alles stoppen:** beendet mit einem Klick alle laufenden Arbeiten: Spiele, Achievements, Free Packages, Sammelkarten, Suchläufe und Downloads. Das Programm bleibt offen, und automatische Starts ruhen, bis du selbst etwas startest.
 - **Alles stoppen und beenden:** beendet alles sauber, speichert und schließt danach das Programm wirklich, samt allem im Hintergrund. Anders als das X verschwindet es nie bloß neben die Uhr.
 - **Deine Wahl:** was gestoppt wird, ob vorher gefragt wird, wie lange automatische Starts ruhen und wie viel Zeit Spiele zum Schließen bekommen. Beide Knöpfe stehen auch im Menü des Symbols neben der Uhr.
 
-## [4.3.9] – 2026-12-23
+## [1.9.6] – 2026-12-23
 
 ### Neu – Guten-Morgen-Bericht
 - **Jeden Morgen aufs Handy:** wie viele Stunden seit dem letzten Bericht dazukamen und bei welchen Spielen, neue Gratis-Spiele, Achievements, Fehler und was gerade läuft. Der Bericht kommt in der Handy-App an und zusätzlich über ntfy, wenn Push-Nachrichten eingeschaltet sind.
@@ -570,20 +698,20 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Wenig verlässt dein Zuhause:** Was über den ntfy-Server läuft, enthält nur Zahlen. Spielnamen gehen nur dorthin, wenn du das selbst einschaltest.
 - **Du bestimmst:** Uhrzeit und Tage, was drinsteht, wie viele Namen, wie spät er noch kommen darf, wenn der PC aus war, und keine Meldung, wenn nichts passiert ist. Ein Knopf zeigt den Bericht jederzeit.
 
-## [4.3.8] – 2026-12-23
+## [1.9.5] – 2026-12-23
 
 ### Neu – Ranglisten-Jäger
 - **Gesamtspielzeit mit laufendem Countdown:** Die Statistikseite zählt offline die Stunden deiner ganzen Bibliothek zusammen und zeigt auf die Sekunde, wie lange es bis zum nächsten Ziel dauert: 10.000, 20.000, 50.000 … oder alle 2.000 Stunden eines, ganz wie du willst. Der Countdown läuft nur, solange Spiele laufen.
 - **Dein echtes Tempo:** Das Programm misst, wie viele Stunden am Tag wirklich zusammenkommen, statt einfach mit 32 Spielen rund um die Uhr zu rechnen. Ist dein Spielzeit-Ziel schon vor dem nächsten Meilenstein erreicht, sagt es das. Dazu gibt es einen Rang-Titel, von „Frischling“ bis „Herr der Uhren“.
 
-## [4.3.7] – 2026-12-23
+## [1.9.4] – 2026-12-23
 
 ### Neu – Die App überwacht ihre eigene Spielzeit
 - **Merkt es selbst:** Alle 10 Minuten fragt die App Steam nach dessen eigenen Stunden. Sie meldet sich, wenn trotz laufender Spiele zwei Stunden lang nichts dazukommt, wenn einzelne Spiele leer ausgehen oder wenn App und Steam mehr als 3 Stunden auseinanderliegen. Die Meldung kommt ins Protokoll, auf den PC und aufs Handy, danach folgt die Entwarnung.
 - **Kaum Fehlalarme:** Steam meldet oft verspätet. Deshalb zählt nur echte Laufzeit, eine Meldung braucht mehrere auffällige Prüfungen in Folge, nach einer Pause, einem schlafenden PC oder ausbleibenden Antworten von Steam beginnt das Warten neu, und die App lernt, wie spät Steam sonst dran ist.
 - **Deine Wahl:** Alle Grenzen stehen in den Einstellungen unter „Stolperdraht“. Auf Wunsch startet die App ein stummes Spiel einmal neu. Nötig ist der Steam-Web-API-Schlüssel; geliehene Familienspiele lassen sich nicht prüfen.
 
-## [4.3.6] – 2026-12-23
+## [1.9.3] – 2026-12-23
 
 ### Neu – Inventar als eigener großer Reiter
 - **Alles in einer Liste:** Der neue Reiter *Inventar* im Hauptfenster zeigt alle deine Steam-Inventare zusammen: Karten, Hintergründe, Emoticons, Booster-Packs und die Gegenstände deiner Spiele. Jeweils mit dem Wert nach Steams Gebühren, als Liste oder je Spiel zusammengezählt, mit Filtern für Spiel, Art, Status und Preis.
@@ -592,7 +720,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Eigene Regeln:** Niedrigster Preis, Exemplare, die bleiben, Arten, Tagesgrenzen, Pausen, Spalten und Doppelklick stellst du direkt im Reiter ein. Das Markt-Fenster behält seine eigenen, vorsichtigeren Regeln. Die Liste lässt sich als CSV-Datei speichern.
 - **Nur mit Beispieldaten getestet:** Nichts davon lief bisher an einem echten Steam-Konto. Fang mit einem billigen Gegenstand an.
 
-## [4.3.5] – 2026-12-23
+## [1.9.2] – 2026-12-23
 
 ### Neu – Idle-Status auf dem Steam Deck
 - **Direkt im Spielmodus:** Ein Plugin für Decky Loader zeigt im Schnellmenü (Taste …), was dein PC gerade macht: Spielzeit, Achievements, Gratis-Pakete, Restzeit und die laufenden Spiele. Es kann sie starten und stoppen und meldet sich, wenn etwas fertig ist.
@@ -600,20 +728,20 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **So wie du willst:** Was angezeigt wird, welche Meldungen kommen, wie oft nachgesehen wird und die Sprache sind einstellbar, mit empfohlenen Werten.
 - **Noch nicht auf einem echten Steam Deck ausprobiert:** Getestet wurde gegen den echten Teil des PC-Programms und eine nachgestellte Steam-Oberfläche. Bitte melde, was auf deinem Deck nicht stimmt.
 
-## [4.3.4] – 2026-12-23
+## [1.9.1] – 2026-12-23
 
 ### Neu – Fehlende Karten beim Tauschbot
 - **Fehlende Karten beim Tauschbot:** Die Abzeichen-Liste zeigt, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat. Öffnest du einen Satz, steht bei jeder fehlenden Karte der Bestand und der Preis in Guthaben. Das wird nur angezeigt und verlinkt, das Programm verschickt nie ein Tauschangebot.
 - **Schonend für die Seite:** Eine Abfrage reicht für alle Spiele und gilt 6 Stunden. Sie läuft nur, wenn du sie willst, ohne Anmeldung und ohne Kontodaten. Filter, Grenzen und automatisches Nachsehen sind einstellbar (`market_trade_*`).
 
-## [4.3.3] – 2026-12-23
+## [1.9.0] – 2026-12-23
 
 ### Neu – Durchspielzeit, Steam Deck und ProtonDB als Filter
 - **In der Store-Suche:** zwei neue Spalten, *Durchspielzeit* und *ProtonDB* (wie gut ein Spiel unter Linux und auf dem Steam Deck läuft). Beide lassen sich sortieren, im Formular filtern und in die Suchzeile tippen, zum Beispiel `deck:verified beat<=10` oder `proton:gold`. Der Knopf *Durchspielzeiten und ProtonDB laden* fragt die Spiele der aktuellen Suche ab.
 - **In den Sammlungs-Regeln:** Durchspielzeit, der davon gespielte Anteil, Tage seit dem letzten Spielen und ProtonDB sind neue Bedingungen. „Steam Deck geprüft und unter 10 Stunden“ ist damit eine einzige Regel. Neue Vorlagen sind unter anderem *Gemeistert* (100 % Achievements und länger gespielt, als das Durchspielen dauert) und *Abgebrochen* (angefangen, nicht fertig und monatelang nicht angerührt).
 - **Rücksicht auf andere Seiten:** ProtonDB wird Spiel für Spiel gefragt, und nur für Spiele, die alle anderen Bedingungen erfüllen. Antworten bleiben gespeichert. Solange eine Note fehlt, ist das Schreiben der Sammlungen gesperrt, damit kein Spiel aus Versehen herausfällt. Durchspielzeiten kommen von IGDB mit deinem eigenen kostenlosen Schlüssel oder aus selbst eingetragenen Zeiten.
 
-## [4.3.2] – 2026-12-23
+## [1.8.9] – 2026-12-23
 
 ### Neu – Mehr für Karten und Markt
 - **Höchstes Kaufgebot:** Das Inventar zeigt, was jemand für einen Gegenstand sofort zahlen würde. *An Kaufgebote verkaufen* verkauft gleich zu diesem Preis, aber nur ab einem Anteil des günstigsten Angebots, den du festlegst (Standard 70 %).
@@ -624,7 +752,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 ### Behoben – Inventar, Karten und Markt erkennen deine Anmeldung wieder
 - **„Nicht angemeldet“, obwohl du es bist:** Steam vergibt für seine Community-Seiten eine eigene Anmeldung. Das Programm holt sie sich jetzt selbst über sein Anmeldefenster; vorher schickte es die Anmeldung des Stores, die Steam dort ablehnt. Das Karten-Farmen und die Zählung der Sale-Gegenstände im Event-Helfer hatten dieselbe Ursache. Hat das Programm noch kein gespeichertes Anmeldefenster, melde dich einmal neu an.
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 ### Neu – Push-Meldungen aufs Handy
 - **Kommt auch bei geschlossener Handy-App an:** Ein Spiel hat sein Ziel erreicht, alles ist fertig, etwas wurde gestoppt, neue Gratis-Pakete sind da. Die Meldung erreicht dich jetzt auch unterwegs, ohne dass die Handy-App läuft.
@@ -633,25 +761,25 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Auch vom Handy aus:** Die Handy-Apps haben einen neuen Abschnitt, der Push einschaltet, den Kanal zeigt und kopiert und einen Test schickt.
 - **Du entscheidest:** Standardmäßig aus, weil die Meldungen über den ntfy-Server laufen. Einstellbar sind unter anderem, was gemeldet wird, Ruhezeiten, Sammeln, Wichtigkeit, ein Tageslimit und ein eigener Server, auch im Server-Modus ohne Fenster.
 
-## [4.3.0] – 2026-12-23
+## [1.8.7] – 2026-12-23
 
 ### Behoben – Symbol neben der Uhr
 - **Symbol neben der Uhr:** Es ist jetzt da, solange das Programm läuft. Bisher erschien es nur bei verstecktem Fenster oder wenn X oder Minimieren-Knopf das Fenster dorthin verstecken sollten. In den Einstellungen abschaltbar (`tray_always`).
 - **Findet zurück:** Ist die Taskleiste nach dem Anmelden noch nicht bereit oder startet sie neu, setzt das Programm das Symbol selbst wieder ein. Versteckt Windows es hinter dem ^-Pfeil, öffnet ein neuer Knopf die passende Windows-Seite, denn das darfst nur du ändern.
 
-## [4.2.9] – 2026-12-23
+## [1.8.6] – 2026-12-23
 
 ### Behoben – Das Fenster kommt so zurück, wie es war
 - **Nach einem Update im minimierten Zustand:** War das Fenster minimiert, als sich ein Update installierte, kam es klein statt maximiert zurück. Das Programm merkt sich jetzt, wie das Fenster vor dem Minimieren aussah.
 
-## [4.2.8] – 2026-12-23
+## [1.8.5] – 2026-12-23
 
 ### Neu – Updates melden sich (Push)
 - **Bescheid bekommen statt nachfragen:** neue Auswahl unter *Einstellungen → Updates → Während es läuft*: „Sobald eine Version erscheint (Push)“. Das Programm hält eine Leitung zum kostenlosen Dienst ntfy.sh offen und bekommt Bescheid, sobald eine Version fertig ist. Nachgesehen, geladen und geprüft wird weiter bei GitHub, und einmal am Tag schaut es selbst nach, falls eine Nachricht verloren ging. Aus, bis du es wählst, denn ntfy.sh sieht deine IP-Adresse.
 - **Alle 5 Minuten heißt alle 5 Minuten:** die feste Uhrzeit mit Tag, Stunde und Minute ist weg. Wer sie gewählt hatte, bekommt jetzt den Abstand, der daneben eingestellt ist.
 - **Nur was zählt:** das klassische Fenster blendet Update-Optionen aus, die bei deiner Auswahl nichts bewirken.
 
-## [4.2.7] – 2026-12-23
+## [1.8.4] – 2026-12-23
 
 ### Neu – Neue Gratis-Pakete live von Steam
 - **Minuten statt nächster Suchlauf:** Steam führt eine öffentliche Liste mit allem, was sich im Store ändert. Das Programm liest sie jetzt alle fünf Minuten, und ein neues Gratis-Paket kommt in Free Packages ganz nach vorn, vor die Tausenden, die schon warten. Bisher tauchte es erst auf, wenn die ganze Liste neu durchsucht wurde.
@@ -660,54 +788,54 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Auch der Steam-Katalog bleibt frisch:** Dieselbe Liste nennt jedes Spiel, jeden DLC und jede Demo, die sich gerade geändert haben. Ist der Steam-Katalog eingeschaltet, schlägt das Programm sie im Store nach und schreibt die Antworten direkt in den Cache: Preis, Rabatt, Erscheinungsdatum, Bewertungen, neue Titel. Das normale Katalog-Update läuft weiter, für alles, was Steams Liste nicht mehr abdeckt.
 - **Du entscheidest:** Neun Optionen im neuen Kasten *Live von Steam* in Free Packages: wie oft, was nach vorn kommt, was gemeldet wird, ob Funde sofort geholt werden, auch wenn Free Packages gerade nicht läuft (standardmäßig aus), und wie lange alles gemerkt bleibt.
 
-## [4.2.6] – 2026-12-22
+## [1.8.3] – 2026-12-22
 
 ### Neu – Eine zentrale Stelle für alle Ordner
 - **Jeder Ordner an seinem eigenen Ort:** Einstellungen und Fortschritt, Caches, Store-Bilder, Spielstand-Sicherungen, Screenshots und Protokolle stehen in einer Übersicht. Jede Kategorie kann ihren eigenen Ort haben, oder alles kommt in einen Ordner. *Standard* holt jede einzelne jederzeit zurück.
 - **Kopieren, vergleichen, erst dann löschen:** Neue Orte wählen und bestätigen. Das Programm kopiert jede Datei, vergleicht die Kopie mit dem Original und löscht das Original erst danach. Geht etwas schief, bleibt alles, wo es war. Für Einstellungen und Caches startet das Programm einmal neu; laufende Spiele laufen weiter.
 - **Bereit für eine Neuinstallation:** Liegen im gewählten Ordner schon Einstellungen oder Caches des Programms, fragt es, ob es sie übernehmen oder beiseitelegen soll. So lassen sich Caches auf einem anderen Laufwerk nach einer Neuinstallation von Windows weiter nutzen.
 
-## [4.2.5] – 2026-12-22
+## [1.8.2] – 2026-12-22
 
 ### Behoben – Spielzeit wird nur einmal gezählt
 - **Nach einem Update:** Spiele, die während eines Updates weiterlaufen, zeigen wieder die richtigen Stunden. Vorher konnte die schon gespielte Zeit doppelt zählen, sodass ein Spiel 29,5 Stunden anzeigte, obwohl es erst 22 hatte. Beendet wurden die Spiele immer zur richtigen Zeit, nur die Anzeige war falsch. In der Flutter-App betraf das nur Spiele, die bei 0 Stunden gestartet waren.
 
-## [4.2.4] – 2026-12-22
+## [1.8.1] – 2026-12-22
 
 ### Behoben – Free Packages nach einem Update
 - **Geht auch ohne gespeicherte Anmeldung weiter:** War „Steam-Anmeldung merken“ aus, konnte Free Packages nach einem Update ausgeschaltet bleiben, weil zwei Teile des Programms die Anmeldung im selben Moment aus dem Mini-Browser lasen und sich dabei in die Quere kamen. Jetzt wartet einer auf den anderen.
 - **Ein langsamer Start schadet nicht:** Die Flutter-App wartet, bis Bibliothek und Anmeldung da sind, statt Free Packages stillschweigend auszulassen.
 
-## [4.2.3] – 2026-12-22
+## [1.8.0] – 2026-12-22
 
 ### Behoben – Automatische Updates und Free Packages
 - **Free Packages hält Updates nicht mehr auf:** Ein laufendes Free Packages galt auch dann als beschäftigt, wenn es nur auf das Ende der Steam-Pause wartete, und das dauert oft Stunden. Ein automatisches Update kam deshalb nie an die Reihe. Jetzt wird es in dieser Pause installiert; werden gerade Pakete geholt, wartet es höchstens zehn Minuten.
 - **Es macht dort weiter, wo es war:** Nach dem Update läuft Free Packages von selbst weiter, mit dem Rest der Pause und der Zahl der schon geholten Pakete.
 
-## [4.2.1] – 2026-12-22
+## [1.7.8] – 2026-12-22
 
 ### Behoben – Store-Bilder: „Steam antwortet nicht“
 - **Steam ist umgezogen:** Der Bild-Server von Steam hat eine neue Adresse und antwortet unter der alten nur noch mit „umgezogen“. Das Programm ging diesem Hinweis nicht nach, deshalb scheiterte das Laden der Store-Bilder schon bei den Testbildern. Jetzt nutzt es die neue Adresse und folgt einem weiteren Umzug von selbst, aber nur zu Servern von Steam.
 - **Die Meldung nennt den wahren Grund:** Statt nur „Steam antwortet nicht“ steht jetzt dabei, was passiert ist, zum Beispiel `HTTP 301` oder `TimeoutError`.
 - **Ein verlorenes Bild stoppt nicht mehr alles:** Das Messen vor dem Start verkraftet einzelne fehlgeschlagene Testbilder.
 
-## [4.2.0] – 2026-12-22
+## [1.7.7] – 2026-12-22
 
 ### Neu – Automatische Updates wie auf dem Handy
 - **Drei Stufen:** aus, nur laden und Bescheid sagen (wie bisher) oder von selbst installieren. Laufende Spiele laufen weiter; das Fenster ist ein paar Sekunden weg und kommt dort wieder, wo es war, oder bleibt versteckt, wenn es versteckt war.
 - **Ein guter Moment:** Das Installieren von selbst wartet, bis du das Programm eine Weile nicht benutzt hast. Du kannst auch wählen: niemand am PC, kein Spiel läuft, nur direkt nach dem Start oder sofort, und nur zu bestimmten Uhrzeiten. Vorher kommt ein Hinweis mit *Später*, und eine Version, die nicht geklappt hat, wird nie von selbst noch einmal versucht.
 - **Wann und wie oft gesucht wird:** von jeder Minute bis alle paar Monate, oder zu einer festen Uhrzeit an einem festen Tag. Bei kurzen Abständen wird nur die Nummer der neuesten Version gelesen, damit die Grenze von GitHub nicht erreicht wird.
 - **Keine Windows-Abfrage mehr:** Ist das Programm für alle Benutzer installiert, kannst du Updates in den Einstellungen einmal erlauben. Eine Aufgabe der Windows-Aufgabenplanung macht dann nur eins: die neueste fertige Version dieses Programms von GitHub laden, prüfen und einsetzen. Du kannst die Erlaubnis jederzeit zurücknehmen, und das Programm selbst läuft weiter ohne Administratorrechte.
-- **Ein letzter Klick:** Der Schritt auf 4.2.0 braucht dich noch. Alle Optionen stehen in `config.json` (`update_mode`, `update_check_*`, `update_install_when` und mehr).
+- **Ein letzter Klick:** Der Schritt auf 1.7.7 braucht dich noch. Alle Optionen stehen in `config.json` (`update_mode`, `update_check_*`, `update_install_when` und mehr).
 
-## [4.1.8] – 2026-12-22
+## [1.7.5] – 2026-12-22
 
 ### Behoben – Spiele ohne Lizenz blieben ewig „offen“
 - **Geprüft statt ewig offen:** Nach einem Gratis-Wochenende, einer Rückgabe oder einer Leihgabe bleibt ein Spiel in der Liste, obwohl Steam es nicht mehr startet. Solche Spiele scheiterten in jedem Lauf und landeten wieder unter *Offen*, zum Beispiel Palworld nach dem Gratis-Wochenende. Jetzt gelten sie als *Geprüft*, mit dem Hinweis *Keine Lizenz*.
 - **Sie kommen von selbst zurück:** sobald du das Spiel besitzt oder nach 7 Tagen, dann wird Steam erneut gefragt. Die Tage sind einstellbar, die Prüfung ist abschaltbar (`licence_check`, `licence_retry_days` in `config.json`). Wer ein Spiel von Hand startet, fragt Steam immer neu.
 - **Es wird nichts umgangen:** Das Programm lässt diese Spiele in Ruhe. Der Reiter *Geprüft – geschützt* heißt jetzt einfach *Geprüft*.
 
-## [4.1.7] – 2026-12-22
+## [1.7.4] – 2026-12-22
 
 ### Neu – Bilder des ganzen Steam-Stores im Voraus
 - **Der ganze Store auf deiner Platte:** Eine Option in den Einstellungen lädt die Bilder aller Steam-Store-Seiten in eine einzige Datei. Store-Suche und Free Packages zeigen ihre Bilder dann sofort, auch ohne Internet. Ab Werk aus.
@@ -716,20 +844,20 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Anhalten und weitermachen:** jederzeit anhalten, nach einem Neustart geht es dort weiter, wo es aufgehört hat. Beide Programme teilen sich die Datei und laden kein Bild doppelt. Vor dem Löschen wird immer gefragt.
 - **Mehr Arbeitsspeicher für Bilder:** 256 MB statt 64, bis zu 8 GB (`qt_pic_memory_mb`). Das klassische Python-Fenster zeigt selbst keine Bilder, kann sie aber für die anderen laden.
 
-## [4.1.6] – 2026-12-22
+## [1.7.3] – 2026-12-22
 
 ### Neu – Das Setup aktualisiert, während Spiele laufen
 - **Spiele laufen weiter:** Du kannst ein neues Windows- oder Linux-Setup starten, während Spiele idlen. Das Programm gibt seine Spiele ab und schließt nur sein Fenster, das Setup tauscht die Dateien, und das Programm kommt von selbst in der neuen Version zurück und übernimmt die Spiele wieder.
 - **Sicherer Rückweg:** Antwortet das Programm nicht oder sind zwei Fenster offen, fragt das Setup und beendet das Programm zuerst, wie bisher. Wird das Setup abgebrochen oder stürzt es ab, kommt das Programm trotzdem zurück.
 - **Einstellbar:** ein Schalter im Setup-Fenster und einer in den Einstellungen, dazu wie lange das Programm auf das Setup wartet (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
-- **Ab dem nächsten Update:** Das laufende Programm muss dafür 4.1.6 oder neuer sein. Der Schritt auf 4.1.6 per Setup beendet es ein letztes Mal.
+- **Ab dem nächsten Update:** Das laufende Programm muss dafür 1.7.3 oder neuer sein. Der Schritt auf 1.7.3 per Setup beendet es ein letztes Mal.
 
-## [4.1.5] – 2026-12-22
+## [1.7.2] – 2026-12-22
 
 ### Behoben – Spiele laufen beim Fensterwechsel weiter
 - **Kein Fehlalarm mehr nach einem Wechsel:** Direkt nach einem Neustart, einem Update oder dem Wechsel zwischen neuem und klassischem Fenster zeigt Steam noch die Spiele des vorigen Programms. Das nächste Programm hielt sie für Spiele auf einem anderen Gerät und stoppte alles. Beide Programme merken sich ihre eigenen Spiele jetzt (`own_games.json`) und erkennen sie wieder.
 
-## [4.1.4] – 2026-12-22
+## [1.7.1] – 2026-12-22
 
 ### Neu – Update-Fenster mit dem ganzen Änderungsprotokoll
 - **Kein leeres Update mehr:** Ein neues Release steht 10 bis 30 Minuten früher auf GitHub als seine Windows-Dateien. In dieser Zeit konnte das Programm nur die Download-Seite anbieten. Jetzt nimmt es die neueste fertige Version, sagt, dass eine noch neuere gebaut wird, und schaut von selbst wieder nach.
@@ -738,14 +866,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Einstellbar:** fertige Version nehmen, auf die neueste warten oder sie nehmen, sobald ihre Datei da ist, wie oft nachgesehen wird, die Sprache des Protokolls und ob das andere Programm und neue Tests gezeigt werden (`update_*` in `config.json`).
 - **Releases erscheinen erst, wenn sie fertig sind:** Ein neues Release ist auf GitHub als Vorabversion markiert, bis alle Windows-Dateien dranhängen. Auch ältere Versionen des Programms sehen es deshalb nicht mehr zu früh.
 
-## [4.1.3] – 2026-12-22
+## [1.7.0] – 2026-12-22
 
 ### Behoben – Funktionen, die sich in die Quere kamen
 - **Sammelkarten bekommen wieder ihren Platz:** Mit *Geteilte Plätze* behielt die Spielzeit alle Plätze, und der Karten-Lauf wartete ewig. Jetzt macht ein Spielzeit-Spiel Platz.
 - ***Geteilte Plätze* ausschalten wirkt sofort:** Die überzähligen Spielzeit-Spiele hören auf. Vorher liefen bis zu 32 weiter, obwohl die normale Grenze niedriger war.
 - **Ziel geändert, während die Bibliothek lädt:** Das Programm fragt jetzt für das neue Ziel noch einmal nach. Vorher konnten die Spiele mit dem alten Ziel oder ganz ohne laufen.
 
-## [4.1.2] – 2026-12-22
+## [1.6.9] – 2026-12-22
 
 ### Neu – Spiele aus der Steam-Familie
 - **Sehen, wem ein Spiel gehört:** Spiele, die deine Steam-Familie dir leiht, stehen jetzt mit ihrem Besitzer in der Bibliothek. Eine Tabelle zeigt, wer wie viel besitzt, teilt und leiht und welche deiner Spiele die Familie warum nicht spielen kann.
@@ -753,7 +881,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Geändertes Verhalten:** Installierte geliehene Spiele liefen bisher unbemerkt mit. Jetzt warten sie, bis du es erlaubst. Ein einzelnes Spiel von Hand starten geht immer.
 - **Nur lesen:** Das Programm lädt niemanden ein, entfernt niemanden und genehmigt nichts. Es braucht den Steam-Login, und Steam verrät nicht, wer gerade spielt. Bisher nur mit nachgestellten Antworten getestet, nicht mit einer echten Familie.
 
-## [4.1.1] – 2026-12-22
+## [1.6.8] – 2026-12-22
 
 ### Neu – Fehlende Spielbilder werden ergänzt
 - **Bilder, wo keine waren:** Steam legt die Bilder neuerer Spiele unter einer neuen Art von Adresse ab, deshalb blieben sie in Flutter leer. Beide Programme schlagen die Adresse jetzt bei Steam nach, ohne Schlüssel.
@@ -763,20 +891,20 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 ### Geändert – QR-Codes
 - **Offizielles Paket statt Kopie:** Der QR-Code fürs Handy kommt jetzt aus dem Paket `qrcodegen` 1.8.0 (Project Nayuki, MIT) statt aus einer Kopie in unserem Quellcode. Der Code sieht aus wie vorher.
 
-## [4.0.9] – 2026-12-22
+## [1.6.6] – 2026-12-22
 
 ### Neu – Freie Achievement-Plätze für Spielzeit nutzen
 - **Geteilte Plätze (Spielzeit + Achievements):** Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren so viele Spielzeit-Spiele wie nötig, die Achievements werden freigeschaltet und der Platz geht zurück. Dafür müssen beide Modi laufen.
 - **Standardmäßig aus, alles einstellbar:** Zahl der Plätze, welches Spiel Platz macht (Standard: das am weitesten vom Ziel entfernte), ab wie vielen wartenden Spielen, Schutz für fast fertige Spiele, wie schnell der Platz zurückgeht und eine eigene Grenze für langsame Freischaltungen. Mehrere Achievement-Spiele gleichzeitig leihen sich entsprechend viele Plätze. Pausierte Spiele laufen zuerst weiter (`slot_share*` in `config.json`).
 
-## [4.0.8] – 2026-12-22
+## [1.6.5] – 2026-12-22
 
 ### Neu – Schnellste 100 %, Anleitungssuche und Achievements im Zeitverlauf
 - **Welches Spiel ist fast fertig?** *Schnellste 100 % …* in der Übersicht und in der Statistik sortiert deine unfertigen Spiele danach, wie viel noch im Weg steht, berechnet aus den weltweiten Freischaltquoten der Achievements, die dir noch fehlen. Der Aufwand ist eine Punktzahl zum Vergleichen, keine Stundenzahl.
 - **Eine Anleitung zu jedem Achievement:** *Anleitung suchen* öffnet eine Suche nach genau diesem Achievement, bei Steam, Google, DuckDuckGo, Bing, YouTube oder unter einer eigenen Adresse. Den Knopf hat auch das klassische Python-Fenster; Liste und Diagramm gibt es nur im neuen Fenster und in Flutter.
 - **Achievements im Zeitverlauf:** ein Balkendiagramm in der Statistik zeigt deine Freischaltungen pro Tag, Woche, Monat oder Jahr, mit bestem Tag und Tagen in Folge. Mit API-Key kommen die Zeiten von Steam, ohne aus den Dateien des Steam-Clients auf diesem PC. Alle Optionen stehen in den Einstellungen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
-## [4.0.7] – 2026-12-22
+## [1.6.4] – 2026-12-22
 
 ### Neu – So lange idlen, wie man zum Durchspielen braucht
 - **Neues Ziel:** Jedes Spiel läuft, bis es die Zeit hat, die man zum Durchspielen braucht: Story, Story mit Extras oder 100 %. Prozentwert, Zusatzstunden sowie Unter- und Obergrenze passen sie an.
@@ -784,7 +912,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Neue Spalte:** Die Bibliothek zeigt diese Zeit neben den gespielten Stunden, sobald eine bekannt ist. Sie lässt sich sortieren, durchsuchen und abschalten.
 - **Gut zu wissen:** Der IGDB-Teil wurde mit nachgestellten Antworten getestet, noch nicht mit einem echten Schlüssel. Spiele ohne Zeit werden ausgelassen oder nehmen die feste Ziel-Spielzeit, ganz wie du willst. Optionen: `beat_*` in `config.json`.
 
-## [4.0.6] – 2026-12-22
+## [1.6.3] – 2026-12-22
 
 ### Neu – Screenshots und Workshop-Dateien in einem Fenster
 - **Alle Screenshots dieses PCs:** nach Spiel sortiert, mit Vorschau, Suche, Filtern und Größe. Die Spielnamen kommen von deinem PC, das klappt also auch offline.
@@ -796,7 +924,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 ### Behoben
 - **Linux-Setup:** Das animierte Fenster öffnet sich jetzt auf jedem Computer, nicht nur auf dem, der es gebaut hat.
 
-## [4.0.5] – 2026-12-22
+## [1.6.2] – 2026-12-22
 
 ### Neu – Helfer für Steam-Events
 - **Was läuft und was noch offen ist:** *Einstellungen → Steam-Events* zeigt den aktuellen Steam-Sale, wie viele seiner Gratis-Gegenstände du schon hast, was heute erledigt wurde und die Termine der nächsten Sales, Festivals und des Next Fest.
@@ -804,7 +932,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Nie Geld, Punkte oder Stimmen:** Es wird nichts gekauft, es werden keine Punkte ausgegeben, und deine Stimme bei den Steam Awards bleibt deine. Spiele aus der Liste gelten danach als angesehen. Ändert Steam etwas, sagt das Programm das und hört auf, statt zu raten.
 - **Viele Optionen** unter *Erweitert*: welche Liste, wie viele pro Tag, Pause, Uhrzeit, welche Meldungen, wie viele Tage vorher (`event_*` in `config.json`). Beide Programme teilen sich den Fortschritt, nichts passiert doppelt. Geprüft mit einem nachgebauten Steam; die Schritte mit Login liefen noch nicht auf einem echten Konto.
 
-## [4.0.4] – 2026-12-22
+## [1.6.1] – 2026-12-22
 
 ### Neu – Sammelkarten, Inventar und Community-Markt in einem Fenster
 - **Inventar & Markt** (neben den Sammelkarten): alle deine Steam-Gegenstände mit dem günstigsten Angebot, dem Betrag nach Steams Gebühren, ihrem Edelstein-Wert und dem Hinweis, ob Verkaufen oder Edelsteine mehr bringt. Bei Abzeichen siehst du, welche Karten fehlen und was sie kosten. Deine eigenen Angebote werden mit dem günstigsten verglichen.
@@ -812,7 +940,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Karten in deiner Reihenfolge farmen:** sieben Reihenfolgen (wenigste Drops, am wenigsten gespielt, zufällig …) und auf Wunsch ein Aufwärmen, bei dem viele Spiele zuerst nebeneinander laufen, bis ihre Karten fallen können.
 - **Einstellbar:** Preisregel, niedrigster Preis, Pausen, Grenzen und mehr (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Mit Beispieldaten getestet, noch nicht mit einem echten Verkauf bei Steam.
 
-## [4.0.3] – 2026-12-22
+## [1.6.0] – 2026-12-22
 
 ### Neu – Ein animiertes Setup für Linux
 - **Eine Datei statt zwei:** `…-Linux-Setup.run` enthält beide Programme für x86_64 und ARM64 und nimmt selbst die richtigen. Vorher gab es einen eigenen Download pro Prozessor.
@@ -820,7 +948,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Geht auch ohne:** Ohne Desktop, ohne GTK 3 oder wenn das Fenster nicht aufgeht, übernimmt das einfache Menü. `--yes`, `--all`, `--python` und `--flutter` funktionieren wie bisher, `--classic` holt das einfache Menü.
 - **Aufgeräumter:** Die Deinstallation unter Linux entfernt jetzt auch die Desktop-Verknüpfung, und ein Setup trennt nicht mehr die Verbindung eines KI-Assistenten.
 
-## [4.0.2] – 2026-12-21
+## [1.5.9] – 2026-12-21
 
 ### Neu – Zwischen eigenen Steam-Konten ohne Passwort wechseln
 - **Ein Klick statt Anmelden:** *Einstellungen → Steam-Konten* zeigt die Konten, die sich Steam auf diesem PC schon gemerkt hat. Das Programm stoppt, was läuft, schließt Steam, stellt das andere Konto ein und startet Steam neu. Passwörter werden nie gelesen, abgefragt oder gespeichert.
@@ -828,7 +956,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Nichts geht verloren:** Die beiden Steam-Einstellungen werden vor jedem Wechsel gesichert und bei einem Fehler zurückgelegt, ein durch einen Absturz unterbrochener Wechsel wird beim nächsten Start beendet, und danach prüft das Programm, wer wirklich angemeldet ist.
 - **Nach dem Wechsel** startet standardmäßig nichts, auf Wunsch das, was vorher lief oder was auf diesem Konto zuletzt lief. Unter *Erweitert*: Wartezeiten, Anzahl der Sicherungen, Offline-Modus, Steam minimiert starten, Anmeldenamen anzeigen (`account_*` in `config.json`).
 
-## [4.0.0] – 2026-12-21
+## [1.5.7] – 2026-12-21
 
 ### Neu – Spielstände im Klartext, Cheat-Menü und Mods
 - **Geld statt Kauderwelsch:** Geld, Erfahrung, Kekse oder Orbs stehen als einfache Werte da, mit Schnellknöpfen (+1.000.000, ×10, Max) und fertigen Cheats wie „alles reparieren“ oder „alle Fähigkeiten“. Erste Spiele: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
@@ -836,7 +964,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Mods aus dem eigenen GitHub-Repository:** mit einem Klick installiert, aktualisiert und entfernt, zuerst das Buckshot Mod Menu. Ein Setup startet nur, wenn seine Prüfsumme zu der von GitHub passt.
 - **Nur offline:** Online-Spiele und Spiele mit Anti-Cheat bleiben gesperrt. Jeder Spielstand wird vor einer Änderung gesichert und danach noch einmal gelesen. Die Truck-Werte sind mit echten Spielständen geprüft, aber noch nicht im laufenden Spiel. Optionen: `cheats_*` in `config.json`, auch eigene Spielbeschreibungen.
 
-## [3.9.9] – 2026-12-21
+## [1.5.6] – 2026-12-21
 
 ### Neu – KI-Assistenten in beiden Programmen, mit echtem Claude-Plugin
 - **Auch in Flutter:** Das Flutter-Programm hat jetzt dieselbe KI-Schnittstelle wie das Python-Programm, mit denselben Regeln: nur dieser PC, eigener Schlüssel, Steuern standardmäßig aus, Achievements nur nach deinem *Ja*.
@@ -846,28 +974,28 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Statuszeile, `/sia-reload`, updatefest:** Claude Code zeigt *Steam Idle Automation geladen und läuft* mit kleiner Übersicht (17 Sprachen, Optionen mit `/sia-bar`). `/sia-reload` pingt das Programm an, und Claude kommentiert live in deiner Sprache, was klappt. Plugin und Erweiterung überstehen ein Update, verbinden sich selbst wieder und erklären das Programm auch einem Claude, der es nicht kennt.
 - **Übersichtlichere Release-Seite:** Die Download-Tabelle hat neben jeder Plattform je ein Feld für Setup und Portable, mit Links und kurzer Beschreibung. Jedes Programm und die Handy-App haben wieder einen eigenen Abschnitt; gibt es dort nichts Neues, sagt das ein kurzer Satz.
 
-## [3.9.7] – 2026-12-21
+## [1.5.4] – 2026-12-21
 
 ### Neu – Freischalt-Tempo wie durchgespielt
 - **Reihenfolge und Pausen aus den weltweiten Freischaltquoten:** häufige Achievements zuerst, und je seltener das nächste ist, desto länger die Pause. Du gibst die Stunden pro Spiel oder die durchschnittlichen Minuten pro Achievement vor.
 - **Oder wie im öffentlichen Profil eines Freundes:** dieselbe Reihenfolge und dieselben Pausen wie bei seinen Freischaltzeiten, auf Wunsch schneller. Achievements, die dem Freund fehlen, und Spiele, die das Profil nicht zeigt, folgen den weltweiten Quoten oder bleiben gesperrt – deine Wahl.
 - **Standardmäßig aus, jeder Wert einstellbar:** neue Gruppe *Freischalt-Tempo (wie durchgespielt)* in den Einstellungen mit zufälliger Abweichung, kürzester und längster Pause und Live-Vorschau (`ach_pace_*` in `config.json`). Die Ausschlussliste gilt weiterhin, ein gestoppter Lauf geht später weiter, und Steam zeigt wie immer das echte Freischaltdatum.
 
-## [3.9.6] – 2026-12-21
+## [1.5.3] – 2026-12-21
 
 ### Neu – Sammlungen füllen sich nach Regeln von selbst
 - **„Alle Demos“, „alle mit 100 % Achievements“, „alles ab 90 % Bewertung“:** In *🏷 Sammlungen aufräumen* hält jede Regel eine Steam-Sammlung gefüllt – oder je eine pro Genre, Haupt-Tag, Bewertung, Art, Erscheinungsjahr oder Entwickler.
 - **Vorlagen und Regel-Editor:** 11 fertige Regeln unter *Aus Vorlage* oder eigene aus 23 Bedingungen (Art, Genre, Tags, Bewertung, Achievements, Spielzeit, Preis, Steam Deck, eigene Sammlungen …), verknüpft mit „alle“ oder „mindestens eine“. Mindestgröße, „nur die besten 20“ und Ausnahmen stehen unter *Erweitert*; wie viele Spiele passen, steht live daneben.
 - **Nichts ohne Vorschau und Backup:** Die Vorschau nennt jedes Spiel, das dazukommt (＋) oder rausfliegt (−), geschrieben werden nur geänderte Sammlungen, und das Backup wird vorher mit dem Original verglichen. Solange Store-Daten fehlen, ist das Schreiben gesperrt. Deine eigenen Sammlungen bleiben unberührt.
 
-## [3.9.5] – 2026-12-21
+## [1.5.2] – 2026-12-21
 
 ### Neu – Pause, wenn du auf einem anderen Gerät spielst
 - **Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft,** und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
 - **Zwei Quellen:** deine angemeldeten Steam-Geräte (Steam-Login; nennt das Gerät und klappt sogar, wenn auf dem Deck genau das Spiel läuft, das hier geidlet wird) und dein Steam-Profil (Web-API-Key, öffentliches Profil). Bleibt die Antwort aus, gilt das nie als „spielt nicht“.
 - **Einstellbar** unter *Einstellungen → Spielen auf einem anderen Gerät*: pausieren oder nur protokollieren, je Funktion (Spielzeit, Achievements, Karten), Prüfabstand, Wartezeit, Verhalten bei Funkstille von Steam, Nicht-Steam-Spiele, Geräte, die nicht zählen. *Jetzt prüfen* zeigt, was Steam meldet. Alle Optionen in `config.json` (`other_device_*`).
 
-## [3.9.4] – 2026-12-21
+## [1.5.1] – 2026-12-21
 
 ### Neu – Feinfilter für Free Packages
 - **Nach Bewertung, Tags und Sprache filtern:** Free Packages lassen sich nach Mindestbewertung (Anteil positiver Bewertungen, Mindestanzahl), gewünschten und unerwünschten Tags sowie Sprachen eingrenzen, auf Wunsch nur mit voller Sprachausgabe. Bei DLC und Demos ohne eigene Bewertungen zählt die Bewertung des Basisspiels. Nichts wird weggeworfen: Filter lockern, und die Titel sind sofort wieder da.
@@ -876,16 +1004,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Nach dem Update:** der Katalog fragt Steam einmalig nach den Sprachen aller Titel (etwa 25 Minuten im Hintergrund). Alle Optionen stehen in `config.json` (`free_*`).
 - **Aufgeräumte Release-Seite:** jede Plattform hat eine Zeile mit einem Kasten für Setup und einem für Portable. Neu ist je Plattform eine `…-Portable.zip` mit beiden Programmen. Mac- und iPhone-Dateien folgen nach dem Release.
 
-## [3.9.3] – 2026-12-21
+## [1.5.0] – 2026-12-21
 
 ### Behoben – Update-Fenster und Ein-Klick-Update
 - **Das Update-Fenster zeigt alles Neue:** zuerst die Änderungen, die beide Programme betreffen, dann die eigenen. Bisher zeigte es nur den eigenen Abschnitt – und da stand meistens „Keine eigenen Änderungen“.
 - **Ein-Klick-Update auch bei Installation „für alle Benutzer“:** In *Programme* darf das Programm seine eigenen Dateien nicht ändern, deshalb gab der eingebaute Updater auf und lud nur das Setup. Jetzt fragt Windows einmal, ob Änderungen erlaubt sind (*Ja*), die Dateien werden in Sekunden getauscht und das Programm startet neu – ohne Setup, laufende Spiele laufen weiter. Bei *Nein* ändert sich nichts. Die Update-Datei wird vor dem Tausch noch einmal geprüft (SHA-256).
 - **Kein „Das Programm läuft, bitte schließen“ mehr:** Wo noch ein Setup nötig ist, schließt sich das Programm jetzt zuerst und startet es dann; das Setup wartet, statt zu fragen. Ein ganz frisches Release, dessen Update-Datei noch hochgeladen wird, wird angeboten, sobald die Datei da ist.
 - **Eine verbundene KI-App zählt nicht mehr als „Das Programm läuft“:** Claude Desktop und ähnliche Apps halten eine kleine, unsichtbare Brücke (`SteamIdleAutomation.exe --mcp`) offen. Das Setup hielt sie für das Programm, und beim Beenden meckerte die KI-App. Jetzt bleibt sie beim Ein-Klick-Update und beim Setup verbunden und funktioniert danach weiter.
-- **Von 3.9.2 oder älter kommend:** Die alte Version aktualisiert noch auf die alte Art, eine Installation „für alle Benutzer“ braucht also ein letztes Mal das Setup.
+- **Von 1.4.9 oder älter kommend:** Die alte Version aktualisiert noch auf die alte Art, eine Installation „für alle Benutzer“ braucht also ein letztes Mal das Setup.
 
-## [3.9.2] – 2026-12-21
+## [1.4.9] – 2026-12-21
 
 ### Neu – Reiter Store-Suche
 - **Den ganzen Steam-Katalog durchsuchen:** ein neuer Hauptreiter durchsucht alle zwischengespeicherten Store-Apps offline – Filter für Art, Preis, Rabatt, Achievement-Anzahl, Bewertung und Anzahl, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher, dazu eine Suchzeile (`trophäen>=5000 preis<=2`).
@@ -894,7 +1022,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Nach dem Update:** der Katalog fragt Steam einmalig nach den neuen Feldern (Bewertungen, Erscheinungsdatum, Plattformen, Tags; ca. 25 Minuten im Hintergrund). Tag-Namen kommen von Steam und werden 7 Tage zwischengespeichert.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
 
-## [3.9.0] – 2026-12-21
+## [1.4.7] – 2026-12-21
 
 ### Neu – Spielstände bekommen einen eigenen Reiter
 - **Neuer Hauptreiter *💾 Spielstände*:** jedes Spiel deiner Bibliothek in einer Liste, daneben die auf diesem PC gefundenen Spielstände (Steam-Cloud-Ordner und Ludusavi-Orte): Quelle, Dateien, Größe, letzte Änderung und die bisherigen Sicherungen. Suche nach Name oder AppID, zeige alle Spiele, nur die mit oder nur die ohne Spielstand, und sortiere nach Name, letzter Änderung, Größe oder AppID – egal, was gerade idlet.
@@ -902,7 +1030,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Rechtsklick in der Spieleliste:** *✏ Spielstand bearbeiten…* öffnet den Editor direkt für dieses Spiel, *🗂 Savegames …* öffnet das Sicherungsfenster mit dem Spiel schon ausgewählt.
 - **Optionen unter „Erweitert“, empfohlene Standardwerte:** beim Öffnen des Reiters automatisch suchen, auch Spielstände von Spielen außerhalb der Bibliothek zeigen, Sicherungen anzeigen und was ein Doppelklick macht (bearbeiten, Orte zeigen, Ordner öffnen, sichern; im Flutter-Programm langes Drücken). Gespeichert in `config.json` (`savetab_*`).
 
-## [3.8.9] – 2026-12-21
+## [1.4.6] – 2026-12-21
 
 ### Geändert – Cache und Steam-Katalog an einem Platz
 - **Alles in einer Gruppe:** *Themes & Einstellungen → Cache & Steam-Katalog* enthält jetzt Cache-Ordner und Speicherort, den Steam-Katalog (aktualisieren, neu aufbauen, Preise), die Steam-Profil-Prüfung, die Katalog-Statistik (aufklappbar, kein eigenes Fenster mehr) und die Liste aller Caches – nummeriert ① bis ⑤, jeweils mit kurzer Erklärung. Ein Klick auf einen Cache in der Liste zeigt, was er enthält und wann er sich füllt. Aktualisierungsregeln, einzelne Caches und das Tempo liegen unter *Erweitert*.
@@ -910,7 +1038,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Neue Optionen:** was geprüft wird (*nur meine Bibliothek* oder *erst meine Bibliothek, dann den Rest des Katalogs* – empfohlen) und die Pause zwischen zwei Store-Seiten (1–60 s, empfohlen 2). Beides steht in `config.json` (`profile_scan_scope`, `profile_page_delay`).
 - **Wenige Einträge bei „App-Details“ sind normal:** Dieser Cache füllt sich nur bei Bedarf beim Einlösen von Free Packages, und nur für Apps, die der Katalog nicht beantworten kann (z. B. das Basisspiel einer Mod). Die Erklärung sagt das jetzt.
 
-## [3.8.8] – 2026-12-21
+## [1.4.5] – 2026-12-21
 
 ### Behoben – Free Packages listete unveröffentlichte Spiele
 - **Rund 4.600 tote Einträge weniger:** Der Gesamt-Steam-Katalog hat jede App, die Steam „kostenlos“ nennt, in die Free-Packages-Liste übernommen – auch Tausende Spiele, die nur als *Demnächst verfügbar* angekündigt und nie erschienen sind. Für sie gibt es nichts, was man einem Konto hinzufügen könnte; deshalb wuchs die Liste von etwa 24.700 auf etwa 29.400, obwohl der Demo-Filter aus war (Demos waren keine dabei). Der Katalog merkt sich jetzt auch den Erscheinungsstatus; unveröffentlichte Apps bleiben im Cache und tauchen am Tag ihres Erscheinens von selbst in Free Packages auf – ohne neuen Scan.
@@ -918,73 +1046,73 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Nach dem Update:** Der Katalog fragt Steam einmal nach dem Erscheinungsstatus seiner kostenlosen Apps (ein paar Minuten, im Hintergrund); bis dahin bleiben diese Katalog-Zusätze weg.
 - **Tests:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 ### Neu – Neue native iPhone-App mit Liquid Glass
 - **Native iPhone-App:** die iPhone-Fernbedienung ist jetzt eine echte SwiftUI-App statt des Flutter-Builds. Auf iOS 26 nutzt sie Apples Liquid Glass (Glaskarten, die ineinander verschmelzen, Glas-Knöpfe, eine Tab-Leiste, die beim Scrollen schrumpft, eine Statusleiste über den Tabs); iOS 17 und 18 bekommen Milchglas. Wer sie über die alte App installiert, behält die gekoppelten PCs. Details: [Änderungsprotokoll der Handy-App](CHANGELOG-Mobile.md).
 - **Neues App-Symbol in jeder Darstellung:** hell, dunkel, getönt und die Glas-Symbole von iOS 26 (klar und getönt), im Icon-Composer-Format von Apple.
 - Die PC-Programme sind unverändert. Der klassische Flutter-Build fürs iPhone bleibt im All-Files-ZIP (`-iOS-Flutter-classic.ipa`), Android behält die Flutter-App.
 
-## [3.8.4] – 2026-12-21
+## [1.4.1] – 2026-12-21
 
 ### Neu – Savegame-Editor
 - **Werte in Spielständen ändern:** im Savegame-Fenster ein Spiel wählen → *✏ Spielstand bearbeiten…*. Der Editor listet die Spielstand-Dateien (Steam Cloud und Ludusavi-Orte, unter Windows auch Registry-Schlüssel) und öffnet JSON, INI/CFG, XML, plist (XML und binär), SQLite, Unity-PlayerPrefs in der Registry sowie gzip/zlib-gepackte Spielstände in ihrem eigenen Format; alles andere öffnet eine Hex-Ansicht mit Suche nach Zahlen (8–64 Bit, float, double) und Text. Nur die geänderten Werte werden angefasst – der Rest der Datei bleibt Byte für Byte, wie er war.
 - **Sicher von Haus aus:** jede Datei wird vor dem Schreiben kopiert (*Rückgängig* holt die letzte Kopie zurück), der Editor bricht ab, wenn das Spiel die Datei inzwischen geändert hat, geschrieben wird atomar, und vor dem Speichern werden die Änderungen aufgelistet. Suchen und Ersetzen wirken auf Namen und Werte (Groß/klein, reguläre Ausdrücke, ganzer Wert).
 - **22 Optionen, empfohlene Standardwerte:** Sicherungen pro Spiel, komplette ZIP-Sicherung, Typprüfung, Größengrenzen, Hex-Breite, Byte-Reihenfolge, JSON-Einrückung, Text-Kodierung, Registry, eigene Formatregeln (`sav=json; dat=hex`) – Grundansicht plus „Erweitert“, alles in `config.json`.
 
-## [3.8.2] – 2026-12-21
+## [1.3.9] – 2026-12-21
 
 ### Neu – Spielstände außerhalb der Steam Cloud (Ludusavi-Datenbank)
 - **Spielstände aus dem offenen Ludusavi-Manifest:** Das Spielstand-Fenster findet jetzt auch Spielstände, die nicht in der Steam Cloud liegen – AppData, Dokumente, Spielordner, Einstellungsdateien und (unter Windows) Registry-Schlüssel. Die Pfade stammen aus dem [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; Daten von PCGamingWiki, CC BY-NC-SA 3.0). Es wird bei Bedarf geladen (etwa 18 MB, rund 34.000 Steam-Spiele), in der Cache-Datenbank abgelegt und einmal pro Woche nur dann neu geholt, wenn GitHub eine neuere Fassung hat (ETag); „Aktualisieren“ in der Cache-Liste macht dasselbe.
 - **Sicherungen wandern zwischen PCs:** Jeder gefundene Ort wird mit einem übertragbaren Pfad gespeichert (`<winAppData>/Spiel`, `<base>/saves` …), daher landet ein Zurückspielen auf einem anderen PC, mit anderem Benutzernamen oder anderem Laufwerk am richtigen Ort. Vor jedem Zurückspielen wird der aktuelle Stand wie bisher zuerst gesichert; Orte, die es auf dem PC nicht gibt, werden übersprungen und gezählt.
 - **Viele Optionen, empfohlene Standardwerte:** welche Spiele (Bibliothek / installierte / nur Steam Cloud), Spielstand- und Einstellungsorte, Orte ohne Kennzeichen, andere Betriebssysteme, Proton-Präfixe unter Linux, Registry, Steams eigener Cloud-Ordner, Sicherheitsbremsen (Dateien und MB pro Spiel), weitere Spieleordner, eigene Manifest-Adresse, Manifest-Datei offline laden. Grundansicht plus „Erweitert“. Eine Liste zeigt die Orte jedes Spiels.
 
-## [3.8.1] – 2026-12-21
+## [1.3.8] – 2026-12-21
 
 ### Neu – Idle-Zeitpläne: selbst bestimmen, wann jede Funktion laufen darf
 - **Regeln für jede Funktion:** *Einstellungen → Idle-Zeitpläne* nimmt beliebig viele Regeln (bis 50). Jede hat Wochentage, ein minutengenaues Zeitfenster (auch über Mitternacht oder ganztags), die Funktionen, für die sie gilt (Spielzeit, Achievements, Sammelkarten, Free Packages), *Erlauben* oder *Sperren*, einen optionalen Zeitraum (z. B. bis `2026-12-22 20:00`) und optional weniger Spiele gleichzeitig. Eine Sperren-Regel gewinnt immer. Die Vorlagen (nachts, werktags, Wochenende, abends sperren) sind nur Vorschläge – nichts ist vorgegeben.
 - **Pro Funktion:** was außerhalb der erlaubten Zeit passiert – pausieren und später weiter (empfohlen), ganz stoppen oder weiterlaufen und nur den Plan zeigen – und ob die Funktion zu Beginn ihrer Zeit selbst startet. Ein Live-Status zeigt für jede Funktion, ob sie gerade darf und wann sich das ändert; jeder Wechsel steht im Protokoll.
 - Beide Programme lesen dieselben Schlüssel in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`) – ein Plan aus dem einen Programm gilt auch im anderen.
 
-## [3.8.0] – 2026-12-21
+## [1.3.7] – 2026-12-21
 
 ### Neu – Statistik- & Achievement-Editor
 - **Statistiken bearbeiten wie mit SAM / SGI:** Rechtsklick auf ein Spiel → *Statistiken bearbeiten*. Jede Statistik des Spiels (Ganzzahlen, Kommazahlen, Durchschnittswerte) steht mit Wert, Standardwert und Grenzen in der Liste. Neue Werte werden gegen die Regeln des Spiels geprüft (Min./Max., „darf nur steigen“, größter Sprung pro Speichern), sehr große Änderungen werden vor dem Speichern markiert. Jedes Speichern legt eine Sicherung an, die sich wiederherstellen lässt; ein optionaler Knopf *Alles zurücksetzen* (standardmäßig aus) setzt alle Statistiken zurück, auf Wunsch auch die Achievements.
 - **Achievement-Fenster erweitert:** alle markieren / umkehren / keine, ein Knopf zu den Statistiken und neue Optionen: vor Freischalten/Sperren nachfragen, globale Prozente laden, Filter beim Öffnen, geschützte Achievements trotzdem ändern.
 - **Alles im Detail einstellbar:** 20 Einstellungen in der neuen Einstellungs-Karte *Statistik- & Achievement-Editor* (Alltags-Schalter plus *Erweitert*), alle in `config.json` gespeichert. Nichts ist vorgeschrieben – die Standardwerte sind nur als empfohlen markiert.
 
-## [3.7.9] – 2026-12-21
+## [1.3.6] – 2026-12-21
 
 ### Neu – AES-256-Verschlüsselung auf jedem System + Umzugspaket
 - **Alle Geheimnisse als AES-256-GCM unter Windows, macOS und Linux:** Steam-Web-API-Key, Handy-Kopplung, KI-Schlüssel, IsThereAnyDeal-Schlüssel und die gemerkte Steam-Anmeldung liegen als `sia1:`-Werte (AES-256-GCM mit einem zufälligen Hauptschlüssel). Nur der Hauptschlüssel kommt in den Tresor des Systems: Windows DPAPI, macOS-Schlüsselbund, Linux Secret Service (GNOME-Schlüsselbund/KWallet); ohne Tresor eine nur für deinen Benutzer lesbare Schlüsseldatei (die Einstellungen sagen das). Im Alltag tippt niemand ein Passwort. Alte `dpapi1:`-Werte werden still umgestellt.
 - **Steam-Anmeldung zieht verschlüsselt in config.json:** Die bisher in der Windows-Anmeldeinformationsverwaltung abgelegten Cookies wandern einmalig als `sia1:`-Werte in `config.json`, der alte Eintrag wird entfernt – auf jedem System gleich.
 - **Umzugspaket:** *Einstellungen → Verschlüsselung & Umzug* erstellt eine `.siapack`-Datei mit allen Geheimnissen (und dem Zertifikat der Handy-Fernbedienung), geschützt mit einem Passwort deiner Wahl (Argon2id 64 MiB + AES-256-GCM, nur bewährte Bibliotheken). Auf dem neuen PC oder Windows-Konto importieren; ein Paket des einen Programms öffnet auch das andere.
 
-## [3.7.8] – 2026-12-21
+## [1.3.5] – 2026-12-21
 
 ### Neu – Neue Version schon vor dem Release ausprobieren
 - **Vorab-Setup für jeden Pull Request:** Ein neuer Workflow baut das Windows-Setup mit beiden Programmen (x64), sobald ein Pull Request geöffnet oder aktualisiert wird, parallel zu den Tests. Rund 15 Minuten später lässt es sich installieren und ausprobieren, statt erst nach Tests, Merge und dem ganzen Release-Lauf. Das Setup des Releases selbst enthält weiterhin beide Architekturen (x64 und ARM64).
 
-## [3.7.7] – 2026-12-21
+## [1.3.4] – 2026-12-21
 
 ### Behoben – Cache-Verwaltung zeigt live die richtigen Zahlen
 - **Cache-Tabelle live:** *Einstellungen → Cache-Verwaltung* aktualisiert sich jetzt alle 2 Sekunden selbst, solange sie zu sehen ist (Einträge, Größe, „läuft …“), statt nur beim Öffnen. *Einträge* zählt bei der Free-Packages-Suche die Pakete (nicht die daneben gemerkten Achievement-Zahlen), *Größe* zählt jede Zeile. Die gewählte Option bei *Caches speichern* ist im dunklen Design eindeutig markiert, und eine eingetippte Aktualisierungs-Regel bleibt beim Cache, für den sie getippt wurde, auch wenn man direkt einen anderen anklickt.
 - **Free-Packages-Cache mit allen Arten, DB Browser sieht alles:** Die Store-Suche läuft jetzt einmal pro Art (Spiele, DLC, Software, Mods, Soundtracks, Demos – die angezeigten zuerst). So kennt der Cache die Art jedes Eintrags, und der Filter wählt nur noch aus, was angezeigt wird: Demos einschalten zeigt sie sofort, ohne neuen Scan. Von älteren Versionen gemischt gespeicherte Suchen werden einmal neu gescannt. Beide Programme übertragen das Write-Ahead-Log von SQLite nach jedem Speichern und beim Beenden in `steam_cache.db`, damit DB Browser for SQLite die Daten in der Datei selbst findet.
 - **Aktualisieren löscht nie:** *Aktualisieren* / *Alle aktualisieren* behalten jeden Cache – die Free-Packages-Liste bleibt, und der Store wird erneut durchgegangen, um Neues zu ergänzen; die sich selbst füllenden Caches (App-Details, Preise, Tags, Lizenzarten) behalten ihre Einträge und gelten nur als alt. Nur *Löschen* leert einen Cache, einzeln oder alle.
 
-## [3.7.6] – 2026-12-21
+## [1.3.3] – 2026-12-21
 
 ### Geändert – Beide Programme bringen immer die neueste SQLite mit
 - **Neueste SQLite überall:** Die Flutter-App baut SQLite jetzt aus dem offiziellen Quellcode (`third_party/sqlite`, SQLite 3.55.0) statt eine fertige Bibliothek zu laden, und die Windows-Python-App bringt die offizielle `sqlite3.dll` derselben Version mit statt der von Python (3.49.1). Eine neue Prüfung vergleicht das bei jedem Pull Request mit sqlite.org, und der Build lehnt ein Windows-Programm mit älterer SQLite ab.
 - **Version sichtbar, Datenbank fit:** *Einstellungen → Cache-Verwaltung* zeigt die SQLite-Version und das Datenbank-Format. Bringt ein Update eine neuere SQLite, prüfen beide Programme `steam_cache.db` einmal (`quick_check`) und lassen SQLite sie optimieren (`optimize`); umgewandelt werden muss die Datei nie. Der Bau des macOS-Setups versucht es erneut, wenn der Mac „Resource busy“ meldet.
 
-## [3.7.5] – 2026-12-21
+## [1.3.2] – 2026-12-21
 
-### Behoben – Die Windows-Downloads von 3.7.4 sind wieder vollständig
-- **Vollständiges Windows-Release:** 3.7.4 kam ohne Windows-Setup und ohne Flutter-App für Windows heraus, weil die Flutter-Tests unter Windows ihre Testordner nicht löschen konnten, solange `steam_cache.db` noch offen war (Windows sperrt geöffnete Dateien). Die Tests schließen die Datenbank jetzt vorher, und jeder Pull Request lässt die Flutter-Tests auch unter Windows laufen, damit so etwas vor einem Release auffällt. An den Programmen selbst ändert sich nichts: 3.7.5 ist 3.7.4 mit allen Downloads.
-- **Die Python-App startet wieder:** Die gepackte Python-App 3.7.4 brach sofort mit „No module named 'sqlite3'“ ab, weil der Build SQLite noch aus der Zeit vor `steam_cache.db` weggelassen hat. SQLite ist wieder dabei, und jeder Build startet das fertige Programm jetzt mit `--self-check` (alle Module plus ein Durchgang durch `steam_cache.db`), bevor etwas veröffentlicht wird.
+### Behoben – Die Windows-Downloads von 1.3.1 sind wieder vollständig
+- **Vollständiges Windows-Release:** 1.3.1 kam ohne Windows-Setup und ohne Flutter-App für Windows heraus, weil die Flutter-Tests unter Windows ihre Testordner nicht löschen konnten, solange `steam_cache.db` noch offen war (Windows sperrt geöffnete Dateien). Die Tests schließen die Datenbank jetzt vorher, und jeder Pull Request lässt die Flutter-Tests auch unter Windows laufen, damit so etwas vor einem Release auffällt. An den Programmen selbst ändert sich nichts: 1.3.2 ist 1.3.1 mit allen Downloads.
+- **Die Python-App startet wieder:** Die gepackte Python-App 1.3.1 brach sofort mit „No module named 'sqlite3'“ ab, weil der Build SQLite noch aus der Zeit vor `steam_cache.db` weggelassen hat. SQLite ist wieder dabei, und jeder Build startet das fertige Programm jetzt mit `--self-check` (alle Module plus ein Durchgang durch `steam_cache.db`), bevor etwas veröffentlicht wird.
 
-## [3.7.4] – 2026-12-21
+## [1.3.1] – 2026-12-21
 
 ### Neu – Alle Caches in einer SQLite-Datei, verwaltet in den Einstellungen
 - **Eine Datei:** Jeder Cache (Steam-Katalog, Steam-Profil-Prüfung, Free-Packages-Suche, Store-Details, Preise, Tags, Lizenzarten) liegt jetzt in `steam_cache.db` (SQLite) im Cache-Ordner, im gleichen Format für beide Programme. Beim Speichern werden nur die geänderten Zeilen geschrieben statt jedes Mal eine 30-MB-JSON-Datei. Alte JSON-Caches werden einmal übernommen und danach gelöscht.
@@ -992,27 +1120,27 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Aktualisierungs-Takt pro Cache:** automatisch (wie bisher), nie (nur von Hand) oder alle N Minuten, Stunden oder Tage, sobald der Cache fertig ist – mit einer Untergrenze von 60 Minuten (Katalog, Profil-Prüfung, Free Packages) bzw. 15 Minuten, damit Steam nie überrannt wird.
 - **Katalog-Filter sofort, Preis-Option:** Ein Free-Packages-Scan zeigt passende Katalog-Einträge (zum Beispiel Demos) sofort, die Store-Suche ergänzt den Rest. Neue Option, standardmäßig aus: aktuellen und historisch tiefsten Preis jeder kostenpflichtigen App im Katalog speichern. Das Wiki erklärt, wie man `steam_cache.db` mit DB Browser for SQLite durchsucht.
 
-## [3.7.3] – 2026-12-21
+## [1.3.0] – 2026-12-21
 
 ### Geändert – Jedes Deployment nennt seine Version
-- **Unterscheidbar:** Jeder Eintrag unter *Deployments* auf der GitHub-Seite zeigt jetzt sein Release-Tag (z. B. `v3.7.3`) und "Steam Idle Automation v3.7.3" als Beschreibung, statt dass alle nur "release" auf "main" heißen.
-- **Keine Lücken mehr:** Lässt sich ein einzelner Download nicht bauen, wird die Version trotzdem eingetragen (als fehlgeschlagen markiert) statt zu fehlen. v3.6.5 und v3.6.7, die kein Deployment hatten, wurden nachgetragen.
+- **Unterscheidbar:** Jeder Eintrag unter *Deployments* auf der GitHub-Seite zeigt jetzt sein Release-Tag (z. B. `v1.3.0`) und "Steam Idle Automation v1.3.0" als Beschreibung, statt dass alle nur "release" auf "main" heißen.
+- **Keine Lücken mehr:** Lässt sich ein einzelner Download nicht bauen, wird die Version trotzdem eingetragen (als fehlgeschlagen markiert) statt zu fehlen. v1.2.2 und v1.2.4, die kein Deployment hatten, wurden nachgetragen.
 
-## [3.7.2] – 2026-12-21
+## [1.2.9] – 2026-12-21
 
 ### Geändert – Steams eigene steamclient64.dll ist jetzt überall Standard
 - **Standard:** Beide Programme nutzen jetzt Steams eigene `steamclient64.dll` (`steamclient.so` / `steamclient.dylib`). Sie braucht kein installiertes Spiel und ist für jedes Spiel dieselbe. Die `steam_api64.dll` eines Spiels wird nur noch genommen, wenn Steams eigene Bibliothek nicht zu finden ist.
 - **Alte Einstellungen ziehen mit:** Die alte Einstellung „Automatisch“ (zuerst die DLL eines Spiels) wird beim ersten Start von selbst zum neuen Standard.
 - **Debug-Option:** Die `steam_api64.dll` eines Spiels lässt sich zur Fehlersuche weiter wählen – Python: Einstellungen → *Steam-Bibliothek* → „Debug: steam_api64.dll eines Spiels“; Flutter: der Schalter „Debug: steam_api64.dll eines Spiels …“ neben dem Test.
 
-## [3.7.1] – 2026-12-21
+## [1.2.8] – 2026-12-21
 
 ### Behoben – Die Steam-Profil-Prüfung umfasst wieder den ganzen Katalog
 - **Erfolgszahlen zuerst:** Der Katalog fragt die Erfolgszahlen jetzt direkt nach der App-Liste ab, vor den Store-Details. Vorher kamen sie zuletzt – und ein paar *HTTP 429* vom Store oder die tägliche Erneuerung von rund 300.000 Store-Details ließen sie nie ankommen. Die Steam-Profil-Prüfung blieb dann bei der eigenen Bibliothek.
 - **Profil-Prüfung ohne bekannte Anzahl:** Spiele, die im Store *Steam-Errungenschaften* haben, werden auch geprüft, solange ihre genaue Anzahl noch fehlt, und die Prüfung nimmt den ganzen Katalog auf, sobald die Zahlen da sind, statt auf die Store-Details zu warten.
 - **HTTP 429 bremst statt abzubrechen:** Die Store-Details warten 1, 2, 3 … bis 5 Minuten und fragen nur noch jede Sekunde, statt nach fünf Absagen aufzugeben; nie gefragte Apps kommen vor Apps, deren Details nur einen Tag alt sind.
 
-## [3.7.0] – 2026-12-21
+## [1.2.7] – 2026-12-21
 
 ### Behoben – Die Steam-Anmeldung übersteht Updates und Neustarts
 - **Die Anmeldung kommt von selbst zurück:** Startet das Programm ohne Steam-Cookies, der Mini-Browser ist aber noch bei Steam angemeldet („Angemeldet bleiben“), werden die Cookies still im Hintergrund daraus gelesen. Ein Update oder Neustart schickt dich nicht mehr zurück auf die Steam-Anmeldeseite.
@@ -1020,16 +1148,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Klarere Beschriftung:** Das Häkchen heißt jetzt *Steam-Anmeldung merken*. Unter Windows liegen die Cookies verschlüsselt in der Anmeldeinformationsverwaltung und nie in `config.json` – der alte Text nannte noch config.json.
 - **Protokoll:** Der KI-Schlüssel und der IsThereAnyDeal-Schlüssel stehen nicht mehr im Klartext in der Einstellungszeile von `steam_idle.log`.
 
-## [3.6.9] – 2026-12-20
+## [1.2.6] – 2026-12-20
 
 ### Neu – Ein Setup pro System: jetzt auch Linux und macOS
 - **Linux:** `…-Linux-x86_64-Setup.run` und `…-Linux-arm64-Setup.run` enthalten beide Programme. Start mit `sh <Datei>` (oder ausführbar machen und doppelklicken). Es prüft den Prozessor, zeigt für jedes Programm, ob neu installiert oder aktualisiert wird (Version vorher → nachher), lässt dich Python, Flutter oder beide wählen (kleines Fenster, wenn ein Desktop läuft, sonst ein Textmenü), schließt ein laufendes Programm vorher und braucht keine Root-Rechte. Optionen: `--python`, `--flutter`, `--all`, `--yes`.
 - **macOS (Apple Silicon):** `…-macOS-Setup.dmg` enthält beide Apps – zieh die gewünschte(n) nach *Programme*. Eine dort ersetzte App ist das Update.
 - **Release-Seite:** Windows-Setup, Linux-Setups, macOS-Setup, die Handy-Apps, `…-All-Files.zip` (alle Einzeldateien mit `SHA256SUMS.txt`) und die vier `…-Update.zip` für den eingebauten Updater.
-- **Behoben:** Das Release 3.6.8 konnte seine `…-All-Files.zip` nicht hochladen (dem Pack-Schritt fehlte das Repository); sie wird nachträglich gepackt, und jedes Release macht das jetzt zuverlässig.
+- **Behoben:** Das Release 1.2.5 konnte seine `…-All-Files.zip` nicht hochladen (dem Pack-Schritt fehlte das Repository); sie wird nachträglich gepackt, und jedes Release macht das jetzt zuverlässig.
 - **Windows-Setup:** eine einzige Admin-Abfrage für alle Programme, die für alle Benutzer installiert sind (vorher eine pro Programm), Sprachwahl Deutsch / English auf der Startseite (Windows-Sprache vorgewählt, sonst Englisch), ein Desktop-Verknüpfungs-Schalter je Programm, der anzeigt, ob die Verknüpfung erhalten bleibt, entfernt oder angelegt wird oder keine da ist, und eine robustere Live-Dateiliste.
 
-## [3.6.8] – 2026-12-20
+## [1.2.5] – 2026-12-20
 
 ### Hinzugefügt – Update in Sekunden ohne Installer, laufende Spiele laufen weiter
 - **Lädt im Hintergrund:** Ist eine neue Version da, lädt die App leise die kleine `…-Update.zip` für ihre Ausgabe und ihren Prozessor (x64 oder ARM64), prüft die SHA-256-Prüfsumme und zeigt dann **⟳ Jetzt aktualisieren** (Python: obere Leiste, Flutter: Seitenleiste). Sie schaut beim Start und alle 6 Stunden nach; *Einstellungen → Updates im Hintergrund laden* schaltet das ab.
@@ -1037,15 +1165,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Spiele laufen weiter:** Laufende Spielzeit- und Achievement-Worker werden nicht gestoppt. Für den Moment des Wechsels schreiben sie ihre Meldungen in eine kleine Datei, die neue Version übernimmt sie mit Zeit und Zählern und macht mit den Modi weiter, die liefen. Startet die neue Version nicht, beenden sich die Worker nach 5 Minuten von selbst.
 - **Portable-Kopien** ziehen beim ersten Update in einen Ordner `Steam Idle Automation (Python)` bzw. `(Flutter)` neben der alten EXE; die alte EXE wird gelöscht, sobald sie nicht mehr läuft, und der Windows-Autostart zieht mit. Eine Kopie mit den Daten direkt neben dem Programm, eine für alle Benutzer installierte Kopie und eine Kopie aus dem Quellcode behalten den bisherigen Weg (Setup oder Download-Seite).
 
-## [3.6.7] – 2026-12-20
+## [1.2.4] – 2026-12-20
 
 ### Neu – Ein animiertes Windows-Setup für beide Programme
 - **Eine Datei statt vieler:** Die Release-Seite bietet jetzt ein `…-Windows-Setup.exe` für beide Programme. Es wählt x64 oder ARM64 selbst; du hakst das Python-Programm, das Flutter-Programm oder beide an, und für jedes zeigt es, ob neu installiert oder aktualisiert wird (Version vorher → nachher), den Ordner, ob es gerade läuft (es wird vorher geschlossen) und die Desktop-Verknüpfung.
 - **Animiert:** ein drehendes 3D-Münzlogo, ein Polarlicht-Himmel mit Sternen über einem bewegten 3D-Gitter, Glaskarten, die sich zur Maus neigen, leuchtende Knöpfe, ein Fortschrittsring mit live kopierten Dateien und Konfetti am Ende. Kann das animierte Fenster nicht starten, öffnet sich stattdessen der klassische Setup-Assistent; stille Installationen (`/VERYSILENT`) nutzen immer den klassischen.
 - **Einzeldateien in einer ZIP:** Die einzelnen Setups und Portable-Versionen aller Systeme stecken in `…-All-Files.zip` zusammen mit `SHA256SUMS.txt`. Auf der Release-Seite bleiben das Windows-Setup, die Handy-Apps, die ZIP und vier `…-Update.zip` für den eingebauten Updater.
-- **Ältere Versionen:** Die Update-Prüfung von 3.6.6 und älter sucht die einzelnen Setups, die jetzt in der ZIP liegen – installiere 3.6.7 einmal von Hand mit dem neuen Windows-Setup.
+- **Ältere Versionen:** Die Update-Prüfung von 1.2.3 und älter sucht die einzelnen Setups, die jetzt in der ZIP liegen – installiere 1.2.4 einmal von Hand mit dem neuen Windows-Setup.
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 ### Sicherheit – Kopplung verschlüsselt gespeichert, Einmal-Codes, der PC wird wiedergefunden
 - **Verschlüsselte Geheimnisse (Windows):** Steam-Web-API-Key, Kopplungscode und -geheimnis der Handy-App, KI-Key und IsThereAnyDeal-Key stehen in `config.json` als `dpapi1:…`, verschlüsselt mit deiner Windows-Anmeldung (DPAPI, der Tresor, in dem auch Edge und Chrome Passwörter ablegen). Klartext älterer Versionen wird beim ersten Start verschlüsselt. Eine Kopie auf einem anderen PC oder Windows-Konto lässt sich nicht öffnen – dort einmal neu koppeln. Linux und macOS behalten Klartext.
@@ -1054,12 +1182,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Der PC wird wiedergefunden:** Bekommt der PC vom Router eine neue Adresse, fragt die Handy-App im Heimnetz nach (UDP-Rundruf auf dem Fernbedienungs-Port). Der PC antwortet nur mit einer aus dem Kopplungsgeheimnis berechneten Kennung, und die App merkt sich die neue Adresse selbst.
 - Die Kopplung überstand Neustarts schon vorher (sie stand in `config.json`); jetzt liegt sie verschlüsselt und übersteht auch eine neue IP-Adresse.
 
-## [3.6.4] – 2026-12-20
+## [1.2.1] – 2026-12-20
 
 ### Geändert – Ein gemeinsames Änderungsprotokoll
 - Änderungen, die beide Programme betreffen, stehen jetzt **einmal** in `CHANGELOG.md` und oben in den Release-Notes (*Neu in beiden Programmen*). Die Python- und Flutter-Änderungsprotokolle nennen nur noch eigene Änderungen und sonst *Keine eigenen Änderungen*.
 
-## [3.6.3] – 2026-12-20
+## [1.2.0] – 2026-12-20
 
 ### Neu – Der Katalog erfasst alles auf Steam, mit Statistik-Fenster
 - **Jede App, jede Art:** der Steam-Katalog führt jetzt Spiele, Demos, DLC, Mods, Software, Soundtracks, Videos und Hardware und merkt sich zu jeder die Store-Angaben – Art, kostenlos oder nicht, Preis, Rabatt, Paket, Basisspiel, Demo, Achievements und Sammelkarten (`IStoreBrowseService/GetItems`, ohne Key, 200 Apps pro Anfrage). Angaben, die älter als einen Tag sind, werden neu geholt; Demos von einer Spielseite kommen mit in den Katalog.

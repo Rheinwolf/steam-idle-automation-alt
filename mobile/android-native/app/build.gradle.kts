@@ -5,23 +5,23 @@ plugins {
 
 // -Psia.version=…: only for the test of the updater, which needs a newer version (packaging/android_tour.sh)
 val release = providers.gradleProperty("sia.version").getOrElse(rootDir.resolve("../../VERSION").readText().trim())
-// Android refuses a lower versionCode. From this version on it stays the same, so that the app can go back as well (v5.1.3, core/Back.kt).
+// Android refuses a lower versionCode. From this version on it stays the same, so that the app can go back as well (v2.7.5, core/Back.kt).
 // Google Play wants a higher one each time, and so did every version before.
-val free = "5.1.3"
-fun code(version: String) = version.split(".").map(String::toInt).let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
+val free = "2.7.5"
+fun code(version: String) = version.split(".").map(String::toInt).let { (major, minor, patch) -> major * 100 + minor * 10 + patch }
 val store = providers.gradleProperty("sia.store").orNull == "true"
 
 android {
     namespace = "io.github.rheinwolf.steamidle.remote"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig {
-        applicationId = "io.github.rheinwolf.steamidle.remote" // the same as the app before v4.8.8, so it installs over it
+        applicationId = "io.github.rheinwolf.steamidle.remote" // the same as the app before v2.5.0, so it installs over it
         minSdk = 24
         targetSdk = 37
-        versionCode = if (store) code(release) else minOf(code(release), code(free))
+        versionCode = if (store) code(release) else 1
         versionName = release
 
-        // The app updates itself from GitHub (v4.9.0). Google Play forbids that: with -Psia.store=true the updater and its permissions are left out.
+        // The app updates itself from GitHub (v2.5.2). Google Play forbids that: with -Psia.store=true the updater and its permissions are left out.
         buildConfigField("boolean", "UPDATER", "${!store}")
         // -Psia.updates=http://…: a pretend GitHub, only for the test on the emulator
         val test = providers.gradleProperty("sia.updates").orNull

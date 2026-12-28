@@ -1,4 +1,4 @@
-"""v3.9.9: the 2026-07-28 MCP protocol, finer rights, the Claude plugin/extension and its assistant window."""
+"""v1.5.6: the 2026-07-28 MCP protocol, finer rights, the Claude plugin/extension and its assistant window."""
 
 import io
 import json
@@ -116,10 +116,10 @@ class PluginFilesTest(unittest.TestCase):
         self.assertEqual(gen_mcp_files.stale(), [], "run: python packaging/gen_mcp_files.py")
 
     def test_extension_carries_the_program_version(self):
-        raw = gen_mcp_files.mcpb(gen_mcp_files.offline_json("4.5.6"), "4.5.6")
+        raw = gen_mcp_files.mcpb(gen_mcp_files.offline_json("2.1.3"), "2.1.3")
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             self.assertEqual(sorted(z.namelist()), sorted(gen_mcp_files.MCPB_FILES))
-            self.assertEqual(json.loads(z.read("manifest.json"))["version"], "4.5.6")
+            self.assertEqual(json.loads(z.read("manifest.json"))["version"], "2.1.3")
 
     def test_status_line_speaks_every_language_and_uses_the_buttons_name(self):
         text = (PLUGIN / "hooks" / "texts.ts").read_text(encoding="utf-8")

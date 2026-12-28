@@ -12,7 +12,7 @@ Bedien het pc-programma vanaf je telefoon – geen cloud, geen account. De telef
 
 ## Aanzetten (pc)
 
-*Instellingen → Telefoonbediening* (5.2.7)
+*Instellingen → Telefoonbediening* (2.8.9)
 
 **1. Aanzetten**
 
@@ -54,115 +54,165 @@ Overzicht met voortgang en resterende tijd; Speeltijd, Prestaties en Free Packag
 
 - **Standaard uit.**
 - Elk verzoek heeft de koppelcode nodig; 10 foute codes blokkeren dat adres een minuut. *Nieuwe code* koppelt alle telefoons los.
-- **Versleuteld (3.2.1):** HTTPS met een certificaat dat de pc zelf maakt. De QR-code bevat de vingerafdruk, dus de app accepteert alleen *jouw* pc (pinning) – niemand op dezelfde wifi kan meeluisteren. Sinds 3.2.6 wordt het certificaat gemaakt met de beproefde bibliotheek `cryptography`/OpenSSL.
+- **Versleuteld (0.7.7):** HTTPS met een certificaat dat de pc zelf maakt. De QR-code bevat de vingerafdruk, dus de app accepteert alleen *jouw* pc (pinning) – niemand op dezelfde wifi kan meeluisteren. Sinds 0.8.2 wordt het certificaat gemaakt met de beproefde bibliotheek `cryptography`/OpenSSL.
 - **Nieuw certificaat:** nooit / bij elke start (standaard) / elke X dagen of weken. Gekoppelde telefoons nemen het vanzelf over.
 - Een browser waarschuwt één keer per certificaat (zelfgemaakt) – dat is normaal.
 
-## Blijft gekoppeld (3.6.5)
+## Blijft gekoppeld (1.2.2)
 
 - Koppelcode, koppelwachtwoord, Steam-API-sleutel, IsThereAnyDeal-sleutel en AI-sleutel staan **versleuteld** in `config.json` (Windows-DPAPI – alleen jouw Windows-account op deze pc kan ze openen). Platte tekst van oudere versies wordt bij de eerste start versleuteld. Na een herstart van de app of de pc maakt de telefoon gewoon weer verbinding.
 - De telefoonapp bewaart de koppelingen in de beveiligde opslag van de telefoon (Keystore / Keychain).
 - **Nieuw IP-adres?** De app vraagt in het thuisnetwerk naar zijn pc (met een ID uit het koppelwachtwoord) en neemt het nieuwe adres zelf over. iPhone: via sideloading geïnstalleerde apps mogen deze zoekopdracht mogelijk niet versturen – typ het nieuwe adres dan één keer in.
 
-## Eenmalige codes (3.6.5)
+## Eenmalige codes (1.2.2)
 
 - De app stuurt niet meer de vaste code, maar een **eenmalige code van 8 cijfers** (TOTP, RFC 6238, HMAC-SHA256) die elke 30 seconden wisselt en uit het koppelwachtwoord ontstaat. Een onderschepte code is een halve minuut later waardeloos.
 - Een nieuwe koppeling krijgt een willekeurig **wachtwoord van 128 tekens**. *🔑 Wachtwoord voor eenmalige codes …* maakt een nieuw of neemt je eigen (16–128 zichtbare tekens). Wijzigen verbreekt alle telefoons – scan de QR-code opnieuw.
 - De klokken van telefoon en pc mogen iets verschillen; de app corrigeert dat zelf. De browserpagina blijft de koppelcode gebruiken.
 
-## App-instellingen (3.6.5)
+## App-instellingen (1.2.2)
 
 Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er maar één wordt getoond), altijd het overzicht, de laatst geopende pc of een vaste pc. **Getoonde pc's** – verberg pc's die je niet gebruikt; ze blijven gekoppeld.
 
-## Telefoon-app: meteen naar de hoofd-pc (4.6.7)
+## Telefoon-app: meteen naar de hoofd-pc (2.2.4)
 
 - **Het overzicht kan uit:** Uitgeschakeld opent de app altijd met je hoofd-pc en verdwijnt de pijl linksboven. Je andere pc's en het toevoegen van een pc staan dan op het tabblad met instellingen. De schakelaar staat bovenaan in de app-instellingen bij het startscherm; daar kies je ook de hoofd-pc.
 - **De weg is zichtbaar:** Onder de naam van de pc zie je nu hoe de telefoon verbonden is: thuisnetwerk, Tailscale of Cloudflare.
 
-## Telefoon-app: ping en wijzigingen (4.6.8)
+## Telefoon-app: ping en wijzigingen (2.2.6)
 
 - **Pingknop:** In het overzicht, onder de kaarten. Druk, wacht, en de milliseconden voor de hele reis van de telefoon naar de pc en terug verschijnen, samen met de gebruikte weg. Een tik op de kaart toont de laatste metingen, wat er gemeten wordt en de opties.
 - **Wijzigingen in de app:** Tik in de instellingen op de app-versie: alle versies, de nieuwste eerst, in jouw taal, met zoeken en markeringen voor de versie op de telefoon en op de pc. Een kopie blijft op de telefoon, dus ook zonder internet te lezen.
 
-## Telefoon-app: pinggeschiedenis (4.7.2)
+## Telefoon-app: pinggeschiedenis (2.3.3)
 
 - **Elke ping wordt bewaard:** De pc schrijft elke meting in zijn cachedatabase en de telefoon laadt de geschiedenis daarvandaan, voor een dag, een week of alles. Een nieuwe telefoon of een opnieuw geïnstalleerde app toont de oude metingen meteen. Op de pc kun je dit uitzetten of instellen hoelang pings blijven.
 - **Twee richtingen:** Van telefoon naar pc klokt de telefoon, van pc naar telefoon de pc. Beide zijn heen- en terugreizen, want voor alleen de heenweg moeten twee klokken op de milliseconde gelijklopen.
 
-## Telefoonapp: het log als mini-terminal (4.8.6)
+## Telefoonapp: het log als mini-terminal (2.4.8)
 
 - **Laden als in een hackerfilm:** Open *Log* en het echte log van de pc raast regel voor regel voorbij. Elke statusregel is gemeten: de weg naar de pc, de versleuteling, hoe snel de pc antwoordde en hoeveel regels er al zijn, als getal en in procenten.
 - **Blijft live:** Nieuwe regels verschijnen vanzelf onderaan. Scrol omhoog om rustig te lezen, en één tik brengt je terug naar de nieuwste regel. Het hele log is te kopiëren. Na een herstart van het programma toont de pc ook de laatste regels van daarvoor.
 - **Niet meer ten onrechte “leeg”:** De pagina zei “Het log is leeg”, ook terwijl ze nog laadde of de pc niet antwoordde. Nu staat er wat er gebeurt en waarom. Op de iPhone vult de achtergrond bovendien weer de hele breedte.
 - **Alles instelbaar:** Snelheid (of helemaal geen show), één keer per bezoek of elke keer, groen, amber, wit of de kleur van de app, aantal regels, lettergrootte en regelafbreking.
 
-### Het logboek op de telefoon is live en zo lang als je wilt (5.1.2)
+### Het logboek op de telefoon is live en zo lang als je wilt (2.7.4)
 
 - **In realtime:** een nieuwe regel staat op je telefoon op het moment dat de pc hem schrijft, ook onderweg via je Cloudflare-postbus. Tot nu toe kwamen er om de paar seconden hele pakketten regels.
 - **Zoveel regels als je wilt:** kies 100, 200, 500, 1000, 2000, 5000 of alles uit het logbestand, bovenaan de logpagina. Alles raast voorbij, en zelfs een enorm bestand staat snel op het scherm.
 - **Het hele logbestand:** de telefoon toont nu wat de pc in zijn logbestand schrijft, niet alleen de regels in het programmavenster. Je kunt terugschakelen en kiezen tussen live, elke 3, 5 of 15 seconden, of alleen met de hand.
 - **Wat je nodig hebt:** pc en telefoon-app vanaf deze versie. Bij een oudere pc zoekt de pagina elke 3 seconden naar nieuwe regels.
 
-### Het logboek breekt niet meer af tijdens het laden (5.2.1)
+### Het logboek breekt niet meer af tijdens het laden (2.8.3)
 
 - **Alles komt echt aan:** bij “Alles” kon het logboek na een paar duizend regels stoppen, omdat één enkel verloren antwoord het hele laden beëindigde. Via mobiele data, een VPN of je Cloudflare-postbus gebeurt dat snel. Nu vraagt de app vanzelf opnieuw en gaat ze op precies dezelfde regel verder, zonder gaten en zonder dubbele regels.
 - **Het past zich aan de verbinding aan:** de stukken groeien bij een snelle verbinding en krimpen bij een slechte. Blijft de verbinding langer weg, dan blijft alles wat al geladen is staan, en gaat het vanzelf verder zodra ze terug is, of met “Verder laden”. Alleen de telefoon-app moet hiervoor nieuw zijn.
 
-## Android-app: van de grond af opnieuw gebouwd in Pixel-stijl (4.8.8)
+## Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app (3.1.1)
+
+- **Zeggen of typen:** een microfoonknop in het overzicht opent de pagina. “Start Portal 2”, “Stop alles” en “12 spellen tegelijk” werken, en de pc vindt het spel ook als de naam maar half is verstaan.
+- **Eerst tonen, dan uitvoeren:** je ziet wat er is gehoord en wat de pc zou doen, en pas jouw tik voert het uit. Als je wilt gebeurt het na 3 seconden of wordt alleen bij twijfel gevraagd. Prestaties ontgrendelen vraagt altijd een eigen tik.
+- **Geen nieuwe dienst, geen kosten:** de spraakherkenning van de telefoon luistert, je pc begrijpt de zin, in 17 talen. De Android-app krijgt geen toegang tot de microfoon; de iPhone vraagt het één keer.
+- **iPhone: ook met Siri en Opdrachten:** “Opdracht voor GAMING-PC” vraagt om de zin, herhaalt wat is begrepen en voert het dan uit.
+
+## Android-app: van de grond af opnieuw gebouwd in Pixel-stijl (2.5.0)
 
 - **Googles eigen bouwstenen:** De Android-app gebruikt nu Googles nieuwste ontwerp, Material 3 Expressive: de kleuren van je achtergrond, grote getallen, bewegende voortgangsgolven en echte spelafbeeldingen. Hij ziet eruit en beweegt als de apps op een Pixel.
 - **Alles is er weer:** Elke pagina, melding en instelling is meegekomen, plus de totale uren live met twee decimalen en een tegel voor de snelle instellingen. De download krimpt van 58 MB naar minder dan 4 MB.
 - **Nog één keer koppelen:** Installeer hem over de oude app heen en scan de QR-code van je pc opnieuw. De app herinnert je eraan. Op de pc verandert niets. Android 17 vraagt ook of de app met apparaten in je thuisnetwerk mag praten.
-- **Twee echte apps:** Beide telefoon-apps zijn nu geschreven in de taal van hun telefoon, de gedeelde Flutter-code is weg. Het extra iPhone-bestand voor iOS ouder dan 17 stopt daarom met v4.8.7.
+- **Twee echte apps:** Beide telefoon-apps zijn nu geschreven in de taal van hun telefoon, de gedeelde Flutter-code is weg. Het extra iPhone-bestand voor iOS ouder dan 17 stopt daarom met v2.4.9.
 
-## Het jaaroverzicht staat nu ook op je telefoon (5.1.5)
+## Het jaaroverzicht staat nu ook op je telefoon (2.7.7)
 
 - **Het personeelsdossier van je pc om doorheen te vegen:** omslag, prikkaart, diensten, taken, eervolle vermeldingen en getuigschrift, met dezelfde cijfers als in de desktop-app. Ook hier komt de stempel neer, en je voelt hem.
 - **Met Steam Replay:** de cijfers van Steam staan naast die van je pc. De pc vraagt ze aan Steam, dus je aanmelding blijft op de pc.
 - **Waar je het vindt:** het hele jaar op de pagina ‘Bibliotheek’ en rond Nieuwjaar meteen op de eerste pagina van de telefoon-app. Ook eerdere jaren kun je bekijken.
 - **Wat je op de pc hebt gekozen, geldt ook hier:** verborgen namen, het nuchtere getuigschrift en de pagina met Steam Replay worden overgenomen. Pc en telefoon-app hebben deze of een nieuwere versie nodig.
 
-## Infobord na een internetstoring (4.8.9)
+## Infobord na een internetstoring (2.5.1)
 
 - **Infobord op de telefoon:** De volgende keer dat je de telefoon-app opent, ligt er één keer een bord overheen: hoe lang de pc weg was, wat doorliep en wat is aangekomen. Een melding vertelt wanneer de pc terug is en hoe de vergelijking afliep.
 
-### Internetstoringen afvinken, later terugkijken en alle IP-adressen zien (5.2.3)
+### Internetstoringen afvinken, later terugkijken en alle IP-adressen zien (2.8.5)
 
 - **Afgevinkt is weg:** de melding over een storing heeft een knop “Markeren als gelezen”. Daarna verdwijnt ze uit het overzicht, op de pc en op elke telefoon. Eerst bleef ze een hele dag staan.
 - **Geschiedenis van de storingen:** de pc schrijft op wanneer het internet weg was, hoelang, en of daarna alles bij Steam aankwam. Pc en telefoon tonen het onder “Internet en IP-adressen”, met het aantal, de totale duur en de langste. Hoelang het bewaard blijft, of korte storingen meetellen en of er iets wordt opgeslagen, bepaal jij (*Instellingen → Cache*).
 - **Welk apparaat heeft welk IP:** dezelfde pagina noemt de adressen van de pc en van je telefoons: thuisnetwerk, mobiel netwerk, VPN en het adres dat het internet ziet, met het land. Tikken kopieert. Het adres op het internet komt van Cloudflare; dat kan uit.
 - **Cloudflare blijft Cloudflare:** de telefoon-app zei soms “thuisnetwerk” terwijl ze via Cloudflare verbonden was. Ze hield “nog niet bekend” voor “thuis”. Nu toont ze de weg die het laatste antwoord echt nam, en niets zolang er geen was.
 
-### Struikeldraad: hoeveel er ontbreekt, waarom, en wat helpt (5.2.4)
+### Struikeldraad: hoeveel er ontbreekt, waarom, en wat helpt (2.8.6)
 
 - **Geen “er klopt iets niet” meer:** de struikeldraad noemt elk getroffen spel, met de uren in de app, de uren bij Steam, het verschil ertussen en het moment sinds wanneer Steam niet meer telt. Daaronder staat de waarschijnlijke oorzaak, bijvoorbeeld een internetstoring met tijden, op de pc en op de telefoon.
 - **Repareren met één tik:** “Spel herstarten” sluit het spel af, start het opnieuw en haalt de ontbrekende tijd in. Met “Vanzelf repareren” doet de app dat alleen, hooguit twee keer per spel; daarna zegt ze wat er nog meer helpt. Beide kun je uitzetten, en de pagina toont wat er gerepareerd is en of Steam weer telt.
 - **Eerder alarm:** een update van de app laat het wachten niet meer opnieuw beginnen. Bij een al beëindigd spel zijn 30 ontbrekende minuten genoeg voor een melding in plaats van drie uur. Beide grenzen staan in de instellingen.
 
-## De Android-app werkt zichzelf bij (4.9.0)
+## De Android-app werkt zichzelf bij (2.5.2)
 
 - **Updates vanzelf (Android):** De app zoekt op GitHub naar een nieuwe versie, downloadt en installeert die. Sta hem één keer toe om apps te installeren; vanaf Android 12 vraagt hij daarna niets meer. Op oudere telefoons vraagt Android het elke keer. De knop om het meteen te doen staat bovenaan bij het nieuws.
 - **Zoals jij wilt:** Vanzelf installeren, downloaden en vragen, alleen melden of uit. Onder "Geavanceerd": hoe vaak hij kijkt, alleen via wifi, wanneer hij mag installeren, alleen tijdens het opladen.
 - **Gecontroleerd vóór de installatie:** De app vergelijkt de controlesom van het bestand met die van GitHub en de handtekening met zijn eigen. Een bestand dat niet klopt wordt verwijderd.
 - **iPhone:** Apple staat niet toe dat een app die vanaf een computer is geïnstalleerd zichzelf vervangt. De app meldt een nieuwe versie en leidt naar het bestand.
 
-## Android-app: terug naar een oudere versie, en een nieuwe naam (5.1.3)
+## Android-app: terug naar een oudere versie, en een nieuwe naam (2.7.5)
 
 - **Terug naar een oudere versie:** open een oudere versie in de wijzigingenlijst van de Android-app en tik op de knop om terug te gaan. Een waarschuwing zegt wat er mis kan gaan en wat je kwijtraakt. ‘Doorgaan’ blijft 10 seconden vergrendeld. De app controleert het bestand van GitHub voordat ze het gebruikt.
-- **Vanaf v5.1.3 blijft alles:** deze versies vervangen elkaar in beide richtingen, met gekoppelde pc's, instellingen en berichten. De app noteert eerst je instellingen en vult bij terugkeer aan wat de oude versie kwijtraakte.
-- **Ouder dan v5.1.3:** Android staat dit alleen toe na verwijderen, en dat wist de gekoppelde pc's, instellingen en berichten op de telefoon. De app zet het gecontroleerde bestand in ‘Downloads’ en toont de drie stappen die nog nodig zijn. Op de pc verandert niets.
+- **Vanaf v2.7.5 blijft alles:** deze versies vervangen elkaar in beide richtingen, met gekoppelde pc's, instellingen en berichten. De app noteert eerst je instellingen en vult bij terugkeer aan wat de oude versie kwijtraakte.
+- **Ouder dan v2.7.5:** Android staat dit alleen toe na verwijderen, en dat wist de gekoppelde pc's, instellingen en berichten op de telefoon. De app zet het gecontroleerde bestand in ‘Downloads’ en toont de drie stappen die nog nodig zijn. Op de pc verandert niets.
 - **Automatische updates daarna:** standaard meldt de app nieuwe versies alleen en klimt ze niet vanzelf weer omhoog. Je kiest dit bij de geavanceerde update-instellingen van de app.
 - **Nieuwe naam:** de telefoon-app heet nu *SIA: Remote Control* op Android en iPhone, kort *SIA Remote* onder het pictogram. SIA staat voor Steam Idle Automation. Je gekoppelde pc's blijven. Op de iPhone bestaat de weg terug niet, omdat Apple dat niet toestaat.
 
-## Android-app: uitproberen zonder pc (5.2.8)
+## Android: een widget voor het startscherm (3.1.0)
+
+- **Je pc op het startscherm:** de widget toont voortgang, resterende tijd en de lopende spellen met hun cover, die zich met kleur vult naarmate het doel dichterbij komt. Hij past zich aan zijn grootte aan, van een smalle strook tot een hele lijst. Een tik opent de juiste pagina of het spel, één knop vraagt opnieuw, een andere start of stopt. Prestaties kan de widget alleen stoppen, omdat de app vóór het ontgrendelen om bevestiging vraagt.
+- **Elke widget met eigen instellingen:** welke pc, speeltijd, prestaties, gratis pakketten of alles in één oogopslag, licht of donker, doorzichtigheid, tekstgrootte, aantal en volgorde van de spellen en nog veel meer. Voeg hem toe in de app-instellingen of door een vrije plek op het startscherm ingedrukt te houden; vanaf Android 12 houd je de widget ingedrukt om hem te wijzigen.
+- **Spaart de batterij, ook onderweg:** hij vraagt elke 30 minuten (instelbaar, of alleen bij aantikken), pauzeert bij een bijna lege batterij en werkt ook via je Cloudflare-postvak. Zolang de app of ‘Meteen melden’ aan staat, luistert hij gewoon mee. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan. In de demo toont hij alleen de verzonnen pc.
+- **Android: ‘Spelafbeeldingen tonen’ kan uit:** dan laden app noch widget afbeeldingen van Steam. Het privacybeleid beloofde deze schakelaar al, maar tot nu toe had alleen de iPhone-app hem.
+
+## iPhone: de widget haalt Android in (3.1.3)
+
+- **Grote versie, resterende tijd en knoppen:** de widget is er nu ook in groot, en op de iPad extra groot, met een lijst van de lopende spellen waarvan de cover zich met kleur vult. Hij toont de resterende tijd. Eén knop vraagt opnieuw, een andere start of stopt, zonder de app te openen. Prestaties kun je daar alleen stoppen, omdat de app het vraagt voordat ze worden vrijgespeeld.
+- **Elke widget met eigen instellingen:** houd hem ingedrukt en kies ‘Wijzig widget’. Welke pc, welk onderdeel of alles in één oogopslag, licht of donker, kleur, tekstgrootte, aantal en volgorde van de spellen, hoe vaak hij vraagt en nog veel meer.
+- **Hij vraagt de pc zelf:** elke 30 minuten of zoals je kiest, ook via je Cloudflare-postvak. In de energiebesparingsmodus pauzeert hij. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan.
+- **Een lege widget zegt waarom:** een tik leidt naar een nieuwe pagina in de app met de reden, uitleg en een voorbeeld. Het iPhone-bestand noemt nu het gedeelde vak van app en widgets, zodat AltStore en SideStore het kunnen aanmaken. Met Sideloadly en een gratis Apple ID blijft de widget waarschijnlijk leeg.
+
+## Telefooninstellingen opnieuw geordend, vanaf het begin overal gelijk (3.1.5)
+
+- **Alle pc-instellingen op één plek:** helemaal onderaan de pagina van de pc in de app staat nu “Alle pc-instellingen”. Daar zit ook de ontwerppagina van de pc, en veel knoppen werken daar ook, bijvoorbeeld een nieuwe controle of een testbericht. Wat alleen op de pc kan, zoals sleutels invoeren, aanmelden en verwijderen, staat daar met naam in plaats van gewoon te ontbreken.
+- **Overal dezelfde instellingen, vanaf het begin aan:** direct erboven kies je of en wat er wordt gedeeld. Je pc en zijn telefoons zijn het nu vanzelf eens. De telefoon meldt het één keer, en één tik draait het terug en haalt zijn eigen instellingen terug. Wie eerder nee zei, blijft met rust.
+- **Nieuwe schakelaar op de pc:** “Telefoons mee synchroniseren” in de instellingen van de afstandsbediening, vanaf het begin aan. Telefoons die geen instellingen mogen wijzigen, blijven erbuiten.
+- **Nog steeds nooit gedeeld:** ontwerp, kleuren en alles wat geheim is. Waarmee een telefoon zichzelf kan buitensluiten, wijzig je nog steeds alleen op de pc.
+
+## Android- en iPhone-app op gelijke hoogte (3.1.4)
+
+- **Android, zonder de app te openen:** de live voortgang is te beperken tot speeltijd, prestaties of gratis pakketten, stopt alles met één knop en toont een aftelling tot het volgende spel dat klaar is. Houd het app-pictogram ingedrukt voor status, speeltijd, gratis pakketten en stoppen.
+- **Android, in de app:** start en stop een spel direct vanuit de lijst, deel de winkelpagina, filter de prestaties en zie wanneer je ze hebt ontgrendeld. Nieuwe instellingen: hoe vaak de cijfers verversen, een vraag voor het stoppen, trillen en een verborgen voorbeeld in het app-overzicht (vanaf Android 13).
+- **iPhone:** lijsten laden vanzelf verder als je het einde bereikt. Blokkeert iOS de camera of de meldingen, dan zegt de app dat nu en brengt je naar de juiste instelling in plaats van een zwart beeld of niets te tonen.
+- **In de pas:** deze instellingen reizen nu tussen Android en iPhone, ook welke uren voor de ranglijst tellen. Kleuren en vormgeving blijven op elk apparaat eigen. Wat maar één systeem toestaat, blijft daar, zoals zichzelf bijwerken op Android.
+
+## Een knop Opslaan in plaats van alles meteen te wijzigen (3.1.6)
+
+- **Knop Opslaan:** instellingen die de lopende lijst opnieuw opbouwen (minuten per game, doel, volgorde, uitsluitingen en meer) wachten nu tot je op ‘Opslaan’ drukt. Opslaan stopt alle draaiende games en begint opnieuw met de nieuwe instellingen. De gedraaide tijd telt mee.
+- **Android en iPhone:** dezelfde instellingen hebben daar dezelfde knop. Meerdere wijzigingen gaan samen naar de pc.
+
+## Speeltijd bestaat uit blokken, op een eigen pagina (3.1.7)
+
+- **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.
+- **Android en iPhone:** dezelfde blokken open je daar op de speeltijdpagina van de app.
+
+## De hele inventaris verkopen in je eigen tempo (3.2.5)
+
+- **Android en iPhone:** terwijl de pc verkoopt, toont de startpagina hetzelfde met pauze, stop en tempo. De telefoon start nooit een verkoop en bevestigt er ook geen.
+- **Zodat Steam Guard het bijhoudt:** als je wilt een langere pauze na een aantal items, wachten zolang te veel aanbiedingen onbevestigd zijn, en zelf de volgorde kiezen (zoals in de lijst, duurste of goedkoopste eerst, spel voor spel). Bevestigen doe je nog steeds zelf, in de Steam-app.
+
+## Android-app: uitproberen zonder pc (2.9.0)
 
 - **Demo:** *Demo proberen* op de lege startpagina (of helemaal onderaan de app-instellingen) opent een verzonnen pc met verzonnen games. Elke pagina kun je openen en gebruiken, er wordt niets verstuurd. De iPhone-app had dit al langer.
 - **Wat de app doet, op één plek:** Helemaal onderaan de app-instellingen staat nu waar de app voor is, wat de regels van Steam erover zeggen, het privacybeleid en de broncode.
 - **Klaar voor Google Play:** Elke release bevat nu ook het bestand voor de winkel (`Google-Play.aab`). De app daarin werkt zichzelf niet bij, omdat Google Play dat daar doet. De app van GitHub blijft zichzelf bijwerken.
-- **In de demo zie je alleen de demo:** zolang die open is, gaan de meldingen, het vaste bericht, de tegel en de widgets alleen over de verzonnen pc. Je echte pc draait gewoon door, maar de telefoon meldt er niets over. Verlaat je de demo, dan is hij vanzelf terug, en de tijd in de demo telt niet als storing. Laat je de demo open en leg je de telefoon weg, dan meldt je pc zich na ongeveer een uur weer. (5.3.7)
-- **Android: ‘Voortgang live’ gaat meteen uit:** de voortgang in de statusbalk bleef na het uitschakelen tot vier minuten staan, omdat de telefoon nog op een antwoord van de pc wachtte. Nu verdwijnt hij direct en blijft hij weg, ook als je de meldingen uit- en weer inschakelt. Het kleine stille bericht hoort bij ‘Meteen melden’; Android eist het zolang de lijn open is. (5.3.7)
+- **In de demo zie je alleen de demo:** zolang die open is, gaan de meldingen, het vaste bericht, de tegel en de widgets alleen over de verzonnen pc. Je echte pc draait gewoon door, maar de telefoon meldt er niets over. Verlaat je de demo, dan is hij vanzelf terug, en de tijd in de demo telt niet als storing. Laat je de demo open en leg je de telefoon weg, dan meldt je pc zich na ongeveer een uur weer. (2.9.9)
+- **Android: ‘Voortgang live’ gaat meteen uit:** de voortgang in de statusbalk bleef na het uitschakelen tot vier minuten staan, omdat de telefoon nog op een antwoord van de pc wachtte. Nu verdwijnt hij direct en blijft hij weg, ook als je de meldingen uit- en weer inschakelt. Het kleine stille bericht hoort bij ‘Meteen melden’; Android eist het zolang de lijn open is. (2.9.9)
 
-## Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten (4.9.5)
+## Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten (2.5.7)
 
 - **Elke telefoon apart:** *Instellingen → Telefoonbediening* toont alle gekoppelde telefoons met naam, apparaat, wanneer ze het laatst gezien zijn en via welke weg. Elke telefoon is apart te hernoemen en af te melden, de andere blijven gekoppeld.
 - **Rechten:** Alleen kijken, Bedienen of Beheerder voor elke telefoon. Alleen een beheerderstelefoon mag de andere beheren. De pc controleert de rechten bij elk verzoek; de app verbergt alleen wat niet mag.
@@ -170,28 +220,28 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
 - **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
 
-## De instellingen van het programma op de telefoon (5.3.6)
+## De instellingen van het programma op de telefoon (2.9.8)
 
 - **Bijna elke schakelaar, elk getal en elke keuze van het pc-programma staat nu op de telefoon:** onder *Instellingen → Instellingen van het programma*, met dezelfde pagina’s als in het venster. Wat je wijzigt, geldt meteen op de pc, thuis en onderweg.
 - **Zoeken in plaats van scrollen:** één zoekveld gaat door alle pagina’s. Elke instelling zegt wat ze doet en wat wordt aanbevolen, en één tik zet de aanbeveling terug.
 - **Jij bepaalt wie mag:** telefoons die alleen mogen lezen, kijken alleen mee. *Telefoons met "Bedienen" mogen de instellingen van het programma wijzigen* kan uit. Pagina’s over toegang, aanmeldingen en andere diensten vereisen altijd een beheerderstelefoon.
 - **Nog alleen op de pc:** tabellen, aanmeldingen, knoppen, het uiterlijk en een paar dingen waarmee je jezelf zou kunnen buitensluiten. Wachtwoorden en sleutels reizen nooit mee, de telefoon ziet alleen of er een is opgeslagen. De rest volgt stap voor stap.
 
-## Naam van dit apparaat (5.1.1)
+## Naam van dit apparaat (2.7.3)
 
 - **Geen naamloze “iPhone” meer:** de pc toont nu vanzelf het exacte model, bijvoorbeeld “iPhone 17 Pro”. Al gekoppelde telefoons melden het zodra ze de pc weer bereiken, opnieuw koppelen is niet nodig.
 - **De naam uit de iPhone-instellingen:** Apple verbergt die voor apps. De app Opdrachten mag hem lezen en doorgeven: *Instellingen → Naam van dit apparaat* in de telefoon-app toont de vier stappen. Met een automatisering blijft hij vanzelf actueel.
 - **Of een eigen naam:** op dezelfde plek kunt u er een typen of altijd het model tonen. Een naam die op de pc is gegeven, gaat voor.
 
-### Android-telefoons tonen hun model (5.2.5)
+### Android-telefoons tonen hun model (2.8.7)
 
 - **“Galaxy S24 Ultra” in plaats van “SM-S928B”:** in de lijst met telefoons staat een Android-telefoon nu vanzelf onder de modelnaam waaronder hij wordt verkocht. De app brengt daarvoor meer dan 12.000 telefoons en tablets uit de openbare lijst van Google mee, er wordt niets online opgezocht.
 - **Jij beslist:** *App-instellingen → Naam van dit apparaat* biedt het model (aanbevolen), de naam uit de Android-instellingen of een eigen naam. Een naam die op de pc is gegeven, gaat voor.
 - **Met fabrikant, als je wilt:** een nieuwe schakelaar maakt van “Pixel 8” een “Google Pixel 8” en van “iPhone 17 Pro” een “Apple iPhone 17 Pro”. Hij is er op Android en op de iPhone en staat eerst uit.
 - **Niet opnieuw koppelen:** al gekoppelde telefoons melden het zodra ze de pc weer bereiken. Vanaf nu melden ze ook een nieuwe naam of een nieuwe Android-versie.
-- **iPhone: schakelaar voor de fabrikant in het zicht:** ‘Fabrikant vóór het model tonen’ staat nu direct in *App-instellingen*, niet alleen achter ‘Naam van dit apparaat’. Heeft je telefoon een eigen naam, dan zegt de schakelaar dat hij nu niets verandert. Android zegt dat ook. (5.3.1)
+- **iPhone: schakelaar voor de fabrikant in het zicht:** ‘Fabrikant vóór het model tonen’ staat nu direct in *App-instellingen*, niet alleen achter ‘Naam van dit apparaat’. Heeft je telefoon een eigen naam, dan zegt de schakelaar dat hij nu niets verandert. Android zegt dat ook. (2.9.3)
 
-## Messenger tussen pc en telefoons, end-to-end versleuteld (4.9.6)
+## Messenger tussen pc en telefoons, end-to-end versleuteld (2.5.8)
 
 - **Schrijf elkaar:** De nieuwe pagina *Messenger* stuurt berichten van de pc naar een telefoon en terug. Met meerdere telefoons zijn er losse chats en groepen, ook van telefoon naar telefoon. Thuis via wifi, onderweg via je eigen Cloudflare-postbus.
 - **End-to-end versleuteld:** Het apparaat van de afzender verzegelt elk bericht en alleen de ontvangers krijgen het open. Cloudflare kan niet meelezen en tussen twee telefoons de pc in het midden ook niet. Oude sleutels worden regelmatig weggegooid, en een afgemelde telefoon krijgt geen nieuwe berichten.
@@ -207,53 +257,53 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - Bij dezelfde instellingen op alle apparaten geven de deelnemende apparaten hun instellingen aan elkaar door, verzegeld zoals elk bericht. Geen enkel apparaat doet mee zonder een ja op het apparaat zelf. Wie meedoet, kan ook voor de andere iets wijzigen, bijvoorbeeld wanneer oude berichten worden verwijderd.
 - Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
 
-**Messenger: dezelfde instellingen op alle apparaten (5.3.3)**
+**Messenger: dezelfde instellingen op alle apparaten (2.9.5)**
 
 - **Eén schakelaar en alle apparaten zijn het eens:** zet “Dezelfde instellingen op alle apparaten” aan in de instellingen van de messenger. Verander je iets op één apparaat, bijvoorbeeld hoe lang berichten blijven, dan verandert het ook op de pc en op elke telefoon die meedoet, in gesprekken met z’n tweeën en in groepen.
 - **Eén keer gevraagd, daarna nooit meer:** elk ander apparaat stelt de vraag één keer, en vóór jouw ja verandert daar niets. Daarna gaat het vanzelf, ook onderweg. Een apparaat dat uit stond, haalt alles in zodra het weer online is.
 - **Ook groepen:** je kunt een groep hernoemen en veranderen wie erin zit vanaf elk apparaat dat meedoet, niet alleen vanaf het apparaat dat de groep heeft gemaakt.
 - **Jij bepaalt wat wordt gedeeld:** onder “Wat dit apparaat met de andere deelt” kan elk apparaat losse instellingen voor zichzelf houden of op elk moment weer stoppen. De instellingen reizen verzegeld zoals elk bericht. Alle apparaten hebben deze versie nodig.
 
-**Dezelfde instellingen op alle apparaten, niet alleen in de messenger (5.3.5)**
+**Dezelfde instellingen op alle apparaten, niet alleen in de messenger (2.9.7)**
 
 - **Eén wijziging, en die geldt overal:** “Dezelfde instellingen op alle apparaten” heeft nu een eigen pagina in de instellingen van de pc en de telefoons. Naast de messenger horen daarbij waarover je meldingen krijgt, het logboek, de ping, de wijzigingen per versie, updates, de weg naar de pc en meer. De pc doet mee met de instellingen die hij met de telefoons gemeen heeft.
 - **Wat bij elk apparaat blijft:** uiterlijk, kleuren, tekstgrootte, aanmeldingen, sleutels en mappen worden nooit gedeeld. Onder “Gedeeld uit de overige instellingen” kan elk apparaat ook hele onderwerpen weglaten.
 - **Al ingeschakeld?** Dan vraagt elk apparaat nog één keer of ook de andere instellingen mogen meedoen. Tot jouw ja wordt alleen de messenger gedeeld. Alle apparaten hebben deze versie nodig.
 
-## iPhone-app met Liquid Glass (3.8.5)
+## iPhone-app met Liquid Glass (1.4.2)
 
-- Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.
+- Sinds 1.4.2 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.
 - **Instellingen → Uiterlijk** kiest de stijl (automatisch, Liquid Glass, matglas, effen kaarten), helder of normaal glas, accentkleur, achtergrond (noorderlicht, verloop, spelafbeelding, effen), donker/licht en trillen. **Geavanceerd** klapt hoekradius, ruimte, samensmelten, tabbalk en statusbalk (iOS 26), afbeeldingen, ring of balk, verversen, loggrootte en *vragen voor stoppen* open. Aanbevolen waarden zijn gemarkeerd.
-- Het app-icoon volgt het beginscherm: licht, donker, getint en op iOS 26 helder of getint glas. iPhones onder iOS 17 kunnen de klassieke Flutter-build gebruiken (`…-iOS-Flutter-classic.ipa` in de All-Files-ZIP van v4.8.7, de laatste).
+- Het app-icoon volgt het beginscherm: licht, donker, getint en op iOS 26 helder of getint glas. iPhones onder iOS 17 kunnen de klassieke Flutter-build gebruiken (`…-iOS-Flutter-classic.ipa` in de All-Files-ZIP van v2.4.9, de laatste).
 
-## iPhone-app met alle details en een nieuw ontwerp (4.4.8)
+## iPhone-app met alle details en een nieuw ontwerp (2.0.5)
 
 - **Elke kaart gaat open:** Speeltijd, prestaties, Free Packages, bibliotheek, totale uren, struikeldraad en Steam-evenementen hebben nu elk een eigen pagina. Elk spel ook, met prijs, speelduur, ProtonDB en zijn prestaties. Geheime blijven bedekt tot je erop tikt. De Android-app heeft dezelfde pagina's.
 - **Nieuw uiterlijk voor iOS 27:** De covers vullen zich van onderaf met kleur tot het doel is bereikt, grote cijfers tonen in één oogopslag wat er loopt, kaarten en knoppen zijn van Liquid Glass. Oudere iPhones vanaf iOS 17 krijgen matglas.
 - **Ook buiten de app:** Live-activiteit op het toegangsscherm en in het Dynamic Island, widgets, knoppen in het bedieningspaneel, Siri en Opdrachten, en trillingen. Alles is in de instellingen uit te zetten of aan te passen.
 - **Eerlijk gezegd:** Met Sideloadly geïnstalleerd tonen de widgets waarschijnlijk alleen een hint in plaats van cijfers, omdat het niet-ondertekende bestand Apples toestemming voor een gedeelde map mist. De extra's draaiden tot nu toe alleen in Apples simulator, niet op een echte iPhone.
 
-## iPhone-app: naam, demo en AltStore (4.4.9)
+## iPhone-app: naam, demo en AltStore (2.0.6)
 
 - **Nieuwe naam op de iPhone:** de app heet nu *Idle Remote*. Het is geen officieel product van Valve. Het pc-programma en de Android-app houden hun naam, je gekoppelde pc's blijven.
 - **Proberen zonder pc:** de demo op het startscherm of onder *Over* opent alle pagina's met een verzonnen pc en verzonnen spellen. Een banner zegt dat, er gaat niets naar Steam, en een seconde telt als een minuut.
 - **TestFlight en AltStore PAL zijn voorbereid, maar nog niet open.** Daarvoor zijn een betaald Apple-account en Apples controle van elke versie nodig. Installeer tot die tijd met Sideloadly zoals voorheen. AltStore PAL bestaat alleen in de EU, Japan en Brazilië.
 
-## Meldingen – rechtstreeks uit de telefoonapp (4.7.5)
+## Meldingen – rechtstreeks uit de telefoonapp (2.3.7)
 
 - **Android: meteen, zonder tweede app:** De telefoonapp houdt een eigen lijn met de pc open, thuis rechtstreeks en onderweg via je eigen postbus. Android toont daarvoor een kleine stille melding, die je kunt verbergen. Jij kiest wat er gemeld wordt.
 - **iPhone: voorbereid, nog niet klaar:** Echte push vraagt een betaald Apple-ontwikkelaarsaccount en een sleutel in je eigen Cloudflare-postbus. Tot die tijd bepaalt iOS wanneer de app mag kijken, dus een melding kan later komen.
 - **Testknop:** Op de pc en in de telefoonapp. De app ntfy blijft als andere weg, maar is niet meer nodig.
 - **Als je de postbus gebruikt:** Stel hem op de pc nog één keer in, dan komen meldingen ook onderweg meteen aan. De telefoons blijven gekoppeld.
 
-**Meldingen: één bericht in plaats van 29, en opgeruimde instellingen (5.3.4)**
+**Meldingen: één bericht in plaats van 29, en opgeruimde instellingen (2.9.6)**
 
 - **Eén bericht in plaats van 29:** nieuwe gratis pakketten en voltooide spellen worden verzameld en komen samen, bijvoorbeeld “29 nieuwe gratis pakketten 💸”, met daaronder de eerste namen. Pakketten die het programma vanzelf toevoegt zodra ze verschijnen, tellen nu ook mee.
 - **Eerst wat, dan wanneer:** de meldingenpagina van de telefoonapp vraagt nu in deze volgorde waarover je iets wilt horen en wanneer: zodra het rustig is, met een vaste tussentijd, één keer per dag of meteen. Het “wanneer” geldt voor alle telefoons van deze pc en is op de telefoon en op de pc te wijzigen.
 - **Voor vrienden van spam:** elk pakket als eigen bericht bestaat nog steeds, als “Meteen, elk apart (veel meldingen)”. Het is alleen niet meer de standaard.
 - **ntfy staat nu achteraan:** de extra app is ingeklapt en beter uitgelegd. Op Android heeft niemand hem nodig, de telefoonapp meldt zich zelf. Hij helpt alleen op de iPhone, als berichten meteen moeten komen.
 
-## Push naar de telefoon (4.3.1)
+## Push naar de telefoon (1.8.8)
 
 Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
 
@@ -267,7 +317,7 @@ Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy
 - **Jij beslist:** standaard uit, omdat de berichten via de ntfy-server lopen. Instelbaar zijn onder meer wat er gemeld wordt, stille uren, bundelen, belang, een daglimiet en een eigen server, ook in de servermodus zonder venster.
 - ntfy.sh staat per internetadres en dag maar een beperkt aantal berichten toe. Achter een VPN deel je die met vreemden. Met een gratis ntfy-account en het token daarvan heb je je eigen tegoed.
 
-## Goedemorgenrapport (4.3.9)
+## Goedemorgenrapport (1.9.6)
 
 Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rapport, nieuwe gratis games, prestaties en fouten. Wat via een vreemde pushserver gaat, bevat alleen getallen, tenzij je daar namen van games toestaat.
 
@@ -276,7 +326,7 @@ Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rappor
 - **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
 - **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
 
-## Bij Steam aanmelden met de telefoon (4.4.6)
+## Bij Steam aanmelden met de telefoon (2.0.3)
 
 Als Free Packages een nieuwe aanmelding nodig heeft, opent één tik in de telefoonapp de officiële Steam-app en bevestig je daar. Er gaat geen wachtwoord door dit programma. Vereist de versleutelde afstandsbediening.
 
@@ -285,7 +335,7 @@ Als Free Packages een nieuwe aanmelding nodig heeft, opent één tik in de telef
 - **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
 - **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.
 
-## Steam Deck (4.3.5)
+## Steam Deck (1.9.2)
 
 Een plugin voor [Decky Loader](https://decky.xyz/) toont de idle-status in de Spelmodus. De Deck kijkt alleen en geeft opdrachten; het idlen gebeurt nog steeds op de pc.
 
@@ -302,7 +352,7 @@ Een plugin voor [Decky Loader](https://decky.xyz/) toont de idle-status in de Sp
 
 ## Onderweg
 
-### Afstandsbediening onderweg (zonder VPN) (4.5.9)
+### Afstandsbediening onderweg (zonder VPN) (2.1.6)
 
 Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus in je eigen gratis Cloudflare-account. Cloudflare vervoert alleen verzegelde brieven: ze zijn versleuteld, en alleen deze pc en je gekoppelde telefoons hebben de sleutel.
 
@@ -317,22 +367,22 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 - **Eén kaart in plaats van twee:** wifi thuis en Cloudflare onderweg staan nu bij elkaar, met eenvoudigere uitleg. Is de postbus ingesteld, dan verdwijnen de instelstappen.
 - **Het adres blijft:** het programma onthoudt het adres in de QR-code. Een ander geldt pas als je het bevestigt. Telefoons die al gekoppeld zijn, merken hier niets van.
 - **Welke weg gebruikt hij nu?** De kaart toont of je telefoon nu via wifi, Tailscale of Cloudflare verbonden is, of wanneer dat voor het laatst was. In alle drie de pc-vensters.
-- Normaal laat je dit zo. Een ander adres heb je alleen nodig voor Tailscale of een tweede netwerk, en het programma vraagt het voordat het wisselt. Cloudflare staat niet in de lijst, omdat de telefoon die weg vanzelf vindt. (4.6.6)
+- Normaal laat je dit zo. Een ander adres heb je alleen nodig voor Tailscale of een tweede netwerk, en het programma vraagt het voordat het wisselt. Cloudflare staat niet in de lijst, omdat de telefoon die weg vanzelf vindt. (2.2.3)
 
-### Telefoon vanaf elke plek koppelen (5.1.0)
+### Telefoon vanaf elke plek koppelen (2.7.2)
 
 - **Geen thuisnetwerk nodig:** *Instellingen → Afstandsbediening → Thuis en onderweg* toont een QR-code. Scan hem met de app, via mobiele data, in een andere wifi of met een VPN aan. Tot nu toe moest een telefoon één keer in dezelfde wifi zijn.
 - **Een uitnodiging, geen loper:** de QR-code laat één telefoon binnen, 10 minuten lang, en kan verder niets. Beide getallen zijn in te stellen. De gedeelde koppelcode staat er niet in. De telefoon krijgt meteen een eigen sleutel, dus u kunt hem rechten geven en afmelden zoals elke andere.
 - **De VPN wordt bij naam genoemd:** antwoordt de pc niet en staat er een VPN aan, dan zegt de app dat nu en legt uit wat helpt, in plaats van alleen “niet bereikbaar”.
 - **Wat het nodig heeft:** de postbus in uw eigen Cloudflare-account. Is die te oud en moet hij opnieuw worden ingesteld, dan zegt de pc dat.
 
-### Een telefoon kan een andere telefoon koppelen (5.2.6)
+### Een telefoon kan een andere telefoon koppelen (2.8.8)
 
 - **Niemand hoeft bij de pc te zitten:** een telefoon met beheerdersrechten toont een QR-code onder *Telefoons beheren → Nog een telefoon koppelen*. De andere telefoon scant hem, of je stuurt hem als link. Dat werkt overal vandaan, via je eigen Cloudflare-postbus.
 - **Jij bepaalt wat de nieuwe mag:** alleen kijken of bedienen, hoelang de QR-code geldt en hoeveel telefoons hij binnenlaat. Hij maakt nooit iemand beheerder; dat doe je daarna in de lijst. Verliest de uitnodigende telefoon haar beheerdersrechten, dan is haar QR-code meteen ongeldig.
-- **Wat je nodig hebt:** deze versie op de pc en op de beheerderstelefoon, plus de postbus. De nieuwe telefoon heeft versie 5.1.0 of nieuwer nodig.
+- **Wat je nodig hebt:** deze versie op de pc en op de beheerderstelefoon, plus de postbus. De nieuwe telefoon heeft versie 2.7.2 of nieuwer nodig.
 
-### Telefoonlijst: hoe oud is de beveiligingsupdate van Android? (5.3.2)
+### Telefoonlijst: hoe oud is de beveiligingsupdate van Android? (2.9.4)
 
 - **De echte leeftijd van een Android-telefoon:** een Pixel zegt altijd alleen ‘Android 17’, ook na grote updates. De lijst met gekoppelde telefoons op de pc toont nu ook de datum van de beveiligingsupdate. De telefoon-app stuurt die alleen naar je eigen pc, en na elke update opnieuw.
 - **Achterblijvers vallen op:** is de update ouder dan 90 dagen, dan verschijnt er een ⚠. Je kunt het aantal dagen instellen (‘Beveiligingsupdates markeren die ouder zijn dan zoveel dagen’) of de datum uitzetten (‘Bij Android-telefoons de datum van de beveiligingsupdate tonen’), in het geavanceerde deel van de instellingen van de afstandsbediening. De app op de telefoon heeft deze versie ook nodig.
@@ -344,3 +394,9 @@ Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het 
 **Proton VPN en co. helpen hier niet:** ze leiden de telefoon naar internet, niet naar je eigen apparaten, en Android draait maar één VPN tegelijk. Tailscale (gratis voor privégebruik) verbindt je eigen apparaten direct en versleuteld.
 
 Ontwikkelaars: de API staat beschreven in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon (3.0.7)
+
+- **20.000 uur bereik je maar één keer:** als je totale speeltijd een doel bereikt, melden de pc en de telefoon-app het. Elk doel wordt precies één keer gevierd, ook na een herstart. Was het tot 7 dagen voor deze update al bereikt, dan wordt het feestje ingehaald.
+- **Het stoort niet:** een kleine melding met de knop “Afbeelding tonen”, meer niet. Ze wacht zolang je zelf speelt, en 's nachts tot de ochtend.
+- **Een afbeelding om te delen:** je uren, de dagen achter elkaar, de datum en het aantal games, breed, vierkant of staand. Op de pc bewaar of kopieer je haar, op de telefoon deel je haar. Tot dan blijft ze op je apparaat. Alle bereikte doelen staan onder *Bereikte doelen*.

@@ -1,4 +1,4 @@
-"""The places right above the own one (v5.3.0): how many were gained, and what the next ones take.
+"""The places right above the own one (v2.9.2): how many were gained, and what the next ones take.
 
 Steam Ladder names only the best 100 of a country or of the world, but it tells everybody's own place, however far down.
 So the places in between have a number and no name here:
@@ -7,7 +7,7 @@ So the places in between have a number and no name here:
 * **Next places** – round places above the own one, or every single one with a step of 1.
 * **What they take** – hours fall evenly from place to place when both are drawn on a logarithmic scale. That line goes through
   the last named player and the own place. As soon as the own climb was measured, it corrects the line, because the others
-  play as well. At the last named player the line stays right, because those hours are known (v5.3.9).
+  play as well. At the last named player the line stays right, because those hours are known (v3.0.1).
 
 No window code in here.
 """

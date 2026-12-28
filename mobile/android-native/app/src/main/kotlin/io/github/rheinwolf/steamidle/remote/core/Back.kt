@@ -5,7 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Going back to an older version of this app (v5.1.3), as the PC program does since v4.6.3 (`src/steam_idle/version_back.py`).
+ * Going back to an older version of this app (v2.7.5), as the PC program does since v2.2.0 (`src/steam_idle/version_back.py`).
  *
  * Android never puts a lower version number over a higher one. Since [FREE] every version carries the same inner number, so these
  * replace each other in both directions and keep the data. Anything before needs the app gone first, and with it all its data.
@@ -15,9 +15,9 @@ object Back {
     /** On purpose no setting: nobody should skip the warning. */
     const val WAIT_SECONDS = 10
     /** The first version with an Android app. */
-    const val FIRST = "3.0.8"
+    const val FIRST = "0.6.5"
     /** From here on the app updates itself, and a fresh one does so by itself. */
-    private const val CLIMBS = "4.9.0"
+    private const val CLIMBS = "2.5.2"
     val choices = listOf("stay", "quiet", "keep")
 
     fun possible(version: String, own: String, unfinished: Set<String>) =

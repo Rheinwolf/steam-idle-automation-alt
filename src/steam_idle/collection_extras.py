@@ -1,4 +1,4 @@
-"""What Steam does not tell the collection rules: playthrough times, ProtonDB ratings, last played (v4.3.3).
+"""What Steam does not tell the collection rules: playthrough times, ProtonDB ratings, last played (v1.9.0).
 
 Both windows use it. ProtonDB is asked one game at a time, so this runs beside the preview; until
 the last answer is in, writing stays locked, because a game without a rating would leave its

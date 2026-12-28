@@ -1,7 +1,7 @@
-"""The last version of a retired PC program as a release of its own (v4.7.0, Tobias' wish).
+"""The last version of a retired PC program as a release of its own (v2.2.8, Tobias' wish).
 
-    GH_TOKEN=… GH_REPO=owner/name python3 packaging/farewell.py classic 4.6.9
-    GH_TOKEN=… GH_REPO=owner/name python3 packaging/farewell.py flutter 4.7.0
+    GH_TOKEN=… GH_REPO=owner/name python3 packaging/farewell.py classic 2.2.7
+    GH_TOKEN=… GH_REPO=owner/name python3 packaging/farewell.py flutter 2.2.8
 
 Takes the finished Portable ZIPs of that version, keeps only the one program in them, adds a note (and a starter
 for the classic window) and puts them on a release whose tag has no version number: ``last-classic-window`` and
@@ -39,8 +39,8 @@ PROGRAMS = {
     "classic": Farewell(
         "last-classic-window", "Python-Tkinter", "Classic-Window", "classic window (Tkinter)",
         "klassischen Fensters (Tkinter)",
-        "From v4.7.0 on the PC program has one window only, the new one (Qt).",
-        "Ab v4.7.0 hat das PC-Programm nur noch ein Fenster, das neue (Qt)."),
+        "From v2.2.8 on the PC program has one window only, the new one (Qt).",
+        "Ab v2.2.8 hat das PC-Programm nur noch ein Fenster, das neue (Qt)."),
     "flutter": Farewell(
         "last-flutter-pc-app", "Flutter-Dart", "Flutter-PC-App", "Flutter program for the PC",
         "Flutter-Programms für den PC",
@@ -97,7 +97,7 @@ def release_notes(program: str, version: str, repo: str, sha: str, platforms: li
     else:
         lines += ["- Unzip it anywhere and open the program, nothing is installed.",
                   "- It does not offer versions that no longer contain the Flutter program."]
-    if program == "classic" and "Linux-x86_64" in platforms and version == "4.6.9":
+    if program == "classic" and "Linux-x86_64" in platforms and version == "2.2.7":
         lines += ["- Linux x86_64: this file starts only on very new systems (glibc 2.43 or newer, such as Ubuntu "
                   "26.04), because it was built on one. The ARM64 file needs glibc 2.39."]
     lines += ["- Close the current program first: both use the same settings folder.",

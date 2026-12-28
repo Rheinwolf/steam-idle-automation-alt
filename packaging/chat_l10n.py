@@ -1,4 +1,4 @@
-"""Write the texts of the messenger into the phone apps (v4.9.6).
+"""Write the texts of the messenger into the phone apps (v2.5.8).
 
     python packaging/chat_l10n.py && python packaging/gen_mobile_strings.py
 

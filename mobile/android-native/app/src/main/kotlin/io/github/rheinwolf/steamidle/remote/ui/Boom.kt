@@ -49,7 +49,7 @@ import kotlinx.coroutines.delay
 /** The one colour of this mode, in the light and the dark look: nobody should take it for another card. */
 private val Fire = Color(0xFFC40000)
 private val Ember = Color(0xFF7F0000)
-private val Meadow = Color(0xFF1B7A35) // v5.4.0: nothing can happen
+private val Meadow = Color(0xFF1B7A35) // v3.0.2: nothing can happen
 private val Forest = Color(0xFF0B4A1D)
 
 fun gb(mb: Long): String = if (mb < 0) "–" else String.format(Texts.locale, "%.1f", mb / 1024.0)
@@ -135,7 +135,7 @@ fun BoomAlarm(m: AppModel, a: Armed) = Dialog({ m.disarm() }, DialogProperties(u
     }
 }
 
-/** v5.4.0: the same screen in green, when the PC lets no phone start it. There is nothing to press but the way back. */
+/** v3.0.2: the same screen in green, when the PC lets no phone start it. There is nothing to press but the way back. */
 @Composable
 fun BoomSpared(close: () -> Unit) = Dialog(close, DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false, decorFitsSystemWindows = false)) {
     Surface(Modifier.fillMaxSize(), color = Meadow, contentColor = Color.White) {

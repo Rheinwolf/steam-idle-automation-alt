@@ -1,7 +1,7 @@
 """Steam web cookies in the Windows Credential Manager instead of ``config.json``.
 
 The Free Packages feature needs two Steam cookies (``sessionid`` and
-``steamLoginSecure``). Before v3.0.7 "Save cookies" wrote them in plain text
+``steamLoginSecure``). Before v0.6.4 "Save cookies" wrote them in plain text
 into ``config.json``. On Windows the app now keeps them in the Credential
 Manager (*Anmeldeinformationsverwaltung* › Windows credentials), encrypted with
 the user's Windows login, and leave empty strings in the file. Other systems

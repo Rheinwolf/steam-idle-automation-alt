@@ -1,6 +1,6 @@
 import Foundation
 
-/// The total playtime with up to 20 decimals (v5.1.4): the same rules as rank_digits.py of the PC program.
+/// The total playtime with up to 20 decimals (v2.7.6): the same rules as rank_digits.py of the PC program.
 /// Whole nanoseconds, because a Double carries about eleven decimals only. No clock measures ps, fs and as: they are pure show.
 enum RankDigits {
     static let most = 20, plain = 3, hour = 3_600_000_000_000

@@ -9,7 +9,7 @@
 | `tests/` | Python testleri (`unittest`), C ile sahte Steam kütüphaneleri |
 | `packaging/` | PyInstaller/Inno Setup betikleri, derleme yardımcıları |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/` içinde çeviriler, **bu wiki `docs/wiki/` içinde** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Çalıştırma ve test
 
@@ -37,15 +37,15 @@ Worker `STATUS starting|achievements|running|finished|stopped|error` yazdırır;
 
 Bir sürüm ancak `verify` işi (`python -m unittest`) başarılı olduktan sonra derlenir.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 Program, `third_party/sqlite` içinde sabitlenen SQLite'ı kullanır (`VERSION.json`, sürümü ve sqlite.org'daki her dosyanın SHA3-256 değerini tutar). Python uygulamasının Windows derlemesi o sürümün resmî `sqlite3.dll` dosyasını alır. sqlite.org'da daha yenisi çıkınca *SQLite is the newest release* CI işi kırmızı olur: `python packaging/sqlite_latest.py --update` çalıştırıp `third_party/sqlite` değişikliğini commit edin.
 
-## Türe göre Free Packages önbelleği (3.7.7)
+## Türe göre Free Packages önbelleği (1.3.4)
 
 Mağaza araması her içerik türü için bir kez çalışır (`stream_all_kinds` / `FreeScanOptions.onlyKind`), gösterilen türler önce; filtre gösterirken uygulanır (`cached_kinds_view` / `filterAndSort`). `cache_store` her kayıttan sonra pasif bir `wal_checkpoint` ve kapanışta `TRUNCATE` yapar; `info()` `items` bölümünü girdi, her satırı boyut olarak sayar.
 
-## Pull request başına ön izleme kurulumu (3.7.8)
+## Pull request başına ön izleme kurulumu (1.3.5)
 
 `.github/workflows/preview-setup.yml` x64 kurulumunu derler, ardından `installer_combo.iss` ile birleşik `…-Windows-Setup.exe` dosyasını oluşturur (ARM64 programları yoktur; betik onları yalnızca varsa ekler), kurulum penceresinin kendi testini çalıştırır ve `preview-windows-setup` yapıtı olarak yükler (7 gün saklanır). Aynı pull request'e gelen daha yeni bir push eski derlemeyi iptal eder.
 

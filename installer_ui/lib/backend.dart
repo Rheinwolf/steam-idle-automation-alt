@@ -1,11 +1,11 @@
 // What the Setup window needs from the PC, behind one interface:
 // the real Windows side (backend_io.dart), the real Linux side
-// (backend_linux.dart, v4.0.3) and a demo for previews and tests.
+// (backend_linux.dart, v1.6.0) and a demo for previews and tests.
 
 import 'dart:async';
 import 'dart:math' as math;
 
-/// The programs this Setup can carry. Since v4.7.1 there is one; its name is also in
+/// The programs this Setup can carry. Since v2.3.2 there is one; its name is also in
 /// setup.sh's status lines and in the names of the log files.
 enum AppKind { python }
 
@@ -62,7 +62,7 @@ class AppState {
   final String? installedArch;
   final bool running;
 
-  /// v4.1.6: running, and it can be updated without stopping its games.
+  /// v1.7.3: running, and it can be updated without stopping its games.
   final bool live;
   final bool desktopShortcut;
   final int setupBytes;
@@ -78,7 +78,7 @@ class AppState {
   String get exeName => 'SteamIdleAutomation.exe';
 }
 
-/// -1 / 0 / 1 like compareTo, for "3.6.5" style versions.
+/// -1 / 0 / 1 like compareTo, for "1.2.2" style versions.
 int compareVersions(String a, String b) {
   List<int> parts(String v) => RegExp(r'\d+').allMatches(v).map((m) => int.parse(m.group(0)!)).toList();
   final x = parts(a), y = parts(b);
@@ -102,7 +102,7 @@ class InstallEvent {
   final String? logPath;
   final int? exitCode;
 
-  /// v5.0.9: failed before anything was changed, in the words of the program's Setup.
+  /// v2.7.1: failed before anything was changed, in the words of the program's Setup.
   final String? reason;
 }
 
@@ -112,7 +112,7 @@ abstract class SetupBackend {
   /// Looks at the PC: installed versions, folders, running programs.
   Future<List<AppState>> detect();
 
-  /// v4.1.6: update a running program without stopping its games, where it can do that.
+  /// v1.7.3: update a running program without stopping its games, where it can do that.
   bool keepGames = true;
 
   /// Installs or updates one program (runs its own Setup silently).
@@ -120,7 +120,7 @@ abstract class SetupBackend {
 
   /// Called once before the programs are installed one after the other.
   /// The Windows side starts ONE elevated helper for every all-users program,
-  /// so Windows asks for admin rights only once (v3.6.9; before, each program
+  /// so Windows asks for admin rights only once (v1.2.6; before, each program
   /// Setup raised its own UAC prompt).
   Future<void> beginInstall(List<AppState> apps, Map<AppKind, bool> desktopIcons) async {}
 
@@ -139,7 +139,7 @@ abstract class SetupBackend {
 /// Pretend PC for previews (web build) and widget tests.
 class DemoBackend extends SetupBackend {
   DemoBackend({SetupInfo? info, this.speed = 1.0, this.fails})
-    : info = info ?? const SetupInfo(version: '3.6.6', arch: 'arm64', osName: 'Windows 11 Pro', german: true);
+    : info = info ?? const SetupInfo(version: '1.2.3', arch: 'arm64', osName: 'Windows 11 Pro', german: true);
 
   @override
   final SetupInfo info;
@@ -166,7 +166,7 @@ class DemoBackend extends SetupBackend {
     return [
       AppState(
         kind: AppKind.python,
-        installedVersion: '3.6.5',
+        installedVersion: '1.2.2',
         location: r'C:\Users\Name\AppData\Local\Programs\Steam Idle Automation',
         installedArch: 'x64',
         running: true,

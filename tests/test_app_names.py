@@ -1,4 +1,4 @@
-"""v4.7.9: only two names, "desktop app" and "phone app"; the phone learns which system the PC runs."""
+"""v2.4.1: only two names, "desktop app" and "phone app"; the phone learns which system the PC runs."""
 import re
 import sys
 import unittest
@@ -47,7 +47,7 @@ class SystemNameTests(unittest.TestCase):
 
 class StatusTests(unittest.TestCase):
     def test_the_status_names_the_system_the_open_ping_does_not(self):
-        server, port = remote_server.RemoteServer(FakeBridge(), version="4.7.9"), free_port()
+        server, port = remote_server.RemoteServer(FakeBridge(), version="2.4.1"), free_port()
         server.start(port, "ABCD2345", host="127.0.0.1")
         self.addCleanup(server.stop)
         with mock.patch.object(os_name, "os_name", return_value="Windows 11"):
@@ -68,7 +68,7 @@ class NameTests(unittest.TestCase):
         self.assertEqual([str(p) for p in shown if OUTDATED in p.read_text(encoding="utf-8")], [])
 
     def test_windows_linux_and_mac_show_the_short_name(self):
-        """v5.0.8: Start menu, desktop and "Installed apps"; v5.0.9: a new program folder too."""
+        """v2.7.0: Start menu, desktop and "Installed apps"; v2.7.1: a new program folder too."""
         iss, build = ((ROOT / "packaging" / f).read_text(encoding="utf-8") for f in ("installer.iss", "build.py"))
         self.assertIn('#define AppName "Steam Idle Automation"\n', iss)
         self.assertIn("DefaultDirName={code:NewProgramDir}\n", iss)
@@ -102,27 +102,27 @@ class NameTests(unittest.TestCase):
 
     def test_titles_of_the_change_log(self):
         t = Translator("de")
-        self.assertEqual(changelog.title("shared", "4.7.9", t), "✨ Desktop-App + Handy-App")
-        self.assertEqual(changelog.title("shared", "4.7.0", t), "")     # there it meant the two PC programs
-        self.assertEqual(changelog.title("flutter", "4.7.0", t), "🎯 Desktop-App (Flutter)")
-        entries = [changelog.Entry("4.7.9", "", [("shared", "- a"), ("mobile", "- b")]),
-                   changelog.Entry("4.7.8", "", [("shared", "## ✨ X\n\n- c")])]
+        self.assertEqual(changelog.title("shared", "2.4.1", t), "✨ Desktop-App + Handy-App")
+        self.assertEqual(changelog.title("shared", "2.2.8", t), "")     # there it meant the two PC programs
+        self.assertEqual(changelog.title("flutter", "2.2.8", t), "🎯 Desktop-App (Flutter)")
+        entries = [changelog.Entry("2.4.1", "", [("shared", "- a"), ("mobile", "- b")]),
+                   changelog.Entry("2.4.0", "", [("shared", "## ✨ X\n\n- c")])]
         text = changelog.markdown(entries, "-", t)
         self.assertIn("### ✨ Desktop-App + Handy-App\n\n- a\n\n### 📱 Handy-App\n\n- b", text)
-        self.assertIn("## v4.7.8\n\n#### ✨ X", text)
+        self.assertIn("## v2.4.0\n\n#### ✨ X", text)
 
 
 class ReleasePageTests(unittest.TestCase):
     def test_only_desktop_app_and_phone_app(self):
-        text = release_notes.build("4.7.9", "o/r")
+        text = release_notes.build("2.4.1", "o/r")
         seen = [h.partition("<!--")[0].rstrip() for h in re.findall(r"^## (.*)$", text, re.M)]
         self.assertEqual(seen, ["⬇️ Downloads", "✨ Desktop app + phone app", "🖥️ Desktop app", "📱 Phone app"])
         self.assertEqual(text.count("both programs"), 1)      # only the hidden word for older updaters
         self.assertIn("**desktop app** (Windows, Linux, macOS)", text)
 
     def test_installed_updaters_still_find_their_parts(self):
-        body = release_notes.build("4.7.9", "o/r")
-        self.assertIn("- **", updater._section(body, "in both programs")[1])      # words of every version since v3.6.4
+        body = release_notes.build("2.4.1", "o/r")
+        self.assertIn("- **", updater._section(body, "in both programs")[1])      # words of every version since v1.2.1
         self.assertIn("test_app_names", updater.edition_notes(body, "python"))
         notes = updater.release_notes(body)
         self.assertTrue(notes.startswith("## ✨ Desktop app + phone app\n"))

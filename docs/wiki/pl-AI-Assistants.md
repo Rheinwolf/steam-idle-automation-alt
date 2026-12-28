@@ -6,7 +6,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 
 Pomyśl o MCP jak o uniwersalnym gniazdku: program jest gniazdkiem, każda aplikacja AI przynosi tę samą wtyczkę.
 
-> Od 3.5.3.
+> Od 1.1.0.
 
 ## Włączanie (2 kliknięcia)
 
@@ -16,7 +16,7 @@ Pomyśl o MCP jak o uniwersalnym gniazdku: program jest gniazdkiem, każda aplik
 
 Zostaw program włączony: AI rozmawia z nim, dopóki działa. Gdy jest zamknięty, AI dostaje jasną odpowiedź „uruchom program”.
 
-Od 3.9.9 Claude łączy się przez własne małe rozszerzenie. Nigdy nie uruchamia ani nie blokuje programu, więc nie może przeszkodzić w aktualizacji. Najnowszy plik jest w każdym wydaniu (*Claude extension*, `.mcpb`).
+Od 1.5.6 Claude łączy się przez własne małe rozszerzenie. Nigdy nie uruchamia ani nie blokuje programu, więc nie może przeszkodzić w aktualizacji. Najnowszy plik jest w każdym wydaniu (*Claude extension*, `.mcpb`).
 
 **Inny sposób: jako wtyczka (Claude Code, karta Code):** W Claude: + → Plugins → Add marketplace, wklej `Rheinwolf/steam-idle-automation`, potem Install. Albo w terminalu: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 

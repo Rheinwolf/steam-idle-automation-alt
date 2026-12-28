@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
+from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, market, mcp_setup, other_device, pc_power, plans, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -57,7 +57,7 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 SERVER_KEYS = ("remote_", "ai_", "browser_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
 QUIET_KEYS = {"browser_control", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
-              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_read_log", "remote_relay_admin",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_relay_admin",
               "remote_phone_note", "remote_away_days", "remote_relay_pair", "remote_invite_minutes", "remote_invite_phones",
               "remote_patch_show", "remote_patch_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
@@ -96,7 +96,7 @@ class Snapshot:
     ach_table: Any = None     # ach_reach.Table, only in the achievements view
     other_play: str = ""      # the game on another device that pauses the run
     total: EtaText = EtaText()   # all modes side by side
-    kept: float = 0.0         # v4.5.7: the list comes from the cache and is from then; Steam has not answered yet
+    kept: float = 0.0         # v2.1.4: the list comes from the cache and is from then; Steam has not answered yet
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
     used: int = 0             # places at Steam in use, whoever holds them
     cards_held: bool = False  # the runs wait until the trading cards are there
@@ -111,6 +111,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.t = Translator(settings.language)
         self.demo: list[Game] = []
         self.listeners.append(emit)
+        self.sale_desk: Callable[[], Any] = lambda: None       # v3.2.5: the desk of the inventory page
         self._protected_retry: set[int] = set()
         self._cert_seen = self._beat_busy = False
         self._schedule_first = False   # a schedule may start a run right away
@@ -289,7 +290,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if not item.appid:       # only a SubID is known: Steam's library tells which game it is
             self._reload_at = self._reload_at or now + 12.0
             return
-        if item.dlc_of is not None:      # v4.8.4: not a game of its own, it opens achievements of one
+        if item.dlc_of is not None:      # v2.4.6: not a game of its own, it opens achievements of one
             dlc_sets.opened(item.appid)
             self._reload_at = self._reload_at or now + 20.0
             return
@@ -316,8 +317,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         return sorted([*merged, *self._new_games.values()], key=lambda g: g.name.lower()) if self._new_games else merged
 
     def remote_status(self) -> dict:
+        desk = self.sale_desk()
         return {**super().remote_status(), "free": {**self.free.remote_status(), "login": self.phone_login.state()},
-                "steam_events": self.steam_events.status()}
+                "steam_events": self.steam_events.status(), "sale": desk.sale_state() if desk is not None else None}
 
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
         snap = super().remote_snapshot(appid)
@@ -347,12 +349,44 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if action == "stop_all":
             self.stop_all()
             return {"ok": True, "message": self.t("stopall_btn")}
-        if action.startswith("cards_"):         # v5.4.2
+        if action.startswith("cards_"):         # v3.0.4
             return self._card_action(action)
+        if action.startswith("sale_"):          # v3.2.5
+            return self._sale_action(action, body)
         if action == "free_stop":
             self.free.stop_claiming()
             return {"ok": True, "message": self.t("remote_msg_free_stopped")}
         return super().remote_action(action, body)
+
+    def _more_presses(self) -> dict[str, Callable[[], Any]]:
+        return {"market_watch:mw_look": self.look_at_prices, "market_watch:mw_test": self.watch_test, "prices:price_reload": self.reload_prices,
+                "beat_times:beat_reload": self.reload_beat, "family:fam_refresh": self.reload_family,
+                "events:ev_check": lambda: self.steam_events.start(False), "catalog:catalog_update_btn": self._press_catalog}
+
+    def _press_catalog(self) -> None:
+        why = self.update_catalog()
+        if why:
+            self.log(why)
+
+    def _sale_action(self, action: str, body: dict) -> dict:
+        """A phone may slow a running sale down, pause or stop it. Starting one needs the list at the PC."""
+        desk, t = self.sale_desk(), self.t
+        if action not in ("sale_hold", "sale_go_on", "sale_stop", "sale_pace"):
+            return {"ok": False, "error": "unknown action"}
+        if desk is None or desk.sale_state() is None:
+            return {"ok": False, "error": t("sp_idle")}
+        if action == "sale_pace":
+            low, high = market._RANGES["market_sell_pause"]
+            wanted = body.get("seconds")
+            if isinstance(wanted, bool) or not isinstance(wanted, (int, float)) or not low <= wanted <= high:
+                return {"ok": False, "error": f"seconds: {low:g} to {high:g}"}
+            self.remote_set("market_sell_pause", float(wanted))
+            return {"ok": True, "message": t("sp_every", n=f"{wanted:g}")}
+        if action == "sale_stop":
+            desk.stop()
+            return {"ok": True, "message": t("mk_stopped")}
+        desk.hold(action == "sale_hold")
+        return {"ok": True, "message": t("sp_held" if action == "sale_hold" else "sp_go_on")}
 
     def _card_action(self, action: str) -> dict:
         t, missing = self.t, ""
@@ -368,11 +402,20 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             "ok": True, "message": t({"cards_start": "cards_msg_on", "cards_stop": "cards_msg_off"}.get(action, "cards_loading"))}
 
     def remote_set(self, key: str, value: Any, patience: float = 8.0) -> None:
-        """v5.3.6: a phone changes a setting. The window does it, the same way as its own settings page."""
+        """v2.9.8: a phone changes a setting. The window does it, the same way as its own settings page."""
         if self.account_busy:
             raise remote_settings.Refused(409, "busy", self.t("acc_busy"))
+        self._to_window({key: value}, False, patience)
+
+    def remote_save(self, values: dict[str, Any], patience: float = 8.0) -> None:
+        """v3.1.6: "Save" on a phone, all changes in one go."""
+        if self.account_busy:
+            raise remote_settings.Refused(409, "busy", self.t("acc_busy"))
+        self._to_window(dict(values), True, patience)
+
+    def _to_window(self, values: dict[str, Any], fresh: bool, patience: float) -> None:
         done = threading.Event()
-        self._emit("setting", (key, value, done))
+        self._emit("setting", (values, fresh, done))
         if not done.wait(patience):
             raise TimeoutError("the app is busy, try again")
 
@@ -412,7 +455,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._show_kept()
 
     def _show_kept(self) -> None:
-        """v4.5.7: the library of the last time stands in the lists until Steam has answered. Nothing runs from it."""
+        """v2.1.4: the library of the last time stands in the lists until Steam has answered. Nothing runs from it."""
         s, account = self.settings, self._account
 
         def work() -> None:
@@ -438,13 +481,13 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._beat_column()
         self.free.forget_owned()
         self.free._changed()
-        if not self._start_order.holds("profile"):    # v4.4.7: right after the start the overview comes first
+        if not self._start_order.holds("profile"):    # v2.0.4: right after the start the overview comes first
             self._catalog_library()
         self.store_pictures.refresh()
 
     # -- settings ---------------------------------------------------------------
-    def options_changed(self, keys: set[str]) -> None:
-        """The window has changed (and saved) these settings."""
+    def options_changed(self, keys: set[str], fresh: bool = False) -> None:
+        """The window has changed (and saved) these settings. ``fresh``: with the Save button, see :meth:`begin_anew`."""
         if "language" in keys:
             self.t = Translator(self.settings.language)
         if "qt_demo_rows" in keys:
@@ -468,6 +511,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.giveaways.options_changed()
         if "steam_id" in keys or any(k.startswith("cal_") for k in keys):
             self.releases.options_changed()
+        if "steam_id" in keys or any(k.startswith(("party_", "rank_count_")) or k in ("rank_goals", "rank_far_goal", "rank_goal_mode") for k in keys):
+            self.milestones.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
         if any(k.startswith("out_") for k in keys):
@@ -486,17 +531,22 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
             self._refund_guard(self.games, True)
-        if keys & LOAD_KEYS and self.games is not None:
-            self._load_library(lambda _games: self._retarget(), silent=True)
-        elif keys & TARGET_KEYS:
-            self._retarget()
-        if self.games is not None and not keys & LOAD_KEYS and any(k.startswith(("family_", "licence_", "dlc_")) for k in keys):
-            self._family_rules(True)
-            self._retarget()
-        if keys & set(playlists.KEYS):
-            self._playlist_changed()
+        if fresh:
+            self.begin_anew()
         if keys & {"playtime_order", "achievements_order"}:
             self.order_changed()
+        # v3.1.6: the list is built once, however many of these settings have changed
+        rules = self.games is not None and any(k.startswith(("family_", "licence_", "dlc_")) and k != "family_owner_column" for k in keys)
+        lists = bool(keys & {*playlists.KEYS, *plans.KEYS})
+        if keys & LOAD_KEYS and self.games is not None:
+            self._load_library(lambda _games: self._playlist_changed(True) if lists else self._retarget(), silent=True)
+        else:
+            if rules:
+                self._family_rules(True)
+            if lists:
+                self._playlist_changed()
+            elif rules or fresh or keys & TARGET_KEYS:
+                self._retarget()
         if any(k.startswith("other_device_") for k in keys):
             self._other_next_check = 0.0
             self._apply_pauses()
@@ -536,13 +586,13 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
     # -- playthrough times ---------------------------------------------------------
     def _prices(self, games: list[Game], s: Settings) -> Optional[dict]:
-        if not s.beat_column and not beat_times.is_beat(s.target_mode):
+        if not s.beat_column and not plans.uses_beat(s):
             beat_times.set_shown({})
         return super()._prices(games, s)
 
     def _beat_column(self) -> None:
         """The times are only shown, not the target: the library does not wait for them."""
-        if self.settings.beat_column and not beat_times.is_beat(self.settings.target_mode):
+        if self.settings.beat_column and not plans.uses_beat(self.settings):
             self._beat_work(force=False)
 
     def reload_beat(self) -> None:
@@ -568,7 +618,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._beat_busy = False
             if force:
                 self.log(text)
-                if beat_times.is_beat(self.settings.target_mode):
+                if plans.uses_beat(self.settings):
                     self._load_library(lambda _games: self._retarget(), silent=True)
             self._emit("library", self.games)
 
@@ -580,8 +630,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
         def work() -> None:
             try:
-                price_target.refresh_prices(ids, cfg.CACHE_DIR, source=s.price_source, country=s.price_country,
-                                            itad_key=s.itad_key, log=self._show, max_age=0)
+                for source in plans.price_sources(s):
+                    price_target.refresh_prices(ids, cfg.CACHE_DIR, source=source, country=s.price_country,
+                                                itad_key=s.itad_key, log=self._show, max_age=0)
             except Exception as exc:  # noqa: BLE001 - prices are a bonus
                 self.log(f"{exc.__class__.__name__}: {exc}")
             self.post(lambda: self._load_library(lambda _games: self._retarget(), silent=True))
@@ -642,6 +693,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.by_hand(mode)
         dlc_sets.retry([appid])
         licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
+        if not ach:
+            plans.restart(appid)
         if appid in done:
             done.discard(appid)
             self._save_done(done, file)
@@ -821,6 +874,8 @@ class Live(QObject):
     events = Signal(object)           # the Steam event helper has news
     giveaways = Signal(object)        # free games at Epic, GOG and Prime: the list changed
     releases = Signal(object)         # release calendar of the wishlist: something has changed
+    party = Signal(object)            # a goal is reached and may be celebrated now: milestones.Reached
+    milestones = Signal(object)       # the list of reached goals changed
     net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
     chat = Signal(object)             # the messenger moved; number of new messages
@@ -831,7 +886,7 @@ class Live(QObject):
     desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
     power = Signal(object)            # pc_power.View: awake, waiting or counting down
-    setting = Signal(object)          # a phone changes a setting: key, value, threading.Event for "done"
+    setting = Signal(object)          # a phone changes settings: {key: value}, with its Save button?, threading.Event for "done"
     boom = Signal(object)             # self-destruct mode: its new phase
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
@@ -852,7 +907,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
-                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases,
+                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "party": self.party, "milestones": self.milestones,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "answer": self.answer, "setting": self.setting,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
@@ -1018,7 +1073,7 @@ class Live(QObject):
         """What the missing DLCs cost, right now; ``then`` runs on the engine's thread."""
         self.post(lambda: None if self.engine.dlc_offers(True, then) else then(0))
 
-    def options_changed(self, keys: Iterable[str]) -> None:
+    def options_changed(self, keys: Iterable[str], fresh: bool = False) -> None:
         changed = set(keys)
         if changed:
-            self.post(lambda: self.engine.options_changed(changed))
+            self.post(lambda: self.engine.options_changed(changed, fresh))

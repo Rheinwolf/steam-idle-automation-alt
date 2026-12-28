@@ -1,4 +1,4 @@
-"""Everything on the Steam market (v4.7.6): searches the catalog of :mod:`steam_idle.market_catalog`, never Steam."""
+"""Everything on the Steam market (v2.3.8): searches the catalog of :mod:`steam_idle.market_catalog`, never Steam."""
 from __future__ import annotations
 
 import contextlib
@@ -125,7 +125,7 @@ class MarketView(QWidget):
         return table
 
     def month(self, thing: mc.Thing) -> Optional[int]:
-        """v4.8.2: from the kept price histories, where there is one."""
+        """v2.4.4: from the kept price histories, where there is one."""
         return self.months.get((thing.app, thing.hash_name))
 
     def history(self, thing: mc.Thing) -> None:

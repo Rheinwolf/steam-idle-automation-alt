@@ -179,7 +179,7 @@ class _BackgroundPainter extends CustomPainter {
 
   /// Fills [area] with a round gradient around its middle. It is drawn small and
   /// scaled up: some Linux graphics drivers calculate the distance with 16 bits,
-  /// which overflows at 256 pixels and left a hard circle in the picture (v4.0.3).
+  /// which overflows at 256 pixels and left a hard circle in the picture (v1.6.0).
   void _drawRadial(Canvas canvas, Rect area, List<Color> colors, List<double> stops, double radius) {
     const scale = 16.0;
     canvas.save();

@@ -61,7 +61,7 @@ class WithServer(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
         self.bridge = FakeBridge()
-        self.server = rs.RemoteServer(self.bridge, version="4.3.5", max_failures=5)
+        self.server = rs.RemoteServer(self.bridge, version="1.9.2", max_failures=5)
         self.addCleanup(self.server.stop)
         self.certs = remote_tls.CertStore(self.folder / "certs")
         self.cert = self.certs.create() if self.tls else None
@@ -316,7 +316,7 @@ class PluginTests(WithServer):
 
         async def emit(*args):
             self.emitted.append(args)
-        fake = types.SimpleNamespace(DECKY_PLUGIN_SETTINGS_DIR=str(self.folder / "settings"), DECKY_PLUGIN_VERSION="4.3.5",
+        fake = types.SimpleNamespace(DECKY_PLUGIN_SETTINGS_DIR=str(self.folder / "settings"), DECKY_PLUGIN_VERSION="1.9.2",
                                      emit=emit, logger=logging.getLogger("deck-test"))
         module = types.ModuleType("deck_main")
         module.__file__ = str(PLUGIN / "main.py")
@@ -396,9 +396,9 @@ class PackageTests(unittest.TestCase):
 
     def test_zip_is_what_decky_expects(self):
         with tempfile.TemporaryDirectory() as folder:
-            one = steam_deck.build(Path(folder) / "a", "4.3.5")
-            two = steam_deck.build(Path(folder) / "b", "4.3.5")
-            self.assertEqual(one.name, "SteamIdleAutomation-v4.3.5-Steam-Deck.zip")
+            one = steam_deck.build(Path(folder) / "a", "1.9.2")
+            two = steam_deck.build(Path(folder) / "b", "1.9.2")
+            self.assertEqual(one.name, "SteamIdleAutomation-v1.9.2-Steam-Deck.zip")
             self.assertEqual(one.read_bytes(), two.read_bytes())
             with zipfile.ZipFile(one) as z:
                 names = z.namelist()
@@ -407,7 +407,7 @@ class PackageTests(unittest.TestCase):
                                  [f"{steam_deck.FOLDER}/plugin.json"])
                 for need in ("main.py", "dist/index.js", "LICENSE", "README.md", "py_modules/sia_deck/remote.py"):
                     self.assertIn(f"{steam_deck.FOLDER}/{need}", names)
-                self.assertEqual(json.loads(z.read(f"{steam_deck.FOLDER}/package.json"))["version"], "4.3.5")
+                self.assertEqual(json.loads(z.read(f"{steam_deck.FOLDER}/package.json"))["version"], "1.9.2")
         self.assertNotIn("root", json.loads((PLUGIN / "plugin.json").read_text())["flags"])
 
     def test_only_modules_that_decky_brings_along(self):

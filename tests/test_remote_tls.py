@@ -116,7 +116,7 @@ class HttpsServerTests(unittest.TestCase):
         self.store = tls.CertStore(Path(self.dir.name))
         self.info = self.store.create()
         self.secret = tls.new_pair_secret()
-        self.server = rs.RemoteServer(FakeBridge(), version="3.0.9")
+        self.server = rs.RemoteServer(FakeBridge(), version="0.6.6")
         self.port = free_port()
         self.server.start(self.port, "ABCD2345", host="127.0.0.1", tls=self.info, pair_secret=self.secret)
 

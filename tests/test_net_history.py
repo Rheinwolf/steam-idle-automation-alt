@@ -1,4 +1,4 @@
-"""v5.2.3: outages stay as a history, their message can be marked as read, and PC and phone show their addresses."""
+"""v2.8.5: outages stay as a history, their message can be marked as read, and PC and phone show their addresses."""
 from __future__ import annotations
 
 import ctypes
@@ -233,7 +233,7 @@ class EndpointTests(base.Folder):
         read, bridge = [], FakeBridge()
         log = book(tmp.name, read=read.append, local=lambda: [A("192.168.1.2", own.LAN, "e")], public=lambda: {"ip": "84.1.2.3", "country": "DE"})
         log.add(100, time.time(), seconds=60, games=2)
-        server, port = rs.RemoteServer(bridge, version="5.2.3"), free_port()
+        server, port = rs.RemoteServer(bridge, version="2.8.5"), free_port()
         server.start(port, "ABCD2345", host="127.0.0.1")
         self.addCleanup(server.stop)
 

@@ -1,4 +1,4 @@
-"""You start a game yourself while Steam's places are full (v4.4.2).
+"""You start a game yourself while Steam's places are full (v1.9.9).
 
 Steam counts at most 32 games at once. Whoever idles 32 and starts one more may get no playtime
 for the very game they are playing. This module notices that, tells the person (Windows
@@ -18,7 +18,7 @@ from .slot_share import PICK_MOST_LEFT, PICKS, STEAM_LIMIT
 
 ACTION_TELL, ACTION_ROOM = "tell", "room"
 ACTIONS = (ACTION_TELL, ACTION_ROOM)
-ROOM_KEY = "limit_watch_room_default"   # config.json: the move to "room" (v4.6.0) is done
+ROOM_KEY = "limit_watch_room_default"   # config.json: the move to "room" (v2.1.7) is done
 GONE_AFTER = 2      # looks in a row without the game before it counts as closed
 
 DEFAULTS = {
@@ -63,7 +63,7 @@ def normalize_options(values: dict) -> dict:
 
 
 def room_by_default(data: dict) -> bool:
-    """v4.6.0: making room is the default now, also for a ``config.json`` (``data``) of an older version.
+    """v2.1.7: making room is the default now, also for a ``config.json`` (``data``) of an older version.
     It wrote "tell" for everybody, chosen or not. Happens once; a later choice stays."""
     return data.get(ROOM_KEY) is not True
 

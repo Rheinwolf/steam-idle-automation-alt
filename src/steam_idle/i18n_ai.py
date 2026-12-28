@@ -1,4 +1,4 @@
-"""Texts of the Claude assistant and the advanced AI options (v3.9.9), merged into :data:`i18n.TEXTS`."""
+"""Texts of the Claude assistant and the advanced AI options (v1.5.6), merged into :data:`i18n.TEXTS`."""
 from __future__ import annotations
 
 TEXTS = {

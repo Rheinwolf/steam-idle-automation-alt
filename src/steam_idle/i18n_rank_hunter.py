@@ -1,4 +1,4 @@
-"""Texts of the rank hunter (v4.3.8) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the rank hunter (v1.9.5) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of :data:`KEYS`.
 """

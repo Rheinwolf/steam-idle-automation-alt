@@ -4,319 +4,389 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
-## [5.4.3] – 2026-12-27
-
-Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
-
-## [5.4.2] – 2026-12-27
+## [3.2.5] – 2026-12-28
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [5.4.1] – 2026-12-27
+## [3.1.7] – 2026-12-28
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+## [3.1.6] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`)
+
+## [3.1.5] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
+## [3.1.4] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`tests/test_phone_parity.py`)
+
+## [3.1.3] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
+
+## [3.1.2] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+## [3.1.1] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [3.1.0] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`)
+
+## [3.0.9] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +1 (`CoreTest.kt`)
+
+## [3.0.8] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
+
+## [3.0.7] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.4.0] – 2026-12-27
+## [3.0.6] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [5.3.9] – 2026-12-27
+## [3.0.5] – 2026-12-27
 
 Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
 
-## [5.3.8] – 2026-12-27
+## [3.0.4] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+## [3.0.3] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [3.0.2] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+## [3.0.1] – 2026-12-27
+
+Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
+
+## [3.0.0] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.7] – 2026-12-27
+## [2.9.9] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [5.3.1] – 2026-12-26
+## [2.9.3] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.9] – 2026-12-26
+## [2.9.1] – 2026-12-26
 
 Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +9 (`mobile/android-native/app/src/test`)
 
-## [5.2.7] – 2026-12-26
+## [2.8.9] – 2026-12-26
 
 Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.5] – 2026-12-26
+## [2.8.7] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.2] – 2026-12-26
+## [2.8.4] – 2026-12-26
 
 Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
 
-## [5.2.1] – 2026-12-26
+## [2.8.3] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.0] – 2026-12-26
+## [2.8.2] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [5.1.6] – 2026-12-26
+## [2.7.8] – 2026-12-26
 
 Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
-## [5.1.3] – 2026-12-26
+## [2.7.5] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [5.0.1] – 2026-12-25
+## [2.6.3] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.9.0] – 2026-12-25
+## [2.5.2] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.8] – 2026-12-25
+## [2.5.0] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +28 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`)
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +5 (`mobile/test/log_terminal_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +2 (`mobile/test/remote_app_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.7.2] – 2026-12-24
+## [2.3.3] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +7 (`mobile/test/shared_test.dart`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Testler:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 ### Eklendi – Liquid Glass'lı yerel iPhone uygulaması
 - **Aynı işlevler, yerel olarak yeniden:** genel bakış, arama ve filtreli listeler, günlük, başlat/durdur, aynı anda oyunlar, QR kod ya da yazarak eşleştirme, sertifika sabitleme, tek kullanımlık kodlar, arka plan bildirimleri ve çevrimdışı alarmı – öncekiyle aynı API.
@@ -325,33 +395,33 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - Açık, koyu, renklendirilmiş ve iOS 26 şeffaf/renkli cam görünümleri için **uygulama simgesi**.
 - **Testler:** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 ### Eklendi – Açılış ekranı, gizli PC'ler, tek kullanımlık kodlar
 - **Uygulama ayarları** (dişli): açılış ekranını seç – otomatik (yalnızca bir PC gösteriliyorsa doğrudan o PC), her zaman liste, en son kullanılan PC ya da sabit bir PC – ve PC'leri listeden gizle (eşleşmiş kalır, bildirim göndermeye devam eder).
 - **Tek kullanımlık kodlar** ve **PC'yi yeni adreste bulma** – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın. iPhone'da bunun için Apple'ın multicast izni gerekir; yandan yüklenen uygulamalar bu izni alamaz, orada yeni adresi gir.
 - **Testler:** +3 (`app_prefs_test.dart`), test PC'siyle +2 (`live_pc_test.dart`), toplam 30.
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### Eklendi – PC çevrimdışı olduğunda alarm
 - **Çevrimdışı alarmı:** bildirimler açıkken uygulama artık daha önce yanıt veren bir PC 15–240 dakika erişilemez kalırsa da uyarır (elektrik kesintisi, çökme, güncelleme yeniden başlatması), kesinti başına bir kez, ve yeniden erişilebilir olduğunda haber verir. Her PC için *Uzaktan kumanda* sayfasında ayar (açık, 30 dakika). Android yaklaşık 15 dakikada bir, iOS sistem uygulamayı çalıştırdığında kontrol eder.
 - **Testler:** 4 yeni test (`offline_alarm_test.dart`), toplam 25.
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### Güvenlik – iPhone ağ koruması
 - **iPhone:** uygulama artık Apple'ın ağ korumasını (App Transport Security) tüm adresler için kapatmıyor. Yalnızca ev ağına izin veriliyor, uygulamanın ihtiyacı da bu kadar; PC bağlantısı hâlâ parmak iziyle doğrulanıyor.
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### Güvenlik – Şifreli bağlantı
-- **PC'nin parmak izini denetler:** 3.2.1 veya daha yeni bir PC ile uygulama HTTPS kullanır ve yalnızca QR koddaki sertifikayı kabul eder. Eski PC'ler şifresiz çalışmaya devam eder.
+- **PC'nin parmak izini denetler:** 0.7.7 veya daha yeni bir PC ile uygulama HTTPS kullanır ve yalnızca QR koddaki sertifikayı kabul eder. Eski PC'ler şifresiz çalışmaya devam eder.
 - **Taramadan yeni PC sertifikaları:** PC yeni bir sertifika oluşturduğunda uygulama PC'den gelen bir kanıtı denetler ve onu arka planda da kendiliğinden devralır. Kanıt yanlışsa durur ve yeniden taramanızı ister.
 - **Yazarak eşleme:** uygulama, PC ekranıyla karşılaştırmanız için PC'nin parmak izini gösterir. Genel bakış, bağlantı şifreliyken 🔒 gösterir.
 - **Testler:** 3 yeni test (2'si gerçek şifreli Python sunucusuna karşı), toplam 21.
 
-## [3.0.8] – 2026-12-19
+## [0.6.5] – 2026-12-19
 
 ### Eklendi – Android ve iPhone için telefon uygulaması
 - **İki telefon için tek uygulama:** Flutter ile yazıldı (`mobile/`), böylece Android ve iPhone her zaman aynı özelliklere ve aynı sürüme sahip olur. Flutter masaüstü programının kodunu yeniden kullanır (eşleştirme kodu kuralları, API sürümü, arama kuralları).

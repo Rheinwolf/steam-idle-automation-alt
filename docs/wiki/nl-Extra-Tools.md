@@ -2,68 +2,75 @@
 
 Naast idlen heeft het programma een kleine gereedschapskist, vooral in **⚙ Instellingen** of op het tabblad **🎁 Free Packages**.
 
-## 🃏 Ruilkaarten (3.1.5)
+## 🃏 Ruilkaarten (0.7.1)
 Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 minuten (`cards_check_minutes`). Standaard 4 games tegelijk (`cards_parallel`). Heeft de Free Packages-login nodig.
 
-4.0.4: **Kaarten verzamelen in jouw volgorde:** zeven volgordes (minste kaarten over, minst gespeeld, willekeurig …) en een optionele opwarming die eerst veel spellen naast elkaar laat lopen tot hun kaarten kunnen vallen.
+1.6.1: **Kaarten verzamelen in jouw volgorde:** zeven volgordes (minste kaarten over, minst gespeeld, willekeurig …) en een optionele opwarming die eerst veel spellen naast elkaar laat lopen tot hun kaarten kunnen vallen.
 
-### Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is (5.4.2)
+### Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is (3.0.4)
 
 - **Een voor een:** de knop “Ruilkaarten” naast de speeltijdlijst werkt alle games af die nog kaarten hebben. Games onder 3 uur warmen eerst samen op, daarna draait elke game alleen tot de laatste kaart, wordt gesloten, en de volgende start. Met meerdere games tegelijk geeft Steam nauwelijks kaarten.
 - **Je ziet wanneer een kaart er is:** elke game toont hoeveel kaarten er nog ontbreken en wanneer ongeveer de volgende komt. Een lijst bewaart wat er is aangekomen, met naam en tijd, en je telefoon krijgt een melding: bij elke kaart, bij elke voltooide game, alleen aan het eind of nooit. De telefoon-app heeft er een pagina voor, die ook start en stopt.
 - **Speeltijd en achievements wachten zolang** en gaan daarna vanzelf verder; in die tijd verzamelen ze dus geen uren. Wil je dat niet, zet dan “Speeltijd en Prestaties zolang pauzeren” uit; de kaarten komen dan langzamer.
 - **Je eigen getallen blijven:** had je het aantal games of het opwarmen al veranderd, dan is “Eigen waarden” gekozen. Alle anderen krijgen “In één keer (aanbevolen)” in plaats van vier games tegelijk.
 
-## 🛒 Inventaris & markt (4.0.4)
+## 🛒 Inventaris & markt (1.6.1)
 - **Inventaris & markt** (naast de ruilkaarten): al je Steam-voorwerpen met het goedkoopste aanbod, wat je krijgt na de kosten van Steam, hun waarde in edelstenen en of verkopen of edelstenen meer oplevert. Bij badges zie je welke kaarten ontbreken en wat ze kosten. Je eigen aanbiedingen worden vergeleken met de goedkoopste.
-- **Ontbrekende kaarten bij de ruilbot:** de badgelijst toont welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft. Open een set en bij elke ontbrekende kaart staan de voorraad en de prijs in credits. Het wordt alleen getoond en gelinkt, het programma verstuurt nooit een ruilaanbod. één verzoek geldt voor alle games en blijft 6 uur bewaard. Het gebeurt alleen als je erom vraagt, zonder inloggen en zonder accountgegevens. Filter, grenzen en automatisch opzoeken zijn instelbaar (`market_trade_*`). (4.3.4)
+- **Ontbrekende kaarten bij de ruilbot:** de badgelijst toont welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft. Open een set en bij elke ontbrekende kaart staan de voorraad en de prijs in credits. Het wordt alleen getoond en gelinkt, het programma verstuurt nooit een ruilaanbod. één verzoek geldt voor alle games en blijft 6 uur bewaard. Het gebeurt alleen als je erom vraagt, zonder inloggen en zonder accountgegevens. Filter, grenzen en automatisch opzoeken zijn instelbaar (`market_trade_*`). (1.9.1)
 - **Verkopen alleen na jouw ja:** het staat uit tot je het toestaat. Daarna zie je de exacte lijst met prijzen en bevestig je die, en Steam vraagt het nog eens in de eigen telefoon-app. Eén exemplaar van elk voorwerp en alle glimmende kaarten blijven, dure voorwerpen worden alleen één voor één aangeboden, er is een daglimiet, en een verkoop waarvan het antwoord verloren ging wordt nooit herhaald.
 - **Instelbaar:** prijsregel, laagste prijs, pauzes, limieten en meer (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Getest met voorbeeldgegevens, nog niet met een echte verkoop op Steam.
 
-### Meer voor kaarten en markt (4.3.2)
+### Meer voor kaarten en markt (1.8.9)
 - **Hoogste kooporder:** de inventaris toont wat iemand nu meteen voor een voorwerp zou betalen. *Aan kooporders verkopen* verkoopt direct voor die prijs, maar alleen vanaf een deel van het goedkoopste aanbod dat jij instelt (standaard 70 %).
 - **Nieuwe prijzen voor je eigen aanbiedingen:** het programma berekent nieuwe prijzen volgens jouw prijsregel en toont oud en nieuw naast elkaar. Alleen wat je bevestigt wordt gewijzigd. Je stelt in hoever een prijs mag dalen en vanaf welke leeftijd en welk verschil hij wordt aangepast.
 - **Boosterpakketten:** een nieuw tabblad toont voor welke spellen je pakketten kunt maken, hoeveel edelstenen ze kosten en of het loont. Maken en openen kan daar meteen, na een voorbeeld en jouw ja. Omdat geen van beide ongedaan te maken is, staat het uit tot je het toestaat.
 - **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
 - **„Niet aangemeld” terwijl je dat wel bent:** Steam geeft voor zijn communitypagina's een eigen aanmelding uit. Het programma haalt die nu zelf op via zijn aanmeldvenster; eerder stuurde het de aanmelding van de winkel, die Steam daar weigert. Kaarten farmen en de telling van saleartikelen in de evenementhulp hadden dezelfde oorzaak. Heeft het programma nog geen opgeslagen aanmeldvenster, meld je dan nog één keer aan.
 
-### De inventaris heeft een eigen pagina (4.3.6)
+### De inventaris heeft een eigen pagina (1.9.3)
 - **Alles in één lijst:** de nieuwe pagina *Inventaris* in het hoofdvenster toont al je Steam-inventarissen samen: kaarten, achtergronden, emoticons, boosterpacks en de items van je games. Met de waarde na Steams kosten, als lijst of opgeteld per game, en met filters voor game, soort, status en prijs.
 - **Alles eruit:** *Alles wat getoond wordt verkopen* biedt aan wat je filter overlaat. Eerst zie je elk item, het aantal stuks en wat je na de kosten krijgt; zonder jouw ja wordt er niets verkocht. Afhankelijk van het account wil Steam daarna elke aanbieding bevestigd zien in de telefoon-app. Het programma zegt het je, maar kan het niet voor je doen.
 - **Favorieten blijven:** *Beschermen / vrijgeven* voorkomt dat een item wordt verkocht, in edelstenen veranderd of geopend. *Items van deze game nooit verkopen* slaat een hele game over. Wat duurder is dan een prijs die jij instelt (standaard 2), wordt alleen per stuk aangeboden.
 - **Eigen regels:** laagste prijs, exemplaren die blijven, soorten, daglimieten, pauzes, kolommen en dubbelklik stel je op de pagina zelf in. Het marktvenster houdt zijn eigen, voorzichtigere regels. De lijst kan als CSV-bestand worden opgeslagen.
 - **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
 
-### Het prijsverloop van de hele markt (4.8.2)
+### Het prijsverloop van de hele markt (2.4.4)
 - **‘Prijsverloop van de hele markt’ (standaard uit):** laadt wat elk van de ongeveer 460.000 voorwerpen heeft gekost sinds het bestaat: eerst die van jou, langzaam en zonder je aanmelding. Dat kost ruwweg zes tot zeven weken looptijd en een halve gigabyte; het programma rekent beide uit voordat het begint. Het gaat na elke herstart verder, kan worden gepauzeerd en wacht zolang je inventaris of de marktlijst laadt. Bereik, volgorde, periode, tempo en grootte zijn instelbaar.
 - **‘Hoe vaak bijwerken’:** je eigen voorwerpen (elke dag) en de hele markt (elke 7 dagen, eerst 30) hebben nu elk een eigen interval, van dagelijks tot jaarlijks of alleen met de hand. Voordat de hele markt elke dag wordt geladen, waarschuwt het programma met cijfers: ongeveer 14 GB download per maand.
 - **Eén keer geladen, gratis aangevuld:** daarna voegt elke update van de marktlijst de nieuwe prijs toe. De marktweergave heeft een kolom van 30 dagen, en een grafiek opent zonder Steam opnieuw te vragen.
 
-### Dubbele ruilkaarten ruilen met vrienden (5.0.3)
+### Dubbele ruilkaarten ruilen met vrienden (2.6.5)
 - **“Kaarten ruilen” in de inventaris:** het programma vergelijkt je dubbele kaarten met de openbare inventarissen van je vrienden en toont ruilen één tegen één, altijd hetzelfde spel en dezelfde soort. Andere mensen voeg je toe met hun ruillink.
 - **Het kijkt alleen:** het programma verstuurt, accepteert of bevestigt nooit een aanbod. Het toont de precieze lijst en opent de ruilpagina van Steam in je browser; je stelt het aanbod zelf samen, verstuurt en bevestigt het. Een bericht voor de chat staat klaar om te kopiëren.
 - **“Kaarten ruilen” in de instellingen:** wat ieder mag krijgen, hoeveel exemplaren blijven, glanskaarten, voltooide badges, prijsgrens, overgeslagen spellen en de pauze tussen twee inventarissen. In een smal venster toont de inventaris nu een lijst in plaats van afgesneden tabbladen.
 
-### Een volglijst met prijsalarm voor de Steam-markt (4.9.9)
+### Een volglijst met prijsalarm voor de Steam-markt (2.6.1)
 - **“Volglijst” in de inventaris:** zet er voorwerpen op met een rechtermuisklik, uit je inventaris of de hele markt, of met de link van een marktpagina. Per voorwerp kies je een laagste en hoogste gewenste prijs, een verandering in procenten, de periode en een eigen interval.
 - **Het meldt alleen:** het alarm koopt en verkoopt nooit iets en vraagt Steam zonder je aanmelding. Het meldt zich één keer, is weer klaar als de prijs is teruggegaan en komt op de pc en de telefoon. In de stille uren wacht het tot die voorbij zijn.
 - **“Prijsalarm” in de instellingen:** hoe vaak het controleert, welke prijs telt, hoeveel controles achter elkaar nodig zijn, herinneringen, stille uren en de pauze tussen twee vragen. Wordt het Steam te veel, dan gaat het vanzelf langzamer.
 
-### De inventaris onthoudt alles (4.7.6)
+### De inventaris onthoudt alles (2.3.8)
 - **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
 - **‘Prijsverloop’:** rechtsklikken op een voorwerp toont de grafiek met verkochte aantallen; daarnaast zijn er een kolom met de trend over 30 dagen en export als CSV. ‘Waardeverloop’ laat zien wat je inventaris van dag tot dag waard was.
 - **‘Hele markt’ (standaard uit):** zet ongeveer 460.000 voorwerpen met prijs en aanbiedingen in de cache en maakt ze doorzoekbaar. Er wordt langzaam en zonder je aanmelding gevraagd, de plek wordt onthouden en pauzeren kan altijd. Alle grenzen zijn instelbaar.
 
-### Een logboek voor de inventaris (4.7.8)
+### Een logboek voor de inventaris (2.4.0)
 - **Elk item heeft een verloop (standaard uit):** eenmaal aan noteert elke lezing van de inventaris met datum en tijd wat nieuw, weg, meer, minder, duurder of goedkoper is. Geeft Steam de inventaris van een spel niet af, dan telt die niet als weg. De tijd daarvoor is niet in te halen.
 - **‘Verloop’:** een nieuwe weergave toont alle veranderingen; ‘Wat er op een dag was’ laat zien wat je op een willekeurige dag had en wat het toen waard was. Rechtsklikken op een item en ‘Aantal en prijs in de tijd’ toont de grafiek, de lijst en de export als CSV.
 - **Jij kiest hoe lang:** 3, 7, 14 of 30 dagen, 3 of 6 maanden, 1 jaar, alles of een eigen aantal dagen; voor alle items of voor één item. Bij een kortere tijd wordt gevraagd voordat oudere regels verdwijnen. De inventaris kan elke 24 uur vanzelf worden gelezen, zodat geen dag ontbreekt.
 - **Grafieken** van prijzen en waarde bieden nu ook 3, 7 en 14 dagen en 6 maanden.
 
-## 💖 Verlanglijst en koopjesalarm (3.1.9)
+### De hele inventaris verkopen in je eigen tempo (3.2.5)
+
+- **Jij bepaalt het tempo:** vóór een verkoop vraagt het voorbeeld hoe vaak een item wordt aangeboden: elke 5, 10, 15, 30 of 60 seconden, of elk getal van 2 seconden tot 1 uur (standaard 10). Je ziet meteen hoelang alles duurt en wanneer het klaar is.
+- **Zodat Steam Guard het bijhoudt:** als je wilt een langere pauze na een aantal items, wachten zolang te veel aanbiedingen onbevestigd zijn, en zelf de volgorde kiezen (zoals in de lijst, duurste of goedkoopste eerst, spel voor spel). Bevestigen doe je nog steeds zelf, in de Steam-app.
+- **Altijd pauzeren:** een balk toont wat is aangeboden, wanneer het volgende item komt en hoelang het nog duurt. Je kunt halverwege pauzeren, doorgaan, stoppen of het tempo wijzigen. Wat al is aangeboden, blijft aangeboden.
+- **Android en iPhone:** terwijl de pc verkoopt, toont de startpagina hetzelfde met pauze, stop en tempo. De telefoon start nooit een verkoop en bevestigt er ook geen.
+
+## 💖 Verlanglijst en koopjesalarm (0.7.5)
 *Verlanglijst …* op het tabblad Free Packages: je verlanglijst met prijzen van vandaag, kortingen en einde van de actie. Het **koopjesalarm** kijkt elke N uur (`wishlist_check_hours`) en schrijft een logregel als een game je minimale korting (`wishlist_min_discount`, standaard 50 %) of prijsgrens (`wishlist_max_price`) haalt. Elke prijs wordt één keer gemeld.
 
-## 📅 Releasekalender (5.1.9)
+## 📅 Releasekalender (2.8.1)
 Toont wanneer de games op je Steam-verlanglijst uitkomen en waarschuwt je vooraf. Van sommige games noemt Steam de precieze dag, van andere alleen de maand, het kwartaal of het jaar; die staan onder de maand, want de kalender verzint nooit een dag. Aanmelden is niet nodig, maar de verlanglijst moet openbaar zijn of er moet een Web API-sleutel zijn ingevuld.
 
 - **Je verlanglijst als kalender:** *Gratis pakketten → Releasekalender* toont elke game met plaatje op de dag dat hij uitkomt, maand voor maand of als lijst met aftelling. Eén klik opent de winkelpagina.
@@ -71,104 +78,111 @@ Toont wanneer de games op je Steam-verlanglijst uitkomen en waarschuwt je vooraf
 - **Verzint nooit een dag:** noemt Steam alleen een maand, kwartaal of jaar, dan staat de game onder de maand en niet op een verzonnen datum.
 - **Om mee te nemen:** alle exacte dagen zijn op te slaan als kalenderbestand voor Google Agenda, Outlook of de telefoon. Inloggen hoeft niet, maar de verlanglijst moet openbaar zijn of er moet een Web API-sleutel zijn ingevuld.
 
-## 🔑 Keys activeren (3.1.8)
+## 🔑 Keys activeren (0.7.4)
 Plak veel Steam-keys tegelijk; het programma activeert ze één voor één en houdt rekening met Steams limiet. De resultatenlijst (`keys_redeemed.json`) bewaart keys alleen **gemaskeerd**.
 
-## 💾 Savegames (3.2.2)
+## 💾 Savegames (0.7.8)
 Toont elke game met Steam Cloud-saves op deze pc. Maak een back-up van gekozen of alle games als ZIP, bewaar de nieuwste N per game (`savegame_keep`) en zet elke back-up terug. Vóór elk terugzetten worden de huidige bestanden eerst geback-upt. Naar een andere pc: kopieer de back-upmap, kies die daar, zet terug.
 
-**Savegames buiten Steam Cloud (3.8.2):** met de Ludusavi-database (open manifest, op verzoek gedownload, in de cache, wekelijks via ETag bijgewerkt) vindt het venster ook saves in AppData, Documenten, de spelmap en het register. Elke locatie wordt overdraagbaar opgeslagen (`<winAppData>/…`). Opties: games, locaties, andere systemen, Proton, register, veiligheidsremmen – basisweergave plus „Geavanceerd”. Licentie: Ludusavi Manifest MIT, gegevens PCGamingWiki CC BY-NC-SA 3.0.
+**Savegames buiten Steam Cloud (1.3.9):** met de Ludusavi-database (open manifest, op verzoek gedownload, in de cache, wekelijks via ETag bijgewerkt) vindt het venster ook saves in AppData, Documenten, de spelmap en het register. Elke locatie wordt overdraagbaar opgeslagen (`<winAppData>/…`). Opties: games, locaties, andere systemen, Proton, register, veiligheidsremmen – basisweergave plus „Geavanceerd”. Licentie: Ludusavi Manifest MIT, gegevens PCGamingWiki CC BY-NC-SA 3.0.
 
-**Savegame-editor (3.8.4):** *✏ Savegame bewerken…* opent de savebestanden van het gekozen spel en wijzigt losse waarden: JSON, INI/CFG, XML, plist, SQLite, Unity-PlayerPrefs in het register en gzip/zlib-saves in hun eigen formaat, de rest als hex (zoeken naar getallen en tekst, bytes wijzigen). Alleen gewijzigde waarden worden geschreven, de rest blijft byte voor byte. Vóór elke keer opslaan wordt het bestand gekopieerd naar `savegames/editor/<AppID>/` (*Ongedaan maken* zet het terug); heeft het spel het bestand intussen gewijzigd, dan wordt er niets geschreven. Sluit eerst het spel. 22 opties (`save_editor_*`).
+**Savegame-editor (1.4.1):** *✏ Savegame bewerken…* opent de savebestanden van het gekozen spel en wijzigt losse waarden: JSON, INI/CFG, XML, plist, SQLite, Unity-PlayerPrefs in het register en gzip/zlib-saves in hun eigen formaat, de rest als hex (zoeken naar getallen en tekst, bytes wijzigen). Alleen gewijzigde waarden worden geschreven, de rest blijft byte voor byte. Vóór elke keer opslaan wordt het bestand gekopieerd naar `savegames/editor/<AppID>/` (*Ongedaan maken* zet het terug); heeft het spel het bestand intussen gewijzigd, dan wordt er niets geschreven. Sluit eerst het spel. 22 opties (`save_editor_*`).
 
-**Nieuw hoofdtabblad *💾 Savegames* (3.9.0):** elk spel uit je bibliotheek in één lijst, met daarnaast de savegames die op deze pc gevonden zijn (Steam Cloud-mappen en Ludusavi-locaties): bron, bestanden, grootte, laatste wijziging en de back-ups tot nu toe. Zoek op naam of AppID, toon alle spellen, alleen met of alleen zonder savegame, en sorteer op naam, laatste wijziging, grootte of AppID – wat er ook idlet. *✏ Savegame bewerken…*, *💾 Nu back-uppen*, *📂 Map openen* en *Locaties tonen* werken op het gekozen spel; *📄 Willekeurig bestand openen…* opent een savegame die de zoekfunctie niet vond. Voorheen zat de editor vier klikken diep onder *Instellingen → Extra's → Savegames*. *✏ Savegame bewerken…* opent de editor direct voor dat spel, *🗂 Savegames …* opent het back-upvenster met het spel al geselecteerd. automatisch zoeken bij het openen van het tabblad, ook savegames van spellen buiten de bibliotheek tonen, back-ups tonen en wat een dubbelklik doet (bewerken, locaties, map, back-up). Opgeslagen in `config.json` (`savetab_*`).
+**Nieuw hoofdtabblad *💾 Savegames* (1.4.7):** elk spel uit je bibliotheek in één lijst, met daarnaast de savegames die op deze pc gevonden zijn (Steam Cloud-mappen en Ludusavi-locaties): bron, bestanden, grootte, laatste wijziging en de back-ups tot nu toe. Zoek op naam of AppID, toon alle spellen, alleen met of alleen zonder savegame, en sorteer op naam, laatste wijziging, grootte of AppID – wat er ook idlet. *✏ Savegame bewerken…*, *💾 Nu back-uppen*, *📂 Map openen* en *Locaties tonen* werken op het gekozen spel; *📄 Willekeurig bestand openen…* opent een savegame die de zoekfunctie niet vond. Voorheen zat de editor vier klikken diep onder *Instellingen → Extra's → Savegames*. *✏ Savegame bewerken…* opent de editor direct voor dat spel, *🗂 Savegames …* opent het back-upvenster met het spel al geselecteerd. automatisch zoeken bij het openen van het tabblad, ook savegames van spellen buiten de bibliotheek tonen, back-ups tonen en wat een dubbelklik doet (bewerken, locaties, map, back-up). Opgeslagen in `config.json` (`savetab_*`).
 
-**Savegames in gewone taal, cheatmenu en mods (4.0.0):**
+**Savegames in gewone taal, cheatmenu en mods (1.5.7):**
 - **Geld in plaats van wartaal:** geld, ervaring, koekjes of orbs staan er als gewone waarden, met snelknoppen (+1.000.000, ×10, Max) en kant-en-klare cheats zoals ‘alles repareren’ of ‘alle vaardigheden’. Eerste games: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
 - **🎮 Cheats & gewone taal:** deze nieuwe knop op het tabblad Savegames toont ook de codes, consoleopdrachten en startopties van de games zelf (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 games in totaal) en zet een voltooide savegame op zijn plaats (Tomb Raider 2013, Just Cause 2).
 - **Mods uit hun eigen GitHub-repository:** met één klik geïnstalleerd, bijgewerkt en verwijderd, als eerste het Buckshot Mod Menu. Een setup start alleen als de controlesom klopt met die van GitHub.
 - **Alleen offline:** onlinegames en games met anti-cheat blijven vergrendeld. Elke savegame wordt vóór een wijziging gekopieerd en daarna opnieuw gelezen. De truckwaarden zijn met echte savegames gecontroleerd, maar nog niet in de draaiende game. Opties: `cheats_*` in `config.json`, ook eigen gamebeschrijvingen.
 
-**Savegames van spellen die niet van Steam zijn, veiliger register (4.9.3):**
+**Savegames van spellen die niet van Steam zijn, veiliger register (2.5.5):**
 - **Spellen die niet van Steam zijn:** Het tabblad met savegames vindt nu ook die van spellen die je zelf aan Steam hebt toegevoegd en van spellen in mappen die je opgeeft. Het zoekt ze op in de Ludusavi-database (ongeveer 2.700 spellen die niet op Steam staan, plus spellen die ook elders bestaan).
 - **Eigen spellen:** Voor alles wat geen enkele lijst kent, voer je een naam in en kies je de mappen of bestanden. Back-ups maken en terugzetten werkt zoals bij elk ander spel. Hele schijven en mappen zoals Documenten worden geweigerd.
 - **Register veilig terugzetten:** Vóór het terugzetten worden nu ook de huidige registersleutels geback-upt, en de vraag noemt de sleutels. Alleen sleutels die de database aan dit spel toewijst, worden geschreven; al het andere in een back-up blijft buiten. Is een deel van de back-up beschadigd, dan verandert er helemaal niets.
 - **Geen halve waarden meer:** Unity-spellen bewaren sommige getallen in een ongewone vorm die back-ups vroeger doormidden sneden. Ze blijven nu byte voor byte behouden. Nieuwe opties: ook sleutels voor alle gebruikers, nieuwere waarden houden of precies terugzetten, maximale grootte. Registersavegames van spellen die op Linux via Proton draaien, zijn nog niet inbegrepen.
 
-## 💽 Schijfruimte en installaties (3.2.0)
+## 💽 Schijfruimte en installaties (0.7.6)
 Elke Steam-bibliotheekmap met vrije ruimte, elke geïnstalleerde game op grootte en laatst gespeeld, *Map openen*, *Verwijderen in Steam*. **Restanten** (shader-cache, workshopbestanden, afgebroken downloads van verdwenen games) gaan alleen naar de **prullenbak** – nooit definitief verwijderd, nooit een gamemap.
 
-## 🗂 Collecties opruimen (3.2.4, optioneel)
+## 🗂 Collecties opruimen (0.8.0, optioneel)
 Maakt extra Steam-collecties volgens regels die je aanvinkt: genre, speeltijdgroepen, geïnstalleerd, gratis licenties, 100 % prestaties. **Standaard gebeurt er niets.** Je eigen collecties worden nooit aangeraakt – het programma schrijft alleen collecties met zijn eigen voorvoegsel (`SIA · `). Steam moet gesloten zijn; eerst wordt een back-up gemaakt, *Back-up terugzetten* maakt het ongedaan.
 
-### Collecties die zichzelf vullen met regels (3.9.6)
+### Collecties die zichzelf vullen met regels (1.5.3)
 - **“Alle demo's”, “alles met 100 % achievements”, “alles vanaf 90 % beoordeling”:** in *🏷 Collecties opruimen* houdt elke regel één Steam-collectie gevuld – of één per genre, hoofdtag, beoordeling, soort, releasejaar of ontwikkelaar.
 - **Sjablonen en regeleditor:** 16 kant-en-klare regels onder *Uit sjabloon*, of eigen regels uit 28 voorwaarden (soort, genre, tags, beoordeling, achievements, speeltijd, prijs, Steam Deck, eigen collecties …), gekoppeld met “alle” of “minstens één”. Minimale grootte, “alleen de beste 20” en uitzonderingen staan onder *Geavanceerd*; hoeveel games passen, zie je live.
 - **Niets zonder voorbeeld en back-up:** het voorbeeld noemt elke game die erbij komt (＋) of eruit gaat (−), alleen gewijzigde collecties worden geschreven en de back-up wordt eerst met het origineel vergeleken. Zolang storegegevens ontbreken, is schrijven geblokkeerd. Je eigen collecties worden nooit aangeraakt.
-- **In de collectieregels (4.3.3):** uitspeeltijd, het deel dat je al gespeeld hebt, dagen sinds je laatst speelde en ProtonDB zijn nieuwe voorwaarden, dus “geverifieerd voor Steam Deck en onder 10 uur” is één regel. Nieuwe sjablonen zijn onder andere *Gemeesterd* (100 % achievements en langer gespeeld dan uitspelen duurt) en *Gestopt* (begonnen, niet af en maandenlang niet aangeraakt). ProtonDB wordt spel voor spel gevraagd, en alleen voor spellen die aan alle andere voorwaarden voldoen. Antwoorden blijven bewaard. Zolang een score ontbreekt, is het schrijven van collecties geblokkeerd, zodat er geen spel per ongeluk uitvalt. Uitspeeltijden komen van IGDB met je eigen gratis sleutel of uit tijden die je zelf hebt ingevuld.
+- **In de collectieregels (1.9.0):** uitspeeltijd, het deel dat je al gespeeld hebt, dagen sinds je laatst speelde en ProtonDB zijn nieuwe voorwaarden, dus “geverifieerd voor Steam Deck en onder 10 uur” is één regel. Nieuwe sjablonen zijn onder andere *Gemeesterd* (100 % achievements en langer gespeeld dan uitspelen duurt) en *Gestopt* (begonnen, niet af en maandenlang niet aangeraakt). ProtonDB wordt spel voor spel gevraagd, en alleen voor spellen die aan alle andere voorwaarden voldoen. Antwoorden blijven bewaard. Zolang een score ontbreekt, is het schrijven van collecties geblokkeerd, zodat er geen spel per ongeluk uitvalt. Uitspeeltijden komen van IGDB met je eigen gratis sleutel of uit tijden die je zelf hebt ingevuld.
 
 ## 🧹 Steam-restanten
 Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijderde games (standaard aan, `cleanup_steam_leftovers`). Knoppen *Steam-restanten nu opruimen* en *Steam herstarten*.
 
-## 👥 Steam-accounts (4.0.2)
+## 👥 Steam-accounts (1.5.9)
 - **Eén klik in plaats van inloggen:** *Instellingen → Steam-accounts* toont de accounts die Steam op deze pc al onthoudt. Het programma stopt wat er loopt, sluit Steam, stelt het andere account in en start Steam opnieuw. Wachtwoorden worden nooit gelezen, gevraagd of opgeslagen.
 - **Elk account houdt zijn eigen spullen:** voltooide games, geschiedenis van Free Packages, instellingen voor speeltijd en achievements, uitsluitingen, Web API-sleutel en winkellogin horen bij één account en komen ermee terug. Jij kiest wat gescheiden blijft. Wisselt het ene programma, dan volgt het andere.
 - **Er gaat niets verloren:** de twee Steam-instellingen worden vóór elke wissel geback-upt en bij een fout teruggezet, een door een crash onderbroken wissel wordt bij de volgende start afgemaakt, en daarna controleert het programma wie er echt is ingelogd.
 - **Na de wissel** start er standaard niets; als je wilt wat er eerder liep of wat het laatst op dat account liep. Onder *Geavanceerd*: wachttijden, aantal back-ups, offlinemodus, Steam geminimaliseerd starten, inlognamen tonen (`account_*` in `config.json`).
 - Account toevoegen: kies in Steam “Van account wisselen” (niet “Afmelden”), meld je één keer aan en vink “Mij onthouden” aan.
 
-## 🎪 Steam-evenementen (4.0.5)
+## 🎪 Steam-evenementen (1.6.2)
 - **Wat loopt er en wat staat nog open:** *Instellingen → Steam-evenementen* toont de huidige Steam-uitverkoop, hoeveel van de gratis items je al hebt, wat er vandaag is gedaan en de data van de volgende uitverkopen, festivals en Next Fest.
 - **Eerst alleen een herinnering:** standaard laat het programma het je alleen weten, op deze pc en op de telefoon, en elk bericht komt één keer. Als je het toestaat, loopt het elke dag je ontdekkingslijst door, maar alleen zolang de uitverkoop er iets voor geeft en met een pauze na elk spel. Ook de gratis sticker van de dag neemt het mee, als die er is.
 - **Nooit geld, punten of stemmen:** er wordt niets gekocht, er worden geen punten uitgegeven en je stem bij de Steam Awards blijft van jou. Spellen uit de lijst gelden daarna als bekeken. Verandert Steam iets, dan zegt het programma dat en stopt het in plaats van te gokken.
 - **Veel opties** onder *Geavanceerd*: welke lijst, hoeveel per dag, pauze, tijdstip, welke berichten, hoeveel dagen vooraf (`event_*` in `config.json`). Beide programma's delen de voortgang, niets gebeurt dubbel. Getest met een nagebootste Steam; de stappen met login hebben nog niet op een echt account gedraaid.
-- De telefoon heeft app-versie 4.0.5 nodig en toont het bericht in de taal van het pc-programma. De hulp werkt in de vensters van beide programma's, niet in de servermodus.
+- De telefoon heeft app-versie 1.6.2 nodig en toont het bericht in de taal van het pc-programma. De hulp werkt in de vensters van beide programma's, niet in de servermodus.
 
-## 📸 Screenshots en Workshop-bestanden in één venster (4.0.6)
+## 📸 Screenshots en Workshop-bestanden in één venster (1.6.3)
 - **Alle screenshots op deze pc:** per spel gesorteerd, met voorbeeld, zoeken, filters en grootte. De spelnamen komen van je pc, dus het werkt ook offline.
 - **Verwijderen met vangnet:** Steam moet gesloten zijn, het programma vraagt eerst en elke afbeelding gaat in een back-up-ZIP. Eén klik haalt alles terug, ook de vermelding in de lijst van Steam.
 - **Exporteren en toevoegen:** bewaar afbeeldingen als ZIP of map met leesbare namen, of zet je eigen PNG- en JPG-afbeeldingen in de screenshotlijst van Steam. Het programma uploadt en publiceert niets, dat doe je zelf in Steam.
 - **Workshop:** elk gedownload item met naam, grootte en toestand: actueel, nieuwere versie wacht, ontbreekt, uit de Workshop verwijderd. Resten van spellen die niet meer geïnstalleerd zijn gaan na een vraag naar de prullenbak.
 - **Opties:** `shots_*` en `workshop_*` in `config.json`. Tot nu toe alleen getest met verzonnen Steam-mappen, niet met een echte.
 
-## 🖼️ Afbeeldingen van de hele Steam-winkel vooraf (4.1.7)
+## 🖼️ Afbeeldingen van de hele Steam-winkel vooraf (1.7.4)
 - **De hele winkel op je schijf:** een optie in de instellingen laadt de afbeeldingen van alle pagina's in de Steam-winkel in één bestand. Zoeken in de winkel en Free Packages tonen hun afbeeldingen dan meteen, ook zonder internet. Standaard uit.
 - **Je kent de grootte voordat je begint:** het programma laadt een paar echte afbeeldingen en zegt hoeveel ruimte en tijd de rest nodig heeft. Gemeten in december 2026 voor de hele winkel: ongeveer 12 GB in normale grootte, 3 GB klein, 25 GB groot, enkele uren op de achtergrond.
 - **Jij kiest:** de hele winkel, alleen je bibliotheek of alleen je verlanglijst; games, DLC's, demo's en meer; grootte, map, limiet in GB, snelheid en tijdstip (`spic_*`). Het pauzeert terwijl je zelf speelt.
 - **Stoppen en verdergaan:** pauzeer wanneer je wilt, na een herstart gaat het verder waar het gebleven was. Beide programma's delen het bestand en laden nooit twee keer dezelfde afbeelding. Voor het verwijderen wordt altijd gevraagd.
 - **Meer geheugen voor afbeeldingen:** 256 MB in plaats van 64, tot 8 GB (`qt_pic_memory_mb`).
 
-## 🗃️ Jaaroverzicht (4.4.1)
+## 🗃️ Jaaroverzicht (1.9.8)
 - **Het personeelsdossier van je pc:** de knop *Jaaroverzicht* op de statistiekpagina opent een dossier met vijf bladen: Prikkaart, Diensten, Taken, Eervol, Getuigschrift. Elk blad kan als afbeelding worden opgeslagen.
 - **Alleen wat bewezen is:** het telt vastgelegde sessies en de ontgrendeltijden van Steam, schat niets en vermeldt vanaf welke dag er gegevens zijn. Bij de eerste start leest het oudere sessies uit het eigen logboek van het programma. Bij meerdere Steam-accounts slaat het dat over, omdat het logboek niet zegt van wie een sessie was.
 - **Beide programma's schrijven mee:** welk spel wanneer draaide en wanneer een gratis pakket is opgehaald, blijft nu voorgoed bewaard in één klein bestand per jaar in de gegevensmap (`play_history_2026.json`). Het blijft op je computer.
 - **Zes opties:** bijvoorbeeld het aantal spellen op de lijst, spelnamen verbergen of nuchtere zinnen in plaats van de knipoog.
 
-**Steam Replay (5.0.6)**
+**Steam Replay (2.6.8)**
 
 - **Een zesde pagina, ‘Steam Replay’:** het jaaroverzicht toont nu ook wat Steam zelf heeft geteld: uren, games, achievements, dagen op rij, uren per maand en de meest gespeelde games, naast wat de app heeft vastgelegd.
 - **Niets geschat:** Steam telt van 1 januari tot en met 14 december op al je apparaten, de app alleen wat hij op deze pc heeft gestart. Dat staat ook op de pagina. Geeft Steam geen cijfers, dan staat er waarom, en een knop opent de Replay op de pagina van Steam.
 - **Eerlijk gezegd:** het uitlezen is getest met echte openbare Replays. Een privé-Replay heeft je Steam-aanmelding of je Web API-sleutel nodig; dat is tot nu toe alleen met een nagebouwde Steam getest.
 
-## 🔎 Store zoeken (3.9.2)
+## 👥 Vergelijken met vrienden (3.1.2)
+Jouw speeltijd naast die van je Steam-vrienden: alle uren, de laatste twee weken en elk gezamenlijk spel. De app ziet alleen wat Steam aan iedereen toont; gesloten profielen staan als privé in de lijst. Wat ze leest, blijft op deze pc.
+
+- **Drie weergaven:** “Vrienden” sorteert iedereen op uren, met jouw plaats en wie er vlak voor en achter je staat. “Eén vriend” zet je naast één persoon, spel voor spel. “Spel voor spel” toont jouw plaats onder alle vrienden die hetzelfde spel hebben.
+- **Voor iedereen dezelfde regel:** je eigen uren worden op dezelfde manier opgevraagd als die van je vrienden, dus niemand krijgt een voorsprong. Zolang er spellen draaien, groeien je uren in de lijst mee.
+- **Waar je het vindt:** de knop “Vergelijken met vrienden” op de pagina *Statistieken*. De app vraagt de vrienden één voor één op, hooguit eens per dag, tenzij je het eerder wilt. Losse personen en losse spellen kun je weglaten.
+
+## 🔎 Store zoeken (1.4.9)
 Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte Steam-catalogus (~200.000 apps). Filters op soort, prijs, korting, achievements, recensies, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever – of een zoekregel als `trofeeën>=5000 prijs<=2`. **Games uit de bibliotheek verbergen** staat standaard aan. Voorinstellingen: *5000+ achievements*, *goedkoopste games voor de game-telling* (echte betaalde games, geen free-to-play, op prijs gesorteerd), *goed beoordeeld en goedkoop* en meer; eigen voorinstellingen opslaan. Kolommen, sortering en limiet onder *Weergaveopties*; export als CSV. De eerste keer haalt de catalogus de extra velden eenmalig op (ongeveer 25 minuten op de achtergrond).
 
-**In de winkelzoekfunctie (4.3.3):** twee nieuwe kolommen, de uitspeeltijd en *ProtonDB* (hoe goed een spel draait onder Linux en op de Steam Deck). Beide kun je sorteren, in het formulier filteren en in de zoekregel typen, bijvoorbeeld `deck:verified beat<=10` of `proton:gold`. De knop *Uitspeeltijden en ProtonDB laden* vraagt de spellen van de huidige zoekopdracht op.
+**In de winkelzoekfunctie (1.9.0):** twee nieuwe kolommen, de uitspeeltijd en *ProtonDB* (hoe goed een spel draait onder Linux en op de Steam Deck). Beide kun je sorteren, in het formulier filteren en in de zoekregel typen, bijvoorbeeld `deck:verified beat<=10` of `proton:gold`. De knop *Uitspeeltijden en ProtonDB laden* vraagt de spellen van de huidige zoekopdracht op.
 
-- **Pakketten naast Games in de winkelzoeker:** elke bundel en elk pakket op Steam (ongeveer 49.500) met het aantal games, hoeveel daarvan nieuw voor je zijn en de prijs per nieuwe game. Met kant-en-klare zoekopdrachten zoals *Goedkoopst per spel* of *Alles tot 1 €*, filters en sortering. De eerste keer laden duurt ongeveer tien minuten, daarna is de lijst er meteen. (4.5.4)
+- **Pakketten naast Games in de winkelzoeker:** elke bundel en elk pakket op Steam (ongeveer 49.500) met het aantal games, hoeveel daarvan nieuw voor je zijn en de prijs per nieuwe game. Met kant-en-klare zoekopdrachten zoals *Goedkoopst per spel* of *Alles tot 1 €*, filters en sortering. De eerste keer laden duurt ongeveer tien minuten, daarna is de lijst er meteen. (2.1.1)
 - **Aanvinken en verzamelen:** vink in beide lijsten games en pakketten aan, bijvoorbeeld alles van 49 cent, en *In de winkelwagen leggen* legt ze samen in je Steam-winkelwagentje. Eerst zie je de lijst met de prijzen van vandaag. Wat je al hebt, wat al in het wagentje ligt of in een aangevinkt pakket zit, blijft weg.
 - **Het programma betaalt nooit:** het vult alleen het wagentje. De aankoop rond je zelf af op de pagina van Steam.
 - **Eerlijke opmerking:** het laden van pakketten en prijzen is met het echte Steam getest. Het vullen van het wagentje met een aangemeld account is tot nu toe alleen met een nagebootst Steam getest.
 
-- **Pakkettencatalogus:** de cache-opties hebben een nieuw blok onder de Steam-catalogus. *De hele pakkettencatalogus cachen* vraagt Steam naar elk pakketnummer dat bestaat en bewaart de antwoorden in `steam_cache.db`: naam, prijs, inhoud en korting van alles in de winkel, plus wat Steam prijsgeeft over pakketten buiten de winkel. Van veel daarvan zegt Steam alleen dat ze bestaan. (4.6.2)
+- **Pakkettencatalogus:** de cache-opties hebben een nieuw blok onder de Steam-catalogus. *De hele pakkettencatalogus cachen* vraagt Steam naar elk pakketnummer dat bestaat en bewaart de antwoorden in `steam_cache.db`: naam, prijs, inhoud en korting van alles in de winkel, plus wat Steam prijsgeeft over pakketten buiten de winkel. Van veel daarvan zegt Steam alleen dat ze bestaan. (2.1.9)
 - **In je eigen tempo:** je start, pauzeert en ververst hem los van al het andere. De eerste ronde duurt ongeveer vijf tot zes uur; na een pauze of herstart gaat hij op dezelfde plek verder. Hij staat uit tot je hem aanzet, en jij kiest hoeveel er wordt geladen.
 - **Blijft vanzelf actueel:** pakketten die in de wijzigingenlijst van Steam staan, worden binnen enkele minuten opnieuw opgevraagd. Daarnaast zijn er korte rondes volgens de regel in de cachetabel en elke 30 dagen een volledige. Verversen wist nooit iets.
 - **Pakketzoeker inbegrepen:** zolang de catalogus aanstaat, gebruikt de pakketzoeker zijn lijst en laadt hij geen eigen lijst meer.
 
-## 🔎 Zoeken in elke kolom (3.0.2)
+## 🔎 Zoeken in elke kolom (0.5.9)
 Elke tabel heeft een zoekveld per kolom: tekst, `!woord` (zonder), `>20`, `<5`, `5..10`, `a | b` (of).
 
-## Berichten naar Discord, Telegram en meer (4.9.8)
+## Berichten naar Discord, Telegram en meer (2.6.0)
 
 Alles staat uit totdat je het aanzet, en je gebruikt je eigen toegang; er zit geen gedeelde dienst tussen. Discord en Telegram kunnen lezen wat daar aankomt. Adressen en tokens worden versleuteld opgeslagen en staan nooit in het logboek.
 
@@ -199,7 +213,7 @@ Als gebeurtenis (steam_idle_message) of webhook kunnen je automatiseringen reage
 
 Voor al het andere dat een webhook aanneemt, zoals n8n, Node-RED, Slack, Mattermost of een eigen script. Buiten je thuisnetwerk moet het adres met https beginnen.
 
-## 🌐 Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is (5.1.6)
+## 🌐 Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is (2.7.8)
 
 - **Een vak op de gamepagina:** in de winkel, in de community en bij de ruilkaarten zie je uren, doel, prestaties en of de game actief is. Eén klik start of stopt hem. Staat hij op je gratis lijst, dan zegt het vak dat ook.
 - **Kleine tekens op de plaatjes:** bij het zoeken, in lijsten en op de startpagina draagt elke game uit je bibliotheek zijn uren. ▶ = actief, ✓ = doel bereikt.

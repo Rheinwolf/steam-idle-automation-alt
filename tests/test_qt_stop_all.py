@@ -1,4 +1,4 @@
-"""v4.4.0: "Stop everything" and "Stop everything and quit" in the Qt window, with real worker processes."""
+"""v1.9.7: "Stop everything" and "Stop everything and quit" in the Qt window, with real worker processes."""
 from __future__ import annotations
 
 import os
@@ -260,7 +260,7 @@ class QtStopTests(unittest.TestCase):
 @unittest.skipUnless(HAVE_QT, "needs PySide6")
 class EndServerModeTest(unittest.TestCase):
     def test_yes_ends_the_running_server_mode(self) -> None:
-        """v4.4.5: the name was missing in window.py, so the window only claimed that it had ended."""
+        """v2.0.2: the name was missing in window.py, so the window only claimed that it had ended."""
         from steam_idle import control
         from steam_idle.qt_ui import window
         client = mock.Mock(kind=control.KIND_SERVER)

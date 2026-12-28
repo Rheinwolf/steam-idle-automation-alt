@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 /// "Name (recommended)" for the default choice – nothing is forced, the default is only marked.
 func rec(_ label: String, _ isDefault: Bool) -> String { isDefault ? "\(label) \(t("ios_recommended"))" : label }
@@ -15,6 +16,8 @@ struct PCSettingsView: View {
     @State private var fleet = false
     @State private var options = false
     @State private var chat = false
+    @State private var blocked = false
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         if let pc = model.current {
@@ -33,15 +36,14 @@ struct PCSettingsView: View {
                     }
                     .listRowBackground(rowBackground)
                 }
-                if model.ping?.canSettings == true {
-                    Section { Button { options = true } label: { Label(t("pcset_title"), systemImage: "slider.horizontal.3") } } footer: { Text(t("pcset_sub")) }
-                        .listRowBackground(rowBackground)
-                } else if model.ping != nil && pc.encrypted && pc.id != Demo.id {
-                    Section(t("pcset_title")) { Text(t("pcset_old")).font(.footnote).foregroundStyle(.secondary) }.listRowBackground(rowBackground)
-                }
+                if model.syncNews { Section { SyncNews() }.listRowBackground(rowBackground) }
                 Section {
                     Toggle(t("push_own_ios"), isOn: Binding(get: { pc.notify }, set: { on in Task { await model.setNotify(pc.id, on) } }))
                     if pc.notify {
+                        if blocked {
+                            Text(t("notify_blocked_ios")).font(.callout).foregroundStyle(Sia.warn)
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { Link(t("allow"), destination: url) }
+                        }
                         if model.push?.enabled == true { Text(t("push_double")).font(.callout).foregroundStyle(Sia.warn) }
                         if model.ping?.canNotifyTest == true {
                             Button { testing = true; Task { await model.testNotify(); testing = false } } label: { Label(t("push_test"), systemImage: "bell.badge") }
@@ -51,6 +53,7 @@ struct PCSettingsView: View {
                 } header: { Text(t("notifications")) } footer: { Text(t("nt_direct")) }
                 .listRowBackground(rowBackground)
                 .task(id: model.openId) { if model.ping?.canPush == true { await model.loadPush() } }
+                .task(id: "\(pc.notify) \(phase)") { blocked = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied } // also back from Settings
 
                 if pc.notify {
                     Section(t("nt_what")) {
@@ -125,6 +128,15 @@ struct PCSettingsView: View {
                     Button(role: .destructive) { askForget = true } label: { Label(t("forget_pc"), systemImage: "trash") }
                 }
                 .listRowBackground(rowBackground)
+
+                // v3.1.5: at the bottom everything that can be set on the PC, and right above it whether all devices share their settings
+                SyncHere()
+                if model.ping?.canSettings == true {
+                    Section { Button { options = true } label: { Label(t("pcset_title"), systemImage: "slider.horizontal.3") } } footer: { Text(t("pcset_sub")) }
+                        .listRowBackground(rowBackground)
+                } else if model.ping != nil && pc.encrypted && pc.id != Demo.id {
+                    Section(t("pcset_title")) { Text(t("pcset_old")).font(.footnote).foregroundStyle(.secondary) }.listRowBackground(rowBackground)
+                }
             }
             .confirmationDialog(t("forget_confirm", pc.name), isPresented: $askForget, titleVisibility: .visible) {
                 Button(t("remove"), role: .destructive) { model.forget(pc.id) }
@@ -138,6 +150,7 @@ struct PCSettingsView: View {
             .task { // for the pictures of the simulator
                 let tab = ProcessInfo.processInfo.environment["SIA_TAB"]
                 if tab == "invite" { await model.loadFleet(); await model.invite(role: "control", minutes: 10, count: 1) }
+                try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
                 try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
                 if tab == "invite" || tab == "phones" { fleet = true }
                 if tab?.hasPrefix("options") == true { options = true }
@@ -157,7 +170,7 @@ struct PCSettingsView: View {
     }
 }
 
-/// One by one or combined (v5.3.4). The PC collects, so this counts for all its phones.
+/// One by one or combined (v2.9.6). The PC collects, so this counts for all its phones.
 struct WhenSection: View {
     @Environment(AppModel.self) private var model
     let at: WhenTo
@@ -190,7 +203,7 @@ struct WhenSection: View {
     }
 }
 
-/// Messages that arrive even when this app is closed: the PC sends them through the free app "ntfy" (v4.3.1).
+/// Messages that arrive even when this app is closed: the PC sends them through the free app "ntfy" (v1.8.8).
 struct PushSection: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
@@ -253,6 +266,7 @@ struct AppSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var advanced = false
     @State private var liveMore = false
+    @State private var voiceMore = false
 
     var body: some View {
         let r = AppPrefs.recommended
@@ -342,7 +356,23 @@ struct AppSettingsView: View {
                         toggle(t("lv_button"), \.liveButton)
                         toggle(t("lv_clock"), \.liveClock)
                     }
-                } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint") + "\n\n" + t(SharedBox.available ? "w_group_ok" : "w_no_group")) }
+                    NavigationLink {
+                        ScrollView { VStack(spacing: 14) { WidgetPage() }.padding() }
+                            .navigationTitle(t("wg_title")).navigationBarTitleDisplayMode(.inline)
+                    } label: { LabeledContent(t("wg_title"), value: t(SharedBox.available ? "wi_ready" : "wi_unsure")) }
+                } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint")) }
+                .listRowBackground(RowBackground())
+
+                Section {
+                    toggle(t("vo_button"), \.voiceButton)
+                    picker(t("vo_ask"), \.voiceAsk, Voice.asks.map { ($0, t("vo_ask_\($0)")) }, r.voiceAsk)
+                    picker(t("vo_lang"), \.voiceLang, [("app", t("vo_lang_app"))] + Voice.languages.map { ($0.app, Voice.name($0.app)) }, r.voiceLang)
+                    DisclosureGroup(t("ios_advanced"), isExpanded: $voiceMore) {
+                        toggle(t("vo_auto"), \.voiceAuto)
+                        toggle(t("vo_local"), \.voiceLocal)
+                        Text(t("vo_local_hint")).font(.footnote).foregroundStyle(.secondary)
+                    }
+                } header: { Text(t("vo_title")) } footer: { Text(t("vo_ask_hint") + "\n\n" + t("vo_privacy_ios")) }
                 .listRowBackground(RowBackground())
 
                 Section {

@@ -43,7 +43,7 @@ TARGET_PRICE = "price"
 # a price (free games, apps, tools, games Steam no longer sells) until the fixed
 # target playtime ``skip_above_hours``
 TARGET_COMBO = "combo"
-# beat: as long as people need to finish the game (v4.0.7, see ``beat_times``); it only shares the
+# beat: as long as people need to finish the game (v1.6.4, see ``beat_times``); it only shares the
 # registry of targets below
 TARGET_BEAT = "beat"
 TARGET_MODES = (TARGET_HOURS, TARGET_PRICE, TARGET_COMBO, TARGET_BEAT)
@@ -215,7 +215,7 @@ def save_cache(path: Path, cache: Mapping[int, StorePrice]) -> None:
     for appid, p in sorted(cache.items()):
         apps[str(appid)] = {"final": p.final, "regular": p.regular, "free": p.free,
                             "lowest": p.lowest, "currency": p.currency, "t": round(p.fetched, 1)}
-    cache_store.save(path, {"version": 1, "apps": apps})   # v3.7.4: steam_cache.db (creates the folder)
+    cache_store.save(path, {"version": 1, "apps": apps})   # v1.3.1: steam_cache.db (creates the folder)
 
 
 def load_own(path: Path) -> dict[int, float]:

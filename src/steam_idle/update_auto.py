@@ -1,4 +1,4 @@
-"""Automatic updates like on a phone: off, load only, or install by itself (v4.2.0).
+"""Automatic updates like on a phone: off, load only, or install by itself (v1.7.7).
 
 Loading and swapping are old friends (:mod:`updater`, :mod:`self_update`), and the running games
 survive a change (:mod:`handoff`). What was missing is the question a polite waiter asks himself:
@@ -28,7 +28,7 @@ FREE_TRIAL = 20.0           # a trial claim in the middle of the wait does not c
 
 
 def mode_from(raw: Mapping) -> str:
-    """The level of a config.json; one written before v4.2.0 only knows the two old switches."""
+    """The level of a config.json; one written before v1.7.7 only knows the two old switches."""
     mode = raw.get("update_mode")
     if mode in MODES:
         return mode

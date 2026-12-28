@@ -1,8 +1,8 @@
 """The picture database: every game picture of every window, in one file.
 
-The lists put each picture they fetch in here (:meth:`Archive.keep`, v4.5.7; before, they had a folder
+The lists put each picture they fetch in here (:meth:`Archive.keep`, v2.1.4; before, they had a folder
 of their own, ``cover_cache``, and the same picture could be loaded twice). Whoever has room to spare
-can let the app collect the pictures of all games, DLC, demos ... in the background as well (v4.1.7,
+can let the app collect the pictures of all games, DLC, demos ... in the background as well (v1.7.4,
 off by default): some 290,000 of them, about 12 GB in the normal size.
 
 They live in **one** database file (``store_pictures.db``) and not in a folder: hundreds of thousands
@@ -93,7 +93,7 @@ REPLAN_SECONDS, REPLAN_SOON = 6 * 3600.0, 600.0
 NORMAL = SIZES.index("normal")       # the size the lists fetch
 OLD_PICTURE = re.compile(r"[1-9]\d{0,9}\.jpg", re.ASCII)
 OLD_PART = re.compile(r"\d{1,10}\.jpg\.[0-9A-Za-z_-]{1,40}\.tmp", re.ASCII)
-OLD_BATCH = 50                       # single files from before v4.5.7 taken over at once
+OLD_BATCH = 50                       # single files from before v2.1.4 taken over at once
 NONE_DAYS = 14                       # ask again for apps without a picture
 
 # states of the archive; texts: "spic_st_<state>"
@@ -320,7 +320,7 @@ class Archive:
         con.execute("CREATE TABLE IF NOT EXISTS pics(appid INTEGER PRIMARY KEY, state INTEGER NOT NULL, "
                     "size INTEGER NOT NULL, ver TEXT NOT NULL, at INTEGER NOT NULL, q INTEGER NOT NULL)")
         con.execute("CREATE TABLE IF NOT EXISTS data(appid INTEGER PRIMARY KEY, body BLOB NOT NULL)")
-        # v4.5.7: what the lists know about a game: src "sgdb" (with the author) or "none" (when, asked where)
+        # v2.1.4: what the lists know about a game: src "sgdb" (with the author) or "none" (when, asked where)
         con.execute("CREATE TABLE IF NOT EXISTS notes(appid INTEGER PRIMARY KEY, src TEXT NOT NULL, "
                     "t INTEGER NOT NULL, places TEXT NOT NULL, author TEXT NOT NULL)")
 
@@ -373,7 +373,7 @@ class Archive:
                         return None
                     eye = self._connect()
                     try:
-                        self._tables(eye)            # a file from before v4.5.7 has no notes yet
+                        self._tables(eye)            # a file from before v2.1.4 has no notes yet
                     except sqlite3.Error:
                         eye.close()
                         raise
@@ -422,7 +422,7 @@ class Archive:
                             (appid, now, q))
             con.executemany("UPDATE pics SET at=? WHERE appid=?", [(now, a) for a in same])
 
-    # -- the counter for the lists (v4.5.7) ---------------------------------------------------------
+    # -- the counter for the lists (v2.1.4) ---------------------------------------------------------
     def keep(self, appid: int, body: bytes, author: Optional[str] = None) -> None:
         """A picture a list has fetched. It counts as loaded: the worker does not fetch it once more."""
         with self._writing() as con:
@@ -576,7 +576,7 @@ class Archive:
             self.close()
 
 
-# -- the single files from before v4.5.7 ----------------------------------------------------------------------
+# -- the single files from before v2.1.4 ----------------------------------------------------------------------
 def _old_folder(folder: Path) -> str:
     """The old folder itself, reached through a checked file path."""
     return os.path.dirname(_inside(folder, NOTES_FILE))
@@ -929,7 +929,7 @@ class StorePictures:
         self._lock = threading.RLock()
         self._status = Status()
         self._worker: Optional[Worker] = None
-        self.held = False           # v4.4.0: "Stop everything" was pressed
+        self.held = False           # v1.9.7: "Stop everything" was pressed
         self._next = 0.0                             # when to start again
         self._why = ""                               # how the last run ended
         self._used: Optional[dict[str, Any]] = None
@@ -938,7 +938,7 @@ class StorePictures:
         self._moving_failed = 0.0
         self._chosen: tuple = ()
         self._wish: tuple[float, tuple[int, ...]] = (-1.0, ())
-        self._taking: Optional[threading.Thread] = None      # v4.5.7: the old single files come in
+        self._taking: Optional[threading.Thread] = None      # v2.1.4: the old single files come in
         self._taken, self._take_next = "", 0.0
         self.archive = Archive(self._place() / FILE_NAME, clock)
 
@@ -999,7 +999,7 @@ class StorePictures:
 
         threading.Thread(target=work, name="store-pictures-move", daemon=True).start()
 
-    # -- the old single files (v4.5.7) --------------------------------------------------------------------
+    # -- the old single files (v2.1.4) --------------------------------------------------------------------
     def _take_over(self) -> None:
         """Once per start and folder: what still lies in ``cover_cache`` moves into the database."""
         folder = Path(cfg.CACHE_DIR) / FOLDER
@@ -1245,7 +1245,7 @@ class StorePictures:
         self._show(done=0, total=0, files=0, size=0)
 
     def hold(self, on: bool) -> None:
-        """The file is being copied to another folder (v4.2.6): load nothing meanwhile. Not in the window thread."""
+        """The file is being copied to another folder (v1.8.3): load nothing meanwhile. Not in the window thread."""
         self._held = on
         if on:
             self._halt(30.0)

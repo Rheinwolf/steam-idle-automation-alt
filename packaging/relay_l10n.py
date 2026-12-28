@@ -1,4 +1,4 @@
-"""Write the texts of the letter box into the phone apps (v4.5.9).
+"""Write the texts of the letter box into the phone apps (v2.1.6).
 
     python packaging/relay_l10n.py && python packaging/gen_mobile_strings.py
 

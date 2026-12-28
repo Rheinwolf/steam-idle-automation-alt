@@ -1,4 +1,4 @@
-"""The change log inside the program (v4.1.4): every version, in the language of the program.
+"""The change log inside the program (v1.7.1): every version, in the language of the program.
 
 The change logs lie translated in the repository (``docs/i18n/<language>/CHANGELOG*.md``). They are
 read from the tag of the version in question, kept in the cache folder (loaded in the background as
@@ -27,9 +27,9 @@ SHARED = "shared"
 OWN = "python"
 FILES = {SHARED: "CHANGELOG.md", "python": "CHANGELOG-Python.md", "flutter": "CHANGELOG-Flutter.md",
          "mobile": "CHANGELOG-Mobile.md"}
-LAST_FLUTTER = "4.7.0"                      # up to this version there was a second program for the PC
+LAST_FLUTTER = "2.2.8"                      # up to this version there was a second program for the PC
 LANGUAGES = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
-CACHE_FILE = "changelog_cache.json"         # a document in steam_cache.db since v4.5.6; an old file is taken over once
+CACHE_FILE = "changelog_cache.json"         # a document in steam_cache.db since v2.1.3; an old file is taken over once
 MAX_BYTES = 4 * 1024 * 1024
 
 _HEAD_RE = re.compile(r"^## \[(\d{1,9}\.\d{1,9}\.\d{1,9})\](.*)$")
@@ -112,7 +112,7 @@ def newest(releases: Iterable[updater.ReleaseInfo], upto: str) -> str:
 
 
 def mark(version: str, releases: Iterable[updater.ReleaseInfo], t: Callable, current: str = __version__) -> str:
-    """What stands behind a version: new, installed, and "(Preview)" as long as it is not finished (v4.6.3)."""
+    """What stands behind a version: new, installed, and "(Preview)" as long as it is not finished (v2.2.0)."""
     word = t("upd_log_is_new") if updater.is_newer(version, current) else t("upd_log_installed") if version == current else ""
     if any(r.version == version and r.unfinished for r in releases):
         word = f"{word} ({t('upd_log_preview')})".strip()
@@ -148,7 +148,7 @@ def _language(settings: object, app_language: str) -> str:
 
 def keep(settings: object, version: str, app_language: str, cache_dir: Path,
          opener: Callable[..., object] = urllib.request.urlopen) -> None:
-    """v4.5.6: put the whole change log into the cache now, not only when somebody opens it."""
+    """v2.1.3: put the whole change log into the cache now, not only when somebody opens it."""
     load(version, _language(settings, app_language), cache_dir / CACHE_FILE, opener)
 
 
@@ -240,7 +240,7 @@ def matches(entry: Entry, words: str) -> bool:
 def title(kind: str, version: str, t: Callable[..., str]) -> str:
     """Who a part concerns: the desktop app, the phone app or (above the shared changes) both.
 
-    Up to v4.7.0 "shared" meant the two programs for the PC, so nothing is claimed there.
+    Up to v2.2.8 "shared" meant the two programs for the PC, so nothing is claimed there.
     """
     desktop, phone = t("app_desktop"), t("app_phone")
     if kind == SHARED:

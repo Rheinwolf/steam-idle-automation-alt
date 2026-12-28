@@ -1,4 +1,4 @@
-"""Texts of the choice how much of the Steam catalog lies in memory (v4.4.5), all 17 languages."""
+"""Texts of the choice how much of the Steam catalog lies in memory (v2.0.2), all 17 languages."""
 from __future__ import annotations
 
 from .i18n_family import LANGS

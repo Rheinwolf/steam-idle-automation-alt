@@ -78,7 +78,7 @@ def read_connection(folder: Optional[Path] = None) -> tuple[bool, int, str]:
         port = max(1024, min(int(data.get("ai_port") or DEFAULT_PORT), 65535))
     except (TypeError, ValueError):
         port = DEFAULT_PORT
-    key, _ok = secret_box.open_value(data.get("ai_key") or "")  # v3.6.5: sealed with the Windows login
+    key, _ok = secret_box.open_value(data.get("ai_key") or "")  # v1.2.2: sealed with the Windows login
     return data.get("ai_enabled") is True, port, key
 
 
@@ -160,7 +160,7 @@ def serve(inp: BinaryIO, out: BinaryIO, proxy: Optional[Proxy] = None) -> None:
 
 
 def _load_everything(proxy: Proxy) -> None:
-    """v3.9.3: import everything this bridge will ever need right at the start.
+    """v1.5.0: import everything this bridge will ever need right at the start.
 
     The AI app keeps it running for days, so an update may swap the program
     files underneath it. A packaged program reads its modules from its own

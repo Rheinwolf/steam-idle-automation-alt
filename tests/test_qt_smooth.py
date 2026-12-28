@@ -1,4 +1,4 @@
-"""Scrolling, tab changes and prepared rows of the Qt window (v4.1.5). No network."""
+"""Scrolling, tab changes and prepared rows of the Qt window (v1.7.2). No network."""
 import importlib.util
 import io
 import os
@@ -327,7 +327,7 @@ class WindowTest(QtCase):
         self.assertEqual(shown, ["achievements", "playtime"])
 
     def test_the_old_list_goes_when_the_new_one_is_late(self):
-        """v4.2.2: the playtime list stayed while the engine was busy, as if the click had done nothing."""
+        """v1.7.9: the playtime list stayed while the engine was busy, as if the click had done nothing."""
         from steam_idle.progress import LibraryView
         from steam_idle.qt_ui.live import EtaText, RunState, Snapshot
         page, asked = self.page, []
@@ -426,7 +426,7 @@ class WindowTest(QtCase):
             for col, box in zip(page.column_search.columns, page.column_search.boxes):
                 if not header.isSectionHidden(col):
                     left = header.mapTo(page, header.rect().topLeft()).x() + header.sectionViewportPosition(col)
-                    self.assertLessEqual(abs(page.column_search.x() + box.x() - left), 4, (mode, col))
+                    self.assertLessEqual(abs(box.mapTo(page, box.rect().topLeft()).x() - left), 4, (mode, col))
 
     def test_low_window_keeps_room_for_the_list(self):
         """Also what remains of a screen when the whole window is zoomed to 150 %."""

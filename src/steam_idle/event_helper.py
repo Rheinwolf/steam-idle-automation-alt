@@ -1,4 +1,4 @@
-"""Steam event helper (v4.0.5): the discovery queue, free sale stickers and the dates of Steam's events.
+"""Steam event helper (v1.6.2): the discovery queue, free sale stickers and the dates of Steam's events.
 
 No window in here; the window uses :class:`Helper`, whose state file sees to it that nothing is done
 twice on one day.

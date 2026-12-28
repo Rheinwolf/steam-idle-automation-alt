@@ -1,4 +1,4 @@
-"""Texts of the playthrough time target (v4.0.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the playthrough time target (v1.6.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

@@ -1,4 +1,4 @@
-"""3.4.8: a login redirect while the login is valid is Steam's activation limit, not an expired session."""
+"""1.0.5: a login redirect while the login is valid is Steam's activation limit, not an expired session."""
 import unittest
 from unittest import mock
 

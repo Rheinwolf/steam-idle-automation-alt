@@ -1,4 +1,4 @@
-"""Is Steam running and logged in? (v3.9.8, used by ``steam-idle check`` and the server mode)
+"""Is Steam running and logged in? (v1.5.5, used by ``steam-idle check`` and the server mode)
 
 The question is asked by a short-lived worker process without an AppID, so no game
 appears as running and a long-running program never holds on to a Steam that is
@@ -72,7 +72,7 @@ def answers(steam_path: str = "", timeout: float = 30.0, library: Optional[Path]
 
 
 # A question with an AppID makes that game appear as running. The engine names one that runs anyway: with 480 the
-# program took its own question for a 33rd game and stopped one of the others, every minute of an outage (v4.8.9).
+# program took its own question for a 33rd game and stopped one of the others, every minute of an outage (v2.5.1).
 running_game: Callable[[], int] = lambda: 0
 
 

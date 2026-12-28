@@ -67,7 +67,7 @@ class ClaimMixin:
 
     # -- start and stop --------------------------------------------------------------------------
     def baton(self) -> Optional[dict]:
-        """What the next version needs to carry on with this run (v4.2.3); ``None``: nothing is running."""
+        """What the next version needs to carry on with this run (v1.8.0); ``None``: nothing is running."""
         if not self.claiming or self.claim_stop.is_set():
             return None
         return handoff.free_note(self.rest, self._status.claimed, list(self.imported))
@@ -127,7 +127,7 @@ class ClaimMixin:
         self._claim_tick = now
 
     def _renew_login_early(self) -> None:
-        """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v4.4.3)."""
+        """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v2.0.0)."""
         s, old = self.settings, self.settings.free_steam_login_secure
         if self.held or self.rests() or window_open.is_set() or not self.saved_login() or not self._early_renewal.due(old):
             return
@@ -557,7 +557,7 @@ class ClaimRun:
             self.wait_for_login()
 
     def wait_for_login(self) -> bool:
-        """Only Free Packages pauses; it goes on by itself with the next working login (v4.4.3)."""
+        """Only Free Packages pauses; it goes on by itself with the next working login (v2.0.0)."""
         problems.note(problems.LOGIN)
         if self.braked:
             return False            # Steam refuses something else, a new sign-in would not help

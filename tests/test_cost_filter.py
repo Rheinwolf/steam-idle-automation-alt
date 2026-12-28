@@ -1,4 +1,4 @@
-"""v3.0.8: "only giveaways" and "no demos" filters from the store details (#7)."""
+"""v0.6.5: "only giveaways" and "no demos" filters from the store details (#7)."""
 import tempfile
 import unittest
 from pathlib import Path

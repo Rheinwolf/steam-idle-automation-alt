@@ -1,4 +1,4 @@
-"""Tripwire behind a window or the server (v4.3.7): asks Steam now and then, tells what :mod:`tripwire` finds."""
+"""Tripwire behind a window or the server (v1.9.4): asks Steam now and then, tells what :mod:`tripwire` finds."""
 from __future__ import annotations
 
 import threading
@@ -61,8 +61,8 @@ class TripwireDesk:
         self._running, self._shown, self._restart, self.changed = running, shown, restart, changed
         self._catch_up, self._outages, self._store = catch_up, outages, store
         self.desktop, self.phone, self.blocked, self._ask, self.clock = desktop, phone, blocked, ask, clock
-        self.out = out              # Discord and the others (v4.9.8), with a switch of their own
-        self.paused = paused                # v4.8.9: an outage explains late numbers, net_desk.py looks after them
+        self.out = out              # Discord and the others (v2.6.0), with a switch of their own
+        self.paused = paused                # v2.5.1: an outage explains late numbers, net_desk.py looks after them
         self.watch: Optional[tw.Watch] = None
         self.state = "idle"                 # off | idle | wait | no_key | error | ok | bad
         self.checked = 0.0
@@ -102,7 +102,7 @@ class TripwireDesk:
         return {"state": self.state if opts["tripwire"] else "off", "checked": int(self.checked),
                 "games": self.games, "problems": list(self.problems),
                 "learned_minutes": round(self.watch.learned) if self.watch is not None else 0,
-                # v5.2.4
+                # v2.8.6
                 "wait_minutes": round(self.watch.limit(opts)) if self.watch is not None else opts["tripwire_minutes"],
                 "missing": sum(max(0, c["missing"]) for c in cases), "cases": cases, "unknown": list(self.unknown),
                 "fixed": list(self.fixed), "auto": {"restart": opts["tripwire_restart"], "catch_up": opts["tripwire_catch_up"]},
@@ -219,7 +219,7 @@ class TripwireDesk:
         self.problems = self._load().problems(running)
         self.state = "bad" if self.problems else "ok"
 
-    # -- repair (v5.2.4) ---------------------------------------------------------------------
+    # -- repair (v2.8.6) ---------------------------------------------------------------------
     def _repair(self, running: set[int], opts: Mapping[str, Any]) -> list[str]:
         """What Steam stopped counting starts again, what is missing is played again. Not when Steam counts nothing
         at all: then the cause is not one game."""
@@ -310,7 +310,7 @@ class TripwireDesk:
         texts = []
         for f in found:
             if f.kind != tw.OK:
-                for a in f.appids:          # v4.3.9: counted in the good-morning report
+                for a in f.appids:          # v1.9.6: counted in the good-morning report
                     problems.note(problems.CHECK, self.name(a))
             if f.kind == tw.OK and not opts["tripwire_recovered"]:
                 continue

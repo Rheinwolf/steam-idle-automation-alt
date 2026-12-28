@@ -28,7 +28,7 @@ EXTENDED = {"ss_help"}
 
 class I18nConsistencyTest(unittest.TestCase):
     def test_no_two_files_use_the_same_key(self):
-        """v5.0.5: the last file wins, and the other text is gone without a sound. So "Paired phones" was
+        """v2.6.7: the last file wins, and the other text is gone without a sound. So "Paired phones" was
         called "Price history" for a while, and the Steam sign-in with the phone "Playlists"."""
         owner, twice = {}, []
         for path in sorted(Path(i18n.__file__).parent.glob("i18n_*.py")):

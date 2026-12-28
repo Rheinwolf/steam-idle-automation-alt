@@ -1,4 +1,4 @@
-"""The two buttons "Stop everything" / "Stop everything and quit" (v4.4.0) in the menu of the Qt window."""
+"""The two buttons "Stop everything" / "Stop everything and quit" (v1.9.7) in the menu of the Qt window."""
 from __future__ import annotations
 
 import time

@@ -54,7 +54,7 @@ CAT_DLC = 21
 CAT_SOFTWARE = 994
 CAT_SOUNDTRACKS = 990
 CAT_MODS = 997
-CAT_PLAYTESTS = 989   # v3.9.4 – the listed app is the base game, not the playtest itself
+CAT_PLAYTESTS = 989   # v1.5.1 – the listed app is the base game, not the playtest itself
 
 # Steam Store category2 codes (features)
 FEAT_ACHIEVEMENTS = 22
@@ -137,7 +137,7 @@ class FreeSearchFilter:
     include_software: bool = True
     include_soundtracks: bool = False
     include_mods: bool = False
-    # v3.9.4: a kind of its own; never part of "all types", because joining is no licence claim
+    # v1.5.1: a kind of its own; never part of "all types", because joining is no licence claim
     include_playtests: bool = False
     only_achievements: bool = True
     only_trading_cards: bool = False
@@ -236,9 +236,9 @@ class FreeItem:
     name: str = ""
     source: str = "store"  # "store" | "import"
     achievements: Optional[int] = None
-    # v3.9.4: the playtest of this base game (then ``appid`` and ``subid`` are empty)
+    # v1.5.1: the playtest of this base game (then ``appid`` and ``subid`` are empty)
     playtest_of: Optional[int] = None
-    dlc_of: Optional[int] = None     # v4.8.4: found as a free DLC of this game (free_dlc.py)
+    dlc_of: Optional[int] = None     # v2.4.6: found as a free DLC of this game (free_dlc.py)
 
     @property
     def filter_appid(self) -> Optional[int]:
@@ -584,7 +584,7 @@ def save_free_cache(cache: FreePackageCache, path: Path) -> None:
         "achievements": {str(k): v for k, v in cache.achievements.items()},
         "searches": searches_payload,
     }
-    # v3.7.4: steam_cache.db – one search / count per row, only changed rows are written
+    # v1.3.1: steam_cache.db – one search / count per row, only changed rows are written
     cache_store.save(path, payload)
 
 
@@ -659,7 +659,7 @@ def scan_sort_for(view_sort: str, store_sort: str) -> str:
 
 
 def sort_view_items(items: list[FreeItem], view_sort: str, seed: int = 0) -> list[FreeItem]:
-    """The claim order = the order the list shows (3.4.4).
+    """The claim order = the order the list shows (1.0.1).
 
     The catalog keeps the Store scan order (e.g. newest first), the list may be sorted by
     achievements: without this the claimer took titles from somewhere down the list while
@@ -978,7 +978,7 @@ def stream_all_store_packages(
     return entry
 
 
-# -- v3.7.7: the Free Packages cache holds every kind, the filter only picks what is shown ----
+# -- v1.3.4: the Free Packages cache holds every kind, the filter only picks what is shown ----
 
 # (filter flag, Store category1) – one Store scan per kind, so every cached item knows its kind
 # and switching a kind (e.g. demos) on shows its items at once instead of starting a new scan.
@@ -1033,7 +1033,7 @@ def cached_kinds_view(flt: FreeSearchFilter, cache: FreePackageCache) -> CachedS
 
 
 def drop_mixed_kind_searches(cache: FreePackageCache) -> int:
-    """Searches cached before v3.7.7 mixed several kinds (no kind per item): forget them."""
+    """Searches cached before v1.3.4 mixed several kinds (no kind per item): forget them."""
     old = [k for k in cache.searches if k.startswith("c1=") and "," in k.split("|", 1)[0]]
     for k in old:
         del cache.searches[k]
@@ -1041,7 +1041,7 @@ def drop_mixed_kind_searches(cache: FreePackageCache) -> int:
 
 
 def rewalk_free_searches(cache: FreePackageCache) -> int:
-    """v3.7.7 "Refresh": keep every cached item, walk the Store again from the start, add the new."""
+    """v1.3.4 "Refresh": keep every cached item, walk the Store again from the start, add the new."""
     for entry in cache.searches.values():
         entry.complete = False
         entry.next_offset = 0
@@ -1066,7 +1066,7 @@ def stream_all_kinds(
     stop = stop_event or threading.Event()
     dropped = drop_mixed_kind_searches(cache)
     if dropped:
-        dlog_info("free", f"v3.7.7: {dropped} mixed-kind search cache(s) replaced by one scan per kind")
+        dlog_info("free", f"v1.3.4: {dropped} mixed-kind search cache(s) replaced by one scan per kind")
     shown = set(selected_kind_flags(flt))
     outer_wait = kwargs.pop("on_wait", None)
 
@@ -1077,7 +1077,7 @@ def stream_all_kinds(
         on_page(len(view.items), max(view.total, len(view.items)), new_items, view.items, view.complete)
 
     def wait_for(flag: str) -> Optional[Callable[..., None]]:
-        """v3.8.8: waits (HTTP 429, offline) report the numbers of the SHOWN list. Before, a
+        """v1.4.5: waits (HTTP 429, offline) report the numbers of the SHOWN list. Before, a
         wait while the hidden demo scan ran said "35,425 / 35,425" with demos switched off."""
         if outer_wait is None:
             return None
@@ -1638,7 +1638,7 @@ def claim_free_license(subid: int, session: SteamWebSession,
         if ok_sess:
             if detail.startswith("HTTP 403"):
                 # The login is fine, so the 403 is about this one package (region lock / retired).
-                # Treating it as "logged out" caused an endless re-login loop in v2.9.1.
+                # Treating it as "logged out" caused an endless re-login loop in v0.5.6.
                 status, detail = CLAIM_SKIPPED, FORBIDDEN_DETAIL
             else:
                 status, detail = _claim_free_license_once(subid, session, opener=None)
@@ -1731,7 +1731,7 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
         return CLAIM_OFFLINE, f"network error: {exc}"
 
 
-# -- playtests (v3.9.4) -------------------------------------------------------
+# -- playtests (v1.5.1) -------------------------------------------------------
 
 PLAYTEST_GRANTED = "granted"
 PLAYTEST_REQUESTED = "requested"
@@ -1854,7 +1854,7 @@ class ClaimedHistory:
     # Unix times of recent successful activations (kept through
     # claimed_free.json) – the basis for Steam's rolling activation window.
     activations: list[float] = field(default_factory=list)
-    # v3.9.4: playtests joined ("granted") or asked for ("requested"), by base game AppID
+    # v1.5.1: playtests joined ("granted") or asked for ("requested"), by base game AppID
     playtests: dict[int, tuple[str, float]] = field(default_factory=dict)
 
     def record_playtest(self, item: FreeItem, state: str, now: Optional[float] = None) -> None:
@@ -1970,7 +1970,7 @@ class ClaimedHistory:
             elif (key.startswith("pt:") and entry.category == SKIP_CAT_NO_FREE_SUB
                   and (stamp - entry.timestamp > PAID_SKIP_RECHECK_SECONDS
                        or (request_access and entry.reason.lower().startswith(
-                           ("closed playtest", "geschlossener playtest"))))):   # the Flutter program (until v4.7.0) saved it in German
+                           ("closed playtest", "geschlossener playtest"))))):   # the Flutter program (until v2.2.8) saved it in German
                 keys.append(key)   # playtests open and close all the time
         return keys
 
@@ -2164,7 +2164,7 @@ def claim_free_batch(
       if the internet is down the claimer waits (``on_offline(True, seconds)`` once per second,
       ``on_offline(False, seconds)`` when it is back) and retries the *same* package. Outages
       never count as errors, never trigger the cooldown guess and never skip a package.
-    * ``pause_gate()`` is called before every package and may block (v3.9.4: you are playing).
+    * ``pause_gate()`` is called before every package and may block (v1.5.1: you are playing).
     * Playtests go through ``playtest_fn``: no licence, so no activation limit and no SubID.
     """
     stats = BatchClaimStats(next_store_offset=max(0, start_offset))
@@ -3058,7 +3058,7 @@ def probe_cooldown_ready(
 
 
 # ---------------------------------------------------------------------------
-# v3.6.3: achievement potential – what the library would hold with every free package redeemed
+# v1.2.0: achievement potential – what the library would hold with every free package redeemed
 # ---------------------------------------------------------------------------
 @dataclass
 class AchievementPotential:

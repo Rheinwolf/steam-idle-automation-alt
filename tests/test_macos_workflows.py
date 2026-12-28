@@ -1,4 +1,4 @@
-"""v3.9.4: Macs never hold up a pull request or a release; their files are added afterwards."""
+"""v1.5.1: Macs never hold up a pull request or a release; their files are added afterwards."""
 
 import os
 import re
@@ -59,11 +59,11 @@ class MacWorkflowTest(unittest.TestCase):
 
     def test_newest_release_gets_its_mac_files_once_and_in_a_quiet_moment(self) -> None:
         def release(*files):
-            return {"tag_name": "v3.9.4", "assets": [{"name": n} for n in names("3.9.4", *files)]}
+            return {"tag_name": "v1.5.1", "assets": [{"name": n} for n in names("1.5.1", *files)]}
         done, busy = [{"status": "completed"}], [{"status": "completed"}, {"status": "queued"}]
         title = re.search(r'^run-name: "(.*)"$', (FLOWS / "mac-files.yml").read_text(encoding="utf-8"), re.M).group(1)
-        self.assertIn("(${{", title)  # "… (v3.9.4)"
-        started = [{"display_title": "Mac and iPhone: everything (v3.9.4)"}]
+        self.assertIn("(${{", title)  # "… (v1.5.1)"
+        started = [{"display_title": "Mac and iPhone: everything (v1.5.1)"}]
         self.assertTrue(retry_macs.needs_mac_files(release(), [], done))
         self.assertTrue(retry_macs.needs_mac_files(release("iOS-unsigned.ipa"), [], done))
         self.assertFalse(retry_macs.needs_mac_files(release(*release_notes.LATER), [], done))
@@ -75,7 +75,7 @@ class MacWorkflowTest(unittest.TestCase):
         self.assertNotIn("cancel-in-progress: true", text)
         self.assertIn('gh release edit "$newest" --latest', text)
         self.assertIn("newest_release.sh \"v", text)  # Docker "latest" too
-        # v4.1.4: a pre-release until every Windows file is attached
+        # v1.7.1: a pre-release until every Windows file is attached
         self.assertIn('gh release create "$tag" --prerelease',
                       (ROOT / "packaging/announce_release.sh").read_text(encoding="utf-8"))
         publish = text[text.index("\n  publish:"):text.index("\n  build-linux:")]
@@ -85,7 +85,7 @@ class MacWorkflowTest(unittest.TestCase):
 
     @unittest.skipIf(sys.platform == "win32", "bash script")
     def test_second_attempt_skips_the_finished_portable_zip(self) -> None:
-        # v3.9.4: the iPhone job got its Mac later, the second attempt failed here and "later" stayed on the page
+        # v1.5.1: the iPhone job got its Mac later, the second attempt failed here and "later" stayed on the page
         with tempfile.TemporaryDirectory() as tmp:
             gh = Path(tmp) / "gh"
             gh.write_text("#!/bin/sh\n[ \"$2\" = view ] && echo SteamIdleAutomation-v9.9.9-macOS-Portable.zip && exit 0\nexit 1\n")
@@ -97,17 +97,17 @@ class MacWorkflowTest(unittest.TestCase):
         self.assertIn("already packed", done.stdout)
 
     def test_later_boxes_become_links_when_the_file_is_there(self) -> None:
-        body = release_notes.downloads("3.9.4", "o/r")
+        body = release_notes.downloads("1.5.1", "o/r")
         for name in release_notes.LATER:
             self.assertNotIn(f"-{name}\"", body)
         self.assertEqual(body.count("(later)"), 3)
-        some = release_notes.add_links(body, "3.9.4", "o/r", names("3.9.4", "iOS-unsigned.ipa"))
-        self.assertIn("/v3.9.4/SteamIdleAutomation-v3.9.4-iOS-unsigned.ipa\">", some)
+        some = release_notes.add_links(body, "1.5.1", "o/r", names("1.5.1", "iOS-unsigned.ipa"))
+        self.assertIn("/v1.5.1/SteamIdleAutomation-v1.5.1-iOS-unsigned.ipa\">", some)
         self.assertEqual(some.count("(later)"), 2)
-        full = release_notes.add_links(some, "3.9.4", "o/r", names("3.9.4", *release_notes.LATER))
+        full = release_notes.add_links(some, "1.5.1", "o/r", names("1.5.1", *release_notes.LATER))
         self.assertNotIn("later)", full)
         self.assertNotIn("<!--", full)
-        self.assertEqual(release_notes.add_links("own text", "3.9.4", "o/r", set()), "own text")
+        self.assertEqual(release_notes.add_links("own text", "1.5.1", "o/r", set()), "own text")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""The program without a window (v3.9.8): ``steam-idle serve``.
+"""The program without a window (v1.5.5): ``steam-idle serve``.
 
 Same engine as the window – scheduler, library, schedules, refund protection, price
 targets, pause while playing, phone remote, AI access – but no Tk at all, so it runs
@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -36,6 +36,7 @@ from .chat_desk import ChatDesk
 from .engine_boom import BoomMixin
 from .giveaway_desk import GiveawayDesk
 from .release_desk import ReleaseDesk
+from .milestone_desk import MilestoneDesk
 from .net_desk import NetDesk
 from .log_feed import LogFeed, PhoneLog, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
@@ -90,13 +91,13 @@ class Engine(BoomMixin, RankMixin):
         self.done = cfg.load_done()
         self.ach_done = cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games: Optional[list[Game]] = None
-        self.kept = kept.Library()        # v4.5.7: the library of the last time, only to be shown until Steam answers
+        self.kept = kept.Library()        # v2.1.4: the library of the last time, only to be shown until Steam answers
         self.slot_pool = SteamSlotPool()
         self.runners: dict[str, Scheduler] = {}
         self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
         self.events: "queue.Queue[Callable[[], None]]" = queue.Queue()
         self.log_feed = LogFeed()
-        for line in old_lines(cfg.LOG_FILE):    # v4.8.6: the end of the run before
+        for line in old_lines(cfg.LOG_FILE):    # v2.4.8: the end of the run before
             self.log_feed.append(get_logger().redact(line))
         self.lines = self.log_feed.lines
         self.phone_log = PhoneLog(self.log_feed, get_logger())
@@ -115,6 +116,7 @@ class Engine(BoomMixin, RankMixin):
         self._account = account_switch.ProfileStore(cfg.DATA_DIR).active()
         self._session_totals: dict[int, int] = {}
         self._after_load: list[Callable[[list[Game]], None]] = []
+        self._anew = False                  # v3.1.6, see begin_anew
         self.stop_wait = 15.0             # seconds a game may take to end by itself
         self._want: list[str] = []        # modes to start as soon as Steam and the library are there
         self._steam_down = False
@@ -140,9 +142,9 @@ class Engine(BoomMixin, RankMixin):
         self._family_reader = family.Reader(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
         self._family_force = False
-        self._next_dlc = self._next_offers = 0.0        # v4.8.3: games that wait for a DLC, and what it costs
+        self._next_dlc = self._next_offers = 0.0        # v2.4.5: games that wait for a DLC, and what it costs
         self._offers_asking = False
-        self._family_waits = self._family_asking = False    # v4.4.7: needs the sign-in renewed first
+        self._family_waits = self._family_asking = False    # v2.0.4: needs the sign-in renewed first
         self._other_next_check = 0.0
         self._other_busy = False
         self._other_blind = ""
@@ -216,6 +218,12 @@ class Engine(BoomMixin, RankMixin):
             changed=lambda: self._emit("releases", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._release_phone, out=lambda *note: self.outlets.send("release", *note),
             blocked=lambda: getattr(self, "account_busy", False))
+        self.milestones = MilestoneDesk(
+            lambda: self.settings, lambda: self.t, keeper=self.rank, games=self.rank_games, running=self.rank_playing,
+            ready=lambda: bool(self.games) and not self.loading and not getattr(self, "account_busy", False),
+            playing=self._power_playing, log=self.log, post=self.post, party=lambda row: self._emit("party", row),
+            changed=lambda: self._emit("milestones", None), phone=self._phone_note,
+            out=lambda title, text: self.outlets.send("party", title, text))
         self.power = pc_power.PowerDesk(
             lambda: self.settings, lambda: self.t, work=self._power_work, playing=self._power_playing, save=self._push_save,
             log=self.log, post=self.post, changed=lambda view: self._emit("power", view),
@@ -226,11 +234,17 @@ class Engine(BoomMixin, RankMixin):
     def _apply_overrides(self) -> None:
         for key, value in self.options.overrides.items():
             setattr(self.settings, key, value)
+        plans.follow(self.settings, self.options.overrides, self._plan_name)     # --playlist, --hours … mean this run's blocks
+
+    def _plan_name(self, ident: str) -> str:
+        return playlists.label(self.t, self.settings, ident)
 
     def reload_settings(self) -> None:
         """Take over a changed config.json (``steam-idle config set``) while running."""
         fresh = cfg.load_settings()
-        lists = any(getattr(fresh, key) != getattr(self.settings, key) for key in playlists.KEYS)
+        if playlists.has_plan(self.settings):       # another account, or somebody edited the file by hand
+            plans.adopt(fresh, self._plan_name)
+        lists = any(getattr(fresh, key) != getattr(self.settings, key) for key in (*playlists.KEYS, *plans.KEYS))
         for f in dataclasses.fields(fresh):  # in place: the running schedulers hold this object
             setattr(self.settings, f.name, getattr(fresh, f.name))
         self._apply_overrides()
@@ -246,6 +260,7 @@ class Engine(BoomMixin, RankMixin):
         self.net.options_changed()
         self.giveaways.options_changed()
         self.releases.options_changed()
+        self.milestones.options_changed()
         self.power.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
@@ -259,6 +274,8 @@ class Engine(BoomMixin, RankMixin):
             setattr(disk, key, value)
             if key not in self.options.overrides:
                 setattr(self.settings, key, value)
+        plans.follow(disk, values, self._plan_name)     # v3.1.7: an older phone app sets the keys of before
+        plans.follow(self.settings, values, self._plan_name)
         try:
             cfg.save_settings(disk)
         except (OSError, RuntimeError) as exc:
@@ -379,7 +396,7 @@ class Engine(BoomMixin, RankMixin):
             self._remote.feed.emit("notice", title=title, text=text)
         self.phone_push.notice(title, text if self.settings.push_names else plain)
 
-    # -- the PC itself (v5.1.7) ------------------------------------------------------------------
+    # -- the PC itself (v2.7.9) ------------------------------------------------------------------
     def _power_work(self) -> dict[str, str]:
         """What every function is doing, see :mod:`pc_power`; the ones that are not running are left out."""
         out = {}
@@ -408,7 +425,7 @@ class Engine(BoomMixin, RankMixin):
         """Is a game of the person's own running? Asked anew: the pause for own games may be off."""
         return not play_detect.env_disabled() and bool(self._power_games.foreign(self.slot_pool.active_appids()))
 
-    # -- internet outage (v4.8.9) ----------------------------------------------------------------
+    # -- internet outage (v2.5.1) ----------------------------------------------------------------
     def _net_running(self) -> dict[int, str]:
         return {j.appid: j.name for runner in self.runners.values() if runner.fixed_seconds is None
                 for j in runner.snapshot().running if j.state == "running"}
@@ -469,7 +486,7 @@ class Engine(BoomMixin, RankMixin):
                 runner.take_back(less)
             self.tripwire.taken_back(less)
             short = {g.appid for g in games if g.appid in less and g.appid in self.done
-                     and game_target(g.appid, self.run_settings) > 0 and not at_target(g, self.run_settings)}
+                     and game_target(g.appid, self.run_settings, g.playtime_hours) > 0 and not at_target(g, self.run_settings)}
             if short:
                 self.done -= short
                 self._save_done(self.done, cfg.DONE_FILE)
@@ -495,7 +512,7 @@ class Engine(BoomMixin, RankMixin):
         self.stop_event.set()
 
     def _holds(self, _part: str) -> bool:
-        """A window may keep automatic starts back for a while (v4.4.0)."""
+        """A window may keep automatic starts back for a while (v1.9.7)."""
         return False
 
     def by_hand(self, part: str) -> None:
@@ -513,6 +530,7 @@ class Engine(BoomMixin, RankMixin):
         self.chat.close()
         self.giveaways.stop()
         self.releases.stop()
+        self.milestones.close()
         for th in threads:
             th.start()
         for th in threads:
@@ -531,7 +549,7 @@ class Engine(BoomMixin, RankMixin):
 
     # -- every second ------------------------------------------------------------------
     def _tick(self, now: float) -> None:
-        if self.boom_phase:             # v5.0.4: nothing else matters now, but the phone must still reach us
+        if self.boom_phase:             # v2.6.6: nothing else matters now, but the phone must still reach us
             self._boom_tick(now)
             for desk in (self.phone_push, self.outlets, self.chat, self.phone_relay):
                 desk.tick(now)
@@ -557,6 +575,7 @@ class Engine(BoomMixin, RankMixin):
         self.chat.tick(now)
         self.phone_relay.tick(now)
         self._rank_tick(now)
+        self.milestones.tick(now)
         self.morning.tick(now)
         if not self.net.offline and not self._holds("events"):
             self.giveaways.tick(now)
@@ -594,7 +613,7 @@ class Engine(BoomMixin, RankMixin):
             self.request_stop()
 
     def _check_account(self, now: float) -> None:
-        """v4.0.2: a window switched the Steam account. Stop, then load that account's lists.
+        """v1.5.9: a window switched the Steam account. Stop, then load that account's lists.
         Nothing starts by itself: the person at the window decides what happens on that account."""
         if now < self._next_account:
             return
@@ -614,6 +633,7 @@ class Engine(BoomMixin, RankMixin):
             safe_store.forget(path)
         self.reload_settings()
         self.done, self.ach_done = cfg.load_done(), cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
+        plans.other_account(self.done)
         self.games, self.kept = None, kept.Library()
         family.set_current(family.UNKNOWN, None)
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
@@ -719,7 +739,7 @@ class Engine(BoomMixin, RankMixin):
             if state in steam_state.READY:
                 if state == steam_state.OK:
                     self._sort_out_refused(runner)
-                else:       # v4.8.9: without a connection some games cannot start; they get their turn later
+                else:       # v2.5.1: without a connection some games cannot start; they get their turn later
                     self._net_failed.setdefault(mode, set()).update(failed)
                     runner.turned_away.clear()
                 continue
@@ -736,7 +756,7 @@ class Engine(BoomMixin, RankMixin):
             self._apply_pauses()
 
     def _sort_out_refused(self, runner: Scheduler) -> None:
-        """Steam is online and still did not let these games connect (v4.7.4).
+        """Steam is online and still did not let these games connect (v2.3.6).
 
         The worker asks for a second opinion itself, but its own answer can be wrong: on a real PC three games
         without a licence stayed plain errors for hours while every other game connected. So the program asks,
@@ -786,8 +806,11 @@ class Engine(BoomMixin, RankMixin):
                     found = fetch_achievement_progress(s.api_key, s.steam_id, ids, steam_path=s.steam_path,
                                                        log=self._show) if ids else {}
                     games = apply_achievement_progress(games, found) if found else games
-                targets = self._prices(games, s)
-                paid = self._paid_games(games, s) if playlists.needs_prices(s) else None
+                planned = playlists.has_plan(s)
+                # with a plan every block has a goal of its own, so the one of the settings counts for nothing
+                targets = self._prices(games, dataclasses.replace(s, target_mode="hours") if planned else s)
+                ready = self._plan_needs(games, s) if planned else None
+                paid = self._paid_games(games, s) if not planned and playlists.needs_prices(s) else None
             except LibraryError as exc:
                 text = str(exc)
                 self.post(lambda: self._load_failed(text))
@@ -795,18 +818,22 @@ class Engine(BoomMixin, RankMixin):
                 text = f"The library could not be loaded: {exc.__class__.__name__}"
                 self.post(lambda: self._load_failed(text))
             else:
-                self.post(lambda: answer(games, targets, paid))
+                self.post(lambda: answer(games, targets, paid, ready))
                 kept.save_library(s, games)
 
-        def answer(games: list[Game], targets: Optional[dict], paid: Optional[tuple]) -> None:
+        def answer(games: list[Game], targets: Optional[dict], paid: Optional[tuple], ready: Optional[Callable[[], None]]) -> None:
+            if ready is not None:
+                plans.learn(games)
+                ready()
             if paid is not None:
                 playlists.set_paid(paid[0])
                 playlists.set_groups(paid[1])
             if all(getattr(s, k) == getattr(self.settings, k) for k in LOAD_KEYS) \
-                    and (paid is not None or not playlists.needs_prices(self.settings)):
+                    and not plans.waits(self.settings) \
+                    and (paid is not None or not playlists.needs_prices(self.settings) or playlists.has_plan(self.settings)):
                 self._loaded(games, targets, silent)
                 return
-            self.loading = False   # v4.1.3: changed meanwhile, so these targets are no longer the wanted ones
+            self.loading = False   # v1.7.0: changed meanwhile, so these targets are no longer the wanted ones
             self._load_library(None, silent=True, achievements=with_ach or None)
 
         threading.Thread(target=work, daemon=True).start()
@@ -831,15 +858,48 @@ class Engine(BoomMixin, RankMixin):
         self._show(text)
         return targets
 
+    def _plan_needs(self, games: list[Game], s: cfg.Settings) -> Callable[[], None]:
+        """v3.1.7: the prices and playthrough times the blocks of the plan ask for."""
+        times = beat_times.load_cache(cfg.CACHE_DIR / beat_times.CACHE_FILE_NAME)
+        playtime_dice.learn_beat({a: e.main or e.extra or 0.0 for a, e in times.items()})
+
+        def prices(source: str) -> dict:
+            ids = [g.appid for g in games if g.kind not in ("free", "family")]
+            return price_target.refresh_prices(ids, cfg.CACHE_DIR, source=source, country=s.price_country, itad_key=s.itad_key,
+                                               log=self._show, max_age=price_target.CACHE_MAX_AGE)
+
+        def beat() -> tuple[dict, dict]:
+            result = beat_times.refresh([g.appid for g in games], cfg.CACHE_DIR, cfg.DATA_DIR, s, log=self._show)
+            self._show(beat_times.status(self.t, result))
+            return result.times, result.own
+
+        return plans.compute(s, games, prices, lambda: price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME), beat)
+
     def _paid_games(self, games: list[Game], s: cfg.Settings) -> tuple[frozenset[int], dict[int, str]]:
-        """v4.5.1: the games that cost money, for "paid games only" (asks Steam for missing prices).
-        v5.4.1: also the side of every game, for free and paid games one after the other."""
+        """v2.0.8: the games that cost money, for "paid games only" (asks Steam for missing prices).
+        v3.0.3: also the side of every game, for free and paid games one after the other."""
         own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
         ids = [g.appid for g in games if g.kind not in ("free", "family")]
         store = price_target.refresh_prices(ids, cfg.CACHE_DIR, source=s.price_source, country=s.price_country,
                                             itad_key=s.itad_key, log=self._show, max_age=price_target.CACHE_MAX_AGE)
         return (playlists.paid_ids(games, store, own, playlists.normalize_paid(s.playlist_paid)["unsold"]),
                 playlists.group_all(games, store, own, playlists.normalize_split(s.playlist_split)))
+
+    @property
+    def done(self) -> set[int]:
+        """The games that are through (done.json). The plan reads the same set."""
+        return self._done
+
+    @done.setter
+    def done(self, games: set[int]) -> None:
+        self._done = games
+        plans.use_done(games)
+
+    def roll_again(self) -> None:
+        """v3.1.7: new random hours for every game, also for a run that is on."""
+        plans.roll_again()
+        self.log(self.t("plan_rolled"))
+        self._playlist_changed()
 
     @property
     def run_settings(self) -> Any:
@@ -850,21 +910,22 @@ class Engine(BoomMixin, RankMixin):
             return self.boom.settings
         return self.settings if self.options.only else playlists.view(self.settings)
 
-    def _playlist_changed(self) -> None:
-        """Another playlist was chosen or one was changed: the running games follow at once."""
+    def _playlist_changed(self, loaded: bool = False) -> None:
+        """Another playlist was chosen or one was changed: the running games follow at once. ``loaded``: with fresh prices."""
         def go(_games: Optional[list[Game]] = None) -> None:
             self._retarget()
             runner = self.runners.get(PLAYTIME)
             if runner is None or runner.fixed_seconds is not None or runner._stop.is_set():
                 return
-            if playlists.active(self.settings) is None:
+            if not playlists.chosen(self.settings):
                 self.log(self.t("pl_back"))
             else:
                 snap = runner.snapshot()
                 self.log(playlists.start_text(self.t, self.settings, len(snap.running) + len(snap.pending),
                                               slot_share.playtime_slots(self.run_settings)))
 
-        if playlists.needs_prices(self.settings) and self.games is not None:
+        missing = plans.waits(self.settings) if playlists.has_plan(self.settings) else playlists.needs_prices(self.settings)
+        if missing and self.games is not None and not loaded:
             self._load_library(go, silent=True)
         else:
             go()
@@ -898,6 +959,7 @@ class Engine(BoomMixin, RankMixin):
         callbacks, self._after_load = self._after_load, []
         for cb in callbacks:
             cb(self.games)
+        playtime_dice.dice().save()             # games that were rolled for the first time
 
     def _merge(self, fresh: list[Game]) -> list[Game]:
         """Steam's fresh numbers never fall behind what was idled here (Steam reports late)."""
@@ -931,7 +993,7 @@ class Engine(BoomMixin, RankMixin):
 
     def achievements_read(self, appid: int, unlocked: int, total: int) -> None:
         """Steam's client just told the exact numbers of one game. They count even when they are
-        lower: achievements can be locked again (v4.6.1)."""
+        lower: achievements can be locked again (v2.1.8)."""
         self._session_unlocked.pop(appid, None)
         for runner in self.runners.values():
             runner.forget_unlocked(appid)
@@ -958,7 +1020,7 @@ class Engine(BoomMixin, RankMixin):
                             names=", ".join(names[:5]) + (" …" if len(names) > 5 else "")))
 
     def _family_rules(self, announce: bool) -> None:
-        """v4.1.2: decide which borrowed games stay out of the runs; running ones leave them, too."""
+        """v1.6.9: decide which borrowed games stay out of the runs; running ones leave them, too."""
         games = self.games or []
         family.update_held(games, self.settings)
         for runner in self.runners.values():
@@ -976,7 +1038,7 @@ class Engine(BoomMixin, RankMixin):
         self._load_library(lambda _games: self._retarget(), silent=False)
 
     def _dlc_back(self) -> None:
-        """v4.8.3: games that waited for a DLC long enough, or got it meanwhile, join the run again."""
+        """v2.4.5: games that waited for a DLC long enough, or got it meanwhile, join the run again."""
         if not self.games or self.loading:
             return
         due = set(dlc_sets.take_due())
@@ -1061,10 +1123,19 @@ class Engine(BoomMixin, RankMixin):
                 self.log(self.t("auto_refresh_enqueued_ach", count=len(added)))
 
     def _retarget(self) -> None:
-        if PLAYTIME in self.runners and self.games:
-            restarted, waiting = self.runners[PLAYTIME].retarget(self._wanted_games(self.games))
+        if PLAYTIME not in self.runners:
+            self._anew = False
+        elif self.games:
+            fresh = self._anew
+            if not playlists.waits_for_prices(self.run_settings):       # else it comes back here with the prices
+                self._anew = False
+            restarted, waiting = self.runners[PLAYTIME].retarget(self._wanted_games(self.games), fresh)
             if restarted:
-                self.log(self.t("retarget_done", restarted=restarted, waiting=waiting))
+                self.log(self.t("save_done" if fresh else "retarget_done", restarted=restarted, waiting=waiting))
+
+    def begin_anew(self) -> None:
+        """v3.1.6: settings were saved with the button, so the next :meth:`_retarget` stops all games and begins again."""
+        self._anew = self.settings.run_save_restart == "all" and self.playtime_running()
 
     # -- runs ----------------------------------------------------------------------------------
     def _handed_over(self, _mode: str) -> int:
@@ -1092,14 +1163,16 @@ class Engine(BoomMixin, RankMixin):
         pool = self._wanted_games(games)
         if mode == PLAYTIME:
             s = self.run_settings
+            plans.begin()
             sel = select_games(pool, self.done, s, random_seed=self._seed)
+            playtime_dice.dice().save()
             if not sel.todo and not watch and not self._handed_over(mode):
-                self.log(t("nothing") if playlists.active(self.settings) is None
+                self.log(t("nothing") if not playlists.chosen(self.settings)
                          else t("pl_nothing", name=playlists.label(t, self.settings)))
                 return
             if not sel.todo:
                 self.log(t("standby_started_playtime"))
-            elif playlists.active(self.settings) is not None:
+            elif playlists.chosen(self.settings):
                 self.log(playlists.start_text(t, s, len(sel.todo), slot_share.playtime_slots(s)))
             elif is_endless_mode(s):
                 self.log(t("started_endless", todo=len(sel.todo), parallel=slot_share.playtime_slots(s)))
@@ -1224,7 +1297,7 @@ class Engine(BoomMixin, RankMixin):
         self._apply_pauses()
 
     def _other_paused(self) -> set[str]:
-        """The functions that wait because a game runs on another device (v3.9.5)."""
+        """The functions that wait because a game runs on another device (v1.5.2)."""
         s = self.settings
         if not self._other_watch.active or not s.other_device_enabled or s.other_device_action != "pause":
             return set()
@@ -1305,13 +1378,13 @@ class Engine(BoomMixin, RankMixin):
                 runner.resume()
 
     def _cards_held(self) -> set[str]:
-        """The functions that wait because Steam only hands out trading cards while one game runs alone (v5.4.2)."""
+        """The functions that wait because Steam only hands out trading cards while one game runs alone (v3.0.4)."""
         run = self.runners.get("cards")
         needed = run is not None and self.settings.cards_hold_others and not run.is_paused and run.farmer.alone
         return {PLAYTIME, ACHIEVEMENTS} if needed else set()
 
     def _pause_reason(self, mode: str) -> str:
-        """Why ``mode`` waits, for the remotes (v4.3.5); "" = it does not."""
+        """Why ``mode`` waits, for the remotes (v1.9.2); "" = it does not."""
         if mode not in self.runners:
             return ""
         return remote_server.pause_reason(mode, own_play=self._detector.paused, other=self._other_paused(),
@@ -1373,7 +1446,7 @@ class Engine(BoomMixin, RankMixin):
             return None
 
     def _renew_code(self) -> None:
-        """Any thread (v4.9.5): a new shared code, because somebody knows the old one who should not. The server
+        """Any thread (v2.5.7): a new shared code, because somebody knows the old one who should not. The server
         takes it at once, phones with a key of their own notice nothing."""
         token, secret = remote_server.generate_token(), remote_tls.new_pair_secret()
         if self._remote is not None:
@@ -1447,7 +1520,7 @@ class Engine(BoomMixin, RankMixin):
         self._sync_browser(bridge)
 
     def _sync_browser(self, bridge) -> None:
-        """v5.1.6: the door for the browser extension."""
+        """v2.7.8: the door for the browser extension."""
         s = self.settings
         if self._browser is not None:
             self._browser.stop()
@@ -1479,7 +1552,7 @@ class Engine(BoomMixin, RankMixin):
                 snap_p, snap_a)
 
     def _morning_now(self) -> morning_report.Now:
-        """v4.3.9: this moment in numbers, for the good-morning report."""
+        """v1.9.6: this moment in numbers, for the good-morning report."""
         pt_view, ach_view, snap_p, snap_a = self._views()
         games = morning_desk.games_now(pt_view.rows, ach_view.rows) if self.games is not None else None
         return morning_report.Now(games, len(snap_p.running) if snap_p else self._handed_over(PLAYTIME),
@@ -1500,7 +1573,7 @@ class Engine(BoomMixin, RankMixin):
     def _row(self, row) -> dict:
         total = row.total_achievements
         return {"appid": row.appid, "name": row.name, "state": self._state(row.state), "hours": row.played_hours,
-                "target_hours": row.target or float(self.run_settings.skip_above_hours or 0), "progress": row.fraction,
+                "target_hours": row.target or (0.0 if playlists.has_plan(self.settings) else float(self.run_settings.skip_above_hours or 0)), "progress": row.fraction,
                 "ach_unlocked": row.unlocked, "ach_total": -1 if total is None else total,
                 "ach_tab": achievement_tab_of(row.state)}
 
@@ -1556,10 +1629,13 @@ class Engine(BoomMixin, RankMixin):
         }
 
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
-        """v4.4.8: for the detail views of the phone, see ``remote_details``."""
+        """v2.0.5: for the detail views of the phone, see ``remote_details``."""
         snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
-                                       self.rank_playing(), tripwire=self.tripwire.status())
+                                       self.rank_playing(), tripwire=self.tripwire.status(), party=self.milestones.for_phone())
         snap.extras = getattr(self, "extras", None)
+        runner = self.runners.get(PLAYTIME)
+        if runner is not None:
+            snap.busy = snap.playing | {j.game.appid for j in list(runner.jobs)}
         if appid and self.games is not None:
             pt_view, ach_view, snap_p, snap_a = self._views()
             for mode, view, run in ((PLAYTIME, pt_view, snap_p), (ACHIEVEMENTS, ach_view, snap_a)):
@@ -1619,7 +1695,7 @@ class Engine(BoomMixin, RankMixin):
         return self.phone_relay.invitation()
 
     def remote_invite(self, phone: str, body: dict) -> tuple[int, dict]:
-        """Any thread: an admin phone lets another one in (v5.2.6)."""
+        """Any thread: an admin phone lets another one in (v2.8.8)."""
         status, out = self.phone_relay.invite_for(phone, body)
         if out["ok"]:
             name = next((r["name"] for r in self.phones.rows() if r["id"] == phone), "?")
@@ -1629,10 +1705,23 @@ class Engine(BoomMixin, RankMixin):
     def remote_road(self, phone: str) -> str:
         return self.phone_relay.road(phone)
 
-    # v5.3.6: the settings of the program on the phone. Any thread: they are only read, a change is waited for.
+    # v2.9.8: the settings of the program on the phone. Any thread: they are only read, a change is waited for.
     def remote_settings(self, language: str) -> remote_settings.Desk:
         return remote_settings.Desk(self.settings, language, store=self.remote_set, playing=self.playtime_running,
-                                    log=self.log, log_language=self.t.language)
+                                    log=self.log, log_language=self.t.language, presses=self.presses(), save=self.remote_save)
+
+    def presses(self) -> dict[str, Callable[[], None]]:
+        """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
+        work: dict[str, Callable[[], Any]] = {
+            "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
+            "power:pw_cancel": lambda: self.power.cancel(), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(),
+            "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
+            "relay_tools:rl_test": lambda: self.phone_relay.test(),
+            **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
+        return {key: lambda fn=fn: self.post(lambda: fn() and None) for key, fn in work.items()}
+
+    def _more_presses(self) -> dict[str, Callable[[], Any]]:
+        return {}
 
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""
@@ -1641,11 +1730,24 @@ class Engine(BoomMixin, RankMixin):
 
     def remote_set(self, key: str, value: Any, patience: float = 8.0) -> None:
         """A phone has changed this setting: save it and wait until it counts."""
+        self._remote_wait(lambda: self._take_setting(key, value), patience)
+
+    def remote_save(self, values: dict[str, Any], patience: float = 8.0) -> None:
+        """v3.1.6: "Save" on a phone, all changes in one go."""
+        def work() -> None:
+            for key in values:
+                self.options.overrides.pop(key, None)
+            self._store(**values)
+            self.begin_anew()
+            self.reload_settings()
+        self._remote_wait(work, patience)
+
+    def _remote_wait(self, change: Callable[[], None], patience: float) -> None:
         done = threading.Event()
 
         def work() -> None:
             try:
-                self._take_setting(key, value)
+                change()
             finally:
                 done.set()
 
@@ -1668,11 +1770,11 @@ class Engine(BoomMixin, RankMixin):
         boom = self.boom_action(action, body)
         if boom is not None:
             return boom
-        if action == "notify_test":         # v4.7.5: arrives in the phone app itself
+        if action == "notify_test":         # v2.3.7: arrives in the phone app itself
             if self._remote is not None:
                 self._remote.feed.at_once("notice", test=True, title=t("pp_title"), text=t("pp_test_text"))
             return {"ok": True, "message": t("pp_own_sent")}
-        if action == "notify_when":         # v5.3.4: one by one or combined
+        if action == "notify_when":         # v2.9.6: one by one or combined
             self._push_save(**self.note_bundle.wish(body))
             return {"ok": True, "message": ""}
         if action in ("playtime_start", "achievements_start"):
@@ -1701,12 +1803,16 @@ class Engine(BoomMixin, RankMixin):
             self.options.overrides.pop(key, None)
             self._store(**{key: value})
             return {"ok": True, "message": t("remote_msg_slots", n=value)}
-        if action.startswith("tripwire_"):      # v5.2.4
+        if action.startswith("tripwire_"):      # v2.8.6
             return self.tripwire.action(action, body)
-        if action == "ladder_ask":              # v5.3.8
+        if action == "ladder_ask":              # v3.0.0
             return self.ladder_action()
         if action == "game_toggle":
             return self._toggle(body)
+        if action == "stop_all":                # v3.1.1; the window has more to stop
+            for mode in (PLAYTIME, ACHIEVEMENTS):
+                self._stop_mode(mode)
+            return {"ok": True, "message": t("stopall_btn")}
         if action in ("free_start", "free_stop"):
             return {"ok": False, "error": "free packages need the window (Steam web login)"}
         return {"ok": False, "error": "unknown action"}
@@ -1721,10 +1827,14 @@ class Engine(BoomMixin, RankMixin):
             return {"ok": False, "error": "unknown game"}
         runner = self.runners.get(PLAYTIME)
         job = next((j for j in list(runner.jobs) if j.game.appid == appid), None) if runner else None
+        want = body.get("want")             # v3.1.1: "start" or "stop"; without it the game changes over
+        if want in ("start", "stop") and (job is not None) == (want == "start"):
+            return {"ok": True, "message": "", "already": True}
         if job is not None:
             job.request_stop()
             return {"ok": True, "message": self.t("remote_msg_game_stopped", name=game.name)}
         self.by_hand(PLAYTIME)
+        plans.restart(appid)
         if appid in self.done:
             self.done.discard(appid)
             cfg.save_done(self.done)

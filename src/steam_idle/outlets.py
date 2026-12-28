@@ -1,4 +1,4 @@
-"""The news of this program on Discord, Telegram, Home Assistant or an address of the user's own (v4.9.8).
+"""The news of this program on Discord, Telegram, Home Assistant or an address of the user's own (v2.6.0).
 
 * Everybody enters an account of their own; there is no shared service in between and all four are off at first.
 * Every target picks its own kinds of news and works on a thread of its own: when one hangs, the others go on.
@@ -29,13 +29,13 @@ DISCORD, TELEGRAM, HOME, WEB = TARGETS = ("discord", "telegram", "home", "web")
 # kind: the text that names it in the settings
 KINDS = {"game": "pp_tell_game", "finished": "pp_tell_finished", "stopped": "pp_tell_stopped",
          "standby": "pp_tell_standby", "free": "pp_tell_free", "event": "pp_tell_notice", "check": "tw_title",
-         "limit": "lw_title", "net": "net_title", "morning": "mr_title", "price": "mw_title", "giveaway": "gw_title", "release": "cal_title",
+         "limit": "lw_title", "net": "net_title", "morning": "mr_title", "price": "mw_title", "giveaway": "gw_title", "release": "cal_title", "party": "pty_section",
          "power": "pw_title",
          "started": "pp_tell_started"}
 DEFAULT_KINDS = tuple(KINDS)[:-1]
 ICONS = {"game": "🎮", "finished": "✅", "stopped": "⚠️", "standby": "⏳", "free": "🎁", "event": "🔔", "check": "🪤",
-         "limit": "🚦", "net": "📶", "morning": "🌅", "price": "🏷️", "giveaway": "🎁", "release": "📅", "power": "🌙", "started": "▶️", "test": "🎉"}
-COLOURS = {"finished": 0x2ECC71, "game": 0x2ECC71, "test": 0x2ECC71, "free": 0x9B59B6, "giveaway": 0x9B59B6, "stopped": 0xE67E22,
+         "limit": "🚦", "net": "📶", "morning": "🌅", "price": "🏷️", "giveaway": "🎁", "release": "📅", "party": "🎉", "power": "🌙", "started": "▶️", "test": "🎉"}
+COLOURS = {"finished": 0x2ECC71, "party": 0xF1C40F, "game": 0x2ECC71, "test": 0x2ECC71, "free": 0x9B59B6, "giveaway": 0x9B59B6, "stopped": 0xE67E22,
            "check": 0xE67E22, "limit": 0xE67E22, "net": 0xE67E22}
 BLUE = 0x3498DB
 

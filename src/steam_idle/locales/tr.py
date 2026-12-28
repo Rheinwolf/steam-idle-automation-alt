@@ -1,4 +1,4 @@
-"""tr interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""tr interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "Kod",
     "remote_new_code": "Yeni kod",
     "remote_otp_password": "Tek kullanımlık kod parolası …",
-    "remote_otp_intro": "3.6.5 sürümünden beri telefon uygulaması her istekle 8 karakterlik kod yerine tek kullanımlık bir kod gönderir (doğrulayıcı uygulaması gibi, her 30 saniyede yeni). Kodlar bu paroladan oluşturulur. Her yeni kodda rastgele bir parola oluşturulur; burada yeni bir tane üretebilir (128 karakter) veya kendinizinkini girebilirsiniz (16 ile 128 arası görünür karakter, boşluksuz). Sonrasında her telefon QR kodunu yeniden taramalıdır.",
+    "remote_otp_intro": "1.2.2 sürümünden beri telefon uygulaması her istekle 8 karakterlik kod yerine tek kullanımlık bir kod gönderir (doğrulayıcı uygulaması gibi, her 30 saniyede yeni). Kodlar bu paroladan oluşturulur. Her yeni kodda rastgele bir parola oluşturulur; burada yeni bir tane üretebilir (128 karakter) veya kendinizinkini girebilirsiniz (16 ile 128 arası görünür karakter, boşluksuz). Sonrasında her telefon QR kodunu yeniden taramalıdır.",
     "remote_otp_current": "Mevcut parola: {n} karakter (Windows'ta config.json içinde şifreli saklanır).",
     "remote_otp_show": "Parolayı göster",
     "remote_otp_length": "{n} karakter",

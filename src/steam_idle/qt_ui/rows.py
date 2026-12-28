@@ -28,7 +28,7 @@ def state_text(row: Row, t: Callable[..., str]) -> str:
     if row.state == ROW_CHECKED and row.detail == dlc_sets.MISSING:
         return dlc_sets.state_text(t, row.appid)
     if row.state == ROW_CHECKED and row.detail:
-        return t("lic_checked")                 # v4.1.8: not protected, there is no licence
+        return t("lic_checked")                 # v1.7.5: not protected, there is no licence
     return t(ROW_TEXTS[row.state])
 
 
@@ -43,7 +43,7 @@ def progress_text(row: Row, *, achievements: bool, loading: bool = False, endles
         if row.protected and row.unlocked < row.total_achievements:
             text += f"  (🔒 {row.protected})"
         if row.blocked:
-            text += f"  (🧩 {row.blocked})"         # v4.8.3: these need a DLC that is not on the account
+            text += f"  (🧩 {row.blocked})"         # v2.4.5: these need a DLC that is not on the account
         return text
     if endless and row.state == ROW_RUNNING:
         return endless

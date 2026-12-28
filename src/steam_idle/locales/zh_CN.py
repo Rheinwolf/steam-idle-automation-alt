@@ -1,4 +1,4 @@
-"""zh-CN interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""zh-CN interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "代码",
     "remote_new_code": "新代码",
     "remote_otp_password": "一次性代码的密码 …",
-    "remote_otp_intro": "从 3.6.5 版起，手机应用在每次请求时发送一次性代码（像验证器应用一样，每 30 秒更新），而不是 8 位代码。代码由此密码生成。每次生成新代码时都会创建一个随机密码；您可以在这里生成新的（128 个字符）或输入自己的（16 到 128 个可见字符，不含空格）。之后每部手机都需要重新扫描二维码。",
+    "remote_otp_intro": "从 1.2.2 版起，手机应用在每次请求时发送一次性代码（像验证器应用一样，每 30 秒更新），而不是 8 位代码。代码由此密码生成。每次生成新代码时都会创建一个随机密码；您可以在这里生成新的（128 个字符）或输入自己的（16 到 128 个可见字符，不含空格）。之后每部手机都需要重新扫描二维码。",
     "remote_otp_current": "当前密码：{n} 个字符（在 Windows 上加密保存在 config.json 中）。",
     "remote_otp_show": "显示密码",
     "remote_otp_length": "{n} 个字符",

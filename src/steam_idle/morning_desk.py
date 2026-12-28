@@ -1,4 +1,4 @@
-"""Sends the good-morning report (v4.3.9) – no window in here.
+"""Sends the good-morning report (v1.9.6) – no window in here.
 
 Every Python program (window, server mode) owns one :class:`MorningDesk` and
 calls :meth:`tick` once a second on its own thread. What the report says is decided in
@@ -52,7 +52,7 @@ class MorningDesk:
                  claimed: Callable[[], frozenset[str]] = lambda: claimed_now(cfg.CLAIMED_FREE_FILE)) -> None:
         self._settings, self._tr, self.measure, self.log = settings, tr, measure, log
         self.busy, self.blocked, self.changed, self.desktop, self.phone = busy, blocked, changed, desktop, phone
-        self.out = out          # Discord and the others (v4.9.8); its third text never names a game
+        self.out = out          # Discord and the others (v2.6.0); its third text never names a game
         self.diary = diary or mr.Diary(lambda: cfg.DATA_DIR / mr.STATE_FILE)
         self.claimed = claimed
         self._next = self._follow_at = 0.0

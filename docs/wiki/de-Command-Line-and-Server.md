@@ -4,7 +4,7 @@ Starte, stoppe und beobachte alles per Textbefehl, oder lass das Programm ganz o
 
 Stell dir das Fenster als Armaturenbrett eines Autos vor. Die Kommandozeile ist der Funkschlüssel, und der Server-Modus ist derselbe Motor ganz ohne Armaturenbrett.
 
-> Nur das Python-Programm (ab 3.9.8), Windows, macOS und Linux. Einstellungen und Fortschritt sind dieselben wie im Fenster.
+> Nur das Python-Programm (ab 1.5.5), Windows, macOS und Linux. Einstellungen und Fortschritt sind dieselben wie im Fenster.
 
 ## Wo ist der Befehl?
 
@@ -33,7 +33,7 @@ Stell dir das Fenster als Armaturenbrett eines Autos vor. Die Kommandozeile ist 
 | `steam-idle log` | zeigt die neuesten Protokollzeilen |
 | `steam-idle remote on` | schaltet die Handy-Fernbedienung ein, zeigt Adresse, Code und QR-Code |
 | `steam-idle relay show` | Handy-Fernbedienung unterwegs: auch `setup`, `test`, `on`, `off`, `remove` |
-| `steam-idle relay pair` (5.1.0) | QR-Code, der ein Handy von überall koppelt (`--no-qr`: nur der Link) |
+| `steam-idle relay pair` (2.7.2) | QR-Code, der ein Handy von überall koppelt (`--no-qr`: nur der Link) |
 | `steam-idle notify-test` | Testmeldung an Discord, Telegram, Home Assistant oder die eigene Adresse (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | listet die gekoppelten Handys; für ein einzelnes auch `role`, `rename` und `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | listet Einstellungen auf oder ändert eine |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 Alles andere kommt aus den Einstellungen; `steam-idle serve --help` listet die Optionen für einen einzelnen Lauf auf. Schließt sich Steam oder meldet es sich ab, pausiert der Server und macht danach von selbst weiter. *Strg+C* oder `steam-idle quit` beendet ihn sauber.
 
-`steam-idle serve playtime --playlist "Name"` startet eine Playlist über ihren Namen. `paid` nimmt nur bezahlte Spiele, `library` die ganze Bibliothek. (4.5.1) `free` nimmt nur kostenlose Spiele, `free-first` und `paid-first` eine Sorte nach der anderen. `touch` spielt jedes Spiel kurz an. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` startet eine Playlist über ihren Namen. `paid` nimmt nur bezahlte Spiele, `library` die ganze Bibliothek. (2.0.8) `free` nimmt nur kostenlose Spiele, `free-first` und `paid-first` eine Sorte nach der anderen. `touch` spielt jedes Spiel kurz an. (3.0.3)
 
 Unter Linux von selbst starten: Speichere das als `~/.config/systemd/user/steam-idle.service` und führe `systemctl --user enable --now steam-idle` aus.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tries a finished Linux Setup in an empty home folder (v4.0.3): questions in the terminal,
+# Tries a finished Linux Setup in an empty home folder (v1.6.0): questions in the terminal,
 # animated window, --yes. Used by tests.yml and release.yml.
 #   check_linux_setup.sh --packages    what a clean Ubuntu needs for the check: like a normal
 #                                      desktop, WITHOUT the packages for building programs

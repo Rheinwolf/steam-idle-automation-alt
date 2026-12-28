@@ -1,4 +1,4 @@
-"""Texts of the Store search tab (v3.9.2), merged into :data:`i18n.TEXTS` at import.
+"""Texts of the Store search tab (v1.4.9), merged into :data:`i18n.TEXTS` at import.
 
 Kept in their own file (all 17 languages) so the tab can grow without touching the big text table.
 """

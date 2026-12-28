@@ -1,4 +1,4 @@
-"""The window stays quick, running games are green, a click on nothing takes the mark off (v4.5.0). No network."""
+"""The window stays quick, running games are green, a click on nothing takes the mark off (v2.0.7). No network."""
 import time
 import unittest
 from unittest import mock
@@ -103,7 +103,7 @@ class LiveRowsTest(WindowCase):
     def check(self):
         table, rows = self.page.table, self.page.model.rows()
         first, last = table.rowAt(1) + 1, table.rowAt(table.viewport().height() - 1) - 1
-        self.assertGreater(last - first, 2)        # GitHub's Windows machines have a small screen; whole rows only since v5.4.3
+        self.assertGreater(last - first, 2)        # GitHub's Windows machines have a small screen; whole rows only since v3.0.5
         for row in range(first, last):
             self.assertEqual(self.is_green(row), rows[row].state == "running", (row, rows[row].state, self.color))
 
@@ -228,7 +228,7 @@ class QuickTest(WindowCase):
         page = self.win.settings_page
         self.win.switchTo(page)
         with mock.patch.object(sp, "BUILD_S", 0.0):
-            page.open("run")
+            page.open("achievements")
             shown = page.stack.currentWidget()
             self.assertIsNotNone(shown.unmade)
             self.assertEqual(len(shown.cards), 1)

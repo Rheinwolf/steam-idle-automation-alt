@@ -1,4 +1,4 @@
-"""v4.4.5: how much of the Steam catalog lies in memory – both ways must answer the same."""
+"""v2.0.2: how much of the Steam catalog lies in memory – both ways must answer the same."""
 from __future__ import annotations
 
 import json

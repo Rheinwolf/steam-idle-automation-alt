@@ -1,4 +1,4 @@
-"""The lighting of the PC shows the same moving colours as the window (v4.5.2).
+"""The lighting of the PC shows the same moving colours as the window (v2.0.9).
 
 Off by default. The colours, the style and the lap time come from the running light of the window
 (:mod:`qt_ui.designs`), so keyboard and window move together. Two ways lead to the devices:
@@ -25,7 +25,7 @@ from .qt_ui import designs
 from .rgb_openrgb import PORT, Device, DevicesChanged, OpenRgb, RgbError
 
 STATE_FILE = "rgb_restore.json"
-REPORT_URL = "https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose"
+REPORT_URL = "https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md"
 
 SOURCES = ("auto", "openrgb", "windows")
 EFFECTS = ("app", *designs.GLOW_STYLES)

@@ -1,4 +1,4 @@
-"""Transfer package: take the secrets to another PC or account with ONE password, v3.7.9.
+"""Transfer package: take the secrets to another PC or account with ONE password, v1.3.6.
 
 Day to day the secrets are sealed with the master key of this PC (see
 :mod:`key_vault`), so a copied ``config.json`` cannot open them anywhere else.

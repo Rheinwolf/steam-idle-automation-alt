@@ -1,4 +1,4 @@
-"""Game pictures in the library list of the Qt window (v4.1.1). No network."""
+"""Game pictures in the library list of the Qt window (v1.6.8). No network."""
 import importlib.util
 import io
 import os

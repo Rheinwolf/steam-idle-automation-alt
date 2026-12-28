@@ -1,4 +1,4 @@
-"""Messages that reach the phone even when its app is closed (v4.3.1).
+"""Messages that reach the phone even when its app is closed (v1.8.8).
 
 An app that was sideloaded with a free Apple ID may not receive real push messages, so the free app
 "ntfy" does the last metre: this PC posts to a private channel (a long random name that only the owner

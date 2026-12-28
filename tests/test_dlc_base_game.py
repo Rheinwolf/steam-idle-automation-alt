@@ -1,6 +1,6 @@
-"""v3.3.5: DLC, soundtracks and community mods without their base game.
+"""v0.9.2: DLC, soundtracks and community mods without their base game.
 
-Steam answers a claim for such a package with a bare HTTP 500. Before v3.3.5 that showed up
+Steam answers a claim for such a package with a bare HTTP 500. Before v0.9.2 that showed up
 as "possible cooldown" and the package stayed in the Open list forever.
 """
 

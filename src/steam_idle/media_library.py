@@ -1,4 +1,4 @@
-"""Screenshots and Workshop files of this PC (checklist item I, v4.0.6). No window, no Qt.
+"""Screenshots and Workshop files of this PC (checklist item I, v1.6.3). No window, no Qt.
 
 Screenshots live in ``<Steam>/userdata/<account>/760/remote/<game>/screenshots`` with small
 copies in ``thumbnails`` and one index per account, ``760/screenshots.vdf``. Workshop files live in

@@ -21,7 +21,7 @@ from typing import Callable, Iterable, Optional
 from .config import Settings
 from .give_way import breathe
 from .library import Game
-from .scheduler import (Snapshot, estimate_remaining, estimate_two_tables, is_endless_mode, run_seconds,
+from .scheduler import (TARGET_BUFFER_HOURS, Snapshot, estimate_remaining, estimate_two_tables, is_endless_mode, plan_outlook, run_seconds,
                         select_achievement_games, select_games)
 from . import playlists, safe_store, slot_share, unlock_pacing
 
@@ -59,7 +59,7 @@ class EtaEstimate:
     confidence: str = CONF_ROUGH
     endless: bool = False
     done: bool = False
-    # v3.2.5 multi-stage details (all optional, older callers ignore them)
+    # v0.8.1 multi-stage details (all optional, older callers ignore them)
     work_seconds: Optional[float] = None    # pure running time if the app ran non-stop
     low_seconds: Optional[float] = None     # optimistic end of the range (wall clock)
     high_seconds: Optional[float] = None    # pessimistic end of the range (wall clock)
@@ -424,10 +424,12 @@ def estimate_playtime_eta(
     if (active and snapshot is not None and snapshot.endless) or (not active and is_endless_mode(settings)):
         return EtaEstimate(endless=True, confidence=CONF_EXACT)
 
+    settings = playlists.still(settings)
     ratio = stats.playtime_overhead_ratio() if stats is not None else 1.0
     slots = max(1, effective_parallel if effective_parallel is not None else slot_share.playtime_slots(settings))
     rhythm = _activity_rhythm(stats, now)
-    new_game_sec = run_seconds(Game(0, "", 0), settings) * ratio
+    plan = playlists.plan(settings)
+    new_game_sec = (run_seconds(Game(0, "", 0), settings) if plan is None else plan.usual_seconds(TARGET_BUFFER_HOURS)) * ratio
 
     if active and snapshot is not None:
         running_rem = [j.remaining for j in snapshot.running]
@@ -438,13 +440,17 @@ def estimate_playtime_eta(
                 return _finish(now, work, rhythm, True, confidence=CONF_LEARNING,
                                inflow_seconds=calendar_seconds(work, now, rhythm, True))
             return EtaEstimate(done=True, confidence=CONF_EXACT)
-        later = snapshot.later      # v5.4.1: the second table waits for the first one
+        later = snapshot.later      # v3.0.3: the second table waits for the first one
         rem = estimate_remaining(running_rem, pending_dur, slots) if not later else estimate_two_tables(
             [j.remaining for j in snapshot.running if j.appid not in later],
             [d for g, d in zip(snapshot.pending, pending_dur) if g.appid not in later],
             [j.remaining for j in snapshot.running if j.appid in later],
             [d for g, d in zip(snapshot.pending, pending_dur) if g.appid in later], slots)
         total_work = sum(running_rem) + sum(pending_dur)
+        if plan is not None:        # v3.1.7: block after block, with what the games still do in later ones
+            rem, first, behind = plan_outlook(plan, [(j.appid, j.start_hours, j.remaining) for j in snapshot.running],
+                                              snapshot.pending, slots, ratio)
+            total_work = sum(running_rem) + sum(first) + sum(behind)
         est = _finish(now, rem, rhythm, True, confidence=CONF_EXACT)
     else:
         if games is None:
@@ -458,6 +464,9 @@ def estimate_playtime_eta(
             [], [d for g, d in zip(sel.todo, pending_dur) if phase(g.appid) == 0],
             [], [d for g, d in zip(sel.todo, pending_dur) if phase(g.appid)], slots)
         total_work = sum(pending_dur)
+        if plan is not None:
+            rem, first, behind = plan_outlook(plan, (), sel.todo, slots, ratio)
+            total_work = sum(first) + sum(behind)
         est = _finish(now, rem, rhythm, False, confidence=CONF_EXACT)
     if rhythm is not None and (est.uptime or 1.0) < 0.97:
         est.confidence = CONF_PRECISE
@@ -479,7 +488,7 @@ def estimate_achievement_game_seconds(
 ) -> float:
     """Estimated seconds for one game in Achievements mode.
 
-    ``pace``: the unlock pace, read once by whoever asks for a whole library (v4.6.1)."""
+    ``pace``: the unlock pace, read once by whoever asks for a whole library (v2.1.8)."""
     breathe()
     if game.achievements_total is not None and game.achievements_total > 0:
         open_ach = max(0, game.achievements_total - game.achievements_unlocked)
@@ -501,7 +510,7 @@ def estimate_achievement_game_seconds(
 
 def _at_start(game: Game, job) -> Game:
     """The game as it was when its run began. The run time is subtracted from the whole estimate,
-    so what a newer library already shows as unlocked must not be subtracted as well (v4.6.1)."""
+    so what a newer library already shows as unlocked must not be subtracted as well (v2.1.8)."""
     start = getattr(job, "start_unlocked", -1)
     return game if start < 0 else replace(game, achievements_unlocked=start)
 
@@ -738,7 +747,7 @@ def estimate_free_eta(
     )
 
 
-# -- total ETA: all three modes together (v3.5.0) ------------------------------
+# -- total ETA: all three modes together (v1.0.7) ------------------------------
 
 # Steam runs at most this many games at once; Playtime and Achievements share it.
 TOTAL_POOL_DEFAULT = 32
@@ -757,7 +766,7 @@ class ModeLoad:
     per_new: float = 0.0                                 # seconds for one game Free Packages adds
     share: float = 1.0                                   # share of claimed packages that become a job here
     endless: bool = False                                # Playtime without any limit: never finishes
-    later: list[float] = field(default_factory=list)     # v5.4.1: begins when everything above is through
+    later: list[float] = field(default_factory=list)     # v3.0.3: begins when everything above is through
 
     @property
     def games(self) -> int:
@@ -980,14 +989,16 @@ def playtime_load(games: Optional[Iterable[Game]], done: set[int], settings: Set
                   snapshot: Optional[Snapshot] = None, active: bool = False,
                   stats: Optional[EtaStats] = None, slots: Optional[int] = None) -> ModeLoad:
     """Playtime's remaining work in the shape :func:`estimate_total_eta` needs."""
+    settings = playlists.still(settings)
     ratio = stats.playtime_overhead_ratio() if stats is not None else 1.0
     n_slots = max(1, slots if slots is not None else slot_share.playtime_slots(settings))
     endless = ((active and snapshot is not None and snapshot.endless)
                or (not (active and snapshot is not None) and is_endless_mode(settings)))
-    per_new = run_seconds(Game(0, "", 0), settings) * ratio
+    plan = playlists.plan(settings)
+    per_new = (run_seconds(Game(0, "", 0), settings) if plan is None else plan.usual_seconds(TARGET_BUFFER_HOURS)) * ratio
     running: list[float] = []
     waiting: list[Game] = []
-    second: Callable[[int], object] = lambda _appid: False      # v5.4.1: free and paid games one after the other
+    second: Callable[[int], object] = lambda _appid: False      # v3.0.3: free and paid games one after the other
     if active and snapshot is not None:
         running = [max(0.0, j.remaining) for j in snapshot.running]
         waiting, second = list(snapshot.pending), snapshot.later.__contains__
@@ -996,6 +1007,10 @@ def playtime_load(games: Optional[Iterable[Game]], done: set[int], settings: Set
         if playlists.strict(settings):
             second = playlists.phase(settings) or second
     first, later = [], []
+    if plan is not None:
+        now = [(j.appid, j.start_hours, j.remaining) for j in snapshot.running] if active and snapshot is not None else []
+        _end, first, later = plan_outlook(plan, now, waiting, n_slots, ratio)
+        waiting = []
     for g in waiting:
         seconds = run_seconds(g, settings) * ratio
         if seconds > 0:

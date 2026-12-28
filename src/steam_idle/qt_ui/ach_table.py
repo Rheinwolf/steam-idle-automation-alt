@@ -1,4 +1,4 @@
-"""New window: the table "what is possible" above the list of the achievements view (v4.6.4)."""
+"""New window: the table "what is possible" above the list of the achievements view (v2.2.1)."""
 from __future__ import annotations
 
 import contextlib

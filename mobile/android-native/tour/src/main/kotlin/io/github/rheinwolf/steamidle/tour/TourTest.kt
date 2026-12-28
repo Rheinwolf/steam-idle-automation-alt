@@ -59,16 +59,21 @@ class TourTest {
 
     private fun tap(text: String) = press(By.text(text))
 
-    /** Opens a page through its tile on the start page of the PC, takes a picture and goes back. */
-    private fun page(tile: String, name: String) {
+    /** Scrolls down until this is in the upper part of the screen: only there it is safe from the bar at the bottom. */
+    private fun reach(what: BySelector) {
         val across = phone.displayWidth / 2
         for (i in 0..8) {
-            // only a tile in the upper part of the screen is safe from the bar at the bottom
-            val there = phone.wait(Until.findObject(By.text(tile)), 1500)
-            if (there != null && there.visibleCenter.y in phone.displayHeight / 6..phone.displayHeight * 7 / 10) break
+            val there = phone.wait(Until.findObject(what), 1500)
+            val y = try { there?.visibleCenter?.y } catch (e: StaleObjectException) { continue } // drawn anew just now: look again
+            if (y != null && y in phone.displayHeight / 6..phone.displayHeight * 7 / 10) break
             phone.swipe(across, phone.displayHeight * 6 / 10, across, phone.displayHeight * 4 / 10, 40)
             Thread.sleep(800) // the list rolls out
         }
+    }
+
+    /** Opens a page through its tile on the start page of the PC, takes a picture and goes back. */
+    private fun page(tile: String, name: String) {
+        reach(By.text(tile))
         tap(tile)
         assertTrue("$tile did not open", phone.wait(Until.gone(By.text("GAMING-PC")), 15_000))
         see(By.text(tile)); shoot(name)
@@ -106,6 +111,9 @@ class TourTest {
         // press the stop button of the running playtime mode: the PC follows and the button turns into "start"
         stop("start and stop") {
             repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
+            Thread.sleep(800)
+            // on a short screen the card about the same settings (v3.1.5) pushes the button behind the bar at the bottom
+            reach(By.desc("Stop Playtime"))
             press(By.desc("Stop Playtime")); press(By.desc("Start Playtime")); see(By.desc("Stop Playtime"))
         }
         // the way in lies at the very end of the page. Pressing "start" before the timer is over does nothing
@@ -120,7 +128,7 @@ class TourTest {
             tap("Self-destruct mode"); see(By.textContains("ENTIRE LIBRARY AT ONCE")); see(By.textContains("unlocks in")); shoot("self-destruct")
             tap("Start everything"); Thread.sleep(3000); see(By.textContains("unlocks in"))
             tap("Cancel"); assertTrue("the warning stays", phone.wait(Until.gone(By.textContains("unlocks in")), 15_000))
-            // v5.4.0: after that this pretend PC lets no phone start it any more; the app hears of it with the next status
+            // v3.0.2: after that this pretend PC lets no phone start it any more; the app hears of it with the next status
             Thread.sleep(10_000)
             tap("Self-destruct mode"); see(By.textContains("lucky you")); see(By.textContains("Your PC lives on")); shoot("self-destruct-locked")
             tap("Let it live"); assertTrue("the green page stays", phone.wait(Until.gone(By.textContains("lucky you")), 15_000))
@@ -148,7 +156,7 @@ class TourTest {
 
     private fun version() = Regex("versionName=(\\S+)").find(phone.executeShellCommand("dumpsys package $app"))?.groupValues?.get(1)
 
-    /** v4.9.0: the app finds a newer version on a pretend GitHub (mobile/tool/fake_github.py) and replaces itself. Runs after [everyPage]. */
+    /** v2.5.2: the app finds a newer version on a pretend GitHub (mobile/tool/fake_github.py) and replaces itself. Runs after [everyPage]. */
     @Test
     fun updatesItself() {
         Configurator.getInstance().waitForIdleTimeout = 0
@@ -205,7 +213,7 @@ class TourTest {
             if (phone.wait(Until.findObject(By.text("Search the change log")), 5000) != null) break
         }
         see(By.text("Search the change log"), 30_000)
-        // The field is there before the list: without waiting, the first swipe could push a short newest entry off the top (v5.1.6)
+        // The field is there before the list: without waiting, the first swipe could push a short newest entry off the top (v2.7.8)
         see(By.text(Pattern.compile("v\\d+\\.\\d+\\.\\d+")), 30_000); Thread.sleep(1000)
         // the newest entries are open, the others open with a tap on their head
         for (i in 0..60) {
@@ -224,7 +232,7 @@ class TourTest {
     }
     private var opened = false
 
-    /** v5.1.3: back to the version before the update, right over the newer one. The pairing stays. Runs after [updatesItself]. */
+    /** v2.7.5: back to the version before the update, right over the newer one. The pairing stays. Runs after [updatesItself]. */
     @Test
     fun goesBack() {
         Configurator.getInstance().waitForIdleTimeout = 0
@@ -236,7 +244,7 @@ class TourTest {
         Thread.sleep(3000); again(); shoot("back-again")
     }
 
-    /** v5.1.3: a version from before that Android does not accept over this one. The file waits in the downloads, the app goes. Runs after [goesBack]. */
+    /** v2.7.5: a version from before that Android does not accept over this one. The file waits in the downloads, the app goes. Runs after [goesBack]. */
     @Test
     fun goesFarBack() {
         Configurator.getInstance().waitForIdleTimeout = 0

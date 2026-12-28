@@ -4,7 +4,7 @@ Uruchamiaj, zatrzymuj i obserwuj wszystko poleceniami tekstowymi albo pozwól pr
 
 Pomyśl o oknie jak o desce rozdzielczej samochodu. Wiersz poleceń to pilot do auta, a tryb serwera to ten sam silnik bez deski rozdzielczej.
 
-> Tylko program Python (od 3.9.8), Windows, macOS i Linux. Ustawienia i postępy są te same co w oknie.
+> Tylko program Python (od 1.5.5), Windows, macOS i Linux. Ustawienia i postępy są te same co w oknie.
 
 ## Gdzie jest polecenie?
 
@@ -33,7 +33,7 @@ Pomyśl o oknie jak o desce rozdzielczej samochodu. Wiersz poleceń to pilot do 
 | `steam-idle log` | pokazuje ostatnie wiersze dziennika |
 | `steam-idle remote on` | włącza pilota w telefonie, pokazuje adres, kod i kod QR |
 | `steam-idle relay show` | pilot poza domem: także `setup`, `test`, `on`, `off`, `remove` |
-| `steam-idle relay pair` (5.1.0) | kod QR, który paruje telefon z dowolnego miejsca (`--no-qr`: tylko link) |
+| `steam-idle relay pair` (2.7.2) | kod QR, który paruje telefon z dowolnego miejsca (`--no-qr`: tylko link) |
 | `steam-idle notify-test` | wiadomość testowa na Discord, Telegram, Home Assistant lub własny adres (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | pokazuje sparowane telefony; dla jednego także `role`, `rename` i `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | wyświetla ustawienia lub zmienia jedno |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 Cała reszta pochodzi z ustawień; `steam-idle serve --help` wyświetla opcje na jedno uruchomienie. Gdy Steam się zamknie lub wyloguje, serwer robi pauzę, a potem sam działa dalej. *Ctrl+C* lub `steam-idle quit` kończy go porządnie.
 
-`steam-idle serve playtime --playlist "Name"` uruchamia playlistę po nazwie. `paid` bierze tylko płatne gry, `library` całą bibliotekę. (4.5.1) `free` bierze tylko darmowe gry, `free-first` i `paid-first` jeden rodzaj po drugim. `touch` uruchamia każdą grę na kilka minut. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` uruchamia playlistę po nazwie. `paid` bierze tylko płatne gry, `library` całą bibliotekę. (2.0.8) `free` bierze tylko darmowe gry, `free-first` i `paid-first` jeden rodzaj po drugim. `touch` uruchamia każdą grę na kilka minut. (3.0.3)
 
 Automatyczny start w Linuksie: zapisz to jako `~/.config/systemd/user/steam-idle.service` i wykonaj `systemctl --user enable --now steam-idle`.
 

@@ -1,4 +1,4 @@
-"""v4.5.7: what Steam and GitHub said last, kept in ``steam_cache.db`` for the next start.
+"""v2.1.4: what Steam and GitHub said last, kept in ``steam_cache.db`` for the next start.
 
 The library, the wishlist, the inventory and the newest versions of the mods used to be asked for again
 after every start. They are kept like every other cache now: shown at once, refreshed by the rules of the
@@ -229,7 +229,7 @@ class Shelf:
 
 
 def own_things(folder: Optional[Path] = None) -> list[str]:
-    """v4.8.2: the market names (:func:`market.market_key`) of what the inventory read last can be sold."""
+    """v2.4.4: the market names (:func:`market.market_key`) of what the inventory read last can be sold."""
     from . import market
     parts = _read(INVENTORY, folder).get("lists")
     part = parts.get("items") if isinstance(parts, dict) else None

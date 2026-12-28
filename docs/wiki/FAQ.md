@@ -6,13 +6,13 @@
 Idling itself is the same thing Steam sees when a game runs in the background. Valve's VAC is for cheating in multiplayer games – that's why anti-cheat games are excluded by default. Unlocking achievements may break the rules of single games. Use it only with your own account, at your own risk.
 
 **Does the game have to be installed?**
-No. Only *one* installed game is useful, because its `steam_api64.dll` is borrowed – and even that isn't needed any more since 3.1.7 (Steam's own `steamclient64.dll`).
+No. Only *one* installed game is useful, because its `steam_api64.dll` is borrowed – and even that isn't needed any more since 0.7.3 (Steam's own `steamclient64.dll`).
 
 **Can I play normally in the meantime?**
-Yes. Since 3.1.6 idling pauses while you play yourself. Steam may show the idled game as "playing" for friends. Since 3.9.5 also while you play on another device, e.g. a Steam Deck.
+Yes. Since 0.7.2 idling pauses while you play yourself. Steam may show the idled game as "playing" for friends. Since 1.5.2 also while you play on another device, e.g. a Steam Deck.
 
 **Can I use several Steam accounts?**
-Yes, since 4.0.2: *Settings → Steam accounts* switches between accounts Steam already remembers, without a password. Only one account is signed in at a time, so only one idles at a time.
+Yes, since 1.5.9: *Settings → Steam accounts* switches between accounts Steam already remembers, without a password. Only one account is signed in at a time, so only one idles at a time.
 
 **Why 30 games and not more?**
 Steam allows 32 at once per account. 30 leaves room for you.
@@ -21,19 +21,19 @@ Steam allows 32 at once per account. 30 leaves room for you.
 Yes, playtime only counts while the program runs. Stop and continue any time – progress is saved.
 
 **The Flutter program for the PC has ended**
-Its last version is v4.7.0 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
+Its last version is v2.2.8 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
 
 **Where did the program go when I closed it?**
 With *Window X button: Keep running next to the clock* it keeps idling and sits as a small icon in the notification area at the bottom right of the taskbar (maybe behind the ^ arrow). Click it for the overview, use the menu to open the window again or *Quit*. Change it under *Settings → Extras*.
 
 **I found a bug / a security problem.**
-Bugs: open an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md).
+Bugs: write to us, see [Help and contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md).
 
 **Can I ask Claude, ChatGPT or another AI about the progress?**
 Yes: *Settings → AI assistants (MCP)*, see [AI assistants](AI-Assistants).
 
 **Which languages does the program speak?**
-The Python program speaks 17: English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified and Traditional), Korean, Arabic and Hindi (3.8.3). With *Settings → Language: Auto / System* it follows the Windows display language and uses English if that language is missing. A change applies after a restart.
+The Python program speaks 17: English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified and Traditional), Korean, Arabic and Hindi (1.4.0). With *Settings → Language: Auto / System* it follows the Windows display language and uses English if that language is missing. A change applies after a restart.
 
 ## Problems
 
@@ -42,14 +42,14 @@ The Python program speaks 17: English, German, French, Spanish, Italian, Portugu
 | Test shows nothing in Steam | Is Steam running and logged in? Same Windows user? Look in the 📜 Log tab. |
 | "Steam init failed" (exit code 3) | Steam not running, or this game refuses it (some games). It is skipped. |
 | "DLL problem" (exit code 2) | Steam's `steamclient64.dll` not found → check the Steam folder in Settings, or switch `steam_library` to `game` and install any small Steam game. |
-| Only ~600 games instead of all | Update to 2.8.1+ (Steam's new appinfo shards). Add an API key for full accuracy. |
-| Playtimes look too high | Display only – fixed in 3.2.3. Steam's own number is right. |
+| Only ~600 games instead of all | Update to 0.5.4+ (Steam's new appinfo shards). Add an API key for full accuracy. |
+| Playtimes look too high | Display only – fixed in 0.7.9. Steam's own number is right. |
 | Free Packages: "rate limited" | Steam's limit (≈30 per 90 min). The program waits by itself. |
 | Free Packages: HTTP 403 | Package blocked for your account/region; it is skipped. If *all* fail: log in again. |
 | Login window closes at once | Edge/Chrome update; try again, or another browser. |
-| Window freezes on *Check for updates* (Python, 3.6.8–3.8.6) | Fixed in 3.8.7. Install 3.8.7 once with the Windows Setup from the release page (not via the update window). |
-| Steam-profile check starts over at my library again and again | Fixed in 3.8.9: answers stay fresh for at least 7 days. *Themes & Settings → Cache & Steam catalog* ③ shows both stages. |
-| Achievement count too high during a run (Python, up to 4.6.0) | Fixed in 4.6.1. The wrong number was only shown, nothing extra was unlocked. |
+| Window freezes on *Check for updates* (Python, 1.2.5–1.4.3) | Fixed in 1.4.4. Install 1.4.4 once with the Windows Setup from the release page (not via the update window). |
+| Steam-profile check starts over at my library again and again | Fixed in 1.4.6: answers stay fresh for at least 7 days. *Themes & Settings → Cache & Steam catalog* ③ shows both stages. |
+| Achievement count too high during a run (Python, up to 2.1.7) | Fixed in 2.1.8. The wrong number was only shown, nothing extra was unlocked. |
 | "App details" cache has only a few dozen entries | Normal: it fills only on demand when claiming free packages, for apps the Steam catalog cannot answer. |
 | Phone can't connect | Same Wi-Fi? Firewall allowed? Remote turned on? Right address (not 127.0.0.1)? On the road: *On the road: over Cloudflare (without a VPN)* / Tailscale. |
 | Browser warns about certificate | Expected (self-made certificate). Continue once. |
@@ -58,4 +58,4 @@ The Python program speaks 17: English, German, French, Spanish, Italian, Portugu
 
 ## Logs
 
-📜 Log tab → *Open log file*. Set the level to *Everything* (`debug_log_level: all`) to see every step. Secrets are hidden automatically, so you can share log excerpts in an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues).
+📜 Log tab → *Open log file*. Set the level to *Everything* (`debug_log_level: all`) to see every step. Secrets are hidden automatically, so you can send log excerpts along, see [Help and contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md).

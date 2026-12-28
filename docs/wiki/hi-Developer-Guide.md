@@ -9,7 +9,7 @@
 | `tests/` | Python टेस्ट (`unittest`), C में बनी नकली Steam लाइब्रेरी |
 | `packaging/` | PyInstaller/Inno Setup स्क्रिप्ट, बिल्ड सहायक |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/` में अनुवाद, **यह विकी `docs/wiki/` में** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## चलाना और टेस्ट
 
@@ -37,15 +37,15 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 रिलीज़ तभी बनती है जब `verify` जॉब (`python -m unittest`) पास हो जाए।
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 प्रोग्राम `third_party/sqlite` में तय SQLite इस्तेमाल करता है (`VERSION.json` में संस्करण और sqlite.org की हर फ़ाइल का SHA3-256 है)। Python ऐप का Windows बिल्ड उसी संस्करण की आधिकारिक `sqlite3.dll` लेता है। sqlite.org पर नया संस्करण आते ही CI जॉब *SQLite is the newest release* लाल हो जाता है: `python packaging/sqlite_latest.py --update` चलाएँ और `third_party/sqlite` कमिट करें।
 
-## प्रकार के अनुसार Free Packages कैश (3.7.7)
+## प्रकार के अनुसार Free Packages कैश (1.3.4)
 
 Store खोज हर सामग्री-प्रकार के लिए एक बार चलती है (`stream_all_kinds` / `FreeScanOptions.onlyKind`), दिखाए गए प्रकार पहले; फ़िल्टर दिखाते समय लगता है (`cached_kinds_view` / `filterAndSort`)। `cache_store` हर सेव के बाद passive `wal_checkpoint` और बंद करते समय `TRUNCATE` करता है; `info()` `items` हिस्से को एंट्री और हर पंक्ति को आकार में गिनता है।
 
-## हर पुल रिक्वेस्ट का प्रीव्यू सेटअप (3.7.8)
+## हर पुल रिक्वेस्ट का प्रीव्यू सेटअप (1.3.5)
 
 `.github/workflows/preview-setup.yml` x64 सेटअप बनाता है, फिर `installer_combo.iss` से साझा `…-Windows-Setup.exe` (ARM64 प्रोग्राम छोड़कर; स्क्रिप्ट उन्हें तभी जोड़ती है जब वे मौजूद हों), सेटअप विंडो का सेल्फ़-टेस्ट चलाता है और उसे `preview-windows-setup` आर्टिफ़ैक्ट के रूप में अपलोड करता है (7 दिन तक)। उसी पुल रिक्वेस्ट पर नया पुश पुराना बिल्ड रद्द कर देता है।
 

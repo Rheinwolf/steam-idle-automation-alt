@@ -204,6 +204,8 @@ ios_reset_design	Reset design to recommended
 ios_preview	Preview
 ios_done	Done
 d_store	Store page
+d_share	Share the store link
+notify_blocked_ios	iOS blocks the notifications of this app. Please allow them in Settings.
 d_old_pc	Your PC still runs version %1$s. Update it to see all details here.
 d_done_of	%1$d of %2$d finished
 d_of_n	of %1$s
@@ -330,7 +332,7 @@ w_text	How far your PC is and which games are running.
 w_choice	What to show
 w_covers	Show covers
 w_open_once	Open the app once to fill the widget.
-w_no_group	Home screen widgets stay empty on this phone: this copy of the app was signed without a shared folder. The Live Activity, Siri and Control Center work anyway.
+w_no_group	This copy of the app was signed without a drawer that the app and its widgets share, so a widget will probably stay empty. That is usual with Sideloadly and a free Apple ID. A copy installed with AltStore or SideStore should have the drawer, one from TestFlight always does. Live Activity, Siri and Control Center work anyway.
 w_group_ok	Widgets are ready: hold a free spot on your home screen and look for this app.
 in_part	Area
 in_on	On
@@ -363,7 +365,7 @@ say_stop	Stop playtime with %1$s
 say_stop_all	Stop everything with %1$s
 say_stop_all2	Stop %1$s
 say_game	Open a game in %1$s
-# v4.6.8
+# v2.2.6
 ping_title	Ping to the PC
 ping_go	Ping!
 ping_hint	Press it, wait, and see how many milliseconds your PC needs to answer.
@@ -399,7 +401,7 @@ cl_preview	Preview
 cl_loading	Loading the change log…
 cl_english	Part of it is not available in your language right now and is shown in English.
 cl_empty	Nothing found.
-# v4.7.2
+# v2.3.3
 ping_up	Phone to PC
 ping_down	PC to phone
 ping_dir	Direction
@@ -485,7 +487,7 @@ term_file	Log file: %1$s MB
 term_important	The PC writes only important lines into it
 term_no_file	The PC writes no log file, these are the lines in its window
 term_copied	Lines copied: %1$s
-# v4.8.8
+# v2.5.0
 back	Back
 allow	Allow
 pair_again	This app was rebuilt from the ground up. Please pair your PC once more: on the PC open Settings → Phone remote and scan the QR code. Everything on the PC stays as it is.
@@ -668,7 +670,55 @@ tw_fixed_wait	waiting for Steam
 tw_unknown	Cannot be checked, Steam gives no number: %s
 tw_wait_hint	Steam reports late and in steps. That is why an alarm only comes after %s without a new minute.
 tw_check	Check now
-pcset_title	Program settings
+vo_title	Voice command
+vo_say	Say what the PC should do
+vo_examples	For example
+vo_ex_start	Start %1$s
+vo_ex_stop	Stop %1$s
+vo_ex_all	Stop everything
+vo_ex_part	Start playtime
+vo_ex_slots	12 games at once
+vo_ex_open	Show %1$s
+vo_ex_status	How much longer?
+vo_speak	Speak
+vo_again	Speak again
+vo_type	Or type it
+vo_heard	Heard
+vo_listening	I am listening …
+vo_slots	Games at once: %1$s
+vo_open	Show %1$s
+vo_unknown	I did not understand that.
+vo_else	Or did you mean
+vo_running	Is already running.
+vo_idle	Is not running right now.
+vo_excluded	This game is excluded. It will not start until you allow it again on the PC.
+vo_go	Do it
+vo_in	Runs in %1$s s
+vo_none	This phone has no speech recognition. You can type the command instead.
+vo_nothing	I heard nothing. Please try again.
+vo_denied	The app may not use the microphone or the speech recognition. You can allow both in the settings of the iPhone, or type the command.
+vo_button	Microphone button on the overview
+vo_ask	Before a command runs
+vo_ask_always	Always ask
+vo_ask_soon	Wait 3 seconds, then run
+vo_ask_unsure	Only ask when unsure
+vo_ask_hint	Unlocking achievements always asks, because it cannot be undone.
+vo_auto	Listen at once when the page opens
+vo_lang	Language you speak
+vo_lang_app	Like the app
+vo_local	Recognise on the phone if possible
+vo_local_hint	Then your voice stays on the phone. It may understand a little less, and the language has to be downloaded there.
+vo_privacy	The speech recognition of your phone does the listening. This app has no access to the microphone: it only gets the text and sends it to your PC.
+vo_privacy_ios	Apple's speech recognition turns your voice into text, on the iPhone or at Apple. This app keeps no recording and only sends the text to your PC.
+vo_mic	The app listens while you say a command for your PC. It keeps no recording.
+vo_speech	Your spoken command becomes text, so that your PC can understand it.
+in_voice	Voice command
+in_voice_text	Say or type what the PC should do, for example “Start Portal 2”. It asks before it runs.
+in_voice_say	Command
+in_voice_ask	What should the PC do?
+in_voice_no	I did not understand “%1$s”.
+say_voice	Command for %1$s
+pcset_title	All PC settings
 pcset_sub	Change the settings of the PC program from here
 pcset_search	Search settings
 pcset_none	No setting found.
@@ -683,11 +733,16 @@ pcset_unset	Empty
 pcset_default	Recommended: %1$s
 pcset_back	Use recommendation
 pcset_more	Advanced
-pcset_old	The PC needs version 5.3.6 or newer for this.
+pcset_old	The PC needs version 2.9.8 or newer for this.
 pcset_range	From %1$s to %2$s
 pcset_save	Save
+pcset_open	Not saved yet: %1$s
+pcset_open_hint	Nothing changes on the PC before you save.
+pcset_drop	Discard
 pcset_sure	Change it
 pcset_many	There is more. Add a word to the search.
+play_plan	What to play, and how long
+play_plan_sub	Which games, for how many hours and in which order
 fleet_role_read	Look only
 fleet_role_control	Control
 fleet_role_admin	Admin
@@ -720,6 +775,154 @@ fleet_add_minutes	Valid for (minutes)
 fleet_add_count	Phones it lets in
 fleet_add_go	Make QR code
 fleet_add_send	Send link
+d_places	Next places
+d_place_up	▲ %1$s since %2$s
+d_place_down	▼ %1$s since %2$s
+d_place_same	unchanged since %1$s
+d_place_estimated	Estimated from your place, your hours and the players at the top. As soon as you have climbed for a day, your real climb counts.
+d_place_measured	Calculated from your real climb since %1$s.
+d_area_country	Country
+d_area_region	Region
+d_area_world	World
+d_rank_ladder	Steam Ladder on %1$s: it knows %2$s of yours.
+d_ladder_ask	Ask Steam Ladder again
+d_ladder_fresh	Steam Ladder reads your hours again from %1$s on.
+d_ladder_wait	You can ask again at %1$s.
+d_ladder_asking	Asking Steam Ladder …
+d_ladder_limit	Limit: %1$s of %2$s requests in the last hour.
+d_ladder_key	Steam Ladder does not accept the key.
+d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
+d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
+d_ladder_network	Steam Ladder cannot be reached right now.
+boom_name	Self-destruct mode
+boom_warning	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps)
+boom_warning_real	WARNING! This mode REALLY STARTS ALL INSTALLED GAMES, ALL AT ONCE!! (For you: %1$s games)
+boom_warning_both	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps, %2$s of them FOR REAL)
+boom_real_note	Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
+boom_safe_title	Phew, lucky you!
+boom_safe_text	You cannot start this mode from afar. Your PC lives on.
+boom_safe_how	Anyone who really wants it must allow it at the PC: Settings → Playtime → Self-destruct mode.
+boom_safe_ok	Let it live
+boom_text	This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start.
+boom_unproven	Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
+boom_ram	Memory needed: about %1$s GB. Free right now: %2$s of %3$s GB.
+boom_wait	“Start” unlocks in %1$s. Use the time to save everything.
+boom_open	“Start” is unlocked. Is everything saved?
+boom_go	Start everything
+boom_stop	End self-destruct
+boom_live	%1$s of %2$s running, %3$s failed, %4$s GB of memory free
+boom_clearing	Getting ready: running games end, settings are backed up …
+boom_stopping	Self-destruct is ending. All games are closing …
+boom_crash_pc	Last time the PC did not survive.
+boom_crash_app	Last time the program did not survive.
+boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
+boom_seen	Got it
+cards_open	Trading cards
+cards_start	Start farming
+cards_stop	Stop farming
+cards_title	Collect all open trading cards
+cards_loading	Reading your badges page …
+cards_stopping	Card farming is stopping …
+cards_hint	Works through every game that still has trading cards open, closes it with its last card and starts the next one. Steam hands out hardly any cards while several games run, so the sweep plays them one after the other.
+cards_hold_note	Playtime and Achievements pause while the cards are being collected and then go on by themselves.
+cards_state_warm	warming up, %1$s left
+cards_state_next	next card in about %1$s
+cards_state_soon	next card any moment
+cards_state_wait	waiting
+cards_sum	Games: %1$s · cards still to come: %2$s
+cards_sum_time	all done in about %1$s
+cards_sum_now	arrived in this run: %1$s
+cards_sum_paused	paused
+cards_came	Arrived cards
+cards_came_none	No card has arrived yet.
+cards_none	No open trading cards.
+cards_paused	Paused while trading cards are being collected
+cards_login	The PC is not signed in to Steam in the browser part yet. You can do that under Free Packages.
+cards_col_drops	Drops left
+pty_title	%1$s reached!
+pty_joke_0	The PC did the work. You get the credit.
+pty_joke_1	Nobody asked the electricity bill how it feels about this.
+pty_joke_2	Somewhere a graphics card is asking for a day off.
+pty_line	%1$s reached on %2$s
+pty_line_old	%1$s reached
+pty_show	Show picture
+pty_window	Reached goals
+pty_hint	Every goal is celebrated once. The picture stays on this device until you save or share it.
+pty_share	Share picture
+pty_none	No goal reached yet. The first party is still to come.
+pty_pic_total	Total playtime on Steam
+pty_pic_days	%1$s without a break
+pty_pic_games	%1$s games played
+pty_form_wide	wide
+pty_form_square	square
+pty_form_story	upright
+pty_day	1 day
+pty_days	%1$s days
+d_chase	Catch-up calculator
+d_chase_pace	My hours a day
+d_chase_still	If they stop
+d_chase_same	If they go on as before
+d_chase_nonstop	If they run it 24/7
+d_chase_passed	already passed
+d_chase_keeps	never, the gap stays
+d_chase_grows	never, the gap grows
+d_chase_unknown	pace unknown
+d_cost	Electricity costs
+d_cost_today	Today
+d_cost_week	Last 7 days
+d_cost_month	This month
+d_cost_year	This year
+d_cost_all	All recorded
+d_cost_estimate	Estimated with %1$s W and %2$s per kWh.
+d_cost_typical	These are typical values, not yours. Enter your own in the settings.
+d_cost_since	Recorded since %1$s.
+d_cost_none	No running time recorded yet.
+d_cost_around	Day and night, that would be about %1$s in 30 days.
+d_cost_thousand	1,000 game hours cost about %1$s.
+d_cost_extra	While the PC would be on anyway, only %1$s W count.
+wg_title	Home screen widget
+wg_hint	Shows on your home screen what your PC is doing, without opening the app. You can also press and hold a free spot there, tap Widgets and look for SIA Remote.
+wg_add	Add a widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Everything at a glance
+wg_main	Main PC
+wg_button	Button to start and stop
+wg_button_ach	The widget only stops achievements. Starting them stays in the app, because it asks first there.
+wg_clear	Transparency
+wg_size	Text size
+wg_games	Number of games at most
+wg_order	Order of the games
+wg_order_soon	Nearly finished first
+wg_order_far	Least progress first
+wg_order_pc	As on the PC
+wg_value	Number beside each game
+wg_value_share	Percent
+wg_value_hours	Hours and goal
+wg_value_left	Hours left
+wg_fill	Covers fill with progress
+wg_name	Name of the PC
+wg_time	Time of the numbers
+wg_refresh	Button to refresh
+wg_now	Refresh now
+wg_tap	A tap opens
+wg_tap_page	The matching page
+wg_tap_home	The start page
+wg_every	Fetch new numbers
+wg_every_hint	Android may shift this a little to save battery. With instant notifications on, the widget is kept up to date by them as well.
+wg_never	Only by tapping
+wg_spare	Pause while the battery is low
+wg_off	PC not reachable
+wg_as_of	As of %1$s
+wg_loading	Loading …
+wi_closed	No access to the app's data. Tap to see why.
+wi_like_app	Like the app
+wi_spare	Pause in Low Power Mode
+wi_how	Hold a free spot on the home screen, tap Edit and then Add Widget, and look for SIA Remote. Later, hold the widget and choose Edit Widget: every widget has settings of its own.
+wi_buttons	The buttons work without opening the app. The widget only stops achievements; starting them stays in the app, because it asks first there.
+wi_every_hint	The widget asks your PC by itself, every 30 minutes unless you choose otherwise. iOS decides about the exact moment. While the app is open it hands its numbers on.
+wi_ready	Ready
+wi_unsure	May stay empty
 ch_title	Messenger
 ch_hint	Write from the PC to the phones and back, one to one or as a group. Nobody needs it. It is here anyway.
 ch_empty	Nobody to write to yet. Pair a phone and open the messenger there once.
@@ -770,7 +973,7 @@ ch_safe_3	Letter keys are replaced regularly and thrown away. What somebody reco
 ch_safe_4	Not protected: an unlocked or infected device, screenshots, somebody looking over your shoulder. Until you compare the safety number, the first key is taken on trust. Future quantum computers could open recorded letters.
 ch_safe_5	No outside expert has checked this messenger. For real launch codes please keep using the red telephone.
 ch_off_pc	The messenger is switched off on the PC.
-ch_missing	The PC does not offer the messenger. It needs version 4.9.6 or newer, an encrypted connection, and the messenger switched on in its settings.
+ch_missing	The PC does not offer the messenger. It needs version 2.5.8 or newer, an encrypted connection, and the messenger switched on in its settings.
 ch_note_one	New message
 ch_note_from	New message from %1$s
 ch_note_many	New messages: %1$s
@@ -788,8 +991,13 @@ chat_burn	New messages destroy themselves after reading
 chat_key_days	New letter key after
 chat_keep_days	Delete messages on this device after
 ch_sync	Same settings on all devices
-ch_sync_hint	Change a setting here and it changes on the others too, in the messenger and in everything you pick below. Design, colours, sign-ins and folders always stay with each device. Every device asks you once whether it may take part. To begin with, the settings of the device where you switch this on apply. Needs version 5.3.5 everywhere.
+ch_sync_hint	Change a setting here and it changes on the others too, in the messenger and in everything you pick below. Design, colours, sign-ins and folders always stay with each device. Between your PC and its phones this is on from the start (recommended); every other device asks you once. To begin with, the settings of the device where you switch this on apply. Needs version 2.9.7 everywhere.
 ch_sync_ask	“%1$s” wants the same settings on all devices. Join in with this device? The settings here may change, but not the design.
+ch_sync_new	This phone now has the same settings as your PC. Design and colours stay as they are here.
+ch_sync_ok	Good, keep it
+ch_sync_undo	Undo and leave
+chat_sync_pick	Choose what is shared
+chat_sync_pick_sub	And see which devices take part
 ch_sync_yes	Join in
 ch_sync_no	No, thanks
 ch_sync_in	Takes part
@@ -862,71 +1070,18 @@ net_ip_none	not found
 net_ip_copied	Address copied
 net_ip_ask	Look up the address on the internet (asks Cloudflare)
 net_ip_share	Show the addresses of this phone on the PC
-net_old_pc	The PC program needs v5.2.3 or newer for this.
-d_places	Next places
-d_place_up	▲ %1$s since %2$s
-d_place_down	▼ %1$s since %2$s
-d_place_same	unchanged since %1$s
-d_place_estimated	Estimated from your place, your hours and the players at the top. As soon as you have climbed for a day, your real climb counts.
-d_place_measured	Calculated from your real climb since %1$s.
-d_area_country	Country
-d_area_region	Region
-d_area_world	World
-d_rank_ladder	Steam Ladder on %1$s: it knows %2$s of yours.
-d_ladder_ask	Ask Steam Ladder again
-d_ladder_fresh	Steam Ladder reads your hours again from %1$s on.
-d_ladder_wait	You can ask again at %1$s.
-d_ladder_asking	Asking Steam Ladder …
-d_ladder_limit	Limit: %1$s of %2$s requests in the last hour.
-d_ladder_key	Steam Ladder does not accept the key.
-d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
-d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
-d_ladder_network	Steam Ladder cannot be reached right now.
-boom_name	Self-destruct mode
-boom_warning	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps)
-boom_warning_real	WARNING! This mode REALLY STARTS ALL INSTALLED GAMES, ALL AT ONCE!! (For you: %1$s games)
-boom_warning_both	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps, %2$s of them FOR REAL)
-boom_real_note	Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
-boom_safe_title	Phew, lucky you!
-boom_safe_text	You cannot start this mode from afar. Your PC lives on.
-boom_safe_how	Anyone who really wants it must allow it at the PC: Settings → Playtime → Self-destruct mode.
-boom_safe_ok	Let it live
-boom_text	This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start.
-boom_unproven	Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
-boom_ram	Memory needed: about %1$s GB. Free right now: %2$s of %3$s GB.
-boom_wait	“Start” unlocks in %1$s. Use the time to save everything.
-boom_open	“Start” is unlocked. Is everything saved?
-boom_go	Start everything
-boom_stop	End self-destruct
-boom_live	%1$s of %2$s running, %3$s failed, %4$s GB of memory free
-boom_clearing	Getting ready: running games end, settings are backed up …
-boom_stopping	Self-destruct is ending. All games are closing …
-boom_crash_pc	Last time the PC did not survive.
-boom_crash_app	Last time the program did not survive.
-boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
-boom_seen	Got it
-cards_open	Trading cards
-cards_start	Start farming
-cards_stop	Stop farming
-cards_title	Collect all open trading cards
-cards_loading	Reading your badges page …
-cards_stopping	Card farming is stopping …
-cards_hint	Works through every game that still has trading cards open, closes it with its last card and starts the next one. Steam hands out hardly any cards while several games run, so the sweep plays them one after the other.
-cards_hold_note	Playtime and Achievements pause while the cards are being collected and then go on by themselves.
-cards_state_warm	warming up, %1$s left
-cards_state_next	next card in about %1$s
-cards_state_soon	next card any moment
-cards_state_wait	waiting
-cards_sum	Games: %1$s · cards still to come: %2$s
-cards_sum_time	all done in about %1$s
-cards_sum_now	arrived in this run: %1$s
-cards_sum_paused	paused
-cards_came	Arrived cards
-cards_came_none	No card has arrived yet.
-cards_none	No open trading cards.
-cards_paused	Paused while trading cards are being collected
-cards_login	The PC is not signed in to Steam in the browser part yet. You can do that under Free Packages.
-cards_col_drops	Drops left
+net_old_pc	The PC program needs v2.8.5 or newer for this.
+sp_sale	Selling the inventory
+sp_state	%1$s of %2$s listed
+sp_next	next one in %1$s
+sp_rest	taking a break, goes on in %1$s
+sp_full	waiting for you: %1$s listings to confirm in the Steam app, goes on below %2$s
+sp_held	paused
+sp_left	about %1$s left
+sp_hold	Pause
+sp_go_on	Continue
+sp_every	one every %1$s s
+sp_title	Speed
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

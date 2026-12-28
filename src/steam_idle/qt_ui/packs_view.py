@@ -1,4 +1,4 @@
-"""Store search, page "Packs" (v4.5.4): every bundle and package with its price per game (rules in :mod:`bundles`)."""
+"""Store search, page "Packs" (v2.1.1): every bundle and package with its price per game (rules in :mod:`bundles`)."""
 from __future__ import annotations
 
 import contextlib
@@ -175,7 +175,7 @@ class PacksView(QWidget):
         in_background(self, lambda: steam_packages.shelf(folder, settings), self._read)
 
     def _follow(self, _status: Any) -> None:
-        """The package catalog (v4.6.2) has news for the list on show."""
+        """The package catalog (v2.1.9) has news for the list on show."""
         if self.isVisible() and self.shelf is not None:
             if not self.shelf.current and self._stop is None and not self._reading:
                 self._load_shelf()
@@ -196,7 +196,7 @@ class PacksView(QWidget):
     def load_clicked(self) -> None:
         if self._stop is not None:
             self._stop[0] = True
-        elif self.win.settings.pkgs_on:             # v4.6.2: the package catalog provides the list
+        elif self.win.settings.pkgs_on:             # v2.1.9: the package catalog provides the list
             engine = self.win.live.engine
             if engine.packages.status.state == steam_packages.RUNNING:
                 engine.packages.pause()

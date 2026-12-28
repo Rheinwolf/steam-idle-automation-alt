@@ -1,4 +1,4 @@
-"""Self-destruct mode (v5.0.4) for the engine; what it is made of lives in :mod:`self_destruct`.
+"""Self-destruct mode (v2.6.6) for the engine; what it is made of lives in :mod:`self_destruct`.
 
 Mixin for :class:`steam_idle.headless.Engine`, so the window, the program without a window and the phone
 share it. Everything runs on the engine's thread except :meth:`boom_stop` and the gate, which any thread
@@ -65,7 +65,7 @@ class BoomMixin:
         self._boom_before: list[str] = []
         self._boom_watch = _Watch()
         self._boom_reload = 0.0
-        self._boom_phones: dict[str, str] = {}      # v5.4.0: keys that phones have made -> name of the phone
+        self._boom_phones: dict[str, str] = {}      # v3.0.2: keys that phones have made -> name of the phone
         self._boom_found: tuple[float, str, dict[int, Path]] = (0.0, "", {})
 
     # -- questions ----------------------------------------------------------------------------------------
@@ -218,7 +218,7 @@ class BoomMixin:
     def boom_action(self, action: str, body: dict) -> Optional[dict]:
         """Orders from the phone; None = not about this mode. ``phone`` in the body is what the server calls it."""
         if action in ("boom_arm", "boom_start") and not sd.options_from(self.settings)["boom_phone"]:
-            # v5.4.0: no matter who asks. The new apps show a green page instead, older ones show this text.
+            # v3.0.2: no matter who asks. The new apps show a green page instead, older ones show this text.
             return {"ok": False, "error": f"{self.t('boom_safe_title')} {self.t('boom_safe_text')}", "denied": "boom_phone"}
         if action == "boom_arm":
             answer = self.boom_arm()

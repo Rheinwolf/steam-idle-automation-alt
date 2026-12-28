@@ -1,4 +1,4 @@
-"""Why Steam takes no more free packages, in the language of the window (v4.4.4).
+"""Why Steam takes no more free packages, in the language of the window (v2.0.1).
 
 :mod:`freepackages` writes its reasons in English: they go into the log and into files, where the
 language must not matter. This turns the ones a cooldown can have into the reader's language at the

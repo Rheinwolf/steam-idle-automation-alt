@@ -1,4 +1,4 @@
-"""The watch list of the market and its price alarm (v4.9.9): rules, file, worker, quiet hours, messages, the pages. No network."""
+"""The watch list of the market and its price alarm (v2.6.1): rules, file, worker, quiet hours, messages, the pages. No network."""
 import re
 import tempfile
 import time

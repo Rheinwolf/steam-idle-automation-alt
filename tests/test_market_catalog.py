@@ -1,4 +1,4 @@
-"""Everything on the Steam market (v4.7.6): the walk, what it keeps, searching, and its place in the program. No network."""
+"""Everything on the Steam market (v2.3.8): the walk, what it keeps, searching, and its place in the program. No network."""
 import json
 import tempfile
 import time
@@ -152,7 +152,7 @@ class WalkTest(unittest.TestCase):
         again.tick()
         again._thread.join(20)
         self.assertEqual(self.steam.asked[2:], [(753, 200), (730, 0), (4920, 0)])
-        self.assertEqual(self.steam.lists, 1)                               # v4.8.0: at once at the saved place
+        self.assertEqual(self.steam.lists, 1)                               # v2.4.2: at once at the saved place
         self.assertEqual(again.status.things, 233)
 
     def test_second_walk_deletes_nothing(self):
@@ -209,7 +209,7 @@ class WalkTest(unittest.TestCase):
         self.assertEqual(self.waits[:2], [2.0, 2.0])
 
     def test_says_that_it_waits_and_that_it_goes_on(self):
-        """v4.8.0: for hours it only said "Asking Steam which games have a market"."""
+        """v2.4.2: for hours it only said "Asking Steam which games have a market"."""
         busy, seen = [True, True, False], []
         c = self.catalog(busy=lambda: busy.pop(0) if busy else False)
         c._changed = lambda: seen.append((c.status.waits, c.status.state))

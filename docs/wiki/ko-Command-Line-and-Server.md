@@ -4,7 +4,7 @@
 
 창을 자동차의 계기판이라고 생각하세요. 명령줄은 리모컨 키이고, 서버 모드는 계기판이 없는 같은 엔진입니다.
 
-> Python 프로그램만 해당(3.9.8부터), Windows, macOS, Linux. 설정과 진행 상황은 창과 같습니다.
+> Python 프로그램만 해당(1.5.5부터), Windows, macOS, Linux. 설정과 진행 상황은 창과 같습니다.
 
 ## 명령은 어디에 있나요?
 
@@ -33,7 +33,7 @@
 | `steam-idle log` | 최근 로그 표시 |
 | `steam-idle remote on` | 휴대폰 리모컨을 켜고 주소, 코드, QR 코드를 표시 |
 | `steam-idle relay show` | 밖에서 쓰는 휴대폰 리모컨: `setup`, `test`, `on`, `off`, `remove`도 있음 |
-| `steam-idle relay pair` (5.1.0) | 어디서나 휴대폰을 페어링하는 QR 코드(`--no-qr`: 링크만) |
+| `steam-idle relay pair` (2.7.2) | 어디서나 휴대폰을 페어링하는 QR 코드(`--no-qr`: 링크만) |
 | `steam-idle notify-test` | Discord, Telegram, Home Assistant 또는 내 주소로 테스트 메시지 보내기(`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | 페어링된 휴대폰을 보여 줍니다. 한 대에는 `role`, `rename`, `remove`도 쓸 수 있습니다 |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 설정 목록을 보거나 하나를 변경 |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 나머지는 모두 설정에서 가져옵니다. 한 번만 쓰는 옵션은 `steam-idle serve --help`에 나옵니다. Steam이 닫히거나 로그아웃되면 서버는 일시 정지했다가 이후 저절로 계속합니다. *Ctrl+C* 또는 `steam-idle quit`으로 깔끔하게 끝냅니다.
 
-`steam-idle serve playtime --playlist "Name"` 이름으로 플레이리스트를 시작합니다. `paid`는 유료 게임만, `library`는 전체 라이브러리입니다. (4.5.1) `free`는 무료 게임만, `free-first`와 `paid-first`는 한 종류씩 차례로 실행합니다. `touch`는 모든 게임을 몇 분씩 실행합니다. (5.4.1)
+`steam-idle serve playtime --playlist "Name"` 이름으로 플레이리스트를 시작합니다. `paid`는 유료 게임만, `library`는 전체 라이브러리입니다. (2.0.8) `free`는 무료 게임만, `free-first`와 `paid-first`는 한 종류씩 차례로 실행합니다. `touch`는 모든 게임을 몇 분씩 실행합니다. (3.0.3)
 
 Linux에서 자동 시작: 아래 내용을 `~/.config/systemd/user/steam-idle.service`로 저장한 뒤 `systemctl --user enable --now steam-idle`을 실행하세요.
 

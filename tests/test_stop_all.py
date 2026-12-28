@@ -1,4 +1,4 @@
-"""v4.4.0: one button stops everything, the other also ends the program."""
+"""v1.9.7: one button stops everything, the other also ends the program."""
 from __future__ import annotations
 
 import json

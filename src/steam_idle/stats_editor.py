@@ -68,7 +68,7 @@ DEFAULTS = {
     "achv_fetch_percent": True,         # load worldwide unlock rates for the achievement list
     "achv_default_filter": "all",       # all | unlocked | locked
     "achv_allow_protected": False,      # also try protected achievements (Steam usually ignores it)
-    "achv_allow_closed": False,         # also try achievements of missing DLCs and archived ones (v4.9.7)
+    "achv_allow_closed": False,         # also try achievements of missing DLCs and archived ones (v2.5.9)
 }
 ACHV_FILTERS = ("all", "unlocked", "locked", "reachable", "closed")
 

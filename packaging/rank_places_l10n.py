@@ -1,4 +1,4 @@
-"""Copies the texts of the next places on Steam Ladder from the desktop app into the tables of the phone apps (v5.3.0) and of its button (v5.3.8).
+"""Copies the texts of the next places on Steam Ladder from the desktop app into the tables of the phone apps (v2.9.2) and of its button (v3.0.0).
 
 Run:  PYTHONPATH=src python packaging/rank_places_l10n.py   (then packaging/relay_l10n.py and packaging/gen_mobile_strings.py)
 """

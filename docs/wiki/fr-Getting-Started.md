@@ -9,7 +9,7 @@
 
 Vous pouvez fermer la fenêtre à tout moment. Les jeux en cours s'arrêtent proprement, et le prochain lancement reprend là où vous vous étiez arrêté.
 
-## Assistant de configuration : les réglages les plus importants, étape par étape (5.2.9)
+## Assistant de configuration : les réglages les plus importants, étape par étape (2.9.1)
 
 - **Au premier démarrage**, il pose une question à la fois, en neuf petites étapes : langue, compte Steam, temps de jeu, apparence, téléphone, IA, images et ce qui se passe à la fermeture de la fenêtre. De bonnes suggestions sont déjà choisies ou marquées « recommandé ».
 - **Rien n'est obligatoire :** « Passer » le ferme à tout moment, et tout peut être modifié plus tard dans les paramètres. Ceux qui utilisent déjà le programme ne sont pas dérangés. Vous le retrouvez à tout moment dans les paramètres, sous « Général ».
@@ -45,7 +45,7 @@ Vous pouvez fermer la fenêtre à tout moment. Les jeux en cours s'arrêtent pro
 
 Détails de chaque champ : [Référence des réglages](fr-Settings-Reference).
 
-## La nouvelle fenêtre est fluide (4.5.0)
+## La nouvelle fenêtre est fluide (2.0.7)
 
 - **Thèmes et pages :** un nouveau thème ne fige plus la fenêtre. Ce que vous voyez change aussitôt, le reste suit. Les pages et les menus s’ouvrent sans animation lente, et les grands groupes de réglages se construisent peu à peu.
 - **Lumière tournante :** une comète lente glisse maintenant régulièrement au lieu d’avancer par à-coups.

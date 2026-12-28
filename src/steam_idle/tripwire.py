@@ -1,4 +1,4 @@
-"""Tripwire (v4.3.7): notices by itself when Steam counts no playtime, or other hours than the app shows.
+"""Tripwire (v1.9.4): notices by itself when Steam counts no playtime, or other hours than the app shows.
 
 Every few minutes the desk asks Steam for its own number of every game and hands it to :class:`Watch`.
 Three things can come out:
@@ -14,7 +14,7 @@ False alarms are the hard part. Steam reports late and in steps, so
 * no answer from Steam is never "no playtime",
 * the longest normal gap of this account is learned: when Steam catches up in one go, it was only late.
 
-v5.2.4: what is known about every game is kept across a restart or an update of the program, a finished game
+v2.8.6: what is known about every game is kept across a restart or an update of the program, a finished game
 is compared to the minute (Steam is exact once a game has ended), and :meth:`Watch.cases` says how much is
 missing and since when. The desk repairs what it can.
 
@@ -36,8 +36,8 @@ SWITCHES = {
     "tripwire_recovered": True,     # say so when it is fine again
     "tripwire_desktop": True,
     "tripwire_phone": True,
-    "tripwire_restart": True,       # v5.2.4: start a game again that Steam stopped counting
-    "tripwire_catch_up": True,      # v5.2.4: count from Steam's number, so the missing time is played again
+    "tripwire_restart": True,       # v2.8.6: start a game again that Steam stopped counting
+    "tripwire_catch_up": True,      # v2.8.6: count from Steam's number, so the missing time is played again
 }
 LIMITS = {                          # default, lowest, highest
     "tripwire_minutes": (120, 30, 1440),        # running time without a new minute from Steam

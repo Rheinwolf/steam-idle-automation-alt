@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pictures of the native iPhone app in the simulator, against the pretend PC (v4.4.8).
+# Pictures of the native iPhone app in the simulator, against the pretend PC (v2.0.5).
 #   packaging/ios_screenshots.sh <out folder> [languages, default "de"]
 set -euo pipefail
 out="${1:?usage: ios_screenshots.sh <out folder> [languages]}"; langs="${2:-de}"
@@ -17,9 +17,9 @@ app="build/shots/Build/Products/Debug-iphonesimulator/SIARemote.app"
 id=io.github.rheinwolf.steamidle.remote
 
 python3 "$root/mobile/tool/fake_pc.py" --port 18765 --signed-in > "$out/fake_pc.log" 2>&1 & pc=$!
-python3 "$root/mobile/tool/fake_pc.py" --port 18766 --signed-in --outage good > "$out/fake_pc_outage.log" 2>&1 & pc2=$!   # v4.8.9
-python3 "$root/mobile/tool/fake_pc.py" --port 18764 --signed-in --tripwire bad > "$out/fake_pc_tripwire.log" 2>&1 & pc3=$!   # v5.2.4
-# v5.3.6: the settings of the program only travel encrypted, so this one has a certificate
+python3 "$root/mobile/tool/fake_pc.py" --port 18766 --signed-in --outage good > "$out/fake_pc_outage.log" 2>&1 & pc2=$!   # v2.5.1
+python3 "$root/mobile/tool/fake_pc.py" --port 18764 --signed-in --tripwire bad > "$out/fake_pc_tripwire.log" 2>&1 & pc3=$!   # v2.8.6
+# v2.9.8: the settings of the program only travel encrypted, so this one has a certificate
 tls=""; pc4=""
 venv="$(mktemp -d)"
 if python3 -m venv "$venv" && "$venv/bin/pip" install -q "cryptography>=47"; then
@@ -31,29 +31,32 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank tripwire tripwire+ events ping internet changelog game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/chats demo/talk/pc demo/phones demo/invite options options-run boom; do
+  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank party party+ tripwire tripwire+ events ping internet changelog widget widget+ voice voice/game voice/unlock game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/widget demo/chats demo/talk/pc demo/phones demo/invite options options-run boom; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
-    # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
-    unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE SIMCTL_CHILD_SIA_BOTTOM SIMCTL_CHILD_SIA_MAIN SIMCTL_CHILD_SIA_TAB
+    # v2.0.6: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
+    unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE SIMCTL_CHILD_SIA_BOTTOM SIMCTL_CHILD_SIA_MAIN SIMCTL_CHILD_SIA_TAB SIMCTL_CHILD_SIA_SAY
     [ "${page%+}" = "$page" ] || export SIMCTL_CHILD_SIA_BOTTOM=1
     case "$page" in
       start) ;;
-      log) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_TAB=log ;; # v4.8.6: also as a video
+      log) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_TAB=log ;; # v2.4.8: also as a video
       tripwire*) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18764/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://${page%+}" ;; # its own PC, which has something to say
       outage) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18766/?t=TESTTEST" ;;
-      main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v4.6.7: no arrow to the overview
-      options*) export SIMCTL_CHILD_SIA_PAIR="https://127.0.0.1:18763/?t=TESTTEST&fp=$tls" SIMCTL_CHILD_SIA_TAB="$page" ;; # v5.3.6
-      boom) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_TAB=boom ;; # v5.4.0: the green page
+      main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v2.2.4: no arrow to the overview
+      options*) export SIMCTL_CHILD_SIA_PAIR="https://127.0.0.1:18763/?t=TESTTEST&fp=$tls" SIMCTL_CHILD_SIA_TAB="$page" ;; # v2.9.8
+      voice*) # v3.1.1: what was said, without a microphone
+        case "$page" in voice/game) say="Hollow Knight starten" ;; voice/unlock) say="Erfolge starten" ;; *) say="" ;; esac
+        export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://voice" SIMCTL_CHILD_SIA_SAY="$say" ;;
+      boom) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_TAB=boom ;; # v3.0.2: the green page
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
-      demo/phones|demo/invite) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_TAB="${page#demo/}" ;; # v5.2.6
+      demo/phones|demo/invite) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_TAB="${page#demo/}" ;; # v2.8.8
       demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;
       *) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://${page%+}" ;;
     esac
     video=""
     if [ "$page" = log ]; then
       xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/$lang-log.mp4" 2> "$out/video.log" & video=$!
-      # a slow Mac needs many seconds; stopped before it records, simctl never ends (v4.9.6)
+      # a slow Mac needs many seconds; stopped before it records, simctl never ends (v2.5.8)
       for _ in $(seq 60); do ! grep -q "Recording started" "$out/video.log" || break; sleep 1; done
     fi
     xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
@@ -71,7 +74,7 @@ for lang in $langs; do
 done
 xcrun simctl shutdown "$udid" || true
 
-# v4.4.9: the demo on the 13-inch iPad, a size Apple asks for because the app also runs there
+# v2.0.6: the demo on the 13-inch iPad, a size Apple asks for because the app also runs there
 if pad="$(python3 "$root/packaging/ios_simulator.py" ipad)"; then
   # before the start: what is set while a simulator boots beats what a later launch sets
   unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE SIMCTL_CHILD_SIA_BOTTOM

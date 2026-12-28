@@ -1,4 +1,4 @@
-"""Keep the PC awake while it idles, and put it to sleep when everything is finished (v5.1.7).
+"""Keep the PC awake while it idles, and put it to sleep when everything is finished (v2.7.9).
 
 Two switches that have nothing to do with each other:
 

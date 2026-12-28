@@ -1,4 +1,4 @@
-"""The start in stages (v4.4.7): window, overview and running games first, everything big afterwards.
+"""The start in stages (v2.0.4): window, overview and running games first, everything big afterwards.
 
 Reading the Steam catalog, renewing the sign-in in an invisible browser and the profile check used to
 begin while the library was still being read. :class:`StartOrder` keeps them back until the overview is
@@ -15,7 +15,7 @@ from .debug_log import dlog_debug, dlog_warn
 
 STAGED, TOGETHER = "staged", "together"
 MODES = (STAGED, TOGETHER)
-# v4.9.4: when the pages behind the overview are made: in a quiet moment, when they are opened, before the window shows
+# v2.5.6: when the pages behind the overview are made: in a quiet moment, when they are opened, before the window shows
 PAGES_QUIET, PAGES_NEEDED, PAGES_TOGETHER = "quiet", "needed", "together"
 PAGES = (PAGES_QUIET, PAGES_NEEDED, PAGES_TOGETHER)
 LIMITS = {"start_wait_seconds": (0, 120, 3), "start_pause_seconds": (0, 60, 2), "start_limit_seconds": (10, 600, 90),

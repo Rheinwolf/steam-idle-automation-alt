@@ -1,4 +1,4 @@
-"""v4.6.4: table "what is possible" in the Achievements tab: library, with every free package, all of Steam."""
+"""v2.2.1: table "what is possible" in the Achievements tab: library, with every free package, all of Steam."""
 
 import json
 import os

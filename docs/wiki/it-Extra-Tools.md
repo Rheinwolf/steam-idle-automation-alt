@@ -2,68 +2,75 @@
 
 Oltre all'idle, il programma offre una piccola cassetta degli attrezzi, soprattutto in **⚙ Impostazioni** o nella scheda **🎁 Free Packages**.
 
-## 🃏 Carte collezionabili (3.1.5)
+## 🃏 Carte collezionabili (0.7.1)
 Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina delle medaglie ogni 20 minuti (`cards_check_minutes`). 4 giochi contemporanei per impostazione predefinita (`cards_parallel`). Richiede l'accesso Free Packages.
 
-4.0.4: **Ottieni le carte nell'ordine che vuoi:** sette ordini (meno carte rimaste, meno giocato, casuale …) e un riscaldamento facoltativo che prima avvia molti giochi insieme finché le loro carte possono uscire.
+1.6.1: **Ottieni le carte nell'ordine che vuoi:** sette ordini (meno carte rimaste, meno giocato, casuale …) e un riscaldamento facoltativo che prima avvia molti giochi insieme finché le loro carte possono uscire.
 
-### Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una (5.4.2)
+### Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una (3.0.4)
 
 - **Uno dopo l'altro:** il pulsante “Carte collezionabili” accanto alla lista del tempo di gioco passa per tutti i giochi che hanno ancora carte. I giochi sotto le 3 ore si scaldano prima insieme, poi ognuno gira da solo fino alla sua ultima carta, viene chiuso e parte il successivo. Con più giochi insieme Steam non dà quasi carte.
 - **Vedi quando una carta è arrivata:** ogni gioco mostra quante carte mancano e quando arriva all'incirca la prossima. Una lista conserva ciò che è arrivato, con nome e ora, e il telefono riceve un messaggio: a ogni carta, a ogni gioco finito, solo alla fine o mai. L'app per telefono ha una pagina apposita che avvia e ferma anche.
 - **Tempo di gioco e achievement aspettano intanto** e poi riprendono da soli, quindi in quel tempo non raccolgono ore. Se non lo vuoi, disattiva “Nel frattempo metti in pausa Tempo di gioco e Achievement”; le carte arrivano allora più lentamente.
 - **I tuoi numeri restano:** se avevi già cambiato il numero di giochi o il riscaldamento, è scelto “Valori personalizzati”. Tutti gli altri hanno “In un colpo solo (consigliato)” invece di quattro giochi insieme.
 
-## 🛒 Inventario e mercato (4.0.4)
+## 🛒 Inventario e mercato (1.6.1)
 - **Inventario e mercato** (accanto alle carte collezionabili): tutti i tuoi oggetti Steam con l'offerta più economica, quanto ricevi dopo le commissioni di Steam, il valore in gemme e se rende di più vendere o ottenere gemme. Le medaglie mostrano quali carte mancano e quanto costano. Le tue offerte vengono confrontate con la più economica.
-- **Carte mancanti presso il bot di scambio:** l'elenco delle medaglie mostra quali carte mancanti ha il bot di SteamCardExchange. Aprendo un set, ogni carta mancante mostra la disponibilità e il prezzo in crediti. Viene solo mostrato e collegato, il programma non invia mai un'offerta di scambio. una sola richiesta vale per tutti i giochi e dura 6 ore. Parte solo quando lo chiedi, senza accesso né dati dell'account. Filtro, limiti e controllo automatico sono regolabili (`market_trade_*`). (4.3.4)
+- **Carte mancanti presso il bot di scambio:** l'elenco delle medaglie mostra quali carte mancanti ha il bot di SteamCardExchange. Aprendo un set, ogni carta mancante mostra la disponibilità e il prezzo in crediti. Viene solo mostrato e collegato, il programma non invia mai un'offerta di scambio. una sola richiesta vale per tutti i giochi e dura 6 ore. Parte solo quando lo chiedi, senza accesso né dati dell'account. Filtro, limiti e controllo automatico sono regolabili (`market_trade_*`). (1.9.1)
 - **Si vende solo dopo il tuo sì:** è disattivato finché non lo permetti. Poi vedi l'elenco esatto con i prezzi e lo confermi, e Steam chiede ancora una volta nella propria app per telefono. Restano una copia di ogni oggetto e tutte le carte foil, gli oggetti costosi vengono offerti solo uno alla volta, c'è un limite giornaliero e una vendita la cui risposta è andata persa non viene mai ripetuta.
 - **Regolabile:** regola del prezzo, prezzo minimo, pause, limiti e altro (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Provato con dati di esempio, non ancora con una vera vendita su Steam.
 
-### Di più per carte e mercato (4.3.2)
+### Di più per carte e mercato (1.8.9)
 - **Ordine d'acquisto più alto:** l'inventario mostra quanto qualcuno pagherebbe subito per un oggetto. *Vendi agli ordini d’acquisto* vende subito a quel prezzo, ma solo da una quota dell'offerta più economica che stabilisci tu (70 % di base).
 - **Nuovi prezzi per le tue offerte:** il programma calcola nuovi prezzi secondo la tua regola e mostra il vecchio e il nuovo fianco a fianco. Cambia solo ciò che confermi. Stabilisci di quanto un prezzo può scendere e da quale età e quale differenza viene toccato.
 - **Pacchetti di carte:** una nuova scheda mostra per quali giochi puoi creare pacchetti, quante gemme costano e se conviene. Si creano e si aprono lì, dopo un'anteprima e il tuo sì. Poiché nulla di ciò si può annullare, è disattivato finché non lo permetti.
 - **Provato solo con dati di esempio:** niente di tutto questo è stato ancora provato su un vero account Steam. Comincia con un oggetto economico.
 - **«Accesso non effettuato» anche se lo è:** Steam rilascia un accesso proprio per le pagine della comunità. Ora il programma se lo procura da solo tramite la sua finestra di accesso; prima inviava quello del negozio, che lì Steam rifiuta. La raccolta di carte e il conteggio degli oggetti dei saldi nell'aiuto per gli eventi avevano la stessa causa. Se il programma non ha ancora una finestra di accesso salvata, accedi ancora una volta.
 
-### L'inventario ha una pagina tutta sua (4.3.6)
+### L'inventario ha una pagina tutta sua (1.9.3)
 - **Tutto in un elenco:** la nuova pagina *Inventario* della finestra principale riunisce tutti i tuoi inventari di Steam: carte, sfondi, emoticon, pacchetti di carte e gli oggetti dei tuoi giochi. Con il valore al netto delle commissioni di Steam, come elenco o sommato per gioco, e con filtri per gioco, tipo, stato e prezzo.
 - **Fare piazza pulita:** *Vendi tutto ciò che è mostrato* mette in vendita ciò che il filtro lascia. Prima vedi ogni oggetto, il numero di pezzi e quanto ricevi al netto delle commissioni; senza il tuo sì non si vende nulla. A seconda dell'account, Steam chiede poi di confermare ogni offerta nella sua app per telefono. Il programma te lo dice, ma non può farlo al posto tuo.
 - **I preferiti restano:** *Proteggi / sblocca* impedisce che un oggetto venga venduto, trasformato in gemme o aperto. *Non vendere mai oggetti di questo gioco* esclude un gioco intero. Ciò che supera un prezzo scelto da te (2 come impostazione iniziale) viene offerto solo uno alla volta.
 - **Regole proprie:** prezzo minimo, copie che restano, tipi, limiti giornalieri, pause, colonne e doppio clic si impostano direttamente nella pagina. La finestra del mercato mantiene le proprie regole, più prudenti. L'elenco si può salvare come file CSV.
 - **Provato solo con dati di esempio:** niente di tutto questo è stato ancora provato su un vero account Steam. Comincia con un oggetto economico.
 
-### L’andamento dei prezzi di tutto il mercato (4.8.2)
+### L’andamento dei prezzi di tutto il mercato (2.4.4)
 - **«Andamento dei prezzi di tutto il mercato» (disattivato di base):** carica quanto è costato ognuno dei circa 460.000 oggetti da quando esiste: prima i tuoi, lentamente e senza il tuo accesso. Servono circa sei-sette settimane di funzionamento e mezzo gigabyte; il programma calcola entrambi prima di iniziare. Riprende dopo ogni riavvio, si può mettere in pausa e aspetta mentre si carica il tuo inventario o l’elenco del mercato. Ambito, ordine, periodo, ritmo e dimensione sono regolabili.
 - **«Ogni quanto aggiornare»:** i tuoi oggetti (ogni giorno) e tutto il mercato (ogni 7 giorni, prima 30) hanno ora ciascuno il proprio intervallo, da ogni giorno a ogni anno o solo a mano. Prima di caricare tutto il mercato ogni giorno, il programma avvisa con i numeri: circa 14 GB di download al mese.
 - **Caricato una volta, continuato gratis:** poi ogni aggiornamento dell’elenco del mercato aggiunge il nuovo prezzo. La vista del mercato ha una colonna a 30 giorni e un grafico si apre senza chiedere di nuovo a Steam.
 
-### Scambiare carte doppie con gli amici (5.0.3)
+### Scambiare carte doppie con gli amici (2.6.5)
 - **«Scambio carte» nell’inventario:** il programma confronta le tue carte doppie con gli inventari pubblici dei tuoi amici ed elenca scambi uno a uno, sempre stesso gioco e stesso tipo. Puoi aggiungere altre persone con il loro link di scambio.
 - **Guarda soltanto:** il programma non invia, accetta o conferma mai un’offerta. Mostra la lista esatta e apre la pagina di scambio di Steam nel browser; componi l’offerta, la invii e la confermi tu. Un messaggio per la chat è pronto da copiare.
 - **«Scambia carte» nelle impostazioni:** cosa può ricevere ognuno, quante copie restano, carte foil, medaglie finite, limite di prezzo, giochi saltati e la pausa tra due inventari. In una finestra stretta l’inventario mostra ora un elenco invece di schede tagliate.
 
-### Una lista osservati con avviso di prezzo per il mercato di Steam (4.9.9)
+### Una lista osservati con avviso di prezzo per il mercato di Steam (2.6.1)
 - **«Lista osservati» nell’inventario:** aggiungi oggetti con il clic destro, dal tuo inventario o da tutto il mercato, oppure con il link di una pagina del mercato. Per ognuno scegli un prezzo desiderato minimo e massimo, una variazione in percentuale, il periodo e un intervallo proprio.
 - **Avvisa soltanto:** l’avviso non compra e non vende mai nulla e interroga Steam senza il tuo accesso. Si fa sentire una volta, è di nuovo pronto quando il prezzo è tornato indietro e arriva su PC e telefono. Nelle ore di silenzio aspetta che finiscano.
 - **«Avviso di prezzo» nelle impostazioni:** ogni quanto controlla, quale prezzo conta, quanti controlli di fila servono, promemoria, ore di silenzio e la pausa tra due domande. Se è troppo per Steam, rallenta da solo.
 
-### L’inventario ricorda tutto (4.7.6)
+### L’inventario ricorda tutto (2.3.8)
 - **Contenuto e prezzi restano:** la pagina Inventario si apre subito con l’ultimo stato noto, anche senza internet o senza accesso. I prezzi vecchi diventano grigi invece di sparire. Non si vende mai in base a un prezzo vecchio; prima si chiede di nuovo a Steam.
 - **«Storico prezzi»:** il clic destro su un oggetto mostra il suo grafico con i pezzi venduti; in più ci sono una colonna con la tendenza a 30 giorni e l’esportazione in CSV. «Valore nel tempo» mostra quanto valeva il tuo inventario giorno per giorno.
 - **«Tutto il mercato» (disattivato di base):** mette circa 460.000 oggetti con prezzo e offerte nella cache e li rende ricercabili. Chiede lentamente e senza il tuo accesso, ricorda il punto e si può mettere in pausa. Tutti i limiti sono regolabili.
 
-### Un diario di bordo per l’inventario (4.7.8)
+### Un diario di bordo per l’inventario (2.4.0)
 - **Ogni oggetto ha una cronologia (disattivata di base):** una volta attivata, ogni lettura dell’inventario annota con data e ora che cosa è nuovo, sparito, di più, di meno, più caro o più economico. Se Steam non consegna l’inventario di un gioco, non conta come sparito. Il periodo precedente non si può recuperare.
 - **«Cronologia»:** una nuova vista elenca tutti i cambiamenti; «Che cosa c'era un certo giorno» mostra che cosa avevi in un giorno qualsiasi e quanto valeva allora. Clic destro su un oggetto e «Quantità e prezzo nel tempo» mostra il grafico, l’elenco e l’esportazione in CSV.
 - **Scegli tu per quanto:** 3, 7, 14 o 30 giorni, 3 o 6 mesi, 1 anno, tutto oppure un numero di giorni a scelta; per tutti gli oggetti o per uno solo. Con un periodo più corto si chiede prima di eliminare le voci più vecchie. L’inventario si può leggere da solo ogni 24 ore, così non manca nessun giorno.
 - **I grafici** di prezzi e valore offrono ora anche 3, 7 e 14 giorni e 6 mesi.
 
-## 💖 Lista desideri e allarme offerte (3.1.9)
+### Vendere tutto l'inventario al proprio ritmo (3.2.5)
+
+- **Il ritmo lo decidi tu:** prima di una vendita, l'anteprima chiede ogni quanto mettere in vendita un oggetto: ogni 5, 10, 15, 30 o 60 secondi, oppure qualsiasi numero da 2 secondi a 1 ora (10 di base). Vedi subito quanto dura tutto e quando finisce.
+- **Perché Steam Guard tenga il passo:** se vuoi, una pausa più lunga dopo un certo numero di oggetti, un'attesa finché troppe offerte non sono confermate e l'ordine a scelta (come nell'elenco, prima i più cari o i più economici, gioco per gioco). A confermare resti tu, nell'app di Steam.
+- **In pausa quando vuoi:** una barra mostra cosa è in vendita, quando arriva il prossimo oggetto e quanto manca. Puoi mettere in pausa, riprendere, fermare o cambiare ritmo a metà. Ciò che è già in vendita resta in vendita.
+- **Android e iPhone:** mentre il PC vende, la pagina iniziale mostra lo stesso con pausa, stop e ritmo. Il telefono non avvia mai una vendita e non ne conferma nessuna.
+
+## 💖 Lista desideri e allarme offerte (0.7.5)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 
-## 📅 Calendario delle uscite (5.1.9)
+## 📅 Calendario delle uscite (2.8.1)
 Mostra quando escono i giochi della tua lista dei desideri di Steam e ti avvisa prima. Per alcuni giochi Steam indica il giorno esatto, per altri solo il mese, il trimestre o l'anno; questi stanno sotto il mese, perché il calendario non inventa mai un giorno. Non serve accedere, ma la lista deve essere pubblica o va inserita una chiave Web API.
 
 - **La lista dei desideri come calendario:** *Pacchetti gratuiti → Calendario delle uscite* mostra ogni gioco con la sua immagine nel giorno in cui esce, mese per mese o come lista con conto alla rovescia. Un clic apre la pagina del negozio.
@@ -71,104 +78,111 @@ Mostra quando escono i giochi della tua lista dei desideri di Steam e ti avvisa 
 - **Non inventa mai un giorno:** se Steam indica solo un mese, un trimestre o un anno, il gioco sta sotto il mese e non in una data immaginaria.
 - **Da portare via:** tutti i giorni esatti si possono salvare come file di calendario per Google Calendar, Outlook o il telefono. Non serve accedere, ma la lista deve essere pubblica o va inserita una chiave Web API.
 
-## 🔑 Riscattare chiavi (3.1.8)
+## 🔑 Riscattare chiavi (0.7.4)
 Incolla molte chiavi Steam in una volta; il programma le riscatta una alla volta rispettando il limite di Steam. L'elenco dei risultati (`keys_redeemed.json`) salva le chiavi solo **mascherate**.
 
-## 💾 Salvataggi (3.2.2)
+## 💾 Salvataggi (0.7.8)
 Elenca ogni gioco con salvataggi Steam Cloud su questo PC. Fai il backup dei giochi scelti o di tutti come ZIP, conserva i N più recenti per gioco (`savegame_keep`), ripristina qualsiasi backup. Prima di ogni ripristino i file attuali vengono salvati. Per spostarli su un altro PC: copia la cartella dei backup, sceglila lì e ripristina.
 
-**Salvataggi fuori da Steam Cloud (3.8.2):** con il database Ludusavi (manifesto aperto, scaricato su richiesta, in cache, aggiornato ogni settimana via ETag) la finestra trova anche salvataggi in AppData, Documenti, cartella del gioco e registro. Ogni posizione è salvata in forma portabile (`<winAppData>/…`). Opzioni: giochi, posizioni, altri sistemi, Proton, registro, freni di sicurezza – vista base più «Avanzate». Licenza: Ludusavi Manifest MIT, dati PCGamingWiki CC BY-NC-SA 3.0.
+**Salvataggi fuori da Steam Cloud (1.3.9):** con il database Ludusavi (manifesto aperto, scaricato su richiesta, in cache, aggiornato ogni settimana via ETag) la finestra trova anche salvataggi in AppData, Documenti, cartella del gioco e registro. Ogni posizione è salvata in forma portabile (`<winAppData>/…`). Opzioni: giochi, posizioni, altri sistemi, Proton, registro, freni di sicurezza – vista base più «Avanzate». Licenza: Ludusavi Manifest MIT, dati PCGamingWiki CC BY-NC-SA 3.0.
 
-**Editor dei salvataggi (3.8.4):** *✏ Modifica salvataggio…* apre i file di salvataggio del gioco scelto e cambia singoli valori: JSON, INI/CFG, XML, plist, SQLite, PlayerPrefs di Unity nel registro e salvataggi gzip/zlib nel loro formato, il resto in esadecimale (ricerca di numeri e testo, modifica di byte). Vengono scritti solo i valori modificati, il resto resta identico byte per byte. Prima di ogni salvataggio il file viene copiato in `savegames/editor/<AppID>/` (*Annulla* lo ripristina); se il gioco ha cambiato il file nel frattempo non viene scritto nulla. Chiudi prima il gioco. 22 opzioni (`save_editor_*`).
+**Editor dei salvataggi (1.4.1):** *✏ Modifica salvataggio…* apre i file di salvataggio del gioco scelto e cambia singoli valori: JSON, INI/CFG, XML, plist, SQLite, PlayerPrefs di Unity nel registro e salvataggi gzip/zlib nel loro formato, il resto in esadecimale (ricerca di numeri e testo, modifica di byte). Vengono scritti solo i valori modificati, il resto resta identico byte per byte. Prima di ogni salvataggio il file viene copiato in `savegames/editor/<AppID>/` (*Annulla* lo ripristina); se il gioco ha cambiato il file nel frattempo non viene scritto nulla. Chiudi prima il gioco. 22 opzioni (`save_editor_*`).
 
-**Nuova scheda principale *💾 Salvataggi* (3.9.0):** ogni gioco della libreria in un elenco, accanto ai salvataggi trovati su questo PC (cartelle Steam Cloud e percorsi Ludusavi): origine, file, dimensione, ultima modifica e backup già fatti. Cerca per nome o AppID, mostra tutti i giochi, solo quelli con o senza salvataggi, e ordina per nome, ultima modifica, dimensione o AppID, qualunque cosa sia in idle. *✏ Modifica salvataggio…*, *💾 Backup ora*, *📂 Apri cartella* e *Mostra percorsi* valgono per il gioco scelto; *📄 Apri un file qualsiasi…* apre un salvataggio che la ricerca non ha trovato. Prima l'editor era a quattro clic sotto *Impostazioni → Extra → Salvataggi*. *✏ Modifica salvataggio…* apre subito l'editor per quel gioco, *🗂 Salvataggi …* apre la finestra dei backup con il gioco già selezionato. cerca automaticamente all'apertura della scheda, elenca anche i salvataggi di giochi fuori libreria, mostra i backup e cosa fa il doppio clic (modifica, percorsi, cartella, backup). Salvate in `config.json` (`savetab_*`).
+**Nuova scheda principale *💾 Salvataggi* (1.4.7):** ogni gioco della libreria in un elenco, accanto ai salvataggi trovati su questo PC (cartelle Steam Cloud e percorsi Ludusavi): origine, file, dimensione, ultima modifica e backup già fatti. Cerca per nome o AppID, mostra tutti i giochi, solo quelli con o senza salvataggi, e ordina per nome, ultima modifica, dimensione o AppID, qualunque cosa sia in idle. *✏ Modifica salvataggio…*, *💾 Backup ora*, *📂 Apri cartella* e *Mostra percorsi* valgono per il gioco scelto; *📄 Apri un file qualsiasi…* apre un salvataggio che la ricerca non ha trovato. Prima l'editor era a quattro clic sotto *Impostazioni → Extra → Salvataggi*. *✏ Modifica salvataggio…* apre subito l'editor per quel gioco, *🗂 Salvataggi …* apre la finestra dei backup con il gioco già selezionato. cerca automaticamente all'apertura della scheda, elenca anche i salvataggi di giochi fuori libreria, mostra i backup e cosa fa il doppio clic (modifica, percorsi, cartella, backup). Salvate in `config.json` (`savetab_*`).
 
-**Salvataggi in chiaro, menu trucchi e mod (4.0.0):**
+**Salvataggi in chiaro, menu trucchi e mod (1.5.7):**
 - **Denaro invece di geroglifici:** denaro, esperienza, biscotti o sfere appaiono come valori semplici, con pulsanti rapidi (+1.000.000, ×10, Max) e trucchi pronti come «ripara tutto» o «tutte le abilità». Primi giochi: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
 - **🎮 Trucchi e testo chiaro:** questo nuovo pulsante nella scheda dei salvataggi mostra anche i codici, i comandi della console e le opzioni di avvio dei giochi stessi (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 giochi in tutto) e inserisce un salvataggio completato (Tomb Raider 2013, Just Cause 2).
 - **Mod dal proprio repository GitHub:** installate, aggiornate e rimosse con un clic, per prima il Buckshot Mod Menu. Un programma di installazione parte solo se il suo checksum corrisponde a quello di GitHub.
 - **Solo offline:** i giochi online o con anti-cheat restano bloccati. Ogni salvataggio viene copiato prima di una modifica e riletto dopo. I valori dei camion sono stati verificati con salvataggi reali, ma non ancora nel gioco in esecuzione. Opzioni: `cheats_*` in `config.json`, comprese descrizioni di giochi proprie.
 
-**Salvataggi di giochi non di Steam, registro più sicuro (4.9.3):**
+**Salvataggi di giochi non di Steam, registro più sicuro (2.5.5):**
 - **Giochi non di Steam:** La scheda dei salvataggi ora trova anche quelli dei giochi che hai aggiunto tu a Steam e dei giochi nelle cartelle che indichi. Li cerca nel database Ludusavi (circa 2.700 giochi che non sono su Steam, più quelli che esistono anche altrove).
 - **Giochi personali:** Per tutto ciò che nessuna lista conosce, inserisci un nome e scegli le cartelle o i file. Backup e ripristino funzionano come per ogni altro gioco. Unità intere e cartelle come Documenti vengono rifiutate.
 - **Registro ripristinato in sicurezza:** Prima di un ripristino ora viene salvato anche lo stato attuale delle chiavi di registro, e la domanda mostra le chiavi. Vengono scritte solo le chiavi che il database assegna a questo gioco; tutto il resto di un backup resta fuori. Se una parte del backup è danneggiata, non viene modificato nulla.
 - **Niente più valori a metà:** I giochi Unity salvano alcuni numeri in una forma insolita che i backup tagliavano a metà. Ora restano identici byte per byte. Nuove opzioni: chiavi per tutti gli utenti, mantenere i valori più recenti o ripristinare esattamente, limite di dimensione. I salvataggi nel registro dei giochi avviati con Proton su Linux non sono ancora inclusi.
 
-## 💽 Spazio su disco e installazioni (3.2.0)
+## 💽 Spazio su disco e installazioni (0.7.6)
 Ogni cartella di libreria Steam con spazio libero, ogni gioco installato per dimensione e ultima partita, *Apri cartella*, *Disinstalla in Steam*. Gli **avanzi** (cache degli shader, file workshop, download abbandonati di giochi non più presenti) finiscono solo nel **cestino** – mai cancellati definitivamente, mai una cartella di gioco.
 
-## 🗂 Riordinare le collezioni (3.2.4, facoltativo)
+## 🗂 Riordinare le collezioni (0.8.0, facoltativo)
 Crea collezioni Steam aggiuntive secondo le regole che spunti: genere, fasce di ore, installati, licenze gratuite, obiettivi al 100 %. **Per impostazione predefinita non succede nulla.** Le tue collezioni non vengono mai toccate – il programma scrive solo collezioni con il proprio prefisso (`SIA · `). Steam deve essere chiuso; prima si fa un backup, *Ripristina backup* annulla.
 
-### Raccolte che si riempiono da sole in base a regole (3.9.6)
+### Raccolte che si riempiono da sole in base a regole (1.5.3)
 - **«Tutte le demo», «tutti i giochi al 100 % di achievement», «tutto ciò che ha almeno il 90 % di recensioni positive»:** in *🏷 Riordina raccolte* ogni regola tiene piena una raccolta di Steam – oppure una per genere, tag principale, valutazione, tipo, anno di uscita o sviluppatore.
 - **Modelli ed editor di regole:** 16 regole pronte in *Da modello*, oppure le tue con 28 condizioni (tipo, genere, tag, valutazione, achievement, tempo di gioco, prezzo, Steam Deck, raccolte proprie …), unite con «tutte» o «almeno una». Dimensione minima, «solo i 20 migliori» ed eccezioni sono in *Avanzate*; il numero di giochi adatti si vede in tempo reale.
 - **Niente senza anteprima e backup:** l'anteprima nomina ogni gioco che entra (＋) o esce (−), vengono scritte solo le raccolte cambiate e il backup viene prima confrontato con l'originale. Finché mancano dati dello Store, la scrittura è bloccata. Le tue raccolte non vengono mai toccate.
-- **Nelle regole delle raccolte (4.3.3):** il tempo per finire, la parte già giocata, i giorni dall'ultima partita e ProtonDB sono nuove condizioni: “verificato su Steam Deck e sotto le 10 ore” è una sola regola. Tra i nuovi modelli ci sono *Padroneggiati* (100 % degli achievement e più tempo giocato di quanto serva per finirlo) e *Abbandonati* (iniziato, non finito e fermo da mesi). ProtonDB viene interrogato un gioco alla volta e solo per i giochi che soddisfano tutte le altre condizioni. Le risposte restano salvate. Finché manca un voto, la scrittura delle raccolte resta bloccata, così nessun gioco esce per sbaglio. I tempi arrivano da IGDB con la tua chiave gratuita o dai tempi inseriti da te.
+- **Nelle regole delle raccolte (1.9.0):** il tempo per finire, la parte già giocata, i giorni dall'ultima partita e ProtonDB sono nuove condizioni: “verificato su Steam Deck e sotto le 10 ore” è una sola regola. Tra i nuovi modelli ci sono *Padroneggiati* (100 % degli achievement e più tempo giocato di quanto serva per finirlo) e *Abbandonati* (iniziato, non finito e fermo da mesi). ProtonDB viene interrogato un gioco alla volta e solo per i giochi che soddisfano tutte le altre condizioni. Le risposte restano salvate. Finché manca un voto, la scrittura delle raccolte resta bloccata, così nessun gioco esce per sbaglio. I tempi arrivano da IGDB con la tua chiave gratuita o dai tempi inseriti da te.
 
 ## 🧹 Residui di Steam
 Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disinstallati (attivo per impostazione predefinita, `cleanup_steam_leftovers`). Pulsanti *Pulisci residui di Steam* e *Riavvia Steam*.
 
-## 👥 Account Steam (4.0.2)
+## 👥 Account Steam (1.5.9)
 - **Un clic invece dell'accesso:** *Impostazioni → Account Steam* mostra gli account che Steam ricorda già su questo PC. Il programma ferma ciò che è in corso, chiude Steam, imposta l'altro account e riavvia Steam. Le password non vengono mai lette, chieste o salvate.
 - **Ogni account conserva le sue cose:** giochi finiti, cronologia dei Free Packages, impostazioni di tempo di gioco e achievement, esclusioni, chiave Web API e accesso al negozio appartengono a un account e tornano con lui. Scegli tu cosa tenere separato. Se un programma cambia account, l'altro lo segue.
 - **Nulla va perso:** le due impostazioni di Steam vengono salvate prima di ogni cambio e ripristinate in caso di errore, un cambio interrotto da un crash viene completato al prossimo avvio, e poi il programma controlla chi ha davvero effettuato l'accesso.
 - **Dopo il cambio** di norma non parte nulla; se vuoi, ciò che era in corso prima o ciò che girava per ultimo su quell'account. In *Avanzate*: tempi di attesa, numero di backup, modalità offline, avvio di Steam ridotto a icona, nomi di accesso (`account_*` in `config.json`).
 - Aggiungere un account: in Steam scegli “Cambia account” (non “Esci”), accedi una volta e spunta “Ricordami”.
 
-## 🎪 Eventi di Steam (4.0.5)
+## 🎪 Eventi di Steam (1.6.2)
 - **Cosa c'è e cosa manca:** *Impostazioni → Eventi di Steam* mostra i saldi di Steam in corso, quanti dei loro oggetti gratuiti hai già, cosa è stato fatto oggi e le date dei prossimi saldi, dei festival e del Next Fest.
 - **Prima solo un promemoria:** di norma il programma ti avvisa soltanto, su questo PC e sul telefono, e ogni messaggio arriva una volta sola. Se lo permetti, scorre ogni giorno il tuo elenco delle scoperte, ma solo finché i saldi danno qualcosa in cambio e con una pausa dopo ogni gioco. Prende anche l'adesivo gratuito del giorno, se c'è.
 - **Mai soldi, punti o voti:** non si compra nulla, non si spendono punti e il tuo voto agli Steam Awards resta tuo. I giochi dell'elenco risultano poi già visti. Se Steam cambia qualcosa, il programma lo dice e si ferma invece di indovinare.
 - **Molte opzioni** in *Avanzate*: quale elenco, quanti al giorno, pausa, ora, quali messaggi, quanti giorni prima (`event_*` in `config.json`). I due programmi condividono i progressi, nulla viene fatto due volte. Verificato con uno Steam simulato; i passaggi con accesso non sono ancora stati eseguiti su un account reale.
-- Il telefono ha bisogno dell'app 4.0.5 e mostra il messaggio nella lingua del programma sul PC. L'assistente funziona nelle finestre di entrambi i programmi, non in modalità server.
+- Il telefono ha bisogno dell'app 1.6.2 e mostra il messaggio nella lingua del programma sul PC. L'assistente funziona nelle finestre di entrambi i programmi, non in modalità server.
 
-## 📸 Screenshot e file del Workshop in un'unica finestra (4.0.6)
+## 📸 Screenshot e file del Workshop in un'unica finestra (1.6.3)
 - **Tutti gli screenshot di questo PC:** ordinati per gioco, con anteprima, ricerca, filtri e dimensione. I nomi dei giochi vengono dal tuo PC, quindi funziona anche offline.
 - **Eliminare con rete di sicurezza:** Steam deve essere chiuso, il programma chiede prima e ogni immagine finisce in un backup ZIP. Un clic riporta tutto, compresa la voce nell'elenco di Steam.
 - **Esportare e aggiungere:** salva le immagini come ZIP o cartella con nomi leggibili, oppure metti le tue immagini PNG e JPG nell'elenco screenshot di Steam. Il programma non carica e non pubblica nulla, lo fai tu in Steam.
 - **Workshop:** ogni elemento scaricato con nome, dimensione e stato: aggiornato, versione più recente in attesa, mancante, rimosso dal Workshop. I resti di giochi non più installati vanno nel cestino dopo una domanda.
 - **Opzioni:** `shots_*` e `workshop_*` in `config.json`. Finora provato solo con cartelle Steam inventate, non con una vera.
 
-## 🖼️ Le immagini di tutto il negozio di Steam in anticipo (4.1.7)
+## 🖼️ Le immagini di tutto il negozio di Steam in anticipo (1.7.4)
 - **Tutto il negozio sul tuo disco:** un'opzione nelle impostazioni carica le immagini di tutte le pagine del negozio di Steam in un unico file. La ricerca nel negozio e i Free Packages mostrano poi le immagini subito, anche senza internet. Disattivato di fabbrica.
 - **Conosci la dimensione prima di iniziare:** il programma carica alcune immagini vere e dice quanto spazio e tempo serve per il resto. Misurato a dicembre 2026 per tutto il negozio: circa 12 GB in dimensione normale, 3 GB piccola, 25 GB grande, diverse ore in background.
 - **Scegli tu:** tutto il negozio, solo la tua libreria o solo la tua lista dei desideri; giochi, DLC, demo e altro; dimensione delle immagini, cartella, limite in GB, velocità e orario (`spic_*`). Fa una pausa mentre giochi tu.
 - **Fermare e riprendere:** metti in pausa quando vuoi, dopo un riavvio continua da dove si era fermato. I due programmi condividono il file e non caricano mai due volte la stessa immagine. Prima di eliminare viene sempre chiesto.
 - **Più memoria per le immagini:** 256 MB invece di 64, fino a 8 GB (`qt_pic_memory_mb`).
 
-## 🗃️ Riepilogo dell’anno (4.4.1)
+## 🗃️ Riepilogo dell’anno (1.9.8)
 - **Il fascicolo personale del tuo PC:** il pulsante *Riepilogo dell’anno* nella pagina delle statistiche apre un fascicolo di cinque pagine: Cartellino, Turni, Incarichi, Encomi, Referenze. Ogni pagina può essere salvata come immagine.
 - **Solo ciò che è provato:** conta le sessioni registrate e gli orari di sblocco di Steam, non stima nulla e dice da quale giorno ci sono dati. Al primo avvio legge le sessioni più vecchie dal registro del programma. Con più account Steam non lo fa, perché il registro non dice di chi era una sessione.
 - **Entrambi i programmi prendono nota:** quale gioco era in esecuzione e quando, e quando è stato riscattato un pacchetto gratuito, ora resta per sempre in un piccolo file all'anno nella cartella dei dati (`play_history_2026.json`). Rimane sul tuo computer.
 - **Sei opzioni:** per esempio il numero di giochi nell'elenco, nascondere i nomi dei giochi o frasi sobrie invece della strizzata d'occhio.
 
-**Steam Replay (5.0.6)**
+**Steam Replay (2.6.8)**
 
 - **Una sesta pagina, «Steam Replay»:** il riepilogo dell’anno mostra anche ciò che ha contato Steam: ore, giochi, achievement, giorni di fila, ore al mese e giochi più giocati, accanto a ciò che ha registrato l’app.
 - **Niente stime:** Steam conta dal 1° gennaio al 14 dicembre su tutti i tuoi dispositivi, l’app solo ciò che ha avviato su questo PC. La pagina lo dice. Se Steam non dà numeri, spiega il perché, e un pulsante apre il Replay sulla pagina di Steam.
 - **Nota onesta:** la lettura è stata provata con veri Replay pubblici. Un Replay privato richiede il tuo accesso a Steam o la tua chiave Web API; finora è stato provato solo con uno Steam simulato.
 
-## 🔎 Ricerca nello Store (3.9.2)
+## 👥 Confronta con gli amici (3.1.2)
+Il tuo tempo di gioco accanto a quello dei tuoi amici di Steam: tutte le ore, le ultime due settimane e ogni gioco in comune. L'app vede solo ciò che Steam mostra a tutti; i profili chiusi compaiono come privati. Ciò che legge resta su questo PC.
+
+- **Tre viste:** «Amici» ordina tutti per ore, con il tuo posto e chi è subito davanti e dietro di te. «Un amico» ti mette accanto a una persona, gioco per gioco. «Gioco per gioco» mostra il tuo posto tra tutti gli amici che possiedono lo stesso gioco.
+- **La stessa regola per tutti:** le tue ore vengono chieste nello stesso modo di quelle dei tuoi amici, così nessuno parte in vantaggio. Mentre i giochi sono in esecuzione, le tue ore continuano a crescere nell'elenco.
+- **Dove si trova:** il pulsante «Confronta con gli amici» nella pagina *Statistiche*. L'app interroga un amico dopo l'altro, al massimo una volta al giorno, a meno che tu non lo voglia prima. Si possono escludere singole persone e singoli giochi.
+
+## 🔎 Ricerca nello Store (1.4.9)
 Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo Steam in cache (~200.000 app). Filtri per tipo, prezzo, sconto, obiettivi, recensioni, data di uscita, piattaforme, Steam Deck, tag, categorie, sviluppatore ed editore, oppure una riga di ricerca come `trofei>=5000 prezzo<=2`. **Nascondi i giochi in libreria** è attivo per impostazione predefinita. Preset: *5000+ obiettivi*, *giochi più economici per il conteggio giochi* (veri giochi a pagamento, niente free-to-play, ordinati per prezzo), *ben recensiti ed economici* e altri; puoi salvarne di tuoi. Colonne, ordinamento e limite in *Opzioni di visualizzazione*; esportazione CSV. La prima volta il catalogo scarica una sola volta i campi aggiuntivi (circa 25 minuti in background).
 
-**Nella ricerca del negozio (4.3.3):** due nuove colonne, il tempo per finire un gioco e *ProtonDB* (quanto bene gira un gioco su Linux e Steam Deck). Si possono ordinare, filtrare nel modulo e scrivere nella riga di ricerca, per esempio `deck:verified beat<=10` o `proton:gold`. Il pulsante *Carica tempi e ProtonDB* interroga i giochi della ricerca attuale.
+**Nella ricerca del negozio (1.9.0):** due nuove colonne, il tempo per finire un gioco e *ProtonDB* (quanto bene gira un gioco su Linux e Steam Deck). Si possono ordinare, filtrare nel modulo e scrivere nella riga di ricerca, per esempio `deck:verified beat<=10` o `proton:gold`. Il pulsante *Carica tempi e ProtonDB* interroga i giochi della ricerca attuale.
 
-- **Pacchetti accanto a Giochi nella ricerca del negozio:** tutti i bundle e i pacchetti di Steam (circa 49.500) con il numero di giochi, quanti sono nuovi per te e il prezzo per gioco nuovo. Con ricerche già pronte come *I più economici per gioco* o *Tutto fino a 1 €*, filtri e ordinamento. Il primo caricamento dura circa dieci minuti, poi l'elenco è subito pronto. (4.5.4)
+- **Pacchetti accanto a Giochi nella ricerca del negozio:** tutti i bundle e i pacchetti di Steam (circa 49.500) con il numero di giochi, quanti sono nuovi per te e il prezzo per gioco nuovo. Con ricerche già pronte come *I più economici per gioco* o *Tutto fino a 1 €*, filtri e ordinamento. Il primo caricamento dura circa dieci minuti, poi l'elenco è subito pronto. (2.1.1)
 - **Segnare e raccogliere:** spunta giochi e pacchetti in entrambi gli elenchi, per esempio tutti quelli da 49 centesimi, e *Metti nel carrello* li mette insieme nel tuo carrello di Steam. Prima vedi l'elenco con i prezzi di oggi. Ciò che possiedi, che è già nel carrello o in un pacchetto segnato resta fuori.
 - **Il programma non paga mai:** riempie solo il carrello. L'acquisto lo completi tu sulla pagina di Steam.
 - **Nota onesta:** il caricamento di pacchetti e prezzi è stato provato con il vero Steam. Riempire il carrello di un account connesso finora è stato provato solo con uno Steam simulato.
 
-- **Catalogo dei pacchetti:** nelle opzioni della cache c'è un nuovo blocco sotto il catalogo di Steam. *Metti in cache l'intero catalogo dei pacchetti* chiede a Steam ogni numero di pacchetto esistente e conserva le risposte in `steam_cache.db`: nome, prezzo, contenuto e sconto di tutto ciò che è nel negozio, più quello che Steam rivela sui pacchetti fuori dal negozio. Di molti di questi Steam dice solo che esistono. (4.6.2)
+- **Catalogo dei pacchetti:** nelle opzioni della cache c'è un nuovo blocco sotto il catalogo di Steam. *Metti in cache l'intero catalogo dei pacchetti* chiede a Steam ogni numero di pacchetto esistente e conserva le risposte in `steam_cache.db`: nome, prezzo, contenuto e sconto di tutto ciò che è nel negozio, più quello che Steam rivela sui pacchetti fuori dal negozio. Di molti di questi Steam dice solo che esistono. (2.1.9)
 - **Al tuo ritmo:** lo avvii, lo metti in pausa e lo aggiorni separatamente da tutto il resto. Il primo passaggio dura circa cinque o sei ore; dopo una pausa o un riavvio riprende dallo stesso punto. È spento finché non lo accendi, e scegli tu quanto caricare.
 - **Resta aggiornato da solo:** i pacchetti citati dall'elenco delle modifiche di Steam vengono richiesti di nuovo entro pochi minuti. In più ci sono passaggi brevi secondo la regola nella tabella delle cache e uno completo ogni 30 giorni. Aggiornare non cancella mai nulla.
 - **Ricerca dei pacchetti inclusa:** finché il catalogo è acceso, la ricerca dei pacchetti usa il suo elenco e non ne carica più uno proprio.
 
-## 🔎 Ricerca in ogni colonna (3.0.2)
+## 🔎 Ricerca in ogni colonna (0.5.9)
 Ogni tabella ha un campo di ricerca per colonna: testo, `!parola` (senza), `>20`, `<5`, `5..10`, `a | b` (oppure).
 
-## Notizie su Discord, Telegram e altro (4.9.8)
+## Notizie su Discord, Telegram e altro (2.6.0)
 
 Tutto è spento finché non lo attivi e usi i tuoi accessi; non c'è alcun servizio comune in mezzo. Discord e Telegram possono leggere ciò che viene inviato lì. Indirizzi e token sono salvati cifrati e non compaiono mai nel registro.
 
@@ -199,7 +213,7 @@ Come evento (steam_idle_message) o webhook, le tue automazioni possono reagire a
 
 Per tutto il resto che accetta un webhook, come n8n, Node-RED, Slack, Mattermost o un tuo script. Fuori dalla rete di casa l'indirizzo deve iniziare con https.
 
-## 🌐 Un’estensione del browser mostra sulle pagine di Steam a che punto è un gioco qui (5.1.6)
+## 🌐 Un’estensione del browser mostra sulle pagine di Steam a che punto è un gioco qui (2.7.8)
 
 - **Un riquadro sulla pagina del gioco:** nel negozio, nella community e tra le carte collezionabili vedi ore, obiettivo, achievement e se il gioco è in corso. Un clic lo avvia o lo ferma. Se è nella tua lista gratuita, il riquadro dice anche questo.
 - **Piccoli segni sulle immagini:** nella ricerca, negli elenchi e nella pagina iniziale ogni gioco della tua libreria porta le sue ore. ▶ = in corso, ✓ = obiettivo raggiunto.

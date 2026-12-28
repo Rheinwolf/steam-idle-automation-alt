@@ -1,11 +1,11 @@
-"""The last lines of the program for the phone, the browser and the AI interface (v4.8.6).
+"""The last lines of the program for the phone, the browser and the AI interface (v2.4.8).
 
 Every line has a number that only grows, so a phone can fetch the log piece by piece and show a true
 percentage, and later ask only for what is new. The numbers start again with every start of the program;
 ``run`` tells a phone that they did. The end of the run before is read from ``steam_idle.log`` once, so
 that the log is not empty after an update.
 
-:class:`LogFile` (v5.1.2) numbers the lines of ``steam_idle.log`` itself in the same way, so a phone can fetch the whole
+:class:`LogFile` (v2.7.4) numbers the lines of ``steam_idle.log`` itself in the same way, so a phone can fetch the whole
 file and then hear every new line the moment it is written.
 """
 from __future__ import annotations
@@ -153,7 +153,7 @@ def short_line(line: str) -> str:
 
 
 class LogFile:
-    """``steam_idle.log`` in numbered lines (v5.1.2). The numbers go on when the log is split, so a phone misses nothing.
+    """``steam_idle.log`` in numbered lines (v2.7.4). The numbers go on when the log is split, so a phone misses nothing.
     Any thread."""
 
     def __init__(self, logger: Any) -> None:

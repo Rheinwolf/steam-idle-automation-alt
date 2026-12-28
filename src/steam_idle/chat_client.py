@@ -1,4 +1,4 @@
-"""One device of the messenger (v4.9.6): its keys, who it knows, its chats. No window, no network, no files.
+"""One device of the messenger (v2.5.8): its keys, who it knows, its chats. No window, no network, no files.
 
 The desktop app uses it for the PC; ``core/Chat.kt`` and ``Core/Chat.swift`` are the same thing for the phones.
 All three follow the rules of ``docs/REMOTE_API.md``, "Messenger", and share the test cases.
@@ -66,6 +66,7 @@ class Client:
         self.key_days = 7
         self.keep_days = 0          # 0 = for ever
         self.circle = chat_sync.Circle(self)
+        self.agree: Callable[[], None] = lambda: None   # after the letters of a round: a yes nobody has to give
 
     def now(self) -> int:
         return int(self._clock())
@@ -391,6 +392,7 @@ class Client:
         self.state["told"] = key
         self._learn(answer)
         news = self._fetch(post, save)
+        self.agree()
         self.circle.spread()
         self._bring(post)
         self.tidy()

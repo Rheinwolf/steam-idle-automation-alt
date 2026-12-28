@@ -1,11 +1,11 @@
-"""The Linux Setup (v3.6.9): ONE self-extracting ``…-Linux-Setup.run`` (v4.0.3, before: one
+"""The Linux Setup (v1.2.6): ONE self-extracting ``…-Linux-Setup.run`` (v1.6.0, before: one
 file per processor) that carries the program for x86_64 and ARM64 and unpacks only what this
 computer needs. On a desktop it opens the animated Setup window (``installer_ui/``, the same
 one as on Windows). If that cannot start – no screen, no GTK 3, no graphics – it asks with
 zenity or in the terminal as before. ``--yes`` installs without questions (used by CI).
 All work is done by ``setup.sh``; the window calls it with ``--status`` and ``--engine python``.
 
-It only touches the current user's home folder (no root needed). Until v4.7.0 it also
+It only touches the current user's home folder (no root needed). Until v2.2.8 it also
 carried the Flutter program for the PC; an installed one is left alone.
 """
 from __future__ import annotations
@@ -40,8 +40,8 @@ YES=0; ASKED=0; CLASSIC=0; AUTOPILOT=0; STATUS=0; CLOSE=0; ENGINE=""; DESKTOP=ke
 while [ $# -gt 0 ]; do
   case "$1" in
     --yes|-y) YES=1 ;;
-    --all|--python) ASKED=1 ;;  # up to v4.7.0 there were two programs to choose from
-    --flutter) echo "The Flutter program for the PC ended with v4.7.0, this Setup no longer carries it."; exit 2 ;;
+    --all|--python) ASKED=1 ;;  # up to v2.2.8 there were two programs to choose from
+    --flutter) echo "The Flutter program for the PC ended with v2.2.8, this Setup no longer carries it."; exit 2 ;;
     --desktop) DESKTOP=yes ;;
     --no-desktop) DESKTOP=no ;;
     --classic) CLASSIC=1 ;;
@@ -109,7 +109,7 @@ close_running() {
   if [ -n "$pids" ]; then kill -9 $pids 2>/dev/null; sleep 1; fi
 }
 
-# ---- v4.1.6: update while the program runs ----
+# ---- v1.7.3: update while the program runs ----
 # The window shows the file Live-<pid> next to its folder. We leave a request, it lets go of its
 # games, closes and waits; when the request is gone it starts again. The other side is
 # src/steam_idle/setup_live.py (same names!).

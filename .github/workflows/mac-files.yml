@@ -1,7 +1,7 @@
 name: Mac and iPhone files
 run-name: "Mac and iPhone: ${{ inputs.part }} (${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }})"
 
-# v3.9.4 (Tobias: "skip Mac completely, start it afterwards"): the only workflow that uses a Mac.
+# v1.5.1 (Tobias: "skip Mac completely, start it afterwards"): the only workflow that uses a Mac.
 # No pull request and no release waits for it. Start it by hand (Actions > Mac and iPhone files >
 # Run workflow) for a finished version: it runs the Mac checks, builds the Mac and iPhone files
 # from the tag, adds them to that release and turns "later" on the release page into links.
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Finished version without v, e.g. 3.9.4 (empty: only check the chosen branch)"
+        description: "Finished version without v, e.g. 1.5.1 (empty: only check the chosen branch)"
         required: false
         default: ""
       part:
@@ -46,7 +46,7 @@ jobs:
             [ "$PART" = checks ] || [ "$PART" = "iphone checks" ] || [ "$PART" = "iphone pictures" ] || { echo "::error::files need a version"; exit 1; }
             exit 0
           fi
-          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must look like 3.9.4"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must look like 1.5.1"; exit 1; }
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$VERSION" --jq .html_url
           newest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
           [ "$newest" != "v$VERSION" ] || echo "newest=yes" >> "$GITHUB_OUTPUT"
@@ -84,7 +84,7 @@ jobs:
     name: iPhone tests in the simulator
     needs: check
     if: ${{ contains(fromJSON('["everything","checks","iphone checks"]'), inputs.part) }}
-    runs-on: xcode-27  # v4.4.8: the iOS 27 SDK
+    runs-on: xcode-27  # v2.0.5: the iOS 27 SDK
     timeout-minutes: 60
     steps:
       - name: Check out (SHA-256 repository)
@@ -100,7 +100,7 @@ jobs:
       - name: Build and test on the simulator
         run: bash packaging/build_ios_native.sh "$(tr -d '[:space:]' < VERSION)" "$PWD/dist/SteamIdleAutomation-iOS-preview-unsigned.ipa" --test
 
-      - name: Try the signed build without keys and without an upload (v4.4.9)
+      - name: Try the signed build without keys and without an upload (v2.0.6)
         run: bash packaging/build_ios_signed.sh "$(tr -d '[:space:]' < VERSION)" --no-upload
 
       - uses: actions/upload-artifact@v4
@@ -110,7 +110,7 @@ jobs:
           retention-days: 7
 
   iphone-pictures:
-    # v4.4.8: every page of the iPhone app in the simulator, against a pretend PC. Only on request.
+    # v2.0.5: every page of the iPhone app in the simulator, against a pretend PC. Only on request.
     name: iPhone pictures
     needs: check
     if: ${{ inputs.part == 'iphone pictures' }}
@@ -172,7 +172,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v$VERSION"   # the star: up to v5.0.8 the names had one more word in the middle
+          tag="v$VERSION"   # the star: up to v2.7.0 the names had one more word in the middle
           gh release upload "$tag" \
             "dist/SteamIdleAutomation-v$VERSION"*-macos-arm64.dmg \
             "dist/SteamIdleAutomation-v$VERSION"*-macos-arm64-Portable.zip \
@@ -207,7 +207,7 @@ jobs:
           git fetch -q --depth 1 origin "refs/tags/v$VERSION"
           git checkout -q FETCH_HEAD
 
-      # v3.8.5: the iPhone app is native SwiftUI (Liquid Glass on iOS 26, frosted glass from iOS 17)
+      # v1.4.2: the iPhone app is native SwiftUI (Liquid Glass on iOS 26, frosted glass from iOS 17)
       # and is THE "-iOS-unsigned.ipa".
       - name: Build the native iPhone app (unsigned IPA)
         run: bash packaging/build_ios_native.sh "$VERSION" "$PWD/dist/SteamIdleAutomation-v$VERSION-iOS-unsigned.ipa"
@@ -220,7 +220,7 @@ jobs:
           gh release upload "$tag" "dist/SteamIdleAutomation-v$VERSION-iOS-unsigned.ipa" --clobber
 
   testflight:
-    # v4.4.9: the same app, signed, for TestFlight. Off until the repository variable APPLE_TEAM_ID exists
+    # v2.0.6: the same app, signed, for TestFlight. Off until the repository variable APPLE_TEAM_ID exists
     # (docs/APPLE.md); deleting that variable switches it off again. Never holds up the other files.
     name: iPhone app to TestFlight
     needs: check

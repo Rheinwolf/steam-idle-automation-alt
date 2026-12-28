@@ -1,4 +1,4 @@
-"""v3.8.3: 17 interface languages – system language detection and language helpers."""
+"""v1.4.0: 17 interface languages – system language detection and language helpers."""
 
 import os
 import sys

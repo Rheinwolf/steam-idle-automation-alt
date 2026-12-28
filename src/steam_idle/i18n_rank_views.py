@@ -1,4 +1,4 @@
-"""Texts of the views of the total in the rank hunter (v4.8.7, "counts for Steam" since v5.1.1, decimals since v5.1.4, days since v5.2.2) in all 17 languages, merged into
+"""Texts of the views of the total in the rank hunter (v2.4.9, "counts for Steam" since v2.7.3, decimals since v2.7.6, days since v2.8.4) in all 17 languages, merged into
 :data:`i18n.TEXTS`. One text per line, in the order of :data:`KEYS`.
 """
 from __future__ import annotations

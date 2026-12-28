@@ -29,12 +29,15 @@ import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.PingLog
 import io.github.rheinwolf.steamidle.remote.core.PingShot
+import io.github.rheinwolf.steamidle.remote.core.Party
+import io.github.rheinwolf.steamidle.remote.core.Reached
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.NextPlace
 import io.github.rheinwolf.steamidle.remote.core.OwnPlace
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.Places
+import io.github.rheinwolf.steamidle.remote.core.Cost
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.Reach
@@ -62,6 +65,7 @@ import io.github.rheinwolf.steamidle.remote.ui.crashFacts
 import io.github.rheinwolf.steamidle.remote.ui.lasted
 import io.github.rheinwolf.steamidle.remote.ui.netCard
 import io.github.rheinwolf.steamidle.remote.ui.readQr
+import io.github.rheinwolf.steamidle.remote.ui.saleLine
 import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.watch.News
 import com.google.zxing.BarcodeFormat
@@ -124,7 +128,7 @@ class CoreTest {
         assertThrows(RelayError::class.java) { Letter.open(keys.down, answer, Letter.replyTo(answer)) } // belongs to another letter
     }
 
-    /** v5.2.5: the PC lists the model as it is sold, not the number behind it. */
+    /** v2.8.7: the PC lists the model as it is sold, not the number behind it. */
     @Test fun whatThisPhoneIsCalled() {
         val file = File("src/main/assets/phones.txt")
         fun find(number: String, device: String = "x") = file.useLines { ThisPhone.find(it, number, device) }
@@ -192,7 +196,7 @@ class CoreTest {
     @Test fun invitations() {
         val f = Fleet(JSONObject("""{"phones": [], "invite": {"why": "", "link": "https://b/#a=1", "role": "read", "until": 5, "left": 2, "minutes": 10, "count": 2}}"""))
         assertEquals(Invitation("", "https://b/#a=1", "read", 5, 2, 10, 2), f.invite)
-        assertEquals(null, Fleet(JSONObject("{}")).invite) // a PC before v5.2.6
+        assertEquals(null, Fleet(JSONObject("{}")).invite) // a PC before v2.8.8
     }
 
     @Test fun numbersOfTheSettings() {
@@ -300,7 +304,7 @@ class CoreTest {
         assertEquals(listOf(1, 2, 3, 4, 5, 6), listOf(5.0, 30.0, 100.0, 250.0, 600.0, 1500.0).map(PingLog::grade))
     }
 
-    /** v5.1.4: up to 20 decimals, split into units, the same as on the PC. */
+    /** v2.7.6: up to 20 decimals, split into units, the same as on the PC. */
     @Test fun digitsOfTheTotal() {
         val v = fixture("rank_digits"); val cases = v.getJSONArray("cases")
         for (i in 0 until cases.length()) {
@@ -321,12 +325,12 @@ class CoreTest {
         val p = Places(JSONObject("""{"area":"country","measured":5,"ranks":[{"area":"country","place":8685,"gain":132,"since":9},{"area":"world","place":202410,"gain":null}],"next":[{"place":8650,"days":0.04},{"place":8600,"days":null}]}"""))
         assertEquals(listOf(OwnPlace("country", 8685, 132, 9), OwnPlace("world", 202410, null, 0)), p.own)
         assertEquals(listOf(NextPlace(8650, 0.04), NextPlace(8600, null)), p.next)
-        assertTrue(Places(JSONObject("""{"at":1,"hours":12185.92}""")).own.isEmpty()) // a PC before v5.3.0
-        val all = Places(JSONObject("""{"area":"country","measured":5,"next":[{"place":8650}],"areas":{"world":{"measured":7,"next":[{"place":199000,"days":0.5}]},"country":{"measured":5,"next":[{"place":8650}]}}}""")) // v5.3.8
+        assertTrue(Places(JSONObject("""{"at":1,"hours":12185.92}""")).own.isEmpty()) // a PC before v2.9.2
+        val all = Places(JSONObject("""{"area":"country","measured":5,"next":[{"place":8650}],"areas":{"world":{"measured":7,"next":[{"place":199000,"days":0.5}]},"country":{"measured":5,"next":[{"place":8650}]}}}""")) // v3.0.0
         assertEquals(listOf("country", "world"), all.areas.keys.toList())
         assertEquals(Places("world", 7, emptyList(), listOf(NextPlace(199000, 0.5))), all.of("world"))
         assertEquals(listOf(8650L), all.of("").next.map { it.place })
-        val ask = LadderAsk(JSONObject("""{"busy":false,"error":"network","wait":12,"fresh_at":1798000000,"requests":14,"most":1000}""")) // v5.3.8
+        val ask = LadderAsk(JSONObject("""{"busy":false,"error":"network","wait":12,"fresh_at":1798000000,"requests":14,"most":1000}""")) // v3.0.0
         assertEquals(LadderAsk(false, "network", 12, 1798000000, 14, 1000), ask)
         assertEquals(listOf(12_000L, 2_000L, 0L), listOf(0L, 10_000L, 60_000L).map { ask.left(1_000_000, 1_000_000 + it) })
         val r = Rank(JSONObject("""{"total_hours":100.5,"running":30,"reached":100,"steps":[{"hours":105,"place":7},{"hours":200,"name":"x"}]}"""))
@@ -338,6 +342,33 @@ class CoreTest {
         assertEquals(listOf(2, 5, 0, 20), listOf("{}", """{"decimals":5}""", """{"decimals":0}""", """{"decimals":99}""").map { Rank(JSONObject(it)).decimals })
         assertEquals(listOf("all", "paid", "known", "all"), listOf("{}", """{"rankPaid":true}""", """{"rankView":"known","rankPaid":true}""", """{"rankView":"x"}""").map { Prefs.of(JSONObject(it)).rankView })
         assertEquals("1 h 30 min", io.github.rheinwolf.steamidle.remote.ui.span(0.0625))
+    }
+
+    /** v3.0.7: the party at a goal. */
+    @Test fun partyAtAGoal() {
+        val now = 1_798_000_000L
+        val p = Party(JSONObject("""{"reached":[{"hours":20000,"name":"","at":${now - 60},"total":20000.4,"games":902,"view":"all"},{"hours":15000,"at":${now - 86_400 * 20}},{"hours":25000,"name":"Bob","at":0}],"animate":false,"picture":{"form":"story","name":"Me","games":false}}"""))
+        assertEquals(20000.0, p.newest!!.hours, 0.0)
+        assertEquals(p.newest, p.fresh(0, now)); assertNull(p.fresh(now - 60, now)); assertNull(p.fresh(0, now + 15 * 86_400))
+        assertEquals(Party.Form.Story, p.form); assertFalse(p.animate); assertTrue(p.humor && p.date && p.days); assertFalse(p.games)
+        val words = io.github.rheinwolf.steamidle.remote.ui.PartyWords(p, p.newest!!)
+        assertEquals("20.000 h", words.number); assertEquals("833,3 Tage am Stück", words.days); assertEquals("Me", words.who); assertFalse("902" in words.facts)
+        assertEquals("Bob · 25.000 h erreicht", io.github.rheinwolf.steamidle.remote.ui.reachedLine(p.reached[2]))
+        assertEquals("1 Tag", io.github.rheinwolf.steamidle.remote.ui.daysText(Reached(24.0, "", 0, 24.0, 1, "all")))
+        for (form in Party.Form.entries) for (dark in listOf(true, false)) io.github.rheinwolf.steamidle.remote.ui.partyPicture(words, form, dark).let { assertEquals(form.wide to form.high, it.width to it.height) }
+        assertNull(Party(JSONObject("{}")).newest) // a PC that says nothing useful
+        assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(partySeen = mapOf("a" to 7L)).json()).partySeen)
+    }
+
+    @Test fun electricityCosts() { // v3.0.9
+        val c = Cost(JSONObject("""{"currency":"CHF","main":"month","typical":false,"since":5,"watts":80.5,"price":0.31,"extra_watts":null,"around":17.86,"per_thousand":null,
+            "periods":{"all":{"cost":9,"kwh":30},"month":{"cost":2.5,"kwh":8.1},"today":{"cost":0.1,"kwh":0.3}}}"""))
+        assertEquals(listOf("today", "month", "all"), c.periods.map { it.key })
+        assertEquals(2.5, c.first!!.cost, 1e-9)
+        assertEquals(listOf(null, null), listOf(c.extraWatts, c.perThousand))
+        assertEquals("today", c.copy(main = "week").first!!.key) // a period this app does not know, or the PC left out
+        assertNull(Cost(JSONObject()).first)
+        assertEquals(listOf("80,5", "0,31", "60"), listOf(io.github.rheinwolf.steamidle.remote.ui.upTo(c.watts, 1), io.github.rheinwolf.steamidle.remote.ui.upTo(c.price, 4), io.github.rheinwolf.steamidle.remote.ui.upTo(60.0, 1)))
     }
 
     @Test fun signInLinkOnlyFromSteam() {
@@ -369,7 +400,7 @@ class CoreTest {
         assertEquals(RowKind.Ok, term.rows.last().kind); assertTrue("2" in term.rows.last().text)
         pc.run = "r2"
         assertNull(term.follow(0, pc))
-        val old = LogPc().apply { run = "" } // before v4.8.6: no numbers, always the newest lines
+        val old = LogPc().apply { run = "" } // before v2.4.8: no numbers, always the newest lines
         term.load(60, 0, { emptyList() }, { "x" }, old); old.end += 2
         assertEquals(2, term.follow(0, old)); assertEquals(0, term.follow(0, old)); assertEquals(62, term.printed)
         val gone = LogTerminal(pauses = listOf(5L, 5L)).apply { load(60, 0, { emptyList() }, { "weg" }) { _, _, _ -> throw java.io.IOException() } }
@@ -392,7 +423,7 @@ class CoreTest {
         assertTrue(term.rows.size in 2000..2200); assertEquals(pc.line(pc.end - 1), term.known().last()) // old lines go
     }
 
-    // v5.2.1: a line over mobile data, a VPN and the mailbox breaks now and then
+    // v2.8.3: a line over mobile data, a VPN and the mailbox breaks now and then
     @Test fun terminalGoesOnAfterABreak() = runBlocking {
         val pc = LogPc(30_000); val term = LogTerminal(pauses = listOf(1L, 1L, 1L)); val sizes = mutableListOf<Int>()
         var asked = 0; var dead = Int.MAX_VALUE
@@ -455,6 +486,21 @@ class CoreTest {
             "verdict": "good", "title": "net_good", "sub": "net_good_sub", "lines": [["ok", "net_li_games", 32], ["ok", "net_li_time_ok", 0]]}}}""",
     )
 
+    @Test fun saleOfTheInventory() {
+        assertNull(Status(JSONObject()).sale) // an older PC, or no sale
+        assertNull(Status(JSONObject("""{"sale": null}""")).sale)
+        val s = Status(JSONObject("""{"sale": {"kind": "sell", "done": 3, "total": 340, "held": false, "why": "pause", "next": 7, "left": 3367, "sent": 3, "open": null, "limit": 0, "pause": 10.0}}""")).sale!!
+        assertEquals("3 von 340 eingestellt · nächstes in 0:07 · noch etwa 56 min", saleLine(s))
+        assertEquals("3 von 340 eingestellt · pausiert · noch etwa 56 min", saleLine(s.copy(held = true, why = "held")))
+        assertTrue("20" in saleLine(s.copy(why = "full", open = 20, limit = 15)))
+        assertEquals("340 von 340 eingestellt", saleLine(s.copy(done = 340, why = "", left = 0)))
+        assertNull(s.open)
+        assertEquals(listOf(5, 15), listOf(s.faster, s.slower))
+        assertEquals(listOf(null, 5), s.copy(pause = 2.0).let { listOf(it.faster, it.slower) })
+        assertEquals(listOf(600, null), s.copy(pause = 3600.0).let { listOf(it.faster, it.slower) })
+        assertEquals(listOf(10, 15), s.copy(pause = 12.5).let { listOf(it.faster, it.slower) })
+    }
+
     @Test fun selfDestruct() {
         assertNull(Status(JSONObject()).boom) // an older PC
         assertEquals("all", Status(JSONObject()).startFilter(GameList.Playtime))
@@ -467,7 +513,7 @@ class CoreTest {
         val b = Boom(JSONObject("""{"phase": "running", "count": 900, "running": 417, "failed": 3, "ram_free_mb": 512,
             "before": {"crashed": true, "began": "25.12. 11:46", "seconds": 47, "peak": 417, "total": 900, "last": "Hades"}}"""))
         assertTrue(b.on)
-        assertTrue(b.phone) // a PC before v5.4.0 lets every phone that may control it
+        assertTrue(b.phone) // a PC before v3.0.2 lets every phone that may control it
         assertFalse(Boom(JSONObject("""{"phone": false}""")).phone)
         assertTrue("GESAMTE BIBLIOTHEK" in boomWarning(key))
         assertTrue(boomWarning(key.copy(what = "real")).let { "INSTALLIERTEN" in it && "900" in it })
@@ -487,14 +533,14 @@ class CoreTest {
         assertNull(netCard(n, 1821 + 86_400)) // after a day the first page is quiet again
         assertEquals("Seit 2 h 5 min kein Internet. Die Spiele laufen weiter.", netCard(n.copy(state = "offline", seconds = 7530)))
         assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(netSeen = mapOf("a" to 7L)).json()).netSeen)
-        // v5.2.3: marked as read, so it is gone; the next outage is not
+        // v2.8.5: marked as read, so it is gone; the next outage is not
         assertNull(netCard(n, 1900, read = true))
         assertEquals("Der PC war offline. Vergleich mit Steam läuft …", netCard(n.copy(state = "checking"), 1900, read = true))
         assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(netRead = mapOf("a" to 7L), netIpAsk = false).json()).netRead)
         assertTrue(Prefs.of(JSONObject()).run { netIpAsk && netIpShare } && !Prefs.of(Prefs(netIpShare = false).json()).netIpShare)
     }
 
-    /** v5.2.3: the same rules as `own_addresses.py`. */
+    /** v2.8.5: the same rules as `own_addresses.py`. */
     @Test fun addressesOfThisPhone() {
         val names = mapOf("wlan0" to "wifi", "rmnet_data1" to "mobile", "ccmni0" to "mobile", "tun0" to "vpn", "ap0" to "wifi", "eth0" to "lan", "rndis0" to "other")
         for ((name, kind) in names) assertEquals(name, kind, Addresses.kind(name, "10.2.0.2"))
@@ -516,7 +562,7 @@ class CoreTest {
         assertEquals(listOf("1 min", "13 min · alles angekommen", "0 s"), b.outages.map(::outageLine))
     }
 
-    /** v5.1.5: the personnel file of the PC. */
+    /** v2.7.7: the personnel file of the PC. */
     @Test fun yearInReview() {
         val r = YearReview(JSONObject("""{"year":2026,"years":[2026,2025],"options":{"steam":true,"animate":false,"compare":false},"since":"2026-12-14","until":"2026-12-20",
             "seconds":18000,"clock":14400,"factor":1.25,"games":2,"most":2,"longest":14400,"days":{"2026-12-14":10800,"2026-12-15":7200,"2026-02-30":5},
@@ -540,7 +586,7 @@ class CoreTest {
         finally { java.util.TimeZone.setDefault(zone) }
     }
 
-    // v5.2.4
+    // v2.8.6
     @Test fun `the tripwire says how much is missing and what helps`() {
         val w = JSONObject("""{"state":"bad","missing":211,"cases":[
             {"appid":1,"running":false,"can_fix":true,"next":"auto","tries":0,"why":"outage","outage":[1798273860,1798274000]},
@@ -549,7 +595,7 @@ class CoreTest {
             {"appid":5,"running":true,"can_fix":true,"next":"gave_up","tries":2},{"appid":6,"can_fix":false,"why":"ahead"}]}""")
         val cases = w.list("cases")
         assertEquals("Bei Steam fehlen 3 h 31 min", tripwire(w))
-        assertEquals(t("d_tw_bad"), tripwire(JSONObject("""{"state":"bad"}""")))   // a PC before v5.2.4
+        assertEquals(t("d_tw_bad"), tripwire(JSONObject("""{"state":"bad"}""")))   // a PC before v2.8.6
         assertEquals(listOf("tw_help_ended", "tw_help_auto", "tw_help_you", "tw_help_tried", "tw_help_gave_up", ""), cases.map(::tripwireHelp))
         assertTrue(tripwireWhy(cases[0]).startsWith("Das Internet war von"))
         assertEquals(t("tw_why_one"), tripwireWhy(cases[1]))

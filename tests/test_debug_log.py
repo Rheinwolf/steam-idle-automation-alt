@@ -45,7 +45,7 @@ class TestDebugLogger(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             log_path = Path(tmp) / "steam_idle.log"
             logger = DebugLogger(path=log_path, level=LOG_IMPORTANT)
-            logger.configure(app_version="0.24.0", start_session=True)
+            logger.configure(app_version="0.3.0", start_session=True)
             logger.debug("free", "http page 1 verbose detail")
             logger.info("app", "Library loaded: 42 games")
             logger.warn("worker", "Worker exited with rc=3")
@@ -53,7 +53,7 @@ class TestDebugLogger(unittest.TestCase):
             logger.end_session()
 
             content = log_path.read_text(encoding="utf-8")
-            self.assertIn("Session start: Steam Idle Automation v0.24.0", content)
+            self.assertIn("Session start: Steam Idle Automation v0.3.0", content)
             self.assertNotIn("http page 1 verbose detail", content)
             self.assertIn("[INFO ] [app] Library loaded: 42 games", content)
             self.assertIn("[WARN ] [worker] Worker exited with rc=3", content)
@@ -75,7 +75,7 @@ class TestDebugLogger(unittest.TestCase):
             self.assertNotIn("SECRETTOKEN", summary)
             self.assertIn("api_key=<set len=32>", summary)
             self.assertIn("free_sessionid=<set len=18>", summary)
-            # v3.7.0: every secret of config.json stays out of the log
+            # v1.2.7: every secret of config.json stays out of the log
             s2 = Settings(ai_key="sia_SECRETAIKEY", itad_key="ITADSECRET",
                           remote_token="TOKENSECRET", remote_pair_secret="PAIRSECRET")
             summary2 = format_settings_summary(s2)
@@ -84,7 +84,7 @@ class TestDebugLogger(unittest.TestCase):
             self.assertIn("ai_key=<set len=15>", summary2)
 
             logger = DebugLogger(path=log_path, level=LOG_ALL)
-            logger.configure(app_version="0.24.0", start_session=True, header_lines=[f"Settings: {summary}"])
+            logger.configure(app_version="0.3.0", start_session=True, header_lines=[f"Settings: {summary}"])
             logger.debug("pool", "acquire OK appid=480 owner=idle (1/32)")
             logger.info("app", "Started idling")
 
@@ -99,13 +99,13 @@ class TestDebugLogger(unittest.TestCase):
 
             # First run
             run1 = DebugLogger(path=log_path, level=LOG_IMPORTANT)
-            run1.configure(app_version="0.24.0", start_session=True)
+            run1.configure(app_version="0.3.0", start_session=True)
             run1.info("app", "Run 1 event")
             run1.end_session()
 
             # Second run (restart)
             run2 = DebugLogger(path=log_path, level=LOG_ALL)
-            run2.configure(app_version="0.24.0", start_session=True)
+            run2.configure(app_version="0.3.0", start_session=True)
             run2.debug("sched", "Run 2 debug trace")
             run2.end_session()
 
@@ -114,7 +114,7 @@ class TestDebugLogger(unittest.TestCase):
                 fh.write(b"abrupt_line_without_newline")
 
             run3 = DebugLogger(path=log_path, level=LOG_IMPORTANT)
-            run3.configure(app_version="0.24.0", start_session=True)
+            run3.configure(app_version="0.3.0", start_session=True)
             run3.info("app", "Run 3 event")
 
             content = log_path.read_text(encoding="utf-8")
@@ -126,7 +126,7 @@ class TestDebugLogger(unittest.TestCase):
             self.assertIn("=== Session end (clean shutdown) ===" + sep, content)
             # Even after a crashed line without trailing \n, Run 3 still gets full blank-line separation
             self.assertIn("abrupt_line_without_newline" + sep, content)
-            self.assertEqual(content.count("Session start: Steam Idle Automation v0.24.0"), 3)
+            self.assertEqual(content.count("Session start: Steam Idle Automation v0.3.0"), 3)
 
     def test_live_level_transitions_and_clear_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

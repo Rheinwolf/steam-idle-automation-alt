@@ -231,6 +231,8 @@ login_done	Klaar, ‘%1$s’ is weer bij Steam aangemeld.
 login_offline	De pc kan Steam nu niet bereiken en blijft het proberen.
 login_noapp	De Steam-app ging niet open. Installeer hem, meld je daar aan en tik opnieuw.
 d_store	Winkelpagina
+d_share	Winkellink delen
+notify_blocked_ios	iOS blokkeert de meldingen van deze app. Sta ze toe in Instellingen.
 d_old_pc	Je pc draait nog versie %1$s. Werk hem bij om hier alle details te zien.
 d_done_of	%1$d van %2$d klaar
 d_of_n	van %1$s
@@ -329,7 +331,7 @@ w_text	Hoe ver je pc is en welke games draaien.
 w_choice	Wat te tonen
 w_covers	Covers tonen
 w_open_once	Open de app één keer om de widget te vullen.
-w_no_group	Widgets op het beginscherm blijven op deze iPhone leeg: deze kopie van de app is zonder gedeelde map ondertekend. De live-activiteit, Siri en het bedieningspaneel werken wel.
+w_no_group	Deze kopie van de app is ondertekend zonder een vak dat app en widgets delen, dus een widget blijft waarschijnlijk leeg. Dat is normaal bij Sideloadly met een gratis Apple ID. Met AltStore of SideStore geïnstalleerd zou het vak er moeten zijn, via TestFlight is dat altijd zo. Live-activiteit, Siri en Bedieningspaneel werken toch.
 w_group_ok	Widgets zijn klaar: houd een vrije plek op je beginscherm ingedrukt en zoek deze app.
 in_part	Onderdeel
 in_on	Aan
@@ -363,7 +365,7 @@ say_game	Open een game in %1$s
 lv_stop	Alles stoppen
 in_start	Start
 in_stop	Stop
-# v4.6.8
+# v2.2.6
 ping_title	Ping naar de pc
 ping_go	Ping!
 ping_hint	Druk, wacht en zie hoeveel milliseconden je pc nodig heeft om te antwoorden.
@@ -399,7 +401,7 @@ cl_preview	voorvertoning
 cl_loading	Wijzigingen worden geladen…
 cl_english	Een deel is nu niet in je taal beschikbaar en staat er in het Engels.
 cl_empty	Niets gevonden.
-# v4.7.2
+# v2.3.3
 ping_up	Telefoon naar pc
 ping_down	Pc naar telefoon
 ping_dir	Richting
@@ -485,7 +487,7 @@ term_file	Logbestand: %1$s MB
 term_important	De pc schrijft er alleen belangrijke regels in
 term_no_file	De pc schrijft geen logbestand, dit zijn de regels uit zijn venster
 term_copied	Regels gekopieerd: %1$s
-# v4.8.8
+# v2.5.0
 back	Terug
 allow	Toestaan
 pair_again	Deze app is helemaal opnieuw gebouwd. Koppel je pc nog één keer: open op de pc Instellingen → Telefoonbediening en scan de QR-code. Op de pc blijft alles zoals het is.
@@ -668,7 +670,55 @@ tw_fixed_wait	wacht op Steam
 tw_unknown	Niet te controleren, Steam geeft geen getal: %s
 tw_wait_hint	Steam meldt laat en in sprongen. Daarom komt een alarm pas na %s zonder nieuwe minuut.
 tw_check	Nu controleren
-pcset_title	Instellingen van het programma
+vo_title	Spraakopdracht
+vo_say	Zeg wat de pc moet doen
+vo_examples	Bijvoorbeeld
+vo_ex_start	Start %1$s
+vo_ex_stop	Stop %1$s
+vo_ex_all	Stop alles
+vo_ex_part	Start speeltijd
+vo_ex_slots	12 spellen tegelijk
+vo_ex_open	Toon %1$s
+vo_ex_status	Hoe lang nog?
+vo_speak	Spreken
+vo_again	Opnieuw spreken
+vo_type	Of typ het
+vo_heard	Gehoord
+vo_listening	Ik luister …
+vo_slots	Spellen tegelijk: %1$s
+vo_open	%1$s tonen
+vo_unknown	Dat heb ik niet begrepen.
+vo_else	Of bedoelde je
+vo_running	Draait al.
+vo_idle	Draait nu niet.
+vo_excluded	Dit spel is uitgesloten. Het start pas als je het op de pc weer toestaat.
+vo_go	Uitvoeren
+vo_in	Start over %1$s s
+vo_none	Deze telefoon heeft geen spraakherkenning. Je kunt de opdracht typen.
+vo_nothing	Ik heb niets gehoord. Probeer het nog eens.
+vo_denied	De app mag de microfoon of de spraakherkenning niet gebruiken. Je kunt beide toestaan in de instellingen van de iPhone, of de opdracht typen.
+vo_button	Microfoonknop in het overzicht
+vo_ask	Voordat een opdracht loopt
+vo_ask_always	Altijd vragen
+vo_ask_soon	3 seconden wachten, dan uitvoeren
+vo_ask_unsure	Alleen vragen bij twijfel
+vo_ask_hint	Bij het ontgrendelen van prestaties wordt altijd gevraagd, want dat kan niet ongedaan worden gemaakt.
+vo_auto	Meteen luisteren bij het openen
+vo_lang	Taal die je spreekt
+vo_lang_app	Zoals de app
+vo_local	Indien mogelijk op de telefoon herkennen
+vo_local_hint	Dan blijft je stem op de telefoon. Hij verstaat misschien iets minder, en de taal moet daar gedownload zijn.
+vo_privacy	De spraakherkenning van je telefoon luistert. Deze app heeft geen toegang tot de microfoon: hij krijgt alleen de tekst en stuurt die naar je pc.
+vo_privacy_ios	De spraakherkenning van Apple maakt tekst van je stem, op de iPhone of bij Apple. Deze app bewaart geen opname en stuurt alleen de tekst naar je pc.
+vo_mic	De app luistert terwijl je een opdracht voor je pc zegt. Hij bewaart geen opname.
+vo_speech	Je gesproken opdracht wordt tekst, zodat je pc hem begrijpt.
+in_voice	Spraakopdracht
+in_voice_text	Zeg of typ wat de pc moet doen, bijvoorbeeld ‘Start Portal 2’. Er wordt eerst om bevestiging gevraagd.
+in_voice_say	Opdracht
+in_voice_ask	Wat moet de pc doen?
+in_voice_no	‘%1$s’ heb ik niet begrepen.
+say_voice	Opdracht voor %1$s
+pcset_title	Alle pc-instellingen
 pcset_sub	Wijzig hier de instellingen van het pc-programma
 pcset_search	Instellingen zoeken
 pcset_none	Geen instelling gevonden.
@@ -683,11 +733,16 @@ pcset_unset	Leeg
 pcset_default	Aanbevolen: %1$s
 pcset_back	Aanbeveling gebruiken
 pcset_more	Geavanceerd
-pcset_old	Hiervoor heeft de pc versie 5.3.6 of nieuwer nodig.
+pcset_old	Hiervoor heeft de pc versie 2.9.8 of nieuwer nodig.
 pcset_range	Van %1$s tot %2$s
 pcset_save	Opslaan
+pcset_open	Nog niet opgeslagen: %1$s
+pcset_open_hint	Op de pc verandert niets tot je opslaat.
+pcset_drop	Verwerpen
 pcset_sure	Wijzigen
 pcset_many	Er is meer. Voeg een woord toe aan de zoekopdracht.
+play_plan	Wat er speelt, en hoelang
+play_plan_sub	Welke games, hoeveel uur en in welke volgorde
 fleet_role_read	Alleen kijken
 fleet_role_control	Bedienen
 fleet_role_admin	Beheerder
@@ -720,6 +775,154 @@ fleet_add_minutes	Geldig (minuten)
 fleet_add_count	Aantal telefoons
 fleet_add_go	QR-code maken
 fleet_add_send	Link versturen
+d_places	Volgende plaatsen
+d_place_up	▲ %1$s sinds %2$s
+d_place_down	▼ %1$s sinds %2$s
+d_place_same	onveranderd sinds %1$s
+d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
+d_place_measured	Berekend uit je echte klim sinds %1$s.
+d_area_country	Land
+d_area_region	Regio
+d_area_world	Wereld
+d_rank_ladder	Steam Ladder op %1$s: kent %2$s van je.
+d_ladder_ask	Steam Ladder opnieuw vragen
+d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
+d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
+d_ladder_asking	Steam Ladder wordt gevraagd …
+d_ladder_limit	Limiet: %1$s van %2$s verzoeken in het afgelopen uur.
+d_ladder_key	Steam Ladder accepteert de sleutel niet.
+d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
+d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
+d_ladder_network	Steam Ladder is nu niet bereikbaar.
+boom_name	Zelfvernietigingsmodus
+boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
+boom_warning_real	LET OP! Deze modus start ALLE GEÏNSTALLEERDE GAMES ECHT, ALLEMAAL TEGELIJK!! (Bij jou: %1$s games)
+boom_warning_both	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps, waarvan %2$s ECHT)
+boom_real_note	Echte games openen met vensters, beeld en geluid. Bij het stoppen worden ze gesloten, zo nodig met geweld: niet-opgeslagen voortgang is weg.
+boom_safe_title	Oef, geluk gehad!
+boom_safe_text	Je kunt deze modus niet op afstand starten. Je pc leeft verder.
+boom_safe_how	Wie het echt wil, moet het op de pc toestaan: Instellingen → Speeltijd → Zelfvernietigingsmodus.
+boom_safe_ok	Laat hem leven
+boom_text	Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start.
+boom_unproven	Bekend is dat Steam 32 games tegelijk telt. Of het er meer telt, is niet bewezen. Uitgesloten, geleende en nog terug te betalen games doen niet mee.
+boom_ram	Benodigd geheugen: ongeveer %1$s GB. Nu vrij: %2$s van %3$s GB.
+boom_wait	‘Starten’ komt vrij over %1$s. Gebruik de tijd om alles op te slaan.
+boom_open	‘Starten’ is vrijgegeven. Is alles opgeslagen?
+boom_go	Alles starten
+boom_stop	Zelfvernietiging stoppen
+boom_live	%1$s van %2$s draaien, %3$s mislukt, %4$s GB geheugen vrij
+boom_clearing	Voorbereiden: lopende games stoppen, instellingen worden veiliggesteld …
+boom_stopping	De zelfvernietiging stopt. Alle games sluiten …
+boom_crash_pc	De vorige keer overleefde de pc het niet.
+boom_crash_app	De vorige keer overleefde het programma het niet.
+boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
+boom_seen	Begrepen
+cards_open	Ruilkaarten
+cards_start	Farmen starten
+cards_stop	Farmen stoppen
+cards_title	Alle openstaande ruilkaarten halen
+cards_loading	Je badgepagina wordt gelezen …
+cards_stopping	Kaarten farmen stopt …
+cards_hint	Werkt alle games af waarvan nog ruilkaarten openstaan, sluit elke game bij de laatste kaart en start de volgende. Steam geeft nauwelijks kaarten zolang er meerdere games draaien, dus gaan ze een voor een.
+cards_hold_note	Speeltijd en Prestaties pauzeren zolang de kaarten worden gehaald en gaan daarna vanzelf verder.
+cards_state_warm	draait warm, nog %1$s
+cards_state_next	volgende kaart over ongeveer %1$s
+cards_state_soon	volgende kaart elk moment
+cards_state_wait	wacht
+cards_sum	Games: %1$s · kaarten open: %2$s
+cards_sum_time	alles klaar over ongeveer %1$s
+cards_sum_now	binnen in deze ronde: %1$s
+cards_sum_paused	gepauzeerd
+cards_came	Ontvangen kaarten
+cards_came_none	Er is nog geen kaart binnen.
+cards_none	Geen openstaande ruilkaarten.
+cards_paused	Gepauzeerd zolang er ruilkaarten worden gehaald
+cards_login	De pc is nog niet via het web bij Steam aangemeld. Dat kan onder Gratis pakketten.
+cards_col_drops	Drops over
+pty_title	%1$s gehaald!
+pty_joke_0	De pc deed het werk. Jij krijgt de eer.
+pty_joke_1	Niemand vroeg de energierekening wat die ervan vindt.
+pty_joke_2	Ergens vraagt een videokaart een vrije dag aan.
+pty_line	%1$s bereikt op %2$s
+pty_line_old	%1$s bereikt
+pty_show	Afbeelding tonen
+pty_window	Bereikte doelen
+pty_hint	Elk doel wordt één keer gevierd. De afbeelding blijft op dit apparaat tot je haar opslaat of deelt.
+pty_share	Afbeelding delen
+pty_none	Nog geen doel bereikt. Het eerste feestje moet nog komen.
+pty_pic_total	Totale speeltijd op Steam
+pty_pic_days	%1$s aan één stuk
+pty_pic_games	%1$s games gespeeld
+pty_form_wide	breed
+pty_form_square	vierkant
+pty_form_story	staand
+pty_day	1 dag
+pty_days	%1$s dagen
+d_chase	Inhaalcalculator
+d_chase_pace	Mijn uren per dag
+d_chase_still	Als hij stopt
+d_chase_same	Als hij zo doorgaat
+d_chase_nonstop	Als hij 24/7 draait
+d_chase_passed	al ingehaald
+d_chase_keeps	nooit, het verschil blijft
+d_chase_grows	nooit, het verschil groeit
+d_chase_unknown	tempo onbekend
+d_cost	Stroomkosten
+d_cost_today	Vandaag
+d_cost_week	Laatste 7 dagen
+d_cost_month	Deze maand
+d_cost_year	Dit jaar
+d_cost_all	Alles wat is vastgelegd
+d_cost_estimate	Geschat met %1$s W en %2$s per kWh.
+d_cost_typical	Dit zijn typische waarden, niet die van jou. Vul je eigen waarden in bij de instellingen.
+d_cost_since	Vastgelegd sinds %1$s.
+d_cost_none	Nog geen looptijd vastgelegd.
+d_cost_around	Dag en nacht zou dat ongeveer %1$s in 30 dagen zijn.
+d_cost_thousand	1.000 speeluren kosten ongeveer %1$s.
+d_cost_extra	Zolang de pc toch al aan zou staan, tellen alleen %1$s W.
+wg_title	Widget voor het startscherm
+wg_hint	Laat op het startscherm zien wat je pc doet, zonder de app te openen. Je kunt daar ook een vrije plek ingedrukt houden, op Widgets tikken en SIA Remote zoeken.
+wg_add	Widget toevoegen
+wg_one	Widget %1$d
+wg_pc	Pc
+wg_all	Alles in één oogopslag
+wg_main	Hoofd-pc
+wg_button	Knop om te starten en te stoppen
+wg_button_ach	De widget kan prestaties alleen stoppen. Starten doe je in de app, omdat die eerst om bevestiging vraagt.
+wg_clear	Doorzichtigheid
+wg_size	Tekstgrootte
+wg_games	Hoogstens zoveel games
+wg_order	Volgorde van de games
+wg_order_soon	Bijna klaar eerst
+wg_order_far	Minste voortgang eerst
+wg_order_pc	Zoals op de pc
+wg_value	Getal naast elke game
+wg_value_share	Procent
+wg_value_hours	Uren en doel
+wg_value_left	Resterende uren
+wg_fill	Covers vullen zich met de voortgang
+wg_name	Naam van de pc
+wg_time	Tijd van de cijfers
+wg_refresh	Knop om te vernieuwen
+wg_now	Nu vernieuwen
+wg_tap	Een tik opent
+wg_tap_page	De bijbehorende pagina
+wg_tap_home	De startpagina
+wg_every	Nieuwe cijfers ophalen
+wg_every_hint	Android schuift dit soms iets op om de batterij te sparen. Staan directe meldingen aan, dan houden ook die de widget actueel.
+wg_never	Alleen door te tikken
+wg_spare	Pauze bij een bijna lege batterij
+wg_off	Pc niet bereikbaar
+wg_as_of	Stand: %1$s
+wg_loading	Laden …
+wi_closed	Geen toegang tot de gegevens van de app. Tik om te zien waarom.
+wi_like_app	Zoals de app
+wi_spare	Pauze in energiebesparing
+wi_how	Houd een vrije plek op het beginscherm ingedrukt, tik op Wijzig en dan op Voeg widget toe, en zoek SIA Remote. Houd later de widget ingedrukt en kies ‘Wijzig widget’: elke widget heeft eigen instellingen.
+wi_buttons	De knoppen werken zonder de app te openen. De widget kan prestaties alleen stoppen; starten blijft in de app, omdat die het eerst vraagt.
+wi_every_hint	De widget vraagt je pc zelf, elke 30 minuten of zoals je kiest. Het precieze moment bepaalt iOS. Als de app open is, geeft die haar cijfers door.
+wi_ready	Klaar
+wi_unsure	Blijft misschien leeg
 ch_title	Messenger
 ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
 ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
@@ -770,7 +973,7 @@ ch_safe_3	De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand
 ch_safe_4	Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
 ch_safe_5	Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
 ch_off_pc	De messenger staat uit op de pc.
-ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 4.9.6 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
+ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 2.5.8 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
 ch_note_one	Nieuw bericht
 ch_note_from	Nieuw bericht van %1$s
 ch_note_many	Nieuwe berichten: %1$s
@@ -788,8 +991,13 @@ chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
 chat_key_days	Nieuwe briefsleutel na
 chat_keep_days	Berichten op dit apparaat verwijderen na
 ch_sync	Dezelfde instellingen op alle apparaten
-ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Elk apparaat vraagt je één keer of het mag meedoen. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 5.3.5 nodig.
+ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Tussen je pc en zijn telefoons staat dit standaard aan (aanbevolen); elk ander apparaat vraagt het je één keer. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 2.9.7 nodig.
 ch_sync_ask	“%1$s” wil op alle apparaten dezelfde instellingen. Meedoen met dit apparaat? De instellingen hier kunnen veranderen, het ontwerp niet.
+ch_sync_new	Deze telefoon heeft nu dezelfde instellingen als je pc. Ontwerp en kleuren blijven hier zoals ze zijn.
+ch_sync_ok	Prima, zo laten
+ch_sync_undo	Ongedaan maken en stoppen
+chat_sync_pick	Kiezen wat wordt gedeeld
+chat_sync_pick_sub	En zien welke apparaten meedoen
 ch_sync_yes	Meedoen
 ch_sync_no	Nee, bedankt
 ch_sync_in	Doet mee
@@ -862,71 +1070,18 @@ net_ip_none	niet gevonden
 net_ip_copied	Adres gekopieerd
 net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
 net_ip_share	Adressen van deze telefoon op de pc tonen
-net_old_pc	Hiervoor heeft het pc-programma v5.2.3 of nieuwer nodig.
-d_places	Volgende plaatsen
-d_place_up	▲ %1$s sinds %2$s
-d_place_down	▼ %1$s sinds %2$s
-d_place_same	onveranderd sinds %1$s
-d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
-d_place_measured	Berekend uit je echte klim sinds %1$s.
-d_area_country	Land
-d_area_region	Regio
-d_area_world	Wereld
-d_rank_ladder	Steam Ladder op %1$s: kent %2$s van je.
-d_ladder_ask	Steam Ladder opnieuw vragen
-d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
-d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
-d_ladder_asking	Steam Ladder wordt gevraagd …
-d_ladder_limit	Limiet: %1$s van %2$s verzoeken in het afgelopen uur.
-d_ladder_key	Steam Ladder accepteert de sleutel niet.
-d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
-d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
-d_ladder_network	Steam Ladder is nu niet bereikbaar.
-boom_name	Zelfvernietigingsmodus
-boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
-boom_warning_real	LET OP! Deze modus start ALLE GEÏNSTALLEERDE GAMES ECHT, ALLEMAAL TEGELIJK!! (Bij jou: %1$s games)
-boom_warning_both	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps, waarvan %2$s ECHT)
-boom_real_note	Echte games openen met vensters, beeld en geluid. Bij het stoppen worden ze gesloten, zo nodig met geweld: niet-opgeslagen voortgang is weg.
-boom_safe_title	Oef, geluk gehad!
-boom_safe_text	Je kunt deze modus niet op afstand starten. Je pc leeft verder.
-boom_safe_how	Wie het echt wil, moet het op de pc toestaan: Instellingen → Speeltijd → Zelfvernietigingsmodus.
-boom_safe_ok	Laat hem leven
-boom_text	Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start.
-boom_unproven	Bekend is dat Steam 32 games tegelijk telt. Of het er meer telt, is niet bewezen. Uitgesloten, geleende en nog terug te betalen games doen niet mee.
-boom_ram	Benodigd geheugen: ongeveer %1$s GB. Nu vrij: %2$s van %3$s GB.
-boom_wait	‘Starten’ komt vrij over %1$s. Gebruik de tijd om alles op te slaan.
-boom_open	‘Starten’ is vrijgegeven. Is alles opgeslagen?
-boom_go	Alles starten
-boom_stop	Zelfvernietiging stoppen
-boom_live	%1$s van %2$s draaien, %3$s mislukt, %4$s GB geheugen vrij
-boom_clearing	Voorbereiden: lopende games stoppen, instellingen worden veiliggesteld …
-boom_stopping	De zelfvernietiging stopt. Alle games sluiten …
-boom_crash_pc	De vorige keer overleefde de pc het niet.
-boom_crash_app	De vorige keer overleefde het programma het niet.
-boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
-boom_seen	Begrepen
-cards_open	Ruilkaarten
-cards_start	Farmen starten
-cards_stop	Farmen stoppen
-cards_title	Alle openstaande ruilkaarten halen
-cards_loading	Je badgepagina wordt gelezen …
-cards_stopping	Kaarten farmen stopt …
-cards_hint	Werkt alle games af waarvan nog ruilkaarten openstaan, sluit elke game bij de laatste kaart en start de volgende. Steam geeft nauwelijks kaarten zolang er meerdere games draaien, dus gaan ze een voor een.
-cards_hold_note	Speeltijd en Prestaties pauzeren zolang de kaarten worden gehaald en gaan daarna vanzelf verder.
-cards_state_warm	draait warm, nog %1$s
-cards_state_next	volgende kaart over ongeveer %1$s
-cards_state_soon	volgende kaart elk moment
-cards_state_wait	wacht
-cards_sum	Games: %1$s · kaarten open: %2$s
-cards_sum_time	alles klaar over ongeveer %1$s
-cards_sum_now	binnen in deze ronde: %1$s
-cards_sum_paused	gepauzeerd
-cards_came	Ontvangen kaarten
-cards_came_none	Er is nog geen kaart binnen.
-cards_none	Geen openstaande ruilkaarten.
-cards_paused	Gepauzeerd zolang er ruilkaarten worden gehaald
-cards_login	De pc is nog niet via het web bij Steam aangemeld. Dat kan onder Gratis pakketten.
-cards_col_drops	Drops over
+net_old_pc	Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.
+sp_sale	Inventaris verkopen
+sp_state	%1$s van %2$s aangeboden
+sp_next	volgende over %1$s
+sp_rest	neemt pauze, gaat verder over %1$s
+sp_full	wacht op jou: %1$s aanbiedingen te bevestigen in de Steam-app, gaat verder onder %2$s
+sp_held	gepauzeerd
+sp_left	nog ongeveer %1$s
+sp_hold	Pauzeren
+sp_go_on	Doorgaan
+sp_every	één per %1$s s
+sp_title	Tempo
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

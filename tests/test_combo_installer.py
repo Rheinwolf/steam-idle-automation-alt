@@ -24,8 +24,8 @@ def define(iss: str, name: str) -> str:
 # AppIds already shipped to users. Inno Setup finds an existing installation
 # (update in place, uninstaller, "is it running?") only through this id: a
 # changed value would install a second copy next to the old one. Values from
-# v2.7.2 (#51, Python) and v3.0.1 (#57, combo). {7E84A2F3-…} belonged to the
-# Flutter program for the PC (v2.6.0 to v4.7.0) and must never be used again.
+# v0.5.2 (#51, Python) and v0.5.8 (#57, combo). {7E84A2F3-…} belonged to the
+# Flutter program for the PC (v0.4.9 to v2.2.8) and must never be used again.
 PUBLISHED_APP_IDS = {
     "installer.iss": "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}",
     "installer_combo.iss": "{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}",
@@ -70,7 +70,7 @@ class ComboInstallerTest(unittest.TestCase):
     def test_sub_setups_accept_install_mode_on_command_line(self):
         for iss in (self.py,):
             self.assertIn("PrivilegesRequiredOverridesAllowed=dialog commandline", iss)
-        # v3.6.7: no install-mode or language question before the Setup window
+        # v1.2.4: no install-mode or language question before the Setup window
         self.assertIn("PrivilegesRequiredOverridesAllowed=commandline", self.combo)
         self.assertIn("ShowLanguageDialog=no", self.combo)
 
@@ -95,7 +95,7 @@ if __name__ == "__main__":
 
 
 class SetupSmartsTest(unittest.TestCase):
-    """v3.4.2: running program is closed first, desktop shortcut is kept or
+    """v0.9.9: running program is closed first, desktop shortcut is kept or
     removed on update, optional "Design Alpha" look."""
 
     @classmethod
@@ -116,7 +116,7 @@ class SetupSmartsTest(unittest.TestCase):
     def test_close_lists_cover_gui_and_workers(self):
         py = define(self.py, "CloseExes").split(",")
         self.assertEqual(py[0], define(self.py, "AppExeName"))
-        self.assertIn("steam_worker_x64.exe", py)  # x64 Steam helper of the ARM64 build (v3.6.1)
+        self.assertIn("steam_worker_x64.exe", py)  # x64 Steam helper of the ARM64 build (v1.1.8)
         self.assertIn("SiaSplit('{#PyExe},steam_worker_x64.exe')", self.combo)
 
     def test_close_is_polite_first_then_firm(self):
@@ -142,7 +142,7 @@ class SetupSmartsTest(unittest.TestCase):
         self.assertIn("WizardStyle=modern\n", self.design)
         for name in re.findall(r"installer_art\\([\w@]+\.png)", self.design):
             self.assertTrue((PACK / "installer_art" / name).is_file(), name)
-        # v3.4.4: live list of copied files instead of the spinner
+        # v1.0.1: live list of copied files instead of the spinner
         self.assertIn("procedure DesignFileCopied", self.design)
         self.assertNotIn("spin", self.design.lower())
         for iss in (self.py,):
@@ -151,7 +151,7 @@ class SetupSmartsTest(unittest.TestCase):
 
 
 class WindowsSetupTest(unittest.TestCase):
-    """v3.6.7: one Windows Setup for both architectures,
+    """v1.2.4: one Windows Setup for both architectures,
     with the animated Setup window (installer_ui/) and the classic wizard as
     fallback."""
 

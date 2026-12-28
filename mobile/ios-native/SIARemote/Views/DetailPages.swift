@@ -14,14 +14,17 @@ struct RoutePage: View {
         case .free: DetailScroll(title: t("sec_free")) { FreePage(openList: openList) }
         case .library: DetailScroll(title: t("sec_library")) { LibraryPage() }
         case .rank: DetailScroll(title: t("d_hours")) { RankPage() }
+        case .party: DetailScroll(title: t("pty_window")) { PartyPage() }
         case .tripwire: DetailScroll(title: t("d_tripwire")) { TripwirePage() }
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
         case .cards: DetailScroll(title: t("cards_open")) { CardsPage() }
         case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
         case .internet: DetailScroll(title: t("net_group"), small: true) { InternetPage() }
         case .changelog: ChangeLogView()
+        case .voice: VoiceView()
         case .review(let sheet): ReviewView(sheet: sheet)
         case .chats: ChatsView()
+        case .widget: DetailScroll(title: t("wg_title"), small: true) { WidgetPage() }
         case .talk(let id): TalkView(id: id)
         }
     }
@@ -122,6 +125,7 @@ private struct PlaytimePage: View {
     @Environment(\.design) private var d
     var openList: (GameList, String) -> Void
     @State private var slots = 0
+    @State private var plan = false
 
     var body: some View {
         if let st = model.status {
@@ -130,6 +134,14 @@ private struct PlaytimePage: View {
             StartStop(running: pt.running, canStart: model.can("playtime_start"), canStop: model.can("playtime_stop"), what: t("sec_playtime"),
                       onStart: { Task { await model.action("playtime_start") } }, onStop: { Task { await model.action("playtime_stop") } })
             if let why = waitText(pt.paused) { Label(why, systemImage: "pause.circle").font(.footnote).foregroundStyle(Sia.warn) }
+            if model.ping?.canSettings == true {
+                Button { plan = true } label: {
+                    Label { VStack(alignment: .leading) { Text(t("play_plan")); Text(t("play_plan_sub")).font(.footnote).foregroundStyle(.secondary) } } icon: { Image(systemName: "slider.horizontal.3") }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.bordered)
+                .sheet(isPresented: $plan) { PlanView() }
+            }
             DetailCard(title: t("sec_library")) {
                 CountLinks(items: [(t("k_active"), pt.active, { openList(.playtime, "running") }), (t("k_open"), pt.open, { openList(.playtime, "open") }),
                                    (t("f_done"), pt.done, { openList(.playtime, "done") }), (t("f_all"), pt.total, { openList(.playtime, "all") })])
@@ -144,11 +156,34 @@ private struct PlaytimePage: View {
                 .onAppear { slots = pt.slots }
             }
             if let s = model.details?.schedule, let m = s.modes["playtime"] { ScheduleCard(mode: m) }
+            if let cost = model.details?.cost { CostCard(cost: cost) }
             if !st.active.isEmpty {
                 DetailCard(title: t("active_title"), trailing: "\(st.active.count)") {}
                 GameRows(games: st.active.filter { $0.mode != "achievements" }, toggle: true)
             }
         }
+    }
+}
+
+/// What idling costs in electricity, always as an estimate.
+private struct CostCard: View {
+    var cost: PowerCost
+    var body: some View {
+        DetailCard(title: t("d_cost"), trailing: cost.first.map { about($0.cost) } ?? "") {
+            ForEach(cost.periods) { p in FactRow(label: t("d_cost_\(p.id)"), value: "\(about(p.cost)) · \(upTo(p.kwh, 2)) kWh") }
+            ForEach(notes, id: \.self) { Text($0).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+        }
+    }
+
+    private func about(_ v: Double) -> String { "≈ " + fmtMoney(v, cost.currency) }
+    /// Without zeros at the end: "60", "0,373".
+    private func upTo(_ v: Double, _ digits: Int) -> String { v.formatted(.number.precision(.fractionLength(0...digits))) }
+    private var notes: [String] {
+        var all = [t("d_cost_estimate", upTo(cost.watts, 1), "\(upTo(cost.price, 4)) \(cost.currency == "EUR" ? "€" : cost.currency)") + (cost.typical ? " " + t("d_cost_typical") : "")]
+        if let extra = cost.extraWatts { all.append(t("d_cost_extra", upTo(extra, 1))) }
+        all.append(t("d_cost_around", fmtMoney(cost.around, cost.currency)) + (cost.perThousand.map { " " + t("d_cost_thousand", fmtMoney($0, cost.currency)) } ?? ""))
+        all.append(cost.since > 0 ? t("d_cost_since", Date(timeIntervalSince1970: Double(cost.since)).formatted(date: .abbreviated, time: .omitted)) : t("d_cost_none"))
+        return all
     }
 }
 
@@ -335,7 +370,7 @@ private struct RankedCard: View {
 
 // MARK: - total playtime
 
-/// Total hours with the decimals chosen on the PC, counting every second while the PC idles (v4.8.7).
+/// Total hours with the decimals chosen on the PC, counting every second while the PC idles (v2.4.9).
 struct LiveHours: View {
     var rank: RankInfo?
     var otherwise = 0.0
@@ -387,7 +422,7 @@ private struct AskLadder: View {
 private struct RankPage: View {
     @Environment(AppModel.self) private var model
     @AppStorage("rank_area") private var area = ""
-    @AppStorage("rank_view") private var view = UserDefaults.standard.bool(forKey: "rank_paid") ? "paid" : "all"
+    private var view: String { model.prefs.rankView }
 
     var body: some View {
         if let details = model.details, let all = details.rank {
@@ -418,6 +453,9 @@ private struct RankPage: View {
                                 icon: s.place > 0 ? "person.fill" : "flag", color: s.beyond ? Sia.warn : nil)
                     }
                 }
+            }
+            if let goal = details.party?.newest {
+                NavigationLink(value: Route.party) { Text(goal.line).font(.footnote).multilineTextAlignment(.center) }
             }
             let places = details.places
             if !places.own.isEmpty {
@@ -475,7 +513,7 @@ private struct RankPage: View {
 
     /// One view with its hours; a tap makes the countdown and the goals below about it.
     private func line(_ name: String, _ title: String, _ rank: RankInfo, _ read: Date, on: Bool) -> some View {
-        Button { view = name } label: {
+        Button { var p = model.prefs; p.rankView = name; model.setPrefs(p) } label: {
             HStack {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
                 Text(title).multilineTextAlignment(.leading)
@@ -605,7 +643,7 @@ func cardLine(_ c: TradingCards) -> String {
     return c.drops > 0 ? t("cards_sum", c.count.formatted(), c.drops.formatted()) : t("cards_title")
 }
 
-/// Every open trading card in one sweep (PC v5.4.2): what is left, when the next one comes and which have arrived.
+/// Every open trading card in one sweep (PC v3.0.4): what is left, when the next one comes and which have arrived.
 private struct CardsPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d

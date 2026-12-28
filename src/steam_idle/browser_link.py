@@ -1,4 +1,4 @@
-"""The browser extension's door into the program (v5.1.6): ``http://127.0.0.1:<port>/browser/…``.
+"""The browser extension's door into the program (v2.7.8): ``http://127.0.0.1:<port>/browser/…``.
 
 The extension (``integrations/browser-extension``) shows on Steam's pages what this program knows about a
 game and may start or stop it. Same rules as for the AI endpoint, and stricter where a browser is involved:
@@ -66,7 +66,7 @@ class BrowserServer(LocalServer):
         self.version = version
         self.control_allowed = control_allowed
         self.language = language
-        self.last_client = ""     # "chrome/5.1.6", shown in the settings
+        self.last_client = ""     # "chrome/2.7.8", shown in the settings
         self.last_seen = 0.0
         self._rows: dict[int, dict] = {}
         self._rows_at = 0.0

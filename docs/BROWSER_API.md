@@ -1,4 +1,4 @@
-# Browser extension API (v5.1.6)
+# Browser extension API (v2.7.8)
 
 How `integrations/browser-extension` talks to the program. Server: `src/steam_idle/browser_link.py`; client: `background.js`. Off by default (`browser_enabled`).
 
@@ -6,7 +6,7 @@ How `integrations/browser-extension` talks to the program. Server: `src/steam_id
 
 * `POST http://127.0.0.1:<browser_port>/browser/<question>`, JSON in, JSON out. Default port 8767, loopback only.
 * `Authorization: Bearer <browser_key>`. The key is its own (`siab_…`), not the phone's and not the AI's. It is stored encrypted like the other keys. The connection code that the person copies is `<port>:<key>`.
-* `X-Sia-Client: chrome/5.1.6` or `firefox/5.1.6`: shown in the settings, decides nothing.
+* `X-Sia-Client: chrome/2.7.8` or `firefox/2.7.8`: shown in the settings, decides nothing.
 * `Host` must be this PC (against DNS rebinding). `Origin` must be missing or a browser extension: a web page is turned away before its key is looked at, and never gets a CORS header.
 * After `browser_lock_tries` wrong keys everything is locked for `browser_lock_seconds`.
 * A body holds at most 16 KB.

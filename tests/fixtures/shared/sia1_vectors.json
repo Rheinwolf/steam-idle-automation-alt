@@ -1,5 +1,5 @@
 {
-  "note": "v3.7.9: sia1: values sealed by both apps with this fixed TEST key (never used for real secrets)",
+  "note": "v1.3.6: sia1: values sealed by both apps with this fixed TEST key (never used for real secrets)",
   "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
   "values": [
     {

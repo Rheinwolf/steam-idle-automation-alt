@@ -1,4 +1,4 @@
-"""fr interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""fr interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "Code",
     "remote_new_code": "Nouveau code",
     "remote_otp_password": "Mot de passe des codes à usage unique …",
-    "remote_otp_intro": "Depuis la 3.6.5, l'app mobile envoie un code à usage unique avec chaque requête (comme une app d'authentification, nouveau toutes les 30 secondes) au lieu du code à 8 caractères. Les codes sont créés à partir de ce mot de passe. Un mot de passe aléatoire est créé avec chaque nouveau code ; ici tu peux en générer un nouveau (128 caractères) ou saisir le tien (16 à 128 caractères visibles, sans espaces). Ensuite chaque téléphone doit rescanner le code QR.",
+    "remote_otp_intro": "Depuis la 1.2.2, l'app mobile envoie un code à usage unique avec chaque requête (comme une app d'authentification, nouveau toutes les 30 secondes) au lieu du code à 8 caractères. Les codes sont créés à partir de ce mot de passe. Un mot de passe aléatoire est créé avec chaque nouveau code ; ici tu peux en générer un nouveau (128 caractères) ou saisir le tien (16 à 128 caractères visibles, sans espaces). Ensuite chaque téléphone doit rescanner le code QR.",
     "remote_otp_current": "Mot de passe actuel : {n} caractères (conservé chiffré dans config.json sous Windows).",
     "remote_otp_show": "Afficher le mot de passe",
     "remote_otp_length": "{n} caractères",

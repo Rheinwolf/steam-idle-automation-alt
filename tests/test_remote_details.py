@@ -1,7 +1,8 @@
-"""v4.4.8: what the phone shows when a card is tapped (statistics, one game, its achievements)."""
+"""v2.0.5: what the phone shows when a card is tapped (statistics, one game, its achievements)."""
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -70,7 +71,7 @@ class DetailsTest(unittest.TestCase):
         self.assertEqual(d["schedule"], {"enabled": False, "rules": 0, "modes": {}})
 
     def test_rank_counts_on_at_the_phone(self):
-        """v4.8.7: the total and how many games add to each total right now."""
+        """v2.4.9: the total and how many games add to each total right now."""
         self.keeper.save_ladder(self.settings.steam_id, rank_hunter.Ladder(at=7.0, hours=8.126))
         self.settings.rank_ladder = True
         games = [Game(10, "Alpha", 601), *GAMES[1:]]
@@ -85,8 +86,8 @@ class DetailsTest(unittest.TestCase):
         self.assertEqual(ladder["ranks"], [{"area": "country", "place": 8685, "gain": 115, "since": 7 * 86400}])
         self.assertEqual([(x["place"], x["ahead"]) for x in ladder["next"]], [(8650, 35), (8600, 85), (8550, 135), (8500, 185), (8450, 235)])
         self.assertGreater(ladder["next"][0]["days"], 0)
-        self.assertEqual(ladder["areas"], {"country": {"measured": ladder["measured"], "next": ladder["next"]}})      # v5.3.8
-        self.assertIsNone(rd.overview(self.snap())["rank"]["ladder_ask"])       # v5.3.8: no key, no button
+        self.assertEqual(ladder["areas"], {"country": {"measured": ladder["measured"], "next": ladder["next"]}})      # v3.0.0
+        self.assertIsNone(rd.overview(self.snap())["rank"]["ladder_ask"])       # v3.0.0: no key, no button
         self.settings.ladder_key = "abcdefgh12345678"
         self.assertEqual(rd.overview(self.snap())["rank"]["ladder_ask"],
                          {"busy": False, "error": "", "wait": 0, "fresh_at": 0, "requests": 0, "most": 1000})
@@ -120,6 +121,17 @@ class DetailsTest(unittest.TestCase):
         self.assertIsNone(g["achievements"])
         self.assertIsNone(rd.game(snap, 20)["price"])
         self.assertIsNone(rd.game(snap, 99))
+
+    def test_players_to_catch_up_with(self):
+        self.assertIsNone(rd.game(self.snap(), 10)["chase"])
+        self.settings.chase_rivals = {"10": [{"name": "Place 1", "id": "", "day": 6.0, "weeks": None, "log": [[int(time.time()), 1000.0]]}]}
+        self.settings.chase_nonstop, self.settings.chase_lead = False, 0
+        snap = self.snap()
+        snap.rows["playtime"] = {"hours": 100.0, "state": "running"}
+        got = rd.game(snap, 10)["chase"]
+        player, = got["players"]
+        self.assertEqual((got["pace"], player["name"], player["hours"], player["gap"], player["pace"]), (24.0, "Place 1", 1000.0, 900.0, 6.0))
+        self.assertEqual(player["cases"], [{"case": "still", "kind": "reached", "days": 37.5}, {"case": "same", "kind": "reached", "days": 50.0}])
 
     def test_schema(self):
         win, lose = rd.parse_schema(SCHEMA, 10, "german")
@@ -175,7 +187,7 @@ class DetailsTest(unittest.TestCase):
         def on_window(job):
             threading.Thread(target=job, name="window").start()
 
-        server = rs.RemoteServer(rs.UiThreadBridge(Window(), on_window), version="4.4.8")
+        server = rs.RemoteServer(rs.UiThreadBridge(Window(), on_window), version="2.0.5")
         port = free_port()
         server.start(port, "ABCD2345", host="127.0.0.1")
         try:

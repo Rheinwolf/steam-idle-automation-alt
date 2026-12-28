@@ -9,7 +9,7 @@
 
 Puedes cerrar la ventana cuando quieras. Los juegos en marcha se detienen limpiamente y el siguiente inicio continúa donde lo dejaste.
 
-## Asistente de configuración: los ajustes más importantes, paso a paso (5.2.9)
+## Asistente de configuración: los ajustes más importantes, paso a paso (2.9.1)
 
 - **En el primer inicio** hace una pregunta tras otra, en nueve pasos cortos: idioma, cuenta de Steam, tiempo de juego, aspecto, móvil, IA, imágenes y qué ocurre al cerrar la ventana. Las buenas sugerencias ya están elegidas o marcadas como «recomendado».
 - **Nada es obligatorio:** «Omitir» lo cierra en cualquier momento y todo se puede cambiar después en los ajustes. A quien ya usa el programa no se le molesta. Lo encuentras de nuevo cuando quieras en los ajustes, en «General».
@@ -45,7 +45,7 @@ Puedes cerrar la ventana cuando quieras. Los juegos en marcha se detienen limpia
 
 Detalles de cada campo: [Referencia de ajustes](es-Settings-Reference).
 
-## La nueva ventana va fluida (4.5.0)
+## La nueva ventana va fluida (2.0.7)
 
 - **Diseños y páginas:** un diseño nuevo ya no congela la ventana. Lo que ves cambia al instante y el resto le sigue. Las páginas y los menús se abren sin animación lenta, y los grupos grandes de ajustes se construyen poco a poco.
 - **Luz giratoria:** un cometa lento ahora se desliza de forma uniforme en lugar de avanzar a tirones.

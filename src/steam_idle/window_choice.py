@@ -1,6 +1,6 @@
 """Opens the window (Qt), and starts the program again.
 
-Until v4.6.9 there was a second, classic window (Tk). Whoever had chosen it lands in this one: ``ui_window`` in an
+Until v2.2.7 there was a second, classic window (Tk). Whoever had chosen it lands in this one: ``ui_window`` in an
 old ``config.json`` and the flag ``--classic`` of an old shortcut are simply no longer looked at.
 """
 from __future__ import annotations

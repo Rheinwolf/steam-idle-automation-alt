@@ -231,6 +231,8 @@ login_done	完成，“%1$s”已重新登录 Steam。
 login_offline	电脑目前无法连接 Steam，正在继续尝试。
 login_noapp	Steam 应用未打开。请安装并在其中登录，然后再点一次。
 d_store	商店页面
+d_share	分享商店链接
+notify_blocked_ios	iOS 阻止了此应用的通知。请在“设置”中允许。
 d_old_pc	你的电脑仍在使用版本 %1$s。更新后即可在这里看到全部详情。
 d_done_of	已完成 %1$d / %2$d
 d_of_n	/ %1$s
@@ -329,7 +331,7 @@ w_text	你的电脑进展如何，以及正在运行哪些游戏。
 w_choice	显示内容
 w_covers	显示封面
 w_open_once	打开一次应用即可填充小组件。
-w_no_group	这台 iPhone 的主屏幕小组件会保持空白：此应用副本签名时没有共享文件夹。实时活动、Siri 和控制中心仍可使用。
+w_no_group	此应用副本签名时没有应用与小组件共用的存储区，因此小组件很可能会一直为空。使用 Sideloadly 和免费 Apple ID 时这很正常。通过 AltStore 或 SideStore 安装的应该会有，TestFlight 则一定有。实时活动、Siri 和控制中心仍可使用。
 w_group_ok	小组件已就绪：按住主屏幕的空白处并查找此应用。
 in_part	项目
 in_on	开启
@@ -363,7 +365,7 @@ say_game	在%1$s中打开游戏
 lv_stop	全部停止
 in_start	开始
 in_stop	停止
-# v4.6.8
+# v2.2.6
 ping_title	到电脑的 Ping
 ping_go	Ping!
 ping_hint	按一下，等一等，就能看到电脑回应用了多少毫秒。
@@ -399,7 +401,7 @@ cl_preview	预览
 cl_loading	正在加载更新日志…
 cl_english	部分内容暂时没有你所用语言的版本，因此以英文显示。
 cl_empty	未找到任何内容。
-# v4.7.2
+# v2.3.3
 ping_up	手机到电脑
 ping_down	电脑到手机
 ping_dir	方向
@@ -485,7 +487,7 @@ term_file	日志文件：%1$s MB
 term_important	电脑只写入重要的行
 term_no_file	电脑没有写日志文件，这些是其窗口中的行
 term_copied	已复制行数：%1$s
-# v4.8.8
+# v2.5.0
 back	返回
 allow	允许
 pair_again	此应用已全新重写。请重新配对一次电脑：在电脑上打开“设置 → 手机遥控”，然后扫描二维码。电脑上的内容保持不变。
@@ -668,7 +670,55 @@ tw_fixed_wait	正在等待 Steam
 tw_unknown	无法检查，Steam 未提供数字：%s
 tw_wait_hint	Steam 的更新有延迟且成批出现，因此只有在 %s 没有新增分钟后才会报警。
 tw_check	立即检查
-pcset_title	程序设置
+vo_title	语音命令
+vo_say	说出电脑要做什么
+vo_examples	例如
+vo_ex_start	启动%1$s
+vo_ex_stop	停止%1$s
+vo_ex_all	全部停止
+vo_ex_part	开始游戏时间
+vo_ex_slots	同时12个游戏
+vo_ex_open	查看%1$s
+vo_ex_status	还要多久
+vo_speak	说话
+vo_again	再说一次
+vo_type	或者输入
+vo_heard	听到的内容
+vo_listening	正在听……
+vo_slots	同时运行的游戏：%1$s
+vo_open	查看%1$s
+vo_unknown	没有听懂。
+vo_else	或者你是想说
+vo_running	已经在运行。
+vo_idle	现在没有运行。
+vo_excluded	这个游戏已被排除。在电脑上重新允许后才会启动。
+vo_go	执行
+vo_in	%1$s 秒后执行
+vo_none	这部手机没有语音识别。你可以输入命令。
+vo_nothing	什么也没听到。请再试一次。
+vo_denied	应用不能使用麦克风或语音识别。你可以在 iPhone 设置中允许这两项，或者输入命令。
+vo_button	在概览中显示麦克风按钮
+vo_ask	执行命令之前
+vo_ask_always	总是询问
+vo_ask_soon	等待 3 秒后执行
+vo_ask_unsure	不确定时才询问
+vo_ask_hint	解锁成就无法撤销，所以总会询问。
+vo_auto	打开后立即开始听
+vo_lang	你说的语言
+vo_lang_app	与应用相同
+vo_local	尽量在手机上识别
+vo_local_hint	这样你的声音会留在手机上。识别可能稍差一些，并且需要先下载该语言。
+vo_privacy	负责听的是手机自带的语音识别。本应用无法访问麦克风，只会收到文字并发送到你的电脑。
+vo_privacy_ios	Apple 的语音识别会在 iPhone 上或在 Apple 把你的声音变成文字。本应用不保存录音，只把文字发送到你的电脑。
+vo_mic	在你对电脑说命令时，应用会聆听。不保存录音。
+vo_speech	你说的命令会变成文字，让电脑能够理解。
+in_voice	语音命令
+in_voice_text	说出或输入电脑要做什么，例如“启动Portal 2”。执行前会先询问。
+in_voice_say	命令
+in_voice_ask	电脑要做什么？
+in_voice_no	没有听懂“%1$s”。
+say_voice	给%1$s的命令
+pcset_title	所有电脑设置
 pcset_sub	在这里更改电脑程序的设置
 pcset_search	搜索设置
 pcset_none	未找到设置。
@@ -683,11 +733,16 @@ pcset_unset	空
 pcset_default	推荐：%1$s
 pcset_back	使用推荐值
 pcset_more	高级
-pcset_old	电脑需要 5.3.6 或更高版本。
+pcset_old	电脑需要 2.9.8 或更高版本。
 pcset_range	%1$s 到 %2$s
 pcset_save	保存
+pcset_open	尚未保存：%1$s
+pcset_open_hint	保存之前，电脑上不会有任何变化。
+pcset_drop	放弃
 pcset_sure	更改
 pcset_many	还有更多，请在搜索中再加一个词。
+play_plan	玩什么，玩多久
+play_plan_sub	哪些游戏、多少小时、按什么顺序
 fleet_role_read	仅查看
 fleet_role_control	控制
 fleet_role_admin	管理员
@@ -720,6 +775,154 @@ fleet_add_minutes	有效时间（分钟）
 fleet_add_count	可配对的手机数
 fleet_add_go	创建二维码
 fleet_add_send	发送链接
+d_places	接下来的名次
+d_place_up	▲ %1$s（自 %2$s 起）
+d_place_down	▼ %1$s（自 %2$s 起）
+d_place_same	自 %1$s 起没有变化
+d_place_estimated	根据你的名次、你的时长和榜首玩家估算。等你攀升满一天后，就会按你的真实速度计算。
+d_place_measured	根据你自 %1$s 以来的真实攀升计算。
+d_area_country	国家
+d_area_region	地区
+d_area_world	世界
+d_rank_ladder	Steam Ladder(%1$s):它知道你的 %2$s。
+d_ladder_ask	重新询问 Steam Ladder
+d_ladder_fresh	Steam Ladder 从 %1$s 起才会重新读取你的时长。
+d_ladder_wait	%1$s 起可以再次询问。
+d_ladder_asking	正在询问 Steam Ladder …
+d_ladder_limit	限额：过去一小时已用 %1$s / %2$s 次请求。
+d_ladder_key	Steam Ladder 不接受该密钥。
+d_ladder_unknown	Steam Ladder 不认识这个资料。请在 steamladder.com 上打开一次。
+d_ladder_throttled	Steam Ladder 要求休息一下。应用稍后会再试。
+d_ladder_network	目前无法连接 Steam Ladder。
+boom_name	自毁模式
+boom_warning	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用）
+boom_warning_real	警告！此模式会真正启动所有已安装的游戏，而且是同时启动！！（您共有 %1$s 款游戏）
+boom_warning_both	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用，其中 %2$s 个会真正启动）
+boom_real_note	真正的游戏会带着窗口、画面和声音打开。停止时会关闭它们，必要时强制结束：未保存的进度将丢失。
+boom_safe_title	呼，真走运！
+boom_safe_text	您无法远程启动此模式。您的电脑继续活着。
+boom_safe_how	真想用的话，必须在电脑上允许：设置 → 游戏时间 → 自毁模式。
+boom_safe_ok	放它一条生路
+boom_text	这不是模拟。游戏时间也许会被记录，但电脑可能卡死或蓝屏崩溃。开始之前请保存所有内容并关闭其他程序。
+boom_unproven	已知 Steam 可同时计算 32 款游戏，能否计算更多尚无证据。已排除、借来的以及仍可退款的游戏不会启动。
+boom_ram	所需内存：约 %1$s GB。当前可用：%2$s / %3$s GB。
+boom_wait	“开始”将在 %1$s 后解锁。请趁此时间保存所有内容。
+boom_open	“开始”已解锁。一切都保存了吗？
+boom_go	全部启动
+boom_stop	停止自毁
+boom_live	运行中 %1$s / %2$s，失败 %3$s，可用内存 %4$s GB
+boom_clearing	准备中：正在结束运行中的游戏并备份设置…
+boom_stopping	自毁正在结束，所有游戏正在关闭…
+boom_crash_pc	上次电脑没能撑住。
+boom_crash_app	上次程序没能撑住。
+boom_crash_facts	开始 %1$s，坚持 %2$s，最多运行 %3$s / %4$s 款，最后可用内存：%5$s，最后启动的游戏：%6$s。
+boom_seen	知道了
+cards_open	集换式卡牌
+cards_start	开始挂卡
+cards_stop	停止挂卡
+cards_title	收集所有剩余卡牌
+cards_loading	正在读取您的徽章页面 …
+cards_stopping	挂卡正在停止 …
+cards_hint	逐个处理所有还有卡牌可掉落的游戏，拿到最后一张卡牌就关闭该游戏并启动下一个。同时运行多个游戏时 Steam 几乎不掉卡，所以会一个接一个地进行。
+cards_hold_note	收集卡牌期间，游戏时长和成就会暂停，之后自动继续。
+cards_state_warm	预热中，还需 %1$s
+cards_state_next	下一张卡牌约 %1$s 后
+cards_state_soon	下一张卡牌随时到来
+cards_state_wait	等待中
+cards_sum	游戏：%1$s · 剩余卡牌：%2$s
+cards_sum_time	全部完成约需 %1$s
+cards_sum_now	本次获得：%1$s
+cards_sum_paused	已暂停
+cards_came	已获得的卡牌
+cards_came_none	还没有卡牌。
+cards_none	没有剩余卡牌。
+cards_paused	收集卡牌期间已暂停
+cards_login	电脑尚未在网页端登录 Steam。可在免费礼包中登录。
+cards_col_drops	剩余卡牌
+pty_title	已达成 %1$s！
+pty_joke_0	干活的是电脑，荣耀归你。
+pty_joke_1	没有人问过电费单的感受。
+pty_joke_2	某处有一块显卡正在申请休假。
+pty_line	%2$s 达成 %1$s
+pty_line_old	已达成 %1$s
+pty_show	查看图片
+pty_window	已达成的目标
+pty_hint	每个目标只庆祝一次。在你保存或分享之前，图片只留在这台设备上。
+pty_share	分享图片
+pty_none	还没有达成任何目标，第一次庆祝还在后面。
+pty_pic_total	Steam 总游戏时间
+pty_pic_days	不间断的 %1$s
+pty_pic_games	玩过 %1$s 款游戏
+pty_form_wide	宽幅
+pty_form_square	方形
+pty_form_story	竖幅
+pty_day	1 天
+pty_days	%1$s 天
+d_chase	追赶计算器
+d_chase_pace	我每天的小时数
+d_chase_still	如果对方停下
+d_chase_same	如果对方照旧
+d_chase_nonstop	如果对方全天运行
+d_chase_passed	已经超过
+d_chase_keeps	永远不能，差距不变
+d_chase_grows	永远不能，差距扩大
+d_chase_unknown	速度未知
+d_cost	电费
+d_cost_today	今天
+d_cost_week	最近 7 天
+d_cost_month	本月
+d_cost_year	今年
+d_cost_all	全部记录
+d_cost_estimate	按 %1$s W、每千瓦时 %2$s 估算。
+d_cost_typical	这些是典型值，不是您的数值。请在设置中填写您自己的数值。
+d_cost_since	自 %1$s 起记录。
+d_cost_none	尚无运行时间记录。
+d_cost_around	若日夜运行，30 天约为 %1$s。
+d_cost_thousand	1,000 游戏小时约花费 %1$s。
+d_cost_extra	电脑本来就开着的时间只计 %1$s W。
+wg_title	主屏幕小组件
+wg_hint	无需打开应用，就能在主屏幕上看到电脑正在做什么。也可以长按主屏幕的空白处，点按“小组件”，然后查找 SIA Remote。
+wg_add	添加小组件
+wg_one	小组件 %1$d
+wg_pc	电脑
+wg_all	一览全部
+wg_main	主电脑
+wg_button	开始和停止按钮
+wg_button_ach	小组件只能停止成就。开始要在应用里进行，因为应用会先询问。
+wg_clear	透明度
+wg_size	文字大小
+wg_games	最多显示的游戏数
+wg_order	游戏顺序
+wg_order_soon	快完成的在前
+wg_order_far	进度最少的在前
+wg_order_pc	与电脑相同
+wg_value	每个游戏旁的数字
+wg_value_share	百分比
+wg_value_hours	小时数和目标
+wg_value_left	剩余小时数
+wg_fill	封面随进度填满颜色
+wg_name	电脑名称
+wg_time	数据的时间
+wg_refresh	刷新按钮
+wg_now	立即刷新
+wg_tap	点按后打开
+wg_tap_page	对应的页面
+wg_tap_home	起始页面
+wg_every	获取新数据
+wg_every_hint	为了省电，Android 有时会稍微推迟。开启即时通知后，通知也会让小组件保持最新。
+wg_never	仅在点按时
+wg_spare	电量低时暂停
+wg_off	无法连接电脑
+wg_as_of	截至 %1$s
+wg_loading	正在加载…
+wi_closed	无法访问应用的数据。轻点查看原因。
+wi_like_app	与应用相同
+wi_spare	低电量模式下暂停
+wi_how	按住主屏幕的空白处，轻点“编辑”，再轻点“添加小组件”，然后查找 SIA Remote。之后按住小组件并选择“编辑小组件”：每个小组件都有自己的设置。
+wi_buttons	按钮无需打开应用即可使用。小组件只能停止成就；启动仍在应用中进行，因为那里会先询问。
+wi_every_hint	小组件会自己询问你的电脑，每 30 分钟一次，也可自行选择。具体时刻由 iOS 决定。应用打开时会把数字传给它。
+wi_ready	就绪
+wi_unsure	可能为空
 ch_title	消息
 ch_hint	在电脑和手机之间互发消息，可单聊也可群聊。没人需要它，但它就在这里。
 ch_empty	还没有可以聊天的对象。请配对一部手机，并在上面打开一次消息功能。
@@ -770,7 +973,7 @@ ch_safe_3	信件密钥会定期更换并丢弃。今天被截获的内容，几�
 ch_safe_4	不受保护的情况：已解锁或中毒的设备、截屏、在你背后偷看的人。在核对安全码之前，首个密钥只是凭信任接受。未来的量子计算机也许能打开被截获的信件。
 ch_safe_5	没有外部专家审查过这个消息功能。真正的核密码请继续使用红色电话。
 ch_off_pc	电脑上的消息功能已关闭。
-ch_missing	电脑未提供消息功能。需要 4.9.6 或更新的版本、加密连接，并在设置中开启消息功能。
+ch_missing	电脑未提供消息功能。需要 2.5.8 或更新的版本、加密连接，并在设置中开启消息功能。
 ch_note_one	新消息
 ch_note_from	来自 %1$s 的新消息
 ch_note_many	新消息：%1$s 条
@@ -788,8 +991,13 @@ chat_burn	新消息阅后即焚
 chat_key_days	信件密钥更换间隔
 chat_keep_days	此设备上的消息保留
 ch_sync	所有设备使用相同设置
-ch_sync_hint	在这里更改设置，其他设备也会随之更改：包括消息功能以及你在下面选择的所有内容。外观、颜色、登录信息和文件夹始终由每台设备自己保留。每台设备会询问你一次是否加入。开始时以你开启此功能的设备的设置为准。所有设备都需要 5.3.5 版本。
+ch_sync_hint	在这里更改设置，其他设备也会随之更改：包括消息功能以及你在下面选择的所有内容。外观、颜色、登录信息和文件夹始终由每台设备自己保留。你的电脑与其手机之间默认开启（推荐）；其他设备会询问你一次。开始时以你开启此功能的设备的设置为准。所有设备都需要 2.9.7 版本。
 ch_sync_ask	“%1$s”希望所有设备使用相同设置。要让此设备加入吗？这里的设置可能会改变，但外观不会。
+ch_sync_new	这部手机现在与你的电脑使用相同设置。外观和颜色保持不变。
+ch_sync_ok	好，保持
+ch_sync_undo	撤销并退出
+chat_sync_pick	选择共享内容
+chat_sync_pick_sub	并查看哪些设备已加入
 ch_sync_yes	加入
 ch_sync_no	不用了
 ch_sync_in	已加入
@@ -862,71 +1070,18 @@ net_ip_none	未找到
 net_ip_copied	地址已复制
 net_ip_ask	查询互联网上的地址（询问 Cloudflare）
 net_ip_share	在电脑上显示这部手机的地址
-net_old_pc	此功能需要电脑程序 v5.2.3 或更新版本。
-d_places	接下来的名次
-d_place_up	▲ %1$s（自 %2$s 起）
-d_place_down	▼ %1$s（自 %2$s 起）
-d_place_same	自 %1$s 起没有变化
-d_place_estimated	根据你的名次、你的时长和榜首玩家估算。等你攀升满一天后，就会按你的真实速度计算。
-d_place_measured	根据你自 %1$s 以来的真实攀升计算。
-d_area_country	国家
-d_area_region	地区
-d_area_world	世界
-d_rank_ladder	Steam Ladder(%1$s):它知道你的 %2$s。
-d_ladder_ask	重新询问 Steam Ladder
-d_ladder_fresh	Steam Ladder 从 %1$s 起才会重新读取你的时长。
-d_ladder_wait	%1$s 起可以再次询问。
-d_ladder_asking	正在询问 Steam Ladder …
-d_ladder_limit	限额：过去一小时已用 %1$s / %2$s 次请求。
-d_ladder_key	Steam Ladder 不接受该密钥。
-d_ladder_unknown	Steam Ladder 不认识这个资料。请在 steamladder.com 上打开一次。
-d_ladder_throttled	Steam Ladder 要求休息一下。应用稍后会再试。
-d_ladder_network	目前无法连接 Steam Ladder。
-boom_name	自毁模式
-boom_warning	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用）
-boom_warning_real	警告！此模式会真正启动所有已安装的游戏，而且是同时启动！！（您共有 %1$s 款游戏）
-boom_warning_both	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用，其中 %2$s 个会真正启动）
-boom_real_note	真正的游戏会带着窗口、画面和声音打开。停止时会关闭它们，必要时强制结束：未保存的进度将丢失。
-boom_safe_title	呼，真走运！
-boom_safe_text	您无法远程启动此模式。您的电脑继续活着。
-boom_safe_how	真想用的话，必须在电脑上允许：设置 → 游戏时间 → 自毁模式。
-boom_safe_ok	放它一条生路
-boom_text	这不是模拟。游戏时间也许会被记录，但电脑可能卡死或蓝屏崩溃。开始之前请保存所有内容并关闭其他程序。
-boom_unproven	已知 Steam 可同时计算 32 款游戏，能否计算更多尚无证据。已排除、借来的以及仍可退款的游戏不会启动。
-boom_ram	所需内存：约 %1$s GB。当前可用：%2$s / %3$s GB。
-boom_wait	“开始”将在 %1$s 后解锁。请趁此时间保存所有内容。
-boom_open	“开始”已解锁。一切都保存了吗？
-boom_go	全部启动
-boom_stop	停止自毁
-boom_live	运行中 %1$s / %2$s，失败 %3$s，可用内存 %4$s GB
-boom_clearing	准备中：正在结束运行中的游戏并备份设置…
-boom_stopping	自毁正在结束，所有游戏正在关闭…
-boom_crash_pc	上次电脑没能撑住。
-boom_crash_app	上次程序没能撑住。
-boom_crash_facts	开始 %1$s，坚持 %2$s，最多运行 %3$s / %4$s 款，最后可用内存：%5$s，最后启动的游戏：%6$s。
-boom_seen	知道了
-cards_open	集换式卡牌
-cards_start	开始挂卡
-cards_stop	停止挂卡
-cards_title	收集所有剩余卡牌
-cards_loading	正在读取您的徽章页面 …
-cards_stopping	挂卡正在停止 …
-cards_hint	逐个处理所有还有卡牌可掉落的游戏，拿到最后一张卡牌就关闭该游戏并启动下一个。同时运行多个游戏时 Steam 几乎不掉卡，所以会一个接一个地进行。
-cards_hold_note	收集卡牌期间，游戏时长和成就会暂停，之后自动继续。
-cards_state_warm	预热中，还需 %1$s
-cards_state_next	下一张卡牌约 %1$s 后
-cards_state_soon	下一张卡牌随时到来
-cards_state_wait	等待中
-cards_sum	游戏：%1$s · 剩余卡牌：%2$s
-cards_sum_time	全部完成约需 %1$s
-cards_sum_now	本次获得：%1$s
-cards_sum_paused	已暂停
-cards_came	已获得的卡牌
-cards_came_none	还没有卡牌。
-cards_none	没有剩余卡牌。
-cards_paused	收集卡牌期间已暂停
-cards_login	电脑尚未在网页端登录 Steam。可在免费礼包中登录。
-cards_col_drops	剩余卡牌
+net_old_pc	此功能需要电脑程序 v2.8.5 或更新版本。
+sp_sale	出售库存
+sp_state	已上架 %1$s/%2$s
+sp_next	下一件还有 %1$s
+sp_rest	休息中，%1$s 后继续
+sp_full	等你确认：Steam 应用中有 %1$s 个上架待确认，少于 %2$s 个时继续
+sp_held	已暂停
+sp_left	还需约 %1$s
+sp_hold	暂停
+sp_go_on	继续
+sp_every	每 %1$s 秒一件
+sp_title	速度
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

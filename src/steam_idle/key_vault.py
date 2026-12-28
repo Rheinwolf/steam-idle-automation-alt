@@ -1,4 +1,4 @@
-"""The master key of the ``sia1:`` secrets and the system vault that guards it, v3.7.9.
+"""The master key of the ``sia1:`` secrets and the system vault that guards it, v1.3.6.
 
 Envelope principle: every secret (Steam Web API key, phone pairing,
 AI key, IsThereAnyDeal key, the remembered Steam login cookies) is encrypted

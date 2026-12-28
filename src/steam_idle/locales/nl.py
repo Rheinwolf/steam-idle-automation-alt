@@ -1,4 +1,4 @@
-"""nl interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""nl interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "Code",
     "remote_new_code": "Nieuwe code",
     "remote_otp_password": "Wachtwoord voor eenmalige codes …",
-    "remote_otp_intro": "Sinds 3.6.5 stuurt de telefoonapp bij elk verzoek een eenmalige code mee (zoals een authenticator-app, elke 30 seconden nieuw) in plaats van de code van 8 tekens. De codes worden uit dit wachtwoord gemaakt. Bij elke nieuwe code wordt een willekeurig wachtwoord gemaakt; hier kun je een nieuw genereren (128 tekens) of je eigen intypen (16 tot 128 zichtbare tekens, geen spaties). Daarna moet elke telefoon de QR-code opnieuw scannen.",
+    "remote_otp_intro": "Sinds 1.2.2 stuurt de telefoonapp bij elk verzoek een eenmalige code mee (zoals een authenticator-app, elke 30 seconden nieuw) in plaats van de code van 8 tekens. De codes worden uit dit wachtwoord gemaakt. Bij elke nieuwe code wordt een willekeurig wachtwoord gemaakt; hier kun je een nieuw genereren (128 tekens) of je eigen intypen (16 tot 128 zichtbare tekens, geen spaties). Daarna moet elke telefoon de QR-code opnieuw scannen.",
     "remote_otp_current": "Huidig wachtwoord: {n} tekens (versleuteld bewaard in config.json op Windows).",
     "remote_otp_show": "Wachtwoord tonen",
     "remote_otp_length": "{n} tekens",

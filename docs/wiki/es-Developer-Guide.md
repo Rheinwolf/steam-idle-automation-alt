@@ -9,7 +9,7 @@
 | `tests/` | tests de Python (`unittest`), bibliotecas Steam falsas en C |
 | `packaging/` | scripts de PyInstaller/Inno Setup, ayudas de compilación |
 | `docs/` | `REMOTE_API.md`, traducciones en `docs/i18n/<lang>/`, **esta wiki en `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Ejecutar y probar
 
@@ -37,15 +37,15 @@ Cada push a `main` crea una versión `v<VERSION>`: Setup/Portable de Windows, ma
 
 Una release solo se construye cuando el job `verify` (`python -m unittest`) ha pasado.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 El programa usa el SQLite fijado en `third_party/sqlite` (`VERSION.json` guarda la versión y el SHA3-256 de cada archivo de sqlite.org). La compilación de Windows de la app Python toma el `sqlite3.dll` oficial de esa versión. El trabajo de CI *SQLite is the newest release* se pone en rojo cuando sqlite.org tiene uno más nuevo: ejecuta `python packaging/sqlite_latest.py --update` y confirma `third_party/sqlite`.
 
-## Caché de Free Packages por tipo (3.7.7)
+## Caché de Free Packages por tipo (1.3.4)
 
 La búsqueda en la Store se ejecuta una vez por tipo de contenido (`stream_all_kinds` / `FreeScanOptions.onlyKind`), primero los tipos visibles; el filtro se aplica al mostrar (`cached_kinds_view` / `filterAndSort`). `cache_store` hace un `wal_checkpoint` pasivo tras cada guardado y `TRUNCATE` al cerrar; `info()` cuenta la parte `items` como entradas y todas las filas como tamaño.
 
-## Instalador de prueba por pull request (3.7.8)
+## Instalador de prueba por pull request (1.3.5)
 
 `.github/workflows/preview-setup.yml` compila el instalador x64, luego el `…-Windows-Setup.exe` combinado con `installer_combo.iss` (sin los programas ARM64; el script solo los añade si existen), ejecuta la autoprueba de la ventana del instalador y lo sube como artefacto `preview-windows-setup` (7 días). Un push más reciente al mismo pull request cancela la compilación anterior.
 

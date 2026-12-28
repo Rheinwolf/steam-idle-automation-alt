@@ -1,4 +1,4 @@
-"""v5.3.0: the own place day by day, and the next ones below the named players."""
+"""v2.9.2: the own place day by day, and the next ones below the named players."""
 import json
 import tempfile
 import unittest
@@ -87,7 +87,7 @@ class PlacesTest(unittest.TestCase):
 
 
 class ListTest(unittest.TestCase):
-    """v5.3.9: places and goals in one list."""
+    """v3.0.1: places and goals in one list."""
 
     def report(self, total=10656.0, own=10656.0, place=8685, limit=None, best=BEST, **opts):
         ladder = rh.Ladder(at=T0, hours=own, country=place, area="country", players=tuple(rh.Player(str(i), f"P{i + 1}", h) for i, h in enumerate(best)))

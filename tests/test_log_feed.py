@@ -1,4 +1,4 @@
-"""v4.8.6: the log in numbered pieces for the phone, and the end of the run before."""
+"""v2.4.8: the log in numbered pieces for the phone, and the end of the run before."""
 import json
 import sys
 import tempfile

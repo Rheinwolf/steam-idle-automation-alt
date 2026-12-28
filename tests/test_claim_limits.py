@@ -1,4 +1,4 @@
-"""v3.0.3: Steam result codes, HTTP 403 handling, own activation window, legacy config, log rotation."""
+"""v0.6.0: Steam result codes, HTTP 403 handling, own activation window, legacy config, log rotation."""
 
 from __future__ import annotations
 
@@ -126,7 +126,7 @@ class WindowTests(unittest.TestCase):
             claim_fn=lambda sid, _s: (calls.append(sid), (CLAIM_RATE_LIMITED, "code 53"))[1],
             window_limit=3, window_minutes=90, clock=lambda: now,
         )
-        # v3.4.3: the own counter only guesses – Steam is asked once and has the final word.
+        # v1.0.0: the own counter only guesses – Steam is asked once and has the final word.
         self.assertEqual(calls, [101])
         self.assertTrue(stats.rate_limited)
         self.assertEqual(stats.claimed, 0)
@@ -201,7 +201,7 @@ class LogRotationTests(unittest.TestCase):
             self.assertLess(path.stat().st_size, 2048)
 
 
-# -- log size limits (v3.0.3, chosen in the Log tab) -------------------------
+# -- log size limits (v0.6.0, chosen in the Log tab) -------------------------
 def _fill_log(logger, path, rounds):
     for _ in range(rounds):
         path.write_text("x" * 2048, encoding="utf-8")

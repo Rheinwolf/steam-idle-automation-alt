@@ -1,4 +1,4 @@
-"""Texts about an internet outage (v4.8.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts about an internet outage (v2.5.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``. ``packaging/net_l10n.py`` writes the rows named in
 ``PHONE`` into the phone apps, so PC and phone say the same thing.
@@ -273,7 +273,7 @@ _ROWS: dict[str, tuple[str, ...]] = {
         "Il PC era offline. Confronto con Steam…", "O PC ficou offline. Comparando com a Steam…", "De pc was offline. Vergelijken met Steam…", "Komputer był offline. Porównywanie ze Steam…",
         "ПК был не в сети. Сверка со Steam…", "ПК був не в мережі. Звірка зі Steam…", "Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…", "PC はオフラインでした。Steam と照合中…", "电脑断过网，正在与 Steam 核对…",
         "電腦斷過網，正在與 Steam 核對…", "PC가 오프라인이었습니다. Steam과 비교 중…", "كان الحاسوب دون اتصال. تجري المقارنة مع Steam…", "पीसी ऑफ़लाइन था। Steam से मिलान जारी…"),
-    **_HISTORY_ROWS,        # v5.2.3
+    **_HISTORY_ROWS,        # v2.8.5
 }
 
 TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}

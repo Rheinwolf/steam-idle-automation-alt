@@ -1,4 +1,4 @@
-"""Trading cards, inventory and Community Market (v4.0.4) – rules and requests, no window.
+"""Trading cards, inventory and Community Market (v1.6.1) – rules and requests, no window.
 
 Reading comes first: the own inventory, market prices, gem values and badge progress. Selling is
 switched off until the person turns it on, and even then nothing leaves the inventory without a
@@ -10,7 +10,7 @@ switched off until the person turns it on, and even then nothing leaves the inve
 * one request after the other with pauses; "too many requests" means waiting for minutes,
 * a sale whose answer got lost is **never** repeated: the queue stops instead.
 
-Since v4.3.2 also the buy orders (the highest one, and selling straight to it), changing the price of
+Since v1.8.9 also the buy orders (the highest one, and selling straight to it), changing the price of
 an own listing without taking it back, opening booster packs and making them from gems. Steam rebuilt
 the market in November 2026: listings and buy orders come from its new data address (``_ask``), a
 sale still goes the old way.
@@ -40,7 +40,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import cache_store, safe_store
+from . import cache_store, safe_store, sale_pace
 from .card_farming import (BADGES_URL, MAX_PAGES, _APPID_RE, _ROW_SPLIT_RE, _TITLE_RE, SetCard, looks_logged_out,  # noqa: F401
                            page_count, parse_card_set)
 from .freepackages import USER_AGENT
@@ -83,26 +83,31 @@ DEFAULTS: dict[str, Any] = {
     "market_daily_items": 50,           # 0 = no limit
     "market_daily_value": 0.0,          # 0 = no limit
     "market_price_pause": 4.0,          # seconds between two price requests
-    "market_sell_pause": 5.0,           # seconds between two listings
+    "market_sell_pause": 10.0,          # seconds between two listings
+    # v3.2.5: the rest of the pace (sale_pace.py)
+    "market_sell_block": 0,             # a longer break after this many pieces, 0 = never
+    "market_sell_rest": 5,              # minutes of that break
+    "market_sell_waiting": 0,           # wait while this many listings are unconfirmed, 0 = do not look
+    "market_sell_order": "list",        # list | dear | cheap | game
     "market_backoff_minutes": 5,        # wait after "too many requests"
     "market_price_hours": 12,           # a price counts this long
     "market_currency": 3,               # only used while the wallet is unknown
     "market_destroy_enabled": False,    # gems, badges and boosters: cannot be undone
-    # v4.3.2: buy orders
+    # v1.8.9: buy orders
     "market_orders_with_prices": False,  # "get prices" also asks for the highest buy order
     "market_order_min_percent": 70,     # sell to a buy order only from this share of the cheapest offer, 0 = always
     "market_order_levels": 1,           # how many price steps of buy orders are used, from the highest down
-    # v4.3.2: new prices for own listings
+    # v1.8.9: new prices for own listings
     "market_reprice_raise": True,       # a price may also go up
     "market_reprice_max_drop": 50,      # never lower a price by more than this (percent)
     "market_reprice_min_change": 1,     # smaller changes (hundredths) are left alone
     "market_reprice_min_days": 0,       # only listings that are at least this old
-    # v4.3.2: booster packs
+    # v1.8.9: booster packs
     "market_booster_keep": 0,           # of every booster pack stay closed
     "market_booster_gems_keep": 0,      # gems that stay
     "market_booster_untradable": False,  # also use gems that make an untradable pack
     "market_booster_max": 10,           # packs made in one go, 0 = no limit
-    # v4.3.4 missing cards at the exchange bot (trade_stock.py); only shown, nothing is offered
+    # v1.9.1 missing cards at the exchange bot (trade_stock.py); only shown, nothing is offered
     "market_trade_bot": True,           # show the column and the buttons
     "market_trade_auto": False,         # ask for the list together with the badges
     "market_trade_details": True,       # opening a set also reads the bot's page of that game
@@ -114,7 +119,8 @@ DEFAULTS: dict[str, Any] = {
 TRADE_FILTERS = ("all", "some", "complete")
 _RANGES = {"market_undercut": (0, 1000), "market_adjust_percent": (-50, 200), "market_min_price": (0.03, 10000.0),
            "market_review_above": (0.0, 100000.0), "market_keep_copies": (0, 100), "market_daily_items": (0, 1000),
-           "market_daily_value": (0.0, 1000000.0), "market_price_pause": (2.0, 60.0), "market_sell_pause": (2.0, 120.0),
+           "market_daily_value": (0.0, 1000000.0), "market_price_pause": (2.0, 60.0), "market_sell_pause": (2.0, 3600.0),
+           "market_sell_block": (0, 1000), "market_sell_rest": (0, 1440), "market_sell_waiting": (0, 1000),
            "market_backoff_minutes": (1, 120), "market_price_hours": (1, 720), "market_order_min_percent": (0, 100),
            "market_order_levels": (1, 20), "market_reprice_max_drop": (1, 100), "market_reprice_min_change": (1, 10000),
            "market_reprice_min_days": (0, 365), "market_booster_keep": (0, 1000),
@@ -153,6 +159,8 @@ def options_from(source: Any) -> dict[str, Any]:
         out["market_strategy"] = DEFAULTS["market_strategy"]
     if out["market_trade_filter"] not in TRADE_FILTERS:
         out["market_trade_filter"] = DEFAULTS["market_trade_filter"]
+    if out["market_sell_order"] not in sale_pace.ORDERS:
+        out["market_sell_order"] = DEFAULTS["market_sell_order"]
     wanted = set(re.findall(r"[a-z]+", str(out["market_kinds"] or "")))
     out["market_kinds"] = ",".join(k for k in KINDS if k in wanted)
     out["market_exclude"] = ", ".join(str(n) for n in sorted(app_ids(out["market_exclude"])))
@@ -163,7 +171,7 @@ def options_from(source: Any) -> dict[str, Any]:
 
 
 class Cleaned:
-    """:func:`options_from` for lists that need the rules once per line (v4.8.0): cleaned again only when a value changed.
+    """:func:`options_from` for lists that need the rules once per line (v2.4.2): cleaned again only when a value changed.
 
     The answer is shared, so nobody may change it.
     """
@@ -1007,6 +1015,14 @@ class MarketClient:
                 if not got or start >= to_number(data.get("cTotal"), 0):
                     break
         return list(out.values())
+
+    def unconfirmed(self) -> int:
+        """How many own listings still wait for the confirmation in the Steam app (v3.2.5). One question."""
+        part = LISTING_PARTS[0]
+        data = self._ask("/market/actions", "QueryMyListings", 0, LISTING_PAGE, {"category": part, "bGetAllData": True})
+        if not isinstance(data, dict) or to_number(data.get("eResult"), 0) != 1:
+            raise MarketError("refused", _result_text(data))
+        return max(to_number(data.get("cTotal"), 0), len(parse_listings(data, part)))
 
     def booster_games(self) -> tuple[list[Booster], GemPurse]:
         page, url = self._send("/tradingcards/boostercreator/", {"l": "english"})

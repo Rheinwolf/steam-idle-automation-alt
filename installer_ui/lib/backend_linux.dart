@@ -1,4 +1,4 @@
-// The real Linux side of the Setup window (v4.0.3).
+// The real Linux side of the Setup window (v1.6.0).
 //
 // `…-Linux-Setup.run` unpacks this window next to setup.sh and the program
 // package for this PC's processor. All real work stays in setup.sh

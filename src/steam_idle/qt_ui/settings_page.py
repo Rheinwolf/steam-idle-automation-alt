@@ -2,7 +2,8 @@
 
 The options themselves are listed in :mod:`settings_fields`; blocks that need their own code
 (QR code, schedule rules, cache table …) live in :mod:`settings_parts`. Every change is saved
-at once, there is no "Save" button any more.
+at once, except for what builds the list of a run anew (:data:`settings_fields.SAVE_KEYS`, v3.1.6): those wait in
+``SettingsPage.drafts`` for the Save button, because with thousands of games every single click used to rebuild the list.
 """
 from __future__ import annotations
 
@@ -18,13 +19,14 @@ from PySide6.QtWidgets import (QFrame, QHBoxLayout, QListWidgetItem, QSizePolicy
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, LineEdit, ListWidget,
-                                PasswordLineEdit, ScrollArea, SearchLineEdit, SimpleCardWidget, StrongBodyLabel,
+                                PasswordLineEdit, PrimaryPushButton, PushButton, ScrollArea, SearchLineEdit, SimpleCardWidget, StrongBodyLabel,
                                 SwitchButton, TitleLabel, TransparentPushButton, TransparentToolButton, qconfig)
 
+from .. import plans
 from ..i18n import Translator
 from ..engine_market_history import market_daily_ask
 from ..plain_text import title as plain_title
-from . import settings_fields as sf, settings_parts
+from . import plan_fields as pf, settings_fields as sf, settings_parts
 from .common import DecimalBox, IntBox, apply_scrolling, ask, mnemonic_safe, plain, tell
 from .part_base import Part
 
@@ -153,19 +155,20 @@ class Row(QWidget):
 
     # -- values ----------------------------------------------------------------------------
     def commit(self, value: Any) -> None:
-        if value != getattr(self.page.win.settings, self.field.key):
+        if value != getattr(self.page.shown(), self.field.key):
             self.page.change(self.field.key, value)
 
     def sync(self) -> None:
         """Show what the settings say; also used when a value was changed elsewhere."""
-        s, f = self.page.win.settings, self.field
+        s, f = self.page.shown(), self.field
         value = getattr(s, f.key)
         editing = isinstance(self.control, LineEdit) and self.control.hasFocus()
         if not editing:
             self.control.blockSignals(True)
             self._show(value)
             self.control.blockSignals(False)
-        self.back.setVisible(f.kind in (sf.SWITCH, sf.NUMBER, sf.CHOICE, sf.MULTI) and value != f.default)
+        kinds = (sf.SWITCH, sf.NUMBER, sf.MULTI) if plans.is_draft(f.key) else (sf.SWITCH, sf.NUMBER, sf.CHOICE, sf.MULTI)
+        self.back.setVisible(f.kind in kinds and value != f.default)        # the answers of a block have no recommendation
         usable = f.needs is None or f.needs(s)
         for w in (self.title, self.control, self.back):
             w.setEnabled(usable)
@@ -180,7 +183,7 @@ class NoteLabel(CaptionLabel):
         self.sync()
 
     def sync(self) -> None:
-        s = self.page.win.settings
+        s = self.page.shown()
         warn = self.note.warn is not None and self.note.warn(s)
         self.setTextColor("#b3261e" if warn else "#0b6a3c", "#ff9c94" if warn else "#7fd8a6")
         self.setText(self.note.text(self.page.t, s))
@@ -219,7 +222,7 @@ class Card(SimpleCardWidget):
         self.sync()
 
     def sync(self) -> None:
-        s, first = self.page.win.settings, True
+        s, first = self.page.shown(), True
         for w, line, item in self.entries:
             w.sync()
             shown = getattr(item, "when", None) is None or item.when(s)
@@ -286,7 +289,7 @@ class GroupPage(ScrollArea):
     def _build(self, body: QWidget, lay: QVBoxLayout, blocks):
         page, t = self.page, self.page.t
         target, last = lay, ""
-        # v4.6.2: the rare options stand last; what came after them used to be folded away with them
+        # v2.1.9: the rare options stand last; what came after them used to be folded away with them
         for heading, hint, items, advanced, jump in sorted(blocks, key=lambda block: bool(block[3])):
             if advanced and self.fold is None:
                 self.more = TransparentPushButton(FIF.CHEVRON_RIGHT, plain(t("pace_advanced")), body)
@@ -368,7 +371,72 @@ class GroupPage(ScrollArea):
         return {i.name: w for c in self.cards for w, _l, i in c.entries if isinstance(w, Part)}
 
 
-class SettingsPage(QWidget):
+class Drafts:
+    """What the settings and the Playtime page (v3.1.7) share: changes that wait for "Save", and the bar that says so."""
+    win: Any
+    t: Any
+    drafts: dict[str, Any]
+
+    def _make_bar(self) -> QWidget:
+        """v3.1.6: what is not saved yet, with "Save" and "Discard". Only there while something waits."""
+        t = self.t
+        self.bar = SimpleCardWidget(self)
+        lay = QHBoxLayout(self.bar)
+        lay.setContentsMargins(18, 10, 14, 10)
+        lay.setSpacing(10)
+        words = QVBoxLayout()
+        words.setSpacing(1)
+        self.bar_count = StrongBodyLabel("", self.bar)
+        self.bar_text = muted("", self.bar)
+        words.addWidget(self.bar_count)
+        words.addWidget(self.bar_text)
+        lay.addLayout(words, 1)
+        self.drop_btn = PushButton(mnemonic_safe(plain(t("save_drop"))), self.bar)
+        self.drop_btn.clicked.connect(lambda _c=False: self.discard())
+        self.save_btn = PrimaryPushButton(FIF.SAVE, mnemonic_safe(plain(t("save_do"))), self.bar)
+        self.save_btn.clicked.connect(lambda _c=False: self.save())
+        for btn in (self.drop_btn, self.save_btn):
+            lay.addWidget(btn, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.bar.hide()
+        return self.bar
+
+    def complain(self, name: str) -> None:
+        tell(self.win, self.t("invalid", fields=name), error=True)
+
+    def shown(self) -> Any:
+        """The settings as the page shows them: with the changes that are not saved yet."""
+        return sf.drafted(self.win.settings, self.drafts)
+
+    def _sync_bar(self) -> None:
+        s, shown = self.win.settings, self.shown()
+        for key in [k for k, v in self.drafts.items() if v == getattr(s, k, None) or plans.is_lost(s, shown, k)]:
+            del self.drafts[key]            # put back, or set elsewhere
+        anew = self.win.settings.run_save_restart == "all" and self.win.live.playtime_running()
+        self.bar_count.setText(self.t("save_open", n=len(self.drafts)))
+        self.bar_text.setText(self.t("save_open_run" if anew else "save_open_idle"))
+        self.bar.setVisible(bool(self.drafts))
+
+    def save(self) -> None:
+        """All of it at once; a running Playtime run stops and begins again."""
+        field = self.window().focusWidget()
+        if field is not None:
+            field.clearFocus()              # a text that is still being typed belongs to it
+        drafts, self.drafts = self.drafts, {}
+        self.win.save_options(sf.resolved(self.win.settings, drafts))
+        self.win.overview.sync_playlists()
+        self.sync()
+
+    def discard(self) -> None:
+        self.drafts = {}
+        self.sync()
+
+    def tell_left(self) -> None:
+        """Another page was opened."""
+        if self.drafts and self.win.isVisible() and not self.win.isMinimized():
+            tell(self.win, self.t("save_left", n=len(self.drafts)), error=True)
+
+
+class SettingsPage(Drafts, QWidget):
     LOOK = "look"
     WIDTH = 1200        # menu and options together
 
@@ -376,6 +444,7 @@ class SettingsPage(QWidget):
         super().__init__(win)
         self.setObjectName("settings")
         self.win, self.t = win, win.t
+        self.drafts: dict[str, Any] = {}        # v3.1.6: changed here, but not saved yet
         t = self.t
         # One block in the middle, as in the Windows settings: a name and its switch stay close together.
         whole = QHBoxLayout(self)
@@ -405,6 +474,7 @@ class SettingsPage(QWidget):
         body.addWidget(self.menu)
         self.stack = QStackedWidget(self)
         body.addWidget(self.stack, 1)
+        outer.addWidget(self._make_bar())
         self.look = look
         self.stack.addWidget(look)
         self.pages: dict[str, GroupPage] = {}
@@ -471,6 +541,7 @@ class SettingsPage(QWidget):
     def hideEvent(self, e) -> None:  # noqa: N802
         super().hideEvent(e)
         self._tick.stop()
+        self.tell_left()
 
     def resizeEvent(self, e) -> None:  # noqa: N802
         super().resizeEvent(e)
@@ -485,6 +556,9 @@ class SettingsPage(QWidget):
 
     def open(self, key: str, section: str = "") -> None:
         """Show one group, from the heading ``section`` on; it is built the first time it is needed."""
+        if key in pf.PAGES:             # v3.1.7: these stand on the Playtime page
+            self.win.open_plan(section)
+            return
         self.current = key
         if self.search.text():
             self.search.blockSignals(True)
@@ -522,13 +596,14 @@ class SettingsPage(QWidget):
             self.open(self.current or self.keys[0])
             return
         t, blocks = self.t, []
-        for group in (sf.group(k) for _h, keys in sf.AREAS for k in keys if k != self.LOOK):
+        listed = [sf.group(k) for _h, keys in sf.AREAS for k in keys if k != self.LOOK]
+        for group in (*listed, pf.run_group(t, self.win.settings), sf.group("boom")):
             name = plain(t(group.title))
             found = [(s, i) for s, i in group.items() if isinstance(i, (sf.Field, sf.Part))
                      and all(w in sf.search_words(t, group, i) for w in words)]
             if found or all(w in name.lower() for w in words):
                 where = found[0][0].title if found else ""      # the heading leads to the first thing found
-                blocks.append((name, "", [i for _s, i in found if isinstance(i, sf.Field)], False,
+                blocks.append((name, "", [i for _s, i in found if isinstance(i, sf.Field) and not plans.is_draft(i.key)], False,
                                lambda _c=False, k=group.key, at=where: self.open(k, at)))
         self.results = GroupPage(self, "" if blocks else t("qt_set_none"), blocks, self.stack)
         self.results.finish()       # empty cards must not show up one after the other
@@ -545,6 +620,7 @@ class SettingsPage(QWidget):
         page = self.visible_page()
         if page is not None:
             page.sync()
+        self._sync_bar()
 
     def _refresh_parts(self) -> None:
         page = self.visible_page()
@@ -561,12 +637,13 @@ class SettingsPage(QWidget):
         return [page.scrollDelagate] if page is not None else [self.look.scrollDelagate]
 
     # -- changes ---------------------------------------------------------------------------
-    def complain(self, name: str) -> None:
-        tell(self.win, self.t("invalid", fields=name), error=True)
-
     def change(self, key: str, value: Any) -> None:
-        """A control was used: ask where it matters, then save."""
+        """A control was used: ask where it matters, then save. What has a Save button only waits for it."""
         win, s, t = self.win, self.win.settings, self.t
+        if sf.waits(key):
+            self.drafts[key] = value
+            self.sync()
+            return
         old = getattr(s, key)
         if key == "ai_control" and value and not ask(win, t("ai_control_confirm")):
             self.sync()
@@ -581,16 +658,7 @@ class SettingsPage(QWidget):
             self.group_page("cache").parts()["market_history"].start()
             self.sync()
             return
-        if key in sf.TARGET_KEYS and win.live.playtime_running():
-            before = sf.target_signature(s)
-            after = {**before, key: value}
-            was, will = sf.target_summary(t, before), sf.target_summary(t, after)
-            if not ask(win, t("retarget_confirm", old=was, new=will if will != was else will + " *")):
-                win.live.engine.log(t("retarget_cancelled"))
-                self.sync()
-                return
-            win.live.engine.log(t("retarget_accepted", new=will))
-        if key.startswith("inventory_"):        # asks before history is lost, and starts the logbook at once
+        if key.startswith(("inventory_", "market_sell_")):       # asks before history is lost, and starts the logbook at once
             win.inventory.panel.change(key, value)
         else:
             win.set_option(key, value)

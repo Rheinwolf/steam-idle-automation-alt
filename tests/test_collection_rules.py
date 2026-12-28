@@ -1,4 +1,4 @@
-"""Auto rules for collections (v3.9.6): engine, shared fixture, window and rule editor."""
+"""Auto rules for collections (v1.5.3): engine, shared fixture, window and rule editor."""
 import json
 import sys
 import tempfile

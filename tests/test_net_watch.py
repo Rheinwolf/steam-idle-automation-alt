@@ -1,4 +1,4 @@
-"""v4.8.9: an internet outage. The games run on, and afterwards the app checks what Steam really got."""
+"""v2.5.1: an internet outage. The games run on, and afterwards the app checks what Steam really got."""
 from __future__ import annotations
 
 import json

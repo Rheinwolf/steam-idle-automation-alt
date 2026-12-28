@@ -1,4 +1,4 @@
-"""v5.4.1: every game for a few minutes, so that none stays "never played"."""
+"""v3.0.3: every game for a few minutes, so that none stays "never played"."""
 from __future__ import annotations
 
 import sys

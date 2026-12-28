@@ -42,6 +42,7 @@ final class ChatVault {
             try self.save(id, state, key)
         })
         who = made
+        made.trusts = true
         tune(made, Store.shared.loadPrefs())
         open[id] = made
         return made
@@ -56,7 +57,7 @@ final class ChatVault {
     /// Set by `follow` until the app shows them.
     var fresh: AppPrefs?
 
-    /// Sets here what another device has changed (v5.3.3), after a round with the PC `id`. The settings count for the whole phone,
+    /// Sets here what another device has changed (v2.9.5), after a round with the PC `id`. The settings count for the whole phone,
     /// so its other PCs hear of it too.
     func follow(_ id: String) {
         guard let from = open[id]?.state.circle, !from.wanted.isEmpty else { return }

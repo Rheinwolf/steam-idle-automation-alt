@@ -13,9 +13,9 @@ void main() {
     test('registry value from reg query output', () {
       const out =
           '\r\nHKEY_CURRENT_USER\\Software\\...\\{3B6F}_is1\r\n'
-          '    DisplayVersion    REG_SZ    3.6.5\r\n'
+          '    DisplayVersion    REG_SZ    1.2.2\r\n'
           '    InstallLocation    REG_SZ    C:\\Users\\A B\\AppData\\Local\\Programs\\X\\\r\n';
-      expect(parseRegValue(out, 'DisplayVersion'), '3.6.5');
+      expect(parseRegValue(out, 'DisplayVersion'), '1.2.2');
       expect(parseRegValue(out, 'InstallLocation'), 'C:\\Users\\A B\\AppData\\Local\\Programs\\X\\');
       expect(parseRegValue(out, 'Missing'), isNull);
     });
@@ -26,7 +26,7 @@ void main() {
         'C:\\P\\App\\data\\app.so',
       );
       expect(parseDestFile('Installation process succeeded.'), isNull);
-      // real Inno lines end with CR LF (v3.6.8 showed no files because of the CR)
+      // real Inno lines end with CR LF (v1.2.5 showed no files because of the CR)
       expect(parseDestFile('2026-12-20 23:44:00.382   Dest filename: C:\\P\\a.exe\r'), 'C:\\P\\a.exe');
       expect(logEntryKind('2026-12-20 23:44:00.382   -- File entry --\r'), 'file');
       expect(logEntryKind('2026-12-20 23:44:00.393   -- Icon entry --'), 'icon');
@@ -36,23 +36,23 @@ void main() {
     });
 
     test('versions compare numerically', () {
-      expect(compareVersions('3.6.5', '3.6.7'), -1);
-      expect(compareVersions('3.6.7', '3.6.7'), 0);
-      expect(compareVersions('3.10.0', '3.9.9'), 1);
+      expect(compareVersions('1.2.2', '1.2.4'), -1);
+      expect(compareVersions('1.2.4', '1.2.4'), 0);
+      expect(compareVersions('3.10.0', '1.5.6'), 1);
     });
 
     test('the AppId is the one of the program\'s Setup', () {
       expect(pythonAppId, '{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}');
     });
 
-    test('the bridge of an AI app is not a running program (v3.9.3)', () {
+    test('the bridge of an AI app is not a running program (v1.5.0)', () {
       expect(WindowsBackend.onlyBridges('> "C:\\P\\SteamIdleAutomation.exe" --mcp\r\n'), isTrue);
       expect(WindowsBackend.onlyBridges('> "C:\\P\\SteamIdleAutomation.exe" --mcp\n> "C:\\P\\SteamIdleAutomation.exe"'), isFalse);
       expect(WindowsBackend.onlyBridges(''), isFalse);
     });
 
     test('silent command line keeps the install mode and the shortcut choice', () {
-      final b = WindowsBackend(const SetupInfo(version: '1.0.0', arch: 'x64', osName: 'W', german: false));
+      final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', german: false));
       final user = b.subParams(AppState(kind: AppKind.python), desktopIcon: true);
       expect(user, containsAll(['/VERYSILENT', '/CURRENTUSER', '/MERGETASKS=desktopicon']));
       final admin = b.subParams(
@@ -63,21 +63,21 @@ void main() {
     });
   });
 
-  test('v4.1.6: running programs and the switch for the old way', () {
+  test('v1.7.3: running programs and the switch for the old way', () {
     final list = WindowsBackend.parseTasklist(
       '"System","4","Services","0","144 K"\r\n'
       '"SteamIdleAutomation.exe","812","Console","1","90,000 K"\r\n'
       '"SteamIdleAutomation.exe","815","Console","1","9,000 K"\r\n',
     );
     expect(list['steamidleautomation.exe'], [812, 815]);
-    final b = WindowsBackend(const SetupInfo(version: '1.0.0', arch: 'x64', osName: 'W', german: false));
+    final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', german: false));
     final app = AppState(kind: AppKind.python, installedVersion: '1', running: true, live: true);
     expect(b.subParams(app, desktopIcon: false), isNot(contains('/SIACLOSE')));
     b.keepGames = false;
     expect(b.subParams(app, desktopIcon: false), contains('/SIACLOSE'));
   });
 
-  group('v3.6.9', () {
+  group('v1.2.6', () {
     test('Inno logs in UTF-8 or UTF-16 are both read', () {
       final line = 'x   Dest filename: C:\\P\\a.dll\r\n';
       final u8 = [0xEF, 0xBB, 0xBF, ...line.codeUnits];
@@ -90,8 +90,8 @@ void main() {
 
     test('desktop shortcut: kept, removed, created or none', () {
       final s = S(true);
-      final there = AppState(kind: AppKind.python, installedVersion: '1.0.0', desktopShortcut: true);
-      final missing = AppState(kind: AppKind.python, installedVersion: '1.0.0');
+      final there = AppState(kind: AppKind.python, installedVersion: '0.3.8', desktopShortcut: true);
+      final missing = AppState(kind: AppKind.python, installedVersion: '0.3.8');
       expect(desktopHint(there, true, s).$1, 'vorhanden – bleibt erhalten');
       expect(desktopHint(there, false, s).$1, 'vorhanden – wird entfernt');
       expect(desktopHint(missing, true, s).$1, 'wird angelegt');
@@ -99,7 +99,7 @@ void main() {
     });
 
     test('all-users programs run in ONE elevated helper (one admin prompt)', () {
-      final b = WindowsBackend(const SetupInfo(version: '1.0.0', arch: 'x64', osName: 'W', german: false));
+      final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', german: false));
       final script = b.elevatedScript([
         ('C:\\t\\python-setup.exe', ['/VERYSILENT', '/LOG=C:\\t\\p.log'], 'C:\\t\\p.code'),
         ("C:\\t\\it's\\python-setup.exe", ['/VERYSILENT'], 'C:\\t\\f.code'),
@@ -139,11 +139,11 @@ void main() {
     await tester.tap(find.text('Los geht\'s'));
     await tester.pump(const Duration(seconds: 2));
     expect(find.text('Dein Programm'), findsOneWidget);
-    expect(find.text('Update 3.6.5 → 3.6.6'), findsOneWidget);
+    expect(find.text('Update 1.2.2 → 1.2.3'), findsOneWidget);
     await tester.tap(find.text('Weiter'));
     await tester.pump(const Duration(seconds: 2));
     expect(find.text('Das ist der Plan'), findsOneWidget);
-    // v4.1.6: the running program is updated without stopping its games, unless switched off
+    // v1.7.3: the running program is updated without stopping its games, unless switched off
     expect(find.text('Läuft – Spiele laufen weiter'), findsWidgets);
     await tester.tap(find.byKey(const ValueKey('keep-games')));
     await tester.pump(const Duration(seconds: 1));
@@ -163,7 +163,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  test('v5.0.9: why the program Setup stopped, from its log', () {
+  test('v2.7.1: why the program Setup stopped, from its log', () {
     expect(stopReason('2026-12-25 20:00:12.870   PrepareToInstall failed: X konnte nicht beendet werden.\r'),
         'X konnte nicht beendet werden.');
     expect(stopReason('2026-12-25 20:00:12.870   Deinitializing Setup.'), isNull);
@@ -171,7 +171,7 @@ void main() {
   });
 
   for (final reason in ['Steam Idle Automation konnte nicht beendet werden.', '']) {
-    testWidgets('v5.0.9: a failure looks like one (reason: "$reason")', (tester) async {
+    testWidgets('v2.7.1: a failure looks like one (reason: "$reason")', (tester) async {
       tester.view.physicalSize = const Size(1400, 680);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);

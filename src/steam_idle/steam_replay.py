@@ -1,4 +1,4 @@
-"""Steam Replay (v5.0.6): what Steam itself writes about the year, for a page in the year in review.
+"""Steam Replay (v2.6.8): what Steam itself writes about the year, for a page in the year in review.
 
 Steam's Replay page gets its numbers from ``ISaleFeatureService/GetUserYearInReview``. Without a login
 the service answers only for people whose Replay is public, so the app asks as the account itself: with

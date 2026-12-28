@@ -20,6 +20,7 @@ from .. import qr
 from ..config import Settings
 from ..plain_text import plain
 from . import scrolling
+from .designs import LIST_ZOOM, UI_ZOOM  # noqa: F401 - the pages take them from here
 
 MONO_QSS = "PlainTextEdit{font-family:Consolas,monospace}"     # for setCustomStyleSheet, survives a new theme
 
@@ -73,10 +74,6 @@ def clamp(value, low, high, default):
         return default
 
 
-LIST_ZOOM = (70, 250, 115)      # smallest, largest, recommended (percent)
-UI_ZOOM = (80, 90, 100, 110, 125, 150, 175, 200)
-
-
 def list_zoom(s: Settings) -> int:
     return clamp(s.qt_list_zoom, *LIST_ZOOM)
 
@@ -120,7 +117,7 @@ def add_tabs(bar, tabs: Iterable[tuple[str, str]], pick: Callable[[str], Any]) -
     """Fill a SegmentedWidget; ``pick`` gets the key of the clicked tab.
 
     QFluentWidgets hands ``True`` to the function of a clicked tab. A ``lambda key=key: …`` takes that as
-    its key, so the list then showed the games of a tab named "True": none (fixed in v4.1.5).
+    its key, so the list then showed the games of a tab named "True": none (fixed in v1.7.2).
     """
     for key, text in tabs:
         bar.addItem(key, text, functools.partial(lambda wanted, *_clicked: pick(wanted), key))
@@ -260,7 +257,7 @@ def keep_ltr(w: QWidget) -> QWidget:
 
 
 class Radio(RadioButton):
-    """With Arabic the circle belongs to the right. QFluentWidgets left it on the left and cut the text off (v5.2.9)."""
+    """With Arabic the circle belongs to the right. QFluentWidgets left it on the left and cut the text off (v2.9.1)."""
 
     def __init__(self, text: str, parent=None) -> None:
         super().__init__(parent)

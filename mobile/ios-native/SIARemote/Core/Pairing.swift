@@ -10,7 +10,7 @@ struct PairTarget: Equatable {
     var https: Bool?
     var fp: String = ""
     var secret: String = ""
-    /// Pair through the letter box, from anywhere (v5.1.0).
+    /// Pair through the letter box, from anywhere (v2.7.2).
     var invite: RelayWay?
 
     func withFp(_ fp: String) -> PairTarget { var c = self; c.fp = fp; c.https = true; return c }

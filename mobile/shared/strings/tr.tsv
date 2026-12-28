@@ -231,6 +231,8 @@ login_done	Tamam, “%1$s” yeniden Steam'e giriş yaptı.
 login_offline	Bilgisayar şu anda Steam'e ulaşamıyor ve denemeye devam ediyor.
 login_noapp	Steam uygulaması açılmadı. Yükleyin, orada giriş yapın ve yeniden dokunun.
 d_store	Mağaza sayfası
+d_share	Mağaza bağlantısını paylaş
+notify_blocked_ios	iOS bu uygulamanın bildirimlerini engelliyor. Lütfen Ayarlar’dan izin ver.
 d_old_pc	Bilgisayarında hâlâ %1$s sürümü var. Tüm ayrıntıları burada görmek için güncelle.
 d_done_of	%1$d / %2$d tamamlandı
 d_of_n	/ %1$s
@@ -329,7 +331,7 @@ w_text	Bilgisayarının ne kadar ilerlediği ve hangi oyunların çalıştığı
 w_choice	Ne gösterilsin
 w_covers	Kapakları göster
 w_open_once	Araç takımını doldurmak için uygulamayı bir kez aç.
-w_no_group	Ana ekran araç takımları bu iPhone’da boş kalır: uygulamanın bu kopyası ortak klasör olmadan imzalandı. Canlı Etkinlik, Siri ve Denetim Merkezi yine de çalışır.
+w_no_group	Uygulamanın bu kopyası, uygulama ile widget'larının paylaştığı bir alan olmadan imzalandı; bu yüzden widget büyük olasılıkla boş kalır. Sideloadly ve ücretsiz Apple kimliğiyle bu normaldir. AltStore veya SideStore ile kurulduğunda bu alan olmalıdır, TestFlight'ta her zaman vardır. Canlı Etkinlik, Siri ve Denetim Merkezi yine de çalışır.
 w_group_ok	Araç takımları hazır: ana ekranda boş bir yere basılı tut ve bu uygulamayı ara.
 in_part	Alan
 in_on	Açık
@@ -363,7 +365,7 @@ say_game	%1$s içinde bir oyun aç
 lv_stop	Her şeyi durdur
 in_start	Başlat
 in_stop	Durdur
-# v4.6.8
+# v2.2.6
 ping_title	PC'ye ping
 ping_go	Ping!
 ping_hint	Dokun, bekle ve PC'nin kaç milisaniyede yanıt verdiğini gör.
@@ -399,7 +401,7 @@ cl_preview	önizleme
 cl_loading	Değişiklikler yükleniyor…
 cl_english	Bir bölümü şu anda dilinizde yok ve İngilizce gösteriliyor.
 cl_empty	Hiçbir şey bulunamadı.
-# v4.7.2
+# v2.3.3
 ping_up	Telefondan PC'ye
 ping_down	PC'den telefona
 ping_dir	Yön
@@ -485,7 +487,7 @@ term_file	Günlük dosyası: %1$s MB
 term_important	PC dosyaya yalnızca önemli satırları yazıyor
 term_no_file	PC günlük dosyası yazmıyor, bunlar penceresindeki satırlar
 term_copied	Kopyalanan satır: %1$s
-# v4.8.8
+# v2.5.0
 back	Geri
 allow	İzin ver
 pair_again	Bu uygulama baştan yazıldı. Lütfen bilgisayarını bir kez daha eşleştir: bilgisayarda Ayarlar → Telefon kumandası'nı aç ve QR kodunu tara. Bilgisayarda her şey olduğu gibi kalır.
@@ -668,7 +670,55 @@ tw_fixed_wait	Steam bekleniyor
 tw_unknown	Kontrol edilemiyor, Steam sayı vermiyor: %s
 tw_wait_hint	Steam geç ve sıçramalı bildirir. Bu yüzden alarm ancak %s boyunca yeni dakika gelmezse çalar.
 tw_check	Şimdi kontrol et
-pcset_title	Program ayarları
+vo_title	Sesli komut
+vo_say	Bilgisayarın ne yapacağını söyle
+vo_examples	Örneğin
+vo_ex_start	%1$s başlat
+vo_ex_stop	%1$s durdur
+vo_ex_all	Her şeyi durdur
+vo_ex_part	Oyun süresini başlat
+vo_ex_slots	Aynı anda 12 oyun
+vo_ex_open	%1$s göster
+vo_ex_status	Ne kadar kaldı?
+vo_speak	Konuş
+vo_again	Yeniden konuş
+vo_type	Ya da yaz
+vo_heard	Duyulan
+vo_listening	Dinliyorum …
+vo_slots	Aynı anda oyun: %1$s
+vo_open	%1$s göster
+vo_unknown	Bunu anlamadım.
+vo_else	Yoksa şunu mu demek istedin
+vo_running	Zaten çalışıyor.
+vo_idle	Şu anda çalışmıyor.
+vo_excluded	Bu oyun hariç tutulmuş. Bilgisayarda yeniden izin verene kadar başlamaz.
+vo_go	Uygula
+vo_in	%1$s sn içinde başlar
+vo_none	Bu telefonda konuşma tanıma yok. Komutu yazabilirsin.
+vo_nothing	Hiçbir şey duymadım. Tekrar dene.
+vo_denied	Uygulama mikrofonu veya konuşma tanımayı kullanamıyor. İkisine de iPhone ayarlarından izin verebilir ya da komutu yazabilirsin.
+vo_button	Genel bakışta mikrofon düğmesi
+vo_ask	Bir komut uygulanmadan önce
+vo_ask_always	Her zaman sor
+vo_ask_soon	3 saniye bekle, sonra uygula
+vo_ask_unsure	Yalnızca emin değilse sor
+vo_ask_hint	Başarım açarken her zaman sorulur, çünkü geri alınamaz.
+vo_auto	Açılınca hemen dinle
+vo_lang	Konuştuğun dil
+vo_lang_app	Uygulama gibi
+vo_local	Mümkünse telefonda tanı
+vo_local_hint	Böylece sesin telefonda kalır. Biraz daha az anlayabilir ve dilin telefona indirilmiş olması gerekir.
+vo_privacy	Dinleyen, telefonunun konuşma tanımasıdır. Bu uygulamanın mikrofona erişimi yok: yalnızca metni alır ve bilgisayarına gönderir.
+vo_privacy_ios	Apple'ın konuşma tanıması sesini iPhone'da veya Apple'da metne çevirir. Bu uygulama kayıt tutmaz ve bilgisayarına yalnızca metni gönderir.
+vo_mic	Uygulama, bilgisayarın için bir komut söylerken dinler. Kayıt tutmaz.
+vo_speech	Söylediğin komut metne çevrilir, böylece bilgisayarın onu anlar.
+in_voice	Sesli komut
+in_voice_text	Bilgisayarın ne yapacağını söyle ya da yaz, örneğin “Portal 2 başlat”. Uygulamadan önce sorar.
+in_voice_say	Komut
+in_voice_ask	Bilgisayar ne yapsın?
+in_voice_no	“%1$s” anlaşılamadı.
+say_voice	%1$s için komut
+pcset_title	Tüm bilgisayar ayarları
 pcset_sub	Bilgisayardaki programın ayarlarını buradan değiştir
 pcset_search	Ayarlarda ara
 pcset_none	Ayar bulunamadı.
@@ -683,11 +733,16 @@ pcset_unset	Boş
 pcset_default	Önerilen: %1$s
 pcset_back	Önerileni kullan
 pcset_more	Gelişmiş
-pcset_old	Bunun için bilgisayarda 5.3.6 veya daha yeni sürüm gerekir.
+pcset_old	Bunun için bilgisayarda 2.9.8 veya daha yeni sürüm gerekir.
 pcset_range	%1$s ile %2$s arası
 pcset_save	Kaydet
+pcset_open	Henüz kaydedilmedi: %1$s
+pcset_open_hint	Kaydedene kadar bilgisayarda hiçbir şey değişmez.
+pcset_drop	Vazgeç
 pcset_sure	Değiştir
 pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
+play_plan	Ne, ne kadar süre çalışsın
+play_plan_sub	Hangi oyunlar, kaç saat ve hangi sırayla
 fleet_role_read	Yalnızca bakma
 fleet_role_control	Kumanda
 fleet_role_admin	Yönetici
@@ -720,6 +775,154 @@ fleet_add_minutes	Geçerlilik (dakika)
 fleet_add_count	İçeri aldığı telefon sayısı
 fleet_add_go	QR kodu oluştur
 fleet_add_send	Bağlantıyı gönder
+d_places	Sıradaki yerler
+d_place_up	▲ %1$s (%2$s tarihinden beri)
+d_place_down	▼ %1$s (%2$s tarihinden beri)
+d_place_same	%1$s tarihinden beri aynı
+d_place_estimated	Sıran, saatlerin ve zirvedeki oyuncular üzerinden tahmin edildi. Bir gün boyunca yükseldiğinde gerçek hızın sayılır.
+d_place_measured	%1$s tarihinden beri gerçek yükselişinden hesaplandı.
+d_area_country	Ülke
+d_area_region	Bölge
+d_area_world	Dünya
+d_rank_ladder	Steam Ladder, %1$s: senden %2$s biliyor.
+d_ladder_ask	Steam Ladder'a yeniden sor
+d_ladder_fresh	Steam Ladder saatlerini en erken şu saatte yeniden okur: %1$s.
+d_ladder_wait	Yeniden sorabileceğin saat: %1$s.
+d_ladder_asking	Steam Ladder'a soruluyor …
+d_ladder_limit	Sınır: son bir saatte %2$s istekten %1$s tanesi kullanıldı.
+d_ladder_key	Steam Ladder anahtarı kabul etmiyor.
+d_ladder_unknown	Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.
+d_ladder_throttled	Steam Ladder ara istiyor. Uygulama daha sonra yeniden dener.
+d_ladder_network	Steam Ladder'a şu anda ulaşılamıyor.
+boom_name	Kendini imha modu
+boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
+boom_warning_real	DİKKAT! Bu mod YÜKLÜ TÜM OYUNLARI GERÇEKTEN, HEPSİNİ AYNI ANDA başlatır!! (Sizde: %1$s oyun)
+boom_warning_both	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama, %2$s tanesi GERÇEKTEN)
+boom_real_note	Gerçek oyunlar pencere, grafik ve sesle açılır. Durdurunca kapatılırlar, gerekirse zorla: kaydedilmemiş ilerleme kaybolur.
+boom_safe_title	Oh be, şanslısın!
+boom_safe_text	Bu modu uzaktan başlatamazsınız. Bilgisayarınız yaşamaya devam ediyor.
+boom_safe_how	Gerçekten isteyen bilgisayarda izin vermeli: Ayarlar → Oynama süresi → Kendini imha modu.
+boom_safe_ok	Yaşasın
+boom_text	Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın.
+boom_unproven	Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
+boom_ram	Gereken bellek: yaklaşık %1$s GB. Şu an boş: %2$s / %3$s GB.
+boom_wait	“Başlat” %1$s sonra açılır. Bu sürede her şeyi kaydedin.
+boom_open	“Başlat” açıldı. Her şey kaydedildi mi?
+boom_go	Hepsini başlat
+boom_stop	İmhayı durdur
+boom_live	%1$s / %2$s çalışıyor, %3$s başarısız, %4$s GB bellek boş
+boom_clearing	Hazırlanıyor: çalışan oyunlar kapanıyor, ayarlar yedekleniyor …
+boom_stopping	İmha sona eriyor. Tüm oyunlar kapanıyor …
+boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
+boom_crash_app	Geçen sefer program hayatta kalamadı.
+boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
+boom_seen	Anladım
+cards_open	Koleksiyon kartları
+cards_start	Toplamayı başlat
+cards_stop	Toplamayı durdur
+cards_title	Kalan tüm kartları topla
+cards_loading	Rozet sayfanız okunuyor …
+cards_stopping	Kart toplama duruyor …
+cards_hint	Hâlâ kart düşürebilecek tüm oyunları sırayla işler, her birini son kartıyla kapatır ve sıradakini başlatır. Birden fazla oyun açıkken Steam neredeyse hiç kart vermez, bu yüzden oyunlar tek tek çalışır.
+cards_hold_note	Kartlar toplanırken Oynama süresi ve Başarımlar duraklar, sonra kendiliğinden devam eder.
+cards_state_warm	ısınıyor, %1$s kaldı
+cards_state_next	sonraki kart yaklaşık %1$s sonra
+cards_state_soon	sonraki kart her an gelebilir
+cards_state_wait	bekliyor
+cards_sum	Oyun: %1$s · kalan kart: %2$s
+cards_sum_time	hepsi yaklaşık %1$s içinde biter
+cards_sum_now	bu turda gelen: %1$s
+cards_sum_paused	duraklatıldı
+cards_came	Gelen kartlar
+cards_came_none	Henüz kart gelmedi.
+cards_none	Açık kart yok.
+cards_paused	Kartlar toplanırken duraklatıldı
+cards_login	PC henüz web üzerinden Steam'e giriş yapmadı. Bunu Ücretsiz paketler altında yapabilirsiniz.
+cards_col_drops	Kalan kart
+pty_title	%1$s tamamlandı!
+pty_joke_0	İşi bilgisayar yaptı. Şan şöhret senin.
+pty_joke_1	Elektrik faturasına ne düşündüğünü soran olmadı.
+pty_joke_2	Bir yerlerde bir ekran kartı izin istiyor.
+pty_line	%1$s tamamlandı: %2$s
+pty_line_old	%1$s tamamlandı
+pty_show	Resmi göster
+pty_window	Ulaşılan hedefler
+pty_hint	Her hedef yalnızca bir kez kutlanır. Resim, sen kaydedene veya paylaşana kadar bu cihazda kalır.
+pty_share	Resmi paylaş
+pty_none	Henüz ulaşılan hedef yok. İlk kutlama daha gelmedi.
+pty_pic_total	Steam'de toplam oynama süresi
+pty_pic_days	Aralıksız %1$s
+pty_pic_games	%1$s oyun oynandı
+pty_form_wide	geniş
+pty_form_square	kare
+pty_form_story	dikey
+pty_day	1 gün
+pty_days	%1$s gün
+d_chase	Yakalama hesaplayıcısı
+d_chase_pace	Günlük saatlerim
+d_chase_still	Durursa
+d_chase_same	Böyle devam ederse
+d_chase_nonstop	7/24 çalıştırırsa
+d_chase_passed	zaten geçildi
+d_chase_keeps	asla, fark aynı kalır
+d_chase_grows	asla, fark büyür
+d_chase_unknown	hız bilinmiyor
+d_cost	Elektrik maliyeti
+d_cost_today	Bugün
+d_cost_week	Son 7 gün
+d_cost_month	Bu ay
+d_cost_year	Bu yıl
+d_cost_all	Kaydedilenlerin tümü
+d_cost_estimate	%1$s W ve kWh başına %2$s ile tahmin edildi.
+d_cost_typical	Bunlar tipik değerler, sizinkiler değil. Kendi değerlerinizi ayarlara girin.
+d_cost_since	%1$s tarihinden beri kaydediliyor.
+d_cost_none	Henüz çalışma süresi kaydedilmedi.
+d_cost_around	Gece gündüz çalışsa 30 günde yaklaşık %1$s olurdu.
+d_cost_thousand	1.000 oyun saati yaklaşık %1$s tutar.
+d_cost_extra	Bilgisayarın zaten açık olacağı sürede yalnızca %1$s W sayılır.
+wg_title	Ana ekran araç takımı
+wg_hint	Uygulamayı açmadan bilgisayarının ne yaptığını ana ekranda gösterir. Orada boş bir yere basılı tutup Widget’lar’a dokunarak SIA Remote’u da arayabilirsin.
+wg_add	Araç takımı ekle
+wg_one	Araç takımı %1$d
+wg_pc	Bilgisayar
+wg_all	Her şey bir bakışta
+wg_main	Ana bilgisayar
+wg_button	Başlatma ve durdurma düğmesi
+wg_button_ach	Araç takımı başarımları yalnızca durdurabilir. Uygulama önce sorduğu için orada başlatılırlar.
+wg_clear	Saydamlık
+wg_size	Yazı boyutu
+wg_games	En fazla oyun sayısı
+wg_order	Oyunların sırası
+wg_order_soon	Önce bitmek üzere olanlar
+wg_order_far	Önce en az ilerleyenler
+wg_order_pc	Bilgisayardaki gibi
+wg_value	Her oyunun yanındaki sayı
+wg_value_share	Yüzde
+wg_value_hours	Saat ve hedef
+wg_value_left	Kalan saat
+wg_fill	Kapaklar ilerlemeyle dolar
+wg_name	Bilgisayarın adı
+wg_time	Sayıların saati
+wg_refresh	Yenileme düğmesi
+wg_now	Şimdi yenile
+wg_tap	Dokununca açılır
+wg_tap_page	İlgili sayfa
+wg_tap_home	Başlangıç sayfası
+wg_every	Yeni sayıları getir
+wg_every_hint	Android pil tasarrufu için bunu bazen biraz kaydırır. Anında bildirimler açıksa onlar da araç takımını güncel tutar.
+wg_never	Yalnızca dokununca
+wg_spare	Pil azken duraklat
+wg_off	Bilgisayara ulaşılamıyor
+wg_as_of	Durum: %1$s
+wg_loading	Yükleniyor …
+wi_closed	Uygulamanın verilerine erişim yok. Nedenini görmek için dokunun.
+wi_like_app	Uygulama gibi
+wi_spare	Düşük Güç Modunda duraklat
+wi_how	Ana ekranda boş bir yeri basılı tutun, Düzenle'ye, sonra Araç Takımı Ekle'ye dokunun ve SIA Remote'u arayın. Sonra widget'ı basılı tutup “Araç Takımını Düzenle”yi seçin: her birinin kendi ayarları vardır.
+wi_buttons	Düğmeler uygulamayı açmadan çalışır. Widget başarımları yalnızca durdurabilir; başlatma uygulamada kalır, çünkü orada önce sorulur.
+wi_every_hint	Widget bilgisayarınıza kendisi sorar, 30 dakikada bir ya da seçtiğiniz gibi. Tam anı iOS belirler. Uygulama açıkken sayılarını ona iletir.
+wi_ready	Hazır
+wi_unsure	Boş kalabilir
 ch_title	Mesajlaşma
 ch_hint	PC'den telefonlara ve geri yazın, birebir ya da grup olarak. Kimsenin ihtiyacı yok. Yine de burada.
 ch_empty	Henüz kimse yok. Bir telefon eşleştirin ve orada mesajlaşmayı bir kez açın.
@@ -770,7 +973,7 @@ ch_safe_3	Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün
 ch_safe_4	Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
 ch_safe_5	Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
 ch_off_pc	Mesajlaşma PC'de kapalı.
-ch_missing	PC mesajlaşmayı sunmuyor. 4.9.6 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
+ch_missing	PC mesajlaşmayı sunmuyor. 2.5.8 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
 ch_note_one	Yeni mesaj
 ch_note_from	Yeni mesaj: %1$s
 ch_note_many	Yeni mesajlar: %1$s
@@ -788,8 +991,13 @@ chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
 chat_key_days	Yeni mektup anahtarı
 chat_keep_days	Bu cihazdaki mesajları silme süresi
 ch_sync	Tüm cihazlarda aynı ayarlar
-ch_sync_hint	Burada bir ayarı değiştirdiğinizde diğerlerinde de değişir: mesajlaşmada ve aşağıda seçtiğiniz her şeyde. Tasarım, renkler, oturumlar ve klasörler her zaman her cihazın kendisinde kalır. Her cihaz katılıp katılmayacağını size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 5.3.5 sürümü gerekir.
+ch_sync_hint	Burada bir ayarı değiştirdiğinizde diğerlerinde de değişir: mesajlaşmada ve aşağıda seçtiğiniz her şeyde. Tasarım, renkler, oturumlar ve klasörler her zaman her cihazın kendisinde kalır. Bilgisayarınız ile telefonları arasında bu baştan açıktır (önerilir); diğer her cihaz size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 2.9.7 sürümü gerekir.
 ch_sync_ask	“%1$s” tüm cihazlarda aynı ayarları istiyor. Bu cihazla katılmak ister misiniz? Buradaki ayarlar değişebilir, tasarım değişmez.
+ch_sync_new	Bu telefon artık bilgisayarınızla aynı ayarlara sahip. Tasarım ve renkler burada olduğu gibi kalır.
+ch_sync_ok	Tamam, böyle kalsın
+ch_sync_undo	Geri al ve ayrıl
+chat_sync_pick	Nelerin paylaşılacağını seç
+chat_sync_pick_sub	Ve hangi cihazların katıldığını gör
 ch_sync_yes	Katıl
 ch_sync_no	Hayır, teşekkürler
 ch_sync_in	Katılıyor
@@ -862,71 +1070,18 @@ net_ip_none	bulunamadı
 net_ip_copied	Adres kopyalandı
 net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
 net_ip_share	Bu telefonun adreslerini PC'de göster
-net_old_pc	Bunun için PC programı v5.2.3 veya daha yeni olmalı.
-d_places	Sıradaki yerler
-d_place_up	▲ %1$s (%2$s tarihinden beri)
-d_place_down	▼ %1$s (%2$s tarihinden beri)
-d_place_same	%1$s tarihinden beri aynı
-d_place_estimated	Sıran, saatlerin ve zirvedeki oyuncular üzerinden tahmin edildi. Bir gün boyunca yükseldiğinde gerçek hızın sayılır.
-d_place_measured	%1$s tarihinden beri gerçek yükselişinden hesaplandı.
-d_area_country	Ülke
-d_area_region	Bölge
-d_area_world	Dünya
-d_rank_ladder	Steam Ladder, %1$s: senden %2$s biliyor.
-d_ladder_ask	Steam Ladder'a yeniden sor
-d_ladder_fresh	Steam Ladder saatlerini en erken şu saatte yeniden okur: %1$s.
-d_ladder_wait	Yeniden sorabileceğin saat: %1$s.
-d_ladder_asking	Steam Ladder'a soruluyor …
-d_ladder_limit	Sınır: son bir saatte %2$s istekten %1$s tanesi kullanıldı.
-d_ladder_key	Steam Ladder anahtarı kabul etmiyor.
-d_ladder_unknown	Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.
-d_ladder_throttled	Steam Ladder ara istiyor. Uygulama daha sonra yeniden dener.
-d_ladder_network	Steam Ladder'a şu anda ulaşılamıyor.
-boom_name	Kendini imha modu
-boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
-boom_warning_real	DİKKAT! Bu mod YÜKLÜ TÜM OYUNLARI GERÇEKTEN, HEPSİNİ AYNI ANDA başlatır!! (Sizde: %1$s oyun)
-boom_warning_both	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama, %2$s tanesi GERÇEKTEN)
-boom_real_note	Gerçek oyunlar pencere, grafik ve sesle açılır. Durdurunca kapatılırlar, gerekirse zorla: kaydedilmemiş ilerleme kaybolur.
-boom_safe_title	Oh be, şanslısın!
-boom_safe_text	Bu modu uzaktan başlatamazsınız. Bilgisayarınız yaşamaya devam ediyor.
-boom_safe_how	Gerçekten isteyen bilgisayarda izin vermeli: Ayarlar → Oynama süresi → Kendini imha modu.
-boom_safe_ok	Yaşasın
-boom_text	Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın.
-boom_unproven	Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
-boom_ram	Gereken bellek: yaklaşık %1$s GB. Şu an boş: %2$s / %3$s GB.
-boom_wait	“Başlat” %1$s sonra açılır. Bu sürede her şeyi kaydedin.
-boom_open	“Başlat” açıldı. Her şey kaydedildi mi?
-boom_go	Hepsini başlat
-boom_stop	İmhayı durdur
-boom_live	%1$s / %2$s çalışıyor, %3$s başarısız, %4$s GB bellek boş
-boom_clearing	Hazırlanıyor: çalışan oyunlar kapanıyor, ayarlar yedekleniyor …
-boom_stopping	İmha sona eriyor. Tüm oyunlar kapanıyor …
-boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
-boom_crash_app	Geçen sefer program hayatta kalamadı.
-boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
-boom_seen	Anladım
-cards_open	Koleksiyon kartları
-cards_start	Toplamayı başlat
-cards_stop	Toplamayı durdur
-cards_title	Kalan tüm kartları topla
-cards_loading	Rozet sayfanız okunuyor …
-cards_stopping	Kart toplama duruyor …
-cards_hint	Hâlâ kart düşürebilecek tüm oyunları sırayla işler, her birini son kartıyla kapatır ve sıradakini başlatır. Birden fazla oyun açıkken Steam neredeyse hiç kart vermez, bu yüzden oyunlar tek tek çalışır.
-cards_hold_note	Kartlar toplanırken Oynama süresi ve Başarımlar duraklar, sonra kendiliğinden devam eder.
-cards_state_warm	ısınıyor, %1$s kaldı
-cards_state_next	sonraki kart yaklaşık %1$s sonra
-cards_state_soon	sonraki kart her an gelebilir
-cards_state_wait	bekliyor
-cards_sum	Oyun: %1$s · kalan kart: %2$s
-cards_sum_time	hepsi yaklaşık %1$s içinde biter
-cards_sum_now	bu turda gelen: %1$s
-cards_sum_paused	duraklatıldı
-cards_came	Gelen kartlar
-cards_came_none	Henüz kart gelmedi.
-cards_none	Açık kart yok.
-cards_paused	Kartlar toplanırken duraklatıldı
-cards_login	PC henüz web üzerinden Steam'e giriş yapmadı. Bunu Ücretsiz paketler altında yapabilirsiniz.
-cards_col_drops	Kalan kart
+net_old_pc	Bunun için PC programı v2.8.5 veya daha yeni olmalı.
+sp_sale	Envanter satışı
+sp_state	%2$s ilandan %1$s tanesi verildi
+sp_next	sıradaki %1$s sonra
+sp_rest	molada, %1$s sonra devam eder
+sp_full	seni bekliyor: Steam uygulamasında onaylanacak %1$s ilan var, %2$s altına inince sürer
+sp_held	duraklatıldı
+sp_left	yaklaşık %1$s kaldı
+sp_hold	Duraklat
+sp_go_on	Devam et
+sp_every	%1$s saniyede bir
+sp_title	Hız
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

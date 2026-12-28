@@ -1,4 +1,4 @@
-"""Texts of "keep the PC awake, put it to sleep afterwards" (v5.1.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "keep the PC awake, put it to sleep afterwards" (v2.7.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

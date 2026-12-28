@@ -4,7 +4,7 @@
 
 把視窗想像成汽車的儀表板。命令列是遙控鑰匙，伺服器模式則是沒有儀表板的同一具引擎。
 
-> 僅 Python 程式（自 3.9.8 起），支援 Windows、macOS 和 Linux。設定和進度與視窗相同。
+> 僅 Python 程式（自 1.5.5 起），支援 Windows、macOS 和 Linux。設定和進度與視窗相同。
 
 ## 命令在哪裡？
 
@@ -33,7 +33,7 @@
 | `steam-idle log` | 顯示最新的記錄 |
 | `steam-idle remote on` | 開啟手機遙控，顯示位址、代碼和 QR Code |
 | `steam-idle relay show` | 外出時的手機遙控：還有 `setup`、`test`、`on`、`off`、`remove` |
-| `steam-idle relay pair` (5.1.0) | 可從任何地方配對手機的 QR 碼（`--no-qr`：僅連結） |
+| `steam-idle relay pair` (2.7.2) | 可從任何地方配對手機的 QR 碼（`--no-qr`：僅連結） |
 | `steam-idle notify-test` | 向 Discord、Telegram、Home Assistant 或自己的位址傳送測試訊息（`discord`、`telegram`、`home`、`web`） |
 | `steam-idle phones` | 列出已配對的手機；對單支手機還可用 `role`、`rename` 和 `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 列出設定或變更一項 |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 其餘內容都來自設定；`steam-idle serve --help` 列出僅對單次執行有效的選項。如果 Steam 關閉或登出，伺服器會暫停，之後自動繼續。*Ctrl+C* 或 `steam-idle quit` 可乾淨地結束。
 
-`steam-idle serve playtime --playlist "Name"` 依名稱啟動播放清單。`paid` 只使用付費遊戲，`library` 使用整個收藏庫。 (4.5.1) `free` 只執行免費遊戲,`free-first` 和 `paid-first` 依序執行兩類。 `touch` 讓每款遊戲執行幾分鐘。 (5.4.1)
+`steam-idle serve playtime --playlist "Name"` 依名稱啟動播放清單。`paid` 只使用付費遊戲，`library` 使用整個收藏庫。 (2.0.8) `free` 只執行免費遊戲,`free-first` 和 `paid-first` 依序執行兩類。 `touch` 讓每款遊戲執行幾分鐘。 (3.0.3)
 
 在 Linux 上自動啟動：將以下內容儲存為 `~/.config/systemd/user/steam-idle.service`，然後執行 `systemctl --user enable --now steam-idle`。
 

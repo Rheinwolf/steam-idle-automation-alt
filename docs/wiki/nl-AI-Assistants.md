@@ -6,7 +6,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 
 Zie MCP als een universeel stopcontact: het programma is het stopcontact, elke AI-app brengt dezelfde stekker mee.
 
-> Sinds 3.5.3.
+> Sinds 1.1.0.
 
 ## Inschakelen (2 klikken)
 
@@ -16,7 +16,7 @@ Zie MCP als een universeel stopcontact: het programma is het stopcontact, elke A
 
 Laat het programma open: de AI praat ermee zolang het draait. Is het dicht, dan krijgt de AI een duidelijk antwoord „start het programma”.
 
-Sinds 3.9.9 verbindt Claude via een eigen kleine extensie. Die start of blokkeert het programma nooit en kan dus geen update tegenhouden. Het nieuwste bestand zit in elke release (*Claude extension*, `.mcpb`).
+Sinds 1.5.6 verbindt Claude via een eigen kleine extensie. Die start of blokkeert het programma nooit en kan dus geen update tegenhouden. Het nieuwste bestand zit in elke release (*Claude extension*, `.mcpb`).
 
 **Andere manier: als plugin (Claude Code, tabblad Code):** In Claude: + → Plugins → Marketplace toevoegen, plak `Rheinwolf/steam-idle-automation`, dan Installeren. Of in een terminal: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 

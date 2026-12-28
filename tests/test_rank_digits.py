@@ -1,4 +1,4 @@
-"""The total playtime with up to 20 decimals (v5.1.4). The phone apps read the same file."""
+"""The total playtime with up to 20 decimals (v2.7.6). The phone apps read the same file."""
 import json
 import tempfile
 import unittest

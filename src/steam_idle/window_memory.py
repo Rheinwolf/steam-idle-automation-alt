@@ -157,7 +157,7 @@ def restore_rect(saved: WindowState, monitors: list[Monitor], min_w: int = 640,
 
 
 def last_place(saved: Optional[WindowState], monitors: list[Monitor]) -> tuple[int, int, int, int]:
-    """v4.5.6: what a pop-up is centred over while the window itself is not on the screen.
+    """v2.1.3: what a pop-up is centred over while the window itself is not on the screen.
 
     Where the window was: the whole monitor when it was maximized. Never saved, or its monitor is gone:
     the main monitor.

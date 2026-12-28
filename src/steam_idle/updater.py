@@ -1,14 +1,14 @@
 """Update check of the PC program.
 
-Until v4.7.0 a second program for the PC (Flutter/Dart) was in the same GitHub release. This one only
+Until v2.2.8 a second program for the PC (Flutter/Dart) was in the same GitHub release. This one only
 looks at its own files and its own section of the release notes. The update files keep ``Python-Tkinter`` in their
-name, because every version up to v5.0.8 looks for it; the release page shows them without it. Since v5.0.9 the program
+name, because every version up to v2.7.0 looks for it; the release page shows them without it. Since v2.7.1 the program
 finds them under either name.
 
 Release notes have one ``## `` heading per program, ``## 🖥️ Desktop app <!-- python -->`` is ours; :func:`edition_notes`
 returns that part. What concerns everybody stands once under ``## ✨ Desktop app + phone app <!-- in both programs -->``.
-The comments carry the words that this and every older version looks for (up to v4.7.8 they were the visible heading);
-:func:`release_notes` puts the shared section in front (v3.9.3) and drops the comments.
+The comments carry the words that this and every older version looks for (up to v2.4.0 they were the visible heading);
+:func:`release_notes` puts the shared section in front (v1.5.0) and drops the comments.
 """
 
 from __future__ import annotations
@@ -33,9 +33,9 @@ REPO = "Rheinwolf/steam-idle-automation"
 RELEASES_API_URL = f"https://api.github.com/repos/{REPO}/releases?per_page=20"
 RELEASES_URL = f"https://github.com/{REPO}/releases/latest"
 
-OTHER_EDITION = "flutter-dart"  # files of the second PC program, up to v4.7.0 (going back to an old version sees them)
+OTHER_EDITION = "flutter-dart"  # files of the second PC program, up to v2.2.8 (going back to an old version sees them)
 NOTES_MARKER = "python"         # word in the heading of our section of the notes
-SHARED_MARKER = "in both programs"  # in the heading of the changes everybody gets (since v3.6.4)
+SHARED_MARKER = "in both programs"  # in the heading of the changes everybody gets (since v1.2.1)
 
 # Bounded numbers: a file or answer with an endless run of digits must neither take long nor break int().
 _VERSION_RE = re.compile(r"(?<!\d)(\d{1,9})\.(\d{1,9})(?:\.(\d{1,9}))?")
@@ -45,23 +45,23 @@ TRUSTED_HOSTS = ("github.com", "objects.githubusercontent.com", "release-assets.
 _SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,150}$")
 _DIGEST_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
 
-# v4.1.4: what to do while the files of the newest version are still being built
+# v1.7.1: what to do while the files of the newest version are still being built
 PREVIOUS, WAIT, EARLY = "previous", "wait", "early"
 UNFINISHED = (PREVIOUS, WAIT, EARLY)
 BUILD_HOURS = 6                 # a version without its files after this time is broken, not "being built"
 OPTIONS = {
     "update_unfinished": PREVIOUS,      # take the newest finished one | wait | take it as soon as our file is there
     "update_check_start": True,         # look right after the start
-    "update_check_plan": "every",       # v4.2.0 (update_watch): every ... | push = when told (update_push)
+    "update_check_plan": "every",       # v1.7.7 (update_watch): every ... | push = when told (update_push)
     "update_check_every": 6,
     "update_check_unit": "hours",       # minutes | hours | days | weeks | months
-    "update_push_rest_hours": 24,       # v4.2.8, push: look this often anyway
+    "update_push_rest_hours": 24,       # v1.8.5, push: look this often anyway
     "update_push_spread_seconds": 30,   # push: up to this long after the message, so not everybody comes at once
     "update_pending_minutes": 15,       # ... and this often while a new version is being built
     "update_log_language": "",          # change log: "" = language of the program
-    "update_log_others": False,         # change log: also the phone app (and the second PC program, up to v4.7.0)
+    "update_log_others": False,         # change log: also the phone app (and the second PC program, up to v2.2.8)
     "update_log_tests": False,          # change log: also the lines about new tests
-    # v4.2.0 (update_auto): off | load and tell | install by itself, and when that is welcome
+    # v1.7.7 (update_auto): off | load and tell | install by itself, and when that is welcome
     "update_mode": "load",
     "update_install_when": "unused",    # unused = our windows were not in front | away | no_games | start | now
     "update_quiet_minutes": 5,          # ... for this long
@@ -73,7 +73,7 @@ OPTIONS = {
     "update_min_age_hours": 0,          # let others try a new version first
     "update_min_gap_hours": 0,          # at least this long between two automatic updates
     "update_tell_after": True,          # say afterwards what was installed
-    # v4.6.3 (version_back): going back to an older version
+    # v2.2.0 (version_back): going back to an older version
     "update_back_updates": "stay",      # afterwards: stay = off, but still told | quiet = off | keep = as they are
     "update_back_backup": True,         # copy settings and lists first
     "update_back_keep": 5,              # so many copies
@@ -146,7 +146,7 @@ def safe_file_name(name: str) -> str:
 
 
 def parse_version(text: str) -> tuple[int, int, int]:
-    """``"v2.8.0"`` → ``(2, 8, 0)``; unknown text → ``(0, 0, 0)``."""
+    """``"v0.5.3"`` → ``(0, 5, 3)``; unknown text → ``(0, 0, 0)``."""
     m = _VERSION_RE.search(text or "")
     if not m:
         return (0, 0, 0)
@@ -164,23 +164,23 @@ class ReleaseInfo:
     notes: str = ""
     assets: dict[str, str] = field(default_factory=dict)  # file name → download URL
     digests: dict[str, str] = field(default_factory=dict)  # file name → SHA-256 (hex) from GitHub
-    unfinished: bool = False    # v4.1.4: a "pre-release" on GitHub, its files are still being built
+    unfinished: bool = False    # v1.7.1: a "pre-release" on GitHub, its files are still being built
     published: str = ""         # 2026-12-22T04:42:05Z
 
     def asset_for(self, kind: str, arm64: Optional[bool] = None) -> Optional[tuple[str, str]]:
         """Returns ``(name, url)`` of this edition's file, ``kind`` = ``"Setup"``, ``"Portable"`` or ``"Update"``.
 
         ``"Update"`` is the program folder as a zip (``…-windows-x64-Update.zip``)
-        that the built-in updater swaps in without a Setup (v3.6.8).
+        that the built-in updater swaps in without a Setup (v1.2.5).
 
         The native Windows ARM64 build (``…-windows-arm64-…``) only updates to
-        ARM64 files, every other build never picks them (v3.6.1). Since v3.6.7
+        ARM64 files, every other build never picks them (v1.1.8). Since v1.2.4
         ``"Setup"`` is the one ``…-Windows-Setup.exe`` (both programs, both
         architectures); the program's own Setup is only used without it.
         """
         want_arm = is_windows_arm64_build() if arm64 is None else arm64
         if kind == "Setup":
-            # v3.6.7: ONE Windows Setup for both programs and both architectures
+            # v1.2.4: ONE Windows Setup for both programs and both architectures
             # (it picks x64/ARM64 itself and pre-selects the installed programs).
             for name, url in self.assets.items():
                 if name.lower().endswith("-windows-setup.exe"):
@@ -249,7 +249,7 @@ def _section(body: str, marker: str) -> tuple[str, str]:
 def release_notes(body: str, marker: str = NOTES_MARKER) -> str:
     """What the update window shows: the shared changes first, then this edition's own.
 
-    v3.9.3: since v3.6.4 shared changes are written only once, in their own
+    v1.5.0: since v1.2.1 shared changes are written only once, in their own
     section. The window still cut out this edition's section alone and so
     mostly said "No individual changes". The download hint ("Single files …")
     is no news and is left out.
@@ -292,7 +292,7 @@ def parse_release(data: dict) -> ReleaseInfo:
 
 @dataclass
 class Look:
-    """What a look at GitHub found (v4.1.4)."""
+    """What a look at GitHub found (v1.7.1)."""
     offer: Optional[ReleaseInfo] = None         # the version to change to, its file for this copy is there
     building: Optional[ReleaseInfo] = None      # an even newer one whose files are still being built
     releases: list[ReleaseInfo] = field(default_factory=list)   # newest first
@@ -329,7 +329,7 @@ def choose(releases: list[ReleaseInfo], current: str, has_file: Callable[[Releas
            unfinished: str = PREVIOUS, now: Optional[datetime] = None) -> Look:
     """The newest finished version, and the one that is still being built.
 
-    A release is on GitHub 10 to 30 minutes before its files are. Until v4.1.3 the program only
+    A release is on GitHub 10 to 30 minutes before its files are. Until v1.7.0 the program only
     knew the newest one and could offer nothing but the download page during that time.
     """
     newer = [r for r in releases if is_newer(r.version, current)]
@@ -383,7 +383,7 @@ def download(url: str, name: str, progress: Optional[Callable[[int, int], None]]
              opener: Callable[..., object] = urllib.request.urlopen) -> Path:
     """Downloads ``url`` into a new private temp folder and returns the file path.
 
-    Security (v3.2.8): only HTTPS addresses on GitHub are fetched, the file name
+    Security (v0.8.4): only HTTPS addresses on GitHub are fetched, the file name
     cannot point outside the folder, the folder is fresh (nothing can be planted
     there beforehand) and, when GitHub reports a SHA-256 checksum for the file,
     the download must match it or it is deleted and :class:`UpdateVerifyError`

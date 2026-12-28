@@ -1,4 +1,4 @@
-"""Texts of the card sweep (v5.4.2) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the card sweep (v3.0.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``. The phone apps get the rows in ``PHONE`` from here
 (``packaging/cards_l10n.py``), so both sides use the same words.

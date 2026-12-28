@@ -11,55 +11,56 @@
 | `config.json` | 모든 설정 |
 | `done.json` / `achievements_done.json` | 완료한 게임(멈췄다가 이어 갈 수 있도록) |
 | `claimed_free.json` | 받은/건너뛴 무료 패키지, 활성화 카운터 |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam 상점 데이터 캐시; `free_cache.json`과 `appdetails_cache.json`은 한 줄에 한 항목씩 읽기 쉽게 저장 (3.3.8) |
-| `steam_catalog.json` (3.6.2) | 모든 캐시, 전용 폴더에 저장(기본값 `<데이터 폴더>\cache`, 설정에서 변경 가능). 3.6.2 신규: `steam_catalog.json` = Steam의 모든 앱과 도전 과제 수 |
-| `steam_cache.db` (3.7.4) | 캐시 폴더의 SQLite 파일 하나에 모든 캐시(카탈로그, 프로필 확인, Free Packages 검색, 상점 세부 정보, 가격, 태그, 라이선스 종류); 위의 JSON 캐시는 한 번 가져온 뒤 삭제됩니다. *설정 → 캐시 관리*: 새로 고침, 삭제, JSON 내보내기, 메모리만 |
-| `store_pictures.db` (4.5.7) | 게임 이미지 (Steam, SteamGridDB) |
-| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 게임 목록, Steam 가족, 찜 목록, 보관함, 장터 가격, 교환 봇 재고, 최신 모드 버전 |
-| `ping_history` / `steam_cache.db` (4.7.2) | 핑 기록. 휴대폰과 PC가 서로 응답하는 데 걸린 시간입니다. 휴대폰 앱에 표시됩니다. 여기에만 있으므로 '새로 고침'은 아무것도 바꾸지 않으며 삭제하면 되돌릴 수 없습니다. |
-| `net_history` / `steam_cache.db` (5.2.3) | 인터넷 끊김: 시작, 끝, 길이, Steam과 비교한 결과. 여기에만 있으므로 삭제하면 되돌릴 수 없습니다. |
-| `store_pictures.db` (4.1.7) | Steam 상점 전체의 이미지, 켠 경우에만 |
-| `family.json` (4.1.2) | Steam 가족: 구성원, 공유 게임, 마지막 플레이 |
-| `changelog_cache` / `steam_cache.db` (4.5.6) | 변경 기록, GitHub에서 불러옴 |
-| `steam_packages` / `steam_cache.db` (4.6.2) | 패키지 카탈로그: Steam의 모든 패키지: 이름, 가격, 내용, 상점 밖의 것도 포함. 새로 고침은 가격과 변경 사항만 물어보고 아무것도 삭제하지 않습니다. |
-| `price_history` / `steam_cache.db` (4.7.6) | 가격 추이: 아이템의 예전 가격과 보관함의 가치. 새로 고침은 오래된 것으로 표시만 하고 다음에 볼 때 Steam에 다시 묻습니다. 사라지는 것은 없습니다. |
-| `inventory_log` / `steam_cache.db` (4.7.8) | 보관함 기록: 각 아이템이 언제 몇 개 있었는지와 가격입니다. 여기에만 있으므로 “새로 고침”은 아무것도 바꾸지 않고, 삭제하면 되돌릴 수 없습니다. |
-| `market_catalog` / `steam_cache.db` (4.7.6) | Steam 장터: Steam 장터의 모든 아이템과 가격, 등록 수. 새로 고침은 장터를 다시 훑으며 아무것도 삭제하지 않습니다. |
-| `market_history.db` (4.8.2) | 시장의 가격 기록: Steam 시장의 모든 아이템이 예전에 얼마였는지, 별도 파일(market_history.db)에 보관합니다. 새로 고치면 없는 것을 이어서 불러옵니다. |
-| `card_swaps` / `steam_cache.db` (5.0.3) | 내 친구 목록과 비교한 사람들의 트레이딩 카드. |
-| `market_watch.json` (4.9.9) | 관심 목록 / 가격 알림 |
-| `own_games.json` (4.1.5) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam 상점 데이터 캐시; `free_cache.json`과 `appdetails_cache.json`은 한 줄에 한 항목씩 읽기 쉽게 저장 (0.9.5) |
+| `steam_catalog.json` (1.1.9) | 모든 캐시, 전용 폴더에 저장(기본값 `<데이터 폴더>\cache`, 설정에서 변경 가능). 1.1.9 신규: `steam_catalog.json` = Steam의 모든 앱과 도전 과제 수 |
+| `steam_cache.db` (1.3.1) | 캐시 폴더의 SQLite 파일 하나에 모든 캐시(카탈로그, 프로필 확인, Free Packages 검색, 상점 세부 정보, 가격, 태그, 라이선스 종류); 위의 JSON 캐시는 한 번 가져온 뒤 삭제됩니다. *설정 → 캐시 관리*: 새로 고침, 삭제, JSON 내보내기, 메모리만 |
+| `store_pictures.db` (2.1.4) | 게임 이미지 (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | 게임 목록, Steam 가족, 찜 목록, 보관함, 장터 가격, 교환 봇 재고, 최신 모드 버전 |
+| `ping_history` / `steam_cache.db` (2.3.3) | 핑 기록. 휴대폰과 PC가 서로 응답하는 데 걸린 시간입니다. 휴대폰 앱에 표시됩니다. 여기에만 있으므로 '새로 고침'은 아무것도 바꾸지 않으며 삭제하면 되돌릴 수 없습니다. |
+| `net_history` / `steam_cache.db` (2.8.5) | 인터넷 끊김: 시작, 끝, 길이, Steam과 비교한 결과. 여기에만 있으므로 삭제하면 되돌릴 수 없습니다. |
+| `store_pictures.db` (1.7.4) | Steam 상점 전체의 이미지, 켠 경우에만 |
+| `family.json` (1.6.9) | Steam 가족: 구성원, 공유 게임, 마지막 플레이 |
+| `changelog_cache` / `steam_cache.db` (2.1.3) | 변경 기록, GitHub에서 불러옴 |
+| `steam_packages` / `steam_cache.db` (2.1.9) | 패키지 카탈로그: Steam의 모든 패키지: 이름, 가격, 내용, 상점 밖의 것도 포함. 새로 고침은 가격과 변경 사항만 물어보고 아무것도 삭제하지 않습니다. |
+| `price_history` / `steam_cache.db` (2.3.8) | 가격 추이: 아이템의 예전 가격과 보관함의 가치. 새로 고침은 오래된 것으로 표시만 하고 다음에 볼 때 Steam에 다시 묻습니다. 사라지는 것은 없습니다. |
+| `inventory_log` / `steam_cache.db` (2.4.0) | 보관함 기록: 각 아이템이 언제 몇 개 있었는지와 가격입니다. 여기에만 있으므로 “새로 고침”은 아무것도 바꾸지 않고, 삭제하면 되돌릴 수 없습니다. |
+| `market_catalog` / `steam_cache.db` (2.3.8) | Steam 장터: Steam 장터의 모든 아이템과 가격, 등록 수. 새로 고침은 장터를 다시 훑으며 아무것도 삭제하지 않습니다. |
+| `market_history.db` (2.4.4) | 시장의 가격 기록: Steam 시장의 모든 아이템이 예전에 얼마였는지, 별도 파일(market_history.db)에 보관합니다. 새로 고치면 없는 것을 이어서 불러옵니다. |
+| `card_swaps` / `steam_cache.db` (2.6.5) | 내 친구 목록과 비교한 사람들의 트레이딩 카드. |
+| `friend_hours` / `steam_cache.db` (3.1.2) | 친구 목록과 친구들의 게임별 시간입니다. Steam이 모두에게 공개하는 내용만 담깁니다. |
+| `market_watch.json` (2.6.1) | 관심 목록 / 가격 알림 |
+| `own_games.json` (1.7.2) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
 | `window_python.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
-| `own_times.json` (4.0.7) | 직접 입력한 클리어 시간 |
-| `rank_hunter.json` (4.3.8) | 측정한 총 플레이 시간과 Steam Ladder의 마지막 응답; 확인할 때마다의 순위 (5.3.0) |
+| `own_times.json` (1.6.4) | 직접 입력한 클리어 시간 |
+| `rank_hunter.json` (1.9.5) | 측정한 총 플레이 시간과 Steam Ladder의 마지막 응답; 확인할 때마다의 순위 (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
-| `release_calendar.json` (5.1.9) | 출시 달력의 날짜, 이미 알린 내용, 알림을 끈 게임 |
-| `free_live.json` (4.2.7) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |
-| `phone_push.json` (4.3.1) | 대기 중인 푸시 메시지, 오늘 개수, 오프라인 알람 시각 |
-| `morning_report.json` (4.3.9) | 아침 인사 보고서용 라이브러리 기록과 마지막 보고서 |
-| `messenger.json`, `messenger_post.json` (4.9.6) | 메신저: 이 PC의 열쇠와 채팅(암호화됨), 아직 받는 사람을 기다리는 봉인된 편지 |
-| `rgb_restore.json` (4.5.2) | 되돌리기 위한 이전 PC 조명. 프로그램이 조명을 제어하는 동안에만 있음 |
-| `steam_login_profile/phone_login.json` (4.4.6) | 휴대폰으로 Steam 로그인: 이 로그인을 암호화해 저장하고 자동으로 갱신 |
+| `release_calendar.json` (2.8.1) | 출시 달력의 날짜, 이미 알린 내용, 알림을 끈 게임 |
+| `free_live.json` (1.8.4) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |
+| `phone_push.json` (1.8.8) | 대기 중인 푸시 메시지, 오늘 개수, 오프라인 알람 시각 |
+| `morning_report.json` (1.9.6) | 아침 인사 보고서용 라이브러리 기록과 마지막 보고서 |
+| `messenger.json`, `messenger_post.json` (2.5.8) | 메신저: 이 PC의 열쇠와 채팅(암호화됨), 아직 받는 사람을 기다리는 봉인된 편지 |
+| `rgb_restore.json` (2.0.9) | 되돌리기 위한 이전 PC 조명. 프로그램이 조명을 제어하는 동안에만 있음 |
+| `steam_login_profile/phone_login.json` (2.0.3) | 휴대폰으로 Steam 로그인: 이 로그인을 암호화해 저장하고 자동으로 갱신 |
 | `keys_redeemed.json` | 등록한 키, **가려짐** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | 휴대폰 리모컨 인증서 |
 | `steam_idle.log` (+ 조각) | 로그 파일 |
-| `self_destruct_….log` (5.0.4) | 자폭 모드: 다운 로그, 실행마다 하나 |
-| `self_destruct_backup/` (5.0.4) | 자폭 모드: 최근 세 번의 시작 전 설정, 목록, 데이터베이스 사본 |
-| `accounts/` (4.0.2) | 사용 중이 아닌 계정의 목록과 설정, 계정마다 폴더 하나, 비밀 정보는 암호화됨. `steam_backup/`에는 Steam 설정 백업이 있습니다. 이전 패키지에는 사용 중인 계정의 로그인 데이터만 들어 있습니다 |
-| `version_backups/`, `version_back_*.json` (4.6.3) | 이전 버전으로 되돌리기: 되돌리기 전에 설정과 목록 복사 |
-| `screenshots/` (4.0.6) | 삭제한 스크린샷의 백업(`shots_backup_dir`로 폴더 변경). 창작마당 항목 이름은 내 계정 없이 Steam에 물어보고 캐시에 저장합니다 |
-| `control_….json` (3.9.8) | 명령줄이 실행 중인 프로그램을 찾는 방법(포트와 일회용 키, 본인만 읽을 수 있으며 종료 시 삭제) |
+| `self_destruct_….log` (2.6.6) | 자폭 모드: 다운 로그, 실행마다 하나 |
+| `self_destruct_backup/` (2.6.6) | 자폭 모드: 최근 세 번의 시작 전 설정, 목록, 데이터베이스 사본 |
+| `accounts/` (1.5.9) | 사용 중이 아닌 계정의 목록과 설정, 계정마다 폴더 하나, 비밀 정보는 암호화됨. `steam_backup/`에는 Steam 설정 백업이 있습니다. 이전 패키지에는 사용 중인 계정의 로그인 데이터만 들어 있습니다 |
+| `version_backups/`, `version_back_*.json` (2.2.0) | 이전 버전으로 되돌리기: 되돌리기 전에 설정과 목록 복사 |
+| `screenshots/` (1.6.3) | 삭제한 스크린샷의 백업(`shots_backup_dir`로 폴더 변경). 창작마당 항목 이름은 내 계정 없이 Steam에 물어보고 캐시에 저장합니다 |
+| `control_….json` (1.5.5) | 명령줄이 실행 중인 프로그램을 찾는 방법(포트와 일회용 키, 본인만 읽을 수 있으며 종료 시 삭제) |
 | `savegames/`, `collections_backup/` | 백업 |
 | `location.json` (사용자별) | 어떤 데이터 폴더가 활성인지 |
 
-## 읽기 쉽고 정렬된 파일 (3.6.0)
+## 읽기 쉽고 정렬된 파일 (1.1.7)
 
 모든 JSON 파일은 한 줄에 한 항목씩 읽기 쉽게, A부터 Z, 0부터 무한대 순으로 정렬되어 저장됩니다(AppID는 숫자순: 9, 10, 100). 새 항목, 예를 들어 새로 확인한 게임은 끝이 아니라 제자리에 들어갑니다. 순서가 중요한 목록(컬렉션 규칙, 검색 결과, 시간 기록)은 순서를 유지합니다. 로그 파일은 바뀌지 않습니다.
 
-## 안전한 저장과 복구 (3.4.5)
+## 안전한 저장과 복구 (1.0.2)
 
 - 모든 파일은 먼저 고유한 이름의 임시 파일에 기록되고, 검사를 거친 뒤에야 교체됩니다. 프로그램이 멈추거나 정전, 디스크 공간 부족이 생겨도 이전 버전은 그대로 남습니다.
 - 저장할 때마다 마지막 정상 버전이 `<파일>.bak`으로 보관됩니다(파일당 1개). 시작할 때 파일이 손상되어 있으면 프로그램이 `.bak`에서 자동으로 복구하고, 손상된 파일은 `<파일>.corrupt`로 남겨 두며 알려 드립니다.
@@ -68,31 +69,31 @@
 ## 무엇이 어디로 가나요
 
 - 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder, GitHub(업데이트 확인)와만 통신합니다.
-- 업데이트에 푸시를 선택하면(4.2.8) ntfy.sh와도 통신합니다. IP 주소와 프로그램 버전을 볼 수 있으며, 그 밖에는 프로그램에서 아무것도 받지 않습니다.
+- 업데이트에 푸시를 선택하면(1.8.5) ntfy.sh와도 통신합니다. IP 주소와 프로그램 버전을 볼 수 있으며, 그 밖에는 프로그램에서 아무것도 받지 않습니다.
 - 텔레메트리 없음, 저희 쪽 계정 없음, 클라우드 없음.
 - 휴대폰 리모컨: 휴대폰 ↔ PC 직접, 암호화.
-- 밖에서 쓰는 휴대폰 리모컨(4.5.9, 설정한 경우에만): 봉인된 메시지가 자신의 Cloudflare 계정을 거칩니다. Cloudflare는 인터넷 주소, 시간, 크기를 보지만 내용은 볼 수 없습니다.
-- 인터넷과 IP 주소 (5.2.3): 이 PC가 어떤 주소에서 오는지 Cloudflare에 묻습니다. PC나 휴대폰에서 개요를 볼 때만 묻고, 다른 것은 보내지 않습니다.
-- 알림 – 휴대폰 앱에서 바로 (4.7.5): 알림은 선택 사항입니다. 앱이 직접 PC에 새 소식을 묻습니다. Apple 푸시 키를 본인의 Cloudflare 우편함에 넣은 경우에만 그 우편함이 이 iPhone의 푸시 주소를 저장하고, Apple이 게임 이름이 없는 짧은 일반 메시지를 전달합니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
-- 메신저 (4.9.6): 모든 메시지는 보내는 기기에서 봉인되고 받는 기기에서만 열립니다(X25519와 AES-256을 쓰는 HPKE, Ed25519 서명). Cloudflare도, 두 휴대폰 사이의 PC도 읽을 수 없습니다. PC는 누가 누구에게 언제, 대략 얼마나 썼는지 봅니다. Cloudflare는 무언가 지나간다는 것만 봅니다.
-- 프로그램 설정을 휴대폰에서 (5.3.6): **아직 PC에서만:** 표, 로그인, 버튼, 디자인, 그리고 스스로를 잠글 수 있는 몇 가지 항목입니다. 비밀번호와 키는 절대 전송되지 않으며, 휴대폰은 저장 여부만 봅니다. 나머지는 차례로 추가됩니다.
-- 메신저 (5.3.3): 같은 설정을 쓰면 참여한 기기끼리 설정을 서로 알려 주며, 모든 메시지처럼 봉인됩니다. 그 기기에서 직접 동의하지 않으면 어떤 기기도 참여하지 않습니다. 다만 참여한 기기는 오래된 메시지를 언제 지울지처럼 다른 기기의 설정도 바꿀 수 있습니다.
-- Discord, Telegram, Home Assistant 또는 내 주소로 보내는 알림(4.9.8, 직접 설정한 경우에만): 메시지는 PC에서 바로 전송됩니다. Discord와 Telegram은 내용을 읽을 수 있고 IP 주소를 봅니다. 게임 이름은 뺄 수 있습니다.
-- Epic, GOG, Prime Gaming의 무료 게임(5.0.2, 끌 수 있음): 앱은 Epic, GOG, Amazon의 공개 페이지를 로그인과 쿠키 없이 읽습니다. 스토어는 IP 주소를 볼 수 있고, Epic과 GOG는 국가를 나타내는 두 글자도 받습니다.
-- Steam Replay(5.0.6, 끌 수 있음): 연간 결산을 열면 앱이 Steam 로그인이나 Web API 키로 Steam에 Replay를 요청합니다. 요청은 Steam에만 전송되고 응답 내용은 저장하지 않습니다.
+- 밖에서 쓰는 휴대폰 리모컨(2.1.6, 설정한 경우에만): 봉인된 메시지가 자신의 Cloudflare 계정을 거칩니다. Cloudflare는 인터넷 주소, 시간, 크기를 보지만 내용은 볼 수 없습니다.
+- 인터넷과 IP 주소 (2.8.5): 이 PC가 어떤 주소에서 오는지 Cloudflare에 묻습니다. PC나 휴대폰에서 개요를 볼 때만 묻고, 다른 것은 보내지 않습니다.
+- 알림 – 휴대폰 앱에서 바로 (2.3.7): 알림은 선택 사항입니다. 앱이 직접 PC에 새 소식을 묻습니다. Apple 푸시 키를 본인의 Cloudflare 우편함에 넣은 경우에만 그 우편함이 이 iPhone의 푸시 주소를 저장하고, Apple이 게임 이름이 없는 짧은 일반 메시지를 전달합니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
+- 메신저 (2.5.8): 모든 메시지는 보내는 기기에서 봉인되고 받는 기기에서만 열립니다(X25519와 AES-256을 쓰는 HPKE, Ed25519 서명). Cloudflare도, 두 휴대폰 사이의 PC도 읽을 수 없습니다. PC는 누가 누구에게 언제, 대략 얼마나 썼는지 봅니다. Cloudflare는 무언가 지나간다는 것만 봅니다.
+- 프로그램 설정을 휴대폰에서 (2.9.8): **아직 PC에서만:** 표, 로그인, 버튼, 디자인, 그리고 스스로를 잠글 수 있는 몇 가지 항목입니다. 비밀번호와 키는 절대 전송되지 않으며, 휴대폰은 저장 여부만 봅니다. 나머지는 차례로 추가됩니다.
+- 메신저 (2.9.5): 같은 설정을 쓰면 참여한 기기끼리 설정을 서로 알려 주며, 모든 메시지처럼 봉인됩니다. 그 기기에서 직접 동의하지 않으면 어떤 기기도 참여하지 않습니다. 다만 참여한 기기는 오래된 메시지를 언제 지울지처럼 다른 기기의 설정도 바꿀 수 있습니다.
+- Discord, Telegram, Home Assistant 또는 내 주소로 보내는 알림(2.6.0, 직접 설정한 경우에만): 메시지는 PC에서 바로 전송됩니다. Discord와 Telegram은 내용을 읽을 수 있고 IP 주소를 봅니다. 게임 이름은 뺄 수 있습니다.
+- Epic, GOG, Prime Gaming의 무료 게임(2.6.4, 끌 수 있음): 앱은 Epic, GOG, Amazon의 공개 페이지를 로그인과 쿠키 없이 읽습니다. 스토어는 IP 주소를 볼 수 있고, Epic과 GOG는 국가를 나타내는 두 글자도 받습니다.
+- Steam Replay(2.6.8, 끌 수 있음): 연간 결산을 열면 앱이 Steam 로그인이나 Web API 키로 Steam에 Replay를 요청합니다. 요청은 Steam에만 전송되고 응답 내용은 저장하지 않습니다.
 
 ## 비밀 정보
 
 - **Steam 비밀번호:** 전혀 필요 없고 저장되지도 않습니다.
 - **그 밖의 모든 비밀 정보**(API 키, 휴대폰 페어링, AI 키, IsThereAnyDeal/SteamGridDB 키, 기억된 Steam 로그인): `config.json`에 AES-256-GCM으로 암호화(`sia1:…`). 마스터 키는 시스템 금고(Windows DPAPI, macOS 키체인, Linux Secret Service)에, 금고가 없으면 나만 읽을 수 있는 키 파일(`master_key.json`)에 있습니다. 로그는 키, 쿠키, 코드를 자동으로 숨깁니다.
-- **새 PC 또는 계정(3.7.9):** *설정 → 암호화 및 이사 → 이사 패키지 만들기*에서 비밀번호를 고르고, 데이터 폴더와 패키지를 복사한 뒤 새 PC에서 *이사 패키지 가져오기*를 누르세요.
+- **새 PC 또는 계정(1.3.6):** *설정 → 암호화 및 이사 → 이사 패키지 만들기*에서 비밀번호를 고르고, 데이터 폴더와 패키지를 복사한 뒤 새 PC에서 *이사 패키지 가져오기*를 누르세요.
 - `config.json`이나 설정 화면 스크린샷을 공유하지 마세요.
 
 ## 모두 삭제
 
 프로그램을 제거한 뒤 `Documents/Steam Idle Automation`과 마스터 키 폴더를 삭제하세요: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation`(및 키체인 항목 `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
-## steam_cache.db 들여다보기 (3.7.4)
+## steam_cache.db 들여다보기 (1.3.1)
 
 `steam_cache.db`는 평범한 SQLite 파일이라 어떤 SQLite 뷰어로도 열 수 있습니다. 무료 [DB Browser for SQLite](https://sqlitebrowser.org)가 잘 맞습니다:
 

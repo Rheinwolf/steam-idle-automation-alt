@@ -1,4 +1,4 @@
-"""Texts of the "Unlock pace" settings (v3.9.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the "Unlock pace" settings (v1.5.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

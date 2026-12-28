@@ -1,4 +1,4 @@
-"""v2.7.0: Free Packages list order, status tabs and the shared sort keys ."""
+"""v0.5.0: Free Packages list order, status tabs and the shared sort keys ."""
 
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ class StatusTabTests(unittest.TestCase):
 
 class ScanOrderTests(unittest.TestCase):
     def test_scan_sort_keeps_old_default(self) -> None:
-        # Default (most achievements, relevance) behaves exactly like before v2.7.0
+        # Default (most achievements, relevance) behaves exactly like before v0.5.0
         self.assertEqual(scan_sort_for("achievements_desc", ""), SORT_MOST_ACHIEVEMENTS)
         self.assertEqual(scan_sort_for("name_asc", ""), "")
         self.assertEqual(scan_sort_for("achievements_desc", "Released_DESC"), "Released_DESC")

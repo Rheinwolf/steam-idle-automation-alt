@@ -21,6 +21,7 @@ import io.github.rheinwolf.steamidle.remote.core.LogFetch
 import io.github.rheinwolf.steamidle.remote.core.LogPage
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
+import io.github.rheinwolf.steamidle.remote.core.Option
 import io.github.rheinwolf.steamidle.remote.core.OptionHits
 import io.github.rheinwolf.steamidle.remote.core.OptionMenu
 import io.github.rheinwolf.steamidle.remote.core.OptionPage
@@ -29,7 +30,11 @@ import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
+import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Heard
+import io.github.rheinwolf.steamidle.remote.core.Order
+import io.github.rheinwolf.steamidle.remote.core.Voice
 import io.github.rheinwolf.steamidle.remote.core.Ping
 import io.github.rheinwolf.steamidle.remote.core.PingHistory
 import io.github.rheinwolf.steamidle.remote.core.PingLog
@@ -38,6 +43,7 @@ import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.Reached
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadError
@@ -63,6 +69,7 @@ import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
+import io.github.rheinwolf.steamidle.remote.ui.Pictures
 import io.github.rheinwolf.steamidle.remote.watch.Letter
 import io.github.rheinwolf.steamidle.remote.watch.News
 import kotlinx.coroutines.CoroutineDispatcher
@@ -89,6 +96,8 @@ interface Phone {
     /** A VPN is on. */
     val vpn: Boolean get() = false
     suspend fun check() {}
+    /** Fresh numbers of a PC, for the widgets. */
+    suspend fun seen(pc: String, status: Status) {}
     /** The user reads this chat: its notification can go. */
     fun readChat(pc: String, chat: String) {}
     object None : Phone
@@ -104,7 +113,7 @@ class AppModel(
     var loaded by mutableStateOf(false); private set
     var pcs by mutableStateOf<List<Pc>>(emptyList()); private set
     var prefs by mutableStateOf(Prefs()); private set
-    /** The app before v4.8.8 was paired; this one cannot read its safe. */
+    /** The app before v2.5.0 was paired; this one cannot read its safe. */
     var oldApp by mutableStateOf(false); private set
     var message by mutableStateOf<String?>(null)
     /** The page a tapped notification asks for, until it is open. */
@@ -167,7 +176,7 @@ class AppModel(
         val old = prefs
         if (p.road != old.road) Api.forgetWays()
         Api.use(p)
-        prefs = p
+        prefs = p; Pictures.on = p.covers
         val chats = p.shared() != old.shared() || p.kept() != old.kept() || p.chatSyncWhat != old.chatSyncWhat
         viewModelScope.launch { withContext(disk) { store.save(p, old); if (sync) phone.sync() }; if (chats) syncChat() }
     }
@@ -193,8 +202,9 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         show(id)
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); optionDrafts = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
+        forget(); voiceHints = emptyList()
         termJob?.cancel(); terminal.reset()
         chat = null; chatError = ""; drafts.clear()
         viewModelScope.launch { val c = withContext(disk) { store.chat(id) }; if (openId == id) chat = c }
@@ -232,7 +242,7 @@ class AppModel(
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
             withContext(disk) { store.save(id, null); store.forgetChat(id) }
-            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, netRead = prefs.netRead - id))
+            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, partySeen = prefs.partySeen - id, netRead = prefs.netRead - id))
             withContext(disk) { phone.sync() }
             show(null)
             if (!prefs.overview) startPc?.let(::open)
@@ -252,6 +262,7 @@ class AppModel(
             val s = api(pc).status()
             if (openId != pc.id) return
             status = s; conn = Conn.Online; roadError = ""; fails = 0
+            viewModelScope.launch(disk) { phone.seen(pc.id, s) }
             if (s.host.isNotEmpty() && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os))
                 edit(pc.id) { it.copy(name = s.host, version = s.version, app = s.app, os = s.os) }
             val fresh = ping?.version != s.version // first contact, or the PC program was updated
@@ -325,13 +336,16 @@ class AppModel(
         loadFleet()
     }
 
-    // ---- the settings of the program (v5.3.6) ----
+    // ---- the settings of the program (v2.9.8) ----
     var optionMenu by mutableStateOf<OptionMenu?>(null); private set
     var optionPages by mutableStateOf<Map<String, OptionPage>>(emptyMap()); private set
     var optionHits by mutableStateOf<OptionHits?>(null); private set
     var optionError by mutableStateOf(""); private set
     /** What is on its way to the PC: shown at once, because the answer takes a moment through the mailbox. */
     var setting by mutableStateOf<Map<String, Any>>(emptyMap()); private set
+    /** v3.1.6: changed here, but not saved yet. The PC knows nothing of it before "Save". */
+    var optionDrafts by mutableStateOf<Map<String, Any>>(emptyMap()); private set
+    private var searched = ""
     private val oneByOne = Mutex()
     /** Changes when this phone gets other rights: then the PC shows it other settings. */
     val rights get() = current?.phone to status?.me?.role
@@ -347,11 +361,22 @@ class AppModel(
     }
 
     suspend fun loadOptionMenu() { val id = openId; options { api -> val got = api.optionMenu(); if (openId == id) optionMenu = got } }
-    suspend fun loadOptions(key: String) { val id = openId; options { api -> val got = api.optionPage(key); if (openId == id) optionPages += key to got } }
+    suspend fun loadOptions(key: String) { val id = openId; options { api ->
+        val waiting = optionDrafts
+        val got = if (waiting.isEmpty()) null else try { api.sendOptions(waiting, key, false) } catch (_: Refused) { null }
+        val page = got?.page ?: api.optionPage(key)
+        if (openId != id) return@options
+        optionPages += key to page
+        optionDrafts = still(waiting, got?.open.orEmpty())
+    } }
+
+    /** What waits after an answer: what the PC still calls open, and what was changed here in the meantime. */
+    private fun still(sent: Map<String, Any>, open: Set<String>) = optionDrafts.filter { (k, v) -> k in open || !Option.same(sent[k], v) }
 
     /** An empty search shows the menu again. */
     suspend fun findOptions(words: String) {
         val id = openId
+        searched = words.trim()
         if (words.isBlank()) { optionHits = null; optionError = ""; return }
         options { api -> val got = api.findOptions(words.trim()); if (openId == id) optionHits = got }
     }
@@ -359,6 +384,9 @@ class AppModel(
     /** Changes one setting on the PC. Returns the question that the PC wants answered first, or an empty text. */
     suspend fun setOption(key: String, value: Any, sure: Boolean = false): String {
         val pc = current ?: return ""
+        val group = optionPages.values.firstOrNull { p -> p.sections.any { s -> s.options.any { it.key == key && it.save } } }?.key
+            ?: optionHits?.pages?.firstOrNull { p -> p.third.any { it.key == key && it.save } }?.first
+        if (group != null) { draft(pc, group, key, value); return "" }
         setting += key to value
         try {
             return oneByOne.withLock {
@@ -376,6 +404,74 @@ class AppModel(
         }
     }
 
+    /** Keeps the change here, and shows what the page would look like with it: other options appear or go. */
+    private suspend fun draft(pc: Pc, group: String, key: String, value: Any) {
+        optionDrafts = Option.waiting(optionDrafts, key, value)
+        try {
+            oneByOne.withLock {
+                val sent = optionDrafts
+                if (openId != pc.id || sent[key] !== value) return // changed again meanwhile: that one asks
+                val got = api(pc).sendOptions(sent, group, false)
+                if (openId != pc.id) return
+                got.page?.let { optionPages += it.key to it; optionHits = optionHits?.with(it) }
+                optionDrafts = still(sent, got.open)
+            }
+        } catch (e: ApiError) {
+            if (openId != pc.id) return
+            message = reason(e)
+            if (e is Refused && optionDrafts[key] === value) optionDrafts -= key // the PC would not take it
+            if (e is SignedOut) failed(e)
+        }
+    }
+
+    /** The Save button (v3.1.6): all changes in one go. The PC then stops the games and begins again once. */
+    suspend fun saveOptions(group: String) {
+        val pc = current ?: return
+        try {
+            oneByOne.withLock {
+                val sent = optionDrafts
+                if (sent.isEmpty()) return
+                val got = api(pc).sendOptions(sent, group, true)
+                if (openId != pc.id) return
+                got.page?.let { optionPages += it.key to it }
+                optionDrafts = still(sent, got.open)
+                if (got.message.isNotEmpty()) message = got.message
+            }
+            if (searched.isNotEmpty()) findOptions(searched)
+        } catch (e: ApiError) {
+            if (openId == pc.id) { message = reason(e); if (e is SignedOut) failed(e) }
+        }
+    }
+
+    suspend fun dropOptions(group: String) {
+        optionDrafts = emptyMap()
+        if (group.isNotEmpty()) loadOptions(group)
+        if (searched.isNotEmpty()) findOptions(searched)
+    }
+
+    /** Presses a button of the PC's settings page (v3.1.5). */
+    suspend fun pressOption(key: String) {
+        val pc = current ?: return
+        try {
+            val got = oneByOne.withLock { api(pc).pressOption(key) }
+            if (openId != pc.id) return
+            got.page?.let { optionPages += it.key to it }
+            if (got.message.isNotEmpty()) message = got.message
+        } catch (e: ApiError) {
+            if (openId == pc.id) { message = reason(e); if (e is SignedOut) failed(e) }
+        }
+    }
+
+    /** The goals of the total playtime that are behind, and how their picture looks (PC v3.0.7+). */
+    val party: Party? get() = details?.optJSONObject("party")?.let(::Party)?.takeIf { it.reached.isNotEmpty() }
+    /** A goal of the last two weeks whose picture was not looked at yet. */
+    val freshGoal: Reached? get() = party?.fresh(prefs.partySeen[openId] ?: 0)
+
+    fun sawParty() {
+        val id = openId ?: return; val goal = party?.newest ?: return
+        if (goal.at > (prefs.partySeen[id] ?: 0)) set(prefs.copy(partySeen = prefs.partySeen + (id to goal.at)), sync = false)
+    }
+
     suspend fun loadDetails() { 
         val got = ask { it.details() } ?: return
         val all = got.optJSONObject("rank")
@@ -387,7 +483,7 @@ class AppModel(
     var askingLadder by mutableStateOf(false); private set
     val ladderAsk get() = details?.optJSONObject("rank")?.optJSONObject("ladder_ask")?.let(::LadderAsk)
 
-    /** null on a PC before v5.4.2 */
+    /** null on a PC before v3.0.4 */
     val cards get() = details?.optJSONObject("cards")?.let(::Cards)
     /** When the page was opened, in Unix seconds: what came after that stands out. */
     var cardsSince by mutableStateOf(0L); private set
@@ -425,12 +521,38 @@ class AppModel(
     suspend fun game(appid: Int) = ask { it.game(appid) }
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 
+    // ---- voice commands (v3.1.1) ----
+    /** The PC understands sentences, and this phone may do more than look. */
+    val voiceOn get() = has("voice") && can("game_toggle")
+    var heard by mutableStateOf<Heard?>(null); private set
+    var understanding by mutableStateOf(false); private set
+    var voiceHints by mutableStateOf<List<String>>(emptyList()); private set
+    private var voiceJob: Job? = null
+
+    suspend fun loadVoiceHints() { if (voiceHints.isEmpty()) ask { it.voiceHints() }?.let { voiceHints = it } }
+
+    /** Asks the PC what the [text] means. Nothing happens on the PC before [obey]. */
+    fun understand(text: String) {
+        forget()
+        if (text.isBlank()) return
+        understanding = true
+        voiceJob = viewModelScope.launch {
+            heard = ask { it.voice(text.trim().take(200), Voice.language(prefs)) }
+            understanding = false
+            if (heard == null && message == null) message = t("err_offline")
+        }
+    }
+
+    fun forget() { voiceJob?.cancel(); heard = null; understanding = false }
+
+    fun obey(order: Order) { forget(); act(order.action, order.extra, order.title) }
+
     // ---- commands ----
-    suspend fun command(name: String, extra: Map<String, Any> = emptyMap(), quiet: Boolean = false): Boolean {
+    suspend fun command(name: String, extra: Map<String, Any> = emptyMap(), quiet: Boolean = false, title: String = ""): Boolean {
         val pc = current ?: return false
         return try {
             val said = api(pc).action(name, extra)
-            if (!quiet) message = said.ifEmpty { t("sent") }
+            if (!quiet) message = listOf(title, said.ifEmpty { t("sent") }).filter { it.isNotEmpty() }.joinToString(": ")
             true
         } catch (e: ApiError) { sorry(e); false }
     }
@@ -446,7 +568,7 @@ class AppModel(
     /** The self-destruct mode while its timer runs: lives here, so turning the phone does not start the timer again. */
     var armed by mutableStateOf<Armed?>(null); private set
 
-    /** v5.4.0: the PC lets no phone start it. The green page lies over the app. */
+    /** v3.0.2: the PC lets no phone start it. The green page lies over the app. */
     var spared by mutableStateOf(false)
 
     fun arm() {
@@ -464,9 +586,9 @@ class AppModel(
         else viewModelScope.launch { command("boom_cancel", mapOf("token" to key.token), quiet = true) }
     }
 
-    fun act(name: String, extra: Map<String, Any> = emptyMap()) {
+    fun act(name: String, extra: Map<String, Any> = emptyMap(), title: String = "") {
         viewModelScope.launch {
-            command(name, extra)
+            command(name, extra, title = title)
             delay(600) // by then the PC shows it
             refresh()
             if (items.isNotEmpty()) load(0)
@@ -639,7 +761,7 @@ class AppModel(
         ask { it.pings(PingHistory.since(period, System.currentTimeMillis())) }?.let { if (prefs.pingPeriod == period) pingHistory = it }
     }
 
-    // ---- internet and addresses (v5.2.3) ----
+    // ---- internet and addresses (v2.8.5) ----
     /** What the PC says about it, null = not loaded. */
     var netBook by mutableStateOf<NetBook?>(null); private set
     var addresses by mutableStateOf<List<Address>?>(null); private set
@@ -695,11 +817,32 @@ class AppModel(
         }
     }
 
+    /** A tap on a widget: its PC and the page it shows, null = the first page of the PC. */
+    fun goTo(pc: String, page: Page?) {
+        viewModelScope.launch {
+            snapshotFlow { loaded }.first { it }
+            if (pcs.none { it.id == pc }) return@launch
+            if (openId != pc) open(pc)
+            jump = page
+        }
+    }
+
     /** Changes something in the messenger, then the letters go out. */
     fun talk(work: (ChatClient) -> Unit) {
         val c = chat ?: return
         viewModelScope.launch {
             try { withContext(disk) { work(c) } } catch (e: IOException) { message = e.message } // no room left on the phone
+            syncChat()
+        }
+    }
+
+    /** This phone goes its own way again, with what was set here before it took part by itself. */
+    fun undoSync() {
+        val c = chat ?: return
+        val was = c.now.sync.was.orEmpty()
+        viewModelScope.launch {
+            try { withContext(disk) { c.stopSync() } } catch (e: IOException) { message = e.message }
+            set(was.entries.fold(prefs) { p, (name, text) -> p.with(name, text) ?: p })
             syncChat()
         }
     }
@@ -767,7 +910,7 @@ class AppModel(
     /** The invitation tried last and the key made for it: when the answer gets lost, the same phone asks again and not a second one. */
     private var asked: Pair<RelayWay, String>? = null
 
-    /** Through the mailbox, from anywhere (v5.1.0). The PC never hears of the shared code, and this phone never learns it. */
+    /** Through the mailbox, from anywhere (v2.7.2). The PC never hears of the shared code, and this phone never learns it. */
     private suspend fun join(invite: RelayWay): Pc {
         val known = pcs.firstOrNull { it.relay?.url == invite.url && !it.gone }
         val key = asked?.takeIf { it.first == invite }?.second ?: known?.key?.ifEmpty { null } ?: random(32).b64()
@@ -849,7 +992,7 @@ class AppModel(
     // Stays at the very end: a quick phone runs this at once, and everything it touches must exist by then.
     init {
         viewModelScope.launch {
-            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; oldApp = old }
+            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; Pictures.on = p.covers; oldApp = old }
             Api.use(prefs)
             loaded = true
             startPc?.let { open(it) }

@@ -41,7 +41,7 @@ class Base(unittest.TestCase):
         return dict(self.got)
 
     def server(self, bridge, phones=None) -> remote_server.RemoteServer:
-        server = remote_server.RemoteServer(bridge, version="4.5.9", phones=phones)
+        server = remote_server.RemoteServer(bridge, version="2.1.6", phones=phones)
         info = remote_tls.CertStore(cfg.DATA_DIR).ensure("never", 30, "days", starting=False)
         server.start(free_port(), "ABCD2345", host="127.0.0.1", tls=info, pair_secret="secret")
         self.addCleanup(server.stop)

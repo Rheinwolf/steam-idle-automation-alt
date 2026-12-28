@@ -65,7 +65,7 @@ def call(port, method, path, token=None, body=None):
 class ServerTests(unittest.TestCase):
     def setUp(self):
         self.bridge = FakeBridge()
-        self.server = rs.RemoteServer(self.bridge, version="3.0.0", max_failures=3)
+        self.server = rs.RemoteServer(self.bridge, version="0.5.7", max_failures=3)
         self.port = free_port()
         self.server.start(self.port, "ABCD2345", host="127.0.0.1")
 
@@ -83,7 +83,7 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(man["display"], "standalone")
         status, ping = call(self.port, "GET", "/api/v1/ping")
-        self.assertEqual((status, ping["app"], ping["version"]), (200, "python", "3.0.0"))
+        self.assertEqual((status, ping["app"], ping["version"]), (200, "python", "0.5.7"))
 
     def test_api_needs_code_typed_any_way(self):
         self.assertEqual(call(self.port, "GET", "/api/v1/status")[0], 401)
@@ -156,7 +156,7 @@ class HelperTests(unittest.TestCase):
             self.assertFalse(ip.startswith("127."))
 
     def test_a_slow_name_lookup_does_not_hold_up_a_phone(self):
-        """v5.1.1: a Mac took five seconds for its own name."""
+        """v2.7.3: a Mac took five seconds for its own name."""
         free = threading.Event()
 
         def slow(*_a, **_k):
@@ -201,7 +201,7 @@ class HelperTests(unittest.TestCase):
 
 
 class PauseReasonTests(unittest.TestCase):
-    """``paused`` in the status (v4.3.5): the Steam Deck says why the games wait."""
+    """``paused`` in the status (v1.9.2): the Steam Deck says why the games wait."""
 
     def reason(self, mode="playtime", **over):
         return rs.pause_reason(mode, **{"own_play": False, "other": set(), "schedule": set(), **over})
@@ -263,7 +263,7 @@ class EventFeedTests(unittest.TestCase):
         self.assertEqual(feed.since(0)["seq"], 6)
 
     def test_ping_lists_capabilities(self):
-        info = rs.ping_info("python", "3.0.0")
+        info = rs.ping_info("python", "0.5.7")
         self.assertEqual(info["api"], 1)
         self.assertIn("action:playtime_start", info["capabilities"])
         self.assertIn("events", info["capabilities"])

@@ -6,7 +6,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 
 Think of MCP as a universal power socket: the program is the socket, every AI app brings the same plug.
 
-> Since 3.5.3.
+> Since 1.1.0.
 
 ## Turn it on (2 clicks)
 
@@ -16,7 +16,7 @@ Think of MCP as a universal power socket: the program is the socket, every AI ap
 
 Keep the program running: the AI talks to it while it is open. If it is closed, the AI gets a clear "please start the program" answer.
 
-Since 3.9.9 Claude connects through its own small extension. It never starts or locks the program, so it cannot block an update. The newest file is in every release (*Claude extension*, `.mcpb`).
+Since 1.5.6 Claude connects through its own small extension. It never starts or locks the program, so it cannot block an update. The newest file is in every release (*Claude extension*, `.mcpb`).
 
 **Another way: as a plugin (Claude Code, Code tab):** In Claude: + → Plugins → Add marketplace, paste `Rheinwolf/steam-idle-automation`, then Install. Or in a terminal: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 

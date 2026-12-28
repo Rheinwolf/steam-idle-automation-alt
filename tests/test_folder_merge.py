@@ -1,4 +1,4 @@
-"""v4.5.8: connecting an old data folder – both sides survive, and no hour counts twice."""
+"""v2.1.5: connecting an old data folder – both sides survive, and no hour counts twice."""
 import json
 import os
 import re

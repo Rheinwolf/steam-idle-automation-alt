@@ -1,4 +1,4 @@
-"""Texts of "updates in plain sight" (v4.7.3) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of "updates in plain sight" (v2.3.5) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 tb_ = boxes in the title bar (short!), un_ = notifications, uc_ = the card while the window is away.
 One row per text, languages in the order of ``LANGS``.

@@ -1,4 +1,4 @@
-"""Crash-safe storage + three-way merge (v3.4.5). Only artificial data in temporary folders."""
+"""Crash-safe storage + three-way merge (v1.0.2). Only artificial data in temporary folders."""
 
 from __future__ import annotations
 
@@ -196,7 +196,7 @@ class RecoveryTest(unittest.TestCase):
         return mock.patch.object(Path, "read_text", read)
 
     def test_a_file_in_use_for_a_moment_is_not_damaged(self) -> None:
-        """v4.7.4, seen on a real PC: a good file was called damaged and older values were used."""
+        """v2.3.6, seen on a real PC: a good file was called damaged and older values were used."""
         safe_store.atomic_write_json(self.path, {"v": 1})
         safe_store.atomic_write_json(self.path, {"v": 2})
         with self.held(3):
@@ -315,7 +315,7 @@ class ConcurrentProcessesTest(unittest.TestCase):
 
 
 class SettingsCompatibilityTest(unittest.TestCase):
-    """This program and the Flutter program (until v4.7.0): shared fixtures, unknown keys, interleaved saves."""
+    """This program and the Flutter program (until v2.2.8): shared fixtures, unknown keys, interleaved saves."""
 
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
@@ -423,7 +423,7 @@ class SettingsCompatibilityTest(unittest.TestCase):
     def test_save_failure_raises_and_leaves_file(self) -> None:
         self.copy_fixture("config_python_written.json")
         s = cfg.load_settings(self.path)
-        # Read after loading: on Windows the first load seals plain secrets (v3.6.5).
+        # Read after loading: on Windows the first load seals plain secrets (v1.2.2).
         before = self.path.read_text("utf-8")
         s.max_parallel = 3
         with mock.patch("steam_idle.safe_store.os.replace", side_effect=OSError("disk gone")):

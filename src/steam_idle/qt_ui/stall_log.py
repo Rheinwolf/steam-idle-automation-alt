@@ -1,4 +1,4 @@
-"""Writes into the log when the window stood still, and what it was doing then (v4.7.7).
+"""Writes into the log when the window stood still, and what it was doing then (v2.3.9).
 
 "Not responding" is over before anybody can look. So a small thread looks twice a second whether the window has
 been working on one thing for too long, and notes the lines of the program it is in.
@@ -25,7 +25,7 @@ def stacks() -> dict[int, list[str]]:
     """What every thread is doing: ``["updates.py:225 show_log", …]``, innermost line first.
 
     Not with ``sys._current_frames()``: whoever holds a frame keeps its variables alive as well. A painter of the
-    window then outlived its ``paintEvent`` and was taken apart in this thread, and Qt crashed (v4.7.8).
+    window then outlived its ``paintEvent`` and was taken apart in this thread, and Qt crashed (v2.4.0).
     ``faulthandler`` only writes the lines down and holds on to nothing.
     """
     with tempfile.TemporaryFile() as file:

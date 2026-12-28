@@ -1,4 +1,4 @@
-"""v3.3.6: free base games first, "costs money" skips, retry-all and skips that come back.
+"""v0.9.3: free base games first, "costs money" skips, retry-all and skips that come back.
 
 * Simutrans DLC: the base game is free – the claimer adds it first instead of skipping the
   DLC for good. When Steam only adds the base game in its client (no web licence), the DLC

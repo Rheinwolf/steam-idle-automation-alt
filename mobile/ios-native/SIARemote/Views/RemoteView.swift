@@ -69,7 +69,7 @@ struct RemoteView: View {
         #if DEBUG
         switch ProcessInfo.processInfo.environment["SIA_TAB"] { // for the pictures of the simulator
         case "log": tab = 2
-        case "boom": model.spared = true // v5.4.0
+        case "boom": model.spared = true // v3.0.2
         case "phones", "invite", "options", "options-run": tab = 3
         default: break
         }
@@ -206,8 +206,8 @@ struct ListsView: View {
                     }
                     if model.listLoading {
                         ProgressView().padding()
-                    } else if model.items.count < model.total {
-                        Button(t("load_more")) { model.loadMore() }.siaButton(d).padding()
+                    } else if model.items.count < model.total { // seen = the end is near; the button stays for when the PC did not answer
+                        Button(t("load_more")) { model.loadMore() }.siaButton(d).padding().onAppear { if !model.items.isEmpty && !model.listFailed { model.loadMore() } }
                     }
                 }
             }

@@ -46,7 +46,7 @@ jobs:
         # The ready-made PyInstaller bootloader (the small "unpacker" at the start
         # of every .exe) is byte-for-byte the same one thousands of malware samples
         # use, so Microsoft Defender's machine learning often calls our .exe a
-        # "Trojan" (v3.5.7). Building it from source here gives our .exe its own
+        # "Trojan" (v1.1.4). Building it from source here gives our .exe its own
         # bootloader. Needs the C compiler (MSVC) that windows-latest already has.
         shell: pwsh
         run: |

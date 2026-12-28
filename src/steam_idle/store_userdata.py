@@ -202,7 +202,7 @@ class AppDetailsCache:
         self.path = path
         self._items: dict[int, AppInfo] = {}
         self._dirty = False
-        # v3.6.3: the whole-Steam catalog answers apps this cache does not know (no gated request)
+        # v1.2.0: the whole-Steam catalog answers apps this cache does not know (no gated request)
         self.fallback: Optional[Callable[[int], Optional[AppInfo]]] = None
         if path is not None:
             try:

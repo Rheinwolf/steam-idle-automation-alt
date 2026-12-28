@@ -163,7 +163,7 @@ class FarmerTests(unittest.TestCase):
 
 
 class SweepTests(unittest.TestCase):
-    """v5.4.2: warm up together, then one game after the other until its last card."""
+    """v3.0.4: warm up together, then one game after the other until its last card."""
 
     def setUp(self):
         self.now, self.events, self.started, self.released, self.running = 0.0, [], [], [], {}

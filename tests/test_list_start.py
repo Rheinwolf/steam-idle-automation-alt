@@ -1,4 +1,4 @@
-"""v5.4.1: which list a view begins with."""
+"""v3.0.3: which list a view begins with."""
 from __future__ import annotations
 
 import sys

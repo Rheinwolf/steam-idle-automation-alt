@@ -18,7 +18,7 @@ const _uninstallRoot = r'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
 // (tests/test_windows_setup.py checks this).
 const pythonAppId = '{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}';
 const setupFile = 'python-setup.exe';
-/// The desktop shortcut: today's name and the one until v5.0.7.
+/// The desktop shortcut: today's name and the one until v2.6.9.
 const shortcutNames = ['Steam Idle Automation.lnk', 'Steam Idle Automation (Python-Tkinter).lnk'];
 
 /// `reg query` output → value of [name] (REG_SZ), or null.
@@ -31,7 +31,7 @@ String? parseRegValue(String output, String name) {
 }
 
 /// Inno log line → the file it just copied, or null. Inno ends its lines
-/// with CR LF; the CR is cut off first (v3.6.8 missed every line because of it).
+/// with CR LF; the CR is cut off first (v1.2.5 missed every line because of it).
 String? parseDestFile(String line) {
   final m = RegExp(r'Dest filename:\s*(.+)$').firstMatch(line.trimRight());
   final f = m?.group(1)?.trim();
@@ -93,7 +93,7 @@ String? peArch(String exePath) {
   }
 }
 
-/// v4.1.6: does this window offer to be updated while its games run on? It then
+/// v1.7.3: does this window offer to be updated while its games run on? It then
 /// holds the named mutex of `setup_live.py`.
 bool showsLiveSign(int pid) {
   if (!Platform.isWindows) return false;
@@ -121,7 +121,7 @@ bool showsLiveSign(int pid) {
   }
 }
 
-/// v5.0.9: has this process ended although Windows still lists it? (`SiaEnded` in
+/// v2.7.1: has this process ended although Windows still lists it? (`SiaEnded` in
 /// packaging/close_running.isi.) In doubt: no.
 bool hasEnded(int pid) {
   if (!Platform.isWindows) return false;
@@ -150,7 +150,7 @@ bool hasEnded(int pid) {
   }
 }
 
-/// v5.0.9: why the program's Setup stopped before it changed anything, from its log, or null.
+/// v2.7.1: why the program's Setup stopped before it changed anything, from its log, or null.
 String? stopReason(String line) => RegExp(r'PrepareToInstall failed: (.+)$').firstMatch(line.trimRight())?.group(1)?.trim();
 
 class WindowsBackend extends SetupBackend {
@@ -205,7 +205,7 @@ class WindowsBackend extends SetupBackend {
     }
   }
 
-  /// v3.9.3: "running" means a window (or a game worker), not the bridge an AI
+  /// v1.5.0: "running" means a window (or a game worker), not the bridge an AI
   /// app keeps open (`SteamIdleAutomation.exe --mcp`): the Setup leaves that one alone.
   static bool onlyBridges(String commandLines) {
     final lines = const LineSplitter().convert(commandLines).where((l) => l.trim().isNotEmpty);
@@ -421,7 +421,7 @@ class WindowsBackend extends SetupBackend {
               String? last;
               for (final raw in lines) {
                 reason ??= stopReason(raw);
-                // v4.1.6: written by packaging/close_running.isi
+                // v1.7.3: written by packaging/close_running.isi
                 if (raw.contains('SIA-LIVE: ready')) {
                   phase = Phase.handover;
                   ctl.add(InstallEvent(phase, logPath: log.path));

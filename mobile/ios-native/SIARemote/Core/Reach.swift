@@ -1,6 +1,6 @@
 import Foundation
 
-/// How the phone reaches the PC (v4.6.7), shown under its name. Same rules as `Pc.kt` of the Android app.
+/// How the phone reaches the PC (v2.2.4), shown under its name. Same rules as `Pc.kt` of the Android app.
 enum Reach: String, Equatable {
     case home, tailscale, cloudflare, direct
 

@@ -1,4 +1,4 @@
-"""The same settings on every device (v5.3.3, v5.3.5): the circle by itself, three languages play by these rules."""
+"""The same settings on every device (v2.9.5, v2.9.7): the circle by itself, three languages play by these rules."""
 import importlib.util
 import itertools
 import json
@@ -246,7 +246,7 @@ class CircleTest(unittest.TestCase):
     def test_who_agreed_to_the_messenger_only_is_asked_once_more(self) -> None:
         self.all_in()
         for c in self.t.c.values():
-            del c.state["sync"]["wide"]             # as v5.3.3 has kept it
+            del c.state["sync"]["wide"]             # as v2.9.5 has kept it
         self._with_more()
         self.rounds()
         self.assertEqual([c.circle.offers_more for c in self.t.c.values()], [False] * 4)
@@ -298,7 +298,7 @@ class CircleTest(unittest.TestCase):
             self.same(note="off")
             self.assertNotIn("log_lines", self.t.c["bert"].circle.s["v"])
             self.quiet()
-            s = self.t.c["bert"].circle.s               # it went back from v5.3.5 and still has an old value
+            s = self.t.c["bert"].circle.s               # it went back from v2.9.7 and still has an old value
             s["v"]["log_lines"], s["w"]["log_lines"] = "500", 5
             self.t.time += 5
             self.set["anna"]["log_lines"], self.set["bert"]["note"] = "100", "some"

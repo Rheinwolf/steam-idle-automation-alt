@@ -1,4 +1,4 @@
-"""Keeps :mod:`release_calendar` up to date on a thread of its own and brings the news (v5.1.9) – no window in here."""
+"""Keeps :mod:`release_calendar` up to date on a thread of its own and brings the news (v2.8.1) – no window in here."""
 from __future__ import annotations
 
 import threading

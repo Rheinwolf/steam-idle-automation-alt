@@ -1,4 +1,4 @@
-"""Windows ARM64 build: workers run through the bundled x64 helper (v3.6.1)."""
+"""Windows ARM64 build: workers run through the bundled x64 helper (v1.1.8)."""
 
 import sys
 import tempfile

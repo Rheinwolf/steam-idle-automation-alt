@@ -1,4 +1,4 @@
-"""v3.3.7: "Retry protected" for achievements, a real "Reload" for Free Packages (caches and
+"""v0.9.4: "Retry protected" for achievements, a real "Reload" for Free Packages (caches and
 automatic skips go, added titles and manual skips stay), and row
 highlights that go away when you click somewhere else.
 """

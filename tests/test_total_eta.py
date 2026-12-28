@@ -1,4 +1,4 @@
-"""Total ETA: Free Packages + Achievements + Playtime running side by side (v3.5.0)."""
+"""Total ETA: Free Packages + Achievements + Playtime running side by side (v1.0.7)."""
 
 from __future__ import annotations
 

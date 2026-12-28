@@ -9,7 +9,7 @@
 | `tests/` | тести Python (`unittest`), фальшиві бібліотеки Steam на C |
 | `packaging/` | скрипти PyInstaller/Inno Setup, помічники збірки |
 | `docs/` | `REMOTE_API.md`, переклади в `docs/i18n/<lang>/`, **ця вікі в `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Запуск і тести
 
@@ -37,15 +37,15 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 Реліз збирається лише після успішного завдання `verify` (`python -m unittest`).
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 Програма використовує SQLite, закріплений у `third_party/sqlite` (`VERSION.json` містить версію та SHA3-256 кожного файлу з sqlite.org). Збірка застосунку Python для Windows бере офіційну `sqlite3.dll` цієї версії. Завдання CI *SQLite is the newest release* стає червоним, коли на sqlite.org з’являється новіша: виконайте `python packaging/sqlite_latest.py --update` і закомітьте `third_party/sqlite`.
 
-## Кеш Free Packages за видами (3.7.7)
+## Кеш Free Packages за видами (1.3.4)
 
 Пошук у крамниці виконується один раз для кожного виду вмісту (`stream_all_kinds` / `FreeScanOptions.onlyKind`), спершу показувані; фільтр застосовується під час показу (`cached_kinds_view` / `filterAndSort`). `cache_store` робить пасивний `wal_checkpoint` після кожного збереження і `TRUNCATE` під час закриття; `info()` рахує частину `items` записами, а всі рядки – розміром.
 
-## Попередній інсталятор для pull request (3.7.8)
+## Попередній інсталятор для pull request (1.3.5)
 
 `.github/workflows/preview-setup.yml` збирає x64-інсталятор, потім спільний `…-Windows-Setup.exe` через `installer_combo.iss` (без програм ARM64; скрипт додає їх, лише якщо вони є), запускає самоперевірку вікна інсталятора й завантажує його як артефакт `preview-windows-setup` (зберігається 7 днів). Новіший push у той самий pull request скасовує старішу збірку.
 

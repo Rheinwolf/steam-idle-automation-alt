@@ -1,4 +1,4 @@
-"""Settings block "Price history of the whole market" (v4.8.2): what it would cost, start, pause, progress, delete."""
+"""Settings block "Price history of the whole market" (v2.4.4): what it would cost, start, pause, progress, delete."""
 from __future__ import annotations
 
 import contextlib

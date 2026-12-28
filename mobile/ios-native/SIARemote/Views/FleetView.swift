@@ -1,7 +1,7 @@
 import CoreImage.CIFilterBuiltins
 import SwiftUI
 
-/// All phones of this PC (v4.9.5). Only an admin phone gets here, and only an admin phone gets an answer.
+/// All phones of this PC (v2.5.7). Only an admin phone gets here, and only an admin phone gets an answer.
 struct FleetView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -89,7 +89,7 @@ struct FleetView: View {
     }
 }
 
-/// Lets another phone in, from anywhere (v5.2.6): first how, then the QR code for it.
+/// Lets another phone in, from anywhere (v2.8.8): first how, then the QR code for it.
 private struct InviteSection: View {
     @Environment(AppModel.self) private var model
     let invite: Invitation

@@ -1,4 +1,4 @@
-"""Lists of one size in every mode, and never a row cut in half (v5.4.3).
+"""Lists of one size in every mode, and never a row cut in half (v3.0.5).
 
 A :class:`Room` takes the place a table had in its page. It gives the table exactly the height of whole rows,
 so a list always begins and ends with a complete one. :class:`ListSizes` knows how much each page needs for

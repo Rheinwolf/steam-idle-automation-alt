@@ -33,7 +33,7 @@ fun countryName(code: String): String = if (code.isEmpty()) "" else Locale.Build
 
 fun outageLine(o: Outage): String = listOf(lasted(o.seconds), if (o.verdict.isEmpty()) "" else t("net_res_${o.verdict}")).filter { it.isNotEmpty() }.joinToString(" · ")
 
-/** Which addresses the PC and this phone have, and when the PC's internet was gone (v5.2.3). */
+/** Which addresses the PC and this phone have, and when the PC's internet was gone (v2.8.5). */
 @Composable
 fun InternetPage(m: AppModel, padding: PaddingValues) {
     val context = LocalContext.current; val scope = rememberCoroutineScope()

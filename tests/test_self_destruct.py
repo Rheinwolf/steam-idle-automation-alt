@@ -1,4 +1,4 @@
-"""v5.0.4: self-destruct mode without a window: the timer, the crash log, the backup and the run itself.
+"""v2.6.6: self-destruct mode without a window: the timer, the crash log, the backup and the run itself.
 
 No Steam anywhere: the workers load tests/fake_steam/fake_steam_api.c, compiled on the spot."""
 from __future__ import annotations
@@ -155,7 +155,7 @@ class BlackBoxTests(Folder):
         self.assertLess(sd.booted(), time.time())
 
     def test_the_numbers_of_a_mac(self) -> None:
-        """v5.0.7: on a Mac the memory, the load and the start of the PC were missing."""
+        """v2.6.9: on a Mac the memory, the load and the start of the PC were missing."""
         page, gb = os.sysconf("SC_PAGE_SIZE") if hasattr(os, "sysconf") else 4096, 1024 ** 3
         ticks = [100, 50, 850, 0]
 

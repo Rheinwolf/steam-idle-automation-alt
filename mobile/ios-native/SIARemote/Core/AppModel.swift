@@ -21,7 +21,7 @@ final class AppModel {
     var ping: Ping?
     var push: PushInfo?
     var conn: Conn = .connecting
-    /// Why the letter box did not help either (v4.5.9), "" = not asked.
+    /// Why the letter box did not help either (v2.1.6), "" = not asked.
     var roadError = ""
     let terminal = Terminal()
     @ObservationIgnored private var termFor: TermWish?
@@ -31,7 +31,7 @@ final class AppModel {
     var wanted: Route?
     private var fails = 0
 
-    /// The report about an outage, opened again by hand (v4.8.9).
+    /// The report about an outage, opened again by hand (v2.5.1).
     private var again: NetReport?
     /// What lies over the app right now: a finished report comes up by itself exactly once.
     var board: NetReport? {
@@ -41,7 +41,7 @@ final class AppModel {
     }
     func showBoard(_ r: NetReport) { again = r }
     func isRead(_ r: NetReport) -> Bool { openId.map { prefs.netRead[$0] == r.id } ?? false }
-    /// Gone from the first page, here at once and on the PC as soon as it hears of it (v5.2.3).
+    /// Gone from the first page, here at once and on the PC as soon as it hears of it (v2.8.5).
     func markRead(_ r: NetReport) {
         guard let pc = current else { return }
         again = nil
@@ -55,6 +55,13 @@ final class AppModel {
         var p = prefs; p.netSeen[id] = r.id; setPrefs(p)
     }
 
+    /// A goal of the last two weeks whose picture was not looked at yet (v3.0.7).
+    var freshGoal: Reached? { details?.party?.fresh(seen: openId.flatMap { prefs.partySeen[$0] } ?? 0) }
+    func sawParty() {
+        guard let id = openId, let goal = details?.party?.newest, goal.at > (prefs.partySeen[id] ?? 0) else { return }
+        var p = prefs; p.partySeen[id] = goal.at; setPrefs(p)
+    }
+
     // lists
     var list: GameList = .playtime
     var filter = "all"
@@ -62,13 +69,15 @@ final class AppModel {
     var items: [Game] = []
     var total = 0
     var listLoading = false
+    /// The last page did not come, or nothing was on it: the list does not ask again by itself.
+    var listFailed = false
     private var listToken = 0
     private var queryTask: Task<Void, Never>?
     private var placed = false // the first list of this PC got its filter
 
-    // ping (v4.6.8)
+    // ping (v2.2.6)
     var pings = PingLog()
-    /// What the PC wrote down (v4.7.2), nil = not loaded.
+    /// What the PC wrote down (v2.3.3), nil = not loaded.
     var pingHistory: PingHistory?
     /// Measurements the PC does not know yet, at most what fits into one call.
     @ObservationIgnored private var unsentPings: [JSON] = []
@@ -85,7 +94,7 @@ final class AppModel {
     var pairConfirmFp = ""
     var pairConfirmTarget: PairTarget?
 
-    // messenger (v4.9.6)
+    // messenger (v2.5.8)
     private(set) var chat: ChatClient?
     private(set) var chatError = ""
     /// It is on the screen: look for letters often.
@@ -161,7 +170,7 @@ final class AppModel {
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
         chat = try? ChatVault.shared.chat(id); chatError = ""; drafts = [:]
-        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; optionDrafts = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0; placed = false
         await refresh()
         await loadPing()
@@ -177,12 +186,20 @@ final class AppModel {
 
     /// A link from a widget, the Live Activity or a Shortcut: `steamidle://playtime`, `steamidle://game/440`.
     func follow(_ url: URL) {
-        guard let route = Route(url: url) else { return }
+        guard let route = Route(url: url) else { return start(url) }
         // a notification of the messenger says which PC it came from
         let from = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "pc" }?.value
         if let from, from != openId, pcs.contains(where: { $0.id == from }) { wanted = route; Task { await open(from) }; return }
         wanted = route
         if openId == nil, let id = pcs.first(where: { $0.id == prefs.lastOpen })?.id ?? pcs.first?.id { Task { await open(id) } }
+    }
+
+    /// `steamidle://home?pc=…`: a widget only wants its PC in front.
+    private func start(_ url: URL) {
+        guard url.scheme == "steamidle", url.host() == "home",
+              let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "pc" })?.value,
+              id != openId, pcs.contains(where: { $0.id == id }) else { return }
+        Task { await open(id) }
     }
 
     private func loadPing() async {
@@ -205,7 +222,7 @@ final class AppModel {
 
     private func out() { status = nil; conn = .out }
 
-    // MARK: - the other phones, for an admin phone (v4.9.5)
+    // MARK: - the other phones, for an admin phone (v2.5.7)
 
     /// nil = not loaded
     var fleet: Fleet?
@@ -235,14 +252,14 @@ final class AppModel {
         await loadFleet()
     }
 
-    /// Lets another phone in (v5.2.6).
+    /// Lets another phone in (v2.8.8).
     func invite(role: String, minutes: Int, count: Int) async {
         await inviting { self.fleet?.invite = try await $0.invite(role: role, minutes: minutes, count: count) }
     }
 
     func endInvite() async { await inviting { try await $0.manage("invite_end") } }
 
-    // MARK: - the settings of the program (v5.3.6)
+    // MARK: - the settings of the program (v2.9.8)
 
     var optionMenu: OptionMenu?
     var optionPages: [String: OptionPage] = [:]
@@ -250,6 +267,9 @@ final class AppModel {
     var optionError = ""
     /// What is on its way to the PC: shown at once, because the answer takes a moment through the mailbox.
     var setting: [String: OptionValue] = [:]
+    /// v3.1.6: changed here, but not saved yet. The PC knows nothing of it before "Save".
+    var optionDrafts: [String: OptionValue] = [:]
+    @ObservationIgnored private var searched = ""
     /// The change before this one: they go out one after another, so that an older answer never comes last.
     @ObservationIgnored private var lastChange: Task<Void, Never>?
     /// Changes when this phone gets other rights: then the PC shows it other settings.
@@ -268,18 +288,138 @@ final class AppModel {
     }
 
     func loadOptionMenu() async { let id = openId; await options { let got = try await $0.optionMenu(); if openId == id { optionMenu = got } } }
-    func loadOptions(_ key: String) async { let id = openId; await options { let got = try await $0.optionPage(key); if openId == id { optionPages[key] = got } } }
+    func loadOptions(_ key: String) async {
+        let id = openId
+        await options { api in
+            let waiting = optionDrafts
+            var page: OptionPage?, open: [String] = []
+            if !waiting.isEmpty {
+                do {
+                    let j = try await api.sendOptions(waiting, key, save: false)
+                    page = OptionPage(j); open = j["open"] as? [String] ?? []
+                } catch ApiError.server(let code, _) where code < 500 {} // the PC would not take them any more
+            }
+            if page == nil { page = try await api.optionPage(key) }
+            guard openId == id else { return }
+            optionPages[key] = page
+            optionDrafts = Self.still(optionDrafts, sent: waiting, open: open)
+        }
+    }
+
+    /// What waits after an answer: what the PC still calls open, and what was changed here in the meantime.
+    nonisolated static func still(_ now: [String: OptionValue], sent: [String: OptionValue], open: [String]) -> [String: OptionValue] {
+        now.filter { open.contains($0.key) || sent[$0.key] != $0.value }
+    }
+
+    /// What waits for "Save" once `key` is changed as well. Who picks another new plan starts from its beginning: what was changed in
+    /// the new plan before it belongs to a plan that never came to be.
+    nonisolated static func waiting(_ now: [String: OptionValue], _ key: String, _ value: OptionValue) -> [String: OptionValue] {
+        var out = now
+        if key == "plan_active", now[key]?.text.hasPrefix("new:") == true { out = out.filter { !$0.key.hasPrefix("plan.") } }
+        out[key] = value
+        return out
+    }
 
     /// An empty search shows the menu again.
     func findOptions(_ words: String) async {
         let id = openId, words = words.trimmingCharacters(in: .whitespacesAndNewlines)
+        searched = words
         if words.isEmpty { optionHits = nil; optionError = ""; return }
         await options { let got = try await $0.findOptions(words); if openId == id && !Task.isCancelled { optionHits = got } }
+    }
+
+    /// Presses a button of the PC's settings page (v3.1.5). What comes back is something for the person.
+    func pressOption(_ key: String) async -> String {
+        guard let pc = current else { return "" }
+        do {
+            let j = try await api(pc).pressOption(key)
+            guard openId == pc.id else { return "" }
+            if j["sections"] != nil { let page = OptionPage(j); optionPages[page.key] = page }
+            Haptics.success(prefs)
+            return J.s(j["message"])
+        } catch {
+            guard openId == pc.id else { return "" }
+            Haptics.error(prefs)
+            if case ApiError.signedOut = error { out() }
+            return Self.reason(error)
+        }
+    }
+
+    /// The page of an option that waits for the Save button, nil for all others.
+    private func waitsOn(_ key: String) -> String? {
+        func has(_ all: [PcOption]) -> Bool { all.contains { $0.key == key && $0.save } }
+        if let page = optionPages.values.first(where: { has($0.parts.flatMap(\.options)) }) { return page.key }
+        return optionHits?.groups.first { has($0.options) }?.id
+    }
+
+    /// One after another, like the single changes.
+    private func inTurn(_ work: @escaping @MainActor () async -> String) async -> String {
+        let before = lastChange
+        let mine = Task { () -> String in await before?.value; return await work() }
+        lastChange = Task { _ = await mine.value }
+        return await mine.value
+    }
+
+    /// Keeps the change here, and shows what the page would look like with it: other options appear or go.
+    private func draft(_ group: String, _ key: String, _ value: OptionValue) async -> String {
+        guard let pc = current else { return "" }
+        optionDrafts = Self.waiting(optionDrafts, key, value)
+        return await inTurn { [self] in
+            let sent = optionDrafts
+            guard openId == pc.id, sent[key] == value else { return "" } // changed again meanwhile: that one asks
+            do {
+                let j = try await api(pc).sendOptions(sent, group, save: false)
+                guard openId == pc.id else { return "" }
+                let page = OptionPage(j)
+                optionPages[page.key] = page
+                optionHits?.take(page)
+                optionDrafts = Self.still(optionDrafts, sent: sent, open: j["open"] as? [String] ?? [])
+                return ""
+            } catch {
+                guard openId == pc.id else { return "" }
+                Haptics.error(prefs)
+                if case ApiError.server(let code, _) = error, code < 500, optionDrafts[key] == value { optionDrafts[key] = nil } // the PC would not take it
+                if case ApiError.signedOut = error { out() }
+                return Self.reason(error)
+            }
+        }
+    }
+
+    /// The Save button (v3.1.6): all changes in one go. The PC then stops the games and begins again once.
+    func saveOptions(_ group: String) async -> String {
+        guard let pc = current else { return "" }
+        let said = await inTurn { [self] in
+            let sent = optionDrafts
+            guard openId == pc.id, !sent.isEmpty else { return "" }
+            do {
+                let j = try await api(pc).sendOptions(sent, group, save: true)
+                guard openId == pc.id else { return "" }
+                let page = OptionPage(j)
+                optionPages[page.key] = page
+                optionDrafts = Self.still(optionDrafts, sent: sent, open: j["open"] as? [String] ?? [])
+                Haptics.success(prefs)
+                return J.s(j["message"])
+            } catch {
+                guard openId == pc.id else { return "" }
+                Haptics.error(prefs)
+                if case ApiError.signedOut = error { out() }
+                return Self.reason(error)
+            }
+        }
+        if !searched.isEmpty { await findOptions(searched) }
+        return said
+    }
+
+    func dropOptions(_ group: String) async {
+        optionDrafts = [:]
+        if !group.isEmpty { await loadOptions(group) }
+        if !searched.isEmpty { await findOptions(searched) }
     }
 
     /// Changes one setting on the PC. `ask` is a question that the PC wants answered first, `say` something for the person.
     func setOption(_ key: String, _ value: OptionValue, sure: Bool = false) async -> (ask: String, say: String) {
         guard let pc = current else { return ("", "") }
+        if let group = waitsOn(key) { return ("", await draft(group, key, value)) }
         setting[key] = value
         let before = lastChange
         let work = Task { () -> (ask: String, say: String) in
@@ -355,7 +495,7 @@ final class AppModel {
         if let old = status, new.playtime.done > old.playtime.done, new.playtime.total >= old.playtime.total { Haptics.goal(prefs) }
     }
 
-    // MARK: - ping (v4.6.8)
+    // MARK: - ping (v2.2.6)
 
     /// Sends one round trip after the other and notes how long each took.
     func measure() async {
@@ -386,7 +526,7 @@ final class AppModel {
         Task { await loadPings() } // the button is free meanwhile
     }
 
-    /// Brings the measurements to the PC and lets it measure the other direction (v4.7.2): every mark goes straight back.
+    /// Brings the measurements to the PC and lets it measure the other direction (v2.3.3): every mark goes straight back.
     private func sharePings(_ pc: PC, _ client: API) async {
         if prefs.pingId.isEmpty {
             var p = prefs; p.pingId = String((0..<8).map { _ in "abcdefghijklmnopqrstuvwxyz".randomElement()! }); setPrefs(p)
@@ -417,7 +557,7 @@ final class AppModel {
         pingHistory = got
     }
 
-    // MARK: - internet and addresses (v5.2.3)
+    // MARK: - internet and addresses (v2.8.5)
 
     /// What the PC says about it, nil = not loaded.
     var netBook: NetBook?
@@ -461,7 +601,7 @@ final class AppModel {
         try? await api(pc).sendAddresses(prefs.netIpShare ? Addresses.letter(mine, publicAddress) : Addresses.letter([], nil))
     }
 
-    // MARK: - messenger (v4.9.6)
+    // MARK: - messenger (v2.5.8)
 
     /// The PC offers it, and knows this phone by its own key.
     var chatOn: Bool { ping?.canChat == true && current?.own == true }
@@ -470,6 +610,20 @@ final class AppModel {
     func talk(_ work: (ChatClient) -> Void) {
         guard let chat else { return }
         work(chat)
+        Task { await syncChat() }
+    }
+
+    /// This phone took part by itself, and nobody has read that yet.
+    var syncNews: Bool { chatOn && chat?.state.circle.was != nil }
+
+    /// This phone goes its own way again, with what was set here before it took part by itself.
+    func undoSync() {
+        guard let chat else { return }
+        let was = chat.state.circle.was ?? [:]
+        chat.stopSync()
+        var p = prefs
+        for (name, text) in was { _ = p.take(name, text) }
+        setPrefs(p)
         Task { await syncChat() }
     }
 
@@ -517,7 +671,7 @@ final class AppModel {
         Background.readChat(pc, id)
     }
 
-    // MARK: - details (v4.4.8)
+    // MARK: - details (v2.0.5)
 
     func loadDetails() async {
         guard let pc = current, ping?.canDetails == true, let d = try? await api(pc).details(), openId == pc.id else { return }
@@ -590,11 +744,11 @@ final class AppModel {
     /// The PC offers it and this phone may do it. The PC checks that once more itself.
     func can(_ action: String) -> Bool { status?.me?.may(action) != false && ping?.can(action) ?? true }
 
-    func action(_ name: String, _ extra: JSON = [:]) async {
+    func action(_ name: String, _ extra: JSON = [:], title: String = "") async {
         guard let pc = current else { return }
         do {
             let msg = try await api(pc).action(name, extra)
-            show(msg.isEmpty ? t("sent") : msg)
+            show([title, msg.isEmpty ? t("sent") : msg].filter { !$0.isEmpty }.joined(separator: ": "))
             if name.hasSuffix("_start") { Haptics.started(prefs) } else if name.hasSuffix("_stop") { Haptics.stopped(prefs) } else { Haptics.success(prefs) }
         } catch let e as ApiError {
             sorry(e)
@@ -615,12 +769,34 @@ final class AppModel {
         }
     }
 
-    // MARK: - self-destruct mode (v5.0.4)
+    // MARK: - voice commands (v3.1.1)
+
+    /// The PC understands sentences, and this phone may do more than look.
+    var voiceOn: Bool { ping?.canVoice == true && can("game_toggle") }
+    var voiceHints: [String] { hints.pc == openId ? hints.names : [] }
+    private var hints: (pc: String?, names: [String]) = (nil, [])
+
+    func loadVoiceHints() async {
+        guard let pc = current, voiceHints.isEmpty, let names = try? await api(pc).voiceHints() else { return }
+        hints = (pc.id, names)
+    }
+
+    /// Asks the PC what the text means. Nothing happens there.
+    func understand(_ text: String) async -> Heard? {
+        guard let pc = current else { return nil }
+        do {
+            let got = try await api(pc).voice(String(text.prefix(200)), Voice.language(prefs))
+            return openId == pc.id ? got : nil
+        } catch let e as ApiError { if !Task.isCancelled { sorry(e) } } catch {}
+        return nil
+    }
+
+    // MARK: - self-destruct mode (v2.6.6)
 
     /// Set while the timer runs and the red page lies over the app.
     private(set) var armed: Armed?
 
-    /// v5.4.0: the PC lets no phone start it. The green page lies over the app.
+    /// v3.0.2: the PC lets no phone start it. The green page lies over the app.
     var spared = false
 
     func arm() async {
@@ -641,7 +817,7 @@ final class AppModel {
         else if let pc = current { Task { _ = try? await api(pc).action("boom_cancel", ["token": key.token]) } }
     }
 
-    // MARK: - push messages through ntfy (v4.3.1)
+    // MARK: - push messages through ntfy (v1.8.8)
 
     func loadPush() async {
         guard let pc = current, let p = try? await api(pc).push(), openId == pc.id else { return }
@@ -661,7 +837,7 @@ final class AppModel {
         }
     }
 
-    // MARK: - Steam sign-in handed to this phone (v4.4.6)
+    // MARK: - Steam sign-in handed to this phone (v2.0.3)
 
     func steamLogin() async -> LoginInfo? {
         guard let pc = current, let got = try? await api(pc).steamLogin(), openId == pc.id else { return nil }
@@ -710,13 +886,14 @@ final class AppModel {
         listToken += 1
         let token = listToken
         let (l, f, q) = (list, filter, query)
-        listLoading = true
+        listLoading = true; listFailed = false
         do {
             let page = try await api(pc).games(l, filter: f, query: q.trimmingCharacters(in: .whitespaces), offset: offset)
             guard token == listToken else { return }
             items = offset == 0 ? page.items : items + page.items
             total = page.total
-        } catch {}
+            listFailed = page.items.isEmpty
+        } catch { if token == listToken { listFailed = true } }
         if token == listToken { listLoading = false }
     }
 
@@ -778,26 +955,14 @@ final class AppModel {
         return facts
     }
 
-    private static func reason(_ error: Error) -> String {
-        switch error as? ApiError {
-        case .server(_, let text): return text // e.g. switched off on the road
-        case .signedOut: return t("fleet_out_title")
-        case .auth: return t("err_auth")
-        case .locked: return t("err_locked")
-        case .tooNew: return t("err_api")
-        case .cert: return t("conn_cert")
-        case .road("offline"), .road("silent"): return t("road_offline")
-        case .road(let code) where ["key", "limit", "gone"].contains(code): return t("road_\(code)")
-        default: return t("offline_banner")
-        }
-    }
+    private static func reason(_ error: Error) -> String { (error as? ApiError)?.reason ?? t("offline_banner") }
 
     // MARK: - pairing and PC management
 
     /// The invitation tried last and the key made for it.
     @ObservationIgnored private var invited: (way: RelayWay, key: String)?
 
-    /// Through the letter box, from anywhere (v5.1.0). The PC hands out no shared code this way: the phone has a key of its own at once.
+    /// Through the letter box, from anywhere (v2.7.2). The PC hands out no shared code this way: the phone has a key of its own at once.
     private func join(_ invite: RelayWay) async throws -> PC {
         let known = pcs.first { $0.relay?.url == invite.url && !$0.gone }
         // when the answer gets lost, the same phone asks again and not a second one
@@ -930,7 +1095,7 @@ final class AppModel {
         var p = prefs
         p.hidden.removeAll { $0 == id }
         if p.start == id { p.start = "auto" }
-        p.netSeen[id] = nil; p.netRead[id] = nil
+        p.netSeen[id] = nil; p.netRead[id] = nil; p.partySeen[id] = nil
         setPrefs(p)
         openId = nil
         if !p.overview { openStart() }

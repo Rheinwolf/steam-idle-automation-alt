@@ -1,4 +1,4 @@
-"""Self-destruct mode (v5.0.4) in the Qt window: the fire-red warning with the timer and the bar above the page.
+"""Self-destruct mode (v2.6.6) in the Qt window: the fire-red warning with the timer and the bar above the page.
 
 The rules live in :mod:`steam_idle.engine_boom`. "Start" only becomes clickable when the engine's own timer
 is over, and the engine checks it once more: a window that is wrong about the time starts nothing.
@@ -176,7 +176,7 @@ class BoomDialog(ToolDialog):
 class BoomBar(QObject):
     """One red line above the page while the mode is on, or after it took the PC with it.
 
-    v5.4.0: also the whole warning, with a way to say no, while a phone holds a key."""
+    v3.0.2: also the whole warning, with a way to say no, while a phone holds a key."""
 
     def __init__(self, win) -> None:
         super().__init__(win)

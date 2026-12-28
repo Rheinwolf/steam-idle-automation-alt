@@ -1,12 +1,12 @@
-// The user's own "letter box" for the phone remote (v4.5.9), see docs/REMOTE_API.md, "On the road".
+// The user's own "letter box" for the phone remote (v2.1.6), see docs/REMOTE_API.md, "On the road".
 //
 // It runs in the Cloudflare account of the user. The PC keeps one line open to it, the phone drops a sealed
 // letter, the box hands it to the PC and brings the answer back. It cannot read a letter: phone and PC
 // encrypt with a key that never comes here. Nothing is written to a log, and nothing is stored but what POST /device
-// brings and which phones may come in (names made of random digits, v4.9.5).
+// brings and which phones may come in (names made of random digits, v2.5.7).
 //
 //   GET  /pc      WebSocket of the PC        message = id (16 bytes) + letter
-//                                       text "ring a,b" = there is news of these kinds (v4.7.5), never what they
+//                                       text "ring a,b" = there is news of these kinds (v2.3.7), never what they
 //                                       say; "ring a,b to n,m" = only for these phones; "phones {"ok": [names],
 //                                       "out": [names]}" = who may come in; the box says "v3" at the start
 //   GET  /phone   WebSocket of a phone      only says "ring", "pc:1" and "pc:0" (the PC's line is there or gone)
@@ -20,7 +20,7 @@
 // Every request needs "Authorization: Bearer <access key>"; all others get an empty 404. The PC has a key of
 // its own (ACCESS_PC), so a phone that was locked out cannot take the PC's place. A phone's key is 8 bytes of name
 // and 24 bytes of proof that only the PC can make, so strangers are turned away without waking the box. The box then
-// asks the PC's list: a phone that was signed off gets 410. ACCESS is the one key all phones shared up to v4.9.4.
+// asks the PC's list: a phone that was signed off gets 410. ACCESS is the one key all phones shared up to v2.5.6.
 import { DurableObject } from "cloudflare:workers";
 
 const VERSION = 3;
@@ -99,7 +99,7 @@ export class RelayBox extends DurableObject {
     return list.out.includes(who) ? say(410, "signed_out") : new Response(null, { status: 404, headers: HEADERS });
   }
 
-  // {since, who} since v4.9.5, only the time before that
+  // {since, who} since v2.5.7, only the time before that
   about(ws) {
     const got = ws.deserializeAttachment();
     return got && typeof got === "object" ? got : { since: got || 0, who: "legacy" };

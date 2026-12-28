@@ -1,4 +1,4 @@
-"""v5.1.5: the year in review for the phone, ``GET /api/v1/review``."""
+"""v2.7.7: the year in review for the phone, ``GET /api/v1/review``."""
 import datetime as dt
 import json
 import sys
@@ -137,7 +137,7 @@ class ReviewTest(unittest.TestCase):
                 return snap
         port = free_port()
         self.s.review_steam = False
-        server = rs.RemoteServer(rs.UiThreadBridge(Bridge(), lambda fn: fn()), version="3.0.0")
+        server = rs.RemoteServer(rs.UiThreadBridge(Bridge(), lambda fn: fn()), version="0.5.7")
         server.start(port, "TESTTEST", host="127.0.0.1")
         self.addCleanup(server.stop)
         code, d = call(port, "GET", "/api/v1/review?year=2025", "TESTTEST")

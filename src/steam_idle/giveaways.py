@@ -1,4 +1,4 @@
-"""Free games at Epic, GOG and Prime Gaming (v5.0.2) – no window in here.
+"""Free games at Epic, GOG and Prime Gaming (v2.6.4) – no window in here.
 
 Only a signpost: it reads three public pages without any sign-in and says what is free, how long, and where the
 store page is. Nothing in here claims a game.

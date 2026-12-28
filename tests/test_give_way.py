@@ -1,4 +1,4 @@
-"""Background work steps aside while the window works (v4.4.3). No network."""
+"""Background work steps aside while the window works (v2.0.0). No network."""
 import importlib.util
 import os
 import subprocess

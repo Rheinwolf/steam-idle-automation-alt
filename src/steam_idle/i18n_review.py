@@ -1,4 +1,4 @@
-"""Texts of the year in review (v4.4.1), merged into :data:`i18n.TEXTS`. One row per text, languages as in ``LANGS``."""
+"""Texts of the year in review (v1.9.8), merged into :data:`i18n.TEXTS`. One row per text, languages as in ``LANGS``."""
 from __future__ import annotations
 
 LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")

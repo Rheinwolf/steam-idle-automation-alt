@@ -1,4 +1,4 @@
-"""Achievement extras (v4.0.8): quickest games to finish, guide search, unlocks per day.
+"""Achievement extras (v1.6.5): quickest games to finish, guide search, unlocks per day.
 
 Three small things that share the same data:
 

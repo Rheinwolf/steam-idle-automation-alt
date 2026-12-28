@@ -111,7 +111,7 @@ class SteamLoginTests(unittest.TestCase):
             self.assertEqual(res.reason, "no_profile")
 
     def test_two_refreshes_do_not_end_each_other(self) -> None:
-        """v4.2.4: after an update Free Packages and the window asked at once, and both ended without a login."""
+        """v1.8.1: after an update Free Packages and the window asked at once, and both ended without a login."""
         running, most, lock = 0, 0, threading.Lock()
 
         def capture(_profile, **_kw):
@@ -275,7 +275,7 @@ class SteamLoginTests(unittest.TestCase):
 
 
     def test_cdp_command_returns_none_when_browser_is_gone(self) -> None:
-        """v3.7.0: a closed Mini-Browser (connection refused / timeout) must not raise."""
+        """v1.2.7: a closed Mini-Browser (connection refused / timeout) must not raise."""
         from steam_idle import steam_login
         # A port nobody listens on -> connection refused.
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:

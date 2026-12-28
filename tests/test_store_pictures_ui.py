@@ -1,4 +1,4 @@
-"""Both windows of the store picture archive (v4.1.7): settings block, question before the start, lists. No network."""
+"""Both windows of the store picture archive (v1.7.4): settings block, question before the start, lists. No network."""
 import importlib.util
 import os
 import sys
@@ -146,7 +146,7 @@ class QtTest(unittest.TestCase):
 
     def test_folder(self):
         part = self.part()
-        self.s.spic_folder = str(self.dir / "big")          # v4.2.6: chosen in the overview of all folders
+        self.s.spic_folder = str(self.dir / "big")          # v1.8.3: chosen in the overview of all folders
         part.sync()
         self.assertEqual(part.path.text(), str(self.dir / "big"))
 

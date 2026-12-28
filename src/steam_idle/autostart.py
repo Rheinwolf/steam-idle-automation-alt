@@ -177,7 +177,7 @@ def _write_modes(modes: list[str]) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         data = {"modes": [m for m in MODES if m in modes]}
-        # Same readable sorted layout as every other file (v3.6.0).
+        # Same readable sorted layout as every other file (v1.1.7).
         safe_store.atomic_write_json(path, data, keep_backup=False)
     except OSError:
         pass  # resume after restart just does not happen; logged by safe_store

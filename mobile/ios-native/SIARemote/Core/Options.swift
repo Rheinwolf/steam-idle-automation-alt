@@ -1,6 +1,6 @@
 import Foundation
 
-/// The settings of the program on the PC (v5.3.6). The PC describes every option in the language of this phone, with its limits and its
+/// The settings of the program on the PC (v2.9.8). The PC describes every option in the language of this phone, with its limits and its
 /// recommendation; this app only draws them. So an option that is new on the PC appears here without an update.
 enum OptionValue: Hashable {
     case nothing, flag(Bool), number(Double), text(String), many([OptionValue])
@@ -39,25 +39,35 @@ struct PcOption: Identifiable {
     let lock: String
     /// false: another option makes this one do nothing right now.
     let on: Bool
-    let value: OptionValue, normal: OptionValue, normalText: String
+    var value: OptionValue
+    let normal: OptionValue, normalText: String
     let low: Double, high: Double, digits: Int
     let choices: [Choice]
     /// Of something secret, only this ever arrives: is there one?
     let stored: Bool
     let warn: Bool
+    /// v3.1.6: builds the running list anew, so it waits here until "Save" is pressed.
+    let save: Bool
+    /// v3.1.7: a button that moves, adds or removes a block of Playtime ("up", "down", "add", "drop", "gone"): it only puts `value` into the drafts.
+    let step: String
 
     init(_ j: JSON) {
-        key = J.s(j["key"]); kind = J.s(j["kind"]); name = J.s(j["name"] ?? j["text"]); hint = J.s(j["hint"]); lock = J.s(j["lock"]); on = J.b(j["on"], true)
+        key = J.s(j["key"]); kind = J.s(j["kind"]); name = J.s(j["name"] ?? j["text"]); hint = J.s(j[J.s(j["kind"]) == "pc" ? "text" : "hint"]); lock = J.s(j["lock"]); on = J.b(j["on"], true)
         value = OptionValue(j["value"]); normal = OptionValue(j["default"]); normalText = J.s(j["default_text"])
         low = J.d(j["low"]); high = J.d(j["high"]); digits = J.i(j["digits"])
         choices = J.ml(j["choices"]).map { Choice(value: OptionValue($0["v"]), text: J.s($0["text"])) }
-        stored = J.b(j["set"]); warn = J.b(j["warn"])
+        stored = J.b(j["set"]); warn = J.b(j["warn"]); save = J.b(j["save"]); step = J.s(j["kind"]) == "action" ? J.s(j["step"]) : "" // of a number, "step" is how far one press goes
     }
 
-    var id: String { key.isEmpty ? name : key }
+    var id: String { key.isEmpty ? name : step.isEmpty ? key : "\(key) \(step)" }
     /// Can this app draw it so that it can be changed? A kind that a later PC invents can only be looked at.
     var open: Bool { lock.isEmpty && on && ["switch", "number", "choice", "multi", "text", "ids", "words"].contains(kind) }
+    /// Not a setting: a button of the PC's window ("action", v3.1.5). "pc" names what of the page exists only there.
+    var button: Bool { kind == "action" }
     var recommended: Bool { normalText.isEmpty || value == normal }
+
+    /// The same option with what was chosen here.
+    func with(_ v: OptionValue?) -> PcOption { var o = self; if let v { o.value = v }; return o }
 
     /// The number that somebody typed, nil when it does not fit. A comma and a point both count as the decimal sign,
     /// so a whole number has neither.
@@ -96,6 +106,15 @@ struct PcOption: Identifiable {
 struct OptionPage {
     struct Part { let title: String, hint: String, advanced: Bool, options: [PcOption] }
     let key: String, title: String, hint: String, change: Bool, parts: [Part], more: Bool
+
+    /// What stands in one row: every setting alone, but the buttons of a block (v3.1.7) side by side.
+    static func rows(_ all: [PcOption]) -> [[PcOption]] {
+        var out: [[PcOption]] = []
+        for o in all {
+            if !o.step.isEmpty, let last = out.last?.last, !last.step.isEmpty { out[out.count - 1].append(o) } else { out.append([o]) }
+        }
+        return out
+    }
 
     init(_ j: JSON) {
         key = J.s(j["key"]); title = J.s(j["title"]); hint = J.s(j["hint"]); change = J.b(j["change"]); more = J.b(j["rest"])

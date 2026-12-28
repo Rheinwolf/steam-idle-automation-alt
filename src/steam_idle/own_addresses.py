@@ -1,4 +1,4 @@
-"""Which addresses this PC has (v5.2.3): every network adapter by itself, and the address the internet sees.
+"""Which addresses this PC has (v2.8.5): every network adapter by itself, and the address the internet sees.
 
 ``remote_server.local_addresses`` answers another question: which address a phone can use. It cannot tell a VPN from
 the home network, because both hand out 10.x addresses. The adapters can: Windows says what kind each of them is,

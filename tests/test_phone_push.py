@@ -1,4 +1,4 @@
-"""Push messages to the phone (v4.3.1): options, what is sent when, retries and the offline alarm."""
+"""Push messages to the phone (v1.8.8): options, what is sent when, retries and the offline alarm."""
 from __future__ import annotations
 
 import io

@@ -1,4 +1,4 @@
-"""Every package of Steam in ``steam_cache.db`` (v4.6.2), next to the catalog with every app.
+"""Every package of Steam in ``steam_cache.db`` (v2.1.9), next to the catalog with every app.
 
 Steam numbers its packages from 1 upwards, about two million by now. Nobody hands out the list, so the
 numbers are asked for one after the other, without an account:

@@ -231,6 +231,8 @@ login_done	완료되었습니다. ‘%1$s’이(가) 다시 Steam에 로그인�
 login_offline	PC가 지금 Steam에 연결할 수 없어 계속 시도합니다.
 login_noapp	Steam 앱이 열리지 않았습니다. 설치하고 로그인한 뒤 다시 누르세요.
 d_store	상점 페이지
+d_share	상점 링크 공유
+notify_blocked_ios	iOS가 이 앱의 알림을 차단하고 있습니다. 설정에서 허용해 주세요.
 d_old_pc	PC가 아직 버전 %1$s입니다. 업데이트하면 여기에서 모든 세부 정보를 볼 수 있습니다.
 d_done_of	%2$d개 중 %1$d개 완료
 d_of_n	/ %1$s
@@ -329,7 +331,7 @@ w_text	PC의 진행 상황과 실행 중인 게임.
 w_choice	표시할 내용
 w_covers	표지 표시
 w_open_once	앱을 한 번 열면 위젯이 채워집니다.
-w_no_group	이 iPhone에서는 홈 화면 위젯이 비어 있습니다. 이 앱은 공유 폴더 없이 서명되었습니다. 실시간 현황, Siri, 제어 센터는 그대로 작동합니다.
+w_no_group	이 앱 사본은 앱과 위젯이 함께 쓰는 저장 공간 없이 서명되어 위젯이 비어 있을 가능성이 큽니다. 무료 Apple ID로 Sideloadly를 쓰면 흔한 일입니다. AltStore나 SideStore로 설치하면 있을 것이고, TestFlight에는 항상 있습니다. 실시간 현황, Siri, 제어 센터는 그대로 작동합니다.
 w_group_ok	위젯이 준비되었습니다. 홈 화면의 빈 곳을 길게 누르고 이 앱을 찾으세요.
 in_part	영역
 in_on	켬
@@ -363,7 +365,7 @@ say_game	%1$s에서 게임 열기
 lv_stop	모두 중지
 in_start	시작
 in_stop	중지
-# v4.6.8
+# v2.2.6
 ping_title	PC까지 핑
 ping_go	핑!
 ping_hint	누르고 기다리면 PC가 응답하는 데 몇 밀리초가 걸리는지 보입니다.
@@ -399,7 +401,7 @@ cl_preview	미리 보기
 cl_loading	변경 기록 불러오는 중…
 cl_english	일부는 현재 사용 중인 언어로 제공되지 않아 영어로 표시됩니다.
 cl_empty	찾은 항목이 없습니다.
-# v4.7.2
+# v2.3.3
 ping_up	휴대폰에서 PC로
 ping_down	PC에서 휴대폰으로
 ping_dir	방향
@@ -485,7 +487,7 @@ term_file	로그 파일: %1$s MB
 term_important	PC가 중요한 줄만 기록합니다
 term_no_file	PC가 로그 파일을 쓰지 않습니다. 창에 있는 줄입니다
 term_copied	복사한 줄: %1$s
-# v4.8.8
+# v2.5.0
 back	뒤로
 allow	허용
 pair_again	이 앱은 처음부터 새로 만들어졌습니다. PC를 한 번 더 페어링해 주세요. PC에서 설정 → 휴대폰 리모컨을 열고 QR 코드를 스캔하세요. PC의 내용은 그대로 유지됩니다.
@@ -668,7 +670,55 @@ tw_fixed_wait	Steam 대기 중
 tw_unknown	확인 불가, Steam이 숫자를 제공하지 않음: %s
 tw_wait_hint	Steam은 늦게 한꺼번에 보고합니다. 그래서 %s 동안 새로운 분이 없을 때만 알립니다.
 tw_check	지금 확인
-pcset_title	프로그램 설정
+vo_title	음성 명령
+vo_say	PC가 할 일을 말하세요
+vo_examples	예시
+vo_ex_start	%1$s 시작해 줘
+vo_ex_stop	%1$s 중지해 줘
+vo_ex_all	전부 중지해 줘
+vo_ex_part	플레이 시간 시작해 줘
+vo_ex_slots	동시에 게임 12개
+vo_ex_open	%1$s 보여 줘
+vo_ex_status	얼마나 남았어
+vo_speak	말하기
+vo_again	다시 말하기
+vo_type	또는 입력
+vo_heard	들은 내용
+vo_listening	듣고 있어요…
+vo_slots	동시에 실행하는 게임: %1$s
+vo_open	%1$s 보기
+vo_unknown	이해하지 못했습니다.
+vo_else	혹시 이걸 말씀하셨나요
+vo_running	이미 실행 중입니다.
+vo_idle	지금은 실행 중이 아닙니다.
+vo_excluded	이 게임은 제외되어 있습니다. PC에서 다시 허용해야 시작됩니다.
+vo_go	실행
+vo_in	%1$s초 후 실행
+vo_none	이 휴대폰에는 음성 인식이 없습니다. 명령을 입력할 수 있습니다.
+vo_nothing	아무 소리도 듣지 못했습니다. 다시 시도하세요.
+vo_denied	앱이 마이크나 음성 인식을 사용할 수 없습니다. iPhone 설정에서 둘 다 허용하거나 명령을 입력하세요.
+vo_button	개요에 마이크 버튼 표시
+vo_ask	명령을 실행하기 전에
+vo_ask_always	항상 묻기
+vo_ask_soon	3초 기다린 후 실행
+vo_ask_unsure	확실하지 않을 때만 묻기
+vo_ask_hint	도전 과제 해제는 되돌릴 수 없으므로 항상 묻습니다.
+vo_auto	열면 바로 듣기
+vo_lang	말하는 언어
+vo_lang_app	앱과 같게
+vo_local	가능하면 휴대폰에서 인식
+vo_local_hint	그러면 목소리가 휴대폰에만 남습니다. 인식률이 조금 낮을 수 있고, 해당 언어를 내려받아야 합니다.
+vo_privacy	듣는 것은 휴대폰의 음성 인식입니다. 이 앱은 마이크에 접근할 수 없으며, 글자만 받아 내 PC로 보냅니다.
+vo_privacy_ios	Apple의 음성 인식이 iPhone이나 Apple에서 목소리를 글자로 바꿉니다. 이 앱은 녹음을 보관하지 않고 글자만 내 PC로 보냅니다.
+vo_mic	PC에 내릴 명령을 말하는 동안 앱이 듣습니다. 녹음은 보관하지 않습니다.
+vo_speech	PC가 이해할 수 있도록 말한 명령을 글자로 바꿉니다.
+in_voice	음성 명령
+in_voice_text	PC가 할 일을 말하거나 입력하세요. 예: “Portal 2 시작해 줘”. 실행하기 전에 묻습니다.
+in_voice_say	명령
+in_voice_ask	PC가 무엇을 할까요?
+in_voice_no	“%1$s”을(를) 이해하지 못했습니다.
+say_voice	%1$s 명령
+pcset_title	모든 PC 설정
 pcset_sub	PC 프로그램의 설정을 여기서 변경
 pcset_search	설정 검색
 pcset_none	설정을 찾을 수 없습니다.
@@ -683,11 +733,16 @@ pcset_unset	비어 있음
 pcset_default	권장: %1$s
 pcset_back	권장값 사용
 pcset_more	고급
-pcset_old	PC에 버전 5.3.6 이상이 필요합니다.
+pcset_old	PC에 버전 2.9.8 이상이 필요합니다.
 pcset_range	%1$s~%2$s
 pcset_save	저장
+pcset_open	아직 저장 안 됨: %1$s
+pcset_open_hint	저장하기 전에는 PC에서 아무것도 바뀌지 않습니다.
+pcset_drop	취소
 pcset_sure	변경
 pcset_many	더 있습니다. 검색어를 하나 더 넣으세요.
+play_plan	무엇을 얼마나 플레이할지
+play_plan_sub	어떤 게임을, 몇 시간, 어떤 순서로
 fleet_role_read	보기 전용
 fleet_role_control	제어
 fleet_role_admin	관리자
@@ -720,6 +775,154 @@ fleet_add_minutes	유효 시간(분)
 fleet_add_count	들여보낼 휴대폰 수
 fleet_add_go	QR 코드 만들기
 fleet_add_send	링크 보내기
+d_places	다음 순위
+d_place_up	▲ %1$s (%2$s부터)
+d_place_down	▼ %1$s (%2$s부터)
+d_place_same	%1$s부터 변화 없음
+d_place_estimated	내 순위, 내 시간, 최상위 플레이어를 바탕으로 추정했습니다. 하루 동안 오르고 나면 실제 속도로 계산합니다.
+d_place_measured	%1$s부터의 실제 상승으로 계산했습니다.
+d_area_country	국가
+d_area_region	지역
+d_area_world	세계
+d_rank_ladder	Steam Ladder(%1$s): 당신의 %2$s을 알고 있습니다.
+d_ladder_ask	Steam Ladder에 다시 물어보기
+d_ladder_fresh	Steam Ladder는 %1$s부터 시간을 다시 읽습니다.
+d_ladder_wait	%1$s부터 다시 물어볼 수 있습니다.
+d_ladder_asking	Steam Ladder에 묻는 중 …
+d_ladder_limit	한도: 지난 1시간 동안 요청 %1$s / %2$s회.
+d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다.
+d_ladder_unknown	Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
+d_ladder_throttled	Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.
+d_ladder_network	지금은 Steam Ladder에 연결할 수 없습니다.
+boom_name	자폭 모드
+boom_warning	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개)
+boom_warning_real	경고! 이 모드는 설치된 모든 게임을 진짜로, 한꺼번에 실행합니다!! (현재 게임 %1$s개)
+boom_warning_both	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개, 그중 %2$s개는 진짜로 실행)
+boom_real_note	진짜 게임은 창, 그래픽, 소리와 함께 열립니다. 멈추면 닫히고 필요하면 강제로 종료됩니다. 저장하지 않은 진행 상황은 사라집니다.
+boom_safe_title	휴, 다행이다!
+boom_safe_text	이 모드는 원격으로 시작할 수 없습니다. PC는 계속 살아 있습니다.
+boom_safe_how	정말 원한다면 PC에서 허용해야 합니다: 설정 → 플레이 시간 → 자폭 모드.
+boom_safe_ok	살려 두기
+boom_text	이것은 시뮬레이션이 아닙니다. 플레이 시간이 저장될 수도 있지만 PC가 멈추거나 블루스크린으로 다운될 수 있습니다. 시작하기 전에 모든 것을 저장하고 다른 프로그램을 닫으세요.
+boom_unproven	Steam이 동시에 32개까지 계산한다는 것은 알려져 있습니다. 그 이상은 입증되지 않았습니다. 제외한 게임, 빌린 게임, 아직 환불 가능한 게임은 빠집니다.
+boom_ram	필요한 메모리: 약 %1$s GB. 현재 여유: %2$s / %3$s GB.
+boom_wait	%1$s 후에 “시작”이 열립니다. 그동안 모든 것을 저장하세요.
+boom_open	“시작”이 열렸습니다. 모두 저장했나요?
+boom_go	모두 시작
+boom_stop	자폭 중지
+boom_live	%2$s개 중 %1$s개 실행 중, 실패 %3$s개, 여유 메모리 %4$s GB
+boom_clearing	준비 중: 실행 중인 게임을 끝내고 설정을 백업합니다…
+boom_stopping	자폭을 끝내는 중입니다. 모든 게임이 닫힙니다…
+boom_crash_pc	지난번에는 PC가 살아남지 못했습니다.
+boom_crash_app	지난번에는 프로그램이 살아남지 못했습니다.
+boom_crash_facts	시작 %1$s, 버틴 시간 %2$s, 최대 %3$s / %4$s개 실행, 마지막 여유 메모리: %5$s, 마지막으로 시작한 게임: %6$s.
+boom_seen	알겠습니다
+cards_open	트레이딩 카드
+cards_start	파밍 시작
+cards_stop	파밍 중지
+cards_title	남은 카드 모두 모으기
+cards_loading	배지 페이지 읽는 중 …
+cards_stopping	카드 파밍을 중지하는 중 …
+cards_hint	아직 카드가 남은 게임을 모두 차례로 처리하고, 마지막 카드가 나오면 게임을 닫고 다음 게임을 시작합니다. 여러 게임이 동시에 실행되면 Steam이 카드를 거의 주지 않으므로 하나씩 진행합니다.
+cards_hold_note	카드를 모으는 동안 플레이 시간과 도전 과제는 일시정지되고, 끝나면 저절로 계속됩니다.
+cards_state_warm	예열 중, %1$s 남음
+cards_state_next	다음 카드까지 약 %1$s
+cards_state_soon	다음 카드가 곧 나옵니다
+cards_state_wait	대기 중
+cards_sum	게임: %1$s · 남은 카드: %2$s
+cards_sum_time	모두 끝나기까지 약 %1$s
+cards_sum_now	이번에 받은 카드: %1$s
+cards_sum_paused	일시정지됨
+cards_came	받은 카드
+cards_came_none	아직 받은 카드가 없습니다.
+cards_none	남은 카드가 없습니다.
+cards_paused	카드를 모으는 동안 일시정지
+cards_login	PC가 아직 Steam 웹에 로그인하지 않았습니다. 무료 패키지에서 로그인할 수 있습니다.
+cards_col_drops	남은 드롭
+pty_title	%1$s 달성!
+pty_joke_0	일은 PC가 했고, 영광은 당신의 것입니다.
+pty_joke_1	전기 요금 고지서의 의견은 아무도 묻지 않았습니다.
+pty_joke_2	어딘가에서 그래픽 카드가 휴가를 신청하고 있습니다.
+pty_line	%2$s에 %1$s 달성
+pty_line_old	%1$s 달성
+pty_show	이미지 보기
+pty_window	달성한 목표
+pty_hint	모든 목표는 한 번만 축하합니다. 이미지는 저장하거나 공유할 때까지 이 기기에만 있습니다.
+pty_share	이미지 공유
+pty_none	아직 달성한 목표가 없습니다. 첫 축하는 아직 남아 있습니다.
+pty_pic_total	Steam 총 플레이 시간
+pty_pic_days	쉬지 않고 %1$s
+pty_pic_games	플레이한 게임 %1$s개
+pty_form_wide	가로
+pty_form_square	정사각형
+pty_form_story	세로
+pty_day	1일
+pty_days	%1$s일
+d_chase	따라잡기 계산기
+d_chase_pace	나의 하루 시간
+d_chase_still	상대가 멈추면
+d_chase_same	상대가 지금처럼 하면
+d_chase_nonstop	상대가 24시간 내내 하면
+d_chase_passed	이미 앞지름
+d_chase_keeps	불가능, 차이가 그대로
+d_chase_grows	불가능, 차이가 커짐
+d_chase_unknown	속도 알 수 없음
+d_cost	전기 요금
+d_cost_today	오늘
+d_cost_week	최근 7일
+d_cost_month	이번 달
+d_cost_year	올해
+d_cost_all	기록 전체
+d_cost_estimate	%1$sW, kWh당 %2$s 기준 추정치입니다.
+d_cost_typical	일반적인 값이며 내 값이 아닙니다. 설정에서 직접 입력하세요.
+d_cost_since	%1$s부터 기록.
+d_cost_none	아직 기록된 실행 시간이 없습니다.
+d_cost_around	밤낮으로 돌리면 30일에 약 %1$s입니다.
+d_cost_thousand	게임 1,000시간에 약 %1$s입니다.
+d_cost_extra	PC가 어차피 켜져 있는 동안은 %1$sW만 계산합니다.
+wg_title	홈 화면 위젯
+wg_hint	앱을 열지 않고도 PC가 지금 무엇을 하는지 홈 화면에 보여 줍니다. 홈 화면의 빈 곳을 길게 누르고 위젯에서 SIA Remote를 찾아도 됩니다.
+wg_add	위젯 추가
+wg_one	위젯 %1$d
+wg_pc	PC
+wg_all	한눈에 모두 보기
+wg_main	기본 PC
+wg_button	시작 및 중지 버튼
+wg_button_ach	위젯에서는 도전 과제를 중지만 할 수 있습니다. 시작은 먼저 확인을 묻는 앱에서 합니다.
+wg_clear	투명도
+wg_size	글자 크기
+wg_games	최대 게임 수
+wg_order	게임 순서
+wg_order_soon	거의 끝난 것부터
+wg_order_far	진행이 적은 것부터
+wg_order_pc	PC와 같게
+wg_value	게임 옆의 숫자
+wg_value_share	퍼센트
+wg_value_hours	시간과 목표
+wg_value_left	남은 시간 수
+wg_fill	진행에 따라 커버가 채워짐
+wg_name	PC 이름
+wg_time	숫자의 시각
+wg_refresh	새로고침 버튼
+wg_now	지금 새로고침
+wg_tap	누르면 열기
+wg_tap_page	해당 페이지
+wg_tap_home	시작 페이지
+wg_every	새 숫자 가져오기
+wg_every_hint	배터리를 아끼려고 Android가 시점을 조금 옮길 때가 있습니다. 즉시 알림이 켜져 있으면 알림도 위젯을 최신으로 유지합니다.
+wg_never	누를 때만
+wg_spare	배터리가 부족하면 멈춤
+wg_off	PC에 연결할 수 없음
+wg_as_of	%1$s 기준
+wg_loading	불러오는 중…
+wi_closed	앱 데이터에 접근할 수 없습니다. 탭하면 이유가 나옵니다.
+wi_like_app	앱과 같게
+wi_spare	저전력 모드에서 일시 정지
+wi_how	홈 화면의 빈 곳을 길게 누르고 편집, 위젯 추가를 차례로 탭한 뒤 SIA Remote를 찾으세요. 나중에 위젯을 길게 눌러 ‘위젯 편집’을 선택하면 위젯마다 따로 설정할 수 있습니다.
+wi_buttons	버튼은 앱을 열지 않아도 작동합니다. 위젯은 도전 과제를 중지만 할 수 있습니다. 시작은 먼저 확인을 받는 앱에서 합니다.
+wi_every_hint	위젯이 직접 PC에 물어봅니다. 30분마다 또는 원하는 간격으로 묻고, 정확한 시점은 iOS가 정합니다. 앱이 열려 있으면 앱이 숫자를 전달합니다.
+wi_ready	준비됨
+wi_unsure	비어 있을 수 있음
 ch_title	메신저
 ch_hint	PC와 휴대폰 사이에서 일대일이나 그룹으로 주고받습니다. 아무도 필요 없지만 그래도 있습니다.
 ch_empty	아직 상대가 없습니다. 휴대폰을 페어링하고 거기서 메신저를 한 번 여세요.
@@ -770,7 +973,7 @@ ch_safe_3	편지 키는 정기적으로 바뀌고 버려집니다. 오늘 누군
 ch_safe_4	보호되지 않는 것: 잠금이 풀렸거나 감염된 기기, 스크린샷, 어깨너머로 보는 사람. 안전 번호를 비교하기 전까지 첫 키는 믿고 받아들인 것입니다. 미래의 양자 컴퓨터는 기록된 편지를 열 수도 있습니다.
 ch_safe_5	외부 전문가가 이 메신저를 검증한 적은 없습니다. 진짜 핵 코드는 계속 빨간 전화기를 쓰세요.
 ch_off_pc	PC에서 메신저가 꺼져 있습니다.
-ch_missing	PC가 메신저를 제공하지 않습니다. 4.9.6 이상 버전, 암호화된 연결, 설정에서 켜진 메신저가 필요합니다.
+ch_missing	PC가 메신저를 제공하지 않습니다. 2.5.8 이상 버전, 암호화된 연결, 설정에서 켜진 메신저가 필요합니다.
 ch_note_one	새 메시지
 ch_note_from	%1$s의 새 메시지
 ch_note_many	새 메시지: %1$s개
@@ -788,8 +991,13 @@ chat_burn	새 메시지는 읽은 뒤 자동 삭제
 chat_key_days	편지 키 교체 간격
 chat_keep_days	이 기기의 메시지 삭제 시점
 ch_sync	모든 기기에서 같은 설정 사용
-ch_sync_hint	여기서 설정을 바꾸면 다른 기기에서도 바뀝니다. 메신저와 아래에서 고른 모든 설정에 적용됩니다. 디자인, 색상, 로그인, 폴더는 항상 기기마다 따로 유지됩니다. 각 기기는 참여해도 되는지 한 번만 묻습니다. 처음에는 이 기능을 켠 기기의 설정이 적용됩니다. 모든 기기에 5.3.5 버전이 필요합니다.
+ch_sync_hint	여기서 설정을 바꾸면 다른 기기에서도 바뀝니다. 메신저와 아래에서 고른 모든 설정에 적용됩니다. 디자인, 색상, 로그인, 폴더는 항상 기기마다 따로 유지됩니다. PC와 그 휴대폰 사이에서는 처음부터 켜져 있습니다(권장). 다른 기기는 한 번 묻습니다. 처음에는 이 기능을 켠 기기의 설정이 적용됩니다. 모든 기기에 2.9.7 버전이 필요합니다.
 ch_sync_ask	“%1$s”에서 모든 기기의 설정을 같게 하려고 합니다. 이 기기도 참여할까요? 여기의 설정이 바뀔 수 있지만 디자인은 그대로입니다.
+ch_sync_new	이 휴대폰은 이제 PC와 같은 설정을 사용합니다. 디자인과 색상은 그대로입니다.
+ch_sync_ok	좋아요, 유지
+ch_sync_undo	되돌리고 나가기
+chat_sync_pick	공유할 항목 선택
+chat_sync_pick_sub	참여 중인 기기도 확인
 ch_sync_yes	참여
 ch_sync_no	아니요
 ch_sync_in	참여 중
@@ -862,71 +1070,18 @@ net_ip_none	찾을 수 없음
 net_ip_copied	주소를 복사했습니다
 net_ip_ask	인터넷 주소 알아보기 (Cloudflare에 문의)
 net_ip_share	이 휴대폰의 주소를 PC에 표시
-net_old_pc	이 기능에는 PC 프로그램 v5.2.3 이상이 필요합니다.
-d_places	다음 순위
-d_place_up	▲ %1$s (%2$s부터)
-d_place_down	▼ %1$s (%2$s부터)
-d_place_same	%1$s부터 변화 없음
-d_place_estimated	내 순위, 내 시간, 최상위 플레이어를 바탕으로 추정했습니다. 하루 동안 오르고 나면 실제 속도로 계산합니다.
-d_place_measured	%1$s부터의 실제 상승으로 계산했습니다.
-d_area_country	국가
-d_area_region	지역
-d_area_world	세계
-d_rank_ladder	Steam Ladder(%1$s): 당신의 %2$s을 알고 있습니다.
-d_ladder_ask	Steam Ladder에 다시 물어보기
-d_ladder_fresh	Steam Ladder는 %1$s부터 시간을 다시 읽습니다.
-d_ladder_wait	%1$s부터 다시 물어볼 수 있습니다.
-d_ladder_asking	Steam Ladder에 묻는 중 …
-d_ladder_limit	한도: 지난 1시간 동안 요청 %1$s / %2$s회.
-d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다.
-d_ladder_unknown	Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
-d_ladder_throttled	Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.
-d_ladder_network	지금은 Steam Ladder에 연결할 수 없습니다.
-boom_name	자폭 모드
-boom_warning	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개)
-boom_warning_real	경고! 이 모드는 설치된 모든 게임을 진짜로, 한꺼번에 실행합니다!! (현재 게임 %1$s개)
-boom_warning_both	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개, 그중 %2$s개는 진짜로 실행)
-boom_real_note	진짜 게임은 창, 그래픽, 소리와 함께 열립니다. 멈추면 닫히고 필요하면 강제로 종료됩니다. 저장하지 않은 진행 상황은 사라집니다.
-boom_safe_title	휴, 다행이다!
-boom_safe_text	이 모드는 원격으로 시작할 수 없습니다. PC는 계속 살아 있습니다.
-boom_safe_how	정말 원한다면 PC에서 허용해야 합니다: 설정 → 플레이 시간 → 자폭 모드.
-boom_safe_ok	살려 두기
-boom_text	이것은 시뮬레이션이 아닙니다. 플레이 시간이 저장될 수도 있지만 PC가 멈추거나 블루스크린으로 다운될 수 있습니다. 시작하기 전에 모든 것을 저장하고 다른 프로그램을 닫으세요.
-boom_unproven	Steam이 동시에 32개까지 계산한다는 것은 알려져 있습니다. 그 이상은 입증되지 않았습니다. 제외한 게임, 빌린 게임, 아직 환불 가능한 게임은 빠집니다.
-boom_ram	필요한 메모리: 약 %1$s GB. 현재 여유: %2$s / %3$s GB.
-boom_wait	%1$s 후에 “시작”이 열립니다. 그동안 모든 것을 저장하세요.
-boom_open	“시작”이 열렸습니다. 모두 저장했나요?
-boom_go	모두 시작
-boom_stop	자폭 중지
-boom_live	%2$s개 중 %1$s개 실행 중, 실패 %3$s개, 여유 메모리 %4$s GB
-boom_clearing	준비 중: 실행 중인 게임을 끝내고 설정을 백업합니다…
-boom_stopping	자폭을 끝내는 중입니다. 모든 게임이 닫힙니다…
-boom_crash_pc	지난번에는 PC가 살아남지 못했습니다.
-boom_crash_app	지난번에는 프로그램이 살아남지 못했습니다.
-boom_crash_facts	시작 %1$s, 버틴 시간 %2$s, 최대 %3$s / %4$s개 실행, 마지막 여유 메모리: %5$s, 마지막으로 시작한 게임: %6$s.
-boom_seen	알겠습니다
-cards_open	트레이딩 카드
-cards_start	파밍 시작
-cards_stop	파밍 중지
-cards_title	남은 카드 모두 모으기
-cards_loading	배지 페이지 읽는 중 …
-cards_stopping	카드 파밍을 중지하는 중 …
-cards_hint	아직 카드가 남은 게임을 모두 차례로 처리하고, 마지막 카드가 나오면 게임을 닫고 다음 게임을 시작합니다. 여러 게임이 동시에 실행되면 Steam이 카드를 거의 주지 않으므로 하나씩 진행합니다.
-cards_hold_note	카드를 모으는 동안 플레이 시간과 도전 과제는 일시정지되고, 끝나면 저절로 계속됩니다.
-cards_state_warm	예열 중, %1$s 남음
-cards_state_next	다음 카드까지 약 %1$s
-cards_state_soon	다음 카드가 곧 나옵니다
-cards_state_wait	대기 중
-cards_sum	게임: %1$s · 남은 카드: %2$s
-cards_sum_time	모두 끝나기까지 약 %1$s
-cards_sum_now	이번에 받은 카드: %1$s
-cards_sum_paused	일시정지됨
-cards_came	받은 카드
-cards_came_none	아직 받은 카드가 없습니다.
-cards_none	남은 카드가 없습니다.
-cards_paused	카드를 모으는 동안 일시정지
-cards_login	PC가 아직 Steam 웹에 로그인하지 않았습니다. 무료 패키지에서 로그인할 수 있습니다.
-cards_col_drops	남은 드롭
+net_old_pc	이 기능에는 PC 프로그램 v2.8.5 이상이 필요합니다.
+sp_sale	인벤토리 판매
+sp_state	%2$s개 중 %1$s개 등록됨
+sp_next	다음까지 %1$s
+sp_rest	휴식 중, %1$s 후 계속
+sp_full	확인 대기 중: Steam 앱에서 %1$s개를 확인하세요. %2$s개 미만이면 계속됩니다
+sp_held	일시 중지됨
+sp_left	약 %1$s 남음
+sp_hold	일시 중지
+sp_go_on	계속
+sp_every	%1$s초마다 하나
+sp_title	속도
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

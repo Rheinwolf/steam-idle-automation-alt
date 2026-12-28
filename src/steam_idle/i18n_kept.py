@@ -1,4 +1,4 @@
-"""Texts of the caches of v4.5.7 in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the caches of v2.1.4 in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of :data:`KEYS`.
 """

@@ -1,4 +1,4 @@
-"""Sets up the user's own letter box at Cloudflare and checks the way through Tailscale (v4.5.9).
+"""Sets up the user's own letter box at Cloudflare and checks the way through Tailscale (v2.1.6).
 
 The user makes a token on a prefilled page of Cloudflare and pastes it once. The program puts
 ``relay_worker.js`` into their account with it and forgets it: it is neither stored nor written to the log.

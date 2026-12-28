@@ -1,4 +1,4 @@
-"""Which game ran when, kept for good (v4.4.1).
+"""Which game ran when, kept for good (v1.9.8).
 
 Until now the programs forgot this: ``eta_stats.json`` keeps three weeks of activity without
 games, and the log only holds its last parts. The year in review needs the runs themselves.

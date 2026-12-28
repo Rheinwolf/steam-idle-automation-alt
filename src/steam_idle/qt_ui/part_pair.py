@@ -1,4 +1,4 @@
-"""Pairing a phone in the settings: one QR code that fits the chosen way, and what stands behind it (v5.2.7)."""
+"""Pairing a phone in the settings: one QR code that fits the chosen way, and what stands behind it (v2.8.9)."""
 from __future__ import annotations
 
 import contextlib
@@ -171,7 +171,7 @@ class PairPart(Part):
         self.say(self.steps, self.t("rl_pair_hint") if room else "")
         self.say(self.left, "" if found is None else self.t("rl_pair_used") if not room else
                  self.t("rl_pair_left", time=time.strftime("%H:%M", time.localtime(found.until)), n=found.left))
-        # v5.2.6: an admin phone can invite as well, and there is only one invitation at a time
+        # v2.8.8: an admin phone can invite as well, and there is only one invitation at a time
         self.say(self.by, self.t("rl_pair_by", role=self.t("ph_role_" + (getattr(found, "role", "") or self.s.remote_new_role)))
                  if room and getattr(found, "by", "") else "")
         self.hand.hide()

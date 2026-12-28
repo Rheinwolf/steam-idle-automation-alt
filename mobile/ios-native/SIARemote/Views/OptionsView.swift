@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The settings of the program (v5.3.6): the same pages as in its window, with a search over all of them.
+/// The settings of the program (v2.9.8): the same pages as in its window, with a search over all of them.
 struct OptionsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -25,6 +25,7 @@ struct OptionsView: View {
             .searchable(text: $words, placement: .navigationBarDrawer(displayMode: .always), prompt: t("pcset_search"))
             .autocorrectionDisabled()
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios_done")) { dismiss() } } }
+            .modifier(OptionSaveBar(desk: desk, group: ""))
             .navigationDestination(for: OptionMenu.Entry.self) { OptionPageView(page: $0, desk: desk) }
             .modifier(OptionDialogs(desk: desk, active: path.isEmpty))
         }
@@ -69,6 +70,49 @@ struct OptionsView: View {
     }
 }
 
+/// The Playtime page's way to its plan (v3.1.7): the same page as in the settings, on its own.
+struct PlanView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var desk = OptionDesk()
+
+    var body: some View {
+        NavigationStack {
+            OptionPageView(page: .init(key: "run", title: t("play_plan")), desk: desk)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios_done")) { dismiss() } } }
+        }
+        .presentationBackground(.ultraThinMaterial)
+        .onChange(of: model.conn) { _, now in if now == .out { dismiss() } }
+    }
+}
+
+/// The buttons that move, add or remove a block.
+private struct StepRow: View {
+    @Environment(AppModel.self) private var model
+    let steps: [PcOption]
+    let desk: OptionDesk
+
+    var body: some View {
+        let mine = steps.filter(\.lock.isEmpty)
+        if !mine.isEmpty {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { buttons(mine) }
+                VStack(alignment: .leading, spacing: 10) { buttons(mine) }
+            }
+        }
+    }
+
+    private func buttons(_ all: [PcOption]) -> some View {
+        ForEach(all) { o in
+            let away = o.step == "drop" || o.step == "gone"
+            Button(role: away ? .destructive : nil) { desk.send(model, o.key, o.value) } label: {
+                Label(o.name, systemImage: ["up": "arrow.up", "down": "arrow.down", "add": "plus"][o.step] ?? "trash").lineLimit(1)
+            }
+            .buttonStyle(.bordered).controlSize(.small) // with a plain style the whole row would be one button
+        }
+    }
+}
+
 /// One page: its sections, and what is meant for experts folded away as in the window.
 private struct OptionPageView: View {
     @Environment(AppModel.self) private var model
@@ -103,6 +147,7 @@ private struct OptionPageView: View {
         .scrollContentBackground(.hidden)
         .navigationTitle(model.optionPages[page.key]?.title ?? page.title)
         .navigationBarTitleDisplayMode(.inline)
+        .modifier(OptionSaveBar(desk: desk, group: page.key))
         .task(id: model.rights) { await model.loadOptions(page.key) }
         .modifier(OptionDialogs(desk: desk, active: true))
     }
@@ -110,9 +155,39 @@ private struct OptionPageView: View {
     private func parts(_ all: [OptionPage.Part]) -> some View {
         ForEach(Array(all.enumerated()), id: \.offset) { _, part in
             Section {
-                ForEach(part.options) { OptionRow(option: $0, desk: desk) }
+                ForEach(OptionPage.rows(part.options), id: \.[0].id) { row in
+                    if row[0].step.isEmpty { OptionRow(option: row[0], desk: desk) } else { StepRow(steps: row, desk: desk) }
+                }
             } header: { if !part.title.isEmpty { Text(part.title) } } footer: { if !part.hint.isEmpty { Text(part.hint) } }
             .listRowBackground(RowBackground())
+        }
+    }
+}
+
+/// v3.1.6: below the page, as long as something is changed but not saved.
+private struct OptionSaveBar: ViewModifier {
+    @Environment(AppModel.self) private var model
+    let desk: OptionDesk
+    let group: String
+    @State private var busy = false
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom) {
+            if !model.optionDrafts.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(t("pcset_open", model.optionDrafts.count)).font(.headline)
+                    Text(t("pcset_open_hint")).font(.footnote).foregroundStyle(.secondary)
+                    HStack {
+                        Button(t("pcset_drop"), role: .destructive) { Task { await model.dropOptions(group) } }.buttonStyle(.bordered)
+                        Spacer()
+                        Button(t("pcset_save")) { Task { busy = true; desk.said = await model.saveOptions(group); busy = false } }.buttonStyle(.borderedProminent)
+                    }
+                    .disabled(busy)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity)
+                .background(.regularMaterial)
+            }
         }
     }
 }
@@ -129,10 +204,14 @@ private struct OptionRow: View {
     let desk: OptionDesk
 
     var body: some View {
-        let o = option, now = model.setting[o.key] ?? o.value
+        let o = shown, now = o.value
         VStack(alignment: .leading, spacing: 4) {
             if o.kind == "note" {
                 Text(o.name).font(.footnote).foregroundStyle(o.warn ? Sia.warn : Color.secondary)
+            } else if o.kind == "pc" {
+                Label(o.name, systemImage: "desktopcomputer")
+            } else if o.button {
+                Button { desk.press(model, o.key) } label: { Label(o.name, systemImage: "play.fill") }.disabled(!o.lock.isEmpty)
             } else if !o.open {
                 pair(o, now, Color.secondary)
             } else if o.kind == "switch" {
@@ -154,6 +233,9 @@ private struct OptionRow: View {
         .opacity(o.on ? 1 : 0.5)
     }
 
+    /// With what was chosen here and is not on the PC yet.
+    private var shown: PcOption { option.with(model.optionDrafts[option.key] ?? model.setting[option.key]) }
+
     private func small(_ text: String) -> some View { Text(text).font(.footnote).foregroundStyle(.secondary) }
 
     /// A long value goes below its name.
@@ -164,7 +246,7 @@ private struct OptionRow: View {
         }
     }
 
-    private func send(_ value: OptionValue) { if value != option.value { desk.send(model, option.key, value) } }
+    private func send(_ value: OptionValue) { if value != shown.value { desk.send(model, option.key, value) } }
 }
 
 /// What belongs to a change: the question of the PC, a refusal, and the field for a number or a text.
@@ -175,6 +257,8 @@ private struct OptionRow: View {
     var editing: PcOption?
     /// Entered in the sheet; it goes out when the sheet is gone, because a question cannot appear above a closing sheet.
     var entered: (key: String, value: OptionValue)?
+
+    func press(_ model: AppModel, _ key: String) { Task { said = await model.pressOption(key) } }
 
     func send(_ model: AppModel, _ key: String, _ value: OptionValue, sure: Bool = false) {
         Task {

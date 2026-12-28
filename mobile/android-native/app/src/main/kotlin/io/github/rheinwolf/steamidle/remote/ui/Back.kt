@@ -38,7 +38,7 @@ import io.github.rheinwolf.steamidle.remote.watch.Step
 import io.github.rheinwolf.steamidle.remote.watch.Updater
 import kotlinx.coroutines.delay
 
-/** Back to an older version (v5.1.3): the warning, which cannot be skipped for a while, then the way there. */
+/** Back to an older version (v2.7.5): the warning, which cannot be skipped for a while, then the way there. */
 @Composable
 fun BackDialog(version: String, updates: String, close: () -> Unit) {
     val context = LocalContext.current; val c = MaterialTheme.colorScheme

@@ -1,6 +1,6 @@
-"""Every paired phone by itself: who it is, what it may do, and how it is signed off (v4.9.5).
+"""Every paired phone by itself: who it is, what it may do, and how it is signed off (v2.5.7).
 
-Up to v4.9.4 all phones shared one pairing code. Whoever knew it was in, and the only way to get rid of one
+Up to v2.5.6 all phones shared one pairing code. Whoever knew it was in, and the only way to get rid of one
 phone was "New code", which threw all of them out. Now the code in the QR code only opens the door:
 
 * A phone app that comes in with it makes a secret of its own (256 random bits) and leaves it here (:meth:`Phones.join`).
@@ -10,10 +10,10 @@ phone was "New code", which threw all of them out. Now the code in the QR code o
 * The rights are checked here for every request, not in the app: ``read`` looks, ``control`` steers this PC,
   ``admin`` manages the other phones as well.
 * A phone that was signed off is remembered for a while with its secret, for one purpose only: to tell it so.
-* v5.1.0: a phone that cannot reach this PC in the home network (a VPN, or it is somewhere else) comes in with an
+* v2.7.2: a phone that cannot reach this PC in the home network (a VPN, or it is somewhere else) comes in with an
   invitation (:meth:`Phones.invite`) through the mailbox. It is a key for joining and for nothing else, only for a few
   minutes and a set number of phones. The shared code is not part of it.
-* v5.2.6: an admin phone may make such an invitation too. It says what the new phone may do, but never "admin", and
+* v2.8.8: an admin phone may make such an invitation too. It says what the new phone may do, but never "admin", and
   it is void as soon as the phone that made it is no admin any more.
 
 Everything is stored in one encrypted setting (``remote_phones``). Fields this version does not know are kept.
@@ -42,7 +42,7 @@ OUT_SECONDS = 90 * 86400
 SAVE_SECONDS = 600.0                    # "last seen" alone is not worth a write more often than that
 JOIN_PER_MINUTE = 10
 NAME_MAX = 40
-SWITCHES = {"remote_relay_admin": True, "remote_read_log": True, "remote_control_login": True, "remote_control_settings": True, "remote_phone_note": True,
+SWITCHES = {"remote_relay_admin": True, "remote_read_log": True, "remote_control_login": True, "remote_control_settings": True, "remote_sync_phones": True, "remote_phone_note": True,
             "remote_relay_pair": True, "remote_patch_show": True}
 AWAY_MAX = 3650
 NUMBERS = {"remote_away_days": (0, 0, AWAY_MAX), "remote_invite_minutes": (10, 1, 1440), "remote_invite_phones": (1, 1, MAX_PHONES),
@@ -123,7 +123,7 @@ def clean_name(text: Any, limit: int = NAME_MAX) -> str:
 
 
 def clean_patch(text: Any) -> str:
-    """The day of Android's security update as Android writes it ("2026-12-05"), "" = none or no such day (v5.3.2)."""
+    """The day of Android's security update as Android writes it ("2026-12-05"), "" = none or no such day (v2.9.4)."""
     if not isinstance(text, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", text):
         return ""
     try:
@@ -378,7 +378,7 @@ class Phones:
                 fn(row)
         return row
 
-    # -- joining on the road (v5.1.0)
+    # -- joining on the road (v2.7.2)
     def invite(self, role: str = "", minutes: Any = None, count: Any = None, by: str = "") -> Invite:
         """A new invitation; the one before is void. What is not said comes from the settings."""
         if role not in ("", READ, CONTROL):     # a photo of the QR code must not make anybody an admin

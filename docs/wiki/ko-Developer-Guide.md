@@ -9,7 +9,7 @@
 | `tests/` | Python 테스트(`unittest`), C로 만든 가짜 Steam 라이브러리 |
 | `packaging/` | PyInstaller/Inno Setup 스크립트, 빌드 도우미 |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/`의 번역, **이 위키는 `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## 실행과 테스트
 
@@ -37,15 +37,15 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 릴리스는 `verify` 작업(`python -m unittest`)이 통과한 뒤에만 빌드됩니다.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 프로그램은 `third_party/sqlite`에 고정된 SQLite를 사용합니다(`VERSION.json`에 버전과 sqlite.org 각 파일의 SHA3-256이 있습니다). Python 앱의 Windows 빌드는 그 버전의 공식 `sqlite3.dll`을 사용합니다. sqlite.org에 더 새 버전이 나오면 CI 작업 *SQLite is the newest release*가 빨간색이 됩니다. `python packaging/sqlite_latest.py --update`를 실행하고 `third_party/sqlite`를 커밋하세요.
 
-## 종류별 Free Packages 캐시 (3.7.7)
+## 종류별 Free Packages 캐시 (1.3.4)
 
 상점 검색은 콘텐츠 종류마다 한 번 실행되며(`stream_all_kinds` / `FreeScanOptions.onlyKind`) 표시 중인 종류가 먼저입니다. 필터는 표시할 때 적용됩니다(`cached_kinds_view` / `filterAndSort`). `cache_store`는 저장할 때마다 패시브 `wal_checkpoint`, 닫을 때 `TRUNCATE`를 실행하며, `info()`는 `items` 부분을 항목으로, 모든 행을 크기로 셉니다.
 
-## 풀 리퀘스트별 미리보기 설치 프로그램 (3.7.8)
+## 풀 리퀘스트별 미리보기 설치 프로그램 (1.3.5)
 
 `.github/workflows/preview-setup.yml`는 x64 설치 프로그램을 빌드한 뒤 `installer_combo.iss`로 통합 `…-Windows-Setup.exe`를 만듭니다(ARM64 프로그램 제외, 스크립트는 있을 때만 넣습니다). 설치 창 자체 테스트를 실행하고 `preview-windows-setup` 아티팩트(7일 보관)로 업로드합니다. 같은 풀 리퀘스트에 더 새로운 푸시가 오면 이전 빌드는 취소됩니다.
 

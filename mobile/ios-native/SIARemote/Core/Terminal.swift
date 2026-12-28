@@ -5,9 +5,9 @@ import Observation
 struct LogPage: Equatable {
     var lines: [String]
     var to = 0, start = 0, end = 0
-    /// Changes when the PC program starts again; "" = a PC before v4.8.6, which sends the whole log at once.
+    /// Changes when the PC program starts again; "" = a PC before v2.4.8, which sends the whole log at once.
     var run = ""
-    /// `file` or `app` = where the lines come from, "" = a PC before v5.1.2; `size` in bytes and `level` belong to the file.
+    /// `file` or `app` = where the lines come from, "" = a PC before v2.7.4; `size` in bytes and `level` belong to the file.
     var src = "", size = 0, level = ""
 
     init(_ j: JSON) {
@@ -17,7 +17,7 @@ struct LogPage: Equatable {
     }
 }
 
-/// The log as a terminal (v4.8.6, live since v5.1.2). It loads the real log piece by piece and lets it rush through;
+/// The log as a terminal (v2.4.8, live since v2.7.4). It loads the real log piece by piece and lets it rush through;
 /// every status line says something measured, and the percentage counts lines. Android: `Terminal.kt`.
 @MainActor @Observable
 final class Terminal {
@@ -36,7 +36,7 @@ final class Terminal {
     static let keep = 2000
     /// Lines on the screen when everything is wanted; the log of the PC is split long before.
     static let keepAll = 150_000
-    /// What a PC before v5.1.2 gives at once.
+    /// What a PC before v2.7.4 gives at once.
     static let old = 1000
     /// Seconds the PC may wait for the next line; the direct way gives up after 12.
     static let wait = 8

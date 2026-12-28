@@ -1,4 +1,4 @@
-"""Texts of the news on Discord, Telegram, Home Assistant or an own address (v4.9.8), in all 17 languages.
+"""Texts of the news on Discord, Telegram, Home Assistant or an own address (v2.6.0), in all 17 languages.
 
 One row per key, in the order of ``LANGS``. Everything the push messages already say (``pp_…``) is taken from there.
 """

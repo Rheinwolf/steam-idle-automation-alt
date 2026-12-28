@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 qrouter, setTheme, themeColor)
     from qfluentwidgets.common.style_sheet import styleSheetManager
 
-from .. import __version__, autostart, control, folder_desk, handoff, start_order, update_tools, updater, window_choice
+from .. import __version__, autostart, control, folder_desk, handoff, plans, playlists, start_order, update_tools, updater, window_choice
 from ..config import Settings, save_settings
 from ..debug_log import dlog_debug
 from ..library import Game
@@ -106,6 +106,7 @@ class LookSettingsPage(ScrollArea):
         super().__init__(win)
         self.setObjectName("look")
         self.win = win
+        self._shows: list = []          # (option, control, puts the value into it)
         t, s = win.t, win.settings
         self.setWidgetResizable(True)
         body = QWidget(self)
@@ -138,6 +139,8 @@ class LookSettingsPage(ScrollArea):
         self.ui_zoom.addItems([f"{z} %" for z in UI_ZOOM])
         now = clamp(s.qt_ui_zoom, UI_ZOOM[0], UI_ZOOM[-1], 100)
         self.ui_zoom.setCurrentIndex(min(range(len(UI_ZOOM)), key=lambda i: abs(UI_ZOOM[i] - now)))
+        self._shows.append(("qt_ui_zoom", self.ui_zoom, lambda v: self.ui_zoom.setCurrentIndex(UI_ZOOM.index(v))))
+        self._shows.append(("qt_list_zoom", self.list_zoom, self.list_zoom.setValue))
         self.ui_zoom.currentIndexChanged.connect(lambda i: win.zoom_window(UI_ZOOM[i]))
         guard_wheel(self.ui_zoom)
         card.hBoxLayout.addWidget(self.ui_zoom, 0, Qt.AlignmentFlag.AlignRight)
@@ -182,6 +185,7 @@ class LookSettingsPage(ScrollArea):
         self.theme.addItems([t("qt_theme_auto"), t("qt_theme_light"), t("qt_theme_dark")])
         self.theme.setCurrentIndex(self._theme_keys.index(s.qt_theme) if s.qt_theme in self._theme_keys else 0)
         self.theme.currentIndexChanged.connect(self._theme_changed)
+        self._shows.append(("qt_theme", self.theme, lambda v: self.theme.setCurrentIndex(self._theme_keys.index(v))))
         card.hBoxLayout.addWidget(self.theme, 0, Qt.AlignmentFlag.AlignRight)
         card.hBoxLayout.addSpacing(16)
         basic.addSettingCard(card)
@@ -189,6 +193,7 @@ class LookSettingsPage(ScrollArea):
         card = SettingCard(FIF.PALETTE, t("qt_accent"), t("qt_accent_hint"), basic)
         self.accent = ColorPickerButton(QColor(s.qt_accent or "#66c0f4"), t("qt_accent"), card)
         self.accent.colorChanged.connect(self._accent_changed)
+        self._shows.append(("qt_accent", self.accent, lambda v: self.accent.setColor(QColor(v))))
         card.hBoxLayout.addWidget(self.accent, 0, Qt.AlignmentFlag.AlignRight)
         card.hBoxLayout.addSpacing(16)
         basic.addSettingCard(card)
@@ -249,6 +254,7 @@ class LookSettingsPage(ScrollArea):
         sw.setOffText(self.win.t("qt_off"))
         sw.setChecked(bool(getattr(self.win.settings, attr)))
         sw.checkedChanged.connect(lambda v, a=attr: self.win.set_option(a, bool(v)))
+        self._shows.append((attr, sw, sw.setChecked))
         card.hBoxLayout.addWidget(sw, 0, Qt.AlignmentFlag.AlignRight)
         card.hBoxLayout.addSpacing(16)
         return card
@@ -269,6 +275,7 @@ class LookSettingsPage(ScrollArea):
         sw.setChecked(getattr(self.win.settings, attr) == on_value if on_value is not True
                       else bool(getattr(self.win.settings, attr)))
         sw.checkedChanged.connect(lambda v, a=attr: self.win.set_option(a, on_value if v else off_value))
+        self._shows.append((attr, sw, lambda v: sw.setChecked(v == on_value)))
         lay.addWidget(sw)
         return w
 
@@ -280,6 +287,7 @@ class LookSettingsPage(ScrollArea):
         sp.setValue(clamp(getattr(self.win.settings, attr), low, high, default))
         sp.setMinimumWidth(160)
         sp.valueChanged.connect(lambda v, a=attr: self.win.set_option(a, int(v)))
+        self._shows.append((attr, sp, sp.setValue))
         lay.addWidget(sp)
         return w
 
@@ -289,6 +297,7 @@ class LookSettingsPage(ScrollArea):
         value = getattr(self.win.settings, attr)
         box.setCurrentIndex(keys.index(value) if value in keys else 0)
         box.currentIndexChanged.connect(lambda i, a=attr: self.win.set_option(a, keys[i]))
+        self._shows.append((attr, box, lambda v: box.setCurrentIndex(keys.index(v))))
         guard_wheel(box)
         return box
 
@@ -306,7 +315,20 @@ class LookSettingsPage(ScrollArea):
     def _color(self, parent, attr, title_key) -> ColorPickerButton:
         btn = ColorPickerButton(QColor(getattr(self.win.settings, attr)), self.win.t(title_key), parent)
         btn.colorChanged.connect(lambda c, a=attr: self.win.set_option(a, c.name()))
+        self._shows.append((attr, btn, lambda v: btn.setColor(QColor(v))))
         return btn
+
+    def sync(self) -> None:
+        """v3.1.5: show what a phone has changed, without saying it back."""
+        for attr, control, show in self._shows:
+            control.blockSignals(True)
+            try:
+                show(getattr(self.win.settings, attr))
+            except ValueError:          # a value from config.json that is not in the list
+                pass
+            finally:
+                control.blockSignals(False)
+        self._sync_design()
 
     def _design_chosen(self, key: str) -> None:
         self.win.set_design(key)
@@ -386,6 +408,7 @@ class MainWindow(FluentWindow):
         self.restyler = Restyler(self)
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
+        self._fresh = False         # v3.1.6: they were saved with the button, see save_options
         self.live = Live(settings, self)
         self.pictures = Pictures(settings, self.live.engine.log, self, archive=self.live.engine.store_pictures)
         self.steam_login = SteamLogin(self)
@@ -393,9 +416,11 @@ class MainWindow(FluentWindow):
         self.live.event_note.connect(self._event_note)
         self.live.desktop_note.connect(self.background.system_note)
         self.live.setting.connect(self._set_from_phone)
+        self.live.party.connect(self._party)
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account
+        self.friend_desk = None      # reads the hours of the friends (friends_dialog)
         self.store_facts: dict = {}  # facts of the store the collection rules asked for, kept until the program ends
         self.last_wishlist = None    # answer of the last check, for the wishlist window
         self.live.wishlist.connect(self._wishlist_checked)
@@ -575,6 +600,7 @@ class MainWindow(FluentWindow):
     def _chat_news(self, news: int) -> None:
         if self.pages.made("settings") is not None:
             self.settings_page.sync()               # another device may have changed something here
+        self.overview.sync_panel()
         unread = self.live.engine.chat.unread()
         self.chat_item.setText(self.t("ch_title") + (f" · {unread}" if unread else ""))
         if news and self.settings.chat_sound and time.monotonic() - self._beeped > 2:
@@ -612,6 +638,11 @@ class MainWindow(FluentWindow):
             self.background.notify(title, text, always=True)
         else:
             tell(self, text, title=title)
+
+    def _party(self, row) -> None:
+        """v3.0.7: the total playtime has reached a goal."""
+        from .milestone_dialog import celebrate
+        celebrate(self, row)
 
     def _begin(self) -> None:
         dlog_debug("start", f"window there after {handoff.process_age():.1f} s")
@@ -677,6 +708,7 @@ class MainWindow(FluentWindow):
         if news.done:
             if self.pages.made("settings") is not None:
                 self.settings_page.sync()
+            self.overview.sync_panel()
             self.overview.refresh()
 
     def _wishlist_checked(self, res) -> None:
@@ -686,7 +718,15 @@ class MainWindow(FluentWindow):
             tell(self, self.t("wish_deal", name=deal.display_name, pct=deal.discount_pct, price=deal.price_text,
                               was=deal.original_text or "–"), title=self.t("wish_title"))
 
+    def open_plan(self, section: str = "") -> None:
+        """v3.1.7: the Playtime page with the blocks of the plan and everything that counts for a whole run."""
+        self.show_mode(PLAYTIME)
+        self.overview.open_plan(section)
+
     def open_settings(self, group: str, section: str = "") -> None:
+        if group in ("run", "boom"):
+            self.open_plan(section)
+            return
         self.switchTo(self.settings_page)
         self.settings_page.open(group, section)
 
@@ -831,23 +871,40 @@ class MainWindow(FluentWindow):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
             self.pictures.configure()
-        if attr.startswith("chat_") and attr != "chat_sound":
+        if attr.startswith("chat_") and attr != "chat_sound" or attr in ("remote_sync_phones", "remote_control_settings"):
             self.live.engine.chat.wake()
             if self.pages.made("chat") is not None:
                 self.chat.refresh()
         self._changed.add(attr)
         self._save_timer.start()
 
+    def save_options(self, values: dict, fresh: bool = True) -> None:
+        """v3.1.6: a Save button. All values count at once, and a running Playtime run begins again with them."""
+        for key, value in values.items():
+            self.set_option(key, value)
+        if values:
+            self._fresh = self._fresh or fresh
+            self._save_timer.stop()
+            self._save()
+
     def _set_from_phone(self, order: tuple) -> None:
-        """v5.3.6: a phone has changed a setting (checked and confirmed there, see ``remote_settings``)."""
-        key, value, done = order
+        """v2.9.8: a phone has changed a setting (checked and confirmed there, see ``remote_settings``)."""
+        values, fresh, done = order
         try:
-            if key.startswith("inventory_"):
-                self.inventory.panel.put(key, value)
-            else:
-                self.set_option(key, value)
+            for key, value in values.items():
+                if key.startswith("inventory_"):
+                    self.inventory.panel.put(key, value)
+                elif key == "qt_design":
+                    self.set_design(value)
+                elif not fresh:
+                    self.set_option(key, value)
+            if fresh:
+                self.save_options(values)
+                self.overview.sync_playlists()
             if self.pages.made("settings") is not None:
                 self.settings_page.sync()
+                self.look.sync()
+            self.overview.sync_panel()
         finally:
             done.set()
 
@@ -855,12 +912,16 @@ class MainWindow(FluentWindow):
         if self.live.engine.account_moved():      # config.json belongs to another account right now
             self._save_timer.start()
             return
+        if plans.follow(self.settings, self._changed, lambda ident: playlists.label(self.t, self.settings, ident)):
+            self._changed.update(plans.KEYS)        # an older phone app, --option … still use the keys of before
+            self.overview.sync_playlists()
         try:
             save_settings(self.settings)
         except Exception as exc:  # noqa: BLE001
             InfoBar.error("config.json", str(exc), duration=6000, parent=self)
         changed, self._changed = self._changed, set()
-        self.live.options_changed(changed)
+        fresh, self._fresh = self._fresh, False
+        self.live.options_changed(changed, fresh)
         if "qt_demo_rows" in changed:
             self.overview.refresh()
 

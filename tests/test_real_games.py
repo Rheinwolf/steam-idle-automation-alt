@@ -1,4 +1,4 @@
-"""v5.4.0: the installed games for real, with stand-ins: small programs in a made-up Steam folder. Steam is never asked."""
+"""v3.0.2: the installed games for real, with stand-ins: small programs in a made-up Steam folder. Steam is never asked."""
 from __future__ import annotations
 
 import ctypes

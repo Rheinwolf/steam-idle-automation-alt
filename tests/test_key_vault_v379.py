@@ -1,4 +1,4 @@
-"""v3.7.9: master key of the sia1: secrets, guarded by the system vault (or a 0600 key file)."""
+"""v1.3.6: master key of the sia1: secrets, guarded by the system vault (or a 0600 key file)."""
 
 import json
 import os

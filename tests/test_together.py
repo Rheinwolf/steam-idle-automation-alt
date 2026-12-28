@@ -1,4 +1,4 @@
-"""v4.1.3: functions that were built apart and met only in the finished program."""
+"""v1.7.0: functions that were built apart and met only in the finished program."""
 from __future__ import annotations
 
 import tempfile
@@ -79,7 +79,7 @@ class LibraryTests(unittest.TestCase):
 
 
 class FailedGamesTests(unittest.TestCase):
-    """v4.1.5: asking Steam why games failed takes long, the window must not wait for it."""
+    """v1.7.2: asking Steam why games failed takes long, the window must not wait for it."""
 
     def setUp(self) -> None:
         self.engine, self.go, self.answer = Engine(), threading.Event(), steam_state.NOT_RUNNING
@@ -130,7 +130,7 @@ class FailedGamesTests(unittest.TestCase):
         self.ask()
 
     def test_refused_twice_while_steam_is_online_is_left_out(self) -> None:
-        """v4.7.4, seen on a real PC: such games stayed errors, the worker's own question did not notice it."""
+        """v2.3.6, seen on a real PC: such games stayed errors, the worker's own question did not notice it."""
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         licence.reset()

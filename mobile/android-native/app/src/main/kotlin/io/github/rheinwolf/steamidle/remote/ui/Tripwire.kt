@@ -41,7 +41,7 @@ private fun repair(x: JSONObject): String = listOf(
     t(if (x.optBoolean("ok")) "tw_fixed_ok" else "tw_fixed_wait"),
 ).filter { it.isNotEmpty() }.joinToString(" · ")
 
-/** Does Steam count? Since v5.2.4 with every game that is wrong: both clocks, the offset, why, and the way out. */
+/** Does Steam count? Since v2.8.6 with every game that is wrong: both clocks, the offset, why, and the way out. */
 @Composable
 fun TripwirePage(m: AppModel, padding: PaddingValues) {
     val w = m.status?.tripwire ?: return

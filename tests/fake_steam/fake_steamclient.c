@@ -28,7 +28,7 @@ static int find(const char *n) { for (int i = 0; i < 3; i++) if (n && strcmp(n, 
 /* ISteamUserStats v012 */
 static bool us_request(object_t *self) { requested++; return true; }
 static bool us_get(object_t *self, const char *n, bool *out) { int i = find(n); if (i < 0) return false; *out = achieved[i]; return true; }
-/* v4.8.3: Steam says no to these (",ACH_ONE,"), as it does for the DLC of somebody else */
+/* v2.4.5: Steam says no to these (",ACH_ONE,"), as it does for the DLC of somebody else */
 static bool refused(const char *n) {
     const char *no = getenv("FAKE_REFUSED");
     char want[64];
@@ -38,7 +38,7 @@ static bool refused(const char *n) {
 static bool us_set(object_t *self, const char *n) { int i = find(n); if (i < 0 || refused(n)) return false; achieved[i] = true; return true; }
 static bool us_clear(object_t *self, const char *n) { int i = find(n); if (i < 0) return false; achieved[i] = false; return true; }
 static bool us_get_time(object_t *self, const char *n, bool *out, uint32_t *t) { int i = find(n); if (i < 0) return false; *out = achieved[i]; *t = achieved[i] ? 1700000000u : 0; return true; }
-/* v4.9.7: Steam's servers turn these down afterwards (",ACH_ONE,"): the client puts them back without a word */
+/* v2.5.9: Steam's servers turn these down afterwards (",ACH_ONE,"): the client puts them back without a word */
 static bool us_store(object_t *self) {
     const char *back = getenv("FAKE_TAKES_BACK");
     char want[64];
@@ -70,7 +70,7 @@ static void *stats_vtable[22] = {
 };
 static object_t stats_obj = {stats_vtable};
 
-/* What "Steam" is doing right now (v3.9.8): first word of the file FAKE_STEAM_STATE (fixed when the
+/* What "Steam" is doing right now (v1.5.5): first word of the file FAKE_STEAM_STATE (fixed when the
  * test compiles this library: -DFAKE_STEAM_STATE="path"), read at every call, so a test can log out or close a fake Steam while the program runs. */
 #ifdef FAKE_STEAM_STATE
 static bool state_is(const char *want) {
@@ -99,7 +99,7 @@ static int32_t c_create_pipe(object_t *self) { return state_is("gone") ? 0 : ++p
 static bool c_release_pipe(object_t *self, int32_t pipe) { released_pipes++; return true; }
 static int32_t c_connect(object_t *self, int32_t pipe) {
     /* like the real one: without an AppID it connects although nobody is signed in */
-    /* v4.1.8: no licence for these AppIDs (",220,400,"); everything else connects */
+    /* v1.7.5: no licence for these AppIDs (",220,400,"); everything else connects */
     const char *none = getenv("FAKE_NO_LICENCE"), *app = getenv("SteamAppId");
     if (none && app) {
         char want[24];
@@ -114,7 +114,7 @@ static void *c_user_stats(object_t *self, int32_t user, int32_t pipe, const char
     strncpy(last_version, ver, sizeof last_version - 1);
     return (user && pipe && strcmp(ver, "STEAMUSERSTATS_INTERFACE_VERSION012") == 0) ? &stats_obj : NULL;
 }
-/* ISteamApps v008: 6 BIsSubscribedApp, 7 BIsDlcInstalled (v4.8.3). The account has the AppIDs in FAKE_OWNED (",1,2,"). */
+/* ISteamApps v008: 6 BIsSubscribedApp, 7 BIsDlcInstalled (v2.4.5). The account has the AppIDs in FAKE_OWNED (",1,2,"). */
 static bool a_owns(object_t *self, uint32_t appid) {
     const char *owned = getenv("FAKE_OWNED");
     char want[24];

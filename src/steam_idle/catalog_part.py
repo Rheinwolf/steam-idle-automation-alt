@@ -1,4 +1,4 @@
-"""How much of the Steam catalog lies in memory (v4.4.5).
+"""How much of the Steam catalog lies in memory (v2.0.2).
 
 All of Steam is more than 300,000 apps. ``full`` keeps every entry in memory (about 250 MB).
 ``part`` keeps a short :class:`Core` of each app – what counts, updates and Free Packages ask

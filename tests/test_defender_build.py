@@ -1,4 +1,4 @@
-"""v3.5.8: Windows .exe builds that Microsoft Defender mistakes less often for malware.
+"""v1.1.5: Windows .exe builds that Microsoft Defender mistakes less often for malware.
 
 - PyInstaller is installed with a bootloader compiled from source (not the stock
   one that thousands of malware samples share), checked by packaging/check_bootloader.py.
@@ -29,30 +29,30 @@ check_bootloader = _load("check_bootloader")
 
 class VersionInfoTests(unittest.TestCase):
     def test_version_tuple_has_four_numbers(self):
-        self.assertEqual(build.version_tuple("3.5.8"), (3, 5, 8, 0))
+        self.assertEqual(build.version_tuple("1.1.5"), (1, 1, 5, 0))
         self.assertEqual(build.version_tuple("4.0"), (4, 0, 0, 0))
 
     def test_text_names_rheinwolf_as_publisher(self):
-        text = build.version_info_text("3.5.8", description="Steam Idle Automation (Portable)",
+        text = build.version_info_text("1.1.5", description="Steam Idle Automation (Portable)",
                                        original_filename="X.exe")
         self.assertIn("StringStruct('CompanyName', 'Rheinwolf')", text)
         self.assertIn("StringStruct('ProductName', 'Steam Idle Automation')", text)
-        self.assertIn("StringStruct('FileVersion', '3.5.8')", text)
+        self.assertIn("StringStruct('FileVersion', '1.1.5')", text)
         self.assertIn("StringStruct('OriginalFilename', 'X.exe')", text)
-        self.assertIn("filevers=(3, 5, 8, 0)", text)
+        self.assertIn("filevers=(1, 1, 5, 0)", text)
 
     def test_text_is_valid_python_for_pyinstaller(self):
         # PyInstaller eval()s the file with its versioninfo classes; mimic that.
         names = ("VSVersionInfo", "FixedFileInfo", "StringFileInfo", "StringTable",
                  "StringStruct", "VarFileInfo", "VarStruct")
         env = {n: (lambda *a, **k: (a, k)) for n in names}
-        text = build.version_info_text("3.5.8", description="It's \\ odd", original_filename="a.exe")
+        text = build.version_info_text("1.1.5", description="It's \\ odd", original_filename="a.exe")
         eval(compile(text, "version.txt", "eval"), env)  # noqa: S307 - our own generated text
 
     def test_write_version_file(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
-            target = build.write_version_file("3.5.8", Path(tmp) / "sub" / "v.txt",
+            target = build.write_version_file("1.1.5", Path(tmp) / "sub" / "v.txt",
                                               description="d", original_filename="a.exe")
             self.assertIn("VSVersionInfo(", target.read_text(encoding="utf-8"))
 

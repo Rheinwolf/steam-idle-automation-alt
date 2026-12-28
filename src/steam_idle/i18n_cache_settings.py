@@ -1,4 +1,4 @@
-"""Texts of the cache settings (v4.8.1): every cache option of the program on one page, all 17 languages.
+"""Texts of the cache settings (v2.4.3): every cache option of the program on one page, all 17 languages.
 
 One line per text, in the order of :data:`KEYS`; merged into :data:`i18n.TEXTS`.
 """

@@ -36,7 +36,7 @@ class ChatPart(Part):
 
 
 class ChatSyncPart(Part):
-    """The switch for the same settings on every device, and who takes part (v5.3.3)."""
+    """The switch for the same settings on every device, and who takes part (v2.9.5)."""
 
     def build(self) -> None:
         self.desk = self.win.live.engine.chat

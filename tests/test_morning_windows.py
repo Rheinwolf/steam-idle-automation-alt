@@ -1,4 +1,4 @@
-"""The good-morning report in the classic window and in the server mode (v4.3.9). The new window: test_qt_morning.py."""
+"""The good-morning report in the classic window and in the server mode (v1.9.6). The new window: test_qt_morning.py."""
 from __future__ import annotations
 
 import datetime as dt

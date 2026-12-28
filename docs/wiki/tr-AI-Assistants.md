@@ -6,7 +6,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 
 MCP'yi evrensel bir priz gibi düşünün: program priz, her yapay zekâ uygulaması aynı fişi getirir.
 
-> 3.5.3'ten beri.
+> 1.1.0'ten beri.
 
 ## Açmak (2 tık)
 
@@ -16,7 +16,7 @@ MCP'yi evrensel bir priz gibi düşünün: program priz, her yapay zekâ uygulam
 
 Programı açık bırakın: yapay zekâ, program açıkken onunla konuşur. Kapalıysa yapay zekâ net bir “lütfen programı başlatın” yanıtı alır.
 
-3.9.9'dan beri Claude kendi küçük uzantısıyla bağlanır. Uzantı programı asla başlatmaz veya kilitlemez, bu yüzden güncellemeyi engelleyemez. En yeni dosya her sürümde bulunur (*Claude extension*, `.mcpb`).
+1.5.6'dan beri Claude kendi küçük uzantısıyla bağlanır. Uzantı programı asla başlatmaz veya kilitlemez, bu yüzden güncellemeyi engelleyemez. En yeni dosya her sürümde bulunur (*Claude extension*, `.mcpb`).
 
 **Başka bir yol: eklenti olarak (Claude Code, Code sekmesi):** Claude'da: + → Plugins → Add marketplace, `Rheinwolf/steam-idle-automation` yapıştırın, sonra Install. Ya da terminalde: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 

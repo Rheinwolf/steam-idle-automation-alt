@@ -1,17 +1,17 @@
 # Phone remote – API v1
 
-The program for the PC serves a web page and a JSON API for the phone. (Up to 4.7.0 the second PC program, Flutter/Dart, served the same ones.) This file is the contract for every client: the built-in web page and the phone app for Android and iPhone (`mobile/`, since 3.0.8).
+The program for the PC serves a web page and a JSON API for the phone. (Up to 2.2.8 the second PC program, Flutter/Dart, served the same ones.) This file is the contract for every client: the built-in web page and the phone app for Android and iPhone (`mobile/`, since 0.6.5).
 
 **Stability promise:** inside API version 1, fields and endpoints are only ever *added*. A client must ignore fields it does not know. Anything that would break a client raises `api` to 2 and moves to `/api/v2/`. New features are announced in `capabilities` (see `/api/v1/ping`), so a client can show a button only when the PC can do it.
 
 ## Turning it on
 
-Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_address` (4.6.6, the address in the QR code, empty = the first one), `remote_token`, and since 3.2.1 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
+Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_address` (2.2.3, the address in the QR code, empty = the first one), `remote_token`, and since 0.7.7 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
 
 ## Pairing (QR code / link)
 
 ```
-https://<ip>:<port>/?t=<CODE>&fp=<FINGERPRINT>&s=<SECRET>     (encrypted, default since 3.2.1)
+https://<ip>:<port>/?t=<CODE>&fp=<FINGERPRINT>&s=<SECRET>     (encrypted, default since 0.7.7)
 http://<ip>:<port>/?t=<CODE>                                  (encryption turned off)
 ```
 
@@ -21,11 +21,11 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 - `<SECRET>`: pairing secret, 32 random bytes as base64url. It lets the phone take over a *new* certificate without scanning again (see *Certificate renewal*). Keep it secret like the code.
 - *New code* on the PC invalidates every paired phone at once (it also makes a new pairing secret).
 - Not in the home network, or is a VPN in the way? With *At home and on the road* the QR code on the PC pairs through the mailbox, see [Pairing from anywhere](#pairing-from-anywhere-510).
-- Since 4.9.5 the code and the secret only let a phone *in*. The phone then brings a key of its own, which can be taken away from it alone, see [Phones and rights](#phones-and-rights-495).
+- Since 2.5.7 the code and the secret only let a phone *in*. The phone then brings a key of its own, which can be taken away from it alone, see [Phones and rights](#phones-and-rights-495).
 
 ## Transport and security
 
-- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). With `remote_tls` off it is plain HTTP as before.
+- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 0.7.7. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). With `remote_tls` off it is plain HTTP as before.
 - **Pinning:** no certificate authority is involved. The phone app compares the SHA-256 of the certificate it gets with the fingerprint from the QR code and refuses everything else, so nobody in between can read or change the traffic or pretend to be the PC. A browser shows a one-time warning per certificate (self-made); that is expected.
 - `ping` reports `"tls": true` and the capability `tls` when the connection is encrypted.
 - On the road use the **mailbox** (see [On the road](#on-the-road-the-mailbox-459)) or **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
@@ -41,31 +41,32 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/` | – | the web page |
 | GET | `/icon.png` · `/manifest.webmanifest` | – | icon and PWA manifest (home screen) |
 | GET | `/api/v1/ping` | – | who is this PC (see below) |
-| GET | `/api/v1/cert` | – | `{"fingerprint", "proof"}` of the current certificate (`404` without encryption). `?phone=<id>` (4.9.5): the proof is made with that phone's secret |
+| GET | `/api/v1/cert` | – | `{"fingerprint", "proof"}` of the current certificate (`404` without encryption). `?phone=<id>` (2.5.7): the proof is made with that phone's secret |
 | GET | `/api/v1/pairing` | ✔ | `{"fingerprint", "secret"}` – for a phone paired by typing the address |
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
-| GET | `/api/v1/log?page=1&n=25&after=N` (4.8.6) | ✔ | the log in numbered pieces, `src` and `wait` since 5.1.2 (see below) |
-| GET | `/api/v1/events?since=N&wait=S` | ✔ | events after sequence number `N`; `wait` (4.7.5) holds the answer until there is news |
-| GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
-| GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
-| GET | `/api/v1/details` (4.4.8) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
-| GET | `/api/v1/game?appid=N` (4.4.8) | ✔ | everything about one game (`404`: not in the library) |
-| GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
-| GET | `/api/v1/review?year=N` (5.1.5) | ✔ | the year in review, with Steam Replay (see below) |
-| GET · POST | `/api/v1/pings` (4.7.2) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
-| GET · POST | `/api/v1/net` (5.2.3) | ✔ | history of the PC's internet outages, IP addresses of the PC and of the phone (see below) |
-| GET · POST | `/api/v1/phones` (4.9.5) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
-| GET · POST | `/api/v1/settings` (5.3.6) | ✔ | read, search and change the settings of the program (see below) |
-| GET · POST | `/api/v1/chat/…` (4.9.6) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
+| GET | `/api/v1/log?page=1&n=25&after=N` (2.4.8) | ✔ | the log in numbered pieces, `src` and `wait` since 2.7.4 (see below) |
+| GET | `/api/v1/events?since=N&wait=S` | ✔ | events after sequence number `N`; `wait` (2.3.7) holds the answer until there is news |
+| GET | `/api/v1/push` (1.8.8) | ✔ | push messages through ntfy (see below) |
+| GET | `/api/v1/steam_login` (2.0.3) | ✔ | the Steam sign-in handed to the phone (see below) |
+| GET | `/api/v1/details` (2.0.5) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
+| GET | `/api/v1/game?appid=N` (2.0.5) | ✔ | everything about one game (`404`: not in the library) |
+| GET | `/api/v1/achievements?appid=N` (2.0.5) | ✔ | names, unlock times and worldwide rates of one game's achievements |
+| GET | `/api/v1/review?year=N` (2.7.7) | ✔ | the year in review, with Steam Replay (see below) |
+| GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
+| GET · POST | `/api/v1/net` (2.8.5) | ✔ | history of the PC's internet outages, IP addresses of the PC and of the phone (see below) |
+| GET · POST | `/api/v1/phones` (2.5.7) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
+| GET · POST | `/api/v1/settings` (2.9.8) | ✔ | read, search and change the settings of the program (see below) |
+| GET · POST | `/api/v1/chat/…` (2.5.8) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
+| GET | `/api/v1/voice?q=…` (3.1.1) | ✔ | what a spoken command means, without running it (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code, or `"signed_out": true`), `403` (this phone's rights are not enough), `404`, `413`, `429`, `500`.
 
 ### `GET /api/v1/log?page=1`
 
-Announced as `log_page` in `capabilities` (4.8.6). Every line has a number that only grows, so a client can load the log piece by piece, show a true percentage and later ask only for what is new.
+Announced as `log_page` in `capabilities` (2.4.8). Every line has a number that only grows, so a client can load the log piece by piece, show a true percentage and later ask only for what is new.
 
 ```json
 {"lines": ["02:53:50  Moto Racer 4: Running for 2:50:09", "…"], "from": 787, "to": 812, "start": 0, "end": 812, "run": "9f3ab2c1"}
@@ -73,7 +74,7 @@ Announced as `log_page` in `capabilities` (4.8.6). Every line has a number that 
 
 `lines` (newest first) are the numbers `from` up to but not including `to`; `start` … `end` is what the PC still has. With `after=N` the piece begins at number `N`, without it the newest `n` lines come. Begin with `n=1` to learn `end`, then go up from `end - wanted` with `after=<to of the last piece>`. When `run` changes, the PC program was started again and the numbers began anew: load again. After a start the last lines of the run before are there too, read from the log file. An older PC ignores `page` and answers without `run`.
 
-**Live, and the whole file (5.1.2, capability `log_live`):**
+**Live, and the whole file (2.7.4, capability `log_live`):**
 
 - `src=file` reads the log file of the PC (`steam_idle.log`, split parts included) instead of the lines in the program window, cleaned of secrets like everything that leaves the PC. The answer then also holds `"src": "file"`, `size` (bytes) and `level` (`important` or `all`). When the PC writes no log file, it answers with `"src": "app"` and the lines of its window. Each source has a `run` and numbers of its own.
 - `n` may be up to 5000. A piece can hold fewer lines than asked for, because an answer has to fit into a letter: always go on from `to`.
@@ -83,17 +84,17 @@ Announced as `log_page` in `capabilities` (4.8.6). Every line has a number that 
 ### `GET /api/v1/ping`
 
 ```json
-{"app": "python", "version": "3.2.1", "api": 1, "name": "GAMING-PC", "tls": true,
+{"app": "python", "version": "0.7.7", "api": 1, "name": "GAMING-PC", "tls": true,
  "capabilities": ["status", "games", "log", "events", "tls", "action:playtime_start", "…"]}
 ```
 
-`app` is `python` (`flutter`: the second PC program, up to 4.7.0). Use it to recognise a PC before pairing and to check `api`.
+`app` is `python` (`flutter`: the second PC program, up to 2.2.8). Use it to recognise a PC before pairing and to check `api`.
 
 ### `GET /api/v1/status`
 
 ```json
 {
-  "api": 1, "app": "Desktop app (Windows 11)", "os": "Windows 11", "version": "4.7.9", "host": "GAMING-PC", "time": 1766000000,
+  "api": 1, "app": "Desktop app (Windows 11)", "os": "Windows 11", "version": "2.4.1", "host": "GAMING-PC", "time": 1766000000,
   "library": {"total": 1532, "loading": false, "source": "Steam Web API"},
   "playtime": {"running": true, "standby": false, "paused": "", "slots": 32, "active": 32, "open": 410,
                "done": 1100, "total": 1510, "progress": 0.73, "eta": "3 d 4 h", "eta_sub": "…"},
@@ -108,15 +109,15 @@ Announced as `log_page` in `capabilities` (4.8.6). Every line has a number that 
 }
 ```
 
-`app` is a name to show, `os` the operating system of the PC (both since 4.7.9; before, `app` was `python` as in the
+`app` is a name to show, `os` the operating system of the PC (both since 2.4.1; before, `app` was `python` as in the
 ping and `os` was missing). To recognise the program use the ping, it does not tell the system because it needs no code.
 
 `eta` and `eta_sub` are already translated into the PC's language; everything else is language-neutral.
 
-`paused` (since 4.3.5; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
-`other_device`, `schedule`, `steam` (Steam is closed, server mode only), `cards` (5.4.2: one game collects its trading cards alone) or `""` when it does not wait.
+`paused` (since 1.9.2; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
+`other_device`, `schedule`, `steam` (Steam is closed, server mode only), `cards` (3.0.4: one game collects its trading cards alone) or `""` when it does not wait.
 
-`net` (since 4.8.9; missing in older versions) tells about the PC's internet:
+`net` (since 2.5.1; missing in older versions) tells about the PC's internet:
 
 ```jsonc
 "net": {
@@ -138,15 +139,26 @@ A client only translates: `title`, `sub` and the second value of each line are n
 third value fills the text's `%s`. The first value is the mark: `ok`, `waiting`, `missing`, `unsure` or `info`. The report has more numbers
 (`games`, `minutes`, `missing_minutes`, `ach`, …) for clients that word it themselves.
 
-`report` is also `null` as soon as somebody marked it as read, on the PC or on a phone (`POST /api/v1/net`, 5.2.3).
+`report` is also `null` as soon as somebody marked it as read, on the PC or on a phone (`POST /api/v1/net`, 2.8.5).
 
-`me` (since 4.9.5; missing in older versions) tells the phone who it is and what it may do. Hide what is not allowed, but
+`me` (since 2.5.7; missing in older versions) tells the phone who it is and what it may do. Hide what is not allowed, but
 do not rely on it: the PC checks every request itself. With the shared code `id` is `""`. `login` and `log`: may this phone
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
 "me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93"}
 ```
+
+**`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
+
+```jsonc
+{"kind": "sell", "done": 41, "total": 340,             // kind: sell, or reprice = own listings get a new price
+ "held": false, "why": "pause", "next": 7,             // why: pause, rest (longer break), full (too many unconfirmed), held, "" = one goes out right now; next: seconds
+ "left": 2990, "pause": 10.0, "sent": 41,              // seconds until everything is listed; seconds between two items
+ "open": null, "limit": 0}                            // listings waiting for the owner's confirmation, null = not counted; from limit on the PC waits (0 = off)
+```
+
+A phone can slow a sale down, pause or stop it. There is no action that starts one, and none that confirms anything: that happens only in the Steam app.
 
 ### `GET /api/v1/games`
 
@@ -160,7 +172,7 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
 
-### `GET /api/v1/review?year=N` (5.1.5)
+### `GET /api/v1/review?year=N` (2.7.7)
 
 Announced as `review` in `capabilities`. The numbers of the PC's "personnel file", without any words: what the PC recorded, nothing estimated. Without `year`, or with a year nothing is known about, the PC picks the one to look back on; `year` in the answer says which.
 
@@ -186,7 +198,7 @@ Announced as `review` in `capabilities`. The numbers of the PC's "personnel file
 - `replay` is `null` when it is switched off on the PC. Its `state` is `ready`, `loading`, `signin` (the PC is not signed in to Steam), `none` (no Replay for this year), `network` or `changed` (Steam answered in an unknown way); only `ready` has numbers. The PC asks Steam beside the answer, because that can take longer than a phone waits: while it says `loading`, ask again every 3 seconds.
 - `months` is empty when it is switched off on the PC. The page only ever leads to `store.steampowered.com/replay/…`.
 
-### Detail pages (4.4.8)
+### Detail pages (2.0.5)
 
 Announced as `details`, `game` and `achievements` in `capabilities`. The PC answers from its own files; only `achievements` may ask Steam, and it remembers the answer for 30 minutes. Hours are decimal hours, times are Unix seconds, money is in `currency`. **Any part can be `null`** when the PC does not know it (no price loaded, no library yet).
 
@@ -204,43 +216,54 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
               "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
     "closest": [{"appid": 440, "name": "…", "hours": 9.5, "price": 9.99, "per_hour": 1.05}], "worst": []
   },
-  "rank": {"total_hours": 18420.433333, "decimals": 3, "split": true, "rate": 10,      // 5.1.4: 0 to 20 decimals, split into units, so often a second (5.1.1: 0 to 6)
-           "running": 32, "games": 1249,                                    // 4.8.7
+  "rank": {"total_hours": 18420.433333, "decimals": 3, "split": true, "rate": 10,      // 2.7.6: 0 to 20 decimals, split into units, so often a second (2.7.3: 0 to 6)
+           "running": 32, "games": 1249,                                    // 2.4.9
            "title": 3, "per_day": 768.0, "source": "measured", "reached": 18000, "limit": null,
            "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}],
-           "paid": {/* 4.8.7: the same fields for the games that cost money; null = no prices on the PC yet */},
-           "known": {"left_out": 412 /* 5.1.1: the same fields without the games Steam "is learning about" (so many); null = nothing checked yet */},
-           "ladder": {"at": 1798165012, "hours": 12185.92,                   // 4.8.7: what Steam Ladder knows; null = off
-                      /* 5.3.0: the own places, `gain` places climbed since then (null = nothing to compare with), and the next ones in `area`.
+           "paid": {/* 2.4.9: the same fields for the games that cost money; null = no prices on the PC yet */},
+           "known": {"left_out": 412 /* 2.7.3: the same fields without the games Steam "is learning about" (so many); null = nothing checked yet */},
+           "ladder": {"at": 1798165012, "hours": 12185.92,                   // 2.4.9: what Steam Ladder knows; null = off
+                      /* 2.9.2: the own places, `gain` places climbed since then (null = nothing to compare with), and the next ones in `area`.
                          `measured`: since when the real climb is known, 0 = `hours` and `days` are estimated */
                       "area": "country", "measured": 1798000000,
                       "ranks": [{"area": "country", "place": 8685, "gain": 132, "since": 1798078612}],
                       "next": [{"place": 8650, "ahead": 35, "hours": 63.2, "days": 0.08}],
-                      "areas": {"region": {"measured": 0, "next": []}}},    // 5.3.8: `measured` and `next` of country, region and world
-           "ladder_ask": {"busy": false, "error": "", "wait": 0, "fresh_at": 1798040000,    // 5.3.8: see below; null = off, or no key
+                      "areas": {"region": {"measured": 0, "next": []}}},    // 3.0.0: `measured` and `next` of country, region and world
+           "ladder_ask": {"busy": false, "error": "", "wait": 0, "fresh_at": 1798040000,    // 3.0.0: see below; null = off, or no key
                           "requests": 26, "most": 1000}},
+  "party": {"reached": [{"hours": 20000, "name": "", "at": 1798500000, "total": 20000.4, "games": 902, "view": "all"}],   // 3.0.7: see below; null = none yet, or off
+            "animate": true, "humor": true,
+            "picture": {"form": "wide", "look": "auto", "name": "", "date": true, "days": true, "games": true}},
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4,
-               /* 5.2.4: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
+               /* 2.8.6: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
                "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
-  "cards": {/* 5.4.2: every open trading card in one sweep, see below */},
-  "review": 2026                                                            // 5.1.5: the year to look back on, only around New Year; else null
+  "cards": {/* 3.0.4: every open trading card in one sweep, see below */},
+  "cost": {"currency": "EUR", "main": "month", "typical": false, "since": 1797200000,    // 3.0.9: see below; null = switched off
+           "watts": 85, "price": 0.373, "extra_watts": 5, "around": 15.42, "per_thousand": 0.9127,
+           "periods": {"today": {"cost": 0.26, "kwh": 0.71, "seconds": 30070, "game_seconds": 923000}, "week": {}, "month": {}, "year": {}, "all": {}}},
+  "review": 2026                                                            // 2.7.7: the year to look back on, only around New Year; else null
 }
 ```
 
-Live hours on the phone (4.8.7): `total_hours + running × seconds since the answer / 3600`, for `rank`, `rank.paid` and `rank.known` alike. Show it with
-`decimals` places, the setting of the PC program (missing before 5.1.1: 2; up to 20 since 5.1.4, an older app shows 6 at most). With `split`, four or more are
+Live hours on the phone (2.4.9): `total_hours + running × seconds since the answer / 3600`, for `rank`, `rank.paid` and `rank.known` alike. Show it with
+`decimals` places, the setting of the PC program (missing before 2.7.3: 2; up to 20 since 2.7.6, an older app shows 6 at most). With `split`, four or more are
 shown as hours, minutes, seconds, ms, µs, ns, ps, fs, as (rules: `tests/fixtures/shared/rank_digits.json`), `rate` times a second. Ask again
 once a minute and stop counting after ten minutes without an answer. A page that shows `ladder` or a step with `place > 0` must link to
 <https://steamladder.com/> (a condition of their API).
 
-`rank.ladder_ask` (5.3.8) belongs to the action `ladder_ask`: the PC asks Steam Ladder again on a thread of its own, so read the details again until
+`rank.ladder_ask` (3.0.0) belongs to the action `ladder_ask`: the PC asks Steam Ladder again on a thread of its own, so read the details again until
 `busy` is false. `error`: how the last look went (`key`, `unknown`, `throttled`, `network` or empty). `wait`: seconds until the action works again.
 `fresh_at`: when Steam Ladder can read the hours again, 0 = right away. `requests` of `most`: what this program has sent in the last hour; Steam
 Ladder does not tell its own count, so other programs with the same key are not in it.
 
-`cards` (5.4.2, capability `cards`) shows the sweep through all games that still have trading cards, one after the other:
+`party` (3.0.7): the goals of the total playtime that are behind, the biggest first. The PC decides when a goal is celebrated and does it exactly once; the
+note on the phone is an ordinary `notice`. `at` in Unix seconds, 0 = unknown. `view`: which total reached it (`all`, `paid`, `known`). `picture`: how the
+person wants the picture to share, `form` is `wide`, `square` or `story`, `look` is `auto`, `dark` or `light`. Each phone draws the picture itself and
+remembers which goal it has shown.
+
+`cards` (3.0.4, capability `cards`) shows the sweep through all games that still have trading cards, one after the other:
 
 ```jsonc
 {"on": true, "stopping": false, "paused": false, "loading": false, "loaded": true, "error": "",     // loaded: the list was read, so an empty one means none are left
@@ -255,9 +278,14 @@ Ladder does not tell its own count, so other programs with the same key are not 
 
 The actions `cards_start`, `cards_stop` and `cards_load` (reads the list without starting) answer at once; the PC works on a thread of its own, so read the details again.
 
+`cost` (3.0.9) is what idling costs in electricity: running time × `watts` × `price` per kWh. It is always an estimate, so show it as one.
+`main`: the period to show first. `week`: today and the six days before. `seconds`: the PC was running games, `game_seconds`: the same, every game for
+itself. `typical`: nobody has entered own values yet. `extra_watts`: what counts while the PC would be on anyway, `null` = it only runs for idling.
+`since`: the oldest run that is known, 0 = none. `around`: 30 days day and night. `per_thousand`: 1,000 game hours, `null` = too little to tell.
+
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
 
-Since 5.2.4 the tripwire explains itself. `missing` is the sum of all missing minutes, `wait_minutes` how long the PC waits for Steam before an alarm. One entry of `cases` for every game that is wrong, all numbers in minutes, times in Unix seconds:
+Since 2.8.6 the tripwire explains itself. `missing` is the sum of all missing minutes, `wait_minutes` how long the PC waits for Steam before an alarm. One entry of `cases` for every game that is wrong, all numbers in minutes, times in Unix seconds:
 
 ```jsonc
 {"appid": 1492610, "name": "…", "kind": "diff", "running": false, "app": 1566, "steam": 1355, "missing": 211,   // missing < 0: Steam has more
@@ -279,7 +307,12 @@ Since 5.2.4 the tripwire explains itself. `missing` is the sum of all missing mi
   "price":  {"currency": "EUR", "free": false, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": null,
              "chosen": 8.99, "per_hour": 0.72, "target_hours": 18.0},
   "beat":   {"main": 24.5, "extra": 51.0, "full": 103.0, "own": null, "chosen": 24.5},
-  "proton": {"tier": "platinum", "reports": 1893}
+  "proton": {"tier": "platinum", "reports": 1893},
+  "chase":  {"pace": 24.0,                             // catch-up calculator (3.0.8): the own hours a day; null = nobody typed in on the PC
+             "players": [{"name": "Place 1", "hours": 17268.0, "gap": 16068.0, "pace": 6.0,      // pace: null = unknown
+                          "cases": [{"case": "still", "kind": "reached", "days": 669.5},         // still: the other one stops
+                                    {"case": "same", "kind": "reached", "days": 892.7},          // same: goes on as before
+                                    {"case": "nonstop", "kind": "keeps", "days": null}]}]}       // kind: "passed" already, "reached" in so many days, "keeps"/"grows" never, "unknown"
 }
 ```
 
@@ -298,7 +331,7 @@ Since 5.2.4 the tripwire explains itself. `missing` is the sum of all missing mi
 
 ### `GET /api/v1/push`
 
-Announced as `push` in `capabilities` (4.3.1). A phone app installed with Sideloadly gets no push from Apple, so the PC posts its messages to a private channel of the free app [ntfy](https://ntfy.sh/).
+Announced as `push` in `capabilities` (1.8.8). A phone app installed with Sideloadly gets no push from Apple, so the PC posts its messages to a private channel of the free app [ntfy](https://ntfy.sh/).
 
 ```json
 {"enabled": true, "server": "https://ntfy.sh", "topic": "sia-…", "subscribe": "ntfy://ntfy.sh/sia-…",
@@ -311,7 +344,7 @@ Announced as `push` in `capabilities` (4.3.1). A phone app installed with Sidelo
 
 ### `GET /api/v1/steam_login`
 
-Announced as `steam_login` in `capabilities` (4.4.6). The PC starts Steam's own QR sign-in and hands its link to the phone, which opens it in the official Steam app. After the approval there the PC gets the login from Steam itself; nothing goes back through the phone.
+Announced as `steam_login` in `capabilities` (2.0.3). The PC starts Steam's own QR sign-in and hands its link to the phone, which opens it in the official Steam app. After the approval there the PC gets the login from Steam itself; nothing goes back through the phone.
 
 ```json
 {"enabled": true, "encrypted": true, "login": "running", "state": "code", "url": "https://s.team/q/1/1234567890",
@@ -340,17 +373,17 @@ The PC compares its status every 5 seconds and records what changed (ring buffer
 | `playtime_finished` / `achievements_finished` / `free_finished` | – (nothing left to do) |
 | `playtime_stopped` / `achievements_stopped` / `free_stopped` | – (stopped with work left) |
 | `playtime_standby` / `achievements_standby` | – (waiting for new games) |
-| `game_finished` | `appid`, `name`, `mode`; several in one (5.3.4): also `count` and `names`, `name` is then "A, B …" |
-| `free_claimed` | `count` (new), `total` (this run), `names` (5.3.4, the first ones) |
-| `notice` (4.0.5) | `title`, `text`: a ready-made message in the language of the PC program (Steam events); `test` (5.3.4) = asked for by the user, show it whatever is switched off |
+| `game_finished` | `appid`, `name`, `mode`; several in one (2.9.6): also `count` and `names`, `name` is then "A, B …" |
+| `free_claimed` | `count` (new), `total` (this run), `names` (2.9.6, the first ones) |
+| `notice` (1.6.2) | `title`, `text`: a ready-made message in the language of the PC program (Steam events); `test` (2.9.6) = asked for by the user, show it whatever is switched off |
 
 This feed is what a native app turns into notifications.
 
-**One by one or combined (5.3.4, capability `action:notify_when`):** the PC holds free packages and finished games back and hands them over as one event. `GET push` answers `"when": {"way", "kinds", "quiet_minutes", "max_minutes", "every_minutes", "hour", "names"}`, the action `notify_when` takes any of these fields. `way` is `calm` (nothing new for `quiet_minutes`, at the latest after `max_minutes`), `every`, `daily` or `each`. It counts for all phones. With `each` the answer of `events` holds `"single": true`: then the phone shows every event on its own; otherwise it may combine what it fetches at once.
+**One by one or combined (2.9.6, capability `action:notify_when`):** the PC holds free packages and finished games back and hands them over as one event. `GET push` answers `"when": {"way", "kinds", "quiet_minutes", "max_minutes", "every_minutes", "hour", "names"}`, the action `notify_when` takes any of these fields. `way` is `calm` (nothing new for `quiet_minutes`, at the latest after `max_minutes`), `every`, `daily` or `each`. It counts for all phones. With `each` the answer of `events` holds `"single": true`: then the phone shows every event on its own; otherwise it may combine what it fetches at once.
 
-**`wait` (4.7.5, capability `events_wait`):** with `wait=S` (at most 300 seconds) the PC answers as soon as its `seq` differs from `N`, or after `S` seconds with an empty list. The answer then also holds `"wait"`: the seconds that counted, or `0` if the PC did not wait, because 16 requests are waiting already. After a `0` pause as with an older PC; otherwise ask again at once. Use it only on the direct way. The mailbox gives up on an answer after some seconds; on the road listen on `GET /phone` instead.
+**`wait` (2.3.7, capability `events_wait`):** with `wait=S` (at most 300 seconds) the PC answers as soon as its `seq` differs from `N`, or after `S` seconds with an empty list. The answer then also holds `"wait"`: the seconds that counted, or `0` if the PC did not wait, because 16 requests are waiting already. After a `0` pause as with an older PC; otherwise ask again at once. Use it only on the direct way. The mailbox gives up on an answer after some seconds; on the road listen on `GET /phone` instead.
 
-### `/api/v1/pings` (4.7.2)
+### `/api/v1/pings` (2.3.3)
 
 Capability `pings`. Two directions, each timed by the side that starts it, so no two clocks have to agree. Both are round trips, connection and encryption included.
 
@@ -380,7 +413,7 @@ Answer `{"ok": true, "ms": 191.4, "mark": "…"}`: `ms` is what the PC measured 
 
 `pings` holds the newest `limit` entries, oldest first; `total`, `up` and `down` cover all of them. `keep` is `false` when the user switched the history off: measuring still works, nothing is written down. The PC keeps `ping_keep_days` days and at most 4,000 entries.
 
-### `/api/v1/net` (5.2.3)
+### `/api/v1/net` (2.8.5)
 
 Capability `net`. `GET ?limit=100&since=<seconds since 1970>` (both optional) answers
 
@@ -399,6 +432,25 @@ Capability `net`. `GET ?limit=100&since=<seconds since 1970>` (both optional) an
 
 `POST {"do": "addresses", "addresses": [{"ip": "192.168.178.31", "kind": "wifi"}], "public": "203.0.113.20", "country": "DE"}` tells the PC the addresses of this phone, for the overview on the PC. Only a phone with a key of its own can do that. The PC keeps only the last ones, in its cache database; empty values make it forget them, and so does removing the phone. Send them when they change, else at most every 15 minutes.
 
+### `GET /api/v1/voice?q=…&lang=de` (3.1.1)
+
+What a spoken or typed sentence means. It never runs anything: the phone shows the answer and sends the matching action once the user agrees. Capability `voice`.
+
+```json
+{"ok": true, "heard": "Starte Portal", "kind": "game_start", "sure": true, "note": "",
+ "games": [{"appid": 620, "name": "Portal 2", "state": ""}]}
+```
+
+- `kind`: `game_start`, `game_stop`, `start`, `stop`, `stop_all`, `slots`, `status`, `reload`, `open` (show a game) or `unknown`. A client treats any other word as `unknown`.
+- `sure` is `false` when the sentence or the name was ambiguous. Never run such a command without asking.
+- `part` belongs to `start` and `stop`: `playtime`, `achievements` or `free`. `value` belongs to `slots`: 1 to 32.
+- `games`: the best match first, then others that sound alike. `state` is `running`, `excluded` or empty.
+- `note`: `already` if there is nothing to do, `excluded` if the game may not start.
+- `lang` is one of the 17 languages of the program, else the language of the PC. English always works too.
+- Without `q`: `{"ok": true, "hints": ["Portal 2", …]}`, up to 100 names of games that the speech recognition should expect.
+
+The sentence is neither stored nor written to the log.
+
 ### `POST /api/v1/action`
 
 Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok": false, "error": "…"}` (HTTP 400). `message` is translated. When the PC would normally ask in a dialog, the dialog is not shown and its text comes back as `error`.
@@ -411,15 +463,19 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `free_start` / `free_stop` | – | needs the Steam login set up on the PC |
 | `library_reload` | – | |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
-| `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs |
-| `tripwire_fix` (5.2.4) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
-| `tripwire_check` (5.2.4) | – | asks Steam right now |
-| `tripwire_auto` (5.2.4) | `"value": true` | the PC repairs by itself, or no longer |
-| `tripwire_ignore` (5.2.4) | `"appid": 440` | never check this game again |
-| `boom_arm`, `boom_start`, `boom_cancel`, `boom_stop`, `boom_seen` | see "Self-destruct mode" | the whole library at once (5.0.4) |
-| `notify_test` (4.7.5) | – | records a `notice`, so every phone that listens shows a test message |
+| `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
+| `sale_hold`, `sale_go_on` (3.2.5) | – | pauses the running sale of the inventory, or lets it go on |
+| `sale_stop` (3.2.5) | – | ends the running sale; what is listed stays listed |
+| `sale_pace` (3.2.5) | `"seconds": 15` | one item every so many seconds, 2 to 3600; counts at once and stays the setting of the PC |
+| `stop_all` (3.1.1) | – | stops playtime, achievements, free packages, trading cards and every single game (what exactly: settings of the PC, "Stop everything") |
+| `tripwire_fix` (2.8.6) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
+| `tripwire_check` (2.8.6) | – | asks Steam right now |
+| `tripwire_auto` (2.8.6) | `"value": true` | the PC repairs by itself, or no longer |
+| `tripwire_ignore` (2.8.6) | `"appid": 440` | never check this game again |
+| `boom_arm`, `boom_start`, `boom_cancel`, `boom_stop`, `boom_seen` | see "Self-destruct mode" | the whole library at once (2.6.6) |
+| `notify_test` (2.3.7) | – | records a `notice`, so every phone that listens shows a test message |
 
-## Self-destruct mode (5.0.4)
+## Self-destruct mode (2.6.6)
 
 Starts the entire library at the same time. Offered when `capabilities` contains `boom`; phones that may only look get `403` as usual.
 
@@ -432,13 +488,13 @@ Starts the entire library at the same time. Offered when `capabilities` contains
 
 While it is on, `playtime_start`, `achievements_start` and `game_toggle` are refused.
 
-**May a phone start it? (5.4.0)** `boom.phone` in the status says so; when it is missing (an older PC), it may. It is `false` until somebody
+**May a phone start it? (3.0.2)** `boom.phone` in the status says so; when it is missing (an older PC), it may. It is `false` until somebody
 switches on `boom_phone` at the PC, and that goes for admin phones too: `/api/v1/settings` shows the switch, but locked (`only_pc`). `boom_arm` and `boom_start` then
 answer `400` with `"denied": "boom_phone"` and a calming `error`. Do not even ask: show a green page (`boom_safe_title`, `boom_safe_text`) instead of the
 warning. Stopping always works. Once a phone has armed the mode, the window of the PC shows the warning too, with the name of the phone and a
 button that throws the key away.
 
-**What starts (5.4.0):** `what` is `idle` (the library idles, `boom_warning` with `count`), `real` (all installed games really start, `boom_warning_real`
+**What starts (3.0.2):** `what` is `idle` (the library idles, `boom_warning` with `count`), `real` (all installed games really start, `boom_warning_real`
 with `count`) or `both` (`boom_warning_both` with `count` and `real`). `real` counts the games that really start. A key only works for the `what` it was
 made for: if the setting changes in between, `boom_start` is refused.
 
@@ -447,7 +503,7 @@ made for: if the setting changes in between, `boom_start` is refused.
 `last`, `seconds` and `log`. After a run there is `before`: `crashed`, `rebooted` (the whole PC went down, not only the program), `began`, `seconds`,
 `peak`, `launched`, `total`, `last`, `ram_free_mb`, `end`, `log`. Show it when `crashed` is true.
 
-## Phones and rights (4.9.5)
+## Phones and rights (2.5.7)
 
 Announced as `phones` in `capabilities`, only on an encrypted line. Every phone has an ID and a secret of its own (32 random
 bytes, base64url) instead of the code all phones share. That is what makes signing off a single phone possible.
@@ -456,16 +512,16 @@ bytes, base64url) instead of the code all phones share. That is what makes signi
 
 ```jsonc
 POST /api/v1/phones
-{"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "patch": "2026-12-05", "app": "4.9.5"}
+{"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "patch": "2026-12-05", "app": "2.5.7"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …}}
 ```
 
 The same secret sent again is the same phone, so a lost answer does no harm. From then on the phone signs in with
 `Authorization: SIA-PHONE <id> <8 digits>`; the digits are the [one-time code](#one-time-codes-totp) made from its own secret.
 A phone whose name, system or app version changed sends `join` again with the same secret; the PC then shows the new facts (the iPhone
-app does so since 5.1.1, the Android app since 5.2.5). `model` is the name the phone is sold under ("Galaxy S24 Ultra"), if the app knows it. `patch` (5.3.2, Android only,
+app does so since 2.7.3, the Android app since 2.8.7). `model` is the name the phone is sold under ("Galaxy S24 Ultra"), if the app knows it. `patch` (2.9.4, Android only,
 optional) is the day of the security update as `YYYY-MM-DD`; anything else is ignored. A name given on the PC (`alias`) stays in front.
-Phones paired before 4.9.5 do the same on their first contact, nobody has to scan again. A client that never joins keeps
+Phones paired before 2.5.7 do the same on their first contact, nobody has to scan again. A client that never joins keeps
 working with the shared code and has the rights of `remote_new_role`.
 
 **Rights** (`role`): `read` may look, `control` may also run commands, `admin` may also manage phones. New phones get
@@ -478,13 +534,13 @@ working with the shared code and has the rights of `remote_new_role`.
 | `{"do": "rename", "id", "name"}` | admin | another name; an empty one brings the phone's own back |
 | `{"do": "role", "id", "role"}` | admin | other rights |
 | `{"do": "remove", "id"}` | admin | signs that phone off; the ID `shared` renews the shared code |
-| `{"do": "invite", "role", "minutes", "count"}` (5.2.6) | admin | makes an [invitation](#pairing-from-anywhere-510) for another phone |
-| `{"do": "invite_end"}` (5.2.6) | admin | makes the invitation invalid |
+| `{"do": "invite", "role", "minutes", "count"}` (2.8.8) | admin | makes an [invitation](#pairing-from-anywhere-510) for another phone |
+| `{"do": "invite_end"}` (2.8.8) | admin | makes the invitation invalid |
 
 A phone in the list: `{"id", "name", "own_name", "model", "os", "patch", "app", "role", "paired", "seen", "way"}`. `patch` is empty when the phone did not say it. `seen` and `paired`
 are Unix times, `way` is how it came last. `shared` stands for browsers and older apps that use the shared code.
 
-**Letting another phone in** (5.2.6): `invite` lets an admin phone pair another one while nobody is at the PC. `role` is `read` or `control`,
+**Letting another phone in** (2.8.8): `invite` lets an admin phone pair another one while nobody is at the PC. `role` is `read` or `control`,
 never `admin` (`400`, `invalid`), so a photo of the QR code makes nobody an admin; `minutes` is 1 to 1440 and `count` 1 to 32. What is left out
 comes from the settings of the PC. The answer is `{"ok": true, "invite": {…}}`, the same object that `GET` has:
 
@@ -506,7 +562,7 @@ everybody else gets the usual `401`. It should say so kindly, stop asking and of
 (`404`), `full` (`409`, too many phones), `busy` (`429`, too many new phones in a minute), `invite` (`410`, the invitation
 is used up, expired or was replaced by a new one).
 
-## Settings of the program (5.3.6)
+## Settings of the program (2.9.8)
 
 Announced as `settings` in `capabilities`, only on an encrypted line. The PC describes its settings completely, in the language
 the phone asks for (`lang`), so the app only draws them and a new setting needs no new app. `me.settings` in the status says
@@ -527,11 +583,31 @@ whether this phone may change them. That takes the right `control` while `remote
   `secret` (only `set: true/false`, never the value) and `note` (`text`, `warn`). Show an unknown kind, but do not let it be changed.
 - `lock`: why it cannot be changed from here, `pc`, `admin`, `look` or `long`; empty when it can. `on: false`: another setting makes it do nothing.
 
+**Buttons and the rest of a page** (3.1.5): an app that knows them adds `parts=1` (in a `POST`: `"parts": true`). Then a page also holds
+`{"kind": "action", "key": "net:net_check", "name", "lock"}`, a button, and `{"kind": "pc", "name", "text"}`, what of it exists only on the PC.
+The menu then lists pages without a single option too, and `rest` is always `false`. `POST /settings {"action": "net:net_check", "lang"}` presses
+the button and answers with the page and a `message`; `404 unknown` for anything that is not offered, and the same rights as for a change.
+Keys, sign-ins, deleting and exporting are never buttons here. The page `look` is the design of the PC; it can be managed, but it is never shared.
+
+**Save button** (3.1.6): an app that has one adds `saves=1` (in a `POST`: `"saves": true`). An option that builds the running list anew then carries
+`"save": true`, and the app keeps such a change to itself until the person saves. `POST /settings {"try": {key: value}, "group": page, "lang"}` answers
+with the page as it would look, stores nothing, and names in `open` which of the values differ from the PC. `{"values": {key: value}, "group": page}`
+stores all of them in one go or, if one is refused, none; the running games then stop once and begin again (`run_save_restart`: `all` or `needed`), and
+`message` says so. Only options with `save` are taken here (400 otherwise). An app without `saves` changes them one by one, as before.
+
+**The Playtime plan** (3.1.7): the page `run` holds a plan made of blocks. `plan_active` says which plan runs, its other choices (`new:mix`, `new:empty`, …)
+make a new one. The options of a block have keys such as `plan.plan1.b2.goal` (plan, block, option); they all carry `"save": true` and go through `try` and
+`values` like any other. Drop the waiting `plan.*` values when the person picks another plan. An app that can move blocks adds `steps=1` (in a `POST`:
+`"steps": true`). Then the page also has `{"kind": "action", "step": "up", "key", "value", "save": true, "name", "lock"}` with `step` = `up`, `down`,
+`drop`, `add` or `gone` (delete the plan): a button that puts `value` under `key` among the values to save. Such an app gets this page from its
+Playtime page, so the menu leaves the group out. `{"action": "plan_dice:plan_roll"}` rolls the random hours again. The older keys
+(`target_mode`, `skip_above_hours`, `playlist_active`, …) still work for `config set` and older apps: the plan follows them.
+
 **Change one:** `POST /settings {"key", "value", "lang"}` answers with the page as it is now, sometimes with a `message`. If the
 PC wants to be sure first, it answers `{"ok": true, "ask": "question"}` and nothing has changed: ask the person, then send the same with `"sure": true`.
 Errors are `{"ok": false, "error", "code"}` with `invalid` (400), `only_admin` and `no_settings` (403), `unknown` (404), `only_pc` and `busy` (409).
 
-## Messenger (4.9.6)
+## Messenger (2.5.8)
 
 The PC is the post office: it hands sealed letters on and cannot open those between two phones. Announced as `chat` in
 `capabilities`, only on an encrypted line and while the messenger is switched on. Every device is one member: the PC has the ID
@@ -565,7 +641,7 @@ letter can be waiting for them. Exact bytes: `src/steam_idle/chat_letters.py` an
 `read` and `del` with `ids`; `group` with `name`, members `m` and number `rev` (only from the founder); `leave`; `sync` and `gset` see below. `c` names the chat: empty for
 two, `g:` and 16 hex digits for a group. A group letter is sealed once for every member.
 
-### The same settings everywhere (5.3.3, beyond the messenger 5.3.5)
+### The same settings everywhere (2.9.5, beyond the messenger 2.9.7)
 
 Devices that agree to it form a circle and keep their settings in step. The PC is one of them, not the master; every
 letter is sealed like a message. Two more kinds of content, both with the time `t`:
@@ -577,19 +653,24 @@ letter is sealed like a message. Two more kinds of content, both with the time `
 | `gset` | `c`, `name`, `ids` | asks the founder of the group `c` to change it |
 
 - `v` holds the values as texts, `w` for each of them the Unix time of the last change. Names: `note`, `receipts`, `secret`, `burn`, `keep`,
-  `keys` everywhere, `shots` only on Android and `shade` only on the iPhone. A name is `[a-z]{1,16}(_[a-z]{1,16})?`, a value `[a-z0-9_-]{0,16}`, and there are at
-  most 72 (before 5.3.5: no underscore, 24). What a client does not know it keeps and passes on; what is malformed it leaves out.
-- **Names with an underscore** (5.3.5) are the settings beyond the messenger: a topic the user can leave out, and the setting. All devices:
+  `keys` everywhere, `shade` on both phones and `shots` only on Android. A name is `[a-z]{1,16}(_[a-z]{1,16})?`, a value `[a-z0-9_-]{0,16}`, and there are at
+  most 72 (before 2.9.7: no underscore, 24). What a client does not know it keeps and passes on; what is malformed it leaves out.
+- **Names with an underscore** (2.9.7) are the settings beyond the messenger: a topic the user can leave out, and the setting. All devices:
   `news_others`, `news_tests`, `net_ask`. PC and Android: `update_told`, `update_back`. Phones: `note_game`, `note_done`, `note_stop`,
   `note_standby`, `note_free`, `note_start`, `note_news`, `road_way`, `log_lines`, `log_source`, `log_every`, `log_replay`, `log_speed`,
-  `ping_count`, `ping_jokes`, `ping_both`, `ping_dir`, `ping_period`, `net_share`, `app_maker`. Android: `line_*`, the other `update_*`.
-  iPhone: `island_*`, `app_refresh`, `app_confirm`, `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
+  `ping_count`, `ping_jokes`, `ping_both`, `ping_dir`, `ping_period`, `net_share`, `app_maker`, `voice_button`, `voice_ask`, `voice_lang`
+  (lower case: `pt-br`), `voice_auto`, `voice_local` (3.1.1), and since 3.1.4 also
+  `island_*` (what the live progress shows), `app_refresh`, `app_confirm`, `app_rank`. Android: `line_*`, the other `update_*`.
+  iPhone: `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
   one PC, folders, and anything secret.
-- **Asked once more** (5.3.5): a device that agreed when there was only the messenger treats names with an underscore like settings it keeps
+- **Asked once more** (2.9.7): a device that agreed when there was only the messenger treats names with an underscore like settings it keeps
   to itself (it still stores them and passes them on) until the user says yes to them too. It asks as soon as the circle has such a value.
-  Starting or joining a circle with 5.3.5 is a yes to everything.
-- A device that lacks something or has an older value gets the full state, but only once per state: 5.3.3 drops names with an underscore and would
+  Starting or joining a circle with 2.9.7 is a yes to everything.
+- A device that lacks something or has an older value gets the full state, but only once per state: 2.9.5 drops names with an underscore and would
   otherwise be told for ever. What counts is the newest `w` here at the time it was last told.
+- **On from the start** (3.1.5): the PC invites its paired phones by itself while `remote_sync_phones` is on, but only those that may change its
+  settings. A phone says yes to its own PC (`pc`) by itself if nobody there ever said no. It keeps what was set before, shows one notice, and
+  *undo* leaves the circle and puts the old values back. Phones never do this with each other, an older app asks as before, and the letters are the same.
 - **The later change wins** by (`w`, `v`), so all of them arrive at the same result in any order. An own change gets the time
   `max(now, old + 1)`.
 - `since` is when the circle began. Where two circles meet, the values of the older one apply; whoever is new adds only values the circle does not have yet.
@@ -630,7 +711,7 @@ Setting *New certificate* (`remote_cert_renew`): `never`, `start` (at every prog
 
 Pairing by typing the address: the app reads the certificate, shows its fingerprint (`AB12 CD34 …`, the PC shows the same in *Settings → Phone remote*) and asks the user to compare; after pairing it fetches the secret from `/api/v1/pairing`.
 
-## One-time codes, stored secrets and finding the PC again (3.6.5)
+## One-time codes, stored secrets and finding the PC again (1.2.2)
 
 ### One-time codes (TOTP)
 
@@ -660,7 +741,7 @@ Capability `discover`. Used by the phone app when a paired PC stops answering (a
 
 iOS needs the multicast entitlement for broadcasts; sideloaded apps may not have it, so there the user types the new address.
 
-## On the road: the mailbox (4.5.9)
+## On the road: the mailbox (2.1.6)
 
 PC and phones meet at a small relay in the user's **own** Cloudflare account: a Worker with one SQLite Durable Object, one Worker per PC (`src/steam_idle/relay_worker.js`). It passes sealed letters on and keeps none. Both PC programs and both phone apps use the same format; `tests/fixtures/shared/relay_vectors.json` holds the shared test cases.
 
@@ -672,7 +753,7 @@ How a phone learns the way. It asks at home, over the encrypted line only; the c
 { "enabled": true, "encrypted": true, "url": "https://steam-idle-relay-ab12c.example.workers.dev", "access": "<43 chars>", "key": "<43 chars>" }
 ```
 
-`access` opens the mailbox for phones, `key` seals the letters. Both are 32 bytes in base64url without padding. With `"enabled": false` the phone forgets the way. The key of the PC itself is never handed out; the phone's `access` is made from it. Since 4.9.5 (mailbox version 3) it is different for every phone:
+`access` opens the mailbox for phones, `key` seals the letters. Both are 32 bytes in base64url without padding. With `"enabled": false` the phone forgets the way. The key of the PC itself is never handed out; the phone's `access` is made from it. Since 2.5.7 (mailbox version 3) it is different for every phone:
 
 ```
 name   = first 8 bytes of SHA-256("sia-relay-name|" + phone ID)
@@ -694,7 +775,7 @@ The mailbox can check that by itself, and the PC tells it which names are signed
 
 All with `Authorization: Bearer <access>`. Answers: `404` wrong or missing access, `410` this phone was signed off (version 3), `409` the PC cannot open the letter, `413` too large, `429` daily limit, `503` PC not connected, `504` PC did not answer in time. Phones follow no redirects.
 
-### News on the road (version 2 of the mailbox, 4.7.5)
+### News on the road (version 2 of the mailbox, 2.3.7)
 
 When something happens, the PC sends the text `ring kind,kind` (the kinds of the new events, nothing else) over its line. The mailbox passes `ring` on to every phone on `/phone`, without the kinds. The phone then fetches the events with a sealed letter through `/call`, as always. So Cloudflare learns that something happened and of which kind, but no names and no numbers.
 
@@ -712,7 +793,7 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 
 ### The letter
 
-`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. Since 4.9.5 a phone with a key of its own puts its own secret in the place of the pairing secret, also for finding the PC again and for the proof of `cert`. The pairing secret never travels through the mailbox. A phone that was never paired can only make a valid letter with an [invitation](#pairing-from-anywhere-510), and only to be paired.
+`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. Since 2.5.7 a phone with a key of its own puts its own secret in the place of the pairing secret, also for finding the PC again and for the proof of `cert`. The pairing secret never travels through the mailbox. A phone that was never paired can only make a valid letter with an [invitation](#pairing-from-anywhere-510), and only to be paired.
 
 ```json
 { "v": 1, "t": 1766500000, "m": "POST", "p": "/api/v1/action", "b": { "action": "playtime_stop" } }
@@ -721,9 +802,9 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 
 `t` may differ by 120 seconds. Special statuses: `408` the clock is off (set it by the answer's `t`, send once more), `409` this letter was used before, `403` switched off on the road (`remote_relay_actions`, `_login`, `_log`).
 
-### Pairing from anywhere (5.1.0)
+### Pairing from anywhere (2.7.2)
 
-*Settings → Phone remote → At home and on the road*, `steam-idle relay pair` or, since 5.2.6, an [admin phone](#phones-and-rights-495) makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
+*Settings → Phone remote → At home and on the road*, `steam-idle relay pair` or, since 2.8.8, an [admin phone](#phones-and-rights-495) makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
 
 ```
 https://<mailbox>/#a=<access>&i=<key>
@@ -735,7 +816,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 
 ```jsonc
 POST /api/v1/phones
-{"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "5.1.0"}
+{"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
    "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93"}}
 ```

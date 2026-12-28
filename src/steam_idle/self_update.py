@@ -1,4 +1,4 @@
-"""Built-in updater: swap the program files without a Setup (v3.6.8).
+"""Built-in updater: swap the program files without a Setup (v1.2.5).
 
 The update file is ``…-windows-<arch>-Update.zip``: the finished program
 folder (what the Setup copies), one per edition and Windows architecture.
@@ -20,7 +20,7 @@ Three kinds of copies:
   (``Steam Idle Automation``); from then on that folder is the copy and later updates swap
   it in place. Fun fact: a folder copy starts faster, because a one-file ``.exe`` unpacks itself
   into a temp folder at every start. An all-users installation (Program Files) is locked for normal
-  programs: since v3.9.3 the program starts itself once more with admin rights (one Windows
+  programs: since v1.5.0 the program starts itself once more with admin rights (one Windows
   question), and that helper swaps the files (``--apply-update``).
 * **source** – running from the source code (``start.bat``): no swap, the
   release page opens instead.
@@ -46,7 +46,7 @@ from . import start_menu
 
 OLD_SUFFIX = ".sia-old"
 STAGE_DIR_NAME = ".sia-update"
-FOLDER_NAME = "Steam Idle Automation"   # program folder made from a one-file Portable (until v5.0.8 "… (Python)")
+FOLDER_NAME = "Steam Idle Automation"   # program folder made from a one-file Portable (until v2.7.0 "… (Python)")
 APP_EXE_NAME = "SteamIdleAutomation.exe"         # name inside the program folder (Setup + Update.zip)
 UNINSTALL_KEY = "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"  # packaging/installer.iss
 LEFTOVER_FILE_NAME = "update_leftovers_python.json"
@@ -106,7 +106,7 @@ def data_next_to(data_dir: Path, folder: Path) -> bool:
 def folder_writable(folder: Path) -> bool:
     """Can this program write into ``folder``? (an all-users Setup in Program Files: no)
 
-    v3.8.7: one plain probe file instead of ``tempfile.mkstemp``. On Windows
+    v1.4.4: one plain probe file instead of ``tempfile.mkstemp``. On Windows
     ``mkstemp`` reads "access denied" as "that name is probably a folder" and
     simply tries the next random name – up to 2,147,483,647 times, because
     ``os.access`` only looks at the read-only flag and says "writable" for
@@ -276,7 +276,7 @@ def install(zip_path: Path, info: CopyInfo, exe_name: str = APP_EXE_NAME) -> Pat
     return folder / exe_name
 
 
-# -- all-users installation: one Windows question instead of a Setup (v3.9.3) ------
+# -- all-users installation: one Windows question instead of a Setup (v1.5.0) ------
 
 APPLY_FLAG = "--apply-update"
 STAGE_ZIP_NAME = ".sia-update.zip"
@@ -425,7 +425,7 @@ def helper_main(argv: list[str], info: Optional[CopyInfo] = None) -> int:
             pass
     _delete_leftovers_at_restart(folder)
     _register_version(folder, version)
-    start_menu.tidy(folder)     # v5.0.8
+    start_menu.tidy(folder)     # v2.7.0
     return HELPER_OK
 
 

@@ -8,14 +8,14 @@ struct PingShot: Equatable, Identifiable {
     var problem = ""
 }
 
-/// The round trips since the PC was opened (v4.6.8), oldest first. Same rules as `Pings.kt` of the Android app.
+/// The round trips since the PC was opened (v2.2.6), oldest first. Same rules as `Pings.kt` of the Android app.
 struct PingLog: Equatable {
     static let keep = 30
     private(set) var shots: [PingShot] = []
     /// How many of the last shots belong to the last press of the button.
     private(set) var run = 0
 
-    /// What the PC measured on the last press (PC → phone → PC, v4.7.2), nil = nothing.
+    /// What the PC measured on the last press (PC → phone → PC, v2.3.3), nil = nothing.
     var down: Double?
 
     mutating func begin() { run = 0; down = nil }

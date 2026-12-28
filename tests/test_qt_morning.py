@@ -1,4 +1,4 @@
-"""The good-morning report in the new window (v4.3.9). A file of its own, so that the Qt job on GitHub runs it."""
+"""The good-morning report in the new window (v1.9.6). A file of its own, so that the Qt job on GitHub runs it."""
 from __future__ import annotations
 
 import os

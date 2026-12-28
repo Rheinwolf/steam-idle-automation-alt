@@ -1,4 +1,4 @@
-"""The release calendar of the wishlist (v5.1.9), without asking Steam."""
+"""The release calendar of the wishlist (v2.8.1), without asking Steam."""
 from __future__ import annotations
 
 import datetime as dt

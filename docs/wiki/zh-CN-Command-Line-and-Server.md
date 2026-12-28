@@ -4,7 +4,7 @@
 
 把窗口想象成汽车的仪表盘。命令行是遥控钥匙，服务器模式则是没有仪表盘的同一台发动机。
 
-> 仅 Python 程序（自 3.9.8 起），支持 Windows、macOS 和 Linux。设置和进度与窗口相同。
+> 仅 Python 程序（自 1.5.5 起），支持 Windows、macOS 和 Linux。设置和进度与窗口相同。
 
 ## 命令在哪里？
 
@@ -33,7 +33,7 @@
 | `steam-idle log` | 显示最新的日志 |
 | `steam-idle remote on` | 开启手机遥控，显示地址、代码和二维码 |
 | `steam-idle relay show` | 外出时的手机遥控：还有 `setup`、`test`、`on`、`off`、`remove` |
-| `steam-idle relay pair` (5.1.0) | 可从任何地方配对手机的二维码（`--no-qr`：仅链接） |
+| `steam-idle relay pair` (2.7.2) | 可从任何地方配对手机的二维码（`--no-qr`：仅链接） |
 | `steam-idle notify-test` | 向 Discord、Telegram、Home Assistant 或自己的地址发送测试消息（`discord`、`telegram`、`home`、`web`） |
 | `steam-idle phones` | 列出已配对的手机；对单部手机还可用 `role`、`rename` 和 `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 列出设置或修改一项 |
@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 其余内容都来自设置；`steam-idle serve --help` 列出仅对单次运行有效的选项。如果 Steam 关闭或退出登录，服务器会暂停，之后自动继续。*Ctrl+C* 或 `steam-idle quit` 可干净地结束。
 
-`steam-idle serve playtime --playlist "Name"` 按名称启动播放列表。`paid` 只使用付费游戏，`library` 使用整个库。 (4.5.1) `free` 只运行免费游戏,`free-first` 和 `paid-first` 依次运行两类。 `touch` 让每款游戏运行几分钟。 (5.4.1)
+`steam-idle serve playtime --playlist "Name"` 按名称启动播放列表。`paid` 只使用付费游戏，`library` 使用整个库。 (2.0.8) `free` 只运行免费游戏,`free-first` 和 `paid-first` 依次运行两类。 `touch` 让每款游戏运行几分钟。 (3.0.3)
 
 在 Linux 上自动启动：将以下内容保存为 `~/.config/systemd/user/steam-idle.service`，然后运行 `systemctl --user enable --now steam-idle`。
 

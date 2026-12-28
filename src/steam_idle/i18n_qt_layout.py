@@ -1,4 +1,4 @@
-"""Texts of the sorted navigation, the settings areas and the zoom (v4.2.2) in all 17 languages, merged into
+"""Texts of the sorted navigation, the settings areas and the zoom (v1.7.9) in all 17 languages, merged into
 :data:`i18n_qt.TEXTS`. One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
@@ -118,7 +118,7 @@ _ROWS = {
         "Повернути {value} % (Ctrl 0)", "%{value} değerine dön (Ctrl 0)", "{value} % に戻す（Ctrl 0）",
         "恢复到 {value} %（Ctrl 0）", "還原為 {value} %（Ctrl 0）", "{value} %로 되돌리기(Ctrl 0)",
         "العودة إلى {value} % (Ctrl 0)", "{value} % पर वापस (Ctrl 0)"),
-    # v5.4.3: lists of one size, whole rows only
+    # v3.0.5: lists of one size, whole rows only
     "qt_list_size": (
         "Size of the lists and whole rows", "Listengröße und Einrasten", "Taille des listes et lignes entières",
         "Tamaño de las listas y filas completas", "Dimensione degli elenchi e righe intere",

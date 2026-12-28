@@ -9,7 +9,7 @@
 
 Możesz w każdej chwili zamknąć okno. Uruchomione gry zatrzymają się czysto, a następny start zacznie tam, gdzie skończyłeś.
 
-## Asystent konfiguracji: krok po kroku przez najważniejsze ustawienia (5.2.9)
+## Asystent konfiguracji: krok po kroku przez najważniejsze ustawienia (2.9.1)
 
 - **Przy pierwszym uruchomieniu** zadaje po jednym pytaniu w dziewięciu krótkich krokach: język, konto Steam, czas gry, wygląd, telefon, AI, obrazy i co ma się stać po zamknięciu okna. Dobre propozycje są już wybrane lub oznaczone jako „zalecane”.
 - **Nic nie jest obowiązkowe:** „Pomiń” zamyka go w każdej chwili, a wszystko można później zmienić w ustawieniach. Osobom, które już używają programu, nie przeszkadza. Znajdziesz go w każdej chwili w ustawieniach, w sekcji „Ogólne”.
@@ -45,7 +45,7 @@ Możesz w każdej chwili zamknąć okno. Uruchomione gry zatrzymają się czysto
 
 Szczegóły każdego pola: [Spis ustawień](pl-Settings-Reference).
 
-## Nowe okno działa płynnie (4.5.0)
+## Nowe okno działa płynnie (2.0.7)
 
 - **Motywy i strony:** nowy motyw nie zamraża już okna. To, co widzisz, zmienia się od razu, reszta podąża za tym. Strony i menu otwierają się bez wolnej animacji, a duże grupy ustawień budują się stopniowo.
 - **Biegnące światło:** wolna kometa sunie teraz równomiernie, zamiast poruszać się skokami.

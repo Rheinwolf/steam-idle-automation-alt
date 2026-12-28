@@ -1,4 +1,4 @@
-"""The year in review (v4.4.1): numbers for the personnel file of the computer. No window code.
+"""The year in review (v1.9.8): numbers for the personnel file of the computer. No window code.
 
 Everything is counted from recorded runs (:mod:`play_history`) and from the unlock times Steam
 itself keeps (:mod:`ach_extras`). Nothing is estimated: days before the first recorded run are
@@ -21,7 +21,7 @@ DEFAULTS: dict = {
     "review_humor": True,           # the reference letter with a wink, else plain sentences
     "review_animate": True,         # pages turn, the stamp comes down
     "review_remind": True,          # a line on the statistics page around New Year
-    "review_steam": True,           # the page with the numbers of Steam Replay (v5.0.6)
+    "review_steam": True,           # the page with the numbers of Steam Replay (v2.6.8)
     "review_steam_compare": True,   # what the app recorded next to it
     "review_steam_months": True,    # hours per month
     "review_steam_top": 5,          # most played games, 0 = none

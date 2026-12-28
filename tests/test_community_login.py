@@ -1,4 +1,4 @@
-"""The community's own login cookie (v4.3.2). Every token here is made up."""
+"""The community's own login cookie (v1.8.9). Every token here is made up."""
 import base64
 import http.cookiejar
 import json
@@ -63,7 +63,7 @@ class CommunityLoginTest(unittest.TestCase):
         self.assertEqual(cl.secure_for(STORE, self.fetch(COMMUNITY)), COMMUNITY)
 
     def test_a_refused_cookie_does_not_open_the_browser_over_and_over(self):
-        """v4.7.4: every refused page used to start 20 seconds of waiting for a profile that is signed out."""
+        """v2.3.6: every refused page used to start 20 seconds of waiting for a profile that is signed out."""
         cl.secure_for(STORE, self.fetch(""))
         cl.drop()
         self.assertEqual(cl.secure_for(STORE, self.fetch(COMMUNITY)), STORE)

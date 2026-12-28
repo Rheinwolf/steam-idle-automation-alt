@@ -1,4 +1,4 @@
-"""v3.9.4: fine filter for Free Packages, playtests as a kind of their own, pause while you play."""
+"""v1.5.1: fine filter for Free Packages, playtests as a kind of their own, pause while you play."""
 
 import io
 import json

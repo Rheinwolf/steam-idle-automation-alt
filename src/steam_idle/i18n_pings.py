@@ -1,4 +1,4 @@
-"""Texts of the ping history (v4.7.2), in all 17 languages. One row per key, in the order of ``LANGS``."""
+"""Texts of the ping history (v2.3.3), in all 17 languages. One row per key, in the order of ``LANGS``."""
 from __future__ import annotations
 
 LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")

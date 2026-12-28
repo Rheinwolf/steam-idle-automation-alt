@@ -37,7 +37,7 @@ class PlaytimeOrderTests(unittest.TestCase):
     def test_default_is_least_time_left(self):
         self.assertEqual(Settings().playtime_order, PT_ORDER_LEAST_LEFT)
         self.assertEqual(normalize_playtime_order("nonsense"), PT_ORDER_LEAST_LEFT)
-        self.assertEqual(len(PT_ORDER_MODES), 5)
+        self.assertEqual(len(PT_ORDER_MODES), 6)
         sel = select_games(games(), set(), settings())
         self.assertEqual([g.appid for g in sel.todo], [1, 3, 4, 2])
 
@@ -108,7 +108,7 @@ class PlaytimeQueueTests(unittest.TestCase):
 
 class PlaytimeViewOrderTests(unittest.TestCase):
     def test_one_list_running_waiting_open_by_hours(self):
-        # Tobias (v2.9.1): one list, worked top to bottom; a running game does not jump
+        # Tobias (v0.5.6): one list, worked top to bottom; a running game does not jump
         # into a block on top but sits where its hours put it and climbs live.
         s = settings()
         g = games() + [Game(7, "running", 18 * 60)]       # 18 h played + 1 h idled = 19 h

@@ -1,4 +1,4 @@
-"""Texts of the "Game pictures" settings (v4.1.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the "Game pictures" settings (v1.6.8) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One row per text, languages in the order of ``LANGS``.
 """

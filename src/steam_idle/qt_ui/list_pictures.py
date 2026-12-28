@@ -4,7 +4,7 @@ They all lie in the picture database (:mod:`steam_idle.store_pictures`), the sam
 
 :class:`Pictures` belongs to the window. The list asks for a picture while painting and gets it
 at once or not at all. Files are read and made small outside the window thread: first those of the
-visible rows, then ahead for the whole library (v4.1.5). The internet is only asked when the list
+visible rows, then ahead for the whole library (v1.7.2). The internet is only asked when the list
 stands still, and slowly for the rest of the library.
 """
 from __future__ import annotations
@@ -48,7 +48,7 @@ def read_picture(source: Union[Path, bytes], size: QSize) -> QImage:
 class Reader:
     """Reads the pictures from the database on its own thread, those on the screen first.
 
-    Up to v4.1.4 the thread that waits for downloads did this as well: one slow answer from Steam and the
+    Up to v1.7.1 the thread that waits for downloads did this as well: one slow answer from Steam and the
     pictures lying on the disk had to wait with it.
     """
     BATCH = 12
@@ -143,7 +143,7 @@ class Reader:
                 image = read_picture(body, size) if body is not None else QImage()
                 if body is not None and image.isNull():
                     self.damaged.add(appid)
-                if image.isNull():                   # a single file from before v4.5.7, not taken over yet?
+                if image.isNull():                   # a single file from before v2.1.4, not taken over yet?
                     file = folder / f"{appid}.jpg"
                     before = self._state(file)
                     if before is not None:

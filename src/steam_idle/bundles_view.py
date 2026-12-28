@@ -1,4 +1,4 @@
-"""What the pack list and the cart say (v4.5.4), without any window code."""
+"""What the pack list and the cart say (v2.1.1), without any window code."""
 
 from __future__ import annotations
 

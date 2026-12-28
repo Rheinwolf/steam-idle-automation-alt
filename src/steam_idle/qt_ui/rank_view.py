@@ -19,6 +19,7 @@ from .. import rank_hunter as rh
 from ..rank_engine import Views, asking as rank_asking
 from ..rank_words import Board, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
 from .ach_table import AchTable
+from .chase_dialog import open_chase
 from .common import add_tabs, in_background, mnemonic_safe, plain
 
 GREY = ("#606060", "#a5a5a5")
@@ -305,7 +306,7 @@ class RankCard(SimpleCardWidget):
         self.link = HyperlinkLabel(QUrl(rh.LADDER_SITE), "steamladder.com", self)    # a condition of their API
         again = QHBoxLayout()
         again.setSpacing(12)
-        self.ask_btn = PushButton(FIF.SYNC, mnemonic_safe(plain(t("rk_ladder_btn"))), self)     # right where its numbers are (v5.3.8)
+        self.ask_btn = PushButton(FIF.SYNC, mnemonic_safe(plain(t("rk_ladder_btn"))), self)     # right where its numbers are (v3.0.0)
         self.ask_btn.clicked.connect(lambda _c=False: self.ask())
         self.again = CaptionLabel("", self)
         self.again.setTextColor(*GREY)
@@ -315,7 +316,7 @@ class RankCard(SimpleCardWidget):
         again.addWidget(self.again, 1)
         lay.addLayout(again)
 
-        self.area_pick = SegmentedWidget(self)      # country, region or world; all three are there already (v5.3.8)
+        self.area_pick = SegmentedWidget(self)      # country, region or world; all three are there already (v3.0.0)
         add_tabs(self.area_pick, ((name, plain(t("rk_" + name))) for name in rh.AREAS), self.choose_area)
         around = QHBoxLayout()
         around.addWidget(self.area_pick)
@@ -324,6 +325,9 @@ class RankCard(SimpleCardWidget):
         self.board = RankBoard(self)
         lay.addWidget(self.board)
         self.places_note = self._note(lay)
+        self.chase_btn = PushButton(FIF.SPEED_HIGH, mnemonic_safe(plain(t("chase_title"))), self)     # the ranking of one game (v3.0.8)
+        self.chase_btn.clicked.connect(lambda _c=False: open_chase(win))
+        lay.addWidget(self.chase_btn, 0, Qt.AlignmentFlag.AlignLeading)
 
         self.timer = QTimer(self, interval=1000)
         self.timer.timeout.connect(self.tick)

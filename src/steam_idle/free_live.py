@@ -1,4 +1,4 @@
-"""New free packages the moment Steam creates them, instead of at the next Store search (v4.2.7).
+"""New free packages the moment Steam creates them, instead of at the next Store search (v1.8.4).
 
 Every few minutes :class:`LiveFinder` asks Steam's list of changes (:mod:`steam_stream`, no account
 needed) which packages are new or different. A free one is looked up in the Store:
@@ -253,7 +253,7 @@ class News:
     changed: int = 0
     number: int = 0
     top: int = 0
-    packages: set[int] = field(default_factory=set)            # v4.6.2: every changed or new package ...
+    packages: set[int] = field(default_factory=set)            # v2.1.9: every changed or new package ...
     details: dict[int, dict] = field(default_factory=dict)     # ... and what Steam tells everybody about them
     lost: bool = False                                         # too long ago: there were more changes than these
 
@@ -327,7 +327,7 @@ class LiveFinder:
         self._path, self._options, self._on_change, self._on_look = path, options, on_change, on_look
         self._fetch, self._count, self._open, self._clock = fetch_items or self._store_items, count, open_stream, clock
         self._catalog_on, self._take_apps, self._take_packages = catalog_on, take_apps, take_packages
-        self.rests = rests                        # v4.4.0: no look by itself after "Stop everything"
+        self.rests = rests                        # v1.9.7: no look by itself after "Stop everything"
         self._apps_due: set[int] = set()          # changed apps the catalog does not have yet
         self._apps_known: dict[int, dict] = {}    # Store answers this look needed anyway
         self._apps_lock = threading.Lock()
@@ -463,7 +463,7 @@ class LiveFinder:
             news = read_news(stream, state, now, lambda: not self.stop.is_set())
         if self.stop.is_set():
             return Look()
-        self._take_packages(news.packages, news.details, news.lost)     # v4.6.2: the package catalog
+        self._take_packages(news.packages, news.details, news.lost)     # v2.1.9: the package catalog
         look, offers = Look(changed=news.changed, free=len(news.offers)), news.offers
         waiting = {s: o for s, o in state.waiting.items() if s not in news.gone}
         finds = {s: replace(f, ends=offers[s].ends) if s in offers else f

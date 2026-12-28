@@ -1,4 +1,4 @@
-"""v3.6.3: achievement potential – library plus every free package redeemed."""
+"""v1.2.0: achievement potential – library plus every free package redeemed."""
 import os
 import sys
 import unittest

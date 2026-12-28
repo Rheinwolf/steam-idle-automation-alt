@@ -1,4 +1,4 @@
-"""v3.9.9: after an update the window stays usable, shows the running games and opens on its monitor."""
+"""v1.5.6: after an update the window stays usable, shows the running games and opens on its monitor."""
 
 import tempfile
 import unittest

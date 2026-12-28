@@ -1,4 +1,4 @@
-"""v4.7.7: the window does not stand still because somebody is saving, and the log says where it did."""
+"""v2.3.9: the window does not stand still because somebody is saving, and the log says where it did."""
 import os
 import sys
 import tempfile
@@ -20,7 +20,7 @@ try:
 except ImportError:
     HAVE_QT = False
 
-LOG = "# Change log\n\n## [1.0.0] - 2026-01-01\n\n- **One** thing\n"
+LOG = "# Change log\n\n## [0.3.8] - 2026-01-01\n\n- **One** thing\n"
 
 
 class Busy:
@@ -96,10 +96,10 @@ class WindowTest(unittest.TestCase):
         def slow(*_a, **_k):
             threads.append(threading.get_ident())
             time.sleep(0.3)
-            return changelog.Log([changelog.Entry("1.0.0", "", (("shared", "text"),))])
+            return changelog.Log([changelog.Entry("0.3.8", "", (("shared", "text"),))])
         with mock.patch.object(changelog, "stored", side_effect=slow), mock.patch.object(changelog, "read", side_effect=slow):
             begun = time.monotonic()
-            view = changelog_view.ChangelogView(win, "1.0.0")
+            view = changelog_view.ChangelogView(win, "0.3.8")
             self.assertLess(time.monotonic() - begun, 0.3)
             end = time.monotonic() + 10
             while (len(threads) < 2 or not view.list.count()) and time.monotonic() < end:
@@ -170,7 +170,7 @@ class WindowTest(unittest.TestCase):
 
 class BusyTest(unittest.TestCase):
     def test_looking_keeps_nothing_alive(self):
-        """v4.7.8: a painter that outlived its paintEvent crashed Qt on Windows."""
+        """v2.4.0: a painter that outlived its paintEvent crashed Qt on Windows."""
         from steam_idle.qt_ui import stall_log
         me, late, stop = threading.get_ident(), [], threading.Event()
 

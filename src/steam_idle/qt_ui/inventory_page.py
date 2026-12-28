@@ -1,4 +1,4 @@
-"""The Inventory page (v4.3.6): every Steam inventory as one list, filters, protection and a bulk sale.
+"""The Inventory page (v1.9.3): every Steam inventory as one list, filters, protection and a bulk sale.
 
 What may be sold is decided in :mod:`steam_idle.inventory` and :mod:`steam_idle.market_desk`; this page only
 shows it. Nothing is sent before the person has said yes to the exact list.
@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, PrimaryPushButton,
                                 PushButton, RoundMenu, SegmentedWidget, TitleLabel, ToggleButton, ToolButton)
 
-from .. import inventory as inv, inventory_log as il, market as mk, market_desk as md, price_history as ph
+from .. import inventory as inv, inventory_log as il, market as mk, market_desk as md, price_history as ph, sale_pace as sp
 from ..cache_manager import age_text
 from ..engine_catalog import num
 from .common import (DecimalBox, IntBox, add_tabs, ask, flow_row, guard_wheel, in_background, mnemonic_safe, plain,
@@ -28,6 +28,7 @@ from .inventory_log_view import LogDialog, LogView
 from .market_dialog import MarketDialog, PlanDialog
 from .market_view import MarketView
 from .price_chart import PriceDialog, WorthView
+from .sale_bar import PaceRow, SaleBar
 from .side_panel import CheckLine, Fold, RoomForList, SidePanel, name_of
 from .tables import Column, ListTable, StatCard, ZoomBar
 from .swap_view import SwapView
@@ -189,9 +190,10 @@ class InventoryPanel(SidePanel):
             line.changed.connect(lambda on: self.change(key, bool(on)))
             fold.lay.addWidget(line)
             self._syncs.append(lambda: line.show_value(bool(self.value(key))))
-        elif kind == "choice":
+        elif kind in ("choice", "sell_order"):
             self._label(fold, text)
             names = {"market_strategy": {v: "mk_strategy_" + v for v in mk.STRATEGIES},
+                     "market_sell_order": {v: "sp_order_" + v for v in sp.ORDERS},
                      "inventory_double": {v: "inv_double_" + v for v in inv.DOUBLE_ACTIONS}}[key]
             self._choice(fold, key, names)
         elif kind == "kinds":
@@ -217,6 +219,43 @@ class InventoryPanel(SidePanel):
             self._money(fold, key, text, inv.option_range(key))
 
 
+class SaleDialog(PlanDialog):
+    """The list before a sale, with its speed and order (v3.2.5). What stands in the list is what is sent."""
+
+    def __init__(self, page: "InventoryPage", title: str, head: str, plan: mk.Plan, yes: str) -> None:
+        self.page, self.plan, self.desk = page, plan, page.desk
+        self.listed = list(plan.lines)
+        super().__init__(page.win, title, head, "", yes)
+        t = page.t
+        self.pace = PaceRow(self, t, page.panel.value, page.panel.change)
+        self.order = ComboBox(self.pace)
+        self.order.addItems([plain(t("sp_order_" + v)) for v in sp.ORDERS])
+        self.order.setAccessibleName(plain(t("mk_opt_sell_order")))
+        self.order.setToolTip(plain(t("mk_opt_sell_order")))
+        self.order.setCurrentIndex(sp.ORDERS.index(self.desk.options["market_sell_order"]))
+        self.order.currentIndexChanged.connect(lambda i: self._change("market_sell_order", sp.ORDERS[i]))
+        self.pace.row.addWidget(self.order)
+        self.pace.changed.connect(self.refresh)
+        self.viewLayout.insertWidget(2, self.pace)
+        self.takes = CaptionLabel("", self)
+        self.takes.setWordWrap(True)
+        self.viewLayout.insertWidget(3, self.takes)
+        self.box.setMinimumSize(620, 240)
+        self.refresh()
+
+    def _change(self, key: str, value: Any) -> None:
+        self.page.panel.change(key, value)
+        self.refresh()
+
+    def refresh(self) -> None:
+        t, opts = self.page.t, self.desk.options
+        self.plan.lines = sp.ordered(self.listed, opts["market_sell_order"])
+        self.box.setPlainText(self.desk.preview(self.plan)[1])
+        needed = sp.seconds(self.plan.pieces, opts)
+        done = time.strftime("%H:%M", time.localtime(time.time() + needed))
+        self.takes.setText(t("sp_takes", time=sp.span(t, needed), clock=done) + " " + t("sp_tip"))
+
+
 class InventoryPage(QWidget):
     LOG_EVERY = 5 * 60_000      # how often it looks whether the logbook wants a new reading
     LOW = 640           # below this height the numbers above the list get smaller
@@ -231,7 +270,8 @@ class InventoryPage(QWidget):
         self.dialog: Optional[MarketDialog] = None
         self._asking = False
         win.live.engine.stop_tools["inventory"] = (lambda: self.desk and self.desk.stop(),
-                                                   lambda: bool(self.desk and self.desk.busy))     # v4.4.0
+                                                   lambda: bool(self.desk and self.desk.busy))     # v1.9.7
+        win.live.engine.sale_desk = lambda: self.desk          # v3.2.5: the phones see a running sale
         t, s = self.t, win.settings
 
         outer = QHBoxLayout(self)
@@ -314,6 +354,8 @@ class InventoryPage(QWidget):
 
         self.status = self._caption("")
         root.addWidget(self.status)
+        self.sale = SaleBar(self, win, lambda: self.desk, lambda key, value: self.panel.change(key, value))
+        root.addWidget(self.sale)
         self.buttons = QWidget(self)
         row = flow_row()
         self.work: list[PushButton] = []
@@ -522,7 +564,7 @@ class InventoryPage(QWidget):
             self.note_log()
         self.refresh()
 
-    # -- the logbook (v4.7.8) ------------------------------------------------------------------------
+    # -- the logbook (v2.4.0) ------------------------------------------------------------------------
     def note_log(self) -> None:
         """The rules have changed: write the state of now down, from the list or with a new reading."""
         desk = self.desk or self.open_desk()        # the settings may be used before this page was ever open
@@ -620,7 +662,7 @@ class InventoryPage(QWidget):
             self.moved.emit()
 
     def _refresh_soon(self) -> None:
-        # v4.8.0: nobody sees the lists while another page is open; showEvent and the end of the work bring them up to date
+        # v2.4.2: nobody sees the lists while another page is open; showEvent and the end of the work bring them up to date
         if not self._soon.isActive() and (self.isVisible() or self.desk is None or not self.desk.busy):
             self._soon.start()
 
@@ -691,6 +733,7 @@ class InventoryPage(QWidget):
         for btn in self.work:
             btn.setEnabled(desk is not None and not desk.busy and not desk.closed)
         self.stop_btn.setEnabled(desk is not None and bool(desk.busy))
+        self.sale.refresh()
         for btn in self.top_pairs[-1]:
             btn.setEnabled(bool(everything))
         if desk is not None and not desk.busy and not desk.careful and not self._asking \
@@ -782,7 +825,8 @@ class InventoryPage(QWidget):
         title = plain(self.t("mk_price_title" if prices else "mk_plan_title"))
         self._asking = True         # the lists may go on changing behind the question
         try:
-            said_yes = PlanDialog(self.win, title, head, rows, yes).exec()
+            said_yes = (PlanDialog(self.win, title, head, rows, yes) if prices or not plan.lines else
+                        SaleDialog(self, title, head, plan, yes)).exec()
         finally:
             self._asking = False
         if said_yes and plan.lines and desk is self.desk:

@@ -1,4 +1,4 @@
-"""Texts of the good-morning report (v4.3.9), merged into :data:`i18n.TEXTS` at import (all 17 languages)."""
+"""Texts of the good-morning report (v1.9.6), merged into :data:`i18n.TEXTS` at import (all 17 languages)."""
 from __future__ import annotations
 
 TEXTS = {

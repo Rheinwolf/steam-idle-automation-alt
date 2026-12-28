@@ -6,7 +6,7 @@
 
 把 MCP 想象成一个万能插座：程序是插座，每个 AI 应用都带着同一种插头。
 
-> 自 3.5.3 起。
+> 自 1.1.0 起。
 
 ## 开启（2 次点击）
 
@@ -16,7 +16,7 @@
 
 请保持程序运行：程序打开时 AI 才能和它对话。如果程序关闭，AI 会收到明确的“请启动程序”答复。
 
-自 3.9.9 起，Claude 通过自己的小扩展连接。它从不启动或锁定本程序，因此不会妨碍更新。每个版本都附带最新文件（*Claude extension*，`.mcpb`）。
+自 1.5.6 起，Claude 通过自己的小扩展连接。它从不启动或锁定本程序，因此不会妨碍更新。每个版本都附带最新文件（*Claude extension*，`.mcpb`）。
 
 **另一种方式：作为插件（Claude Code、Code 标签页）:** 在 Claude 中：+ → Plugins → Add marketplace，粘贴 `Rheinwolf/steam-idle-automation`，然后 Install。或在终端中：`claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 

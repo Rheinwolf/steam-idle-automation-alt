@@ -14,7 +14,7 @@ struct PublicAddress: Equatable {
     var countryName: String { country.isEmpty ? "" : Locale(identifier: L10n.language).localizedString(forRegionCode: country) ?? country }
 }
 
-/// Which addresses this phone has (v5.2.3). The same rules as `own_addresses.py` of the PC program and `Addresses.kt` of the Android app.
+/// Which addresses this phone has (v2.8.5). The same rules as `own_addresses.py` of the PC program and `Addresses.kt` of the Android app.
 enum Addresses {
     private static let trace = URL(string: "https://www.cloudflare.com/cdn-cgi/trace")! // says from which address one came, nothing else
     private static let order = ["wifi", "lan", "home", "mobile", "vpn", "tailscale", "other"]
@@ -103,7 +103,7 @@ struct Outage: Equatable, Identifiable {
     var id: Int { start }
 }
 
-/// What the PC says about its internet (`GET /api/v1/net`, PC v5.2.3+): its addresses and when the line was gone, newest first.
+/// What the PC says about its internet (`GET /api/v1/net`, PC v2.8.5+): its addresses and when the line was gone, newest first.
 struct NetBook: Equatable {
     var name = "", addresses: [Address] = [], asks = true, seen: PublicAddress?
     var keep = true, total = 0, seconds = 0, longest = 0, outages: [Outage] = []

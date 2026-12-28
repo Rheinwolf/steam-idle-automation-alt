@@ -1,4 +1,4 @@
-"""v3.3.8: Free Packages cache files are readable – one entry per line, not one endless line."""
+"""v0.9.5: Free Packages cache files are readable – one entry per line, not one endless line."""
 
 import json
 import sys
@@ -38,7 +38,7 @@ class ReadableJsonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "free_cache.json"
             save_free_cache(cache, path)
-            # v3.7.4: the cache lives in steam_cache.db; its JSON export stays readable
+            # v1.3.1: the cache lives in steam_cache.db; its JSON export stays readable
             self.assertTrue(cache_store.export_json(path, Path(tmp) / "export.json"))
             text = (Path(tmp) / "export.json").read_text(encoding="utf-8")
             back = load_free_cache(path)
@@ -67,7 +67,7 @@ SHARED = Path(__file__).resolve().parent / "fixtures" / "shared"
 
 
 class SortedJsonTests(unittest.TestCase):
-    """v3.6.0: every JSON file is written A to Z / 0 to infinity, the same way in both apps."""
+    """v1.1.7: every JSON file is written A to Z / 0 to infinity, the same way in both apps."""
 
     def test_shared_fixture(self) -> None:
         data = json.loads((SHARED / "sorted_json_input.json").read_text(encoding="utf-8"))

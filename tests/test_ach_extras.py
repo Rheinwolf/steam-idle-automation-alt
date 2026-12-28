@@ -1,4 +1,4 @@
-"""Achievement extras (v4.0.8): shared rules, reading from Steam, cache and the Qt windows."""
+"""Achievement extras (v1.6.5): shared rules, reading from Steam, cache and the Qt windows."""
 import datetime as dt
 import importlib.util
 import json

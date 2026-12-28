@@ -38,6 +38,8 @@ final class Demo: @unchecked Sendable {
     private var slots = 4
     private var boomKey: (token: String, since: Date)?, boomSince: Date?
     private var last = Date()
+    private var saleDone = 41, saleHeld = false, salePause = 10.0, saleAt = Date()
+    private static let saleTotal = 340
     private lazy var lines: [String] = (0..<180).map { n in
         let g = Demo.games[n % Demo.games.count], f = Demo.clock
         return "\(f.string(from: Date(timeIntervalSinceNow: Double(n - 180) * 40)))  \(g.name): \(n / 60):\(String(format: "%02d", n % 60)):00"
@@ -61,9 +63,10 @@ final class Demo: @unchecked Sendable {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
-                                     "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle",
+                                     "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "voice", "action:stop_all",
                                      "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
-                                     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
+                                     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
+                                     "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
         case "status": return status()
         case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones, "invite": invitation]
         case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
@@ -72,6 +75,7 @@ final class Demo: @unchecked Sendable {
         case "game": return try game(J.i(q("appid")))
         case "review": return review(Int(q("year")) ?? 0)
         case "achievements": return try achievements(J.i(q("appid")))
+        case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
         case "pings": return method == "POST" ? timed(body ?? [:]) : history(Int(q("since")) ?? 0)
         case "net": return method == "POST" ? ["ok": true] : net(Int(q("limit")) ?? 100)
@@ -198,7 +202,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin")], "boom": boom()]
+                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin")], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -209,6 +213,17 @@ final class Demo: @unchecked Sendable {
             out["running"] = on; out["failed"] = 0; out["ram_free_mb"] = 9_200 - on * 45
         }
         return out
+    }
+
+    /// Nothing is sold here either: an invented sale that counts its pieces, and is over at some point.
+    private func sale() -> JSON? {
+        let now = Date()
+        if saleHeld { saleAt = now }
+        while now.timeIntervalSince(saleAt) >= salePause, saleDone < Demo.saleTotal { saleAt += salePause; saleDone += 1 }
+        if saleDone >= Demo.saleTotal { return nil }
+        let next = saleHeld ? 0 : Int((salePause - now.timeIntervalSince(saleAt)).rounded(.up))
+        return ["kind": "sell", "done": saleDone, "total": Demo.saleTotal, "held": saleHeld, "why": saleHeld ? "held" : "pause", "next": next,
+                "left": Int(Double(Demo.saleTotal - saleDone - 1) * salePause) + next, "sent": saleDone, "limit": 0, "pause": salePause]
     }
 
     private func games(_ list: String, _ filter: String, _ query: String, _ offset: Int, _ limit: Int) -> JSON {
@@ -232,7 +247,7 @@ final class Demo: @unchecked Sendable {
         return ["ok": true, "total": items.count, "offset": from, "items": Array(items[from...].prefix(max(0, limit)))]
     }
 
-    // MARK: - the detail pages (v4.4.8)
+    // MARK: - the detail pages (v2.0.5)
 
     private func details() -> JSON {
         let hours = rows.reduce(0) { $0 + $1.hours }, sorted = rows.sorted { $0.hours > $1.hours }
@@ -267,8 +282,11 @@ final class Demo: @unchecked Sendable {
                                     "chosen": value, "unplayed": 9.99, "per_hour": value / max(1, hours)] as JSON] as JSON,
                 "rank": ["total_hours": hours, "per_day": 96, "reached": next - 100, "games": rows.count, "steps": steps,
                          "running": active, "paid": paid, "known": known, "ladder": NSNull()] as JSON,
+                "party": ["reached": [["hours": next - 100, "name": "", "at": began - 7200, "total": next - 99.8, "games": rows.count, "view": "all"] as JSON],
+                          "animate": true, "humor": true,
+                          "picture": ["form": "square", "look": "auto", "name": "", "date": true, "days": true, "games": true] as JSON] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
-                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards()]
+                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards(), "cost": cost()]
     }
 
     // MARK: the trading cards: one every 30 seconds, which are minutes by the demo clock
@@ -293,6 +311,15 @@ final class Demo: @unchecked Sendable {
         return ["on": on, "stopping": false, "paused": false, "loading": false, "loaded": true, "error": "", "ready": true, "mode": "sweep", "hold": true, "held": on,
                 "games": open, "count": open.count, "drops": left.count, "minutes": left.isEmpty ? NSNull() : minutes as Any, "pace": 30, "arrived": came, "today": came,
                 "came": Array(arrived.reversed())]
+    }
+
+    /// 60 W for 14 hours a day since 40 days.
+    private func cost() -> JSON {
+        let perDay = 0.06 * 14, days: [(String, Double)] = [("today", 0.5), ("week", 6.5), ("month", 20), ("year", 40), ("all", 40)]
+        var periods = JSON()
+        for (key, n) in days { periods[key] = ["cost": n * perDay * 0.373, "kwh": n * perDay, "seconds": Int(n * 50_400), "game_seconds": Int(n * 705_600)] as JSON }
+        return ["currency": "EUR", "main": "month", "typical": true, "since": Int(Date().timeIntervalSince1970) - 40 * 86_400, "watts": 60, "price": 0.373,
+                "extra_watts": NSNull(), "around": 0.06 * 24 * 30 * 0.373, "per_thousand": 1.6, "periods": periods]
     }
 
     /// A made-up year that always looks the same: 200 nights with a break in spring.
@@ -330,6 +357,16 @@ final class Demo: @unchecked Sendable {
         return i
     }
 
+    /// Two players to catch up with: the first one stopped, the second one goes on with six hours a day.
+    private func chase(_ mine: Double) -> JSON {
+        func player(_ name: String, _ gap: Double, _ same: JSON) -> JSON {
+            let cases: [JSON] = [["case": "still", "kind": "reached", "days": gap / 24], same, ["case": "nonstop", "kind": "keeps"]]
+            return ["name": name, "hours": mine + gap, "gap": gap, "cases": cases]
+        }
+        let players = [player("Player 1", 2400, ["case": "same", "kind": "unknown"]), player("Player 2", 720, ["case": "same", "kind": "reached", "days": 40.0])]
+        return ["pace": 24.0, "players": players]
+    }
+
     private func game(_ appid: Int) throws -> JSON {
         let i = try row(appid), r = rows[i], set = Set(running())
         var play = json(i, set), ach = json(i, set)
@@ -338,7 +375,8 @@ final class Demo: @unchecked Sendable {
         var out: JSON = ["ok": true, "appid": appid, "name": r.name, "kind": "game", "hours": r.hours, "recent_hours": r.hours / 2, "playtime": play,
                          "price": ["currency": "EUR", "free": false, "regular": 19.99, "current": 9.99, "lowest": 4.99, "chosen": 9.99,
                                    "per_hour": 9.99 / max(1, r.hours), "target_hours": r.target] as JSON,
-                         "beat": ["main": 12.0, "extra": 20.0, "full": 35.0] as JSON, "proton": ["tier": "gold", "reports": 42] as JSON]
+                         "beat": ["main": 12.0, "extra": 20.0, "full": 35.0] as JSON, "proton": ["tier": "gold", "reports": 42] as JSON,
+                         "chase": chase(r.hours)]
         if r.achTotal > 0 { out["achievements"] = ach }
         return out
     }
@@ -353,6 +391,32 @@ final class Demo: @unchecked Sendable {
         return ["ok": true, "error": "", "items": items]
     }
 
+    /// The demo only knows the example sentences and the names of its games; the understanding itself is the work of a PC.
+    private func voice(_ said: String) -> JSON {
+        if said.isEmpty { return ["ok": true, "hints": rows.map(\.name)] }
+        func plain(_ s: String) -> [String] { s.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init) }
+        func rest(_ key: String) -> [String] { plain(L10n.text(key).replacingOccurrences(of: "%1$s", with: " ")) }
+        let words = plain(said), all = words.joined(separator: " "), on = running().map { rows[$0].appid }
+        func same(_ key: String) -> Bool { all == rest(key).joined(separator: " ") }
+        func has(_ key: String) -> Bool { let r = rest(key); return !r.isEmpty && r.allSatisfy { words.contains($0) || ($0.count > 3 || $0.unicodeScalars.contains { $0.value > 0x2E80 }) && all.contains($0) } }
+        func answer(_ kind: String, _ sure: Bool, _ more: JSON = [:]) -> JSON {
+            ["ok": true, "heard": said, "kind": kind, "sure": sure, "note": "", "games": [JSON]()].merging(more) { $1 }
+        }
+        if same("vo_ex_all") { return answer("stop_all", true) }
+        if same("vo_ex_part") { return answer("start", true, ["part": "playtime"]) }
+        if same("vo_ex_status") { return answer("status", true) }
+        let full = rows.filter { all.contains(plain($0.name).joined(separator: " ")) }
+        if full.isEmpty, let n = said.split(whereSeparator: { !("0"..."9").contains($0) }).compactMap({ Int($0) }).first(where: { (1...32).contains($0) }) {
+            return answer("slots", true, ["value": n])
+        }
+        let hits = full.isEmpty ? rows.filter { plain($0.name).contains { $0.count > 3 && all.contains($0) } } : full
+        if hits.isEmpty { return answer("unknown", false) }
+        let kind = has("vo_ex_stop") ? "game_stop" : has("vo_ex_open") ? "open" : "game_start"
+        return answer(kind, full.count == 1, ["games": hits.prefix(5).map { r -> JSON in
+            ["appid": r.appid, "name": r.name, "state": on.contains(r.appid) ? "running" : r.hours >= r.target ? "done" : ""]
+        }])
+    }
+
     private func act(_ name: String, _ body: JSON) throws -> JSON {
         switch name {
         case "playtime_start", "playtime_stop": playtimeOn = name.hasSuffix("start")
@@ -363,7 +427,10 @@ final class Demo: @unchecked Sendable {
         case "free_start", "free_stop": freeOn = name.hasSuffix("start")
         case "set_playtime_slots": slots = min(32, max(1, J.i(body["value"], slots)))
         case "game_toggle":
-            for i in rows.indices where rows[i].appid == J.i(body["appid"]) { rows[i].picked.toggle() }
+            let want = J.s(body["want"])
+            for i in rows.indices where rows[i].appid == J.i(body["appid"]) { rows[i].picked = want.isEmpty ? !rows[i].picked : want == "start" }
+            if want == "start" { playtimeOn = true }
+        case "stop_all": playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = nil; cardsDone = cardsNow; cardsAt = nil
         case "library_reload", "cards_load": break
         case "cards_start": if cardsAt == nil { cardsAt = Date() }
         case "cards_stop": cardsDone = cardsNow; cardsAt = nil
@@ -376,6 +443,13 @@ final class Demo: @unchecked Sendable {
             guard let key = boomKey, key.token == J.s(body["token"]), Date().timeIntervalSince(key.since) >= 120 else { throw ApiError.server(code: 409, text: t("boom_wait", "2:00")) }
             boomKey = nil; boomSince = Date()
         case "boom_cancel": boomKey = nil
+        case "sale_hold", "sale_go_on", "sale_stop", "sale_pace":
+            guard sale() != nil else { throw ApiError.server(code: 400, text: t("sp_sale") + ": –") }
+            if name == "sale_stop" { saleDone = Demo.saleTotal } else if name != "sale_pace" { saleHeld = name == "sale_hold" } else {
+                let wanted = J.d(body["seconds"])
+                guard (2...3600).contains(wanted) else { throw ApiError.server(code: 400, text: "seconds: 2 to 3600") }
+                salePause = wanted
+            }
         case "boom_stop": boomSince = nil
         case "boom_seen": break
         default: throw ApiError.server(code: 400, text: "unknown action")

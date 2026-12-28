@@ -4,319 +4,389 @@
 
 फ़ोन ऐप का वर्शन नंबर PC प्रोग्राम जैसा ही है और हर रिलीज़ के लिए दोबारा बनाया जाता है। जो वर्शन यहाँ नहीं है, उसमें ऐप में कोई बदलाव नहीं है।
 
-## [5.4.3] – 2026-12-27
-
-कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।
-
-## [5.4.2] – 2026-12-27
+## [3.2.5] – 2026-12-28
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [5.4.1] – 2026-12-27
+## [3.1.7] – 2026-12-28
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+## [3.1.6] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`)
+
+## [3.1.5] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
+## [3.1.4] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`tests/test_phone_parity.py`)
+
+## [3.1.3] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
+
+## [3.1.2] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+## [3.1.1] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [3.1.0] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`)
+
+## [3.0.9] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +1 (`CoreTest.kt`)
+
+## [3.0.8] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
+
+## [3.0.7] – 2026-12-27
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.4.0] – 2026-12-27
+## [3.0.6] – 2026-12-27
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [5.3.9] – 2026-12-27
+## [3.0.5] – 2026-12-27
 
 कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।
 
-## [5.3.8] – 2026-12-27
+## [3.0.4] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+## [3.0.3] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [3.0.2] – 2026-12-27
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+## [3.0.1] – 2026-12-27
+
+कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।
+
+## [3.0.0] – 2026-12-27
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.7] – 2026-12-27
+## [2.9.9] – 2026-12-27
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [5.3.1] – 2026-12-26
+## [2.9.3] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.9] – 2026-12-26
+## [2.9.1] – 2026-12-26
 
 कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +9 (`mobile/android-native/app/src/test`)
 
-## [5.2.7] – 2026-12-26
+## [2.8.9] – 2026-12-26
 
 कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.5] – 2026-12-26
+## [2.8.7] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.2] – 2026-12-26
+## [2.8.4] – 2026-12-26
 
 कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।
 
-## [5.2.1] – 2026-12-26
+## [2.8.3] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.2.0] – 2026-12-26
+## [2.8.2] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [5.1.6] – 2026-12-26
+## [2.7.8] – 2026-12-26
 
 कोई अलग बदलाव नहीं। यह वर्शन केवल डेस्कटॉप ऐप को बदलता है।
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
-## [5.1.3] – 2026-12-26
+## [2.7.5] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [5.0.1] – 2026-12-25
+## [2.6.3] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [4.9.0] – 2026-12-25
+## [2.5.2] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.8] – 2026-12-25
+## [2.5.0] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +28 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`)
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +5 (`mobile/test/log_terminal_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +2 (`mobile/test/remote_app_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [4.7.2] – 2026-12-24
+## [2.3.3] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +7 (`mobile/test/shared_test.dart`)
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.6.7] – 2026-12-24
+## [2.2.4] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
 - **टेस्ट:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 ### जोड़ा गया – Liquid Glass के साथ नेटिव iPhone ऐप
 - **वही फ़ंक्शन, नेटिव रूप में नए बने:** अवलोकन, खोज और फ़िल्टर वाली सूचियाँ, लॉग, शुरू/रोकें, एक साथ गेम, QR कोड या टाइप करके जोड़ना, प्रमाणपत्र पिनिंग, वन-टाइम कोड, बैकग्राउंड सूचनाएँ और ऑफ़लाइन अलार्म — पहले जैसा ही API।
@@ -325,33 +395,33 @@
 - लाइट, डार्क, टिंटेड और iOS 26 के पारदर्शी/टिंटेड कांच रूपों के लिए **ऐप आइकन**।
 - **टेस्ट:** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 ### जोड़ा गया – शुरुआती स्क्रीन, छिपे पीसी, वन-टाइम कोड
 - **ऐप सेटिंग्स** (गियर आइकन): शुरुआती स्क्रीन चुनें – अपने आप (केवल एक पीसी दिखे तो सीधे वही), हमेशा सूची, आख़िरी बार इस्तेमाल किया पीसी या कोई तय पीसी – और सूची से पीसी छिपाएँ (वे जुड़े रहते हैं और सूचनाएँ भेजते रहते हैं)।
 - **वन-टाइम कोड** और **नए पते पर पीसी ढूँढना** – [साझा बदलाव लॉग](CHANGELOG.md) देखें। iPhone पर इसके लिए Apple की मल्टीकास्ट अनुमति चाहिए, जो साइडलोड किए ऐप्स को नहीं मिलती; वहाँ नया पता लिखें।
 - **टेस्ट:** +3 (`app_prefs_test.dart`), टेस्ट पीसी के साथ +2 (`live_pc_test.dart`), कुल 30।
 
-## [3.3.4] – 2026-12-19
+## [0.9.1] – 2026-12-19
 
 ### जोड़ा गया – पीसी ऑफ़लाइन होने पर अलार्म
 - **ऑफ़लाइन अलार्म:** सूचनाएँ चालू होने पर ऐप अब यह भी बताता है जब पहले जवाब देने वाला पीसी 15 से 240 मिनट तक पहुँच से बाहर रहे (बिजली कटौती, क्रैश, अपडेट रीस्टार्ट) – हर रुकावट पर एक बार – और फिर से उपलब्ध होने पर बताता है। हर पीसी के लिए *रिमोट* पेज पर सेटिंग (चालू, 30 मिनट)। Android लगभग हर 15 मिनट, iOS तब जांचता है जब सिस्टम ऐप को चलने देता है।
 - **टेस्ट:** 4 नए टेस्ट (`offline_alarm_test.dart`), कुल 25।
 
-## [3.2.8] – 2026-12-19
+## [0.8.4] – 2026-12-19
 
 ### सुरक्षा – iPhone नेटवर्क सुरक्षा
 - **iPhone:** ऐप अब सभी पतों के लिए Apple की नेटवर्क सुरक्षा (App Transport Security) बंद नहीं करता। सिर्फ़ घरेलू नेटवर्क की अनुमति रहती है, ऐप को इतना ही चाहिए; पीसी से कनेक्शन अब भी उसके फ़िंगरप्रिंट से जाँचा जाता है।
 
-## [3.2.1] – 2026-12-19
+## [0.7.7] – 2026-12-19
 
 ### सुरक्षा – एन्क्रिप्टेड कनेक्शन
-- **PC का फ़िंगरप्रिंट जाँचता है:** 3.2.1 या नए PC के साथ ऐप HTTPS उपयोग करता है और केवल QR कोड वाला सर्टिफ़िकेट स्वीकार करता है। पुराने PC बिना एन्क्रिप्शन के चलते रहते हैं।
+- **PC का फ़िंगरप्रिंट जाँचता है:** 0.7.7 या नए PC के साथ ऐप HTTPS उपयोग करता है और केवल QR कोड वाला सर्टिफ़िकेट स्वीकार करता है। पुराने PC बिना एन्क्रिप्शन के चलते रहते हैं।
 - **बिना स्कैन के नए PC सर्टिफ़िकेट:** जब PC नया सर्टिफ़िकेट बनाता है, ऐप PC का प्रमाण जाँचकर उसे खुद अपना लेता है, बैकग्राउंड में भी। प्रमाण गलत हो तो वह रुक जाता है और दोबारा स्कैन करने को कहता है।
 - **टाइप करके जोड़ना:** ऐप PC स्क्रीन से मिलाने के लिए PC का फ़िंगरप्रिंट दिखाता है। कनेक्शन एन्क्रिप्टेड होने पर ओवरव्यू में 🔒 दिखता है।
 - **टेस्ट:** 3 नए टेस्ट (2 असली एन्क्रिप्टेड Python सर्वर के विरुद्ध), कुल 21।
 
-## [3.0.8] – 2026-12-19
+## [0.6.5] – 2026-12-19
 
 ### जोड़ा गया – Android और iPhone के लिए फ़ोन ऐप
 - **दोनों फ़ोन के लिए एक ऐप:** Flutter में लिखा (`mobile/`), ताकि Android और iPhone में हमेशा एक जैसी सुविधाएँ और एक ही वर्शन हो। यह Flutter डेस्कटॉप प्रोग्राम का कोड दोबारा उपयोग करता है (जोड़ने वाले कोड के नियम, API वर्शन, खोज नियम)।

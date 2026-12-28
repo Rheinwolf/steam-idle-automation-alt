@@ -1,4 +1,4 @@
-"""Texts of the phone list and the rights of a phone (v4.9.5), in all 17 languages.
+"""Texts of the phone list and the rights of a phone (v2.5.7), in all 17 languages.
 
 One row per key, in the order of ``LANGS``. ``packaging/phones_l10n.py`` writes the ``fleet_…`` rows into
 the phone apps, so all of them say the same thing.
@@ -1063,7 +1063,7 @@ TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumer
 _SHARED = ("role_read", "role_control", "role_admin", "roles", "shared", "seen", "never", "rename", "name", "remove", "remove_ask",
            "shared_ask", "removed", "admin_ask")
 _WAYS = ("home", "other")
-_PAIR = ("left", "used", "end")         # the same as in the window of the PC (v5.2.6)
+_PAIR = ("left", "used", "end")         # the same as in the window of the PC (v2.8.8)
 PHONE_TEXTS = {lang: {**{"fleet_" + key: _ROWS["ph_" + key][i] for key in _SHARED},
                       **{"fleet_way_" + way: _RELAY[lang]["rl_way_" + way] for way in _WAYS},
                       **{"fleet_add_" + key: _RELAY[lang]["rl_pair_" + key] for key in _PAIR},

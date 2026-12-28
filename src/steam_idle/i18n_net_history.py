@@ -1,4 +1,4 @@
-"""Texts of the outage history and of the addresses (v5.2.3) in all 17 languages; :mod:`i18n_net` takes them in.
+"""Texts of the outage history and of the addresses (v2.8.5) in all 17 languages; :mod:`i18n_net` takes them in.
 
 One row per text, languages in the order of ``i18n_net.LANGS``. The rows named in ``PHONE`` go into the phone apps too.
 """
@@ -129,12 +129,12 @@ ROWS: dict[str, tuple[str, ...]] = {
         "Показывать адреса этого телефона на ПК", "Показувати адреси цього телефона на ПК", "Bu telefonun adreslerini PC'de göster", "このスマホのアドレスを PC に表示する",
         "在电脑上显示这部手机的地址", "在電腦上顯示這支手機的位址", "이 휴대폰의 주소를 PC에 표시", "عرض عناوين هذا الهاتف على الكمبيوتر", "इस फ़ोन के पते पीसी पर दिखाएँ"),
     "net_old_pc": (
-        "The PC program needs v5.2.3 or newer for this.", "Dafür braucht das PC-Programm v5.2.3 oder neuer.", "Le programme PC doit être en v5.2.3 ou plus récent.",
-        "Para esto el programa del PC necesita la v5.2.3 o posterior.", "Per questo il programma per PC deve essere v5.2.3 o successivo.", "Para isso, o programa do PC precisa da v5.2.3 ou mais nova.",
-        "Hiervoor heeft het pc-programma v5.2.3 of nieuwer nodig.", "Do tego program na PC musi mieć wersję v5.2.3 lub nowszą.", "Для этого программе на ПК нужна v5.2.3 или новее.",
-        "Для цього програмі на ПК потрібна v5.2.3 або новіша.", "Bunun için PC programı v5.2.3 veya daha yeni olmalı.", "これには PC プログラム v5.2.3 以降が必要です。",
-        "此功能需要电脑程序 v5.2.3 或更新版本。", "此功能需要電腦程式 v5.2.3 或更新版本。", "이 기능에는 PC 프로그램 v5.2.3 이상이 필요합니다.", "يتطلب ذلك برنامج الكمبيوتر v5.2.3 أو أحدث.",
-        "इसके लिए पीसी प्रोग्राम v5.2.3 या नया चाहिए।"),
+        "The PC program needs v2.8.5 or newer for this.", "Dafür braucht das PC-Programm v2.8.5 oder neuer.", "Le programme PC doit être en v2.8.5 ou plus récent.",
+        "Para esto el programa del PC necesita la v2.8.5 o posterior.", "Per questo il programma per PC deve essere v2.8.5 o successivo.", "Para isso, o programa do PC precisa da v2.8.5 ou mais nova.",
+        "Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.", "Do tego program na PC musi mieć wersję v2.8.5 lub nowszą.", "Для этого программе на ПК нужна v2.8.5 или новее.",
+        "Для цього програмі на ПК потрібна v2.8.5 або новіша.", "Bunun için PC programı v2.8.5 veya daha yeni olmalı.", "これには PC プログラム v2.8.5 以降が必要です。",
+        "此功能需要电脑程序 v2.8.5 或更新版本。", "此功能需要電腦程式 v2.8.5 或更新版本。", "이 기능에는 PC 프로그램 v2.8.5 이상이 필요합니다.", "يتطلب ذلك برنامج الكمبيوتر v2.8.5 أو أحدث.",
+        "इसके लिए पीसी प्रोग्राम v2.8.5 या नया चाहिए।"),
     # -- PC only
     "net_keep": (
         "Keep a history of the internet outages", "Verlauf der Internet-Ausfälle speichern", "Garder un historique des pannes d'internet", "Guardar un historial de los cortes de internet",
@@ -214,14 +214,14 @@ ROWS: dict[str, tuple[str, ...]] = {
         "as of {time}", "Stand {time}", "état du {time}", "a fecha de {time}", "aggiornato al {time}", "em {time}", "stand {time}", "stan z {time}", "на {time}", "станом на {time}", "{time} itibarıyla",
         "{time} 時点", "截至 {time}", "截至 {time}", "{time} 기준", "بتاريخ {time}", "{time} तक"),
     "net_ip_phones": (
-        "Phones appear here as soon as their app (v5.2.3 or newer) was opened once.", "Handys stehen hier, sobald ihre App (ab v5.2.3) einmal geöffnet war.",
-        "Les téléphones apparaissent ici dès que leur app (v5.2.3 ou plus récente) a été ouverte une fois.", "Los móviles aparecen aquí en cuanto se abre una vez su app (v5.2.3 o posterior).",
-        "I telefoni compaiono qui appena la loro app (v5.2.3 o successiva) è stata aperta una volta.", "Os celulares aparecem aqui assim que o app deles (v5.2.3 ou mais novo) for aberto uma vez.",
-        "Telefoons staan hier zodra hun app (v5.2.3 of nieuwer) één keer geopend is.", "Telefony pojawią się tu, gdy ich aplikacja (v5.2.3 lub nowsza) zostanie raz otwarta.",
-        "Телефоны появятся здесь, как только их приложение (v5.2.3 или новее) один раз откроют.", "Телефони з'являться тут, щойно їхній застосунок (v5.2.3 або новіший) один раз відкриють.",
-        "Telefonlar, uygulamaları (v5.2.3 veya daha yeni) bir kez açılınca burada görünür.", "スマホはアプリ（v5.2.3 以降）を一度開くとここに表示されます。", "手机应用（v5.2.3 或更新）打开一次后，手机就会显示在这里。",
-        "手機應用程式（v5.2.3 或更新）開啟一次後，手機就會顯示在這裡。", "휴대폰은 앱(v5.2.3 이상)을 한 번 열면 여기에 나타납니다.", "تظهر الهواتف هنا بمجرد فتح تطبيقها (v5.2.3 أو أحدث) مرة واحدة.",
-        "फ़ोन यहाँ तब दिखते हैं जब उनका ऐप (v5.2.3 या नया) एक बार खोला गया हो।"),
+        "Phones appear here as soon as their app (v2.8.5 or newer) was opened once.", "Handys stehen hier, sobald ihre App (ab v2.8.5) einmal geöffnet war.",
+        "Les téléphones apparaissent ici dès que leur app (v2.8.5 ou plus récente) a été ouverte une fois.", "Los móviles aparecen aquí en cuanto se abre una vez su app (v2.8.5 o posterior).",
+        "I telefoni compaiono qui appena la loro app (v2.8.5 o successiva) è stata aperta una volta.", "Os celulares aparecem aqui assim que o app deles (v2.8.5 ou mais novo) for aberto uma vez.",
+        "Telefoons staan hier zodra hun app (v2.8.5 of nieuwer) één keer geopend is.", "Telefony pojawią się tu, gdy ich aplikacja (v2.8.5 lub nowsza) zostanie raz otwarta.",
+        "Телефоны появятся здесь, как только их приложение (v2.8.5 или новее) один раз откроют.", "Телефони з'являться тут, щойно їхній застосунок (v2.8.5 або новіший) один раз відкриють.",
+        "Telefonlar, uygulamaları (v2.8.5 veya daha yeni) bir kez açılınca burada görünür.", "スマホはアプリ（v2.8.5 以降）を一度開くとここに表示されます。", "手机应用（v2.8.5 或更新）打开一次后，手机就会显示在这里。",
+        "手機應用程式（v2.8.5 或更新）開啟一次後，手機就會顯示在這裡。", "휴대폰은 앱(v2.8.5 이상)을 한 번 열면 여기에 나타납니다.", "تظهر الهواتف هنا بمجرد فتح تطبيقها (v2.8.5 أو أحدث) مرة واحدة.",
+        "फ़ोन यहाँ तब दिखते हैं जब उनका ऐप (v2.8.5 या नया) एक बार खोला गया हो।"),
     "cache_name_net_history": (
         "Internet outages", "Internet-Ausfälle", "Pannes d'internet", "Cortes de internet", "Interruzioni di internet", "Quedas da internet", "Internetstoringen", "Awarie internetu", "Обрывы интернета",
         "Обриви інтернету", "İnternet kesintileri", "インターネットの切断", "网络中断", "網路中斷", "인터넷 끊김", "انقطاعات الإنترنت", "इंटरनेट रुकावटें"),

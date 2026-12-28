@@ -1,16 +1,16 @@
-# v4.1.6 - CI only: the finished Setup updates a RUNNING program (after ci_all_users_update.ps1,
+# v1.7.3 - CI only: the finished Setup updates a RUNNING program (after ci_all_users_update.ps1,
 # which leaves an all-users installation behind). A pretend game runs from the program folder:
 # the program's own worker with a
 # tiny stand-in for the Steam library, so even the main .exe is in use. Checked: the Setup and the window talk to each other,
 # the game survives, the program comes back by itself; with /SIACLOSE everything is closed as before.
-# v5.0.9: an ended program that Windows cannot let go of does not stop the Setup.
+# v2.7.1: an ended program that Windows cannot let go of does not stop the Setup.
 param(
   [Parameter(Mandatory)] [string] $Setup,
   [Parameter(Mandatory)] [string] $Exe,
   [Parameter(Mandatory)] [string] $AppId
 )
 $ErrorActionPreference = "Stop"
-$env:SIA_NO_GUIDE = "1"   # v5.2.9: a fresh installation would begin with the setup assistant
+$env:SIA_NO_GUIDE = "1"   # v2.9.1: a fresh installation would begin with the setup assistant
 $key = "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\${AppId}_is1"
 $dir = (Get-ItemProperty $key).InstallLocation
 $prog = Join-Path $dir $Exe
@@ -92,7 +92,7 @@ Wait-Until "the window is closed" { $back.HasExited } 5
 Wait-Until "the game is closed" { $game.HasExited } 5
 Write-Host "OK: with /SIACLOSE the Setup closes the program first, as before."
 
-# v5.0.9: a program that has ended, but stays in the list of Windows. On a real PC a driver keeps the
+# v2.7.1: a program that has ended, but stays in the list of Windows. On a real PC a driver keeps the
 # last thread; here a debugger does: it never answers the "process ends" event.
 Add-Type @"
 using System;

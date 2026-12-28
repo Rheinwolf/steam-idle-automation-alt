@@ -19,8 +19,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import idle_review, note_bundle, play_history, remote_review, steam_replay  # noqa: E402
+from steam_idle import idle_review, note_bundle, plans, play_history, remote_details, remote_review, steam_replay, voice  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
+from steam_idle.library import Game  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
 from steam_idle.net_history import NetHistory  # noqa: E402
 from steam_idle.own_addresses import Address  # noqa: E402
@@ -45,14 +46,16 @@ class FakeBridge:
         self.ach = False
         self.free = False
         self.slots = 4
+        self.picked: dict[int, bool] = {}       # games started or stopped one by one
         self.start = time.time()
         self.push = False
         self.nb: dict = {}
         self.when = note_bundle.Bundle(lambda: self.nb, lambda: Path(tempfile.gettempdir()) / "sia-fake-pc-nowhere")
         self.login = "idle"
         self.road = None
-        self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v5.0.4: the real timer in front of a pretend bang
-        self.boom_phone = "yes"                                   # v5.4.0: yes, no, or once = no more after it was cancelled
+        self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v2.6.6: the real timer in front of a pretend bang
+        self.sale = {"held": False, "pause": 10.0}                 # v3.2.5: a pretend sale that never gets further
+        self.boom_phone = "yes"                                   # v3.0.2: yes, no, or once = no more after it was cancelled
         self.outage, self.asked = "none", 0.0
         self.silent, self.mended, self.repairs = set(), set(), True     # tripwire
         self.replay_asked = False
@@ -61,6 +64,7 @@ class FakeBridge:
         self.net_history = self._net_history()
         self.feed = LogFeed()
         self.settings = Settings(language="en")
+        plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         for i in range(236):
             stamp = time.strftime("%H:%M:%S", time.localtime(self.start - (240 - i) * 45))
             name = GAMES[i % len(GAMES)][1]
@@ -71,7 +75,8 @@ class FakeBridge:
     def _row(self, i: int, appid: int, name: str) -> dict:
         target = 26.0
         hours = round(min(target, 3.0 + i * 1.9 + (time.time() - self.start) / 60), 1)
-        state = "done" if hours >= target else ("running" if i < self.slots and self.playtime else "queued")
+        runs = self.picked.get(appid, i < self.slots and self.playtime)
+        state = "running" if runs else "done" if hours >= target else "queued"
         return {"appid": appid, "name": name, "mode": "playtime", "state": state, "hours": hours,
                 "target_hours": target, "progress": hours / target, "ach_unlocked": i * 3, "ach_total": 40 if i % 3 else -1,
                 "ach_tab": "open"}
@@ -79,11 +84,18 @@ class FakeBridge:
     def rows(self) -> list[dict]:
         return [self._row(i, a, n) for i, (a, n) in enumerate(GAMES)]
 
+    def remote_voice(self, heard: str, lang: str) -> dict:
+        """v3.1.1: the real understanding, with the made-up library."""
+        rows = self.rows()
+        games = [Game(r["appid"], r["name"], playtime_minutes=int(r["hours"] * 60)) for r in rows]
+        return voice.answer(remote_details.snapshot(self.settings, "en", games, {r["appid"] for r in rows if r["state"] == "done"},
+                                                    playing=frozenset(r["appid"] for r in rows if r["state"] == "running")), heard, lang)
+
     def remote_pings(self) -> PingHistory:
         return self.history
 
     def _net_history(self) -> NetHistory:
-        """v5.2.3: some outages of the last weeks, and made-up addresses; a report that is marked as read goes."""
+        """v2.8.5: some outages of the last weeks, and made-up addresses; a report that is marked as read goes."""
         book = NetHistory(dict, lambda: Path(self.folder.name), read=lambda _id: setattr(self, "outage", "none"),
                           local=lambda: [Address("192.168.178.20", "lan", "Ethernet"), Address("10.2.0.2", "vpn", "ProtonVPN")],
                           public=lambda: {"ip": "203.0.113.20", "country": "DE"})
@@ -113,7 +125,14 @@ class FakeBridge:
                      "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None,
                      "login": "running" if self.login == "code" else ("ok" if self.signed_in else "needed")},
             "active": active, "tripwire": self._tripwire(), "steam_events": self._events(), "net": self._net(), "boom": self._boom(),
+            "sale": self._sale(),
         }
+
+    def _sale(self) -> dict:
+        held, pause = self.sale["held"], self.sale["pause"]
+        next_in = 0 if held else int(pause)
+        return {"kind": "sell", "done": 41, "total": 340, "held": held, "why": "held" if held else "pause", "next": next_in,
+                "left": int(298 * pause) + next_in, "sent": 41, "open": None, "limit": 0, "pause": pause}
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         rows = self.rows()
@@ -127,7 +146,7 @@ class FakeBridge:
             rows = [r for r in rows if query.lower() in r["name"].lower() or query == str(r["appid"])]
         return {"total": len(rows), "offset": offset, "items": rows[offset:offset + limit]}
 
-    # -- what the detail pages show (v4.4.8) ------------------------------------------------------
+    # -- what the detail pages show (v2.0.5) ------------------------------------------------------
     def remote_details(self) -> dict:
         now = int(time.time())
         top = sorted(self.rows(), key=lambda r: -r["hours"])
@@ -146,6 +165,10 @@ class FakeBridge:
                       "value": {"currency": "EUR", "source": "current", "priced": 1066, "regular": 18211.4, "current": 11384.2,
                                 "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
                       "closest": worth[:5], "worst": worth[-5:]},
+            "cost": {"currency": "EUR", "main": "month", "typical": False, "since": now - 40 * 86400, "watts": 85.0, "price": 0.373, "extra_watts": 5.0,
+                     "around": 15.42, "per_thousand": 0.9127,
+                     "periods": {key: {"cost": kwh * 0.373, "kwh": kwh, "seconds": kwh * 42353, "game_seconds": kwh * 1_300_000}
+                                 for key, kwh in (("today", 0.71), ("week", 9.83), ("month", 38.4), ("year", 52.6), ("all", 52.6))}},
             "rank": {**self._rank(18420.37, steps), "paid": self._rank(16903.82, [(h, h - 16903.82, d + 2) for h, _m, d in steps]),
                      "ladder": {"at": now - 86400, "hours": 18301.5, "area": "country", "measured": now - 4 * 86400,
                                 "ranks": [{"area": "country", "place": 8685, "gain": 132, "since": now - 2 * 86400},
@@ -159,17 +182,21 @@ class FakeBridge:
                                                                   ("region", 72765, 0.2, (72500, 72000, 71500, 71000, 70500)),
                                                                   ("world", 202410, 0.07, (202000, 201000, 200000, 199000, 198000)))}},
                      "ladder_ask": self._ladder_ask()},
+            "party": {"reached": [{"hours": h, "name": n, "at": now - d * 86400, "total": h + 0.2, "games": g, "view": "all"}
+                                  for h, n, d, g in ((18000, "", 0.1, 902), (15000, "", 9, 871), (10000, "", 40, 640))],
+                      "animate": True, "humor": True,
+                      "picture": {"form": "square", "look": "auto", "name": "", "date": True, "days": True, "games": True}},
             "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
             "tripwire": self._tripwire(), "steam_events": self._events(), "review": time.localtime().tm_year,
         }
 
     def _ladder_ask(self) -> dict:
-        """v5.3.8: a look takes three seconds here, and new hours are possible in two."""
+        """v3.0.0: a look takes three seconds here, and new hours are possible in two."""
         left = self.asked + 15 - time.time()
         return {"busy": left > 12, "error": "", "wait": max(0, round(left)), "fresh_at": int(self.start) + 7200, "requests": 14 + 2 * (self.asked > 0), "most": 1000}
 
     def remote_review(self, year: int) -> dict:
-        """v5.1.5: 32 games since the summer, with a break; the real program turns them into the numbers."""
+        """v2.7.7: 32 games since the summer, with a break; the real program turns them into the numbers."""
         now, this = time.time(), time.localtime().tm_year
         years = [this, this - 1]
         year = year if year in years else this
@@ -204,7 +231,7 @@ class FakeBridge:
                 "steps": [{"hours": h, "name": "", "place": 0, "missing": m, "days": d, "beyond": False} for h, m, d in steps]}
 
     def _tripwire(self) -> dict:
-        """v5.2.4: with ``--tripwire bad`` Steam lost one game in an outage and is silent about a second one."""
+        """v2.8.6: with ``--tripwire bad`` Steam lost one game in an outage and is silent about a second one."""
         now, start = int(time.time()), int(self.start)
         moon = {"appid": 1492610, "name": "Moonshot - The Great Espionage", "kind": "diff", "running": False, "app": 1566, "steam": 1355, "missing": 211,
                 "stopped": start - 13500, "why": "outage", "outage": [start - 13560, start - 13409], "tries": 0, "can_fix": True, "next": "you"}
@@ -220,7 +247,7 @@ class FakeBridge:
                 "actions": ["tripwire_fix", "tripwire_check", "tripwire_auto", "tripwire_ignore"]}
 
     def _boom(self) -> dict:
-        """v5.0.4: a library of 1284 games that starts on paper, and the note of a PC that did not survive."""
+        """v2.6.6: a library of 1284 games that starts on paper, and the note of a PC that did not survive."""
         out = {"phase": "running" if self.boom else "", "count": 1284, "ready": True, "timer": 120, "need_mb": 1284 * 45,
                "ram_free_mb": 9216, "ram_total_mb": 16384, "cpu": 12, "what": "idle", "real": 0, "phone": self.boom_phone != "no"}
         if self.boom:
@@ -232,7 +259,7 @@ class FakeBridge:
         return out
 
     def _net(self) -> dict:
-        """v4.8.9: the PC was offline for a while, and Steam has nearly everything."""
+        """v2.5.1: the PC was offline for a while, and Steam has nearly everything."""
         if self.outage == "none":
             return {"state": "online", "seconds": 0, "checked": int(time.time()) - 20, "check_minutes": 1, "board": True, "report": None}
         end = int(self.start) - 900
@@ -266,7 +293,14 @@ class FakeBridge:
                 "price": {"currency": "EUR", "free": False, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": None,
                           "chosen": 8.99, "per_hour": round(8.99 / max(1.0, row["hours"]), 4), "target_hours": 18.0},
                 "beat": {"main": 24.5, "extra": 51.0, "full": 103.0, "own": None, "chosen": 24.5},
-                "proton": {"tier": "platinum", "reports": 1893}}
+                "proton": {"tier": "platinum", "reports": 1893},
+                "chase": {"pace": 24.0, "players": [
+                    {"name": "Place 1", "hours": 17268.0, "gap": 16068.0, "pace": 6.0, "cases": [
+                        {"case": "still", "kind": "reached", "days": 669.5}, {"case": "same", "kind": "reached", "days": 892.7},
+                        {"case": "nonstop", "kind": "keeps", "days": None}]},
+                    {"name": "", "hours": 1100.0, "gap": -100.0, "pace": None, "cases": [
+                        {"case": "still", "kind": "passed", "days": None}, {"case": "same", "kind": "unknown", "days": None},
+                        {"case": "nonstop", "kind": "passed", "days": None}]}]}}
 
     def remote_achievements(self, appid: int) -> dict | None:
         if all(a != appid for a, _ in GAMES):
@@ -284,8 +318,9 @@ class FakeBridge:
             for i, (n, d, days, p) in enumerate(rows)]}
 
     def remote_settings(self, language: str) -> Desk:
-        """v5.3.6: the real list of settings with values of its own; while the pretend run is on, a new target asks first."""
+        """v2.9.8: the real list of settings with values of its own; while the pretend run is on, a new target asks first."""
         return Desk(self.settings, language, store=lambda key, value: setattr(self.settings, key, value), playing=lambda: self.playtime,
+                    presses={"net:net_check": lambda: self.feed.append("net_check"), "plan_dice:plan_roll": lambda: self.feed.append("plan_roll")},
                     log=lambda line: self.feed.append(f"{time.strftime('%H:%M:%S')}  {line}"))
 
     def remote_log(self, n: int) -> list[str]:
@@ -340,12 +375,31 @@ class FakeBridge:
             self.boom_phone = "no" if self.boom_phone == "once" else self.boom_phone
         elif action == "boom_stop":
             self.boom = 0.0
+        elif action in ("sale_hold", "sale_go_on"):
+            self.sale["held"] = action == "sale_hold"
+        elif action == "sale_pace":
+            if not 2 <= float(body.get("seconds") or 0) <= 3600:
+                return {"ok": False, "error": "seconds: 2 to 3600"}
+            self.sale["pause"] = float(body["seconds"])
+        elif action == "sale_stop":
+            pass                                                  # the tests beside this one still need it
         elif action == "ladder_ask":
             self.asked = time.time()
         elif action == "boom_seen":
             self.crashed = False
         elif action in ("playtime_start", "playtime_stop"):
-            self.playtime = action.endswith("start")
+            self.playtime, self.picked = action.endswith("start"), {}
+        elif action == "stop_all":
+            self.playtime = self.ach = self.free = False
+            self.boom, self.picked = 0.0, {}
+        elif action == "game_toggle":
+            row = next((r for r in self.rows() if r["appid"] == body.get("appid")), None)
+            if row is None:
+                return {"ok": False, "error": "unknown game"}
+            runs = row["state"] == "running"
+            if body.get("want") == ("start" if runs else "stop"):
+                return {"ok": True, "message": "", "already": True}
+            self.picked[row["appid"]] = not runs
         elif action in ("achievements_start", "achievements_stop"):
             self.ach = action.endswith("start")
         elif action in ("free_start", "free_stop"):
@@ -376,13 +430,13 @@ class FakeBridge:
             self.server.phones.set_role(body.get("value"), "admin")
         elif action == "test_invite":  # tests: the link that the QR code for pairing on the road would show
             return {"ok": True, "message": self.road.invite()}
-        elif action not in ("library_reload", "game_toggle", "push_test", "tripwire_check"):
+        elif action not in ("library_reload", "push_test", "tripwire_check"):
             return {"ok": False, "error": f"unknown action: {action}"}
         return {"ok": True, "message": f"OK: {action}"}
 
 
 class FakeChat:
-    """v4.9.6: the REAL messenger of the PC, with somebody at the keyboard who repeats everything. Made-up phones say hello."""
+    """v2.5.8: the REAL messenger of the PC, with somebody at the keyboard who repeats everything. Made-up phones say hello."""
 
     def __init__(self, bridge: FakeBridge, options, phones, made_up: list[str]) -> None:
         import os
@@ -461,7 +515,9 @@ def main() -> None:
         bridge.silent, bridge.repairs = {1492610, 1455840}, False
     from types import SimpleNamespace
     from steam_idle import chat_options
+    from steam_idle import phones as phones_module
     from steam_idle.phones import Phones
+    phones_module.JOIN_PER_MINUTE = phones_module.MAX_PHONES = 1000    # tests and pictures pair side by side, and more often than a home does
     options = SimpleNamespace(remote_phones="", remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
                               remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True, remote_relay_log=False,
                               remote_control_settings=True,

@@ -1,4 +1,4 @@
-"""Pictures of the games in the lists, and where a missing one comes from (v4.1.1).
+"""Pictures of the games in the lists, and where a missing one comes from (v1.6.8).
 
 A game's wide picture (460 x 215) is looked for in this order:
 
@@ -16,7 +16,7 @@ sent to the phone. The author's name is kept and shown.
 What was found where is noted in the same database (table ``notes``); "nobody has one" is asked again
 after ``pic_retry_days``. Losing a note only means asking again.
 
-Up to v4.5.6 the lists kept their pictures as single files in ``cover_cache/`` and the notes in
+Up to v2.1.3 the lists kept their pictures as single files in ``cover_cache/`` and the notes in
 ``pictures.json`` there. :func:`store_pictures.take_over` brings them into the database, and until
 that is done the old files are still found here.
 """
@@ -46,7 +46,7 @@ STYLES = ("any", "alternate", "blurred", "white_logo", "material", "no_logo")
 # setting -> default
 DEFAULTS: dict[str, Any] = {
     "pic_library": True,             # pictures in the library list of the new window
-    "pic_store_lists": True,         # ... and in the Store search and Free Packages (v4.1.7)
+    "pic_store_lists": True,         # ... and in the Store search and Free Packages (v1.7.4)
     "pic_steam_lookup": True,        # step 3
     "pic_sgdb": True,                # step 4, does nothing without sgdb_key
     "pic_sgdb_style": "any",
@@ -191,7 +191,7 @@ class Store:
 
     def __init__(self, archive: Callable[[], Any], old_folder: Optional[Path] = None) -> None:
         self._archive = archive                      # -> store_pictures.Archive
-        self.old_folder = old_folder                 # single files from before v4.5.7, until they are taken over
+        self.old_folder = old_folder                 # single files from before v2.1.4, until they are taken over
         self.damaged: set[int] = set()               # there, but not readable as a picture: load it again
 
     def has(self, appid: int) -> bool:

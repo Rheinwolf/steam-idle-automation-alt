@@ -1,4 +1,4 @@
-"""Tests for the Ludusavi manifest support (v3.8.2): parser, placeholders, cache, backup/restore."""
+"""Tests for the Ludusavi manifest support (v1.3.9): parser, placeholders, cache, backup/restore."""
 
 import io
 import json

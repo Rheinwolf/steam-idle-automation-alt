@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the native iPhone app (SwiftUI, Liquid Glass from iOS 26) as an UNSIGNED .ipa
-# for Sideloadly/AltStore (v3.8.5). Used by mac-files.yml (after a release).
+# for Sideloadly/AltStore (v1.4.2). Used by mac-files.yml (after a release).
 #   packaging/build_ios_native.sh <version> <out.ipa> [--test]
 # Needs macOS with Xcode 27 or newer (the iOS 27 SDK; the app itself runs from iOS 17 and
 # draws frosted glass there).
@@ -46,6 +46,15 @@ info = json.load(sys.stdin)
 names = sorted({(e.get("Name", ""), e.get("Appearance", ""), e.get("AssetType", "")) for e in info if "Icon" in e.get("Name", "")})
 for n in names: print("icon:", *n)
 if not names: sys.exit("::error::no app icon in Assets.car")'
+
+# v3.1.3: a signature without a sender ("-") that only says: the app and its widgets share a drawer. AltStore and SideStore
+# read it and ask Apple for that App Group; every tool replaces the signature by the user's own. Inner program first.
+rights="$PWD/Entitlements/SIAWidgets.entitlements"
+codesign --force --sign - --entitlements "$rights" "$app/PlugIns/SIAWidgets.appex"
+codesign --force --sign - --entitlements "$rights" "$app"
+for one in "$app/PlugIns/SIAWidgets.appex" "$app"; do
+  codesign -d --entitlements - --xml "$one" 2>/dev/null | grep -q "group.io.github.rheinwolf.steamidle.remote" || { echo "::error::$one does not name the App Group"; exit 1; }
+done
 
 rm -rf Payload && mkdir Payload
 cp -R "$app" Payload/

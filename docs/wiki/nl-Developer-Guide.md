@@ -9,7 +9,7 @@
 | `tests/` | Python-tests (`unittest`), nep-Steam-bibliotheken in C |
 | `packaging/` | PyInstaller/Inno Setup-scripts, bouwhulpen |
 | `docs/` | `REMOTE_API.md`, vertalingen in `docs/i18n/<lang>/`, **deze wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `audit.yml`, `wiki.yml` |
 
 ## Starten en testen
 
@@ -37,15 +37,15 @@ Elke push naar `main` bouwt één release `v<VERSION>`: Windows-setup/portable, 
 
 Een release wordt pas gebouwd als de job `verify` (`python -m unittest`) geslaagd is.
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 Het programma gebruikt de SQLite die in `third_party/sqlite` is vastgelegd (`VERSION.json` bevat de versie en de SHA3-256 van elk bestand van sqlite.org). De Windows-build van de Python-app neemt de officiële `sqlite3.dll` van die versie. De CI-job *SQLite is the newest release* wordt rood zodra sqlite.org een nieuwere heeft: voer `python packaging/sqlite_latest.py --update` uit en commit `third_party/sqlite`.
 
-## Free Packages-cache per soort (3.7.7)
+## Free Packages-cache per soort (1.3.4)
 
 De Store-zoekopdracht draait één keer per inhoudssoort (`stream_all_kinds` / `FreeScanOptions.onlyKind`), getoonde soorten eerst; het filter werkt bij het tonen (`cached_kinds_view` / `filterAndSort`). `cache_store` doet na elke opslag een passieve `wal_checkpoint` en bij sluiten `TRUNCATE`; `info()` telt het deel `items` als items en elke rij als grootte.
 
-## Voorbeeld-setup per pull request (3.7.8)
+## Voorbeeld-setup per pull request (1.3.5)
 
 `.github/workflows/preview-setup.yml` bouwt de x64-setup, daarna met `installer_combo.iss` de gecombineerde `…-Windows-Setup.exe` (zonder de ARM64-programma's; het script neemt ze alleen op als ze er zijn), draait de zelftest van het setupvenster en uploadt hem als artefact `preview-windows-setup` (7 dagen bewaard). Een nieuwere push naar dezelfde pull request breekt de oudere build af.
 

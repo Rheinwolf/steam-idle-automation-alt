@@ -1,5 +1,5 @@
-"""The time of a run is counted once: after a library refresh (v3.2.3), after an update
-that took running games over, after a stop and after a pause (v4.2.5). Achievements too (v4.6.1)."""
+"""The time of a run is counted once: after a library refresh (v0.7.9), after an update
+that took running games over, after a stop and after a pause (v1.8.2). Achievements too (v2.1.8)."""
 
 import os
 import sys

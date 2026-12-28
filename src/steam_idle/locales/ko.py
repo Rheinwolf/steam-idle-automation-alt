@@ -1,4 +1,4 @@
-"""ko interface texts (v3.8.3). Same keys and {placeholders} as English."""
+"""ko interface texts (v1.4.0). Same keys and {placeholders} as English."""
 
 TEXTS = {
     "title": "Steam Idle Automation",
@@ -713,7 +713,7 @@ TEXTS = {
     "remote_code": "코드",
     "remote_new_code": "새 코드",
     "remote_otp_password": "일회용 코드용 비밀번호 …",
-    "remote_otp_intro": "3.6.5부터 휴대폰 앱은 8자 코드 대신 요청마다 일회용 코드를 보냅니다 (인증 앱처럼 30초마다 새로 생성). 코드는 이 비밀번호로 만들어집니다. 새 코드를 만들 때마다 무작위 비밀번호가 생성되며, 여기서 새로 생성하거나(128자) 직접 입력할 수 있습니다(보이는 문자 16~128자, 공백 없음). 그 후 모든 휴대폰은 QR 코드를 다시 스캔해야 합니다.",
+    "remote_otp_intro": "1.2.2부터 휴대폰 앱은 8자 코드 대신 요청마다 일회용 코드를 보냅니다 (인증 앱처럼 30초마다 새로 생성). 코드는 이 비밀번호로 만들어집니다. 새 코드를 만들 때마다 무작위 비밀번호가 생성되며, 여기서 새로 생성하거나(128자) 직접 입력할 수 있습니다(보이는 문자 16~128자, 공백 없음). 그 후 모든 휴대폰은 QR 코드를 다시 스캔해야 합니다.",
     "remote_otp_current": "현재 비밀번호: {n}자 (Windows에서는 config.json에 암호화되어 보관).",
     "remote_otp_show": "비밀번호 표시",
     "remote_otp_length": "{n}자",

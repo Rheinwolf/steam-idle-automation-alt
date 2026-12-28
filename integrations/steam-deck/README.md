@@ -4,7 +4,7 @@ A plugin for [Decky Loader](https://decky.xyz/): shows in Game Mode what Steam I
 
 **Install and use:** see the [wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/Phone-Remote#steam-deck-435) (17 languages). The ZIP is attached to every [release](https://github.com/Rheinwolf/steam-idle-automation/releases/latest).
 
-**Needs** version 3.6.5 or newer of the PC program with the phone remote switched on. The reason for a pause is shown from 4.3.5 on.
+**Needs** version 1.2.2 or newer of the PC program with the phone remote switched on. The reason for a pause is shown from 1.9.2 on.
 
 ## For developers
 

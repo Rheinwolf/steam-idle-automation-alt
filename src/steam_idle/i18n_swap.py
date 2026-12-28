@@ -1,4 +1,4 @@
-"""Texts of the card swaps with friends (v5.0.3) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the card swaps with friends (v2.6.5) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of ``KEYS``.
 """

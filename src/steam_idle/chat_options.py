@@ -1,4 +1,4 @@
-"""Settings of the messenger (v4.9.6), checked. Without the cryptography package, so that ``config`` may ask."""
+"""Settings of the messenger (v2.5.8), checked. Without the cryptography package, so that ``config`` may ask."""
 from __future__ import annotations
 
 from typing import Any
@@ -23,10 +23,10 @@ CHOICES: dict[str, tuple[Any, tuple]] = {   # recommended, allowed
 }
 
 
-# v5.3.3: what all devices can have in common, by the name it has in the letters (docs/REMOTE_API.md)
+# v2.9.5: what all devices can have in common, by the name it has in the letters (docs/REMOTE_API.md)
 SHARED = {"note": "chat_note", "receipts": "chat_receipts", "secret": "chat_secret", "burn": "chat_burn",
           "keep": "chat_keep_days", "keys": "chat_key_days"}
-# v5.3.5: the settings beyond the messenger that mean the same here and in the phone apps
+# v2.9.7: the settings beyond the messenger that mean the same here and in the phone apps
 MORE = {"news_others": "update_log_others", "news_tests": "update_log_tests", "net_ask": "net_public_ip",
         "update_told": "update_tell_after", "update_back": "update_back_updates"}
 GROUPS = "groups"               # names and members of the groups

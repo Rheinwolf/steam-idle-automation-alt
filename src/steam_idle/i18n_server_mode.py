@@ -1,4 +1,4 @@
-"""Texts of the settings group "Command line & server mode" (v3.9.8) in all 17 languages,
+"""Texts of the settings group "Command line & server mode" (v1.5.5) in all 17 languages,
 merged into :data:`i18n.TEXTS`. One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations

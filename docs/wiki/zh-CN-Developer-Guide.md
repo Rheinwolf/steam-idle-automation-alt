@@ -9,7 +9,7 @@
 | `tests/` | Python 测试（`unittest`），用 C 写的假 Steam 库 |
 | `packaging/` | PyInstaller/Inno Setup 脚本、构建辅助工具 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` 中的翻译、**本 Wiki 位于 `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
+| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`audit.yml`、`wiki.yml` |
 
 ## 运行与测试
 
@@ -37,15 +37,15 @@ worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 只有在 `verify` 任务(`python -m unittest`)通过后才会构建发布版本。
 
-## SQLite (3.7.6)
+## SQLite (1.3.3)
 
 程序使用固定在 `third_party/sqlite` 中的 SQLite(`VERSION.json` 记录版本以及来自 sqlite.org 的每个文件的 SHA3-256)。Python 应用的 Windows 构建使用该版本的官方 `sqlite3.dll`。当 sqlite.org 有更新版本时,CI 任务 *SQLite is the newest release* 会变红:运行 `python packaging/sqlite_latest.py --update` 并提交 `third_party/sqlite`。
 
-## 按类型的 Free Packages 缓存 (3.7.7)
+## 按类型的 Free Packages 缓存 (1.3.4)
 
 商店搜索按内容类型各运行一次（`stream_all_kinds` / `FreeScanOptions.onlyKind`），先运行显示中的类型；筛选在显示时生效（`cached_kinds_view` / `filterAndSort`）。`cache_store` 每次保存后执行被动 `wal_checkpoint`，关闭时执行 `TRUNCATE`；`info()` 将 `items` 部分计为条目，将所有行计为大小。
 
-## 按拉取请求的预览安装程序 (3.7.8)
+## 按拉取请求的预览安装程序 (1.3.5)
 
 `.github/workflows/preview-setup.yml` 构建 x64 安装程序，再用 `installer_combo.iss` 生成合并的 `…-Windows-Setup.exe`（不含 ARM64 程序；脚本仅在其存在时加入），运行安装窗口自检，并作为构件 `preview-windows-setup` 上传（保留 7 天）。同一拉取请求的新推送会取消旧的构建。
 

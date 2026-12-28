@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Which addresses the PC and this phone have, and when the PC's internet was gone (v5.2.3).
+/// Which addresses the PC and this phone have, and when the PC's internet was gone (v2.8.5).
 struct InternetPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d

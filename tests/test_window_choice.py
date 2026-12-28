@@ -1,4 +1,4 @@
-"""The program opens the Qt window, whatever an old config.json or shortcut says (v4.7.0)."""
+"""The program opens the Qt window, whatever an old config.json or shortcut says (v2.2.8)."""
 import io
 import json
 import os
@@ -34,7 +34,7 @@ class OpenTest(unittest.TestCase):
         self.assertEqual((cfg.load_settings().max_parallel, cfg.load_settings().excluded), (7, [440]))
 
     def test_an_older_version_still_finds_its_choice(self):
-        """Going back to v4.6.9 brings the classic window back to whoever used it."""
+        """Going back to v2.2.7 brings the classic window back to whoever used it."""
         self.file.write_text(json.dumps({"ui_window": "classic"}), encoding="utf-8")
         settings = cfg.load_settings()
         settings.max_parallel = 5

@@ -1,4 +1,4 @@
-"""The macOS Setup (v3.6.9): ONE ``…-macOS-Setup.dmg`` with the program and a link to
+"""The macOS Setup (v1.2.6): ONE ``…-macOS-Setup.dmg`` with the program and a link to
 *Applications*. Dragging the program there installs it; a drag onto an older copy
 replaces it, which is the Mac way of updating.
 
@@ -32,7 +32,7 @@ def run(*cmd: str) -> None:
 
 def hdiutil_create(*args: str) -> None:
     """``hdiutil create`` with retries: GitHub's Mac runners sometimes answer
-    "Resource busy" while Spotlight or XProtect still read the fresh files (v3.7.6)."""
+    "Resource busy" while Spotlight or XProtect still read the fresh files (v1.3.3)."""
     import time
 
     for attempt in range(1, 5):

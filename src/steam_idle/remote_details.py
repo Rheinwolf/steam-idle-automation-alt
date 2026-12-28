@@ -1,4 +1,4 @@
-"""Everything the phone shows when somebody taps a card (v4.4.8): statistics, one game, its achievements.
+"""Everything the phone shows when somebody taps a card (v2.0.5): statistics, one game, its achievements.
 
 The window's thread only takes a :class:`Snapshot`; files and Steam are read on the thread of the phone
 server, so a slow disk or network never holds up the window. All values are language-neutral numbers;
@@ -18,7 +18,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
-from . import ach_extras, beat_times, config as cfg, idle_review, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
+from . import ach_extras, beat_times, chase, config as cfg, idle_review, plans, power_cost, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
 from .rank_engine import View, account_id, asking, make_views
@@ -39,6 +39,7 @@ class Snapshot:
     done: set = field(default_factory=set)
     keeper: Any = None                              # rank_hunter.Keeper
     playing: frozenset[int] = frozenset()           # AppIDs that collect playtime right now
+    busy: frozenset[int] = frozenset()              # AppIDs with a job, also while everything is paused (v3.1.1)
     rows: dict[str, dict] = field(default_factory=dict)     # mode -> the row of the asked game
     runs: dict[str, dict] = field(default_factory=dict)     # mode -> its running job
     blocks: dict[str, dict] = field(default_factory=dict)   # tripwire, steam_events
@@ -47,7 +48,7 @@ class Snapshot:
 
 def snapshot(settings: cfg.Settings, language: str, games: Optional[list], done: set, keeper: Any = None,
              playing: frozenset[int] = frozenset(), **blocks: dict) -> Snapshot:
-    return Snapshot(copy.copy(settings), language, list(games or []), set(done), keeper, playing, blocks=blocks)
+    return Snapshot(copy.copy(settings), language, list(games or []), set(done), keeper, playing, playing, blocks=blocks)
 
 
 def run_of(snap: Any, appid: int) -> Optional[dict]:
@@ -68,7 +69,7 @@ def game_row(row: Any, base: dict) -> dict:
 def overview(snap: Snapshot) -> dict:
     """Answer of ``GET /api/v1/details``."""
     return {"stats": _stats(snap), "rank": _rank(snap), "schedule": _schedule(snap.settings),
-            "review": idle_review.reminder_year(snap.settings), **snap.blocks}
+            "review": idle_review.reminder_year(snap.settings), "cost": power_cost.document(snap.settings, cfg.DATA_DIR), **snap.blocks}
 
 
 def _prices(snap: Snapshot, appids: list[int]) -> tuple[dict, dict]:
@@ -87,7 +88,7 @@ def _value(v: stats_dashboard.GameValue) -> dict:
 def _stats(snap: Snapshot) -> Optional[dict]:
     if not snap.games:
         return None
-    source = price_target.normalize_source(snap.settings.price_source)
+    source = plans.price_options(snap.settings)[0]
     st = stats_dashboard.compute(snap.games, *_prices(snap, [g.appid for g in snap.games]), source)
     limits = {key: (low, high) for key, low, high in stats_dashboard.BUCKETS}
     return {
@@ -130,7 +131,7 @@ def _next(p: rank_places.Places) -> dict:
 
 
 def _places(ladder: rank_hunter.Ladder, report: rank_hunter.Report) -> dict:
-    """The own places with what was gained, and the next ones (v5.3.0), for every area (v5.3.8)."""
+    """The own places with what was gained, and the next ones (v2.9.2), for every area (v3.0.0)."""
     p = report.places
     if p is None:
         return {}
@@ -179,7 +180,8 @@ def game(snap: Snapshot, appid: int) -> Optional[dict]:
             "playtime": {**row, "run": snap.runs.get("playtime")} if row else None,
             "achievements": ({**snap.rows["achievements"], "run": snap.runs.get("achievements")}
                              if snap.rows.get("achievements") else None),
-            "price": _price(snap, g, hours), "beat": _beat(snap.settings, appid), "proton": _proton(appid)}
+            "price": _price(snap, g, hours), "beat": _beat(snap.settings, appid), "proton": _proton(appid),
+            "chase": _chase(snap.settings, g, hours)}
 
 
 def _price(snap: Snapshot, g: Any, hours: float) -> Optional[dict]:
@@ -187,8 +189,8 @@ def _price(snap: Snapshot, g: Any, hours: float) -> Optional[dict]:
     entry = store.get(g.appid)
     if entry is None and g.appid not in own:
         return None
-    entry, s = entry or price_target.StorePrice(), snap.settings
-    price = price_target.choose_price(g.appid, entry, own, s.price_source)
+    entry, (source, goal, most) = entry or price_target.StorePrice(), plans.price_options(snap.settings)
+    price = price_target.choose_price(g.appid, entry, own, source)
     per_hour = price_target.price_per_hour(price, hours) if price else None
 
     def cash(cents: Optional[int]) -> Optional[float]:
@@ -197,7 +199,7 @@ def _price(snap: Snapshot, g: Any, hours: float) -> Optional[dict]:
     return {"currency": entry.currency, "free": entry.free, "regular": cash(entry.regular),
             "current": cash(entry.final), "lowest": cash(entry.lowest), "own": own.get(g.appid), "chosen": price,
             "per_hour": None if per_hour is None else round(per_hour, 4),
-            "target_hours": (price_target.target_hours(price, s.price_goal, s.price_max_hours) if price else None)}
+            "target_hours": (price_target.target_hours(price, goal, most) if price else None)}
 
 
 def _beat(s: cfg.Settings, appid: int) -> Optional[dict]:
@@ -212,6 +214,20 @@ def _beat(s: cfg.Settings, appid: int) -> Optional[dict]:
             "full": entry.full if entry else None, "own": own,
             "chosen": beat_times.base_hours(appid, {appid: entry} if entry else {}, {appid: own} if own else {},
                                             beat_times.options_from(s))}
+
+
+def _chase(s: cfg.Settings, g: Any, hours: float) -> Optional[dict]:
+    """The players to catch up with (v3.0.8), typed in on the PC."""
+    opts = chase.options_from(s)
+    rivals = opts["chase_rivals"].get(str(g.appid))
+    if not rivals:
+        return None
+    pace = chase.own_pace(opts, g.recent_minutes)
+    return {"pace": round(pace, 2), "players": [
+        {"name": x.name, "hours": round(x.hours, 1), "gap": round(x.gap, 1), "pace": None if x.speed is None else round(x.speed, 2),
+         "cases": [{"case": case, "kind": o.kind, "days": None if o.days is None else round(o.days, 2)}
+                   for case, o in x.outcomes.items() if opts["chase_" + case]]}
+        for x in chase.lines(rivals, hours, pace, opts, time.time())]}
 
 
 def _proton(appid: int) -> Optional[dict]:

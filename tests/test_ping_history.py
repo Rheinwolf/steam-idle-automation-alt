@@ -1,4 +1,4 @@
-"""v4.7.2: the pings between phone and PC are kept on the PC, in both directions."""
+"""v2.3.3: the pings between phone and PC are kept on the PC, in both directions."""
 import sys
 import tempfile
 import unittest
@@ -126,7 +126,7 @@ class EndpointTest(Base):
     def setUp(self):
         super().setUp()
         self.bridge = FakeBridge()
-        self.server = rs.RemoteServer(self.bridge, version="4.7.2")
+        self.server = rs.RemoteServer(self.bridge, version="2.3.3")
         self.port = free_port()
         self.server.start(self.port, "ABCD2345", host="127.0.0.1")
         self.addCleanup(self.server.stop)

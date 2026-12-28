@@ -1,4 +1,4 @@
-"""Savegame tab (v3.9.0): rows, search, filters, options, and the tab in the Tk app."""
+"""Savegame tab (v1.4.7): rows, search, filters, options, and the tab in the Tk app."""
 from __future__ import annotations
 
 import sys

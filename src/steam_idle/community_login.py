@@ -1,4 +1,4 @@
-"""The login of steamcommunity.com (v4.3.2).
+"""The login of steamcommunity.com (v1.8.9).
 
 Steam hands out one ``steamLoginSecure`` per website: the one of the store does not open the badges,
 the inventory or the own listings. The Mini-Browser gets both when somebody signs in, and the profile

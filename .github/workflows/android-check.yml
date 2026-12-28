@@ -1,0 +1,70 @@
+name: Android check of the branch
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-s52n1p"]
+    paths: ["mobile/android-native/**", "mobile/tool/**", ".github/workflows/android-check.yml"]
+permissions:
+  contents: read
+jobs:
+  mobile-test:
+    # Android app (mobile/android-native): tests of the rules, every page drawn once in light and dark, and tests
+    # against the REAL remote server of the PC program (mobile/tool/fake_pc.py), at home and on the road.
+    # The branch rules of main ask for a check with exactly this name (Flutter is gone since v2.5.0),
+    # so it must not be renamed here alone.
+    name: Android tests and pictures
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Texts are generated from mobile/shared/strings
+        run: |
+          python3 packaging/gen_mobile_strings.py
+          git diff --exit-code -- mobile/ios-native/Localized
+
+      - name: Test against the real remote server
+        run: |
+          python3 -m pip install -q --break-system-packages --user "cryptography>=47"  # the messenger needs HPKE
+          python3 mobile/tool/fake_pc.py --port 18765 --signed-in &
+          python3 mobile/tool/fake_pc.py --port 18766 --tls &
+          python3 mobile/tool/fake_pc.py --port 18769 --tls --admin &
+          box=$(printf 'A%.0s' $(seq 43))
+          python3 tests/fake_relay.py --port 18767 --access "$box" &
+          sleep 1
+          python3 mobile/tool/fake_pc.py --port 18768 --tls --relay http://127.0.0.1:18767 --relay-access "$box" &
+          sleep 2
+          export SIA_SHOTS=$PWD/shots SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 SIA_FAKE_PC_ADMIN=127.0.0.1:18769 SIA_FAKE_PC_ROAD=127.0.0.1:18768
+          mkdir -p shots; cd mobile/android-native
+          ./gradlew :app:testDebugUnitTest --console=plain
+
+      - name: Reports of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-reports
+          path: mobile/android-native/app/build/reports/tests
+          retention-days: 7
+
+      - name: Pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-shots
+          path: |
+            shots/*home*
+          retention-days: 3

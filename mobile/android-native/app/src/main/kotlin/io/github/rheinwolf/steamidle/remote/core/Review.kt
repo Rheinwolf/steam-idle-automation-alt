@@ -43,7 +43,7 @@ class SteamReplay(j: JSONObject) {
     private companion object { val states = setOf("ready", "loading", "signin", "none", "network", "changed") }
 }
 
-/** The personnel file of the PC, `GET /api/v1/review` (v5.1.5). */
+/** The personnel file of the PC, `GET /api/v1/review` (v2.7.7). */
 class YearReview(j: JSONObject) {
     val year = j.optInt("year")
     val years = j.longs("years").map { it.toInt() }

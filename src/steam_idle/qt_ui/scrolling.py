@@ -1,6 +1,6 @@
-"""Smooth scrolling for Qt Widgets tables and pages (rebuilt in v4.1.5).
+"""Smooth scrolling for Qt Widgets tables and pages (rebuilt in v1.7.2).
 
-Up to v4.1.4 a glide was a fixed number of timer ticks. When painting was slow the ticks came
+Up to v1.7.1 a glide was a fixed number of timer ticks. When painting was slow the ticks came
 late, so every glide took longer than planned and the list "hung"; a second notch started a
 second glide on top of the first. Fine steps of touchpads and free-spinning wheels went past
 the glide altogether.
@@ -131,7 +131,7 @@ class GlideEngine(QObject):
             self.glide_to(round(base / row) * row)
 
     def _moved(self, value: int) -> None:
-        """Somebody else moved the list, e.g. by dragging the bar (v5.4.3): once it rests it goes to a whole row."""
+        """Somebody else moved the list, e.g. by dragging the bar (v3.0.5): once it rests it goes to a whole row."""
         if self.snap_px and not self.moving and value % self.snap_px and not self._per_item():
             self._settle.start()
 

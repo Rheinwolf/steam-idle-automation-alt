@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# v4.4.9: builds the native iPhone app SIGNED and uploads it to App Store Connect (TestFlight).
+# v2.0.6: builds the native iPhone app SIGNED and uploads it to App Store Connect (TestFlight).
 #   packaging/build_ios_signed.sh <version> [--no-upload]
 # Needs Xcode 27 and the variables APPLE_TEAM_ID, APPLE_API_KEY_ID, APPLE_API_ISSUER_ID, APPLE_API_KEY_P8
 # (docs/APPLE.md). Certificates and profiles are made by Apple in the cloud, nobody has to handle them.

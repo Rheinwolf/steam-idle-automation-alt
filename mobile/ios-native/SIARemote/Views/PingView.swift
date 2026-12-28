@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "184 ms", or what happened instead (v4.6.8).
+/// "184 ms", or what happened instead (v2.2.6).
 func pingText(_ ms: Double?) -> String { ms.map { "\(max(1, Int($0.rounded())).formatted()) ms" } ?? "–" }
 
 /// Quick is green, slow is orange, very slow or no answer red.
@@ -177,7 +177,7 @@ private struct PingBars: View {
     }
 }
 
-/// What the PC wrote down (v4.7.2), split by direction; loaded when the page opens and after every press.
+/// What the PC wrote down (v2.3.3), split by direction; loaded when the page opens and after every press.
 private struct PingHistoryCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d

@@ -1,4 +1,4 @@
-"""v4.1.2: the Steam family is shown and respected, and only read (family.py, library, scheduler, headless)."""
+"""v1.6.9: the Steam family is shown and respected, and only read (family.py, library, scheduler, headless)."""
 from __future__ import annotations
 
 import io

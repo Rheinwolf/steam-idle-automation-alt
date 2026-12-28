@@ -1,4 +1,4 @@
-"""Python's clean-up runs in the window's thread only, or Qt objects die in the wrong one (v4.7.0)."""
+"""Python's clean-up runs in the window's thread only, or Qt objects die in the wrong one (v2.2.8)."""
 import gc
 import importlib.util
 import os

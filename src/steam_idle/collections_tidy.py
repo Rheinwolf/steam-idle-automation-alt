@@ -84,7 +84,7 @@ class Plan:
     """What a write would do: collections to create/update and own ones to delete."""
     write: list[Collection]
     delete: list[str]
-    same: list[Collection] = field(default_factory=list)   # already in Steam exactly like this (v3.9.6)
+    same: list[Collection] = field(default_factory=list)   # already in Steam exactly like this (v1.5.3)
 
 
 def cloud_dir(steam: Path, account: int) -> Path:

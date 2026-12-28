@@ -6,7 +6,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 
 Pense no MCP como uma tomada universal: o programa é a tomada, cada app de IA traz o mesmo plugue.
 
-> Desde 3.5.3.
+> Desde 1.1.0.
 
 ## Ativar (2 cliques)
 
@@ -16,7 +16,7 @@ Pense no MCP como uma tomada universal: o programa é a tomada, cada app de IA t
 
 Deixe o programa aberto: a IA conversa com ele enquanto ele roda. Se estiver fechado, a IA recebe uma resposta clara “inicie o programa”.
 
-Desde 3.9.9 o Claude se conecta por uma pequena extensão própria. Ela nunca inicia nem bloqueia o programa, então não pode atrapalhar uma atualização. O arquivo mais novo está em cada versão (*Claude extension*, `.mcpb`).
+Desde 1.5.6 o Claude se conecta por uma pequena extensão própria. Ela nunca inicia nem bloqueia o programa, então não pode atrapalhar uma atualização. O arquivo mais novo está em cada versão (*Claude extension*, `.mcpb`).
 
 **Outro jeito: como plugin (Claude Code, aba Code):** No Claude: + → Plugins → Adicionar marketplace, cole `Rheinwolf/steam-idle-automation` e depois Instalar. Ou no terminal: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 

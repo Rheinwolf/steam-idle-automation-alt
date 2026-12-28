@@ -117,7 +117,7 @@ fun FleetPage(m: AppModel, padding: PaddingValues) {
 private val Invitation.waiting get() = link.isNotEmpty() && left > 0
 private fun numbers(vararg all: Int, now: Int) = (all.toList() + now).distinct().sorted().map { it to number(it) }
 
-/** Lets another phone in, from anywhere (v5.2.6): first how, then the QR code for it. */
+/** Lets another phone in, from anywhere (v2.8.8): first how, then the QR code for it. */
 @Composable
 private fun InviteRows(i: Invitation, make: (String, Int, Int) -> Unit, end: () -> Unit) {
     var role by rememberSaveable(i.role) { mutableStateOf(i.role) }

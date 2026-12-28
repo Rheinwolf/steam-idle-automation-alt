@@ -1,4 +1,4 @@
-"""When the internet was gone (v5.2.3), and which address the PC and its phones have.
+"""When the internet was gone (v2.8.5), and which address the PC and its phones have.
 
 Every outage :class:`net_desk.NetDesk` sees is written into ``steam_cache.db``, so it can still be looked up after its
 message was read. What the comparison with Steam found is added when it is known. The phones say for themselves which

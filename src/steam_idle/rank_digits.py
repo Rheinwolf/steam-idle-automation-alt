@@ -1,4 +1,4 @@
-"""The total playtime with up to 20 decimals (v5.1.4), split into hours, minutes, seconds, milliseconds ... from the fourth on.
+"""The total playtime with up to 20 decimals (v2.7.6), split into hours, minutes, seconds, milliseconds ... from the fourth on.
 
 A float carries about eleven decimals of a total like 17,231 hours, so this counts whole nanoseconds. Steam itself reports minutes and
 the clock of a PC ends at nanoseconds: picoseconds, femtoseconds and attoseconds are pure show, and the setting says so.

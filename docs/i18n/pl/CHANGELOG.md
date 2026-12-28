@@ -6,9 +6,112 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 
 - 🖥️ [Aplikacja na komputer](CHANGELOG-Python.md)
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
-- 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
-## [5.4.2] – 2026-12-27
+## [3.2.5] – 2026-12-28
+
+### Nowość – Sprzedaż całego ekwipunku we własnym tempie
+- **Ty ustalasz tempo:** przed sprzedażą podgląd pyta, jak często wystawiać przedmiot: co 5, 10, 15, 30 lub 60 sekund albo dowolną liczbę od 2 sekund do 1 godziny (domyślnie 10). Od razu widać, ile to potrwa i kiedy się skończy.
+- **Żeby Steam Guard nadążał:** w razie potrzeby dłuższa przerwa po określonej liczbie przedmiotów, czekanie, gdy zbyt wiele ofert jest niepotwierdzonych, i wybór kolejności (jak na liście, najdroższe lub najtańsze najpierw, gra po grze). Potwierdzasz nadal ty, w aplikacji Steam.
+- **Pauza w każdej chwili:** pasek pokazuje, co już wystawiono, kiedy pójdzie następny przedmiot i ile to jeszcze potrwa. W trakcie możesz wstrzymać, wznowić, zatrzymać lub zmienić tempo. To, co już wystawiono, pozostaje wystawione.
+- **Android i iPhone:** gdy komputer sprzedaje, strona główna pokazuje to samo z pauzą, zatrzymaniem i tempem. Telefon nigdy nie zaczyna sprzedaży ani jej nie potwierdza.
+
+## [3.1.7] – 2026-12-28
+
+### Nowość – Czas gry składa się z bloków, na własnej stronie
+- **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.
+- **Losowe godziny, które wyglądają prawdziwie:** każda gra dostaje własny cel między dwiema liczbami, które wybierasz, od 1 minuty do 1 miliona godzin. Losuje mała sieć neuronowa, która uczyła się na prawdziwych czasach gry: większość gier zostaje blisko dolnej granicy, a kilka staje się ulubionymi. Zna też zwykły czas gry 4623 gier. Wszystko jest w programie, o nic nie pyta w internecie.
+- **Nowa kolejność:** najpierw największy postęp, liczony w procentach celu.
+- **Twoje ustawienia przenoszą się same:** pierwsze uruchomienie zamienia je w plan, który robi to samo co dotąd. Stary plik zostaje obok jako `config.before-plans.json`. Każde konto Steam ma własne kości.
+- **Android i iPhone:** te same bloki otwierasz na stronie Czas gry w aplikacji.
+
+## [3.1.6] – 2026-12-27
+
+### Nowość – Przycisk Zapisz zamiast natychmiastowych zmian
+- **Przycisk Zapisz:** ustawienia, które budują działającą listę od nowa (minuty na grę, cel, kolejność, wykluczenia i inne), czekają teraz, aż naciśniesz „Zapisz”. Zapisanie zatrzymuje wszystkie działające gry i zaczyna od nowa z nowymi ustawieniami. Czas, który już minął, się liczy.
+- **Koniec zacięć:** przy około 5000 gier każde kliknięcie minut i każdy komunikat działających gier przeliczał całą bibliotekę i mógł zatrzymać okno na ponad minutę. Teraz liczenie odbywa się tylko raz i około 20 razy szybciej.
+- **Android i iPhone:** te same ustawienia mają tam ten sam przycisk. Kilka zmian trafia na komputer razem.
+- **Nowa opcja:** Gdy zapisujesz, a gry działają: Zatrzymaj wszystkie gry i zacznij od nowa / Uruchom ponownie tylko gry, których czas się zmienia (`run_save_restart`).
+
+## [3.1.5] – 2026-12-27
+
+### Nowość – Ustawienia telefonu w nowym układzie, od początku wszędzie takie same
+- **Wszystkie ustawienia komputera w jednym miejscu:** na samym dole strony komputera w aplikacji jest teraz pozycja „Wszystkie ustawienia komputera”. Jest tam też strona wyglądu komputera, a wiele przycisków działa również stamtąd, na przykład nowe sprawdzenie albo wiadomość testowa. To, co da się zrobić tylko na komputerze, jak wpisywanie kluczy, logowanie i usuwanie, jest tam wymienione z nazwy, zamiast po prostu brakować.
+- **Wszędzie te same ustawienia, od początku włączone:** tuż nad tym wybierasz, czy i co jest wspólne. Komputer i jego telefony uzgadniają to teraz same. Telefon mówi o tym raz, a jedno dotknięcie to cofa i przywraca jego własne ustawienia. Kto wcześniej odmówił, ma spokój.
+- **Nowy przełącznik na komputerze:** „Synchronizuj też telefony” w ustawieniach pilota, od początku włączony. Telefony, które nie mogą zmieniać ustawień, są pomijane.
+- **Nadal nigdy wspólne:** wygląd, kolory i wszystko, co tajne. To, czym telefon mógłby odciąć sobie dostęp, nadal zmienia się tylko na komputerze.
+
+## [3.1.4] – 2026-12-27
+
+### Nowość – Aplikacje na Androida i iPhone'a na równym poziomie
+- **Android, bez otwierania aplikacji:** postęp na żywo można ograniczyć do czasu gry, osiągnięć lub darmowych pakietów, jednym przyciskiem zatrzymuje wszystko i pokazuje odliczanie do następnej ukończonej gry. Przytrzymanie ikony aplikacji daje stan, czas gry, darmowe pakiety i zatrzymanie.
+- **Android, w aplikacji:** uruchamiaj i zatrzymuj grę prosto z listy, udostępniaj jej stronę w sklepie, filtruj osiągnięcia i sprawdzaj, kiedy je odblokowano. Nowe ustawienia: jak często odświeżają się liczby, pytanie przed zatrzymaniem, wibracje i ukryty podgląd na liście aplikacji (od Androida 13).
+- **iPhone:** listy same wczytują się dalej po dojściu do końca. Jeśli iOS blokuje aparat lub powiadomienia, aplikacja teraz o tym mówi i prowadzi do właściwego ustawienia zamiast pokazywać czarny obraz albo nic.
+- **Równym krokiem:** te ustawienia wędrują teraz między Androidem a iPhone'em, także to, które godziny liczą się w rankingu. Kolory i wygląd pozostają osobne na każdym urządzeniu. To, na co pozwala tylko jeden system, zostaje tam, na przykład samodzielna aktualizacja na Androidzie.
+
+## [3.1.3] – 2026-12-27
+
+### Nowość – iPhone: widżet dogania Androida
+- **Duża wersja, pozostały czas i przyciski:** widżet jest teraz także duży, a na iPadzie bardzo duży, z listą uruchomionych gier, których okładki wypełniają się kolorem. Pokazuje pozostały czas. Jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje, bez otwierania aplikacji. Osiągnięcia można tam tylko zatrzymać, bo aplikacja pyta, zanim je odblokuje.
+- **Każdy widżet ma własne ustawienia:** przytrzymaj go i wybierz „Edytuj widżet”. Który komputer, który obszar lub wszystko naraz, jasny lub ciemny, kolor, rozmiar tekstu, liczba i kolejność gier, jak często pyta i wiele więcej.
+- **Sam pyta komputer:** co 30 minut lub jak wybierzesz, także przez twoją skrzynkę Cloudflare. W trybie niskiego zużycia energii robi przerwę. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną.
+- **Pusty widżet mówi dlaczego:** dotknięcie prowadzi do nowej strony w aplikacji z powodem, instrukcją i podglądem. Plik dla iPhone'a podaje teraz schowek wspólny dla aplikacji i widżetów, aby AltStore i SideStore mogły go utworzyć. Z Sideloadly i darmowym Apple ID widżet prawdopodobnie nadal będzie pusty.
+
+## [3.1.2] – 2026-12-27
+
+### Nowość – Porównaj swój czas gry ze znajomymi ze Steam
+- Twój czas gry obok czasu znajomych ze Steam: wszystkie godziny, ostatnie dwa tygodnie i każda wspólna gra. Aplikacja widzi tylko to, co Steam pokazuje wszystkim; zamknięte profile są oznaczone jako prywatne. To, co odczyta, zostaje na tym PC.
+- **Trzy widoki:** „Znajomi” układa wszystkich według godzin, z twoim miejscem oraz osobami tuż przed tobą i za tobą. „Jeden znajomy” zestawia cię z jedną osobą, gra po grze. „Gra po grze” pokazuje twoje miejsce wśród wszystkich znajomych, którzy mają tę samą grę.
+- **Ta sama reguła dla wszystkich:** twoje godziny są pobierane tak samo jak godziny znajomych, więc nikt nie ma forów. Dopóki gry działają, twoje godziny na liście rosną.
+- **Gdzie to znaleźć:** przycisk „Porównaj ze znajomymi” na stronie *Statystyki*. Aplikacja pyta o znajomych po kolei, najwyżej raz dziennie, chyba że chcesz wcześniej. Pojedyncze osoby i gry można pominąć.
+
+## [3.1.1] – 2026-12-27
+
+### Nowość – Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon
+- **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
+- **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.
+- **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 17 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
+- **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
+
+## [3.1.0] – 2026-12-27
+
+### Nowość – Android: widżet na ekran główny
+- **Twój komputer na ekranie głównym:** widżet pokazuje postęp, pozostały czas i uruchomione gry z okładkami, które wypełniają się kolorem w miarę zbliżania się do celu. Dopasowuje się do rozmiaru, od wąskiego paska po całą listę. Dotknięcie otwiera właściwą stronę lub grę, jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje. Osiągnięcia widżet może tylko zatrzymać, bo aplikacja pyta przed ich odblokowaniem.
+- **Każdy widżet ma własne ustawienia:** który komputer, czas gry, osiągnięcia, darmowe pakiety lub wszystko naraz, jasny lub ciemny, przezroczystość, rozmiar tekstu, liczba i kolejność gier i wiele więcej. Dodasz go w ustawieniach aplikacji albo przytrzymując wolne miejsce na ekranie głównym; od Androida 12 zmienisz go, przytrzymując widżet.
+- **Oszczędza baterię, także poza domem:** pyta co 30 minut (można zmienić albo tylko po dotknięciu), robi przerwę przy słabej baterii i działa też przez twoją skrzynkę Cloudflare. Dopóki włączona jest aplikacja lub „Powiadamiaj od razu”, po prostu słucha. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną. W demo pokazuje tylko wymyślony komputer.
+- **Android: „Pokazuj okładki gier” można wyłączyć:** wtedy ani aplikacja, ani widżet nie pobierają obrazów ze Steam. Polityka prywatności już obiecywała ten przełącznik, ale dotąd miała go tylko aplikacja na iPhone'a.
+
+## [3.0.9] – 2026-12-27
+
+### Nowość – Ile prądu kosztuje idlowanie
+- **Zwykła kwota zamiast przeczucia:** strona statystyk na PC i strona czasu gry na telefonie pokazują, ile idlowanie kosztuje dziś, w 7 dni, w tym miesiącu, w tym roku i łącznie. Liczą się też godziny już zapisane. Wiele gier naraz to nadal jeden PC, więc jego prąd liczony jest tylko raz.
+- **Szacunek, i tak jest to opisane:** program nie może zmierzyć poboru mocy. Zaczyna od typowych wartości (60 W, 0,373 € za kWh) i mówi o tym, dopóki nie wpiszesz własnych. Po zmianie wartości przeszłość jest przeliczana.
+- **Gdy PC i tak jest włączony:** wtedy liczy się tylko kilka dodatkowych watów idlowania, zawsze albo w wybranych godzinach i dniach. Można też podać drugą cenę dla taryfy nocnej, a walut jest 30.
+
+## [3.0.8] – 2026-12-27
+
+### Nowość – Kalkulator doganiania w rankingu czasu gry jednej gry
+- **Kiedy kogo wyprzedzisz:** wpisz godziny innych graczy, także kilku naraz. Aplikacja pokazuje, jak długo to potrwa i którego dnia będziesz z przodu: jeśli ktoś przestanie, jeśli gra jak dotąd i jeśli gra całą dobę. Twoje własne godziny już tam są.
+- **Link zamiast pisania:** wklej link do publicznego profilu Steam, a PC pobierze godziny i tempo z ostatnich dwóch tygodni prosto ze Steam. Przy wpisanych godzinach aplikacja obliczy tempo, gdy wpiszesz je ponownie dzień później.
+- **Powie też „nigdy”:** gra liczy najwyżej 24 godziny na dobę, więc kogoś, kto gra bez przerwy, nie da się dogonić. Aplikacja ostrzega też, gdy twój docelowy czas gry zatrzymałby grę wcześniej.
+- **Gdzie to jest:** kliknij grę prawym przyciskiem na liście czasu gry → „Dogoń w rankingu …” albo przycisk „Kalkulator pościgu” na stronie statystyk. Telefon pokazuje wynik na stronie gry. Aplikacja nie odczytuje rankingów poszczególnych gier na steamladder.com; otwiera je link.
+
+## [3.0.7] – 2026-12-27
+
+### Nowość – Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie
+- **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
+- **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.
+- **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.
+- **Twoje cele:** 20 000 godzin to dopiero początek. W *Ustawienia → Łowca rankingów → Świętowanie celu* wpiszesz ich dowolnie wiele, także z nazwami, albo świętujesz etapy odliczania. Konfetti, ciszę nocną, kolory i zawartość obrazu też można ustawić.
+
+## [3.0.6] – 2026-12-27
+
+### Zmieniono – Jeden numer dla każdej zmiany oraz strona pomocy i kontaktu
+- **Liczone od początku:** każda zmiana jest teraz osobną wersją, bez luk. 3.0.6 to wersja numer 306. Starsze wersje dostały nowe numery, ich zawartość się nie zmieniła.
+- **Nic nie ginie:** co noc GitHub sprawdza, czy każda wersja ma swoje wydanie, wdrożenie i pakiet.
+- **Pomoc i kontakt:** pytania, problemy i pomysły trafiają na [support@rheinwolf.net](mailto:support@rheinwolf.net). Przyciski w programie, które wcześniej prowadziły do GitHuba, otwierają tę stronę.
+
+## [3.0.4] – 2026-12-27
 
 ### Nowość – Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej
 - **Jedna po drugiej:** przycisk „Karty kolekcjonerskie” obok listy czasu gry przechodzi przez wszystkie gry, które mają jeszcze karty. Gry poniżej 3 godzin najpierw rozgrzewają się razem, potem każda działa sama aż do ostatniej karty, zostaje zamknięta i rusza następna. Przy kilku grach naraz Steam prawie nie daje kart.
@@ -16,7 +119,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Czas gry i osiągnięcia w tym czasie czekają**, a potem same ruszają dalej, więc nie zbierają wtedy godzin. Jeśli tego nie chcesz, wyłącz „Wstrzymaj w tym czasie Czas gry i Osiągnięcia”; karty przychodzą wtedy wolniej.
 - **Twoje własne liczby zostają:** jeśli liczba gier lub rozgrzewka były już zmienione, wybrane jest „Własne ustawienia”. Wszyscy inni dostają „Za jednym zamachem (zalecane)” zamiast czterech gier naraz.
 
-## [5.4.1] – 2026-12-27
+## [3.0.3] – 2026-12-27
 
 ### Nowość – Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam
 - **Dwie tabele jedna nad drugą:** w „Co działa” są teraz „Najpierw darmowe, potem płatne gry” i „Najpierw płatne, potem darmowe gry”. Każdy rodzaj ma własną tabelę i nigdy się nie mieszają. Dolna rusza dopiero, gdy górna się skończy. Wybrana kolejność, na przykład najpierw najbliżej celu, obowiązuje w każdej tabeli.
@@ -25,14 +128,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Od razu właściwa lista:** Ustawienia → Ogólne → „Pierwsza lista widoku” określa, która karta jest wybrana po przejściu do czasu gry, osiągnięć lub darmowych pakietów. Domyślnie „Wszystkie”, a z „Otwarte” nie trzeba już przełączać. Każdy widok może mieć własną, a aplikacja na telefon robi to samo.
 - **Własne zasady:** wybierz, gdzie trafiają gry bez ceny i pożyczone od rodziny oraz czy dolna tabela może używać miejsc wolnych w górnej. Linię między tabelami można przesuwać.
 
-## [5.4.0] – 2026-12-27
+## [3.0.2] – 2026-12-27
 
 ### Nowość – Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi
 - **Teraz także naprawdę:** w „Rodzaj samozniszczenia” wybierasz, co się uruchamia: „Cała biblioteka w idle” (jak dotąd), „Wszystkie zainstalowane gry, naprawdę” albo „Oba: zainstalowane naprawdę, reszta w idle”. Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
 - **Żaden telefon nie może go uruchomić, nawet telefon administratora:** tak jest domyślnie. Zamiast czerwonego ostrzeżenia telefon pokazuje zieloną stronę: „Uff, masz szczęście! Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.” Zezwolić może tylko komputer, opcją „Telefony mogą uruchamiać ten tryb”. Zatrzymanie działa zawsze.
 - **Jeśli zezwolisz, ostrzegają oba:** czerwone ostrzeżenie na telefonie zostaje bez zmian. Komputer też je pokazuje, z nazwą telefonu, licznikiem i przyciskiem „Rozbrój”.
 
-## [5.3.8] – 2026-12-27
+## [3.0.0] – 2026-12-27
 
 ### Nowość – Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC
 - **Przycisk tuż przy liczbach:** „Zapytaj Steam Ladder ponownie” jest na telefonie w *Łączne godziny* i w oknie na PC pod twoimi miejscami. Telefon przekazuje polecenie do PC, klucz zostaje tam.
@@ -40,13 +143,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Nowe godziny o stałych porach:** o 0, 4, 8, 12, 16 i 20 aplikacja prosi Steam Ladder o ponowne odczytanie twojego profilu. Gdy odmówi, próbuje ponownie co minutę. Pierwszy raz czeka na najbliższą z tych pór. Oba odstępy można ustawić.
 - **Limit na oku:** na dole widać, ile z 1000 zapytań na godzinę zużyła ta aplikacja i od kiedy Steam Ladder może odczytać nowe godziny. Aplikacja liczy własne zapytania, bo Steam Ladder tego nie podaje. Po „zbyt wielu zapytaniach” robi godzinę przerwy.
 
-## [5.3.7] – 2026-12-27
+## [2.9.9] – 2026-12-27
 
 ### Naprawiono – Aplikacja na telefon: demo nie miesza się już z prawdziwym komputerem
 - **W demo widać tylko demo:** dopóki jest otwarte, powiadomienia, stały komunikat, kafelek i widżety dotyczą tylko wymyślonego komputera. Prawdziwy komputer działa dalej, ale telefon nic o nim nie mówi. Po wyjściu z demo wraca sam, a czas spędzony w demo nie liczy się jako awaria. Jeśli zostawisz demo otwarte i odłożysz telefon, twój komputer odezwie się znów po około godzinie.
 - **Android: „Postęp na żywo” wyłącza się od razu:** postęp na pasku stanu zostawał nawet cztery minuty po wyłączeniu, bo telefon czekał jeszcze na odpowiedź komputera. Teraz znika od razu i nie wraca, także po wyłączeniu i włączeniu powiadomień. Mały cichy komunikat należy do funkcji „Powiadamiaj od razu”; Android wymaga go, dopóki połączenie jest otwarte.
 
-## [5.3.6] – 2026-12-27
+## [2.9.8] – 2026-12-27
 
 ### Nowość – Ustawienia programu na telefonie
 - **Prawie każdy przełącznik, liczba i wybór z programu na PC jest teraz na telefonie:** w *Ustawienia → Ustawienia programu*, z tymi samymi stronami co w oknie. Zmiana od razu działa na komputerze, w domu i poza nim.
@@ -54,14 +157,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Ty decydujesz, kto może:** telefony tylko do odczytu jedynie patrzą. *Telefony z rolą „Sterowanie” mogą zmieniać ustawienia programu* można wyłączyć. Strony o dostępie, logowaniu i innych usługach zawsze wymagają telefonu administratora.
 - **Na razie tylko na PC:** tabele, logowanie, przyciski, wygląd i kilka rzeczy, którymi można odciąć sobie dostęp. Hasła i klucze nigdy nie podróżują, telefon widzi tylko, czy jakiś jest zapisany. Reszta będzie dochodzić stopniowo.
 
-## [5.3.5] – 2026-12-27
+## [2.9.7] – 2026-12-27
 
 ### Nowość – Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze
 - **Jedna zmiana i obowiązuje wszędzie:** „Te same ustawienia na wszystkich urządzeniach” ma teraz własną stronę w ustawieniach komputera i telefonów. Oprócz komunikatora obejmuje to, o czym dostajesz powiadomienia, dziennik, ping, historię zmian, aktualizacje, drogę do komputera i inne. Komputer bierze udział z ustawieniami, które ma wspólne z telefonami.
 - **Co zostaje na każdym urządzeniu:** wygląd, kolory, rozmiar tekstu, logowania, klucze i foldery nigdy nie są udostępniane. W „Wspólne z pozostałych ustawień” każde urządzenie może też pominąć całe tematy.
 - **Już włączone?** Wtedy każde urządzenie pyta jeszcze raz, czy pozostałe ustawienia też mogą brać udział. Dopóki nie powiesz „tak”, wspólny jest tylko komunikator. Wszystkie urządzenia potrzebują tej wersji.
 
-## [5.3.4] – 2026-12-27
+## [2.9.6] – 2026-12-27
 
 ### Nowość – Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia
 - **Jedna wiadomość zamiast 29:** nowe darmowe pakiety i ukończone gry są zbierane i przychodzą razem, na przykład „29 nowych darmowych pakietów 💸”, a pod spodem pierwsze nazwy. Pakiety, które program sam dodaje zaraz po pojawieniu się, są teraz też liczone.
@@ -69,7 +172,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Dla miłośników spamu:** osobna wiadomość o każdym pakiecie nadal istnieje, jako „Od razu, każde osobno (dużo powiadomień)”. Po prostu nie jest już domyślna.
 - **ntfy na dalszym planie:** dodatkowa aplikacja jest zwinięta i lepiej opisana. Na Androidzie nikt jej nie potrzebuje, aplikacja na telefonie powiadamia sama. Pomaga tylko na iPhonie, gdy wiadomości mają przychodzić od razu.
 
-## [5.3.3] – 2026-12-26
+## [2.9.5] – 2026-12-26
 
 ### Nowość – Komunikator: te same ustawienia na wszystkich urządzeniach
 - **Jeden przełącznik i wszystkie urządzenia są zgodne:** włącz „Te same ustawienia na wszystkich urządzeniach” w ustawieniach komunikatora. Zmiana na jednym urządzeniu, na przykład jak długo zostają wiadomości, pojawia się też na komputerze i na każdym telefonie, który bierze udział, w czatach we dwoje i w grupach.
@@ -77,40 +180,40 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Grupy też:** nazwę grupy i jej członków można zmienić z każdego urządzenia, które bierze udział, nie tylko z tego, które ją utworzyło.
 - **Ty decydujesz, co jest wspólne:** w „Co to urządzenie dzieli z pozostałymi” każde urządzenie może zachować pojedyncze ustawienia dla siebie albo w każdej chwili zrezygnować. Ustawienia podróżują zapieczętowane jak każda wiadomość. Wszystkie urządzenia potrzebują tej wersji.
 
-## [5.3.2] – 2026-12-26
+## [2.9.4] – 2026-12-26
 
 ### Nowość – Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida?
 - **Prawdziwy wiek telefonu z Androidem:** Pixel zawsze podaje tylko „Android 17”, nawet po dużych aktualizacjach. Lista sparowanych telefonów na komputerze pokazuje teraz także datę aktualizacji zabezpieczeń. Aplikacja na telefon wysyła ją tylko do Twojego komputera, i ponownie po każdej aktualizacji.
 - **Spóźnialskich widać od razu:** jeśli aktualizacja ma ponad 90 dni, pojawia się ⚠. Liczbę dni można ustawić („Oznaczaj aktualizacje zabezpieczeń starsze niż tyle dni”), a datę wyłączyć („Pokazuj datę aktualizacji zabezpieczeń telefonów z Androidem”), w zaawansowanej części ustawień pilota. Aplikacja na telefonie też musi mieć tę wersję.
 
-## [5.3.1] – 2026-12-26
+## [2.9.3] – 2026-12-26
 
 ### Naprawiono – Aplikacja na telefon: długie wartości nie zgniatają już tekstu
 - **Ustawienia na Androidzie znów czytelne:** obok długiej wartości tekst przed nią stał po jednej literze w wierszu. Teraz taka wartość trafia pod spód, a krótkie zostają po prawej. Sprawdzono każdy wybór w ustawieniach aplikacji i komunikatora we wszystkich 17 językach, na wąskim ekranie z dużym tekstem.
 - **iPhone: przełącznik producenta na widoku:** „Pokazuj producenta przed modelem” jest teraz bezpośrednio w sekcji *Ustawienia aplikacji*, a nie tylko za „Nazwa tego urządzenia”. Jeśli telefon ma własną nazwę, przełącznik informuje, że teraz niczego nie zmienia. Android też to pokazuje.
 
-## [5.3.0] – 2026-12-26
+## [2.9.2] – 2026-12-26
 
 ### Nowość – Łowca rankingów: każde następne miejsce, także daleko poza pierwszą setką
 - **Postęp każdego dnia:** aplikacja zapamiętuje twoje miejsce w Steam Ladder przy każdym sprawdzeniu. Obok kraju, regionu i świata widzisz, ile miejsc zyskano od poprzedniego dnia (albo od tygodnia, miesiąca, pierwszego sprawdzenia).
 - **Następne miejsca:** tabela pokazuje miejsca tuż nad twoim, ile godzin kosztują i kiedy mniej więcej tam dotrzesz. Odstępy, liczbę wierszy i porównanie można ustawić, aż do każdego pojedynczego miejsca.
 - **Numery zamiast nazw:** Steam Ladder podaje aplikacji nazwy tylko 100 najlepszych. Godziny dla niższych miejsc są najpierw szacowane, a po mniej więcej jednym dniu wynikają z twojego prawdziwego awansu. Aby miejsce naprawdę się zmieniało, aplikacja prosi Steam Ladder o ponowne wczytanie profilu przed sprawdzeniem, najwyżej co 4 godziny; można to wyłączyć.
 
-## [5.2.8] – 2026-12-26
+## [2.9.0] – 2026-12-26
 
 ### Nowość – Aplikacja na Androida: wypróbuj bez komputera
 - **Demo:** *Wypróbuj demo* na pustej stronie startowej (albo na samym dole ustawień aplikacji) otwiera zmyślony komputer ze zmyślonymi grami. Każdą stronę można otworzyć i obsługiwać, nic nie jest wysyłane. Aplikacja na iPhone'a ma to już od dawna.
 - **Co robi aplikacja, w jednym miejscu:** Na samym dole ustawień aplikacji jest teraz informacja, do czego służy, co mówią o tym zasady Steam, polityka prywatności i kod źródłowy.
 - **Gotowa na Google Play:** Każde wydanie zawiera teraz także plik dla sklepu (`Google-Play.aab`). Aplikacja w nim nie aktualizuje się sama, bo tam robi to Google Play. Aplikacja z GitHuba nadal aktualizuje się sama.
 
-## [5.2.6] – 2026-12-26
+## [2.8.8] – 2026-12-26
 
 ### Dodano – Telefon może sparować kolejny telefon
 - **Nikt nie musi siedzieć przy PC:** telefon z prawami administratora pokazuje kod QR w *Zarządzaj telefonami → Sparuj kolejny telefon*. Drugi telefon go skanuje albo wysyłasz go jako link. Działa to z każdego miejsca, przez twoją własną skrzynkę Cloudflare.
 - **Ty decydujesz, co wolno nowemu:** tylko podgląd czy sterowanie, jak długo kod QR jest ważny i ile telefonów wpuszcza. Nigdy nie robi z nikogo administratora; to zmienisz potem na liście. Gdy zapraszający telefon straci prawa administratora, jego kod QR od razu traci ważność.
-- **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 5.1.0 lub nowszej.
+- **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 2.7.2 lub nowszej.
 
-## [5.2.5] – 2026-12-26
+## [2.8.7] – 2026-12-26
 
 ### Dodano – Aplikacja na telefon: Telefony z Androidem pokazują swój model
 - **„Galaxy S24 Ultra” zamiast „SM-S928B”:** na liście telefonów telefon z Androidem sam pojawia się teraz pod nazwą modelu, pod którą jest sprzedawany. Aplikacja zawiera w tym celu ponad 12 000 telefonów i tabletów z publicznej listy Google, niczego nie szuka w internecie.
@@ -119,14 +222,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Bez ponownego parowania:** sparowane już telefony zgłoszą to, gdy następnym razem połączą się z komputerem. Od teraz zgłaszają też nową nazwę lub nową wersję Androida.
 - **Dwa teksty znów mają miejsce:** na iPhonie tytuł „Internet i adresy IP” nie jest już ucinany, a w ustawieniach na Androidzie nazwa komputera nie stoi już litera pod literą.
 
-## [5.2.4] – 2026-12-26
+## [2.8.6] – 2026-12-26
 
 ### Dodano – Czujka: ile brakuje, dlaczego i jak to naprawić
 - **Koniec z „coś się nie zgadza”:** czujka wymienia każdą dotkniętą grę, z godzinami w aplikacji, godzinami w Steam, różnicą między nimi i chwilą, od której Steam już nie liczy. Poniżej jest prawdopodobna przyczyna, na przykład przerwa w internecie z godzinami, na komputerze i na telefonie.
 - **Naprawa jednym dotknięciem:** „Uruchom grę ponownie” zamyka grę, uruchamia ją ponownie i nadrabia brakujący czas. Z opcją „Naprawiaj automatycznie” aplikacja robi to sama, najwyżej dwa razy na grę; potem mówi, co jeszcze pomaga. Jedno i drugie można wyłączyć, a strona pokazuje, co naprawiono i czy Steam znów liczy.
 - **Wcześniejszy alarm:** aktualizacja aplikacji nie rozpoczyna już czekania od nowa. Przy zakończonej grze wystarczy 30 brakujących minut zamiast trzech godzin. Obie granice są w ustawieniach.
 
-## [5.2.3] – 2026-12-26
+## [2.8.5] – 2026-12-26
 
 ### Dodano – Odhaczanie awarii internetu, ich historia i wszystkie adresy IP
 - **Odhaczone znaczy znika:** komunikat o awarii ma przycisk „Oznacz jako przeczytane”. Potem znika z przeglądu, na komputerze i na każdym telefonie. Wcześniej wisiał przez cały dzień.
@@ -136,19 +239,19 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 ### Naprawiono – Aplikacja na telefon: Pokazywana jest właściwa droga
 - **Cloudflare pozostaje Cloudflare:** aplikacja na telefonie pokazywała czasem „sieć domowa”, choć była połączona przez Cloudflare. Brała „jeszcze nieznane” za „w domu”. Teraz pokazuje drogę, którą naprawdę przyszła ostatnia odpowiedź, a dopóki żadnej nie było, nie pokazuje nic.
 
-## [5.2.1] – 2026-12-26
+## [2.8.3] – 2026-12-26
 
 ### Naprawiono – Aplikacja na telefon: Dziennik nie urywa się już podczas wczytywania
 - **Naprawdę dociera wszystko:** przy „Wszystko” dziennik mógł stanąć po kilku tysiącach wierszy, bo jedna zgubiona odpowiedź kończyła całe wczytywanie. Przez internet mobilny, VPN lub twoją skrzynkę Cloudflare zdarza się to łatwo. Teraz aplikacja sama pyta ponownie i kontynuuje dokładnie od tego samego wiersza, bez luk i powtórzeń.
 - **Dopasowuje się do łącza:** porcje rosną przy szybkim połączeniu i maleją przy słabym. Gdy połączenia nie ma dłużej, wszystko, co już wczytano, zostaje, a wczytywanie samo rusza dalej, gdy tylko wróci, albo po dotknięciu „Wczytuj dalej”. Nowa musi być tylko aplikacja na telefonie.
 
-## [5.2.0] – 2026-12-26
+## [2.8.2] – 2026-12-26
 
 ### Naprawiono – Aplikacja na telefon: Android 7.0 znów łączy się z GitHubem
 - **Aktualizacje, lista zmian i powrót do starszych wersji znów działają na Androidzie 7.0:** aplikacja zgłaszała tam, że GitHub jest nieosiągalny, bo Android 7.0 nie zna certyfikatów, których GitHub dziś używa. Teraz aplikacja ma je ze sobą. Nowsze wersje Androida i iPhone nie były dotknięte problemem.
 - **Raz ręcznie:** jeśli aplikacja jest już na telefonie z Androidem 7.0, pobierz tę wersję raz w przeglądarce ze strony wydania i zainstaluj ją na starej. Sparowane komputery i ustawienia zostają. Potem aplikacja znów aktualizuje się sama.
 
-## [5.1.9] – 2026-12-26
+## [2.8.1] – 2026-12-26
 
 ### Dodano – Kalendarz premier pokazuje, kiedy wychodzą gry z twojej listy życzeń
 - **Lista życzeń jako kalendarz:** *Darmowe pakiety → Kalendarz premier* pokazuje każdą grę z obrazkiem w dniu premiery, miesiąc po miesiącu albo jako listę z odliczaniem. Jedno kliknięcie otwiera stronę sklepu.
@@ -156,7 +259,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Nigdy nie wymyśla dnia:** jeśli Steam podaje tylko miesiąc, kwartał lub rok, gra stoi pod miesiącem, a nie pod zmyśloną datą.
 - **Na wynos:** wszystkie dokładne terminy można zapisać jako plik kalendarza dla Google Kalendarza, Outlooka lub telefonu. Logowanie nie jest potrzebne, ale lista musi być publiczna albo trzeba podać klucz Web API.
 
-## [5.1.8] – 2026-12-26
+## [2.8.0] – 2026-12-26
 
 ### Dodano – Kostka wybiera z twojej biblioteki, w co dziś zagrasz
 - **Decyduje kostka:** nowy przycisk na stronie Czas gry losuje od jednej do sześciu gier i pokazuje obraz, godziny, czas przejścia i recenzje. Stamtąd grasz lub instalujesz, otwierasz stronę sklepu, idlujesz albo dodajesz grę do playlisty. „Nigdy więcej” wyklucza grę na stałe.
@@ -164,7 +267,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Kostkę fałszujesz ty:** gry nowe, zaczęte lub zapomniane, samemu lub razem, gatunek, czas przejścia, recenzje, zainstalowane lub nie. W „Zaawansowane” jest to, co wypada częściej, jak długo propozycja nie wraca, i własne warunki jak w regułach kolekcji.
 - **Warto wiedzieć:** czasy przejścia wymagają własnego darmowego klucza IGDB. Gry bez pełnych danych biorą udział tylko na życzenie. Odjąć można tylko sesje zapisane przez ten program, nie przez inne narzędzia.
 
-## [5.1.7] – 2026-12-26
+## [2.7.9] – 2026-12-26
 
 ### Dodano – Komputer nie zasypia podczas idlowania i może pójść spać, gdy wszystko się skończy
 - **Koniec z przysypianiem:** dopóki działają czas gry, osiągnięcia, darmowe pakiety lub karty, komputer nie zaśnie sam. Ekran może zgasnąć, a gdy praca się skończy, komputer może spać jak zwykle. Na baterii to jest wyłączone.
@@ -173,7 +276,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Z wyczuciem:** czeka, gdy grasz, gdy inny program nie pozwala zasnąć (film, pobieranie) i, jeśli chcesz, na określone godziny. To, co zatrzymasz samodzielnie, nie liczy się jako skończone. „Zatrzymaj wszystko” w telefonie też to anuluje.
 - **Warto wiedzieć:** zamknięcie pokrywy lub ręczne uśpienie działa zawsze. W Linuksie wyłączanie działa tylko w GNOME i KDE, bo inne pulpity nie pytają najpierw otwartych programów; macOS nie ma hibernacji.
 
-## [5.1.5] – 2026-12-26
+## [2.7.7] – 2026-12-26
 
 ### Dodano – Podsumowanie roku jest teraz także na telefonie
 - **Akta osobowe twojego komputera do przewijania palcem:** okładka, karta pracy, zmiany, zadania, pochwały i świadectwo pracy, z tymi samymi liczbami co w aplikacji na komputer. Pieczątka spada także tutaj i można ją poczuć.
@@ -181,7 +284,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Gdzie to znaleźć:** przez cały rok na stronie „Biblioteka”, a w okolicach Nowego Roku od razu na pierwszej stronie aplikacji na telefon. Możesz też obejrzeć wcześniejsze lata.
 - **Ustawienia z komputera działają i tutaj:** ukryte nazwy, rzeczowe świadectwo i strona Steam Replay są przejmowane. Komputer i aplikacja na telefon potrzebują tej wersji lub nowszej.
 
-## [5.1.4] – 2026-12-26
+## [2.7.6] – 2026-12-26
 
 ### Dodano – Łączny czas gry z maksymalnie 20 miejscami po przecinku, podzielony aż do attosekundy
 - **Łączny czas gry z maksymalnie 20 miejscami po przecinku:** od czwartego jest dzielony na godziny, minuty, sekundy, milisekundy i tak dalej aż do attosekundy. Liczy na żywo, na komputerze i w aplikacjach na telefon.
@@ -189,16 +292,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Osobne ustawienie:** *Ustawienia → Łowca rankingów → Miejsca po przecinku łącznego czasu gry* zaczyna od 3. Jeśli wcześniej wybrano inną liczbę niż dwa, zostaje ona zachowana. Podział można wyłączyć i wybrać, ile razy na sekundę ma liczyć. Edytor statystyk zachowuje własne miejsca po przecinku.
 - **iPhone, liczba jeden:** gdy komputer wysyłał dokładnie 1, aplikacja mogła uznać to za „nic”. Przy jednej uruchomionej grze czas gry na przykład stał w miejscu. Teraz 0 i 1 są odczytywane jak każda inna liczba.
 
-## [5.1.3] – 2026-12-26
+## [2.7.5] – 2026-12-26
 
 ### Dodano – Aplikacja na Androida: powrót do starszej wersji i nowa nazwa
 - **Powrót do starszej wersji:** otwórz starszą wersję na liście zmian aplikacji na Androida i dotknij przycisku powrotu. Ostrzeżenie mówi, co może pójść źle i co stracisz. „Dalej” pozostaje zablokowane przez 10 sekund. Aplikacja sprawdza plik z GitHuba przed użyciem.
-- **Od v5.1.3 wszystko zostaje:** te wersje zastępują się w obie strony, razem ze sparowanymi komputerami, ustawieniami i wiadomościami. Aplikacja najpierw zapisuje ustawienia, a po powrocie uzupełnia to, co stara wersja zgubiła.
-- **Starsze niż v5.1.3:** Android pozwala na to dopiero po odinstalowaniu, a to usuwa sparowane komputery, ustawienia i wiadomości z telefonu. Aplikacja umieszcza sprawdzony plik w „Pobrane” i pokazuje trzy pozostałe kroki. Na komputerze nic się nie zmienia.
+- **Od v2.7.5 wszystko zostaje:** te wersje zastępują się w obie strony, razem ze sparowanymi komputerami, ustawieniami i wiadomościami. Aplikacja najpierw zapisuje ustawienia, a po powrocie uzupełnia to, co stara wersja zgubiła.
+- **Starsze niż v2.7.5:** Android pozwala na to dopiero po odinstalowaniu, a to usuwa sparowane komputery, ustawienia i wiadomości z telefonu. Aplikacja umieszcza sprawdzony plik w „Pobrane” i pokazuje trzy pozostałe kroki. Na komputerze nic się nie zmienia.
 - **Automatyczne aktualizacje potem:** domyślnie aplikacja tylko powiadamia o nowych wersjach i nie wraca sama w górę. Wybierzesz to w zaawansowanych ustawieniach aktualizacji aplikacji.
 - **Nowa nazwa:** aplikacja na telefon nazywa się teraz *SIA: Remote Control* na Androidzie i iPhonie, krótko *SIA Remote* pod ikoną. SIA to Steam Idle Automation. Sparowane komputery zostają. Na iPhonie nie ma powrotu, bo Apple na to nie pozwala.
 
-## [5.1.2] – 2026-12-26
+## [2.7.4] – 2026-12-26
 
 ### Dodano – Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz
 - **W czasie rzeczywistym:** nowy wiersz pojawia się na telefonie w chwili, gdy komputer go zapisuje, także w drodze przez twoją skrzynkę Cloudflare. Dotąd co kilka sekund przychodziły całe paczki wierszy.
@@ -206,7 +309,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Cały plik dziennika:** telefon pokazuje teraz to, co komputer zapisuje w pliku dziennika, a nie tylko wiersze z okna programu. Możesz wrócić do poprzedniego widoku i wybrać: na żywo, co 3, 5 lub 15 sekund albo tylko ręcznie.
 - **Czego potrzeba:** programu na komputerze i aplikacji od tej wersji. Przy starszym programie strona szuka nowych wierszy co 3 sekundy.
 
-## [5.1.1] – 2026-12-26
+## [2.7.3] – 2026-12-26
 
 ### Dodano – iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie
 - **Koniec z bezimiennym „iPhone”:** komputer sam pokazuje teraz dokładny model, na przykład „iPhone 17 Pro”. Już sparowane telefony zgłoszą go przy następnym kontakcie z komputerem, bez ponownego parowania.
@@ -217,7 +320,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Na przeglądzie nic już nie jest ucinane:** w aplikacji na telefon tekst na karcie *Komunikator* można przeczytać do końca, w każdym języku. Długie liczby zmniejszają się, zamiast tracić ostatnie cyfry.
 - **Szybsze parowanie na Macu:** Mac potrafi kilka sekund szukać własnej nazwy. Telefon parowany poza domem już na to nie czeka.
 
-## [5.1.0] – 2026-12-26
+## [2.7.2] – 2026-12-26
 
 ### Dodano – Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN
 - **Bez sieci domowej:** *Ustawienia → Pilot w telefonie → Sparuj telefon z dowolnego miejsca* pokazuje kod QR. Zeskanuj go aplikacją, przez dane komórkowe, w innej sieci Wi-Fi lub z włączonym VPN. Dotąd telefon musiał raz być w tej samej sieci Wi-Fi.
@@ -225,7 +328,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **VPN nazwany po imieniu:** gdy komputer nie odpowiada, a VPN jest włączony, aplikacja mówi to teraz i wyjaśnia, co pomaga, zamiast samego „nieosiągalny”.
 - **Czego potrzeba:** skrzynki na własnym koncie Cloudflare. Jeśli twoja jest za stara i trzeba ją skonfigurować ponownie, komputer to powie.
 
-## [5.0.4] – 2026-12-25
+## [2.6.6] – 2026-12-25
 
 ### Dodano – Tryb samozniszczenia
 - **Cała biblioteka za jednym razem, i to naprawdę:** *Czas gry → Co działa → Tryb samozniszczenia* albo czerwony przycisk na pierwszej stronie aplikacji na telefon. Ogniście czerwone ostrzeżenie pokazuje, ile to u ciebie gier, a „Start” jest zablokowany przez co najmniej 120 sekund, na komputerze i na telefonie. Czas mierzy sam komputer.
@@ -233,7 +336,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Siatka bezpieczeństwa:** przed startem aplikacja kopiuje ustawienia, listy i bazy danych. „Zatrzymaj wszystko” działa zawsze, także z telefonu. Po awarii, restarcie lub aktualizacji tryb nigdy nie rusza ani nie wznawia się sam i nie odblokowuje osiągnięć.
 - To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz. Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
 
-## [5.0.2] – 2026-12-25
+## [2.6.4] – 2026-12-25
 
 ### Dodano – Darmowe gry w innych sklepach
 - **Jedna lista dla trzech sklepów:** *Darmowe pakiety → Epic, GOG, Prime* pokazuje, co teraz rozdają Epic, GOG i Prime Gaming, do kiedy, i co zapowiedziano. Jedno kliknięcie otwiera stronę sklepu.
@@ -241,14 +344,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Bez logowania i bez odbierania:** aplikacja czyta tylko publiczne strony. Grę odbierasz samodzielnie; to kumpel, który krzyczy „darmowa pizza!”, ale nie przyniesie jej do domu.
 - **Uczciwie o Prime:** Amazon podaje tylko dzień rozpoczęcia, nigdy końca, dlatego na liście widnieje „koniec nie podany”. Gry Prime wymagają płatnego członkostwa Amazon Prime.
 
-## [5.0.1] – 2026-12-25
+## [2.6.3] – 2026-12-25
 
 ### Naprawiono – Komunikator w wersji demo aplikacji na iPhone'a
 - **Demo znowu rozmawia:** wbudowane demo aplikacji na iPhone'a pokazywało pusty komunikator, gdy aplikacja nie mogła zapisać klucza w pęku kluczy. Zmyślone osoby nie potrzebują klucza, więc demo działa teraz bez niego.
 - **Mówi, co jest nie tak:** jeśli pęk kluczy nie wyda klucza do własnych czatów, komunikator o tym powie. Dotąd twierdził, że nikogo nie ma. Czaty pozostają nietknięte.
 
 
-## [4.9.8] – 2026-12-25
+## [2.6.0] – 2026-12-25
 
 ### Dodano – Wiadomości na Discord, Telegram i inne
 - **Cztery nowe miejsca na wiadomości:** Discord, Telegram, Home Assistant i dowolny własny webhook (n8n, Node-RED, Slack …). Trafiają tam ukończone gry, zatrzymania, darmowe pakiety, wydarzenia Steam, awarie internetu i raport poranny, także bez telefonu.
@@ -256,7 +359,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Każde miejsce ma swoje zasady:** które wiadomości, z nazwami gier czy bez, po cichu czy nie. Cisza nocna, zbieranie i limit dzienny obowiązują wszędzie. Home Assistant i własny adres mogą też dostawać regularny znak życia.
 - **Najpierw test, potem zaufanie:** każde miejsce ma przycisk testu i jasno mówi, co jest nie tak. Czat Telegrama znajdziesz jednym przyciskiem. Gdy jedna usługa się zawiesi, inne i gry działają dalej.
 
-## [4.9.6] – 2026-12-25
+## [2.5.8] – 2026-12-25
 
 ### Dodano – Komunikator między komputerem a telefonami, szyfrowany end-to-end
 - **Piszcie do siebie:** Nowa strona *Komunikator* wysyła wiadomości z komputera na telefon i z powrotem. Przy kilku telefonach są czaty prywatne i grupy, także z telefonu na telefon. W domu przez Wi-Fi, poza domem przez własną skrzynkę Cloudflare.
@@ -265,7 +368,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Ty decydujesz:** Co zdradza powiadomienie, czy inni widzą, że coś przeczytano, jak długo zostają wiadomości i jak często zmieniają się klucze. „Co jest chronione” mówi w aplikacji, co jest bezpieczne, a co nie.
 - **Uczciwie mówiąc:** Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
 
-## [4.9.5] – 2026-12-25
+## [2.5.7] – 2026-12-25
 
 ### Dodano – Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami
 - **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.
@@ -274,14 +377,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
 - **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
 
-## [4.9.4] – 2026-12-25
+## [2.5.6] – 2026-12-25
 
 ### Zmienione – Błyskawiczny start i wielkie porządki
 - **Okno otwiera się dużo wcześniej:** Dotąd budowało wszystkie dziewięć stron, zanim pokazało pierwszą. Teraz otwiera się z przeglądem. W naszym środowisku testowym trwało to 0,9 zamiast około 3 sekund; na twoim komputerze zależy to od komputera.
 - **Pozostałe strony dochodzą po cichu:** Są przygotowywane jedna po drugiej, gdy mysz i klawiatura odpoczywają. Kliknięta strona jest od razu. W ustawieniach można wybrać inaczej: dopiero przy otwarciu (oszczędza pamięć) albo wszystkie, zanim pojawi się okno.
 - **Wielkie porządki:** Zniknęło około 50 funkcji i wartości, których nic już nie używało. Twoje ustawienia, dane i funkcje pozostają bez zmian.
 
-## [4.9.2] – 2026-12-25
+## [2.5.4] – 2026-12-25
 
 ### Dodano – Tempo odblokowywania według prawdziwych profili
 - **Kilka profili:** Do pięciu publicznych profili może służyć jako szablon. Aplikacja bierze pierwszy pasujący albo ten z największą liczbą osiągnięć. Pomija profile prywatne, ze zbyt małą liczbą godzin odblokowania oraz takie, w których większość osiągnięć przyszła w tej samej chwili.
@@ -289,7 +392,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Podgląd dla gry:** „Szablon tempa” w osiągnięciach gry pokazuje kolejność, przerwę i przewidywany czas, zanim cokolwiek się stanie. Każda gra może mieć własny profil.
 - **Zapisuje się niewiele:** Tylko nazwy osiągnięć i sekundy między nimi, bez nazwy, bez SteamID, bez daty. Wstrzymana gra idzie dalej z tym samym szablonem, także offline (30 dni, do ustawienia, do usunięcia na stronie pamięci podręcznej).
 
-## [4.9.0] – 2026-12-25
+## [2.5.2] – 2026-12-25
 
 ### Dodano – Aplikacja na Androida aktualizuje się sama
 - **Samodzielne aktualizacje (Android):** Aplikacja szuka nowej wersji na GitHubie, pobiera ją i instaluje. Zezwól jej raz na instalowanie aplikacji; od Androida 12 potem już nie pyta. Na starszych telefonach Android pyta za każdym razem. Przycisk, by zrobić to od razu, jest na samej górze listy zmian.
@@ -297,7 +400,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Sprawdzone przed instalacją:** Aplikacja porównuje sumę kontrolną pliku z sumą z GitHuba, a podpis ze swoim własnym. Niepasujący plik zostaje usunięty.
 - **iPhone:** Apple nie pozwala, aby aplikacja zainstalowana z komputera sama się zastąpiła. Aplikacja informuje o nowej wersji i prowadzi do pliku.
 
-## [4.8.9] – 2026-12-25
+## [2.5.1] – 2026-12-25
 
 ### Dodano – Awaria internetu: działaj dalej, potem porównaj
 - **Zachowuje spokój:** Gdy internet zniknie, aplikacja to zauważa, zamiast narzekać. Gry i osiągnięcia działają dalej, czeka tylko Free Packages. Raz na minutę (do ustawienia, 1–60) sprawdza, czy internet wrócił.
@@ -305,15 +408,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Tablica na telefonie:** Przy następnym otwarciu aplikacji na telefonie jeden raz pojawi się tablica: jak długo komputera nie było, co działało dalej i co dotarło. Wiadomość powie, kiedy komputer wrócił i jak skończyło się porównanie.
 - **Koniec fałszywego alarmu:** Podczas awarii aplikacja brała własne połączenie testowe za grę uruchomioną przez ciebie („Spacewar”) i co minutę uruchamiała ponownie inną grę.
 
-## [4.8.8] – 2026-12-25
+## [2.5.0] – 2026-12-25
 
 ### Zmieniono – Aplikacja na Androida: zbudowana od nowa w stylu Pixela
 - **Klocki samego Google:** Aplikacja na Androida korzysta teraz z najnowszego wyglądu Google, Material 3 Expressive: kolory z Twojej tapety, duże liczby, ruchome fale postępu i prawdziwe obrazki gier. Wygląda i porusza się jak aplikacje na Pixelu.
 - **Wszystko jest z powrotem:** Przeszła każda strona, powiadomienie i ustawienie, a do tego łączne godziny na żywo z dwoma miejscami po przecinku i kafelek szybkich ustawień. Pobieranie maleje z 58 MB do poniżej 4 MB.
 - **Sparuj jeszcze raz:** Zainstaluj ją na starej aplikacji i ponownie zeskanuj kod QR z komputera. Aplikacja o tym przypomni. Na komputerze nic się nie zmienia. Android 17 pyta też, czy aplikacja może rozmawiać z urządzeniami w sieci domowej.
-- **Dwie prawdziwe aplikacje:** Obie aplikacje są teraz napisane w języku swojego telefonu, wspólny kod Flutter zniknął. Dodatkowy plik na iPhone'a z iOS starszym niż 17 kończy się więc na v4.8.7.
+- **Dwie prawdziwe aplikacje:** Obie aplikacje są teraz napisane w języku swojego telefonu, wspólny kod Flutter zniknął. Dodatkowy plik na iPhone'a z iOS starszym niż 17 kończy się więc na v2.4.9.
 
-## [4.8.7] – 2026-12-25
+## [2.4.9] – 2026-12-25
 
 ### Dodano – Łowca rankingów: porównanie samych płatnych gier, godziny na żywo na iPhonie
 - **Dwie sumy jedna pod drugą:** Łowca rankingów pokazuje tabelę z całą biblioteką i z samymi płatnymi grami: godziny, gry, co teraz działa, tempo i następny cel. Obie rosną co sekundę.
@@ -321,7 +424,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Uczciwe spojrzenie na Steam Ladder:** Steam Ladder liczy też darmowe gry. Dlatego tabela pokazuje również godziny, które zna on o tobie, i to tę liczbę warto porównywać z tamtejszymi graczami.
 - **Aplikacja na iPhone'a:** Suma godzin ma dwa miejsca po przecinku i rośnie na żywo, z tym samym przełącznikiem dla płatnych gier.
 
-## [4.8.6] – 2026-12-25
+## [2.4.8] – 2026-12-25
 
 ### Dodano – Aplikacja na telefon: dziennik jako mini terminal
 - **Wczytywanie jak w filmie o hakerach:** Otwórz *Dziennik*, a prawdziwy dziennik komputera przemknie wiersz po wierszu. Każdy wiersz stanu to pomiar: droga do komputera, szyfrowanie, czas odpowiedzi komputera oraz liczba wczytanych wierszy, także w procentach.
@@ -329,14 +432,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Koniec z błędnym „pusty”:** Strona pisała „Dziennik jest pusty” także wtedy, gdy jeszcze wczytywała lub komputer nie odpowiadał. Teraz mówi, co się dzieje i dlaczego. Na iPhonie tło znów wypełnia całą szerokość.
 - **Wszystko do ustawienia:** Prędkość (lub bez pokazu), raz na wizytę lub za każdym razem, zieleń, bursztyn, biel lub kolor aplikacji, liczba wierszy, rozmiar tekstu i zawijanie.
 
-## [4.7.9] – 2026-12-24
+## [2.4.1] – 2026-12-24
 
 ### Zmieniono – Aplikacja na komputer i aplikacja na telefon, nic więcej
 - **Obok wersji:** aplikacja na telefon, strona internetowa dla telefonu i okno aktualizacji pokazują „Aplikacja na komputer” zamiast przestarzałego „Python/Tkinter”. Starsze aplikacje na telefon też to pokażą, gdy tylko komputer będzie miał tę wersję (po angielsku).
-- **System operacyjny komputera:** jest podany za nazwą, na przykład „Aplikacja na komputer (Windows 11) v4.7.9”. Komputer go wysyła, ale tylko do sparowanych z nim telefonów.
+- **System operacyjny komputera:** jest podany za nazwą, na przykład „Aplikacja na komputer (Windows 11) v2.4.1”. Komputer go wysyła, ale tylko do sparowanych z nim telefonów.
 - **Wszędzie ten sam podział:** strona wydania i lista zmian znają już tylko aplikację na komputer i aplikację na telefon. To, co dotyczy obu, jest tam raz, pod obiema nazwami.
 
-## [4.7.5] – 2026-12-24
+## [2.3.7] – 2026-12-24
 
 ### Dodano – Powiadomienia – prosto z aplikacji w telefonie
 - **Android: od razu i bez drugiej aplikacji:** Aplikacja w telefonie utrzymuje własną linię z komputerem, w domu bezpośrednio, a poza domem przez twoją własną skrzynkę. Android pokazuje przy tym małe ciche powiadomienie, które możesz ukryć. Sam wybierasz, co jest zgłaszane.
@@ -344,7 +447,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Przycisk testu:** Na komputerze i w aplikacji w telefonie. Aplikacja ntfy zostaje jako inny sposób, ale nie jest już potrzebna.
 - **Jeśli używasz skrzynki:** Skonfiguruj ją jeszcze raz na komputerze, a wiadomości będą docierać od razu także poza domem. Telefony pozostają sparowane.
 
-## [4.7.3] – 2026-12-24
+## [2.3.5] – 2026-12-24
 
 ### Dodano – Aktualizacje dobrze widoczne
 - **Dwa przyciski na pasku tytułu:** pierwszy szuka aktualizacji i zmienia się w „Aktualizuj do v…”, gdy tylko jakaś jest; pokazuje też pobieranie i odliczanie. Obok „Lista zmian” pokazuje, co się zmieniło. Oba są na każdej stronie i można je wyłączyć.
@@ -352,45 +455,70 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Okno nie znika już bez słowa:** gdy program przechodzi na nową wersję, w jego miejscu stoi mała karta z informacją, że gry działają dalej.
 - **Informacja po wszystkim:** po każdej aktualizacji, także uruchomionej ręcznie, powiadomienie mówi, która wersja teraz działa, z przyciskiem do nowości.
 
-## [4.7.2] – 2026-12-24
+## [2.3.4] – 2026-12-24
+
+### Zmieniono – Nowe obrazy w README
+- **Jeden program na PC:** README pokazuje obrazy z v2.3.2 i opisuje jeden program na PC.
+
+## [2.3.3] – 2026-12-24
 
 ### Dodano – Aplikacja na telefon: historia pingów
 - **Każdy ping jest zapisywany:** Komputer zapisuje każdy pomiar w swojej bazie pamięci podręcznej, a telefon wczytuje stamtąd historię: z doby, tygodnia lub całą. Nowy telefon albo ponownie zainstalowana aplikacja od razu pokazuje stare pomiary. Na komputerze można to wyłączyć lub ustawić, jak długo pingi zostają.
 - **Dwa kierunki:** Z telefonu do komputera mierzy telefon, z komputera do telefonu mierzy komputer. Oba to droga tam i z powrotem, bo pomiar w jedną stronę wymagałby dwóch zegarów zgodnych co do milisekundy.
 
-## [4.7.1] – 2026-12-24
+## [2.3.2] – 2026-12-24
 
 ### Zmieniono – Jeden program na PC
-- **Program Flutter na PC został zakończony:** jego ostatnia wersja to v4.7.0 i pozostaje dostępna na [osobnej stronie](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Zainstalowana kopia działa dalej, ale nie dostaje już aktualizacji. Ustawienia i postępy są wspólne: zainstaluj program z tego wydania i kontynuuj. Aplikacje na telefon zostają i są w każdym wydaniu.
+- **Program Flutter na PC został zakończony:** jego ostatnia wersja to v2.2.8 i pozostaje dostępna na [osobnej stronie](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Zainstalowana kopia działa dalej, ale nie dostaje już aktualizacji. Ustawienia i postępy są wspólne: zainstaluj program z tego wydania i kontynuuj. Aplikacje na telefon zostają i są w każdym wydaniu.
 - **Prostsze instalatory:** instalatory dla Windows, Linux i Mac zawierają jeden program i nie pytają już, który chcesz. Zainstalowany program Flutter pozostaje nietknięty; możesz go odinstalować jak każdy inny program.
 
 ### Naprawiono – Linux znów się uruchamia
-- **Starsze systemy Linux:** ostatnie wydania dla Linuksa (x86_64), w tym v4.6.9 i v4.7.0, uruchamiały się tylko na bardzo nowych systemach, takich jak Ubuntu 26.04. Program działa teraz od Ubuntu 24.04 (glibc 2.39), a budowanie zatrzymuje się, gdy plik wymaga czegoś nowszego. Jeśli twoja kopia się nie uruchamia, pobierz tę wersję ręcznie.
+- **Starsze systemy Linux:** ostatnie wydania dla Linuksa (x86_64), w tym v2.2.7 i v2.2.8, uruchamiały się tylko na bardzo nowych systemach, takich jak Ubuntu 26.04. Program działa teraz od Ubuntu 24.04 (glibc 2.39), a budowanie zatrzymuje się, gdy plik wymaga czegoś nowszego. Jeśli twoja kopia się nie uruchamia, pobierz tę wersję ręcznie.
 
-## [4.7.0] – 2026-12-24
+## [2.3.1] – 2026-12-24
+
+### Zmieniono – Jeden program na PC, część 3
+- **Usunięto resztę:** Ostatnie pliki programu Flutter zostały usunięte. Pakiety Linux są znów budowane na Ubuntu 24.04.
+
+## [2.3.0] – 2026-12-24
+
+### Zmieniono – Jeden program na PC, część 2
+- **Usunięto kod źródłowy:** Kod źródłowy programu Flutter na PC został usunięty. Nic go już nie używało.
+
+## [2.2.9] – 2026-12-24
+
+### Zmieniono – Jeden program na PC, część 1
+- **Program Flutter nie jest już budowany:** Aplikacja na telefon ma własną kopię części, które z nim dzieliła.
+
+## [2.2.8] – 2026-12-24
 
 ### Dodano – Pożegnalne wydania
-- **Osobna strona dla ostatnich wersji:** Ostatnie klasyczne okno (v4.6.9) i ostatni program Flutter na PC (v4.7.0) są jeszcze raz publikowane jako osobne wydania, wyraźnie oznaczone jako ostatnia wersja. Żaden program nie proponuje ich jako aktualizacji.
+- **Osobna strona dla ostatnich wersji:** Ostatnie klasyczne okno (v2.2.7) i ostatni program Flutter na PC (v2.2.8) są jeszcze raz publikowane jako osobne wydania, wyraźnie oznaczone jako ostatnia wersja. Żaden program nie proponuje ich jako aktualizacji.
 
-## [4.6.9] – 2026-12-24
+## [2.2.7] – 2026-12-24
 
 ### Naprawiono – Właściwa gra zwalnia miejsce dla osiągnięć
 - **Prawie ukończona gra już nie czeka:** dopóki czas gry użycza miejsc osiągnięciom, wstrzymywana jest teraz zawsze gra najbardziej oddalona od celu. Po ponownym uruchomieniu, na przykład z powodu aktualizacji, gra, której brakowało kilku minut, mogła czekać, a gra z wieloma godzinami do celu działała dalej. Teraz te dwie zamieniają się miejscami, a wstrzymana gra rusza jako pierwsza, gdy tylko zwolni się miejsce. Gry uruchomione ręcznie zachowują swoje miejsce.
 - **Ustawienie domyślne dla wszystkich:** *Najdalej od celu* to domyślny wybór gry, która zwalnia miejsce, także w nowych instalacjach. Jeśli w ustawieniach wybrano inną grę lub inną kolejność, tak zostaje i nic nie jest zamieniane.
 
-## [4.6.8] – 2026-12-24
+## [2.2.6] – 2026-12-24
 
 ### Dodano – Aplikacja na telefon: ping i lista zmian
 - **Przycisk Ping:** W przeglądzie, pod kartami. Naciśnij, poczekaj, a pojawią się milisekundy całej drogi z telefonu do komputera i z powrotem oraz użyta droga. Dotknięcie karty pokazuje ostatnie pomiary, co jest mierzone i opcje.
 - **Lista zmian w aplikacji:** Dotknij wersji aplikacji w ustawieniach: wszystkie wersje, najnowsza na górze, w twoim języku, z wyszukiwaniem i oznaczeniem wersji na telefonie i na komputerze. Kopia zostaje na telefonie, więc można ją czytać także bez internetu.
 
-## [4.6.7] – 2026-12-24
+## [2.2.5] – 2026-12-24
+
+### Zmieniono – Nowy README
+- **Odznaki, ikona i obrazy:** README ma teraz odznaki, ikonę aplikacji i opisane zrzuty ekranu we wszystkich 17 językach.
+
+## [2.2.4] – 2026-12-24
 
 ### Dodano – Aplikacja na telefon: od razu do głównego komputera
 - **Listę komputerów można wyłączyć:** Po wyłączeniu aplikacja zawsze otwiera się na głównym komputerze, a strzałka w lewym górnym rogu znika. Pozostałe komputery i dodawanie komputera są wtedy na karcie ustawień. Przełącznik jest na samej górze ustawień aplikacji, przy ekranie startowym; tam też wybiera się główny komputer.
 - **Widać drogę połączenia:** Pod nazwą komputera widać teraz, jak połączony jest telefon: sieć domowa, Tailscale lub Cloudflare.
 
-## [4.6.6] – 2026-12-24
+## [2.2.3] – 2026-12-24
 
 ### Dodano – Zdalne sterowanie w jednej karcie
 - **Jedna karta zamiast dwóch:** Wi-Fi w domu i Cloudflare poza domem są teraz razem, z prostszymi objaśnieniami. Gdy skrzynka jest skonfigurowana, kroki konfiguracji znikają.
@@ -398,28 +526,28 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Którędy działa teraz?** Karta pokazuje, czy telefon jest połączony przez Wi-Fi, Tailscale czy Cloudflare, albo kiedy był ostatnio. We wszystkich trzech oknach na PC.
 - **Sprawdzone na prawdziwym iPhonie:** droga przez Cloudflare działa w sieci komórkowej, nawet gdy komputer i telefon są każde w swoim VPN (Proton VPN). VPN może pozostać włączony na obu urządzeniach.
 
-## [4.6.5] – 2026-12-24
+## [2.2.2] – 2026-12-24
 
 ### Dodano – Cloudflare przy adresach telefonu
 - **Koniec szukania Cloudflare:** lista adresów zdalnego sterowania oferowała tylko sieć domową i Tailscale, bez wyjaśnienia. Teraz uwaga pod nią mówi, że ten wybór dotyczy tylko kodu QR. Drugi wiersz pokazuje, czy droga przez Cloudflare jest skonfigurowana i połączona oraz gdzie ją skonfigurować. We wszystkich trzech oknach na PC.
 - **Sprawdzone z prawdziwym kontem:** Konfiguracja z prawdziwym kontem Cloudflare się powiodła i nie wymagano karty kredytowej. Telefon w sieci komórkowej nie był jeszcze testowany.
 
-## [4.6.4] – 2026-12-24
+## [2.2.1] – 2026-12-24
 
 ### Nowość – Tabela: co jest możliwe na całym Steam
 - **Wszystko na pierwszy rzut oka:** mała tabela na karcie Osiągnięcia ma trzy wiersze: *Biblioteka*, *Ze wszystkimi darmowymi pakietami* i *Wszystkie gry na Steam*. Każdy pokazuje gry, ich osiągnięcia, to, co już masz, a pod *Liczy się dla Steam* część widoczną w twoim profilu. Każdy wiersz zawiera ten nad nim.
 - **Żadnych wymyślonych liczb:** ostatni wiersz potrzebuje katalogu Steam w pamięci podręcznej; do tego czasu mówi o tym zamiast pokazywać zero. Dopóki są niesprawdzone gry, *≥* oznacza „co najmniej”. Gry, których nie można już kupić, są pominięte, a uwaga podaje, ile to osiągnięć.
 - **Do dostosowania:** przycisk *Tabela* ją zwija; kolumny, gry wycofane ze sprzedaży i dema przełączysz w ustawieniach. W niskim oknie pierwszeństwo ma lista, kliknięcie przycisku i tak pokaże tabelę.
 
-## [4.6.3] – 2026-12-24
+## [2.2.0] – 2026-12-24
 
 ### Nowość – Oznaczenie podglądu i powrót do dowolnej wersji
 - **Oznaczenie podglądu:** w oknie dziennika zmian wersja, która nie jest jeszcze gotowa, ma za numerem *(podgląd)*. Oznaczenie znika samo, gdy tylko pojawią się jej pliki, także przy otwartym oknie.
-- **Powrót do dowolnej wersji:** kliknij starszą wersję, a potem na przykład *Wróć do v3.7.0*. Ostrzeżenie mówi, że nowsze dane pamięci podręcznej i ustawień mogą być z nią niezgodne. *Dalej* można kliknąć dopiero po 10 sekundach.
+- **Powrót do dowolnej wersji:** kliknij starszą wersję, a potem na przykład *Wróć do v1.2.7*. Ostrzeżenie mówi, że nowsze dane pamięci podręcznej i ustawień mogą być z nią niezgodne. *Dalej* można kliknąć dopiero po 10 sekundach.
 - **Nic nie ginie:** najpierw kopiowane są ustawienia i listy, a automatyczne aktualizacje zostają wyłączone, żeby program od razu nie wrócił do góry. Gdy wrócisz do tej wersji lub nowszej, ustawienia pominięte przez starą zostaną uzupełnione. Wszystko to można zmienić w części *Zaawansowane* w ustawieniach aktualizacji.
-- **Bardzo stare wersje:** do 3.6.7 włącznie nie ma pliku, na który program mógłby przejść sam. Otwiera się wtedy strona pobierania.
+- **Bardzo stare wersje:** do 1.2.4 włącznie nie ma pliku, na który program mógłby przejść sam. Otwiera się wtedy strona pobierania.
 
-## [4.6.2] – 2026-12-24
+## [2.1.9] – 2026-12-24
 
 ### Nowość – Każdy pakiet Steam w pamięci podręcznej
 - **Katalog pakietów:** w opcjach pamięci podręcznej pod katalogiem Steam jest nowy blok. *Zapisuj cały katalog pakietów w pamięci podręcznej* pyta Steam o każdy istniejący numer pakietu i zapisuje odpowiedzi w `steam_cache.db`: nazwę, cenę, zawartość i zniżkę wszystkiego, co jest w sklepie, oraz to, co Steam ujawnia o pakietach spoza sklepu. O wielu z nich Steam mówi tylko, że istnieją.
@@ -427,14 +555,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Sam pozostaje aktualny:** pakiety wymienione na liście zmian Steam są sprawdzane ponownie w ciągu kilku minut. Do tego dochodzą krótkie przejścia według reguły w tabeli pamięci podręcznych i pełne co 30 dni. Odświeżanie nigdy niczego nie usuwa.
 - **Wyszukiwarka pakietów w zestawie:** dopóki katalog jest włączony, wyszukiwarka pakietów korzysta z jego listy i nie wczytuje własnej.
 
-## [4.6.1] – 2026-12-24
+## [2.1.8] – 2026-12-24
 
 ### Naprawiono – Liczby czasu gry i osiągnięć są poprawne i już się nie zacinają
 - **Osiągnięcia liczą się tylko raz (okna w Pythonie):** gdy biblioteka została odświeżona podczas przebiegu, wszystko odblokowane do tej pory było dodawane drugi raz. W prawdziwym przebiegu odblokowano 628, a pokazano 1093. Okna liczą teraz od początku przebiegu, także po aktualizacji, zatrzymaniu lub pauzie. Pozostały czas też nie maleje już przez pomyłkę.
 - **Liczby, które do siebie pasują:** gra działająca w Osiągnięciach zyskuje teraz godziny także na liście czasu gry. Spóźniona odpowiedź Steam nie cofa już liczb. Po ręcznym zablokowaniu lub odblokowaniu lista od razu pokazuje właściwą liczbę. Wiersz na dole należy do otwartego widoku.
 - **Mniej zacięć w klasycznym oknie:** praca w tle ustępuje, gdy okno raz na sekundę rysuje się od nowa, a lista, której nikt nie widzi, nie jest rysowana. Zmierzono na komputerze testowym z 3955 grami i zajętym tłem: około 0,05 zamiast 0,4 do 1,2 sekundy na jedno rysowanie.
 
-## [4.6.0] – 2026-12-24
+## [2.1.7] – 2026-12-24
 
 ### Naprawiono – Zostają 32 gry, gdy sam uruchomisz jedną
 - **Miejsce zwalnia się samo:** gdy uruchomisz grę, a wszystkie 32 miejsca są zajęte, gra w idle najdalsza od celu sama ustępuje miejsca, zwykle w kilka sekund. Twoja gra i gry w idle to razem znowu 32, a lista to pokazuje. Gdy zamkniesz swoją grę, gra w idle działa dalej ze swoimi godzinami. Jeśli „Wstrzymaj, gdy sam gram” jest włączone, jak dotąd zatrzymują się wszystkie gry w idle.
@@ -442,21 +570,21 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Bez 33 gier po aktualizacji:** po ponownym uruchomieniu z powodu aktualizacji czas gry oddawał innej grze miejsce wciąż działającej gry z osiągnięciami i przez chwilę działały 33. Gry, które działają dalej podczas aktualizacji, zachowują teraz swoje miejsca.
 - **Nowe wersje widać wcześniej:** wersja trafia na stronę wydań wkrótce po scaleniu, z informacją, że programy są jeszcze budowane. Tak jak dotąd jest proponowana jako aktualizacja dopiero, gdy pliki są gotowe.
 
-## [4.5.9] – 2026-12-24
+## [2.1.6] – 2026-12-24
 
 ### Dodano – Pilot w telefonie poza domem, bez VPN
 - **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.
 - **Nikt nie czyta:** każda wiadomość jest pieczętowana AES-256, zanim opuści komputer lub telefon. Cloudflare przenosi tylko zamknięte koperty. W routerze nie otwiera się żaden port, a ty decydujesz, czy poza domem telefon może sterować, logować się do Steam i widzieć dziennik, czy tylko patrzeć.
 - **Warto wiedzieć:** funkcja jest wyłączona, dopóki jej nie skonfigurujesz, i każdy używa własnego konta. Tailscale nadal działa, teraz z instrukcją i sprawdzeniem, które mówi, czego brakuje. Dotąd skrzynkę sprawdzono z oprogramowaniem Cloudflare na komputerze, jeszcze nie z prawdziwym kontem i telefonem w sieci komórkowej.
 
-## [4.5.8] – 2026-12-23
+## [2.1.5] – 2026-12-23
 
 ### Dodano – Podłączanie starego folderu danych, jak biblioteki Steam
 - **Nowy Windows, a wszystko dalej jest:** w ustawieniach, w grupie Foldery, naciśnij *Podłącz istniejący folder* i wybierz folder używany wcześniej, na przykład na dysku zewnętrznym. Program rozpoznaje ustawienia, listy, pamięci podręczne i obrazy sklepu, pokazuje, co znalazł, i odtąd używa tego folderu. Działa to także przy przenosinach do folderu, w którym już leżą dane. We wszystkich oknach, także w klasycznym.
 - **Scalone, nie nadpisane:** to, co świeżo zainstalowany program zdążył zebrać, dołącza do starych danych. Listy są łączone, czas gry nigdy nie liczy się podwójnie, przy cenach i innych zapamiętanych odpowiedziach liczy się nowsza, przy obrazach większy. Stara wersja każdej zmienionej listy zostaje w folderze `_before_merge …`, a gdy coś się nie uda, wszystko jest jak przedtem. W sekcji *Zaawansowane* wybierasz, czyje ustawienia się liczą.
 - **Warto wiedzieć:** klucze i logowania są zaszyfrowane kluczem starego Windows. Program mówi, które trzeba wpisać ponownie; pakiet przenosin (`.siapack`) z tamtego czasu je przywraca. Jeśli folder należy do innego konta Steam, jego listy są odkładane dla tamtego konta i nigdy nie mieszają się z twoimi.
 
-## [4.5.7] – 2026-12-23
+## [2.1.4] – 2026-12-23
 
 ### Ulepszono – Jedna pamięć podręczna na wszystko
 - **Jedno miejsce na obrazki:** każde okno bierze teraz obrazki gier z tego samego pliku, `store_pictures.db`, i żaden nie jest pobierany dwa razy. Stary folder `cover_cache` zostaje przejęty: każdy obrazek jest kopiowany i porównywany, a dopiero potem stary plik jest usuwany. Nic nie jest pobierane ponownie.
@@ -464,19 +592,19 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Jedna tabela dla wszystkich:** każda pamięć pokazuje liczbę wpisów, rozmiar i wiek, i można ją tam odświeżyć lub usunąć. *Odśwież* nigdy niczego nie usuwa. Logowania, ciasteczka i klucze nigdy nie trafiają do pamięci podręcznej.
 - **Obrazki z wyprzedzeniem według wyboru:** tylko własne gry albo cały sklep, z twoimi grami na początku. Cały sklep to około 12 GB i pobiera się tylko po włączeniu.
 
-## [4.5.6] – 2026-12-23
+## [2.1.3] – 2026-12-23
 
 ### Naprawiono – Postęp przenoszenia folderów i okna we właściwym miejscu
 - **Pasek się przesuwa:** podczas przenoszenia folderów pasek i procenty pokazują teraz kopiowanie, porównywanie i usuwanie starych plików. Wcześniej w ostatniej części stały na 0 %, choć wszystko było w porządku. Puste foldery w starym miejscu też znikają.
 - **Okna tam, gdzie patrzysz:** każde otwierane okno pojawia się na środku tam, gdzie jest program lub gdzie był przed ponownym uruchomieniem, a nie na głównym monitorze. Jeśli tego monitora już nie ma, używany jest główny. Małe komunikaty ustawia sam Windows; pojawiają się na tym samym monitorze.
 - **Lista zmian zawsze pod ręką:** program wczytuje całą listę zmian w tle i trzyma ją w bazie pamięci podręcznej `steam_cache.db`. Otwiera się od razu, także bez internetu.
 
-## [4.5.5] – 2026-12-23
+## [2.1.2] – 2026-12-23
 
 ### Dodano – Twoje miejsce w Steam Ladder
 - **Miejsce w kraju i na świecie (opcjonalnie):** z własnym kluczem Steam Ladder widzisz też swoje miejsce na świecie, w regionie i w kraju oraz kogo i kiedy wyprzedzisz jako następnego. Bez klucza cała reszta działa tak samo. We wszystkich oknach, także w klasycznym. Klucz pochodzi z twojego konta na steamladder.com, jest zapisywany w postaci zaszyfrowanej i nie trafia nigdzie indziej. Sam program pyta raz dziennie (można zmienić), częściej tylko po naciśnięciu przycisku, a obok liczb jest link do steamladder.com.
 
-## [4.5.4] – 2026-12-23
+## [2.1.1] – 2026-12-23
 
 ### Nowość – Znajdowanie tanich pakietów gier i napełnianie koszyka Steam
 - **Pakiety obok Gry w wyszukiwarce sklepu:** każdy zestaw i pakiet na Steam (około 49 500) z liczbą gier, tym, ile z nich jest dla ciebie nowych, i ceną za nową grę. Do tego gotowe wyszukiwania, np. *Najtaniej za grę* albo *Wszystko do 1 €*, filtry i sortowanie. Pierwsze wczytanie trwa około dziesięciu minut, potem lista jest od razu.
@@ -484,26 +612,26 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Program nigdy nie płaci:** tylko napełnia koszyk. Zakup kończysz samodzielnie na stronie Steam.
 - **Uczciwa uwaga:** wczytywanie pakietów i cen sprawdzono na prawdziwym Steam. Napełnianie koszyka zalogowanego konta sprawdzono dotąd tylko na symulowanym Steam.
 
-## [4.5.1] – 2026-12-23
+## [2.0.8] – 2026-12-23
 
 ### Nowość – Playlisty i tylko płatne gry
 - **Playlisty:** włóż do 32 ulubionych gier na listę z własną nazwą, naciśnij jeden przycisk, a będą działać, dopóki ich nie zatrzymasz. List może być dowolnie wiele; kliknięcie gry prawym przyciskiem dodaje ją do jednej z nich.
 - **Tylko płatne gry:** czas gry obejmuje wtedy tylko gry, które mają cenę, na Steam lub wpisaną przez ciebie. Darmowe gry, tytuły bez ceny i gry pożyczone od rodziny zostają na zewnątrz.
 - **Ty decydujesz:** zamiast działać do zatrzymania, lista może też dojść do określonej liczby godzin na grę. Kolejność, liczbę gier naraz i listę wykluczeń ustawiasz osobno dla każdej listy. Możesz przełączać także wtedy, gdy gry działają.
 
-## [4.5.0] – 2026-12-23
+## [2.0.7] – 2026-12-23
 
 ### Ulepszono – Nowe okno działa płynnie
 - Płynne nowe okno programu Python: motywy, strony i listy reagują od razu, uruchomione gry są zielone.
 
-## [4.4.9] – 2026-12-23
+## [2.0.6] – 2026-12-23
 
 ### Ulepszono – Aplikacja na iPhone'a: nazwa, demo i AltStore
 - **Nowa nazwa na iPhonie:** aplikacja nazywa się teraz *Idle Remote*. Nie jest oficjalnym produktem Valve. Program na PC i aplikacja na Androida zachowują nazwy, a sparowane komputery zostają.
 - **Wypróbuj bez komputera:** demo na ekranie startowym lub w informacjach o aplikacji otwiera wszystkie strony z wymyślonym komputerem i grami. Mówi o tym baner, nic nie trafia do Steam, a sekunda liczy się jak minuta.
 - **TestFlight i AltStore PAL są przygotowane, ale jeszcze nie działają.** Potrzebne są płatne konto Apple i kontrola każdej wersji przez Apple. Do tego czasu instaluj przez Sideloadly jak dotąd. AltStore PAL działa tylko w UE, Japonii i Brazylii.
 
-## [4.4.8] – 2026-12-23
+## [2.0.5] – 2026-12-23
 
 ### Ulepszono – Aplikacja na iPhone'a ze wszystkimi szczegółami i nowym wyglądem
 - **Każda karta się otwiera:** Czas gry, osiągnięcia, Free Packages, biblioteka, łączne godziny, czujka i wydarzenia Steam mają teraz własne strony. Każda gra też, z ceną, czasem przejścia, ProtonDB i osiągnięciami. Tajne pozostają zakryte, dopóki ich nie dotkniesz. Aplikacja na Androida ma te same strony.
@@ -511,12 +639,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Także poza aplikacją:** Aktywność na żywo na ekranie blokady i w Dynamic Island, widżety, przełączniki w centrum sterowania, Siri i Skróty oraz wibracje. Wszystko można wyłączyć lub dostosować w ustawieniach.
 - **Uczciwie mówiąc:** Po instalacji przez Sideloadly widżety prawdopodobnie pokażą tylko wskazówkę zamiast liczb, bo niepodpisanemu plikowi brakuje zgody Apple na wspólny folder. Dodatki działały dotąd tylko w symulatorze Apple, nie na prawdziwym iPhonie.
 
-## [4.4.7] – 2026-12-23
+## [2.0.4] – 2026-12-23
 
 ### Ulepszono – Najpierw okno, potem reszta
 - Szybszy start programu w Pythonie: najpierw okno, przegląd i uruchomione gry, reszta po kolei.
 
-## [4.4.6] – 2026-12-23
+## [2.0.3] – 2026-12-23
 
 ### Nowość – Logowanie do Steam przez telefon
 - **Jedno dotknięcie zamiast spaceru do komputera:** Gdy logowanie do Steam wygaśnie, aplikacja na telefonie pokazuje, który komputer o nie prosi. Jedno dotknięcie otwiera oficjalną aplikację Steam, tam potwierdzasz, a Free Packages działa dalej od miejsca, w którym stanęło.
@@ -524,12 +652,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Odnawia się samo:** Komputer przechowuje potwierdzone logowanie zaszyfrowane AES-256 i odnawia je bez przeglądarki. Można to wyłączyć. Da się też ustawić powiadomienie na telefon, czas oczekiwania i nazwę pokazywaną przez Steam.
 - **Szczerze mówiąc:** Pobieranie linku ze Steam sprawdzono naprawdę. Wszystko po potwierdzeniu przetestowano dotąd tylko na symulowanym Steam.
 
-## [4.4.5] – 2026-12-23
+## [2.0.2] – 2026-12-23
 
 ### Ulepszone – Mniej pamięci
 - **Duże pamięci podręczne leżą w RAM tylko raz:** oba programy trzymały drugą kopię całego katalogu Steam i wszystkich cen jako tekst. Już jej nie ma, a przy zapisie trafia na dysk tylko to, co się zmieniło.
 
-## [4.4.4] – 2026-12-23
+## [2.0.1] – 2026-12-23
 
 ### Dodano – Łowca rankingów w klasycznym oknie
 - **Na stronie statystyk klasycznego okna:** Łączny czas gry, tempo, odliczanie co do sekundy, tytuł i wszystkie cele są teraz także tam, z własną grupą w ustawieniach. W małym oknie strona się przewija, zamiast wszystko ściskać.
@@ -538,31 +666,31 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Jeden łączny czas gry:** Kafelek „Łączny czas gry” liczy te same gry i godziny co łowca rankingów, więc oba zawsze pokazują tę samą liczbę.
 - **Jeden język w wierszu stanu:** Powód, dla którego Steam nie przyjmuje kolejnych darmowych pakietów, był zawsze po angielsku. Teraz cały wiersz jest w twoim języku, we wszystkich 17.
 
-## [4.4.3] – 2026-12-23
+## [2.0.0] – 2026-12-23
 
 ### Naprawiono – Logowanie do Steam nie zatrzymuje już programu
 - **Odnawiane na czas:** do trzech godzin przed wygaśnięciem logowania do Steam program pobiera w tle nowe, bez przerywania Free Packages. W tym celu zaznacz raz *Zapamiętaj mnie* przy logowaniu. Małe okno przeglądarki jest teraz poprawnie zamykane, więc logowanie naprawdę zostaje zachowane.
 - **Czeka tylko Free Packages:** jeśli mimo to musisz zalogować się ponownie, czas gry i osiągnięcia działają dalej. Po zalogowaniu Free Packages kontynuuje od tego samego pakietu. Żaden komunikat nie zatrzymuje już całego programu.
 
-## [4.4.2] – 2026-12-23
+## [1.9.9] – 2026-12-23
 
 ### Nowość – Sam uruchamiasz 33. grę
 - **Sam uruchamiasz 33. grę:** Steam liczy najwyżej 32 gry naraz. Gdy idle zajmuje wszystkie, a ty uruchomisz jeszcze jedną, informują cię o tym teraz powiadomienie Windows, aplikacja w telefonie i dziennik, bo twoja własna gra może nie dostać czasu gry.
 - **Zwolnienie miejsca (opcjonalnie):** jeśli chcesz, miejsce zwalnia gra w idle najdalsza od swojego celu. Zachowuje godziny i działa dalej, gdy tylko zamkniesz swoją grę. Która gra ustępuje, od ilu gier, jak szybko i jak często dostajesz komunikat: wszystko można ustawić.
 
-## [4.4.1] – 2026-12-23
+## [1.9.8] – 2026-12-23
 
 ### Nowość – Każda sesja jest zapisywana
 - **Oba programy notują:** która gra kiedy działała i kiedy odebrano darmowy pakiet, zostaje teraz na stałe w jednym małym pliku na rok w folderze danych (`play_history_2026.json`). Pozostaje na Twoim komputerze.
 
-## [4.4.0] – 2026-12-23
+## [1.9.7] – 2026-12-23
 
 ### Nowość – Jeden przycisk zatrzymuje wszystko
 - **Zatrzymaj wszystko:** jednym kliknięciem kończy całą trwającą pracę: gry, osiągnięcia, Free Packages, karty kolekcjonerskie, wyszukiwania i pobieranie. Program pozostaje otwarty, a automatyczne starty są wstrzymane, dopóki sam czegoś nie uruchomisz.
 - **Zatrzymaj wszystko i zakończ:** kończy wszystko bezpiecznie, zapisuje, a potem naprawdę zamyka program razem ze wszystkim, co działa w tle. W przeciwieństwie do X nigdy nie chowa się tylko obok zegara.
 - **Twój wybór:** co ma się zatrzymać, czy najpierw pytać, jak długo wstrzymane są automatyczne starty i ile czasu mają gry na zamknięcie. Oba przyciski są też w menu ikony obok zegara.
 
-## [4.3.9] – 2026-12-23
+## [1.9.6] – 2026-12-23
 
 ### Nowość – Poranny raport
 - **Co rano na telefonie:** ile godzin przybyło od ostatniego raportu i w których grach, nowe darmowe gry, osiągnięcia, błędy i to, co właśnie działa. Raport przychodzi do aplikacji na telefonie, a także przez ntfy, jeśli wiadomości push są włączone.
@@ -570,20 +698,20 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Niewiele opuszcza twój dom:** to, co idzie przez serwer ntfy, zawiera tylko liczby. Nazwy gier trafiają tam tylko wtedy, gdy sam to włączysz.
 - **Ty decydujesz:** godzina i dni, zawartość, liczba nazw, jak późno raport może jeszcze przyjść, gdy komputer był wyłączony, brak wiadomości, gdy nic się nie wydarzyło. Przycisk pokazuje raport w każdej chwili.
 
-## [4.3.8] – 2026-12-23
+## [1.9.5] – 2026-12-23
 
 ### Nowość – Łowca rankingów
 - **Łączny czas gry z odliczaniem na żywo:** strona statystyk sumuje offline godziny całej biblioteki i odlicza co do sekundy czas do następnego celu: 10 000, 20 000, 50 000 … albo co 2 000 godzin, jak wolisz. Odliczanie rusza się tylko wtedy, gdy działają gry.
 - **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
 
-## [4.3.7] – 2026-12-23
+## [1.9.4] – 2026-12-23
 
 ### Nowość – Aplikacja pilnuje własnego czasu gry
 - **Sama to zauważa:** co 10 minut aplikacja pyta Steam o jego własne godziny. Daje znać, gdy przez dwie godziny nic nie przybywa mimo działających gier, gdy pojedyncze gry nic nie dostają albo gdy różnica względem Steam przekracza 3 godziny. Wiadomość trafia do dziennika, na komputer i na telefon, a potem przychodzi odwołanie alarmu.
 - **Prawie bez fałszywych alarmów:** Steam często podaje dane z opóźnieniem. Dlatego liczy się tylko prawdziwy czas działania, potrzeba kilku podejrzanych kontroli z rzędu, pauza, uśpiony komputer lub brak odpowiedzi Steam zaczynają czekanie od nowa, a aplikacja uczy się zwykłego opóźnienia Steam.
 - **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Na życzenie aplikacja raz uruchomi ponownie niemą grę. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
 
-## [4.3.6] – 2026-12-23
+## [1.9.3] – 2026-12-23
 
 ### Nowość – Ekwipunek ma własną stronę
 - **Wszystko na jednej liście:** nowa strona *Ekwipunek* w głównym oknie pokazuje razem wszystkie twoje ekwipunki Steam: karty, tła, emotikony, pakiety kart i przedmioty z gier. Z wartością po opłatach Steam, jako lista albo zsumowane według gier, z filtrami gry, rodzaju, stanu i ceny.
@@ -592,7 +720,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
 - **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
 
-## [4.3.5] – 2026-12-23
+## [1.9.2] – 2026-12-23
 
 ### Nowość – Stan idle na Steam Decku
 - **Prosto w trybie gry:** wtyczka do Decky Loader pokazuje w menu szybkiego dostępu (przycisk …), co robi komputer: czas gry, osiągnięcia, darmowe pakiety, pozostały czas i działające gry. Może je uruchamiać i zatrzymywać, i daje znać, gdy coś jest gotowe.
@@ -600,20 +728,20 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Po swojemu:** co widać, jakie powiadomienia przychodzą, jak często sprawdzać i język można ustawić, z zalecanymi wartościami.
 - **Jeszcze nie wypróbowano na prawdziwym Steam Decku:** testowano z prawdziwą częścią programu na komputer i naśladowanym ekranem Steam. Zgłoś, co na twoim Decku wygląda źle.
 
-## [4.3.4] – 2026-12-23
+## [1.9.1] – 2026-12-23
 
 ### Dodano – Brakujące karty u bota wymiany
 - **Brakujące karty u bota wymiany:** lista odznak pokazuje, które brakujące karty ma na stanie bot SteamCardExchange. Po otwarciu zestawu przy każdej brakującej karcie widać stan i cenę w kredytach. To tylko podgląd z odnośnikiem, program nigdy nie wysyła oferty wymiany.
 - **Bez obciążania strony:** jedno zapytanie obejmuje wszystkie gry i jest ważne 6 godzin. Wykonuje się tylko na twoje życzenie, bez logowania i bez danych konta. Filtr, limity i automatyczne sprawdzanie można ustawić (`market_trade_*`).
 
-## [4.3.3] – 2026-12-23
+## [1.9.0] – 2026-12-23
 
 ### Nowość – Czas ukończenia, Steam Deck i ProtonDB jako filtry
 - **W wyszukiwarce sklepu:** dwie nowe kolumny, czas ukończenia i *ProtonDB* (jak dobrze gra działa pod Linuksem i na Steam Decku). Obie można sortować, filtrować w formularzu i wpisywać w wierszu wyszukiwania, na przykład `deck:verified beat<=10` albo `proton:gold`. Przycisk *Wczytaj czasy ukończenia i ProtonDB* pyta o gry z bieżącego wyszukiwania.
 - **W regułach kolekcji:** czas ukończenia, rozegrana jego część, dni od ostatniej gry i ProtonDB to nowe warunki, więc „zweryfikowane na Steam Decku i poniżej 10 godzin” to jedna reguła. Nowe szablony to między innymi *Opanowane* (100 % osiągnięć i więcej godzin, niż trwa ukończenie) oraz *Porzucone* (zaczęte, nieukończone i nieruszane od miesięcy).
 - **Z szacunkiem dla innych stron:** ProtonDB jest pytane o jedną grę naraz i tylko o gry spełniające wszystkie pozostałe warunki. Odpowiedzi są zapisywane. Dopóki brakuje oceny, zapis kolekcji jest zablokowany, żeby żadna gra nie wypadła przez pomyłkę. Czasy ukończenia pochodzą z IGDB z twoim własnym darmowym kluczem albo z czasów wpisanych ręcznie.
 
-## [4.3.2] – 2026-12-23
+## [1.8.9] – 2026-12-23
 
 ### Nowość – Więcej dla kart i rynku
 - **Najwyższe zlecenie kupna:** ekwipunek pokazuje, ile ktoś zapłaciłby za przedmiot od razu. *Sprzedaj zleceniom kupna* sprzedaje natychmiast po tej cenie, ale tylko od ustawionej przez ciebie części najtańszej oferty (domyślnie 70 %).
@@ -624,7 +752,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 ### Naprawiono – Ekwipunek, karty i rynek znów rozpoznają twoje logowanie
 - **„Nie zalogowano”, choć jesteś zalogowany:** Steam wydaje osobne logowanie dla stron społeczności. Program pobiera je teraz sam przez swoje okno logowania; wcześniej wysyłał logowanie sklepu, które Steam tam odrzuca. Zdobywanie kart i liczenie przedmiotów z wyprzedaży w pomocniku wydarzeń miały tę samą przyczynę. Jeśli program nie ma jeszcze zapisanego okna logowania, zaloguj się jeszcze raz.
 
-## [4.3.1] – 2026-12-23
+## [1.8.8] – 2026-12-23
 
 ### Nowość – Powiadomienia push na telefon
 - **Dociera także przy zamkniętej aplikacji:** gra osiągnęła cel, wszystko gotowe, coś się zatrzymało, dodano nowe darmowe pakiety. Wiadomość dociera teraz także poza domem, bez uruchomionej aplikacji w telefonie.
@@ -633,25 +761,25 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Także z telefonu:** aplikacje mobilne mają nową sekcję, która włącza push, pokazuje i kopiuje kanał oraz wysyła test.
 - **Ty decydujesz:** domyślnie wyłączone, bo wiadomości przechodzą przez serwer ntfy. Można ustawić między innymi, co ma być zgłaszane, ciche godziny, zbieranie, ważność, dzienny limit i własny serwer, także w trybie serwera bez okna.
 
-## [4.3.0] – 2026-12-23
+## [1.8.7] – 2026-12-23
 
 ### Naprawiono – Ikona obok zegara
 - **Ikona obok zegara:** jest teraz widoczna, dopóki program działa. Dotąd pojawiała się tylko przy ukrytym oknie albo gdy X lub przycisk Minimalizuj miał je tam chować. Można to wyłączyć w ustawieniach (`tray_always`).
 - **Wraca sama:** gdy pasek zadań po zalogowaniu nie jest jeszcze gotowy albo uruchamia się ponownie, program sam przywraca ikonę. Jeśli Windows chowa ją za strzałką ^, nowy przycisk otwiera właściwą stronę Windows, bo tylko ty możesz to zmienić.
 
-## [4.2.9] – 2026-12-23
+## [1.8.6] – 2026-12-23
 
 ### Naprawiono – Okno wraca takie, jakie było
 - **Po aktualizacji przy zminimalizowanym oknie:** jeśli okno było zminimalizowane podczas instalowania aktualizacji, wracało małe zamiast zmaksymalizowane. Program pamięta teraz, jak okno wyglądało przed zminimalizowaniem.
 
-## [4.2.8] – 2026-12-23
+## [1.8.5] – 2026-12-23
 
 ### Nowość – Aktualizacje same się zgłaszają (push)
 - **Powiadomienie zamiast pytania:** nowy wybór w *Ustawienia → Aktualizacje → W trakcie działania*: „Gdy tylko pojawi się wersja (push)”. Program utrzymuje otwarte połączenie z bezpłatną usługą ntfy.sh i dowiaduje się, gdy wersja jest gotowa. Nadal sam sprawdza, pobiera i weryfikuje wszystko na GitHubie, a raz dziennie zagląda tam na wypadek zgubionej wiadomości. Wyłączone, dopóki tego nie wybierzesz, bo ntfy.sh widzi twój adres IP.
 - **Co 5 minut znaczy co 5 minut:** stała godzina z dniem, godziną i minutą zniknęła. Jeśli była wybrana, działa teraz odstęp ustawiony obok.
 - **Tylko to, co ma znaczenie:** klasyczne okno ukrywa opcje aktualizacji, które przy twoim wyborze nic nie dają.
 
-## [4.2.7] – 2026-12-23
+## [1.8.4] – 2026-12-23
 
 ### Nowość – Nowe darmowe pakiety na żywo ze Steam
 - **Minuty zamiast następnego wyszukiwania:** Steam prowadzi publiczną listę wszystkiego, co zmienia się w sklepie. Program czyta ją teraz co pięć minut, a nowy darmowy pakiet trafia na początek kolejki w Free Packages, przed tysiące już czekających. Dotąd pojawiał się dopiero po ponownym przeszukaniu całej listy.
@@ -660,54 +788,54 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Katalog Steam też pozostaje świeży:** ta sama lista wymienia każdą grę, DLC i demo, które właśnie się zmieniły. Gdy katalog Steam jest włączony, program sprawdza je w sklepie i zapisuje odpowiedzi prosto do pamięci podręcznej: cenę, zniżkę, datę premiery, recenzje, nowe tytuły. Zwykła aktualizacja katalogu działa dalej dla tego, czego lista Steam już nie obejmuje.
 - **Ty decydujesz:** dziewięć opcji w nowym polu *Na żywo ze Steam* w Free Packages: jak często, co trafia na początek, o czym powiadamiać, czy odbierać znaleziska od razu, nawet gdy Free Packages nie działa (domyślnie wyłączone), i jak długo wszystko pamiętać.
 
-## [4.2.6] – 2026-12-22
+## [1.8.3] – 2026-12-22
 
 ### Nowość – Jedno miejsce dla wszystkich folderów
 - **Każdy folder na swoim miejscu:** ustawienia i postęp, pamięci podręczne, obrazy sklepu, kopie zapisów gier, zrzuty ekranu i dzienniki są w jednym przeglądzie. Każda kategoria może mieć własne miejsce albo wszystko trafia do jednego folderu. *Domyślne* przywraca każdą z nich w dowolnej chwili.
 - **Kopiuj, porównaj, dopiero potem usuń:** wybierz nowe miejsca i potwierdź. Program kopiuje każdy plik, porównuje kopię z oryginałem i dopiero potem usuwa oryginał. Jeśli coś pójdzie nie tak, wszystko zostaje na swoim miejscu. Dla ustawień i pamięci podręcznych program raz uruchamia się ponownie; działające gry działają dalej.
 - **Gotowe na nową instalację:** jeśli w wybranym folderze są już ustawienia lub pamięci podręczne programu, pyta, czy ich użyć, czy odłożyć je na bok. Dzięki temu dane na innym dysku można nadal wykorzystać po ponownej instalacji Windows.
 
-## [4.2.5] – 2026-12-22
+## [1.8.2] – 2026-12-22
 
 ### Naprawiono – Czas gry jest liczony tylko raz
 - **Po aktualizacji:** gry działające podczas aktualizacji znów pokazują właściwe godziny. Wcześniej czas już rozegrany mógł być liczony podwójnie i gra pokazywała 29,5 godziny, choć miała dopiero 22. Gry zawsze kończyły się o właściwej porze, błędne było tylko wyświetlanie. W aplikacji Flutter dotyczyło to tylko gier uruchomionych przy 0 godzin.
 
-## [4.2.4] – 2026-12-22
+## [1.8.1] – 2026-12-22
 
 ### Naprawiono – Free Packages po aktualizacji
 - **Działa dalej także bez zapisanego logowania:** jeśli zapamiętywanie logowania do Steam było wyłączone, Free Packages mogło po aktualizacji pozostać wyłączone, bo dwie części programu w tej samej chwili odczytywały logowanie z miniprzeglądarki i sobie przeszkadzały. Teraz jedna czeka na drugą.
 - **Powolny start nie szkodzi:** aplikacja Flutter czeka na bibliotekę i logowanie, zamiast po cichu pomijać Free Packages.
 
-## [4.2.3] – 2026-12-22
+## [1.8.0] – 2026-12-22
 
 ### Naprawiono – Automatyczne aktualizacje i Free Packages
 - **Free Packages nie wstrzymuje już aktualizacji:** działające Free Packages liczyło się jako zajęte nawet wtedy, gdy tylko czekało na koniec przerwy Steam, a to często trwa godzinami. Automatyczna aktualizacja nigdy więc nie dochodziła do głosu. Teraz instaluje się podczas tej przerwy; jeśli właśnie odbierane są pakiety, czeka najwyżej dziesięć minut.
 - **Działa dalej od miejsca, w którym było:** po aktualizacji Free Packages samo pracuje dalej, z resztą przerwy i liczbą już odebranych pakietów.
 
-## [4.2.1] – 2026-12-22
+## [1.7.8] – 2026-12-22
 
 ### Naprawiono – Obrazy sklepu: „Steam nie odpowiada”
 - **Steam się przeprowadził:** serwer obrazów Steam ma nowy adres, a pod starym odpowiada tylko „przeniesiono”. Program nie podążał za tą wskazówką, więc ładowanie kończyło się błędem już przy obrazach testowych. Teraz używa nowego adresu i sam podąży za kolejną przeprowadzką, ale tylko na serwery Steam.
 - **Komunikat podaje prawdziwy powód:** zamiast samego „Steam nie odpowiada” mówi, co się stało, na przykład `HTTP 301` lub `TimeoutError`.
 - **Jeden utracony obraz nie zatrzymuje już wszystkiego:** pomiar przed startem znosi pojedyncze nieudane obrazy testowe.
 
-## [4.2.0] – 2026-12-22
+## [1.7.7] – 2026-12-22
 
 ### Nowość – Automatyczne aktualizacje, jak w telefonie
 - **Trzy poziomy:** wyłączone, tylko pobieranie i powiadomienie (jak dotąd) albo samodzielna instalacja. Uruchomione gry działają dalej; okno znika na kilka sekund i wraca w to samo miejsce albo pozostaje ukryte, jeśli było ukryte.
 - **Dobry moment:** samodzielna instalacja czeka, aż przez chwilę nie będziesz używać programu. Możesz też wybrać: nikogo przy komputerze, żadna gra nie działa, tylko zaraz po uruchomieniu albo od razu, a także tylko w określonych godzinach. Najpierw pojawia się komunikat z przyciskiem *Później*, a wersja, która się nie udała, nigdy nie jest sama próbowana ponownie.
 - **Kiedy i jak często szuka:** od co minutę do co kilka miesięcy albo o stałej godzinie w stałym dniu. Przy krótkich odstępach odczytywany jest tylko numer najnowszej wersji, żeby nie osiągnąć limitu GitHuba.
 - **Koniec z pytaniem Windows:** jeśli program jest zainstalowany dla wszystkich użytkowników, możesz raz zezwolić na aktualizacje w ustawieniach. Zadanie Harmonogramu zadań Windows robi wtedy tylko jedno: pobiera z GitHuba najnowszą gotową wersję tego programu, sprawdza ją i umieszcza na miejscu. Zezwolenie możesz cofnąć w każdej chwili, a sam program nadal działa bez uprawnień administratora.
-- **Ostatnie kliknięcie:** krok do 4.2.0 jeszcze wymaga twojego udziału. Wszystkie opcje są w `config.json` (`update_mode`, `update_check_*`, `update_install_when` i inne).
+- **Ostatnie kliknięcie:** krok do 1.7.7 jeszcze wymaga twojego udziału. Wszystkie opcje są w `config.json` (`update_mode`, `update_check_*`, `update_install_when` i inne).
 
-## [4.1.8] – 2026-12-22
+## [1.7.5] – 2026-12-22
 
 ### Naprawiono – Gry bez licencji pozostawały wiecznie „otwarte”
 - **Sprawdzone zamiast wiecznie otwarte:** po darmowym weekendzie, zwrocie lub wypożyczeniu gra zostaje na liście, choć Steam już jej nie uruchamia. Takie gry zawodziły w każdym przebiegu i wracały do *Otwarte*, na przykład Palworld po darmowym weekendzie. Teraz liczą się jako *Sprawdzone*, z adnotacją *Brak licencji*.
 - **Wracają same:** gdy tylko gra będzie Twoja albo po 7 dniach, kiedy Steam jest pytany ponownie. Liczbę dni można zmienić, a sprawdzanie wyłączyć (`licence_check`, `licence_retry_days` w `config.json`). Ręczne uruchomienie gry zawsze pyta Steam ponownie.
 - **Niczego nie obchodzimy:** program zostawia te gry w spokoju. Karta *Sprawdzone – chronione* nazywa się teraz po prostu *Sprawdzone*.
 
-## [4.1.7] – 2026-12-22
+## [1.7.4] – 2026-12-22
 
 ### Nowość – Obrazki całego sklepu Steam z wyprzedzeniem
 - **Cały sklep na twoim dysku:** opcja w ustawieniach wczytuje obrazki wszystkich stron sklepu Steam do jednego pliku. Wyszukiwarka sklepu i Free Packages pokazują je wtedy od razu, także bez internetu. Domyślnie wyłączone.
@@ -716,20 +844,20 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Zatrzymaj i kontynuuj:** wstrzymaj w każdej chwili, po ponownym uruchomieniu wczytywanie rusza tam, gdzie się skończyło. Oba programy dzielą plik i nigdy nie wczytują tego samego obrazka dwa razy. Przed usunięciem zawsze jest pytanie.
 - **Więcej pamięci na obrazki:** 256 MB zamiast 64, do 8 GB (`qt_pic_memory_mb`). Klasyczne okno Pythona samo nie pokazuje obrazków, ale może je wczytać dla pozostałych.
 
-## [4.1.6] – 2026-12-22
+## [1.7.3] – 2026-12-22
 
 ### Nowość – Setup aktualizuje, gdy gry są uruchomione
 - **Gry działają dalej:** możesz uruchomić nowy Setup dla Windows lub Linuksa, gdy gry są włączone. Program przekazuje swoje gry i zamyka tylko okno, Setup wymienia pliki, a program sam wraca w nowej wersji i znów przejmuje gry.
 - **Bezpieczny powrót:** jeśli program nie odpowiada lub otwarte są dwa okna, Setup pyta i najpierw zamyka program, jak dotąd. Jeśli Setup zostanie anulowany lub ulegnie awarii, program i tak wróci.
 - **Do ustawienia:** przełącznik w oknie Setupu i w ustawieniach oraz czas, przez jaki program czeka na Setup (`setup_live_update`, `setup_live_wait_minutes`; `/SIACLOSE`, `--close`).
-- **Od następnej aktualizacji:** działający program musi mieć wersję 4.1.6 lub nowszą. Przejście na 4.1.6 przez Setup zamknie go ostatni raz.
+- **Od następnej aktualizacji:** działający program musi mieć wersję 1.7.3 lub nowszą. Przejście na 1.7.3 przez Setup zamknie go ostatni raz.
 
-## [4.1.5] – 2026-12-22
+## [1.7.2] – 2026-12-22
 
 ### Naprawiono – Gry działają dalej przy zmianie okna
 - **Koniec fałszywego alarmu po zmianie:** tuż po ponownym uruchomieniu, aktualizacji lub zmianie między nowym a klasycznym oknem Steam pokazuje jeszcze gry poprzedniego programu. Następny program brał je za gry na innym urządzeniu i zatrzymywał wszystko. Oba programy zapisują teraz własne gry (`own_games.json`) i je rozpoznają.
 
-## [4.1.4] – 2026-12-22
+## [1.7.1] – 2026-12-22
 
 ### Nowość – Okno aktualizacji z całą listą zmian
 - **Koniec z pustą aktualizacją:** nowe wydanie jest na GitHubie 10 do 30 minut wcześniej niż jego pliki dla Windows. W tym czasie program mógł zaproponować tylko stronę pobierania. Teraz bierze najnowszą gotową wersję, informuje, że budowana jest jeszcze nowsza, i sam sprawdza ponownie.
@@ -738,14 +866,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Do ustawienia:** brać gotową wersję, czekać na najnowszą albo brać ją, gdy tylko jest jej plik, jak często sprawdzać, język listy zmian oraz czy pokazywać drugi program i nowe testy (`update_*` w `config.json`).
 - **Wydania pojawiają się, gdy są gotowe:** nowe wydanie jest na GitHubie oznaczone jako wstępne, dopóki nie ma wszystkich plików dla Windows. Dzięki temu także starsze wersje programu nie widzą go za wcześnie.
 
-## [4.1.3] – 2026-12-22
+## [1.7.0] – 2026-12-22
 
 ### Naprawiono – Funkcje, które sobie przeszkadzały
 - **Karty kolekcjonerskie znów dostają miejsce:** przy *wspólnych miejscach* czas gry zajmował wszystkie, a uruchomienie kart czekało bez końca. Teraz gra z czasu gry ustępuje miejsca.
 - **Wyłączenie *wspólnych miejsc* działa od razu:** nadmiarowe gry się zatrzymują. Wcześniej działało dalej do 32, choć zwykły limit był niższy.
 - **Cel zmieniony podczas wczytywania biblioteki:** program pyta ponownie dla nowego celu. Wcześniej gry mogły działać ze starym celem albo bez żadnego.
 
-## [4.1.2] – 2026-12-22
+## [1.6.9] – 2026-12-22
 
 ### Nowość – Gry z rodziny Steam
 - **Widać, czyja jest gra:** gry pożyczone od rodziny Steam pojawiają się teraz w bibliotece razem z właścicielem. Tabela pokazuje, kto ile posiada, udostępnia i pożycza oraz w które twoje gry rodzina nie może grać i dlaczego.
@@ -753,7 +881,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Zmienione działanie:** zainstalowane pożyczone gry działały dotąd niezauważenie. Teraz czekają na twoją zgodę. Pojedynczą grę zawsze można uruchomić ręcznie.
 - **Tylko odczyt:** program nikogo nie zaprasza, nikogo nie usuwa i niczego nie zatwierdza. Potrzebuje logowania do Steam, a Steam nie podaje, kto właśnie gra. Na razie sprawdzone tylko z udawanymi odpowiedziami, nie z prawdziwą rodziną.
 
-## [4.1.1] – 2026-12-22
+## [1.6.8] – 2026-12-22
 
 ### Nowość – Uzupełnianie brakujących obrazków gier
 - **Obrazki tam, gdzie ich nie było:** Steam trzyma obrazki nowszych gier pod nowym rodzajem adresu, dlatego we Flutterze pozostawały puste. Oba programy sprawdzają teraz adres w Steam, bez klucza.
@@ -763,20 +891,20 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 ### Zmieniono – Kody QR
 - **Oficjalny pakiet zamiast kopii:** kod QR dla telefonu pochodzi teraz z pakietu `qrcodegen` 1.8.0 (Project Nayuki, MIT), a nie z kopii w naszym kodzie źródłowym. Kod wygląda tak samo jak wcześniej.
 
-## [4.0.9] – 2026-12-22
+## [1.6.6] – 2026-12-22
 
 ### Dodano – Wykorzystuj wolne miejsca osiągnięć na czas gry
 - **Wspólne miejsca (czas gry + osiągnięcia):** Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, wstrzymywanych jest tyle gier, ile trzeba, osiągnięcia są odblokowywane, a miejsce wraca. Oba tryby muszą działać.
 - **Domyślnie wyłączone, wszystko można ustawić:** liczba miejsc, która gra ustępuje (domyślnie najdalsza od celu), od ilu czekających gier, ochrona gier prawie ukończonych, po jakim czasie miejsce wraca oraz osobny limit dla powolnego odblokowywania. Kilka gier z osiągnięciami naraz pożycza tyle samo miejsc. Wstrzymane gry ruszają pierwsze (`slot_share*` w `config.json`).
 
-## [4.0.8] – 2026-12-22
+## [1.6.5] – 2026-12-22
 
 ### Dodano – Najszybsze 100 %, szukanie poradników i osiągnięcia w czasie
 - **Która gra jest prawie ukończona?** *Najszybsze 100 % …* w przeglądzie i w statystykach układa nieukończone gry według tego, ile jeszcze zostało, na podstawie światowych wskaźników odblokowań brakujących ci osiągnięć. Wysiłek to liczba punktów do porównywania gier, a nie liczba godzin.
 - **Poradnik do każdego osiągnięcia:** *Szukaj poradnika* otwiera wyszukiwanie dokładnie tego osiągnięcia na Steam, w Google, DuckDuckGo, Bing, YouTube lub pod własnym adresem. Klasyczne okno Pythona też ma ten przycisk; lista i wykres są tylko w nowym oknie i we Flutterze.
 - **Osiągnięcia w czasie:** wykres słupkowy w statystykach pokazuje twoje odblokowania na dzień, tydzień, miesiąc lub rok, z najlepszym dniem i dniami z rzędu. Z kluczem API daty pochodzą ze Steam, bez klucza z plików klienta Steam na tym komputerze. Wszystkie opcje są w ustawieniach (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
-## [4.0.7] – 2026-12-22
+## [1.6.4] – 2026-12-22
 
 ### Dodano – Idle tak długo, jak trwa ukończenie gry
 - **Nowy cel:** Każda gra działa, aż osiągnie czas potrzebny do jej ukończenia: fabuła, fabuła z dodatkami albo 100 %. Można to dopasować procentem, dodatkowymi godzinami oraz dolną i górną granicą.
@@ -784,7 +912,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Nowa kolumna:** Biblioteka pokazuje ten czas obok rozegranych godzin, gdy tylko jest znany. Można po nim sortować, wyszukiwać i go wyłączyć.
 - **Warto wiedzieć:** Część IGDB sprawdzono na podrobionych odpowiedziach, jeszcze nie z prawdziwym kluczem. Gry bez czasu są pomijane albo używają stałego docelowego czasu gry, jak wolisz. Opcje: `beat_*` w `config.json`.
 
-## [4.0.6] – 2026-12-22
+## [1.6.3] – 2026-12-22
 
 ### Dodano – Zrzuty ekranu i pliki Warsztatu w jednym oknie
 - **Wszystkie zrzuty na tym komputerze:** ułożone według gier, z podglądem, wyszukiwaniem, filtrami i rozmiarem. Nazwy gier pochodzą z twojego komputera, więc działa to też offline.
@@ -796,7 +924,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 ### Naprawiono
 - **Instalator dla Linuksa:** animowane okno otwiera się teraz na każdym komputerze, a nie tylko na tym, na którym powstało.
 
-## [4.0.5] – 2026-12-22
+## [1.6.2] – 2026-12-22
 
 ### Dodano – Pomocnik wydarzeń Steam
 - **Co trwa i co zostało:** *Ustawienia → Wydarzenia Steam* pokazuje bieżącą wyprzedaż Steam, ile jej darmowych przedmiotów już masz, co zrobiono dzisiaj oraz terminy kolejnych wyprzedaży, festiwali i Next Fest.
@@ -804,7 +932,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Nigdy pieniądze, punkty ani głosy:** nic nie jest kupowane, żadne punkty nie są wydawane, a twój głos w Steam Awards pozostaje twój. Gry z kolejki liczą się potem jako obejrzane. Jeśli Steam coś zmieni, program to powie i przestanie, zamiast zgadywać.
 - **Wiele opcji** w *Zaawansowane*: która kolejka, ile dziennie, przerwa, godzina, jakie wiadomości, ile dni wcześniej (`event_*` w `config.json`). Oba programy dzielą postęp, nic nie dzieje się dwa razy. Sprawdzono na symulowanym Steamie; kroki wymagające logowania nie działały jeszcze na prawdziwym koncie.
 
-## [4.0.4] – 2026-12-22
+## [1.6.1] – 2026-12-22
 
 ### Dodano – Karty kolekcjonerskie, ekwipunek i rynek społeczności w jednym oknie
 - **Ekwipunek i rynek** (obok kart kolekcjonerskich): wszystkie twoje przedmioty Steam z najtańszą ofertą, kwotą po opłatach Steam, wartością w klejnotach i podpowiedzią, czy bardziej opłaca się sprzedaż, czy klejnoty. Przy odznakach widać, których kart brakuje i ile kosztują. Twoje oferty są porównywane z najtańszą.
@@ -812,7 +940,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Zdobywanie kart w twojej kolejności:** siedem kolejności (najmniej kart do zdobycia, najmniej grane, losowo …) i opcjonalna rozgrzewka, w której najpierw wiele gier działa obok siebie, aż ich karty mogą wypaść.
 - **Do ustawienia:** reguła ceny, najniższa cena, przerwy, limity i więcej (`market_*`, `cards_order`, `cards_warmup_*` w `config.json`). Sprawdzone na przykładowych danych, jeszcze nie przy prawdziwej sprzedaży na Steam.
 
-## [4.0.3] – 2026-12-22
+## [1.6.0] – 2026-12-22
 
 ### Nowość – Jeden animowany Setup dla Linuksa
 - **Jeden plik zamiast dwóch:** `…-Linux-Setup.run` zawiera oba programy dla x86_64 i ARM64 i sam wybiera właściwe. Wcześniej był osobny plik do pobrania dla każdego procesora.
@@ -820,7 +948,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Działa też bez niego:** bez pulpitu, bez GTK 3 lub gdy okno się nie otworzy, włącza się proste menu. `--yes`, `--all`, `--python` i `--flutter` działają jak dotąd, `--classic` wybiera proste menu.
 - **Porządniej:** odinstalowanie w Linuksie usuwa teraz także skrót z pulpitu, a Setup nie zrywa już połączenia asystenta AI.
 
-## [4.0.2] – 2026-12-21
+## [1.5.9] – 2026-12-21
 
 ### Dodano – Przełączanie między własnymi kontami Steam bez hasła
 - **Jedno kliknięcie zamiast logowania:** *Ustawienia → Konta Steam* pokazuje konta, które Steam na tym komputerze już pamięta. Program zatrzymuje to, co działa, zamyka Steam, ustawia drugie konto i uruchamia Steam ponownie. Hasła nigdy nie są odczytywane, wymagane ani zapisywane.
@@ -828,7 +956,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Nic nie ginie:** oba ustawienia Steam są zapisywane w kopii przed każdą zmianą i przywracane w razie błędu, zmiana przerwana awarią zostanie dokończona przy następnym uruchomieniu, a potem program sprawdza, kto naprawdę jest zalogowany.
 - **Po zmianie** domyślnie nic się nie uruchamia; na życzenie to, co działało wcześniej, albo to, co ostatnio działało na tym koncie. W *Zaawansowane*: czasy oczekiwania, liczba kopii, tryb offline, uruchamianie Steam zminimalizowanego, nazwy logowania (`account_*` w `config.json`).
 
-## [4.0.0] – 2026-12-21
+## [1.5.7] – 2026-12-21
 
 ### Nowość – Zapisy gry zwykłym językiem, menu kodów i mody
 - **Pieniądze zamiast krzaczków:** pieniądze, doświadczenie, ciastka czy orby są zwykłymi wartościami z szybkimi przyciskami (+1 000 000, ×10, Maks.) i gotowymi kodami, np. „napraw wszystko” albo „wszystkie umiejętności”. Pierwsze gry: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
@@ -836,7 +964,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Mody z ich własnego repozytorium GitHub:** instalowane, aktualizowane i usuwane jednym kliknięciem, jako pierwszy Buckshot Mod Menu. Instalator rusza tylko wtedy, gdy jego suma kontrolna zgadza się z podaną przez GitHub.
 - **Tylko offline:** gry sieciowe i gry z anti-cheatem pozostają zablokowane. Każdy zapis jest kopiowany przed zmianą i ponownie czytany po niej. Wartości z gier o ciężarówkach sprawdzono na prawdziwych zapisach, ale jeszcze nie w uruchomionej grze. Opcje: `cheats_*` w `config.json`, także własne opisy gier.
 
-## [3.9.9] – 2026-12-21
+## [1.5.6] – 2026-12-21
 
 ### Nowość – Asystenci AI w obu programach, z prawdziwą wtyczką Claude
 - **Także we Flutterze:** program Flutter ma teraz ten sam interfejs AI co program Python, z tymi samymi zasadami: tylko ten komputer, własny klucz, sterowanie domyślnie wyłączone, osiągnięcia dopiero po Twoim *tak*.
@@ -846,28 +974,28 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Wiersz stanu, `/sia-reload`, odporność na aktualizacje:** Claude Code pokazuje *Steam Idle Automation wczytany i działa* z małym przeglądem (17 języków, opcje przez `/sia-bar`). `/sia-reload` odzywa się do programu, a Claude na żywo, w Twoim języku, komentuje, co działa. Wtyczka i rozszerzenie przetrwają aktualizację, same łączą się ponownie i objaśniają program Claude'owi, który go nie zna.
 - **Czytelniejsza strona wydania:** obok każdej platformy tabela pobierania ma pole dla Setupu i pole dla wersji Portable, z linkami i krótkim opisem. Każdy program i aplikacja na telefon znów mają własną sekcję; jeśli nie ma tam nic nowego, mówi o tym jedno zdanie.
 
-## [3.9.7] – 2026-12-21
+## [1.5.4] – 2026-12-21
 
 ### Dodano – Tempo odblokowywania jak przy prawdziwej grze
 - **Kolejność i przerwy według światowych wskaźników odblokowań:** najpierw częste osiągnięcia, a im rzadsze następne, tym dłuższa przerwa. Ustawiasz godziny na grę albo średnią liczbę minut na osiągnięcie.
 - **Albo jak w publicznym profilu znajomego:** ta sama kolejność i te same przerwy co w jego czasach odblokowań, w razie chęci szybciej. Osiągnięcia, których znajomy nie ma, i gry, których profil nie pokazuje, idą według wskaźników światowych albo pozostają zablokowane – wybór należy do ciebie.
 - **Domyślnie wyłączone, każda wartość do ustawienia:** nowa grupa *Tempo odblokowywania (jak przy graniu)* w ustawieniach z losowym odchyleniem, najkrótszą i najdłuższą przerwą oraz podglądem na żywo (`ach_pace_*` w `config.json`). Lista wykluczeń nadal obowiązuje, zatrzymany przebieg rusza później dalej, a Steam jak zawsze pokazuje prawdziwą datę odblokowania.
 
-## [3.9.6] – 2026-12-21
+## [1.5.3] – 2026-12-21
 
 ### Dodano – Kolekcje, które same się wypełniają według reguł
 - **„Wszystkie dema”, „wszystkie ze 100 % osiągnięć”, „wszystko z oceną od 90 %”:** w *🏷 Uporządkuj kolekcje* każda reguła utrzymuje jedną kolekcję Steam – albo po jednej na gatunek, główny tag, ocenę, rodzaj, rok wydania lub twórcę.
 - **Szablony i edytor reguł:** 11 gotowych reguł w *Z szablonu* albo własne z 23 warunków (rodzaj, gatunek, tagi, ocena, osiągnięcia, czas gry, cena, Steam Deck, własne kolekcje …), łączonych przez „wszystkie” lub „co najmniej jeden”. Najmniejszy rozmiar, „tylko 20 najlepszych” i wyjątki są w *Zaawansowane*; liczba pasujących gier widoczna jest na żywo.
 - **Nic bez podglądu i kopii zapasowej:** podgląd wymienia każdą grę, która dochodzi (＋) lub odpada (−), zapisywane są tylko zmienione kolekcje, a kopia jest najpierw porównywana z oryginałem. Dopóki brakuje danych ze sklepu, zapis jest zablokowany. Twoje własne kolekcje nigdy nie są ruszane.
 
-## [3.9.5] – 2026-12-21
+## [1.5.2] – 2026-12-21
 
 ### Dodano – Pauza, gdy grasz na innym urządzeniu
 - **Idle wstrzymuje się, gdy gra działa na Twoim Steam Decku, laptopie lub drugim komputerze,** i rusza dalej dwie minuty po jej zamknięciu. Gry idlowane przez ten program nigdy się nie liczą, choć Steam też pokazuje je jako „w grze”.
 - **Dwa źródła:** Twoje zalogowane urządzenia Steam (logowanie Steam; podaje nazwę urządzenia i działa nawet wtedy, gdy na Decku działa dokładnie ta gra, która jest tu idlowana) oraz profil Steam (klucz Web API, profil publiczny). Brak odpowiedzi nigdy nie oznacza „nie gra”.
 - **Konfigurowalne** w *Ustawienia → Granie na innym urządzeniu*: pauza lub tylko dziennik, osobno dla funkcji (czas gry, osiągnięcia, karty), odstęp sprawdzania, czas oczekiwania, zachowanie przy braku odpowiedzi Steam, gry spoza Steam, urządzenia, które się nie liczą. *Sprawdź teraz* pokazuje, co zgłasza Steam. Wszystkie opcje w `config.json` (`other_device_*`).
 
-## [3.9.4] – 2026-12-21
+## [1.5.1] – 2026-12-21
 
 ### Dodano – Filtr dokładny dla Free Packages
 - **Filtrowanie według ocen, tagów i języka:** Free Packages można zawęzić według minimalnej oceny (udział pozytywnych recenzji, minimalna liczba recenzji), tagów chcianych i niechcianych oraz języków, w razie potrzeby tylko z pełnym dubbingiem. W DLC i demach bez własnych recenzji liczy się ocena gry podstawowej. Nic nie przepada: poluzuj filtr, a tytuły wrócą od razu.
@@ -876,16 +1004,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Po aktualizacji:** katalog jednorazowo pyta Steam o języki wszystkich tytułów (około 25 minut w tle). Wszystkie opcje są w `config.json` (`free_*`).
 - **Przejrzystsza strona wydania:** każda platforma ma jeden wiersz z polem Setup i polem Portable. Nowość: jeden plik `…-Portable.zip` na platformę z oboma programami. Pliki dla Maca i iPhone'a pojawiają się po wydaniu.
 
-## [3.9.3] – 2026-12-21
+## [1.5.0] – 2026-12-21
 
 ### Naprawiono – Okno aktualizacji i aktualizacja jednym kliknięciem
 - **Okno aktualizacji pokazuje wszystkie nowości:** najpierw zmiany dotyczące obu programów, potem własne. Wcześniej pokazywało tylko własną sekcję – a tam zwykle było „Brak własnych zmian”.
 - **Aktualizacja jednym kliknięciem także przy instalacji „dla wszystkich użytkowników”:** w *Program Files* program nie może zmieniać własnych plików, więc wbudowany aktualizator się poddawał i pobierał tylko Setup. Teraz Windows pyta raz, czy zmiany są dozwolone (*Tak*), pliki są podmieniane w kilka sekund i program uruchamia się ponownie – bez Setup, a uruchomione gry działają dalej. *Nie* niczego nie zmienia. Plik aktualizacji jest przed podmianą sprawdzany jeszcze raz (SHA-256).
 - **Koniec z „program jest uruchomiony, zamknij go”:** tam, gdzie Setup jest nadal potrzebny, program najpierw się zamyka, a potem go uruchamia; Setup czeka zamiast pytać. Zupełnie nowe wydanie, którego plik aktualizacji jest jeszcze wysyłany, zostanie zaproponowane, gdy tylko plik się pojawi.
 - **Połączona aplikacja AI nie liczy się już jako „program jest uruchomiony”:** Claude Desktop i podobne aplikacje trzymają otwarty mały, niewidoczny mostek (`SteamIdleAutomation.exe --mcp`). Setup brał go za program, a po jego zamknięciu aplikacja AI zgłaszała błąd. Teraz pozostaje połączony podczas aktualizacji jednym kliknięciem i podczas Setup, a potem działa dalej.
-- **Przy przejściu z 3.9.2 lub starszej:** stara wersja aktualizuje się jeszcze po staremu, więc instalacja „dla wszystkich użytkowników” potrzebuje Setup ostatni raz.
+- **Przy przejściu z 1.4.9 lub starszej:** stara wersja aktualizuje się jeszcze po staremu, więc instalacja „dla wszystkich użytkowników” potrzebuje Setup ostatni raz.
 
-## [3.9.2] – 2026-12-21
+## [1.4.9] – 2026-12-21
 
 ### Dodano – Karta Wyszukiwarka sklepu
 - **Przeszukiwanie całego katalogu Steam:** nowa główna karta przeszukuje offline wszystkie zapisane aplikacje sklepu – filtry typu, ceny, rabatu, liczby osiągnięć, oceny i liczby recenzji, daty wydania, platform, Steam Deck, tagów, kategorii, dewelopera i wydawcy oraz wiersz wyszukiwania (`trofea>=5000 cena<=2`).
@@ -894,7 +1022,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Po aktualizacji:** katalog jednorazowo pyta Steam o nowe pola (recenzje, data wydania, platformy, tagi; około 25 minut w tle). Nazwy tagów pochodzą ze Steam i są przechowywane 7 dni.
 - **Testy:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
 
-## [3.9.0] – 2026-12-21
+## [1.4.7] – 2026-12-21
 
 ### Dodano – Zapisy gier mają własną kartę
 - **Nowa karta główna *💾 Zapisy gier*:** każda gra z biblioteki na jednej liście, obok zapisy znalezione na tym PC (foldery Steam Cloud i lokalizacje Ludusavi): źródło, pliki, rozmiar, ostatnia zmiana i dotychczasowe kopie. Szukaj po nazwie lub AppID, pokazuj wszystkie gry, tylko z zapisami albo tylko bez, i sortuj po nazwie, ostatniej zmianie, rozmiarze lub AppID – niezależnie od tego, co jest idlowane.
@@ -902,7 +1030,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Prawy przycisk na liście gier:** *✏ Edytuj zapis…* od razu otwiera edytor tej gry, *🗂 Zapisy gier …* otwiera okno kopii z już zaznaczoną grą.
 - **Opcje w „Zaawansowane”, zalecane wartości domyślne:** szukaj automatycznie po otwarciu karty, pokazuj też zapisy gier spoza biblioteki, pokazuj kopie i co robi podwójne kliknięcie (edycja, lokalizacje, folder, kopia; w programie Flutter długie naciśnięcie). Zapisywane w `config.json` (`savetab_*`).
 
-## [3.8.9] – 2026-12-21
+## [1.4.6] – 2026-12-21
 
 ### Zmienione – Pamięć podręczna i katalog Steam w jednym miejscu
 - **Wszystko w jednej grupie:** *Motywy i ustawienia → Pamięć podręczna i katalog Steam* zawiera teraz folder i miejsce przechowywania pamięci podręcznej, katalog Steam (aktualizuj, odbuduj, ceny), sprawdzanie profilu Steam, statystyki katalogu (rozwijane, bez osobnego okna) i listę wszystkich pamięci podręcznych – ponumerowane od ① do ⑤, każde z krótkim wyjaśnieniem. Kliknięcie pamięci na liście pokazuje, co zawiera i kiedy się zapełnia. Reguły odświeżania, pojedyncze pamięci i tempo są w sekcji *Zaawansowane*.
@@ -910,7 +1038,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Nowe opcje:** co jest sprawdzane (*tylko moja biblioteka* albo *najpierw moja biblioteka, potem reszta katalogu* – zalecane) oraz przerwa między dwiema stronami sklepu (1–60 s, zalecane 2). Obie zapisywane w `config.json` (`profile_scan_scope`, `profile_page_delay`).
 - **Mało wpisów w „Szczegółach aplikacji” to norma:** ta pamięć zapełnia się tylko w razie potrzeby przy odbieraniu darmowych pakietów i tylko dla aplikacji, na które katalog nie zna odpowiedzi (np. gra bazowa moda). Wyjaśnienie teraz to mówi.
 
-## [3.8.8] – 2026-12-21
+## [1.4.5] – 2026-12-21
 
 ### Naprawiono – Free Packages pokazywało niewydane gry
 - **Około 4600 martwych pozycji mniej:** pełny katalog Steam dodawał do listy Free Packages każdą aplikację, którą Steam nazywa „darmową” – także tysiące gier zapowiedzianych jako *Wkrótce* i nigdy niewydanych. Nie ma dla nich nic do dodania do konta, dlatego lista urosła z około 24 700 do około 29 400, choć filtr dem był wyłączony (dem nie było). Katalog zapisuje teraz także stan wydania; niewydane aplikacje zostają w pamięci podręcznej i same pojawiają się w Free Packages w dniu wydania – bez nowego skanu.
@@ -918,73 +1046,73 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Po aktualizacji:** katalog raz pyta Steam o stan wydania swoich darmowych aplikacji (kilka minut, w tle); do tego czasu te dodatki z katalogu są pomijane.
 - **Testy:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
 
-## [3.8.5] – 2026-12-21
+## [1.4.2] – 2026-12-21
 
 ### Dodano – Nowa natywna aplikacja na iPhone'a z Liquid Glass
 - **Natywna aplikacja na iPhone'a:** pilot na iPhone'a to teraz prawdziwa aplikacja SwiftUI zamiast wersji Flutter. Na iOS 26 używa Liquid Glass od Apple (szklane karty, które się łączą, szklane przyciski, pasek kart zmniejszający się przy przewijaniu, pasek stanu nad kartami); iOS 17 i 18 mają szkło matowe. Instalacja na starej aplikacji zachowuje sparowane komputery. Szczegóły: [dziennik zmian aplikacji mobilnej](CHANGELOG-Mobile.md).
 - **Nowa ikona w każdym stylu:** jasna, ciemna, barwiona i szklane ikony iOS 26 (przezroczysta i barwiona), w formacie Icon Composer od Apple.
 - Programy na PC się nie zmieniają. Klasyczna wersja Flutter na iPhone'a zostaje w ZIP-ie All-Files (`-iOS-Flutter-classic.ipa`), Android zachowuje aplikację Flutter.
 
-## [3.8.4] – 2026-12-21
+## [1.4.1] – 2026-12-21
 
 ### Dodano – Edytor zapisów gier
 - **Zmiana wartości w zapisach:** w oknie zapisów wybierz grę → *✏ Edytuj zapis…*. Edytor pokazuje pliki zapisów (Steam Cloud i miejsca z Ludusavi, klucze rejestru w Windows) i otwiera JSON, INI/CFG, XML, plist (XML i binarny), SQLite, PlayerPrefs Unity w rejestrze oraz zapisy spakowane gzip/zlib w ich własnym formacie; resztę otwiera widok szesnastkowy z wyszukiwaniem liczb (8–64 bity, float, double) i tekstu. Zmieniane są tylko edytowane wartości – reszta pliku zostaje bajt w bajt taka sama.
 - **Domyślnie bezpiecznie:** każdy plik jest kopiowany przed zapisem (*Cofnij* przywraca ostatnią kopię), edytor przerywa, gdy gra w międzyczasie zmieniła plik, zapis jest atomowy, a zmiany są wypisywane przed zapisaniem. Szukanie i zamiana działają na nazwach i wartościach (wielkość liter, wyrażenia regularne, cała wartość).
 - **22 opcje, zalecane wartości domyślne:** kopie na grę, pełna kopia ZIP, kontrola typów, limity rozmiaru, szerokość hex, kolejność bajtów, wcięcie JSON, kodowanie tekstu, rejestr, własne reguły formatów (`sav=json; dat=hex`) – widok podstawowy plus „Zaawansowane”, wszystko w `config.json`.
 
-## [3.8.2] – 2026-12-21
+## [1.3.9] – 2026-12-21
 
 ### Dodano – Zapisy gier poza Steam Cloud (baza Ludusavi)
 - **Zapisy z otwartego manifestu Ludusavi:** okno zapisów znajduje teraz także zapisy poza Steam Cloud – AppData, Dokumenty, folder gry, pliki ustawień i (w Windows) klucze rejestru. Ścieżki pochodzą z [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; dane z PCGamingWiki, CC BY-NC-SA 3.0), pobieranego na żądanie (ok. 18 MB, ~34 000 gier Steam), trzymanego w bazie pamięci podręcznej i aktualizowanego raz w tygodniu tylko po zmianie (ETag).
 - **Kopie przechodzą między komputerami:** każde miejsce jest zapisywane z przenośną ścieżką (`<winAppData>/Gra`, `<base>/saves` …), więc przywracanie na innym PC, innym użytkowniku lub dysku trafia we właściwe miejsce. Przed każdym przywróceniem obecny stan jest najpierw zapisywany; nieistniejące miejsca są pomijane i liczone.
 - **Wiele opcji, zalecane wartości:** które gry, miejsca save/config, inne systemy, prefiksy Proton, rejestr, własny folder chmury Steam, hamulce bezpieczeństwa, dodatkowe foldery gier, własny adres manifestu, wczytanie pliku offline. Widok podstawowy plus „Zaawansowane”.
 
-## [3.8.1] – 2026-12-21
+## [1.3.8] – 2026-12-21
 
 ### Dodano – Harmonogramy idlowania: sam decydujesz, kiedy działa każda funkcja
 - **Reguły dla każdej funkcji:** *Ustawienia → Harmonogramy idlowania* przyjmuje dowolnie wiele reguł (do 50). Każda ma dni tygodnia, okno czasowe co do minuty (także przez północ lub cały dzień), funkcje, których dotyczy (czas gry, osiągnięcia, karty kolekcjonerskie, Free Packages), *zezwól* lub *zablokuj*, opcjonalny okres (np. do `2026-12-22 20:00`) i opcjonalnie mniej gier naraz. Reguła blokująca zawsze wygrywa. Szablony (noce, dni robocze, weekend, blokada wieczorem) to tylko propozycje – nic nie jest narzucone.
 - **Dla każdej funkcji:** co dzieje się poza dozwolonym czasem – pauza i dalej później (zalecane), całkowite zatrzymanie albo dalsza praca i tylko pokazanie planu – oraz czy funkcja sama startuje na początku swojego czasu. Status na żywo pokazuje dla każdej funkcji, czy może teraz działać i kiedy to się zmieni; każda zmiana trafia do dziennika.
 - Oba programy czytają te same klucze w `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): plan z jednego programu działa też w drugim.
 
-## [3.8.0] – 2026-12-21
+## [1.3.7] – 2026-12-21
 
 ### Dodano – Edytor statystyk i osiągnięć
 - **Edycja statystyk jak w SAM / SGI:** prawy klik na grze → *Edytuj statystyki*. Każda statystyka gry (liczby całkowite, dziesiętne, średnie) jest pokazana z wartością, wartością domyślną i limitami. Nowe wartości są sprawdzane według zasad samej gry (min./maks., „może tylko rosnąć”, największy skok na zapis), a bardzo duże zmiany są oznaczane przed zapisem. Każdy zapis tworzy kopię zapasową, którą można przywrócić; opcjonalny przycisk *Zresetuj wszystko* (domyślnie wyłączony) resetuje wszystkie statystyki, na życzenie także osiągnięcia.
 - **Rozszerzone okno osiągnięć:** zaznacz wszystko / odwróć / nic, przycisk do statystyk i nowe opcje: pytaj przed odblokowaniem lub zablokowaniem, wczytuj globalne procenty, filtr przy otwarciu, zmieniaj mimo to chronione osiągnięcia.
 - **Wszystko szczegółowo ustawiane:** 20 ustawień w nowej karcie *Edytor statystyk i osiągnięć* (codzienne przełączniki plus *Zaawansowane*), wszystkie zapisane w `config.json`. Nic nie jest narzucone – wartości domyślne są tylko oznaczone jako zalecane.
 
-## [3.7.9] – 2026-12-21
+## [1.3.6] – 2026-12-21
 
 ### Dodano – szyfrowanie AES-256 w każdym systemie + paczka przeprowadzki
 - **Wszystkie sekrety jako AES-256-GCM w Windows, macOS i Linux:** klucz Steam Web API, parowanie telefonu, klucz AI, klucz IsThereAnyDeal i zapamiętane logowanie do Steam są zapisywane jako wartości `sia1:` (AES-256-GCM z jednym losowym kluczem głównym). Do sejfu systemu trafia tylko klucz główny: Windows DPAPI, pęk kluczy macOS, Secret Service w Linuksie (pęk kluczy GNOME/KWallet); bez sejfu plik klucza czytelny tylko dla twojego użytkownika (ustawienia to mówią). Na co dzień nikt nie wpisuje hasła. Stare wartości `dpapi1:` są po cichu przestawiane.
 - **Logowanie do Steam trafia do config.json (zaszyfrowane):** ciasteczka trzymane dotąd w Menedżerze poświadczeń Windows przechodzą jednorazowo do `config.json` jako wartości `sia1:`, a stary wpis jest usuwany – tak samo w każdym systemie.
 - **Paczka przeprowadzki:** *Ustawienia → Szyfrowanie i przeprowadzka* tworzy plik `.siapack` ze wszystkimi sekretami (i certyfikatem pilota w telefonie), chroniony wybranym przez ciebie hasłem (Argon2id 64 MiB + AES-256-GCM, tylko sprawdzone biblioteki). Zaimportuj go na nowym PC lub koncie Windows; paczka z jednego programu otwiera się w drugim.
 
-## [3.7.8] – 2026-12-21
+## [1.3.5] – 2026-12-21
 
 ### Dodano – Wypróbowanie nowej wersji przed wydaniem
 - **Instalator podglądowy dla każdego pull requesta:** nowy workflow buduje instalator Windows z oboma programami (x64), gdy tylko pull request zostanie otwarty lub zaktualizowany, równolegle z testami. Około 15 minut później można go zainstalować i wypróbować, zamiast dopiero po testach, scaleniu i całym wydaniu. Instalator samego wydania nadal zawiera obie architektury (x64 i ARM64).
 
-## [3.7.7] – 2026-12-21
+## [1.3.4] – 2026-12-21
 
 ### Naprawiono – Zarządzanie pamięcią podręczną pokazuje na żywo poprawne liczby
 - **Tabela pamięci podręcznych na żywo:** *Ustawienia → Zarządzanie pamięcią podręczną* odświeża się co 2 sekundy, dopóki jest widoczne (wpisy, rozmiar, „w toku …”), zamiast tylko przy otwarciu. *Wpisy* liczy pakiety wyszukiwania Free Packages (nie zapisane obok liczby osiągnięć), a *Rozmiar* liczy każdy wiersz. Wybrana opcja *Zapisuj pamięci podręczne* jest wyraźnie oznaczona w ciemnym motywie, a wpisana reguła odświeżania zostaje przy pamięci, dla której ją wpisano, nawet po natychmiastowym kliknięciu innej.
 - **Pamięć Free Packages ze wszystkimi rodzajami, DB Browser widzi wszystko:** wyszukiwanie w Sklepie działa raz na rodzaj (gry, DLC, oprogramowanie, mody, ścieżki dźwiękowe, dema – najpierw wyświetlane), więc pamięć zna rodzaj każdego elementu, a filtr wybiera tylko to, co jest pokazane: włączenie dem pokazuje je od razu, bez nowego skanu. Wyszukiwania zapisane przez starsze wersje (rodzaje wymieszane) są raz skanowane ponownie. Oba programy przenoszą dziennik WAL SQLite do `steam_cache.db` po każdym zapisie i przy wyjściu, aby DB Browser for SQLite znalazł dane w samym pliku.
 - **Odświeżanie nigdy nie usuwa:** *Odśwież* / *Odśwież wszystko* zachowują każdą pamięć – lista Free Packages zostaje, a Sklep jest przechodzony ponownie, by dodać nowości; samouzupełniające się pamięci (szczegóły aplikacji, ceny, tagi, rodzaje licencji) zachowują wpisy i są tylko uznawane za stare. Tylko *Usuń* opróżnia pamięć, pojedynczo lub wszystkie.
 
-## [3.7.6] – 2026-12-21
+## [1.3.3] – 2026-12-21
 
 ### Zmieniono – Oba programy zawsze dostarczają najnowszy SQLite
 - **Najnowszy SQLite wszędzie:** aplikacja Flutter kompiluje teraz SQLite z oficjalnego źródła (`third_party/sqlite`, SQLite 3.55.0) zamiast gotowej biblioteki, a aplikacja Python dla Windows dostarcza oficjalny `sqlite3.dll` tej samej wersji zamiast tego z Pythona (3.49.1). Nowe sprawdzenie porównuje to z sqlite.org przy każdym pull requeście, a kompilacja odrzuca program dla Windows ze starszym SQLite.
 - **Widoczna wersja, zadbana baza:** *Ustawienia → Zarządzanie pamięcią podręczną* pokazuje wersję SQLite i format bazy. Gdy aktualizacja przynosi nowszy SQLite, oba programy raz sprawdzają `steam_cache.db` (`quick_check`) i pozwalają SQLite ją zoptymalizować (`optimize`); pliku nigdy nie trzeba konwertować. Kompilacja instalatora macOS ponawia próbę, gdy Mac odpowiada „Resource busy”.
 
-## [3.7.5] – 2026-12-21
+## [1.3.2] – 2026-12-21
 
-### Naprawiono – Pobrania dla Windows z wersji 3.7.4 znów są kompletne
-- **Pełne wydanie dla Windows:** wersja 3.7.4 ukazała się bez instalatora Windows i bez aplikacji Flutter dla Windows, ponieważ testy Flutter w Windows nie mogły usunąć folderów tymczasowych, dopóki `steam_cache.db` był otwarty (Windows blokuje otwarte pliki). Testy najpierw zamykają teraz bazę danych, a każdy pull request uruchamia testy Flutter także w Windows, więc wychodzi to przed wydaniem. Same programy się nie zmieniają: 3.7.5 to 3.7.4 ze wszystkimi plikami do pobrania.
-- **Aplikacja Python znów się uruchamia:** spakowana aplikacja Python 3.7.4 od razu kończyła się błędem „No module named 'sqlite3'”, bo kompilacja wciąż pomijała SQLite z czasów przed `steam_cache.db`. SQLite znów jest dołączony, a każda kompilacja uruchamia teraz gotowy program z `--self-check` (wszystkie moduły i jeden zapis/odczyt `steam_cache.db`), zanim cokolwiek zostanie wydane.
+### Naprawiono – Pobrania dla Windows z wersji 1.3.1 znów są kompletne
+- **Pełne wydanie dla Windows:** wersja 1.3.1 ukazała się bez instalatora Windows i bez aplikacji Flutter dla Windows, ponieważ testy Flutter w Windows nie mogły usunąć folderów tymczasowych, dopóki `steam_cache.db` był otwarty (Windows blokuje otwarte pliki). Testy najpierw zamykają teraz bazę danych, a każdy pull request uruchamia testy Flutter także w Windows, więc wychodzi to przed wydaniem. Same programy się nie zmieniają: 1.3.2 to 1.3.1 ze wszystkimi plikami do pobrania.
+- **Aplikacja Python znów się uruchamia:** spakowana aplikacja Python 1.3.1 od razu kończyła się błędem „No module named 'sqlite3'”, bo kompilacja wciąż pomijała SQLite z czasów przed `steam_cache.db`. SQLite znów jest dołączony, a każda kompilacja uruchamia teraz gotowy program z `--self-check` (wszystkie moduły i jeden zapis/odczyt `steam_cache.db`), zanim cokolwiek zostanie wydane.
 
-## [3.7.4] – 2026-12-21
+## [1.3.1] – 2026-12-21
 
 ### Dodano – Wszystkie pamięci podręczne w jednym pliku SQLite, zarządzane w ustawieniach
 - **Jeden plik:** każda pamięć podręczna (katalog Steam, sprawdzanie profilu Steam, wyszukiwanie Free Packages, szczegóły sklepu, ceny, tagi, rodzaje licencji) leży teraz w `steam_cache.db` (SQLite) w folderze cache, w tym samym formacie dla obu programów. Zapis obejmuje tylko zmienione wiersze zamiast przepisywać 30-megabajtowy plik JSON. Stare pliki JSON są przejmowane raz i potem usuwane.
@@ -992,27 +1120,27 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Częstotliwość odświeżania dla każdej pamięci:** automatycznie (jak dotąd), nigdy (tylko ręcznie) albo co N minut, godzin lub dni, gdy pamięć jest kompletna – z dolną granicą 60 minut (katalog, sprawdzanie profilu, Free Packages) lub 15 minut, żeby nigdy nie zasypać Steama.
 - **Filtry katalogu od razu, opcja cen:** skan Free Packages od razu pokazuje pasujące wpisy z katalogu (np. dema), a wyszukiwanie w sklepie dodaje resztę. Nowa opcja, domyślnie wyłączona: zapisywanie aktualnej i historycznie najniższej ceny każdej płatnej aplikacji z katalogu. Wiki wyjaśnia, jak przeglądać `steam_cache.db` w DB Browser for SQLite.
 
-## [3.7.3] – 2026-12-21
+## [1.3.0] – 2026-12-21
 
 ### Zmieniono – Każde wdrożenie podaje swoją wersję
-- **Rozróżnialne:** każdy wpis w *Deployments* na stronie GitHub pokazuje teraz swój tag wydania (np. `v3.7.3`) i „Steam Idle Automation v3.7.3” jako opis, zamiast wszystkich nazywać się „release” na „main”.
-- **Koniec z lukami:** jeśli jednego pliku do pobrania nie da się zbudować, wersja i tak zostaje zapisana (oznaczona jako nieudana), zamiast jej brakować. v3.6.5 i v3.6.7, które nie miały wdrożenia, zostały dodane później.
+- **Rozróżnialne:** każdy wpis w *Deployments* na stronie GitHub pokazuje teraz swój tag wydania (np. `v1.3.0`) i „Steam Idle Automation v1.3.0” jako opis, zamiast wszystkich nazywać się „release” na „main”.
+- **Koniec z lukami:** jeśli jednego pliku do pobrania nie da się zbudować, wersja i tak zostaje zapisana (oznaczona jako nieudana), zamiast jej brakować. v1.2.2 i v1.2.4, które nie miały wdrożenia, zostały dodane później.
 
-## [3.7.2] – 2026-12-21
+## [1.2.9] – 2026-12-21
 
 ### Zmieniono – własna biblioteka Steam steamclient64.dll jest teraz wszędzie domyślna
 - **Domyślnie:** oba programy używają teraz własnej biblioteki Steam `steamclient64.dll` (`steamclient.so` / `steamclient.dylib`). Nie wymaga żadnej zainstalowanej gry i jest taka sama dla każdej gry. `steam_api64.dll` z gry jest używana tylko wtedy, gdy nie da się znaleźć biblioteki Steam.
 - **Stare ustawienia się dostosują:** stare ustawienie „Automatycznie” (najpierw DLL z gry) przy pierwszym uruchomieniu samo zmienia się na nowe domyślne.
 - **Opcja debugowania:** `steam_api64.dll` z gry nadal można wybrać do szukania błędów – Python: Ustawienia → *Biblioteka Steam* → „Debug: steam_api64.dll z gry”; Flutter: przełącznik „Debug: steam_api64.dll z gry …” obok testu.
 
-## [3.7.1] – 2026-12-21
+## [1.2.8] – 2026-12-21
 
 ### Naprawiono – Sprawdzanie profilu Steam znów obejmuje cały katalog
 - **Najpierw liczba osiągnięć:** katalog pyta teraz o liczbę osiągnięć zaraz po liście aplikacji, przed szczegółami sklepu. Wcześniej przychodziły na końcu – a kilka odpowiedzi *HTTP 429* ze sklepu lub codzienne odświeżanie ok. 300 000 szczegółów sprawiały, że nigdy nie docierały. Sprawdzanie profilu zostawało przy własnej bibliotece.
 - **Sprawdzanie bez znanej liczby:** gry oznaczone w sklepie jako *Osiągnięcia Steam* są sprawdzane, nawet gdy ich dokładna liczba jest jeszcze nieznana, a sprawdzanie obejmuje cały katalog, gdy tylko liczby dotrą, bez czekania na szczegóły sklepu.
 - **HTTP 429 zwalnia zamiast przerywać:** faza szczegółów czeka 1, 2, 3 … do 5 minut i pyta tylko raz na sekundę zamiast poddawać się po pięciu odmowach; nigdy niepytane aplikacje idą przed tymi, których szczegóły mają dzień.
 
-## [3.7.0] – 2026-12-21
+## [1.2.7] – 2026-12-21
 
 ### Naprawiono – Logowanie do Steam przetrwa aktualizacje i ponowne uruchomienia
 - **Logowanie wraca samo:** jeśli program startuje bez ciasteczek Steam, a mini-przeglądarka jest wciąż zalogowana („Zapamiętaj mnie”), ciasteczka są z niej po cichu odczytywane w tle. Aktualizacja ani ponowne uruchomienie nie odsyła już na stronę logowania Steam.
@@ -1020,16 +1148,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Jaśniejszy opis:** pole nazywa się teraz *Zapamiętaj logowanie do Steam*. W Windows ciasteczka są zaszyfrowane w Menedżerze poświadczeń, nigdy w `config.json` – stary tekst wciąż wymieniał config.json.
 - **Dziennik:** klucz AI i klucz IsThereAnyDeal nie pojawiają się już jawnym tekstem w wierszu ustawień `steam_idle.log`.
 
-## [3.6.9] – 2026-12-20
+## [1.2.6] – 2026-12-20
 
 ### Dodano – Jeden Setup na system: także Linux i macOS
 - **Linux:** `…-Linux-x86_64-Setup.run` i `…-Linux-arm64-Setup.run` zawierają oba programy. Uruchom przez `sh <plik>` (albo nadaj prawo wykonywania i kliknij dwukrotnie). Sprawdza procesor, pokazuje dla każdego programu, czy będzie nowa instalacja, czy aktualizacja (wersja przed → po), pozwala wybrać Pythona, Fluttera lub oba (małe okno, gdy działa pulpit, w przeciwnym razie menu tekstowe), najpierw zamyka działający program i nie wymaga uprawnień roota. Opcje: `--python`, `--flutter`, `--all`, `--yes`.
 - **macOS (Apple Silicon):** `…-macOS-Setup.dmg` zawiera obie aplikacje – przeciągnij wybraną(e) do *Aplikacji*. Zastąpienie aplikacji tam to aktualizacja.
 - **Strona wydania:** Setup Windows, Setupy Linux, Setup macOS, aplikacje na telefon, `…-All-Files.zip` (wszystkie pojedyncze pliki z `SHA256SUMS.txt`) oraz cztery `…-Update.zip` dla wbudowanego aktualizatora.
-- **Naprawiono:** wydanie 3.6.8 nie mogło wysłać swojego `…-All-Files.zip` (krokowi pakowania brakowało repozytorium); jest pakowany później, a każde wydanie robi to teraz niezawodnie.
+- **Naprawiono:** wydanie 1.2.5 nie mogło wysłać swojego `…-All-Files.zip` (krokowi pakowania brakowało repozytorium); jest pakowany później, a każde wydanie robi to teraz niezawodnie.
 - **Setup Windows:** jedno pytanie o uprawnienia administratora dla wszystkich programów zainstalowanych dla wszystkich użytkowników (wcześniej jedno na program), wybór języka Deutsch / English na stronie startowej (wstępnie język Windows, w innym razie angielski), przełącznik skrótu na pulpicie dla każdego programu z informacją, czy skrót zostaje, zostanie usunięty, utworzony, czy go nie ma, oraz bardziej niezawodna lista kopiowanych plików na żywo.
 
-## [3.6.8] – 2026-12-20
+## [1.2.5] – 2026-12-20
 
 ### Dodano – Aktualizacja w kilka sekund bez instalatora, uruchomione gry działają dalej
 - **Pobieranie w tle:** gdy pojawi się nowa wersja, aplikacja po cichu pobiera mały plik `…-Update.zip` dla swojej edycji i procesora (x64 lub ARM64), sprawdza sumę SHA-256 i pokazuje **⟳ Update now** (Python: górny pasek, Flutter: pasek boczny). Sprawdza przy starcie i co 6 godzin; *Ustawienia → Pobieraj aktualizacje w tle* to wyłącza.
@@ -1037,15 +1165,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Gry działają dalej:** uruchomione workery Czasu gry i Osiągnięć nie są zatrzymywane. Na czas zmiany zapisują komunikaty do małego pliku; nowa wersja przejmuje je z ich czasem i licznikami i kontynuuje działające tryby. Jeśli nowa wersja się nie uruchomi, workery same kończą pracę po 5 minutach.
 - **Kopie przenośne** przy pierwszej aktualizacji przenoszą się do folderu `Steam Idle Automation (Python)` lub `(Flutter)` obok starego EXE; stary EXE jest usuwany, gdy już nie działa, a autostart Windows podąża za nim. Kopia trzymająca dane tuż obok programu, kopia zainstalowana dla wszystkich użytkowników i kopia uruchamiana ze źródeł zachowują dotychczasową drogę (Setup lub strona pobierania).
 
-## [3.6.7] – 2026-12-20
+## [1.2.4] – 2026-12-20
 
 ### Dodano – Jeden animowany instalator Windows dla obu programów
 - **Jeden plik zamiast wielu:** strona wydania oferuje teraz jeden `…-Windows-Setup.exe` dla obu programów. Sam wybiera x64 lub ARM64; zaznaczasz program Python, program Flutter albo oba, a dla każdego pokazuje, czy zostanie zainstalowany od nowa, czy zaktualizowany (wersja przed → po), folder, czy jest uruchomiony (najpierw zostaje zamknięty) i skrót na pulpicie.
 - **Animowany:** obracające się logo-moneta 3D, niebo z zorzą i gwiazdami nad ruchomą siatką 3D, szklane karty przechylające się w stronę myszy, świecące przyciski, pierścień postępu z kopiowanymi na żywo plikami i konfetti na końcu. Jeśli animowane okno nie może się uruchomić, otwiera się klasyczny kreator; ciche instalacje (`/VERYSILENT`) zawsze używają klasycznego.
 - **Pojedyncze pliki w jednym ZIP:** osobne instalatory i wersje Portable każdego systemu są w `…-All-Files.zip` razem z `SHA256SUMS.txt`. Na stronie wydania zostają instalator Windows, aplikacje na telefon, ZIP i cztery pliki `…-Update.zip` dla wbudowanego aktualizatora.
-- **Starsze wersje:** sprawdzanie aktualizacji w 3.6.6 i starszych szuka pojedynczych instalatorów, które są teraz w ZIP – zainstaluj 3.6.7 raz ręcznie nowym instalatorem Windows.
+- **Starsze wersje:** sprawdzanie aktualizacji w 1.2.3 i starszych szuka pojedynczych instalatorów, które są teraz w ZIP – zainstaluj 1.2.4 raz ręcznie nowym instalatorem Windows.
 
-## [3.6.5] – 2026-12-20
+## [1.2.2] – 2026-12-20
 
 ### Bezpieczeństwo – Parowanie zapisane zaszyfrowane, kody jednorazowe, komputer zostaje odnaleziony
 - **Zaszyfrowane sekrety (Windows):** klucz Steam Web API, kod i sekret parowania telefonu, klucz AI i klucz IsThereAnyDeal są zapisywane w `config.json` jako `dpapi1:…`, zaszyfrowane Twoim logowaniem do Windows (DPAPI, sejf, którego Edge i Chrome używają do haseł). Jawne wartości ze starszych wersji są szyfrowane przy pierwszym uruchomieniu. Kopii na innym komputerze lub koncie Windows nie da się otworzyć – tam trzeba sparować ponownie. Linux i macOS zostają przy jawnym tekście.
@@ -1054,12 +1182,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Komputer zostaje odnaleziony:** gdy router da komputerowi nowy adres, aplikacja pyta sieć domową (rozgłoszenie UDP na porcie pilota). Komputer odpowiada tylko identyfikatorem wyliczonym z sekretu, a aplikacja sama zapamiętuje nowy adres.
 - Parowanie przetrwało restarty już wcześniej (było w `config.json`); teraz jest zaszyfrowane i przetrwa też nowy adres IP.
 
-## [3.6.4] – 2026-12-20
+## [1.2.1] – 2026-12-20
 
 ### Zmieniono – Jeden wspólny dziennik zmian
 - Zmiany dotyczące obu programów są teraz zapisywane **raz** w `CHANGELOG.md` i na początku informacji o wydaniu (*Nowości w obu programach*). Dzienniki Pythona i Fluttera podają tylko własne zmiany, a poza tym *Brak własnych zmian*.
 
-## [3.6.3] – 2026-12-20
+## [1.2.0] – 2026-12-20
 
 ### Dodano – Katalog indeksuje cały Steam, z oknem statystyk
 - **Każda aplikacja, każdy rodzaj:** katalog Steam obejmuje teraz gry, dema, DLC, mody, oprogramowanie, ścieżki dźwiękowe, filmy i sprzęt i zapamiętuje dane sklepu każdej pozycji – rodzaj, darmowa czy nie, cenę, rabat, pakiet, grę podstawową, demo, osiągnięcia i karty kolekcjonerskie (`IStoreBrowseService/GetItems`, bez klucza, 200 aplikacji na zapytanie). Dane starsze niż jeden dzień są pobierane ponownie; dema znalezione na stronie gry trafiają do katalogu.

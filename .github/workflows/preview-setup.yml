@@ -1,6 +1,6 @@
 name: Preview Windows Setup
 
-# v3.7.8: builds the Windows Setup (x64) for every pull request,
+# v1.3.5: builds the Windows Setup (x64) for every pull request,
 # BEFORE it is merged, so a new version can be installed and tried out right
 # away instead of after tests + merge + the whole release run. It runs next to
 # tests.yml and is ready after about 15 minutes. The Setup is uploaded as the
@@ -39,7 +39,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install PyInstaller with a self-built bootloader
-        # same as release.yml: our own bootloader keeps Defender's machine learning calm (v3.5.8)
+        # same as release.yml: our own bootloader keeps Defender's machine learning calm (v1.1.5)
         shell: pwsh
         run: |
           python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0 -r requirements-qt.txt
@@ -76,7 +76,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      - name: All-users installation updates itself (v3.9.3)
+      - name: All-users installation updates itself (v1.5.0)
         shell: pwsh
         run: |
           $ver = (Get-Content VERSION -Raw).Trim()
@@ -84,7 +84,7 @@ jobs:
             -Zip "dist\SteamIdleAutomation-v$ver-Python-Tkinter-windows-x64-Update.zip" -Exe "SteamIdleAutomation.exe" `
             -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}" -AiBridge
 
-      - name: The Setup updates the running program, games keep going (v4.1.6)
+      - name: The Setup updates the running program, games keep going (v1.7.3)
         shell: pwsh
         run: |
           $ver = (Get-Content VERSION -Raw).Trim()

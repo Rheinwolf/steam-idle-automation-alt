@@ -4,7 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The settings of the program on the PC (v5.3.6). The PC describes every option in the language of this phone, with its limits and its
+ * The settings of the program on the PC (v2.9.8). The PC describes every option in the language of this phone, with its limits and its
  * recommendation; this app only draws them. So an option that is new on the PC appears here without an update.
  */
 data class Option(
@@ -19,15 +19,22 @@ data class Option(
     val choices: List<Pair<Any, String>>,
     /** Of something secret, only this ever arrives: is there one? */
     val stored: Boolean, val warn: Boolean,
+    /** v3.1.6: builds the running list anew, so it waits here until "Save" is pressed. */
+    val save: Boolean = false,
+    /** v3.1.7: a button that moves, adds or removes a block of Playtime ("up", "down", "add", "drop", "gone"): it only puts [value] into the drafts. */
+    val step: String = "",
 ) {
     constructor(j: JSONObject) : this(
-        j.text("key"), j.text("kind"), j.text("name").ifEmpty { j.text("text") }, j.text("hint"), j.text("lock"), j.optBoolean("on", true),
+        j.text("key"), j.text("kind"), j.text("name").ifEmpty { j.text("text") }, if (j.text("kind") == "pc") j.text("text") else j.text("hint"), j.text("lock"), j.optBoolean("on", true),
         plain(j.opt("value")), plain(j.opt("default")), j.text("default_text"), j.num("low") ?: 0.0, j.num("high") ?: 0.0, j.optInt("digits"),
-        j.list("choices").mapNotNull { c -> c.opt("v")?.let { it to c.text("text") } }, j.optBoolean("set"), j.optBoolean("warn"),
+        j.list("choices").mapNotNull { c -> c.opt("v")?.let { it to c.text("text") } }, j.optBoolean("set"), j.optBoolean("warn"), j.optBoolean("save"),
+        if (j.text("kind") == "action") j.text("step") else "", // of a number, "step" is how far one press goes
     )
 
     /** Can this app draw it so that it can be changed? A kind that a later PC invents can only be looked at. */
     val open get() = lock.isEmpty() && on && kind in KINDS
+    /** Not a setting: a button of the PC's window ("action", v3.1.5), or what of the page exists only there ("pc"). */
+    val button get() = kind == "action"
     val recommended get() = kind !in WITHOUT_DEFAULT && same(value, default)
     val several get() = value as? List<*> ?: emptyList<Any>()
     val text get() = value as? String ?: ""
@@ -40,6 +47,13 @@ data class Option(
     }
 
     companion object {
+        /**
+         * What waits for "Save" once [key] is changed as well. Who picks another new plan starts from its beginning: what was changed in
+         * the new plan before it belongs to a plan that never came to be.
+         */
+        fun waiting(now: Map<String, Any>, key: String, value: Any): Map<String, Any> =
+            (if (key == "plan_active" && now[key].toString().startsWith("new:")) now.filterKeys { !it.startsWith("plan.") } else now) + (key to value)
+
         private val KINDS = setOf("switch", "number", "choice", "multi", "text", "ids", "words")
         private val WITHOUT_DEFAULT = setOf("text", "ids", "words", "secret", "note")
 
@@ -79,7 +93,8 @@ class OptionHits(val pages: List<Triple<String, String, List<Option>>>, val more
     }
 }
 
-/** The PC has changed it ([page] is how it looks now), or asks first ([ask]). */
-class OptionAnswer(val ask: String, val message: String, val page: OptionPage?) {
-    constructor(j: JSONObject) : this(j.text("ask"), j.text("message"), if (j.has("sections")) OptionPage(j) else null)
+/** The PC has changed it ([page] is how it looks now), or asks first ([ask]). [open]: which of the values sent along are not saved yet. */
+class OptionAnswer(val ask: String, val message: String, val page: OptionPage?, val open: Set<String> = emptySet()) {
+    constructor(j: JSONObject) : this(j.text("ask"), j.text("message"), if (j.has("sections")) OptionPage(j) else null,
+        j.optJSONArray("open")?.let { all -> (0 until all.length()).map { all.optString(it) }.toSet() } ?: emptySet())
 }
