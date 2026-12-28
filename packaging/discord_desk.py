@@ -37,7 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from discord_texts import BIG, ENGLISH, FIRST, LANGUAGES, MAIN, MORE, Language  # noqa: E402
+from discord_texts import BIG, ENGLISH, LANGUAGES, MAIN, MORE, Language  # noqa: E402
 from release_notes import section  # noqa: E402
 
 REPO = "Rheinwolf/steam-idle-automation"     # fixed: nothing from outside ends up in an address
@@ -53,7 +53,12 @@ SILENT = 1 << 12            # no sound and no push for a message
 NO_PREVIEW = 1 << 2
 LOGS = (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHANGELOG-Flutter.md", "🪟 Desktop (Flutter)"),
         ("CHANGELOG-Mobile.md", "📱 Android + iPhone"))
-NO_LOG = {"0.0.1", "0.8.7", "0.8.8"}     # the very first state; a wiki that came too early and was taken back
+# not in the change logs, so what their releases say. 0.8.7 came too early, was taken back and came again as 0.9.0
+NO_LOG = {"0.0.1": "Initial commit", "0.8.7": "",
+          "0.8.8": "Revert v0.8.7 wiki (#87) so v0.8.9 (#89) can be merged first\n\n"
+                   "Merged too early; the complete wiki comes back as its own PR after #89."}
+SAME_TEXT = {"0.8.7": "0.9.0"}
+GAP = 450                   # seconds between two announcements: Discord puts closer ones under one name
 BLUE = 0x3B82F6
 KIND = re.compile(r"(added|new|fixed|changed|improved|security|docs)(?: & \w+)?(?= – |$)", re.I)
 ICONS = {"added": "✨", "new": "✨", "fixed": "🔧", "changed": "🔄", "improved": "⚡", "security": "🔒", "docs": "📖"}
@@ -395,10 +400,12 @@ def finished_versions(repo: str, token: str = "", send=http) -> list[str]:
 
 
 @lru_cache(maxsize=None)
+@lru_cache(maxsize=100)
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
+@lru_cache(maxsize=None)
 def told(path: Path, version: str) -> list[str]:
     return [line for line in section(read(path), version).splitlines() if line.startswith(("### ", "- ", "  "))]
 
@@ -419,7 +426,7 @@ def heading(line: str, original: str) -> tuple[str, str, str]:
 
 def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, str]:
     """(headline, text) of a version. A translation leaves out the lines that the English one leaves out."""
-    headline, parts = "", []
+    headline, parts, before = "", [], []
     for name, label in LOGS:
         lines, english = told(root / folder / name, version), told(root / name, version)
         if [line[:2] for line in lines] != [line[:2] for line in english]:   # a shorter translation (up to v1.1.0)
@@ -430,6 +437,10 @@ def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, 
         pairs = [(line, original) for line, original in zip(lines, english) if not unwanted(original) and not unwanted(line)]
         if not any(not line.startswith("### ") for line, _ in pairs):
             continue
+        if pairs == before:    # both desktop programs got the same: once is enough
+            parts[-1] = parts[-1].replace("__\n", f" + {label}__\n", 1)
+            continue
+        before = pairs
         found = [f"__{label}__"] if label else []
         for line, original in pairs:
             if line.startswith("### "):
@@ -445,11 +456,11 @@ def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, 
     return headline, re.sub(r"\]\((?!https?://)([^)]+)\)", lambda m: f"]({base}{m.group(1)})", "\n".join(parts))
 
 
-def short(text: str, room: int = 170) -> str:
-    """The first sentence, without the names of files, cut at a word if it is still too long."""
+def short(text: str, room: int = 600) -> str:
+    """The first sentence word for word, without the names of files. Only something endless is cut."""
     text = re.sub(r"\s*[(（][^()（）]*`[^()（）]*[)）]", "", text).strip()
     for end in re.finditer(r"(?<=[^\s.]{3})[.!?](?=\s)|[。！？।]", text):
-        if end.end() >= 30 and whole(text[:end.end()]):
+        if end.end() >= 60 and whole(text[:end.end()]):
             text = text[:end.end()]
             break
     if len(text) <= room:
@@ -502,13 +513,13 @@ def pieces(text: str, room: int = ROOM) -> list[str]:
 
 def embeds(version: str, folder: str, repo: str, root: Path = ROOT, big: bool = False) -> list[dict]:
     """A card: headline, day, short points, and a link to the whole text in the same language."""
-    headline, text = news(version, folder, repo, root)
+    headline, text = news(SAME_TEXT.get(version, version), folder, repo, root)
     language = next(language for language in LANGUAGES if language.folder == folder)
     url = f"https://github.com/{repo}/releases/tag/v{version}"
     title = f"{BIG[version]} {headline or 'v' + version}" if big else f"v{version}" + (f" – {headline}" if headline else "")
     if len(title) > 256:
         title = title[:255] + "…"
-    body = airy(text, 3 if big else 0) or (FIRST[folder[10:-1]] if version == "0.0.1" else language.small)
+    body = airy(text, 3 if big else 0) or NO_LOG.get(version) or language.small
     top = bottom = ""
     for name, _ in LOGS:
         found = re.search(rf"^## \[{re.escape(version)}\] – ((\d{{4}})-(\d\d)-(\d\d))", read(root / folder / name), re.M)
@@ -548,7 +559,8 @@ def sample(discord: Discord, versions: list[str], root: Path = ROOT) -> None:
                     {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
 
 
-def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool = False, root: Path = ROOT) -> int:
+def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool = False, root: Path = ROOT,
+              only: str = "") -> int:
     """The change logs, and announcements for the big versions. Returns how many change logs were posted, in all languages. An empty channel gets the newest ``last`` (0 = all); after
     that whatever is newer than the oldest one there. Discord limits every channel by itself, so they run side by side."""
     gid, me = discord.guild()["id"], discord("GET", "/users/@me")["id"]
@@ -561,10 +573,12 @@ def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool =
         if channel is None:
             print(f"::notice::no channel {language.news} for {language.name}, run setup first")
             return 0
-        count = post_log(discord, language, channel, me, versions, last, redo, root)
+        count = 0
+        if only != "announcements":
+            count = post_log(discord, language, channel, me, versions, last, redo, root)
         channel = news_rooms.get((language.category, same(language.announcements)))
-        if channel:
-            post_log(discord, language, channel, me, [v for v in versions if v in BIG], 0, redo, root, announcement)
+        if channel and only != "changelog":
+            post_log(discord, language, channel, me, [v for v in versions if v in BIG], 0, redo, root, announcement, GAP)
         return count
 
     with ThreadPoolExecutor(len(LANGUAGES)) as pool:
@@ -610,7 +624,7 @@ def clear(discord: Discord, channel: str, me: str) -> None:
 
 
 def post_log(discord: Discord, language: Language, channel: str, me: str, versions: list[str], last: int, redo: bool,
-             root: Path, make=embeds) -> int:
+             root: Path, make=embeds, gap: int = 0) -> int:
     there, seen, total, folder = set(), {}, 0, language.folder
     if redo:
         clear(discord, channel, me)
@@ -635,6 +649,8 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
         if f"## [{version}]" not in known and version not in NO_LOG:
             print(f"::notice::{language.name}: no change log for v{version}")
             continue
+        if gap and total:
+            discord.sleep(gap)
         for embed in make(version, folder, discord.repo, root):
             discord("POST", f"/channels/{channel}/messages",
                     {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
@@ -650,6 +666,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--last", type=int, default=0, help="only the newest N versions if the channel is empty")
     parser.add_argument("--wait", type=int, default=0, help="setup: minutes to wait until the bot is on the server")
     parser.add_argument("--redo", action="store_true", help="delete the bot's change logs and post them again")
+    parser.add_argument("--only", choices=("changelog", "announcements"), default="", help="changelog: only one of the two")
     args = parser.parse_args(argv)
     token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
     if not token:
@@ -667,7 +684,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.job == "setup":
         furnish(discord, max(0, args.wait))
     else:
-        post_logs(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")), max(0, args.last), args.redo)
+        post_logs(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")), max(0, args.last), args.redo,
+                  only=args.only)
     return 0
 
 

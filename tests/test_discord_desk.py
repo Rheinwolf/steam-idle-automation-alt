@@ -350,13 +350,31 @@ class DiscordDeskTest(unittest.TestCase):
                              ("Thing", "✨ **Added**\n- **A:** [b](https://github.com/o/r/blob/main/docs/b.md)"))
 
     def test_points_are_short_and_whole(self):
-        self.assertEqual(desk.short("One sentence that is long enough. Another one."), "One sentence that is long enough.")
-        self.assertEqual(desk.short("Taste ... z. B. hier, und erst dort ist Schluss. Mehr."), "Taste ... z. B. hier, und erst dort ist Schluss.")
+        self.assertEqual(desk.short("One sentence that is long enough to stand here alone, really. Another one."),
+                         "One sentence that is long enough to stand here alone, really.")
+        self.assertEqual(desk.short("Die Taste ... und viele andere Tasten auch, z. B. hier, dort ist Schluss. Mehr."),
+                         "Die Taste ... und viele andere Tasten auch, z. B. hier, dort ist Schluss.")
         self.assertEqual(desk.short("Dark title bar (`src/app.py`)"), "Dark title bar")
-        self.assertTrue(desk.whole(desk.short("word **bold " + "b " * 100 + "**")))
+        self.assertTrue(desk.whole(desk.short("word **bold " + "b " * 400 + "**")))
         text = desk.airy("\n".join(["✨ **New**"] + [f"- **P{i}:** Text {i}" for i in range(8)]))
         self.assertIn("**P0**\nText 0\n\n**P1**", text)
         self.assertTrue(text.endswith("Text 5\n\n• P6\n• P7"))    # nothing is missing
+
+    def test_every_word_is_from_the_change_log(self):
+        def bare(text):
+            return re.sub(r"\]\([^)]*\)", "]", re.sub(r"\s*[(（][^()（）]*`[^()（）]*[)）]", "", text))
+
+        for language in LANGUAGES:
+            source = {}
+            for name, _ in desk.LOGS:
+                for part in (ROOT / language.folder / name).read_text(encoding="utf-8").split("\n## [")[1:]:
+                    source[part.split("]")[0]] = source.get(part.split("]")[0], "") + bare(part)
+            for version, original in source.items():
+                text = re.sub(r"\]\([^)]*\)", "]", desk.airy(desk.news(version, language.folder, "o/r")[1]))
+                for line in text.split("\n"):
+                    for words in re.sub(r"^\W* (?=\*\*)|^• |\*\* – \*\*", "\n", line).split("\n"):
+                        if not line.startswith("__"):
+                            self.assertIn(words.strip("*"), original, f"{language.name} {version}")
 
     def test_waits_when_discord_says_so(self):
         waits, answers = [], [urllib.error.HTTPError("u", 429, "", {}, io.BytesIO(b'{"retry_after": 3}')), {"ok": 1}]

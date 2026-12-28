@@ -10,30 +10,11 @@ from typing import NamedTuple
 
 # the versions that are worth an announcement, in every language; a new one only needs a line here
 BIG = {
-    "0.5.7": "📱", "0.6.5": "📲", "0.7.1": "🃏", "0.7.8": "💾", "1.1.0": "🤖", "1.4.0": "🌍", "1.4.2": "🍏",
-    "1.5.8": "🪟", "1.7.7": "🔄", "1.9.2": "🎮", "1.9.5": "🏆", "2.1.6": "🛰️", "2.3.2": "🧩", "2.5.0": "🤳", "2.5.8": "💬",
-    "2.6.0": "📣", "2.7.8": "🧭", "2.9.0": "🧪", "3.0.6": "🔢",
+    "0.1.9": "🎁", "0.3.8": "🐧", "0.5.7": "📱", "0.6.5": "📲", "0.7.1": "🃏", "0.7.8": "💾", "1.1.0": "🤖", "1.4.0": "🌍",
+    "1.4.2": "🍏", "1.5.8": "🪟", "1.9.2": "🎮", "1.9.5": "🏆", "2.1.6": "🛰️", "2.3.2": "🧩", "2.5.0": "🤳", "2.5.8": "💬",
+    "2.6.6": "💥", "2.7.8": "🧭", "3.0.6": "🔢",
 }
 # v0.0.1 has no change log
-FIRST = {
-    "": "Where it all began: the very first state of the project.",
-    "de": "Hier fing alles an: der allererste Stand des Projekts.",
-    "fr": "Là où tout a commencé : le tout premier état du projet.",
-    "es": "Donde empezó todo: el primer estado del proyecto.",
-    "it": "Dove tutto è cominciato: il primissimo stato del progetto.",
-    "pt-BR": "Onde tudo começou: o primeiro estado do projeto.",
-    "nl": "Waar het allemaal begon: de allereerste stand van het project.",
-    "pl": "Tu wszystko się zaczęło: pierwszy stan projektu.",
-    "ru": "С этого всё началось: самое первое состояние проекта.",
-    "uk": "З цього все почалося: найперший стан проєкту.",
-    "tr": "Her şeyin başladığı yer: projenin ilk hali.",
-    "ja": "すべてはここから始まりました：プロジェクトの最初の状態です。",
-    "ko": "모든 것이 시작된 곳: 프로젝트의 첫 상태입니다.",
-    "zh-CN": "一切从这里开始：项目最初的状态。",
-    "zh-TW": "一切從這裡開始：專案最初的狀態。",
-    "ar": "من هنا بدأ كل شيء: أول حالة للمشروع.",
-    "hi": "यहीं से सब शुरू हुआ: प्रोजेक्ट की सबसे पहली स्थिति।",
-}
 MORE = {
     "": "Read everything",
     "de": "Alles lesen",
