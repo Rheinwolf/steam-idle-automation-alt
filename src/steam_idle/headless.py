@@ -633,6 +633,7 @@ class Engine(BoomMixin, RankMixin):
             safe_store.forget(path)
         self.reload_settings()
         self.done, self.ach_done = cfg.load_done(), cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
+        plans.other_account(self.done)
         self.games, self.kept = None, kept.Library()
         family.set_current(family.UNKNOWN, None)
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}

@@ -4,6 +4,10 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [5.5.4] – 2026-12-28
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [5.5.3] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

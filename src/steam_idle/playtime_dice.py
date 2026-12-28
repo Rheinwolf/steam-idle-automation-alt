@@ -181,6 +181,12 @@ def _read(path: Path) -> Mapping[str, Any]:
 _dice: Optional[Dice] = None
 
 
+def forget() -> None:
+    """The file is another one now (another account): read it again."""
+    global _dice
+    _dice = None
+
+
 def dice() -> Dice:
     """The dice of this program folder."""
     global _dice

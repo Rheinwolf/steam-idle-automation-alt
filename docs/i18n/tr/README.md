@@ -490,6 +490,7 @@ steam-idle serve playtime
 | 5.5.1 | Android ve iPhone uygulamaları aynı seviyede | ✅ |
 | 5.5.2 | Telefon ayarları yeniden düzenlendi, baştan beri her yerde aynı | ✅ |
 | 5.5.3 | Her şeyi anında değiştirmek yerine bir Kaydet düğmesi | ✅ |
+| 5.5.4 | Oynama süresi kendi sayfasında bloklardan kurulur | ✅ |
 
 ## Topluluk
 

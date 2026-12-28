@@ -490,6 +490,7 @@ steam-idle serve playtime
 | 5.5.1 | Le app per Android e iPhone allo stesso livello | ✅ |
 | 5.5.2 | Impostazioni del telefono riordinate, uguali ovunque fin dall'inizio | ✅ |
 | 5.5.3 | Un pulsante Salva invece di cambiare tutto subito | ✅ |
+| 5.5.4 | Il tempo di gioco si compone di blocchi, sulla sua pagina | ✅ |
 
 ## Comunità
 

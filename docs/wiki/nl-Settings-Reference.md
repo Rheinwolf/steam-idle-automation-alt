@@ -242,6 +242,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `touch_extra_minutes` | `1` | Extra minuten, 0–30. Steam telt hele minuten en iets vertraagd. Met een kleine reserve wordt het doel zeker gehaald. (5.4.1) |
 | `touch_parallel` | `0` | Elke game kort spelen: Games tegelijk (0 = automatisch), 0–32 (5.4.1) |
 | `run_save_restart` | `all` | Als je opslaat terwijl games draaien: `all` = Alle games stoppen, dan opnieuw beginnen / `needed` = Alleen games herstarten waarvan de tijd verandert. Voor de instellingen met een knop Opslaan. De gedraaide tijd telt hoe dan ook mee. (5.5.3) |
+| `plan_active` | `""` | Welk plan draait: `id` (5.5.4) |
+| `plans` | `[]` | Een plan bestaat uit blokken die na elkaar draaien. Elk blok zegt welke games, hoe lang en in welke volgorde. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (5.5.4) |
 | `list_start_tab` | `all` | Eerste lijst van een weergave: `all` = Alle / `open` = Open / `done` = Klaar / `skipped` = Overgeslagen (5.4.1) |
 | `list_start_when` | `switch` | Wanneer selecteren: `switch` = Elke keer dat je van weergave wisselt / `start` = Alleen bij het starten, daarna onthoudt elke weergave haar lijst (5.4.1) |
 | `list_start_playtime` | `""` | Eerste lijst van een weergave – Speeltijd: `""` = Zoals voor alle weergaven (5.4.1) |

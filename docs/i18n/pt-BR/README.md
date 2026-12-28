@@ -490,6 +490,7 @@ steam-idle serve playtime
 | 5.5.1 | Apps de Android e iPhone no mesmo nível | ✅ |
 | 5.5.2 | Configurações do celular reorganizadas, iguais em todo lugar desde o início | ✅ |
 | 5.5.3 | Um botão Salvar em vez de mudar tudo na hora | ✅ |
+| 5.5.4 | O tempo de jogo é montado com blocos, na própria página | ✅ |
 
 ## Comunidade
 

@@ -242,6 +242,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `touch_extra_minutes` | `1` | Minuti in più, 0–30. Steam conta minuti interi e con un po' di ritardo. Una piccola riserva garantisce l'obiettivo. (5.4.1) |
 | `touch_parallel` | `0` | Avviare ogni gioco per pochi minuti: Giochi insieme (0 = automatico), 0–32 (5.4.1) |
 | `run_save_restart` | `all` | Quando salvi mentre i giochi girano: `all` = Ferma tutti i giochi, poi riparti / `needed` = Riavvia solo i giochi il cui tempo cambia. Per le impostazioni con il pulsante Salva. Il tempo trascorso conta in ogni caso. (5.5.3) |
+| `plan_active` | `""` | Quale piano gira: `id` (5.5.4) |
+| `plans` | `[]` | Un piano è fatto di blocchi che girano uno dopo l'altro. Ogni blocco dice quali giochi, per quanto e in quale ordine. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (5.5.4) |
 | `list_start_tab` | `all` | Primo elenco di una vista: `all` = Tutti / `open` = Aperti / `done` = Completati / `skipped` = Saltati (5.4.1) |
 | `list_start_when` | `switch` | Quando selezionarlo: `switch` = A ogni cambio di vista / `start` = Solo all'avvio, poi ogni vista ricorda il suo elenco (5.4.1) |
 | `list_start_playtime` | `""` | Primo elenco di una vista – Tempo di gioco: `""` = Come per tutte le viste (5.4.1) |

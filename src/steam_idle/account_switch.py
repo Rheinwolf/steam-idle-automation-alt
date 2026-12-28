@@ -58,9 +58,9 @@ _ON = ("account_confirm", "account_start_steam", "account_silent", "account_go_o
 _OFF = ("account_force_close", "account_allow_unsaved", "account_show_login")
 
 # Files that belong to one account, per part.
-PART_FILES = {PART_LISTS: ("done.json", "achievements_done.json"),
+PART_FILES = {PART_LISTS: ("done.json", "achievements_done.json", "playtime_dice.json"),
               PART_FREE: ("claimed_free.json", "free_watch.json")}
-EMPTY = {"done.json": [], "achievements_done.json": [], "claimed_free.json": {}, "free_watch.json": {}}
+EMPTY = {"done.json": [], "achievements_done.json": [], "playtime_dice.json": {}, "claimed_free.json": {}, "free_watch.json": {}}
 # Always switched: they identify the account. Sharing them would claim or look up things for the wrong one.
 LOGIN_KEYS = ("api_key", "free_sessionid", "free_steam_login_secure")
 PART_KEYS = {
@@ -673,6 +673,9 @@ class ProfileStore:
             for key in self._keys(parts):
                 if key in values:
                     config[key] = values[key]           # a new account starts with the current values
+            if PART_TARGETS in parts and "hours_per_game" in values and "plan_active" not in values:
+                for key in plans.KEYS:          # put away before v5.5.4: its own old settings become its plan
+                    config.pop(key, None)
             config["steam_id"] = new
             safe_store.atomic_write_json(config_file, config)
         self.set_active(new)

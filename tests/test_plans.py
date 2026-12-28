@@ -310,6 +310,14 @@ class RunTest(Base):
         run._reap()
         run._fill()
 
+    def test_the_price_pages_follow_the_plan(self):
+        s = cfg.Settings(price_source="lowest", price_goal=0.5, price_max_hours=80)
+        self.assertEqual(plans.price_options(s), ("lowest", 0.5, 80))
+        plans.adopt(s)
+        plans.put(s, plans.clean_plan({"name": "x", "blocks": [{"goal": "hours"}, {"goal": "price", "price_source": "current", "price_goal": 0.02,
+                                                                                  "price_max_hours": 300}]}, s.plan_active))
+        self.assertEqual(plans.price_options(s), ("current", 0.02, 300))
+
     def test_a_new_block_stays_what_it_is(self) -> None:
         """Its id says what it starts with, so moving or removing the blocks around it changes nothing in it."""
         s = settings({"games": "paid"}, {"games": "free"})

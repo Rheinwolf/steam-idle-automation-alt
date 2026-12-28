@@ -490,6 +490,7 @@ steam-idle serve playtime
 | 5.5.1 | Aplikacje na Androida i iPhone'a na równym poziomie | ✅ |
 | 5.5.2 | Ustawienia telefonu w nowym układzie, od początku wszędzie takie same | ✅ |
 | 5.5.3 | Przycisk Zapisz zamiast natychmiastowych zmian | ✅ |
+| 5.5.4 | Czas gry składa się z bloków, na własnej stronie | ✅ |
 
 ## Społeczność
 

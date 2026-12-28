@@ -169,7 +169,8 @@
  "part_files": {
   "lists": [
    "done.json",
-   "achievements_done.json"
+   "achievements_done.json",
+   "playtime_dice.json"
   ],
   "free": [
    "claimed_free.json",

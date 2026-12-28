@@ -516,6 +516,13 @@ def forget() -> None:
     use_done(frozenset())
 
 
+def other_account(done: Iterable[int]) -> None:
+    """The files of another account are in place: its finished games and its dice count from now on."""
+    forget()
+    dice.forget()
+    use_done(done)
+
+
 def _target_key(block: Mapping[str, Any]) -> Optional[tuple]:
     """What the targets of a block depend on, None = it needs neither prices nor playthrough times."""
     if block["goal"] in PRICED:
@@ -546,6 +553,15 @@ def uses_beat(settings: Any) -> bool:
 def price_sources(settings: Any) -> list[str]:
     plan = active(settings)
     return (sorted(_needs(plan)[1]) or [price_target.SOURCE_REGULAR]) if plan is not None else [settings.price_source]
+
+
+def price_options(settings: Any) -> tuple[str, float, float]:
+    """(source, price per hour, most hours) for pages that show prices: those of the first block that goes by prices."""
+    plan = active(settings)
+    block = next((b for b in plan["blocks"] if b["goal"] in PRICED), None) if plan is not None else None
+    source, goal, most = (block[k] for k in ("price_source", "price_goal", "price_max_hours")) if block is not None \
+        else (settings.price_source, settings.price_goal, settings.price_max_hours)
+    return price_target.normalize_source(source), goal, most
 
 
 def waits(settings: Any) -> bool:
