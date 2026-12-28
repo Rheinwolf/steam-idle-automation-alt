@@ -146,7 +146,7 @@ struct OneFriendView: View {
                     Picker("", selection: $ask.show) {
                         Text(t("f_all")).tag("all"); Text(t("fc_show_ahead")).tag("ahead"); Text(t("fc_show_behind")).tag("behind")
                     }
-                    .pickerStyle(.segmented).labelsHidden()
+                    .pickerStyle(.menu).labelsHidden().tint(d.accent).frame(maxWidth: .infinity, alignment: .leading) // three of these are too long side by side
                     Measures(page: p, ask: $ask, both: true)
                 }
                 ForEach(Array(table.games.enumerated()), id: \.element.id) { i, g in

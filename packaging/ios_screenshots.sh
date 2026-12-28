@@ -31,7 +31,7 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in demo/library demo/friends demo/friend; do
+  for page in demo/friend; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v2.0.6: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)

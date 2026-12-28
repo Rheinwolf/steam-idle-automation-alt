@@ -417,7 +417,7 @@ enum Route: Hashable {
         case "widget": self = .widget
         case "friends": self = .friends
         #if DEBUG
-        case "friend": self = .friend(FriendRow(["id": "toast", "name": "Captain Toast", "state": "ok", "place": 1, "minutes": 14595, "recent": 4865, "games": 10, "shared": 10, "ahead": 2400])) // only for the pictures of the simulator: a friend of the demo
+        case "friend": self = .friend(FriendRow(["id": "toast", "name": "Captain Toast", "state": "ok", "place": 1, "minutes": 14495, "recent": 4831, "games": 10, "shared": 10, "ahead": 6180])) // only for the pictures of the simulator: a friend of the demo
         #endif
         case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)
         case "talk":
