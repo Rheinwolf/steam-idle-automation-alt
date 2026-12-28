@@ -122,7 +122,7 @@ class PcTest {
         val a = joined("SIA_FAKE_PC_TLS").api
         assertTrue(a.ping().has("friends") && a.status().me?.friends == true)
         var p = a.friends(FriendAsk(), opened = true)
-        repeat(30) { if (p.reading.running || p.reading.at == 0) { delay(200); p = a.friends(FriendAsk()) } }
+        repeat(30) { if (p.reading.running || p.reading.at == 0L) { delay(200); p = a.friends(FriendAsk()) } }
         assertEquals(6, p.people.size); assertEquals("Captain Toast", p.people[0].name)
         assertEquals(listOf("no_hours", "private"), p.people.takeLast(2).map { it.state })
         val both = a.friends(FriendAsk(view = FriendAsk.TOGETHER, with = p.people[0].id))
