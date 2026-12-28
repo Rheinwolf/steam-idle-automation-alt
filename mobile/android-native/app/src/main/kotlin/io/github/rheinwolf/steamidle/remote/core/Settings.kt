@@ -27,7 +27,8 @@ data class Option(
     constructor(j: JSONObject) : this(
         j.text("key"), j.text("kind"), j.text("name").ifEmpty { j.text("text") }, if (j.text("kind") == "pc") j.text("text") else j.text("hint"), j.text("lock"), j.optBoolean("on", true),
         plain(j.opt("value")), plain(j.opt("default")), j.text("default_text"), j.num("low") ?: 0.0, j.num("high") ?: 0.0, j.optInt("digits"),
-        j.list("choices").mapNotNull { c -> c.opt("v")?.let { it to c.text("text") } }, j.optBoolean("set"), j.optBoolean("warn"), j.optBoolean("save"), j.text("step"),
+        j.list("choices").mapNotNull { c -> c.opt("v")?.let { it to c.text("text") } }, j.optBoolean("set"), j.optBoolean("warn"), j.optBoolean("save"),
+        if (j.text("kind") == "action") j.text("step") else "", // of a number, "step" is how far one press goes
     )
 
     /** Can this app draw it so that it can be changed? A kind that a later PC invents can only be looked at. */

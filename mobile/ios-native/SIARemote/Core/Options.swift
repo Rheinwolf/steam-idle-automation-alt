@@ -56,7 +56,7 @@ struct PcOption: Identifiable {
         value = OptionValue(j["value"]); normal = OptionValue(j["default"]); normalText = J.s(j["default_text"])
         low = J.d(j["low"]); high = J.d(j["high"]); digits = J.i(j["digits"])
         choices = J.ml(j["choices"]).map { Choice(value: OptionValue($0["v"]), text: J.s($0["text"])) }
-        stored = J.b(j["set"]); warn = J.b(j["warn"]); save = J.b(j["save"]); step = J.s(j["step"])
+        stored = J.b(j["set"]); warn = J.b(j["warn"]); save = J.b(j["save"]); step = J.s(j["kind"]) == "action" ? J.s(j["step"]) : "" // of a number, "step" is how far one press goes
     }
 
     var id: String { key.isEmpty ? name : step.isEmpty ? key : "\(key) \(step)" }

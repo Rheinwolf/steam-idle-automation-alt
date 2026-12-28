@@ -1,6 +1,7 @@
 """v5.5.4: the Playtime page with the blocks of a plan, with real worker processes."""
 from __future__ import annotations
 
+import sys
 import unittest
 from unittest import mock
 
@@ -9,6 +10,7 @@ import test_qt_playlists as lists
 from steam_idle import plans, playlists as pl
 
 
+@unittest.skipUnless(lists.window.HAVE_QT and lists.window.CC and sys.platform != "win32", "needs PySide6 and a C compiler")
 class QtPlanTest(unittest.TestCase):
     setUpClass = classmethod(lists.QtPlaylistTests.setUpClass.__func__)
     tearDownClass = classmethod(lists.QtPlaylistTests.tearDownClass.__func__)
