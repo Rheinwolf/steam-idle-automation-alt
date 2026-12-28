@@ -13,7 +13,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "packaging"))
 import discord_desk as desk  # noqa: E402
-from discord_texts import ENGLISH, LANGUAGES  # noqa: E402
+from discord_texts import BIG, ENGLISH, LANGUAGES  # noqa: E402
 
 
 class FakeServer:
@@ -275,6 +275,17 @@ class DiscordDeskTest(unittest.TestCase):
         self.quiet(desk.post_logs, versions, redo=True)
         self.assertEqual(len(self.server.titles("changelog", desk.MAIN)), 5)
 
+    def test_big_versions_are_announced_in_every_language(self):
+        self.quiet(desk.furnish)
+        versions = ["5.4.0", "5.4.1", "5.4.2"]
+        with mock.patch.dict(BIG, dict(zip(versions[::2], "🎉🏆"))):
+            for _ in range(2):
+                self.quiet(desk.post_logs, versions, last=1)
+        for language in LANGUAGES:
+            titles = self.server.titles(language.announcements, language.category)
+            self.assertEqual([title[0] for title in titles], ["🎉", "🏆"])
+        self.assertIn("Sammelkarten", self.server.titles("ankündigungen", "🇩🇪 Deutsch")[-1])
+
     def test_posted_twice_by_two_runs(self):
         self.quiet(desk.furnish)
         self.quiet(desk.post_logs, ["5.4.0", "5.4.1"])
@@ -335,8 +346,8 @@ class DiscordDeskTest(unittest.TestCase):
 
     def test_pre_releases_wait(self):
         releases = [{"tag_name": t, "draft": False, "prerelease": p} for t, p in
-                    (("v10.0.0", False), ("v9.9.9", False), ("v10.0.1", True), ("last-flutter-pc-app", False))]
-        self.assertEqual(desk.finished_versions("o/r", send=lambda *a: releases), ["9.9.9", "10.0.0"])
+                    (("v10.0.0", False), ("v9.9.9", False), ("v10.0.1", True), ("v9.9.8", True), ("last-flutter-pc-app", False))]
+        self.assertEqual(desk.finished_versions("o/r", send=lambda *a: releases), ["9.9.8", "9.9.9", "10.0.0"])
 
     def test_without_the_secret_nothing_happens(self):
         with mock.patch.dict("os.environ", {"GITHUB_REPOSITORY": "o/r", "DISCORD_BOT_TOKEN": ""}), \
