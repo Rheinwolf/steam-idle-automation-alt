@@ -98,6 +98,10 @@ class FakeServer:
             self.invites.append({"code": "abc", **body})
             return self.invites[-1]
         posts = self.posts.setdefault(channel, [])
+        if rest == "/messages/bulk-delete":
+            assert 2 <= len(body["messages"]) <= 100
+            posts[:] = [p for p in posts if p["id"] not in body["messages"]]
+            return None
         if rest == "/messages" and method == "GET":
             before = re.search(r"before=(\d+)", path)
             older = [p for p in posts if not before or int(p["id"]) < int(before.group(1))]
@@ -274,6 +278,8 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertIn("Sammelkarten", self.server.titles("changelog-de", "🇩🇪 Deutsch")[-1])
         self.quiet(desk.post_logs, versions, redo=True)
         self.assertEqual(len(self.server.titles("changelog", desk.MAIN)), 5)
+        self.assertTrue([c for c in self.server.calls if c[1].endswith("bulk-delete")])
+        self.assertFalse([c for c in self.server.calls if c[0] == "DELETE" and "/messages/" in c[1]])
 
     def test_big_versions_are_announced_in_every_language(self):
         self.quiet(desk.furnish)
@@ -286,6 +292,17 @@ class DiscordDeskTest(unittest.TestCase):
             self.assertEqual([title[0] for title in titles], ["🎉", "🏆"])
         self.assertIn("Sammelkarten", self.server.titles("ankündigungen", "🇩🇪 Deutsch")[-1])
 
+    def test_counting_finds_gaps_and_a_wrong_order(self):
+        self.quiet(desk.furnish)
+        versions = ["0.0.1", "5.4.0", "5.4.1", "5.4.2"]
+        self.quiet(desk.post_logs, versions)
+        self.assertTrue(self.quiet(desk.count, versions))
+        self.assertIn("v0.0.1", self.server.titles("changelog-de", "🇩🇪 Deutsch")[0])
+        self.assertFalse(self.quiet(desk.count, [*versions, "5.4.3"]))
+        posts = self.server.posts[self.server.room("🇩🇪 Deutsch", "changelog-de")["id"]]
+        posts[1]["embeds"], posts[-1]["embeds"] = posts[-1]["embeds"], posts[1]["embeds"]
+        self.assertFalse(self.quiet(desk.count, versions))
+
     def test_posted_twice_by_two_runs(self):
         self.quiet(desk.furnish)
         self.quiet(desk.post_logs, ["5.4.0", "5.4.1"])
@@ -297,7 +314,7 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertEqual([p["id"] for p in self.server.posts[channel]], first)
 
     def test_every_change_log_of_the_project_fits(self):
-        text = "".join((ROOT / n).read_text(encoding="utf-8") for n in ("CHANGELOG.md", "CHANGELOG-Python.md", "CHANGELOG-Mobile.md"))
+        text = "".join((ROOT / n).read_text(encoding="utf-8") for n, _ in desk.LOGS)
         versions = set(re.findall(r"^## \[(\d+\.\d+\.\d+)\]", text, re.M))
         self.assertGreater(len(versions), 200)
         for version in versions:
@@ -306,7 +323,7 @@ class DiscordDeskTest(unittest.TestCase):
                     text = embed["title"] + embed["description"]
                     self.assertLessEqual(len(embed["title"]), 256)
                     self.assertTrue(0 < len(embed["description"]) <= 4096, version)
-                    self.assertIsNone(re.search(r"cheat|triche|チート|치트|\bчит(?:ы|ов|а|и|ів)?\b|作弊|- \*\*Tests? ?:|"
+                    self.assertIsNone(re.search(r"cheat|\btriche|チート|치트|\bчит(?:ы|ов|а|и|ів)?\b|作弊|- \*\*Tests? ?:|"
                                                 r"- \*\*(Тесты|Тести|テスト|테스트|测试|測試|Testy|Testler)[:：]", text, re.I),
                                       f"{language.name} {version}: {text}")
 

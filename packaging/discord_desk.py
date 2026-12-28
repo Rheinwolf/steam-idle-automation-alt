@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from discord_texts import BIG, ENGLISH, LANGUAGES, MAIN, Language  # noqa: E402
+from discord_texts import BIG, ENGLISH, FIRST, LANGUAGES, MAIN, Language  # noqa: E402
 from release_notes import section  # noqa: E402
 
 REPO = "Rheinwolf/steam-idle-automation"     # fixed: nothing from outside ends up in an address
@@ -50,6 +50,9 @@ WRITING = SEND | PUBLIC_THREADS | PRIVATE_THREADS | SEND_IN_THREADS
 TEXT, VOICE, CATEGORY, NEWS, FORUM = 0, 2, 4, 5, 15
 SILENT = 1 << 12            # no sound and no push for a message
 NO_PREVIEW = 1 << 2
+LOGS = (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHANGELOG-Flutter.md", "🪟 Desktop (Flutter)"),
+        ("CHANGELOG-Mobile.md", "📱 Android + iPhone"))
+NO_LOG = {"0.0.1", "0.8.7", "0.8.8"}     # the very first state; a wiki that came too early and was taken back
 BLUE = 0x3B82F6
 ROOM = 3900                 # an embed takes 4096 characters
 
@@ -320,7 +323,7 @@ def welcome(discord: Discord, gid: str, places: dict) -> None:
 
 
 def check(discord: Discord) -> None:
-    """Changes nothing: what the server really looks like, and whether the bot still has all rights."""
+    """Changes nothing: what the server looks like, and whether the bot still has all rights."""
     gid = discord.guild()["id"]
     channels = sorted(discord("GET", f"/guilds/{gid}/channels"), key=lambda c: c.get("position", 0))
     kinds = {TEXT: "#", NEWS: "📢", FORUM: "🗂", VOICE: "🔊"}
@@ -404,7 +407,7 @@ def unwanted(line: str) -> bool:
 def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, str]:
     """(headline, text) of a version. A translation leaves out the lines that the English one leaves out."""
     parts = []
-    for name, label in (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHANGELOG-Mobile.md", "📱 Android + iPhone")):
+    for name, label in LOGS:
         lines, english = told(root / folder / name, version), told(root / name, version)
         if [line[:2] for line in lines] != [line[:2] for line in english]:   # a shorter translation (up to v1.1.0)
             english = lines
@@ -414,6 +417,10 @@ def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, 
     headline = ""
     if parts and parts[0][1][0].startswith("### "):
         headline = re.sub(r"^### (?:[^–]{1,20} – )?", "", parts[0][1].pop(0))
+        original = next(line for name, _ in LOGS for line in told(root / name, version))
+        if re.fullmatch(r"### (Added|Fixed|Changed|Improved)( & (Fixed|Improved))?", original):    # not a headline
+            parts[0][1].insert(0, f"**{headline}**")
+            headline = ""
     text = "\n\n".join("\n".join(([f"**{label}**"] if label else []) + lines) for label, lines in parts)
     # links inside the repository
     base = f"https://github.com/{repo}/blob/main/{folder}"
@@ -439,7 +446,8 @@ def embeds(version: str, folder: str, repo: str, root: Path = ROOT) -> list[dict
     title = f"v{version}" + (f" – {headline}" if headline else "")
     if len(title) > 256:
         title = title[:255] + "…"
-    parts = pieces(text) or [next(language.small for language in LANGUAGES if language.folder == folder)]
+    language = next(language for language in LANGUAGES if language.folder == folder)
+    parts = pieces(text) or [FIRST[folder[10:-1]] if version == "0.0.1" else language.small]
     return [{"title": title if i == 0 else f"v{version} ({i + 1}/{len(parts)})", "url": url, "description": part,
              "color": BLUE} for i, part in enumerate(parts)]
 
@@ -471,19 +479,57 @@ def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool =
             post_log(discord, language, channel, me, [v for v in versions if v in BIG], 0, redo, root, announcement)
         return count
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(len(LANGUAGES)) as pool:
         return sum(pool.map(run, LANGUAGES))
+
+
+def count(discord: Discord, versions: list[str]) -> bool:
+    """Changes nothing: is every version there once, from old to new, in every language?"""
+    gid = discord.guild()["id"]
+    channels = discord("GET", f"/guilds/{gid}/channels")
+    categories = {c["id"]: c["name"] for c in channels if c["type"] == CATEGORY}
+    rooms = {(categories.get(c.get("parent_id")), same(c["name"])): c["id"] for c in channels if c["type"] == NEWS}
+    fine = True
+    for language in LANGUAGES:
+        for name, wanted in ((language.news, versions), (language.announcements, [v for v in versions if v in BIG])):
+            found = []
+            for message in reversed(discord.messages(rooms[language.category, same(name)])):
+                match = message["embeds"] and re.search(r"/tag/v([\d.]+)$", message["embeds"][0].get("url") or "")
+                if match and match.group(1) not in found[-1:]:    # a long one has several parts
+                    found.append(match.group(1))
+            right = found == wanted
+            fine = fine and right
+            missing = [v for v in wanted if v not in found]
+            print(f"{language.name}, {name}: {len(found)} of {len(wanted)}, " + (
+                "complete and in order" if right else f"NOT RIGHT, missing: {' '.join(missing) or 'nothing'}"))
+    return fine
+
+
+def clear(discord: Discord, channel: str, me: str) -> None:
+    """Takes away the bot's versions, a hundred at once if Discord allows it (nothing older than two weeks, and only for an
+    administrator)."""
+    mine = [m["id"] for m in discord.messages(channel) if m["author"]["id"] == me and m["embeds"]
+            and "/releases/tag/v" in (m["embeds"][0].get("url") or "")]
+    for i in range(0, len(mine), 100):
+        some = mine[i:i + 100]
+        try:
+            if len(some) < 2:
+                raise DiscordError(400, "at least two")
+            discord("POST", f"/channels/{channel}/messages/bulk-delete", {"messages": some})
+        except DiscordError:
+            for message in some:
+                discord("DELETE", f"/channels/{channel}/messages/{message}")
 
 
 def post_log(discord: Discord, language: Language, channel: str, me: str, versions: list[str], last: int, redo: bool,
              root: Path, make=embeds) -> int:
     there, seen, total, folder = set(), {}, 0, language.folder
+    if redo:
+        clear(discord, channel, me)
     for message in discord.messages(channel):
         match = message["author"]["id"] == me and message["embeds"] and re.search(
             r"/releases/tag/v(\d+\.\d+\.\d+)$", message["embeds"][0].get("url") or "")
-        if match and redo:
-            discord("DELETE", f"/channels/{channel}/messages/{message['id']}")
-        elif match:
+        if match:
             there.add(match.group(1))
             title = message["embeds"][0]["title"]
             if title in seen:    # two releases finished in the same moment and both posted it: the later one goes
@@ -496,9 +542,9 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
     else:
         missing = versions[-last:]
     # the log of a version that is not in this checkout yet waits for the next run
-    known = "".join(read(root / folder / name) for name in ("CHANGELOG-Python.md", "CHANGELOG.md"))
+    known = "".join(read(root / folder / name) for name, _ in LOGS)
     for version in sorted(missing, key=number):
-        if f"## [{version}]" not in known:
+        if f"## [{version}]" not in known and version not in NO_LOG:
             print(f"::notice::{language.name}: no change log for v{version}")
             continue
         for embed in make(version, folder, discord.repo, root):
@@ -526,6 +572,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"After setup, make it a postman: {discord.invite(POSTMAN)}")
     elif args.job == "check":
         check(discord)
+        count(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")))
     elif args.job == "setup":
         furnish(discord, max(0, args.wait))
     else:
