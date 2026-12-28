@@ -1,4 +1,4 @@
-"""weiter.py <bare> <neu11.json> <n> auf|zu: Version n (306..316) im neuen Repository. auf = Branch hochladen und PR n eroeffnen (Nummer wird geprueft); zu = main per Fast-Forward auf den Commit, GitHub markiert den PR als gemergt."""
+"""weiter.py <bare> <neu11.json> <n> auf|zu: Version n (306..317) im neuen Repository. auf = Branch hochladen und PR n eroeffnen (Nummer wird geprueft); zu = main per Fast-Forward auf den Commit, GitHub markiert den PR als gemergt."""
 import json,subprocess,sys,time
 G,F,n,was=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4]
 R='repos/Rheinwolf/steam-idle-automation'; URL='https://github.com/Rheinwolf/steam-idle-automation.git'
@@ -8,7 +8,7 @@ def run(cmd,i=None):
     return r.stdout.decode('utf-8')
 def api(m,p,b=None):
     o=run(['gh','api','-X',m,R+p]+(['--input','-'] if b is not None else []),json.dumps(b).encode() if b is not None else None); return json.loads(o) if o.strip() else None
-c=run(['git','-C',G,'rev-list','--reverse','kette']).split(); assert len(c)==316
+c=run(['git','-C',G,'rev-list','--reverse','kette']).split(); assert len(c)==317
 assert api('GET','')['id']==1514042392
 v=f'{n//100}.{n//10%10}.{n%10}'; br='version/'+v; d={x['n']:x for x in json.load(open(F,encoding='utf-8'))}[n]
 assert api('GET','/git/ref/heads/main')['object']['sha']==c[n-2],'main steht nicht auf dem Vorgaenger'
