@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import NamedTuple
 
+MAIN = "📌 Start"
+
 
 class Language(NamedTuple):
     folder: str             # of the change logs
@@ -27,6 +29,8 @@ class Language(NamedTuple):
     done: str               # tag for finished posts
     small: str              # a version without anything to tell
     law: tuple[str, ...]    # the rules; {help}, {bugs}, {ideas} are links to the channels
+    announcements: str = "announcements"
+    announcements_topic: str = "Only the big news."
 
     @property
     def news(self) -> str:
@@ -34,7 +38,8 @@ class Language(NamedTuple):
 
     @property
     def category(self) -> str:
-        return f"{self.flag} {self.name}"
+        """English shares its group with everybody."""
+        return f"{self.flag} {self.name}" if self.folder else MAIN
 
 
 ENGLISH = Language(
@@ -66,7 +71,8 @@ LANGUAGES = (
             "**4. Keine Cheats, Hacks, Cracks oder Keys.** Discord verbietet das Teilen, und wir auch.",
             "**5. Der richtige Ort:** Fragen in {help}, Fehler in {bugs}, Wünsche in {ideas}, je ein Beitrag.",
             "", "Steam Idle Automation ist ein Hobbyprojekt und hat keine Verbindung zu Valve oder Steam. Nutzung auf "
-            "eigene Gefahr.")),
+            "eigene Gefahr."),
+        "ankündigungen", "Nur die wirklich großen Neuigkeiten."),
     Language(
         "docs/i18n/fr/", "🇫🇷", "Français", "règles", "discussion", "aide", "bogues", "idées",
         "Court et obligatoire.", "Chaque version, publiée automatiquement et sans son.", "Tout sur Steam et l'appli.",
@@ -80,7 +86,8 @@ LANGUAGES = (
             "**4. Pas de triche, de hacks, de cracks ni de clés.** Discord interdit de les partager, et nous aussi.",
             "**5. Au bon endroit :** questions dans {help}, bogues dans {bugs}, souhaits dans {ideas}, une publication "
             "chacun.",
-            "", "Steam Idle Automation est un projet de loisir sans lien avec Valve ni Steam. Utilisation à vos risques.")),
+            "", "Steam Idle Automation est un projet de loisir sans lien avec Valve ni Steam. Utilisation à vos risques."),
+        "annonces", "Seulement les grandes nouvelles."),
     Language(
         "docs/i18n/es/", "🇪🇸", "Español", "reglas", "charla", "ayuda", "errores", "ideas",
         "Breves y obligatorias.", "Cada versión, publicada sola y sin sonido.", "Todo sobre Steam y la aplicación.",
@@ -94,7 +101,8 @@ LANGUAGES = (
             "**4. Sin trampas, hacks, cracks ni claves.** Discord prohíbe compartirlos, y nosotros también.",
             "**5. El lugar correcto:** preguntas en {help}, errores en {bugs}, deseos en {ideas}, una publicación cada uno.",
             "", "Steam Idle Automation es un proyecto de afición sin relación con Valve ni Steam. Úsalo bajo tu propia "
-            "responsabilidad.")),
+            "responsabilidad."),
+        "anuncios", "Solo las grandes noticias."),
     Language(
         "docs/i18n/it/", "🇮🇹", "Italiano", "regole", "chiacchiere", "aiuto", "errori", "idee",
         "Brevi e vincolanti.", "Ogni versione, pubblicata da sola e senza suono.", "Tutto su Steam e sull'app.",
@@ -108,7 +116,8 @@ LANGUAGES = (
             "**4. Niente trucchi, hack, crack o chiavi.** Discord vieta di condividerli, e anche noi.",
             "**5. Il posto giusto:** domande in {help}, errori in {bugs}, desideri in {ideas}, un post ciascuno.",
             "", "Steam Idle Automation è un progetto amatoriale e non ha alcun legame con Valve o Steam. Uso a proprio "
-            "rischio.")),
+            "rischio."),
+        "annunci", "Solo le grandi novità."),
     Language(
         "docs/i18n/pt-BR/", "🇧🇷", "Português (BR)", "regras", "conversa", "ajuda", "erros", "ideias",
         "Curtas e obrigatórias.", "Cada versão, publicada sozinha e sem som.", "Tudo sobre a Steam e o aplicativo.",
@@ -122,7 +131,8 @@ LANGUAGES = (
             "**4. Sem trapaças, hacks, cracks ou chaves.** O Discord proíbe compartilhar, e nós também.",
             "**5. O lugar certo:** perguntas em {help}, erros em {bugs}, desejos em {ideas}, uma publicação cada.",
             "", "Steam Idle Automation é um projeto de hobby sem ligação com a Valve ou a Steam. Use por sua conta e "
-            "risco.")),
+            "risco."),
+        "anúncios", "Somente as grandes novidades."),
     Language(
         "docs/i18n/nl/", "🇳🇱", "Nederlands", "regels", "kletsen", "hulp", "fouten", "ideeën",
         "Kort en bindend.", "Elke versie, vanzelf geplaatst en zonder geluid.", "Alles rond Steam en de app.",
@@ -135,7 +145,8 @@ LANGUAGES = (
             "logboek na voordat je het deelt. Niemand van het team zal er ooit om vragen.",
             "**4. Geen cheats, hacks, cracks of keys.** Discord verbiedt het delen ervan, en wij ook.",
             "**5. De juiste plek:** vragen in {help}, fouten in {bugs}, wensen in {ideas}, elk één bericht.",
-            "", "Steam Idle Automation is een hobbyproject en heeft geen band met Valve of Steam. Gebruik op eigen risico.")),
+            "", "Steam Idle Automation is een hobbyproject en heeft geen band met Valve of Steam. Gebruik op eigen risico."),
+        "aankondigingen", "Alleen het grote nieuws."),
     Language(
         "docs/i18n/pl/", "🇵🇱", "Polski", "zasady", "rozmowy", "pomoc", "błędy", "pomysły",
         "Krótkie i wiążące.", "Każda wersja, publikowana sama i bez dźwięku.", "Wszystko o Steam i aplikacji.",
@@ -148,7 +159,8 @@ LANGUAGES = (
             "dziennik, zanim go udostępnisz. Nikt z zespołu nigdy o nie nie poprosi.",
             "**4. Żadnych cheatów, hacków, cracków ani kluczy.** Discord zabrania ich udostępniania, i my też.",
             "**5. Właściwe miejsce:** pytania w {help}, błędy w {bugs}, życzenia w {ideas}, po jednym poście.",
-            "", "Steam Idle Automation to projekt hobbystyczny, niezwiązany z Valve ani Steam. Używasz na własne ryzyko.")),
+            "", "Steam Idle Automation to projekt hobbystyczny, niezwiązany z Valve ani Steam. Używasz na własne ryzyko."),
+        "ogłoszenia", "Tylko najważniejsze wiadomości."),
     Language(
         "docs/i18n/ru/", "🇷🇺", "Русский", "правила", "общение", "помощь", "ошибки", "идеи",
         "Коротко и обязательно.", "Каждая версия, публикуется сама и без звука.", "Всё о Steam и приложении.",
@@ -161,7 +173,8 @@ LANGUAGES = (
             "прежде чем делиться им. Никто из команды никогда о них не попросит.",
             "**4. Никаких читов, взломов, кряков и ключей.** Discord запрещает ими делиться, и мы тоже.",
             "**5. Правильное место:** вопросы в {help}, ошибки в {bugs}, пожелания в {ideas}, по одной публикации.",
-            "", "Steam Idle Automation — любительский проект, не связанный с Valve и Steam. Используйте на свой риск.")),
+            "", "Steam Idle Automation — любительский проект, не связанный с Valve и Steam. Используйте на свой риск."),
+        "объявления", "Только самые важные новости."),
     Language(
         "docs/i18n/uk/", "🇺🇦", "Українська", "правила", "спілкування", "допомога", "помилки", "ідеї",
         "Коротко й обов'язково.", "Кожна версія, публікується сама й без звуку.", "Усе про Steam і застосунок.",
@@ -175,7 +188,8 @@ LANGUAGES = (
             "**4. Жодних читів, зламів, кряків і ключів.** Discord забороняє ними ділитися, і ми теж.",
             "**5. Правильне місце:** запитання в {help}, помилки в {bugs}, побажання в {ideas}, по одному допису.",
             "", "Steam Idle Automation — аматорський проєкт, не пов'язаний із Valve чи Steam. Використовуйте на власний "
-            "ризик.")),
+            "ризик."),
+        "оголошення", "Лише найважливіші новини."),
     Language(
         "docs/i18n/tr/", "🇹🇷", "Türkçe", "kurallar", "sohbet", "yardım", "hatalar", "fikirler",
         "Kısa ve bağlayıcı.", "Her sürüm, kendiliğinden ve sessizce paylaşılır.", "Steam ve uygulama hakkında her şey.",
@@ -189,7 +203,8 @@ LANGUAGES = (
             "**4. Hile, hack, crack veya anahtar yok.** Discord paylaşılmasını yasaklıyor, biz de öyle.",
             "**5. Doğru yer:** sorular {help}, hatalar {bugs}, istekler {ideas} kanalına, her biri ayrı gönderi.",
             "", "Steam Idle Automation bir hobi projesidir, Valve veya Steam ile bağlantısı yoktur. Kullanım riski size "
-            "aittir.")),
+            "aittir."),
+        "duyurular", "Yalnızca büyük haberler."),
     Language(
         "docs/i18n/ja/", "🇯🇵", "日本語", "ルール", "雑談", "ヘルプ", "不具合", "アイデア",
         "短く、必ず守ってください。", "すべてのバージョンを自動で、通知音なしで投稿します。", "Steamとアプリの話題なら何でも。",
@@ -202,7 +217,8 @@ LANGUAGES = (
             "ログは共有する前に確認してください。チームがそれらを尋ねることはありません。",
             "**4. チート、ハック、クラック、キーは禁止。** Discordが共有を禁じており、ここでも同じです。",
             "**5. 正しい場所へ：** 質問は {help}、不具合は {bugs}、要望は {ideas}、それぞれ1投稿で。",
-            "", "Steam Idle Automationは趣味のプロジェクトで、ValveやSteamとは関係ありません。自己責任でご利用ください。")),
+            "", "Steam Idle Automationは趣味のプロジェクトで、ValveやSteamとは関係ありません。自己責任でご利用ください。"),
+        "お知らせ", "大きなニュースだけをお届けします。"),
     Language(
         "docs/i18n/ko/", "🇰🇷", "한국어", "규칙", "잡담", "도움말", "버그", "아이디어",
         "짧지만 꼭 지켜 주세요.", "모든 버전을 자동으로, 알림음 없이 올립니다.", "Steam과 앱에 관한 모든 이야기.",
@@ -215,7 +231,8 @@ LANGUAGES = (
             "확인하세요. 팀에서 그런 정보를 묻는 일은 없습니다.",
             "**4. 치트, 핵, 크랙, 키 금지.** Discord가 공유를 금지하며, 여기도 마찬가지입니다.",
             "**5. 알맞은 곳에:** 질문은 {help}, 버그는 {bugs}, 바라는 점은 {ideas}, 각각 글 하나씩.",
-            "", "Steam Idle Automation은 취미 프로젝트이며 Valve나 Steam과 관련이 없습니다. 사용에 따른 책임은 본인에게 있습니다.")),
+            "", "Steam Idle Automation은 취미 프로젝트이며 Valve나 Steam과 관련이 없습니다. 사용에 따른 책임은 본인에게 있습니다."),
+        "공지", "정말 큰 소식만 올립니다."),
     Language(
         "docs/i18n/zh-CN/", "🇨🇳", "简体中文", "规则", "闲聊", "帮助", "错误反馈", "建议",
         "简短而必须遵守。", "每个版本都会自动发布，没有提示音。", "关于 Steam 和本应用的一切。",
@@ -226,7 +243,8 @@ LANGUAGES = (
             "**3. 保守你的秘密。** 切勿发布你的 Steam API 密钥、令牌、密码或二维码。分享日志前请先检查。团队成员绝不会向你索要这些信息。",
             "**4. 禁止作弊工具、外挂、破解和激活码。** Discord 禁止分享，我们也一样。",
             "**5. 发在正确的地方：** 问题发到 {help}，错误发到 {bugs}，愿望发到 {ideas}，每件事一帖。",
-            "", "Steam Idle Automation 是业余项目，与 Valve 或 Steam 没有任何关系。使用风险自负。")),
+            "", "Steam Idle Automation 是业余项目，与 Valve 或 Steam 没有任何关系。使用风险自负。"),
+        "公告", "只发布重大消息。"),
     Language(
         "docs/i18n/zh-TW/", "🇹🇼", "繁體中文", "規則", "閒聊", "幫助", "錯誤回報", "建議",
         "簡短而必須遵守。", "每個版本都會自動發布，沒有提示音。", "關於 Steam 和本應用程式的一切。",
@@ -237,7 +255,8 @@ LANGUAGES = (
             "**3. 保守你的祕密。** 切勿發布你的 Steam API 金鑰、權杖、密碼或 QR 碼。分享記錄檔前請先檢查。團隊成員絕不會向你索取這些資訊。",
             "**4. 禁止作弊工具、外掛、破解和序號。** Discord 禁止分享，我們也一樣。",
             "**5. 發在正確的地方：** 問題發到 {help}，錯誤發到 {bugs}，願望發到 {ideas}，每件事一篇。",
-            "", "Steam Idle Automation 是業餘專案，與 Valve 或 Steam 沒有任何關係。使用風險自負。")),
+            "", "Steam Idle Automation 是業餘專案，與 Valve 或 Steam 沒有任何關係。使用風險自負。"),
+        "公告", "只發布重大消息。"),
     Language(
         "docs/i18n/ar/", "🇸🇦", "العربية", "القواعد", "دردشة", "مساعدة", "أخطاء", "أفكار",
         "قصيرة وملزمة.", "كل إصدار، يُنشر تلقائيًا وبدون صوت.", "كل ما يخص Steam والتطبيق.",
@@ -250,7 +269,8 @@ LANGUAGES = (
             "مشاركته. لن يطلبها منك أحد من الفريق أبدًا.",
             "**4. لا غش ولا اختراقات ولا كراكات ولا مفاتيح.** يمنع Discord مشاركتها، ونحن كذلك.",
             "**5. المكان الصحيح:** الأسئلة في {help}، الأخطاء في {bugs}، الأمنيات في {ideas}، منشور لكل منها.",
-            "", "Steam Idle Automation مشروع هواية ولا علاقة له بشركة Valve أو Steam. الاستخدام على مسؤوليتك.")),
+            "", "Steam Idle Automation مشروع هواية ولا علاقة له بشركة Valve أو Steam. الاستخدام على مسؤوليتك."),
+        "إعلانات", "الأخبار الكبيرة فقط."),
     Language(
         "docs/i18n/hi/", "🇮🇳", "हिन्दी", "नियम", "बातचीत", "मदद", "गड़बड़ियाँ", "सुझाव",
         "छोटे और ज़रूरी।", "हर संस्करण, अपने आप और बिना आवाज़ के।", "Steam और ऐप से जुड़ी हर बात।",
@@ -263,5 +283,6 @@ LANGUAGES = (
             "पहले उसे देख लें। टीम का कोई भी व्यक्ति इन्हें कभी नहीं माँगेगा।",
             "**4. चीट, हैक, क्रैक या कुंजियाँ नहीं।** Discord इन्हें साझा करने से मना करता है, और हम भी।",
             "**5. सही जगह:** सवाल {help} में, गड़बड़ियाँ {bugs} में, इच्छाएँ {ideas} में, हर एक की अलग पोस्ट।",
-            "", "Steam Idle Automation एक शौकिया प्रोजेक्ट है, इसका Valve या Steam से कोई संबंध नहीं है। उपयोग अपने जोखिम पर करें।")),
+            "", "Steam Idle Automation एक शौकिया प्रोजेक्ट है, इसका Valve या Steam से कोई संबंध नहीं है। उपयोग अपने जोखिम पर करें।"),
+        "घोषणाएँ", "केवल बड़ी ख़बरें।"),
 )

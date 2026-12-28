@@ -1,6 +1,6 @@
 """Looks after the project's Discord server: furnishes it once, then posts every change log.
 
-One shared area on top, below it one group per language, each with its own change log, of the app (packaging/discord_texts.py). Who joins picks a
+One shared area on top that is also the English one, below it one group for each other language, each with its own change log, of the app (packaging/discord_texts.py). Who joins picks a
 language and sees the shared area and that group.
 
     python3 packaging/discord_desk.py invite               links: bot as administrator for setup, then as a postman
@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from discord_texts import ENGLISH, LANGUAGES, Language  # noqa: E402
+from discord_texts import ENGLISH, LANGUAGES, MAIN, Language  # noqa: E402
 from release_notes import section  # noqa: E402
 
 REPO = "Rheinwolf/steam-idle-automation"     # fixed: nothing from outside ends up in an address
@@ -55,35 +55,35 @@ ROOM = 3900                 # an embed takes 4096 characters
 
 # name, colour, shown separately
 ROLES = (("Tester", 0x22C55E, True), ("Desktop", 0x3B82F6, False), ("Android", 0x84CC16, False), ("iPhone", 0x94A3B8, False))
-MAIN, TEAM = "📌 Start", "🔒 Team"
+TEAM = "🔒 Team"
 SYSTEMS = ("Desktop", "Android", "iPhone")
 
 
 def group(language: Language) -> tuple:
-    """The rooms of a language; the English rules are the ones of the shared area."""
-    own = () if language is ENGLISH else ((language.rules, TEXT, "bot", language.rules_topic, ()),)
-    done = ("Solved", "Fixed", "Done") if language is ENGLISH else (language.done,) * 3
-    return (*own, (language.news, NEWS, "bot", language.news_topic, ()),
+    """The rooms of a language. English is the shared area on top, so it has a few more."""
+    english = language is ENGLISH
+    done = ("Solved", "Fixed", "Done") if english else (language.done,) * 3
+    return ((language.rules, TEXT, "bot", language.rules_topic, ()),
+            (language.news, NEWS, "bot", language.news_topic, ()),
+            (language.announcements, NEWS, "bot", language.announcements_topic, ()),
+            # picked by hand in Discord's settings under Community, so an ordinary text channel
+            *((("community-updates", TEXT, "bot", "Notices from Discord for community servers.", ()),) if english else ()),
             (language.chat, TEXT, "all", language.chat_topic, ()),
             (language.help, FORUM, "all", language.help_topic, (*SYSTEMS, done[0])),
             (language.bugs, FORUM, "all", language.bugs_topic, (*SYSTEMS, done[1])),
-            (language.ideas, FORUM, "all", language.ideas_topic, (*SYSTEMS, done[2])))
+            (language.ideas, FORUM, "all", language.ideas_topic, (*SYSTEMS, done[2])),
+            *((("screenshots", TEXT, "all", "Show your hours, ranks and designs, in any language.", ()),
+               ("testers", TEXT, "all", "Test versions of the phone app.", ())) if english else ()))
 
 
 # category, [(name, kind, who writes, topic, tags)]; who: "all", "bot" or "team" (hidden)
 ROOMS = (
-    (MAIN, (
-        (ENGLISH.rules, TEXT, "bot", ENGLISH.rules_topic, ()),
-        ("announcements", NEWS, "bot", "Only the big news.", ()),
-        ("screenshots", TEXT, "all", "Show your hours, ranks and designs, in any language.", ()),
-        ("testers", TEXT, "all", "Test versions of the phone app.", ()),
-    )),
     *((language.category, group(language)) for language in LANGUAGES),
     (TEAM, (("team", TEXT, "team", "Notices from Discord and the spam protection.", ()),)),
 )
 GERMAN = next(language for language in LANGUAGES if language.name == "Deutsch")
 # how the server looked before: categories that are gone, and channels that were elsewhere or had another name
-OLD_CATEGORIES = {"💬 Talk", "🛠️ Help", "🧪 Testing"}
+OLD_CATEGORIES = {"💬 Talk", "🛠️ Help", "🧪 Testing", "🇬🇧 English"}
 OLD_NAMES = {(GERMAN.category, GERMAN.chat): "chat-deutsch", (GERMAN.category, GERMAN.news): "changelog-deutsch"}
 # what a fresh server comes with, in English and German
 STOCK_TEXT = {"general", "allgemein"}
@@ -202,24 +202,19 @@ def furnish(discord: Discord, wait: int = 0) -> None:
     categories = {c["name"]: c["id"] for c in channels if c["type"] == CATEGORY}
     places = {}     # (category, name) -> id
 
-    def find(category: str, name: str, kind: int) -> dict | None:
+    def find(category: str, name: str) -> dict | None:
         """In its category, or where it was before the groups (or on a fresh server)."""
         rooms = [c for c in channels if c["type"] not in (CATEGORY, VOICE)]
         for channel in rooms:
             if channel.get("parent_id") == categories[category] and same(channel["name"]) == same(name):
                 return channel
-        if kind == NEWS and category != MAIN:   # the only one of its kind there, whatever it was called before
-            for channel in rooms:
-                if channel["type"] == NEWS and (channel.get("parent_id") == categories[category] or (
-                        name == ENGLISH.news and channel["name"] == name and channel.get("parent_id") == categories[MAIN])):
-                    return channel
         settled = {categories[c] for c, _ in ROOMS if c in categories}
         old = OLD_NAMES.get((category, name), name)
         return next((c for c in rooms if c["name"] == old and c.get("parent_id") not in settled), None) or next(
             (c for c in rooms if c["name"] == old and old != name), None)
 
     def place(category: str, name: str, kind: int, who: str, topic: str, tags: tuple) -> None:
-        channel = find(category, name, kind)
+        channel = find(category, name)
         if channel is None:
             body = {"name": name, "type": kind, "topic": topic, "parent_id": categories[category],
                     "permission_overwrites": rights(who, gid, me)}
@@ -277,14 +272,14 @@ def furnish(discord: Discord, wait: int = 0) -> None:
         discord("PATCH", f"/guilds/{gid}/channels", order)
 
     for language in LANGUAGES:
-        channel = rules if language is ENGLISH else places[language.category, language.rules]
+        channel = places[language.category, language.rules]
         post_rules(discord, channel, me, language, {name: f"<#{places[language.category, getattr(language, name)]}>"
                                                     for name in ("help", "bugs", "ideas")})
     optional("spam protection", lambda: protect(discord, gid, team))
     optional("welcome screen", lambda: discord("PATCH", f"/guilds/{gid}/welcome-screen", {
         "enabled": True, "description": "Steam Idle Automation: help, ideas and every new version, in 17 languages.",
         "welcome_channels": [{"channel_id": places[MAIN, name], "description": text, "emoji_name": emoji}
-                             for name, text, emoji in ((ENGLISH.rules, "Rules", "📜"), ("announcements", "Big news", "🚀"),
+                             for name, text, emoji in ((ENGLISH.rules, "Rules", "📜"), (ENGLISH.news, "What is new", "🚀"),
                                                        ("screenshots", "Show your hours", "📸"))]}))
     optional("choice of the language", lambda: welcome(discord, gid, places))
     if not guild.get("icon"):
@@ -310,7 +305,8 @@ def welcome(discord: Discord, gid: str, places: dict) -> None:
 
     languages = [{"title": language.name, "description": None, "emoji_name": language.flag,
                   "role_ids": [roles[language.name]],
-                  "channel_ids": [places[language.category, room[0]] for room in group(language)]}
+                  # everybody sees the English ones anyway
+                  "channel_ids": [] if language is ENGLISH else [places[language.category, room[0]] for room in group(language)]}
                  for language in LANGUAGES]
     devices = [{"title": title, "description": text, "emoji_name": emoji, "role_ids": [roles[role]], "channel_ids": []}
                for role, title, text, emoji in (
