@@ -516,6 +516,7 @@ steam-idle serve playtime
 | 3.2.2 | Ocultar jogos avulsos em todas as listas | ✅ |
 | 3.2.3 | Extensão do navegador: preço e menor preço na loja | ✅ |
 | 3.2.4 | Novidades e notas de atualização dos seus próprios jogos | ✅ |
+| 3.2.5 | Vender o inventário inteiro no seu ritmo | ✅ |
 
 ## Comunidade
 

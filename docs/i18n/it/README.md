@@ -516,6 +516,7 @@ steam-idle serve playtime
 | 3.2.2 | Nascondere singoli giochi in tutti gli elenchi | ✅ |
 | 3.2.3 | Estensione del browser: prezzo e prezzo più basso nel negozio | ✅ |
 | 3.2.4 | Novità e note sulle patch dei tuoi giochi | ✅ |
+| 3.2.5 | Vendere tutto l'inventario al proprio ritmo | ✅ |
 
 ## Comunità
 

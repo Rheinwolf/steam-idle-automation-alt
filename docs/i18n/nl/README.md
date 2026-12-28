@@ -516,6 +516,7 @@ steam-idle serve playtime
 | 3.2.2 | Losse games in alle lijsten verbergen | ✅ |
 | 3.2.3 | Browserextensie: prijs en laagste prijs op winkelpagina's | ✅ |
 | 3.2.4 | Nieuws en patchnotes van je eigen games | ✅ |
+| 3.2.5 | De hele inventaris verkopen in je eigen tempo | ✅ |
 
 ## Community
 

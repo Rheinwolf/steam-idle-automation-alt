@@ -516,6 +516,7 @@ steam-idle serve playtime
 | 3.2.2 | Ukrywanie pojedynczych gier na wszystkich listach | ✅ |
 | 3.2.3 | Rozszerzenie przeglądarki: cena i najniższa cena w sklepie | ✅ |
 | 3.2.4 | Nowości i opisy łatek Twoich własnych gier | ✅ |
+| 3.2.5 | Sprzedaż całego ekwipunku we własnym tempie | ✅ |
 
 ## Społeczność
 
