@@ -13,13 +13,11 @@ concurrency:
   group: discord-now
 
 jobs:
-  links:
+  post:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
     steps:
-      - name: Check out (SHA-256 repository)
+      - name: Check out (SHA-256 repository), change logs from the new repository
         env:
           TOKEN: ${{ github.token }}
         run: |
@@ -29,6 +27,30 @@ jobs:
           git checkout -q FETCH_HEAD
           git fetch -q --depth 1 https://github.com/Rheinwolf/steam-idle-automation.git main
           git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md docs/i18n
-      - name: Links
-        run: python3 packaging/discord_desk.py sample 2.3.1 2.5.8 1.0.2 && echo posted
-# run 12
+      - name: Post
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 packaging/discord_desk.py changelog --redo --only changelog && python3 packaging/discord_desk.py check
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Check out (SHA-256 repository), change logs from the new repository
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          git fetch -q --depth 1 https://github.com/Rheinwolf/steam-idle-automation.git main
+          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md docs/i18n
+      - name: Post
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 packaging/discord_desk.py changelog --redo --only announcements && python3 packaging/discord_desk.py check
+# run 13
