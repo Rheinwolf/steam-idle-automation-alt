@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.7] – 2026-12-29
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_steam_check.py`, `tests/test_qt_steam_check.py`)
+
 ## [3.3.6] – 2026-12-29
 
 ### Corrigido – Jogos salvos que continuam seguros
