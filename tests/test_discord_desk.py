@@ -115,7 +115,7 @@ class FakeServer:
         if rest == "/messages" and method == "GET":
             before = re.search(r"before=(\d+)", path)
             older = [p for p in posts if not before or int(p["id"]) < int(before.group(1))]
-            return older[::-1][:100]
+            return [{**p, "embeds": []} if p["webhook_id"] else p for p in older[::-1][:100]]    # cards of others are hidden
         if rest == "/messages":
             return self.post(channel, body, "99")
         post = next(p for p in posts if p["id"] == rest.rsplit("/", 1)[1])
@@ -131,7 +131,8 @@ class FakeServer:
         assert sum(len(e["title"]) + len(e["description"]) for e in body["embeds"]) <= 6000
         assert body["allowed_mentions"] == {"parse": []}
         posts = self.posts.setdefault(channel, [])
-        posts.append(self.new({**body, "author": {"id": who}}))
+        posts.append(self.new({**body, "author": {"id": who, "username": body.get("username", "SIA")},
+                               "webhook_id": who if who != "99" else None}))
         return posts[-1]
 
     def check_onboarding(self, body):
@@ -314,7 +315,7 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertIn("v0.0.1", self.server.titles("changelog-de", "🇩🇪 Deutsch")[0])
         self.assertFalse(self.quiet(desk.count, [*versions, "3.0.5"]))
         posts = self.server.posts[self.server.room("🇩🇪 Deutsch", "changelog-de")["id"]]
-        posts[1]["embeds"], posts[-1]["embeds"] = posts[-1]["embeds"], posts[1]["embeds"]
+        posts[1]["author"], posts[-1]["author"] = posts[-1]["author"], posts[1]["author"]
         self.assertFalse(self.quiet(desk.count, versions))
 
     def test_every_version_has_its_own_sender(self):
