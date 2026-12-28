@@ -26,7 +26,8 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
           git fetch -q --depth 1 https://github.com/Rheinwolf/steam-idle-automation.git main
-          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md docs/i18n
+          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md README.md docs/i18n
+          python3 packaging/backfill_logs.py
       - name: Post
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -46,11 +47,12 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
           git fetch -q --depth 1 https://github.com/Rheinwolf/steam-idle-automation.git main
-          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md docs/i18n
+          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md README.md docs/i18n
+          python3 packaging/backfill_logs.py
       - name: Post
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           PYTHONUNBUFFERED: '1'
         run: python3 packaging/discord_desk.py changelog --redo --only announcements && python3 packaging/discord_desk.py check
-# run 13
+# run 14

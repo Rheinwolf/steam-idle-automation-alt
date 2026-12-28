@@ -53,11 +53,6 @@ SILENT = 1 << 12            # no sound and no push for a message
 NO_PREVIEW = 1 << 2
 LOGS = (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHANGELOG-Flutter.md", "🪟 Desktop (Flutter)"),
         ("CHANGELOG-Mobile.md", "📱 Android + iPhone"))
-# not in the change logs, so what their releases say. 0.8.7 came too early, was taken back and came again as 0.9.0
-NO_LOG = {"0.0.1": "Initial commit", "0.8.7": "",
-          "0.8.8": "Revert v0.8.7 wiki (#87) so v0.8.9 (#89) can be merged first\n\n"
-                   "Merged too early; the complete wiki comes back as its own PR after #89."}
-SAME_TEXT = {"0.8.7": "0.9.0"}
 GAP = 450                   # seconds between two announcements: Discord puts closer ones under one name
 BLUE = 0x3B82F6
 KIND = re.compile(r"(added|new|fixed|changed|improved|security|docs)(?: & \w+)?(?= – |$)", re.I)
@@ -429,7 +424,7 @@ def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, 
     headline, parts, before = "", [], []
     for name, label in LOGS:
         lines, english = told(root / folder / name, version), told(root / name, version)
-        if [line[:2] for line in lines] != [line[:2] for line in english]:   # a shorter translation (up to v1.1.0)
+        if [line[:2] for line in lines] != [line[:2] for line in english]:   # a shorter translation (up to v0.3.9)
             heads = [line for line in english if line.startswith("### ")]
             mine = sum(line.startswith("### ") for line in lines)
             heads = iter(heads if len(heads) == mine else [""] * mine)
@@ -513,13 +508,13 @@ def pieces(text: str, room: int = ROOM) -> list[str]:
 
 def embeds(version: str, folder: str, repo: str, root: Path = ROOT, big: bool = False) -> list[dict]:
     """A card: headline, day, short points, and a link to the whole text in the same language."""
-    headline, text = news(SAME_TEXT.get(version, version), folder, repo, root)
+    headline, text = news(version, folder, repo, root)
     language = next(language for language in LANGUAGES if language.folder == folder)
     url = f"https://github.com/{repo}/releases/tag/v{version}"
     title = f"{BIG[version]} {headline or 'v' + version}" if big else f"v{version}" + (f" – {headline}" if headline else "")
     if len(title) > 256:
         title = title[:255] + "…"
-    body = airy(text, 3 if big else 0) or NO_LOG.get(version) or language.small
+    body = airy(text, 3 if big else 0) or language.small
     top = bottom = ""
     for name, _ in LOGS:
         found = re.search(rf"^## \[{re.escape(version)}\] – ((\d{{4}})-(\d\d)-(\d\d))", read(root / folder / name), re.M)
@@ -646,7 +641,7 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
     # the log of a version that is not in this checkout yet waits for the next run
     known = "".join(read(root / folder / name) for name, _ in LOGS)
     for version in sorted(missing, key=number):
-        if f"## [{version}]" not in known and version not in NO_LOG:
+        if f"## [{version}]" not in known:
             print(f"::notice::{language.name}: no change log for v{version}")
             continue
         if gap and total:
