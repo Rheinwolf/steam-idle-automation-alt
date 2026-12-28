@@ -23,6 +23,7 @@ struct GamePageView: View {
                 VStack(spacing: d.spacing) {
                     controls
                     playtime
+                    if model.ping?.canNews == true { PageLink(route: .news(appid: appid, name: title), title: t("nw_game"), icon: "newspaper.fill") }
                     if let g = game { more(g) }
                     achievements
                     OldPCNote()

@@ -139,6 +139,8 @@ struct Ping {
     var canDetails: Bool { capabilities.contains("details") }
     /// The PC hands out its year in review (v2.7.7+).
     var canReview: Bool { capabilities.contains("review") }
+    /// The PC collects the news of the own games (v3.2.4+).
+    var canNews: Bool { capabilities.contains("news") }
     /// The PC keeps a history of the pings and measures the way to the phone (v2.3.3+).
     var canPings: Bool { capabilities.contains("pings") }
     /// The PC keeps a history of its outages and tells its addresses (v2.8.5+).

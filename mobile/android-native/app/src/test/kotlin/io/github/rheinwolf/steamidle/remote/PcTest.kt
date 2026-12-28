@@ -114,6 +114,23 @@ class PcTest {
         Unit
     }
 
+    /** v3.2.4: the news of the games, read by the real desk of the PC program. */
+    @Test fun newsOfTheGames() = runBlocking {
+        val a = Api(pc("SIA_FAKE_PC"))
+        assertTrue(a.ping().has("news"))
+        var all = a.news(NewsAsk(), 0, 5)
+        repeat(30) { if (all.running || all.total == 0) { delay(200); all = a.news(NewsAsk(), 0, 5) } }
+        assertEquals(5, all.items.size); assertTrue(all.total > 5 && all.items.any { it.kind == "patch" })
+        val one = a.news(NewsAsk(620, words = "Portal"), 0, 40)
+        assertEquals(setOf(620), one.items.map { it.appid }.toSet())
+        val text = a.newsPost(620, one.items.last().id)
+        assertEquals(listOf("h", "p", "li", "li"), text.blocks.map { it.kind }); assertEquals("Doors open now", text.blocks[2].text)
+        a.markNews("read", "appid" to 620, "id" to one.items.last().id)
+        assertTrue(a.news(NewsAsk(620), 0, 40).items.last().read)
+        refuses<Refused> { a.markNews("nonsense") }
+        Unit
+    }
+
     /** v2.8.5: the outages and addresses, and a report marked as read. */
     @Test fun internetAndAddresses() = runBlocking {
         val phone = joined("SIA_FAKE_PC_TLS"); val a = phone.api

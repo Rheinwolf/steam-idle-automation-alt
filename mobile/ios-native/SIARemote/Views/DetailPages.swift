@@ -22,6 +22,8 @@ struct RoutePage: View {
         case .internet: DetailScroll(title: t("net_group"), small: true) { InternetPage() }
         case .changelog: ChangeLogView()
         case .voice: VoiceView()
+        case .news(let appid, let name): NewsView(appid: appid, name: name)
+        case .post(let post): PostView(first: post)
         case .review(let sheet): ReviewView(sheet: sheet)
         case .chats: ChatsView()
         case .widget: DetailScroll(title: t("wg_title"), small: true) { WidgetPage() }
@@ -271,24 +273,32 @@ private struct FreePage: View {
 
 // MARK: - library
 
+/// A card that only leads to another page.
+struct PageLink: View {
+    @Environment(\.design) private var d
+    var route: Route, title: String, icon: String
+    var body: some View {
+        NavigationLink(value: route) {
+            HStack {
+                Label(title, systemImage: icon).font(.headline)
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .siaCard(d)
+    }
+}
+
 private struct LibraryPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d
 
     var body: some View {
         let lib = model.status?.library ?? Library()
-        if model.ping?.canReview == true {
-            NavigationLink(value: Route.review(.cover)) {
-                HStack {
-                    Label(t("rv_button"), systemImage: "folder.fill").font(.headline)
-                    Spacer()
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                }
-                .padding(16).contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .siaCard(d)
-        }
+        if model.ping?.canNews == true { PageLink(route: .news(appid: 0, name: ""), title: t("nw_title"), icon: "newspaper.fill") }
+        if model.ping?.canReview == true { PageLink(route: .review(.cover), title: t("rv_button"), icon: "folder.fill") }
         if let s = model.details?.stats {
             Headline(share: s.games > 0 ? Double(s.played) / Double(s.games) : 0, value: s.games.formatted(),
                      text: t("d_played_sub", s.played.formatted(), s.unplayed.formatted()))

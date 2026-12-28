@@ -55,6 +55,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/achievements?appid=N` (2.0.5) | ✔ | names, unlock times and worldwide rates of one game's achievements |
 | GET | `/api/v1/review?year=N` (2.7.7) | ✔ | the year in review, with Steam Replay (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
+| GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
 | GET · POST | `/api/v1/net` (2.8.5) | ✔ | history of the PC's internet outages, IP addresses of the PC and of the phone (see below) |
 | GET · POST | `/api/v1/phones` (2.5.7) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
 | GET · POST | `/api/v1/settings` (2.9.8) | ✔ | read, search and change the settings of the program (see below) |
@@ -160,6 +161,24 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 | free | `all`, `waiting` (waiting + claiming), `claimed`, `cooldown`, `skipped` |
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
+
+### `GET · POST /api/v1/news` (3.2.4)
+
+Announced as `news` in `capabilities`. The PC collects the posts of the games in its library from Steam; a phone only ever talks to the PC.
+
+`GET /api/v1/news?view=all&q=…&offset=0&limit=40&unread=1&stars=1` is one page of the list, newest first. `view` is `all`, `patch`, `news` or `press`, `limit` goes up to 100. With `appid=N` it is the list of one game, and the PC asks Steam for it first unless it did so in the last ten minutes (`404`: not in the library).
+
+```jsonc
+{"ok": true, "total": 214, "offset": 0, "unread": 12, "press": false,      // press: articles of the press are switched on
+ "items": [{"appid": 900001, "game": "Cheese Cellar Tycoon", "id": "5124", "title": "Update 1.4", "date": 1798000000, "kind": "patch",
+            "source": "", "text": "The first words …", "url": "https://…", "read": false, "star": true}],
+ "games": 1200, "read": 340, "last": 1798000500, "running": false, "done": 0, "all": 0,     // games looked at, asked so far, last answer, the round that runs
+ "error": "", "star": false, "on": true, "open_reads": true}                // error: net | busy | changed; star: of the game asked for; open_reads: a phone marks a post as read when it opens it
+```
+
+`GET /api/v1/news?appid=N&id=…` is the whole post: the fields of an item plus `blocks` (`[["h", "Heading"], ["p", "Text"], ["li", "Point"], ["q", "Quote"]]`, plain text without any markup), `cut` (longer on Steam) `translated` (Steam has it in the PC's language) and `open_reads`. `404`: unknown post, `502`: Steam did not answer, with `error` ready to show.
+
+`POST` takes `{"do": "read"|"unread", "appid": N, "id": "…"}`, `{"do": "read", "all": true}`, `{"do": "star", "appid": N, "on": true}` or `{"do": "look"}`. Read marks are open to every phone; stars and `look` need the right to control the PC (`403`). Marks and stars are kept on the PC, so every phone and the window show the same.
 
 ### `GET /api/v1/review?year=N` (2.7.7)
 

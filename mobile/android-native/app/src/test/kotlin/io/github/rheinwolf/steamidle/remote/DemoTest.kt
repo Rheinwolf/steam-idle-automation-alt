@@ -81,6 +81,30 @@ class DemoTest {
         assertFalse(ping.can("steam_login")); assertFalse(ping.can("push_on"))
     }
 
+    /** The news of the own games (v3.2.4): filters, a whole post, marks and stars. */
+    @Test fun newsOfTheInventedGames() = runBlocking {
+        val api = Api(Demo.pc())
+        assertTrue(api.ping().has("news"))
+        api.news(NewsAsk(), 0, 1).items[0].let { api.markNews("unread", "appid" to it.appid, "id" to it.id) } // the demo is the same one for every test
+        val all = api.news(NewsAsk(), 0, 40)
+        assertEquals(all.total, all.items.size); assertEquals("", all.line); assertTrue(all.items.zipWithNext().all { (a, b) -> a.date >= b.date })
+        assertTrue(api.news(NewsAsk(view = "patch"), 0, 40).items.all { it.kind == "patch" })
+        val two = api.news(NewsAsk(), 0, 2)
+        assertEquals(all.items, api.news(NewsAsk(), 1, 40).after(two).items) // the pieces overlap, nothing comes twice
+        val first = all.items.first(); val text = api.newsPost(first.appid, first.id)
+        assertEquals(first.title, text.post.title); assertTrue(text.blocks.any { it.kind == "li" }); assertTrue(text.opens)
+        api.markNews("read", "appid" to first.appid, "id" to first.id)
+        val left = api.news(NewsAsk(unread = true), 0, 40)
+        assertEquals(all.unread - 1, left.unread); assertEquals(left.unread, left.total); assertEquals(left.unread, all.marked(first.id, true).unread)
+        val other = all.items.first { !it.star }
+        api.markNews("star", "appid" to other.appid, "on" to true)
+        assertTrue(api.news(NewsAsk(stars = true), 0, 40).items.any { it.appid == other.appid })
+        assertTrue(api.news(NewsAsk(other.appid), 0, 40).let { p -> p.star && p.items.all { it.appid == other.appid } })
+        api.markNews("read", "all" to true)
+        assertEquals(0, api.news(NewsAsk(), 0, 40).unread)
+        assertEquals(404, refused { runBlocking { api.newsPost(1, "demo99") } })
+    }
+
     /** The catch-up calculator (v3.0.8): the page of a game leaves out what it does not know, so the demo must send known words. */
     @Test fun playersToCatchUpWith() {
         val players = ask("game", "appid" to "900000001").obj("chase").list("players")
