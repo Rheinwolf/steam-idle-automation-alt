@@ -1,0 +1,179 @@
+; Part of installer.iss (#include).
+; Every Setup is also the updater: when the program is already installed, the
+; Setup only asks what is new (no license, folder, Start menu or task pages
+; again), keeps the folder, shortcuts and install mode (all users / current
+; user) of the existing installation, closes the running program and updates
+; it in place. The Ready page says "Update 0.5.7 → 0.5.8".
+;
+; Since v0.9.9:
+; - Before anything else, Setup checks whether the program is running from
+;   the installed folder and offers to close it (close_running.isi).
+; - The update shows ONE page with the desktop shortcut checkbox: ticked when
+;   the shortcut is on the desktop right now ("Keep desktop shortcut"), and
+;   unticking it removes the shortcut.
+;
+; Needs: #define UninstallKey "{xxxxxxxx-...}_is1" (the AppId with one brace),
+;        #define ShortName and OldName (shortcut now and until v2.6.9), #define CloseExes
+;        (comma-separated exe names to close, e.g. "app.exe,worker.exe"),
+;        #define LanguageKey (= UninstallKey) and LanguageFiles for languages.isi and language_page.isi.
+
+[InstallDelete]
+; Unticked "Keep the desktop shortcut" during an update: remove it.
+Type: files; Name: "{autodesktop}\{#ShortName}.lnk"; Tasks: not desktopicon
+
+#include "close_running.isi"
+#include "languages.isi"
+#include "language_page.isi"
+
+[Code]
+var
+  InstalledVersion: String;
+  IsUpdate: Boolean;
+  HadDesktopIcon: Boolean;
+  TasksPrepared: Boolean;
+  LiveExpected: Boolean;  { v1.7.3: nothing was asked, the program can be updated while it runs }
+
+function ReadInstalledVersion(): Boolean;
+var
+  Key: String;
+begin
+  Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#UninstallKey}';
+  InstalledVersion := '';
+  Result := RegQueryStringValue(HKLM64, Key, 'DisplayVersion', InstalledVersion)
+         or RegQueryStringValue(HKLM32, Key, 'DisplayVersion', InstalledVersion)
+         or RegQueryStringValue(HKCU, Key, 'DisplayVersion', InstalledVersion);
+end;
+
+procedure InitializeWizard();
+begin
+  IsUpdate := WizardForm.PrevAppDir <> '';
+  if IsUpdate then begin
+    ReadInstalledVersion();
+    WizardForm.Caption := WizardForm.Caption + ' – ' + CustomMessage('UpdateCaption');
+  end;
+end;
+
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  { The task page stays: it carries "Keep the desktop shortcut". }
+  Result := IsUpdate and ((PageID = wpLicense) or (PageID = wpSelectDir) or
+            (PageID = wpSelectProgramGroup));
+end;
+
+function SiaCloseDirs(): TArrayOfString;
+begin
+  SetArrayLength(Result, 1);
+  Result[0] := SiaInstallDir('{#UninstallKey}');
+end;
+
+{ 1) Before the wizard: is the program running? Offer to close it, unless it
+     can be updated while it runs (then step 2 talks to it). }
+<event('InitializeSetup')>
+function UpdateInitializeSetup: Boolean;
+begin
+  LiveExpected := SiaLiveWindow(SiaInstallDir('{#UninstallKey}'), SiaSplit('{#CloseExes}')) <> '';
+  if LiveExpected then begin
+    Log('SIA-LIVE: possible');
+    Result := True;
+  end else
+    Result := SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), not WizardSilent);
+end;
+
+{ 2) Right before copying files: it may have been started again meanwhile
+     (the user already agreed, so no second question). }
+<event('PrepareToInstall')>
+function UpdatePrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Dir: String;
+begin
+  Result := '';
+  Dir := SiaInstallDir('{#UninstallKey}');
+  if Dir = '' then exit;
+  { v1.7.3: the window hands its games over and waits. If that does not work
+    out, the question skipped in step 1 is asked now. }
+  if (not SiaLiveBegin(Dir, SiaSplit('{#CloseExes}'))) and LiveExpected and (not WizardSilent) then
+    if not SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), True) then begin
+      Result := CustomMessage('SiaRunningCancelled');
+      exit;
+    end;
+  if not SiaCloseNow(SiaCloseDirs(), SiaSplit('{#CloseExes}')) then begin
+    Result := FmtMessage(CustomMessage('SiaRunningFailed'), ['{#AppName}']);
+    SiaLiveEnd();
+  end else
+    SiaSetAside(Dir);  { v1.5.0: an AI app may keep its bridge running; v1.7.3: games and window }
+end;
+
+{ 3) All files are in place: first the files without a new version get their
+     names back, then the waiting window may start again. }
+<event('CurStepChanged')>
+procedure UpdateCurStepChanged(CurStep: TSetupStep);
+begin
+  if (CurStep = ssPostInstall) and SiaWasLive() then begin
+    SiaPutBack();
+    SiaLiveEnd();
+  end;
+end;
+
+<event('DeinitializeSetup')>
+procedure UpdateDeinitializeSetup;
+begin
+  SiaPutBack();
+  SiaLiveEnd();  { cancelled or failed: the program comes back all the same }
+end;
+
+function DesktopIconExists(): Boolean;
+begin
+  { OldName: the shortcut until v2.6.9 }
+  Result := FileExists(ExpandConstant('{autodesktop}\{#ShortName}.lnk')) or
+            FileExists(ExpandConstant('{autodesktop}\{#OldName}.lnk'));
+end;
+
+{ 4) Update: the checkbox follows the desktop as it is now. }
+<event('CurPageChanged')>
+procedure UpdateCurPageChanged(CurPageID: Integer);
+var
+  I: Integer;
+begin
+  { Silent Setup: the tasks come from the command line (/MERGETASKS) or the
+    previous installation; the desktop must not override them. }
+  if (CurPageID <> wpSelectTasks) or TasksPrepared or not IsUpdate or WizardSilent then exit;
+  TasksPrepared := True;
+  HadDesktopIcon := DesktopIconExists();
+  if HadDesktopIcon then begin
+    WizardSelectTasks('desktopicon');
+    for I := 0 to WizardForm.TasksList.Items.Count - 1 do
+      if WizardForm.TasksList.ItemCaption[I] = ExpandConstant('{cm:CreateDesktopIcon}') then
+        WizardForm.TasksList.ItemCaption[I] := CustomMessage('KeepDesktopIcon');
+  end else
+    WizardSelectTasks('!desktopicon');
+  WizardForm.SelectTasksLabel.Caption := CustomMessage('UpdateTasksLabel');
+end;
+
+function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo,
+  MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
+begin
+  if not IsUpdate then begin
+    Result := MemoDirInfo;
+    if MemoGroupInfo <> '' then Result := Result + NewLine + NewLine + MemoGroupInfo;
+    if MemoTasksInfo <> '' then Result := Result + NewLine + NewLine + MemoTasksInfo;
+    Result := Result + NewLine + NewLine + LanguageMemo();
+    exit;
+  end;
+  if InstalledVersion = '{#AppVersion}' then
+    Result := FmtMessage(CustomMessage('UpdateSame'), [InstalledVersion])
+  else if InstalledVersion = '' then
+    Result := FmtMessage(CustomMessage('UpdateLine'), ['?', '{#AppVersion}'])
+  else
+    Result := FmtMessage(CustomMessage('UpdateLine'), [InstalledVersion, '{#AppVersion}']);
+  Result := Result + NewLine + CustomMessage('UpdateFolder') + ' ' + WizardForm.PrevAppDir;
+  if not TasksPrepared then HadDesktopIcon := DesktopIconExists();
+  if WizardIsTaskSelected('desktopicon') then begin
+    if HadDesktopIcon then
+      Result := Result + NewLine + CustomMessage('MemoIconKeep')
+    else
+      Result := Result + NewLine + CustomMessage('MemoIconAdd');
+  end else if HadDesktopIcon then
+    Result := Result + NewLine + CustomMessage('MemoIconRemove');
+  Result := Result + NewLine + LanguageMemo();
+  Result := Result + NewLine + NewLine + CustomMessage('UpdateReady');
+end;
