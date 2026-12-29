@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.8] – 2026-12-29
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +55 (`tests/test_companions.py`, `tests/test_qt_companions.py`)
+
 ## [3.5.7] – 2026-12-29
 
 ### Corrigido – As notas nunca são sobrescritas, e nenhum launcher perde seus jogos
