@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.6] – 2026-12-29
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +50 (`tests/test_downloads.py`, `tests/test_qt_downloads.py`)
+
 ## [3.4.5] – 2026-12-29
 
 ### Corrigido – “Estante de troféus” se preenche sem o modo de conquistas, e “Pilha da vergonha” conhece seu ritmo real
