@@ -13,7 +13,7 @@ concurrency:
   group: discord-now
 
 jobs:
-  announce:
+  languages:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -23,15 +23,12 @@ jobs:
         run: |
           git init -q --object-format=sha256 .
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
-          git checkout -q FETCH_HEAD
           git fetch -q --depth 1 https://github.com/Rheinwolf/steam-idle-automation.git main
-          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md README.md docs/i18n
-          python3 packaging/backfill_logs.py
+          git checkout -q FETCH_HEAD
       - name: Post
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           PYTHONUNBUFFERED: '1'
-        run: python3 packaging/discord_desk.py check
-# run 20
+        run: python3 packaging/discord_desk.py setup && python3 packaging/discord_desk.py changelog && python3 packaging/discord_desk.py check
+# run 21
